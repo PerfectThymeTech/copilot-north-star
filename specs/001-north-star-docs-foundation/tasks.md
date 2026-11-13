@@ -210,8 +210,8 @@
 - [X] T060 Confirm every product claim has a source id and status label, and spot-check five claims against Microsoft Learn (SC-004); confirm every draft-versus-official discrepancy is in `docs/12-appendix/decision-log.md` or `docs/12-appendix/source-register.md` (SC-008)
 - [X] T061 Confirm component and role names are consistent across all layers and sections, every component in a diagram has a row in `docs/12-appendix/traceability.md` (constitution Principle III), and each of the six requested topics traces to a section and requirement (SC-006)
 - [X] T062 Confirm diagrams are legible in grayscale, have alt text and descriptions, icons are unmodified official icons, each `.drawio.svg` opens without `docs/assets/icons/`, and `git ls-files docs/assets` prints nothing (constitution Principle II, SC-003, FR-025)
-- [ ] T063 Perform the single-maintainer sign-off using the per-role reviewer checklist in `specs/001-north-star-docs-foundation/quickstart.md`, confirm the consolidated follow-up topic list exists in `docs/contributing.md` (SC-009), and record the results for the PR description
-- [ ] T064 Run the full validation in `specs/001-north-star-docs-foundation/quickstart.md`, commit with Conventional Commit messages, and open the PR with a description that includes the principle compliance check and the maintainer sign-off
+- [X] T063 Perform the single-maintainer sign-off using the per-role reviewer checklist in `specs/001-north-star-docs-foundation/quickstart.md`, confirm the consolidated follow-up topic list exists in `docs/contributing.md` (SC-009), and record the results for the PR description
+- [X] T064 Run the full validation in `specs/001-north-star-docs-foundation/quickstart.md`, commit with Conventional Commit messages, and open the PR with a description that includes the principle compliance check and the maintainer sign-off
 
 ---
 
