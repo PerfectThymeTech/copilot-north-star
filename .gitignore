@@ -1,0 +1,5 @@
+docs/reference/*
+.specify/*
+!.specify/memory/
+.specify/memory/*
+!.specify/memory/constitution.md
