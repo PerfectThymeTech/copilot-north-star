@@ -304,3 +304,10 @@ Task: "Create docs/05-security-compliance-responsible-ai/index.md ..."
 - [X] T071 Extend `tools/validate-docs.ps1` with the missing contract checks: traceability section and requirement ids exist, decision-log `Affects` ids exist, every source-register row is cited or is `draft-only` or an icon set, and a warning when a diagram component label is absent from `docs/12-appendix/traceability.md`, per contracts/traceability.md, decision-record.md, source-register.md, and diagram.md (partial)
 - [X] T072 Condense the Capability and Realizing product cells in `docs/12-appendix/traceability.md` so each component has one concise capability and one product list with `[S-nnn]`, per contracts/traceability.md (partial)
 - [X] T073 Review and remove DR-010 (diagram helper bug) from `docs/12-appendix/decision-log.md`, since the helper is not part of the repository and the entry is not a product or design decision (unrequested)
+
+---
+
+## Phase 12: Convergence
+
+- [X] T074 Re-route edges in `docs/07-adoption-change/diagrams/adoption-enablers.drawio.svg` (D-07-02) and `docs/08-integration-workflows/diagrams/integration-landscape.drawio.svg` (D-08-02) so no two edges share a vertical segment, then re-check `docs/06-extensibility/diagrams/extension-landscape.drawio.svg` (D-06-03) and view the three unviewed diagrams (`north-star-scope`, `entitlement-and-cost`, `feature-intake`), keeping labels, titles, descriptions, and diagram ids unchanged per FR-017 and Constitution II (partial)
+- [X] T075 Remove the duplicate loose `Deferred:` line at line 70 of `docs/06-extensibility/index.md` (outside `## Deferred detail`) and keep the entry in `## Deferred detail` per FR-004 (unrequested)

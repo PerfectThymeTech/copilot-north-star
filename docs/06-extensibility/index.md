@@ -67,8 +67,6 @@ Recertify when owner, model, data sources, permissions, connector, MCP server, p
 2. **Cowork tasks updating a line-of-business system.** A plugin with skills plus a remote MCP connector (enterprise tier); the MCP server owner owns its runtime [S-123, S-125].
 3. **Loan approval with fixed rules, own models, and proactive triggers.** A custom-engine agent (high-impact tier) [S-025].
 
-Deferred: Worked examples per persona and industry (deepen in [Integration and workflows](../08-integration-workflows/index.md)).
-
 ## Recommendations
 
 1. Triage in order: built-in, skill, plugin, no-code, declarative, custom-engine; record the choice at intake.
