@@ -1,0 +1,79 @@
+# Glossary
+
+Canonical names for products, concepts, roles, and architecture components. Use these names everywhere. Product names follow Microsoft's official naming as of the verification date; see the [source register](./source-register.md). Entries sourced only from the researcher's draft (`S-001`) are not yet verified and are re-verified as the sections are written.
+
+Copilot Studio is out of scope for this North Star; it is not defined here.
+
+## Products and concepts
+
+| Term | Definition | Source | Preferred name | Deprecated or avoided synonyms |
+|---|---|---|---|---|
+| Microsoft 365 Copilot | The AI assistant integrated into Microsoft 365 apps and chat, grounded in the web and, with the Microsoft 365 Copilot (Premium) license, in organizational data through Microsoft Graph and Work IQ; access is scoped by the signed-in user's permissions. Learn also names the app "Microsoft Copilot" (formerly Microsoft 365 Copilot) and names the licenses "Microsoft 365 Copilot (Basic)" and "(Premium)"; this North Star keeps "Microsoft 365 Copilot" as the canonical product name. | [S-020] | Microsoft 365 Copilot | Copilot add-on (still used in Learn alongside Basic and Premium; validate in Product Terms) |
+| Copilot Chat | Copilot Chat (Basic) is the baseline chat experience included with eligible Microsoft 365 licenses. It primarily uses web data and uses organizational content only when the user provides it or has it open. Learn also names it "Microsoft Copilot Chat". | [S-020] | Copilot Chat | – |
+| Copilot Cowork | An agentic system within Microsoft 365 Copilot that performs multi-step work across apps on the user's behalf. Cowork is an agentic system, distinct from an agent. | [S-006] | Copilot Cowork (short form: Cowork) | – |
+| Skill | A directory with a required SKILL.md plus optional resources and scripts that teaches an agent or supported Microsoft experience to perform a specific job. Host support, packaging, and reuse limits differ and are not interchangeable. | [S-121] | skill | – |
+| Plugin | An installable package of capabilities for a task. In Copilot Cowork it contains skills, connectors, or both; for other Microsoft 365 Copilot experiences it can also include supported declarative agents and MCP integration. The package does not contain the services it uses (for example, a remote MCP server runs separately). | [S-007], [S-042], [S-125] | plugin | – |
+| Connector | Cowork connectors are remote MCP servers declared in a plugin. In Microsoft 365 Copilot, Copilot connectors are a separate, synced or federated way to bring external content into scope (see the Copilot connector entry). | [S-123], [S-124], [S-125] | connector (Cowork connector, Copilot connector) | – |
+| No-code agent | Learn does not define "no-code agent" as a separate agent type. Agent Builder is the maker tool that builds declarative agents; the North Star uses "no-code agent" for a declarative agent a maker builds in Agent Builder without writing code. | [S-131] | no-code agent | – |
+| Declarative agent | An agent that runs on Microsoft 365 Copilot's orchestrator and models, with instructions, knowledge, and actions declared by its builder. Built with low-code tools (Agent Builder) or pro-code tools (Microsoft 365 Agents Toolkit); not limited to developers. | [S-025], [S-130] | declarative agent | developer-built declarative agent |
+| Custom-engine agent | An agent built by developers with their own orchestration and models, surfaced in Microsoft 365. | [S-001] | custom-engine agent | – |
+| Microsoft Agent 365 | A Microsoft 365 service that provides a centralized control plane for discovering, managing, governing, and securing AI agents, including third-party agents, with an agent registry and a tools registry. Learn also calls it the observability platform for AI. Generally available for the Commercial segment, licensed per user (verified 2026-11-13); baseline registry inventory and governance actions are included with Microsoft 365 plans, and advanced features need Agent 365 or Microsoft 365 E7. A required control-plane component in this North Star. | [S-024], [S-081] | Microsoft Agent 365 | – |
+| Microsoft Entra | Microsoft's identity and access product family. | [S-003] | Microsoft Entra | Azure AD |
+| Microsoft Purview | Microsoft's data security, governance, and compliance product family. | [S-004] | Microsoft Purview | – |
+| Microsoft Graph | The API layer through which Copilot accesses organizational content such as email, chat, and documents the user has permission to access. | [S-022] | Microsoft Graph | – |
+| Work IQ | A workplace intelligence layer that lets agents access and reason over organizational data, context, and tools with permission-aware governance. Work IQ can be turned on or off for Copilot grounding; the Work IQ API is a separate usage-based offering. | [S-043] | Work IQ | – |
+| Usage-based billing | A billing model that charges for AI experiences by actual consumption, measured in Copilot Credits; it complements per-user subscription licensing. Cowork access requires it. | [S-062] | usage-based billing | pay-as-you-go (a separate, related billing method; do not use as a synonym) |
+| Copilot Credits | The unit in which usage-based consumption is measured for eligible Microsoft services such as Cowork; consumption is reviewed in Cost Management in the Microsoft 365 admin center. | [S-062], [S-065] | Copilot Credits | – |
+| Spending policy | A policy in Cost Management in the Microsoft 365 admin center that scopes users or groups, selects agents and services such as Cowork, sets limits and alerts, and selects a billing method. For Cowork it is also the access grant, so it is an access control and not only a budget. | [S-006], [S-063], [S-045] | spending policy | budget (do not use as a synonym) |
+| Microsoft 365 Copilot (Basic) and (Premium) | Current Learn license names: Basic has standard access and no add-on license; Premium has the Microsoft 365 Copilot add-on license with priority access and work-data grounding. Learn also still uses "add-on" wording, so validate commercial terms against Product Terms. | [S-020], [S-061] | Microsoft 365 Copilot (Premium) for the full license; Microsoft 365 Copilot (Basic) for the standard tier | – |
+| Agent registry | The inventory in the Microsoft 365 admin center (Agents > All Agents > Registry) that lists Microsoft, partner, organization-published, and creator-shared agents, with owners and unmanaged or ownerless counts. | [S-082] | agent registry | Agent Registry (capitalize only as a UI label) |
+| Conditional Access | The Microsoft Entra policy engine that combines signals such as user, device, location, and risk to enforce access decisions. | [S-108] | Conditional Access | – |
+| Sensitivity label | A Microsoft Purview label that classifies and can encrypt content; Copilot and Cowork honor it, and encrypted content requires VIEW and EXTRACT usage rights. | [S-100], [S-041] | sensitivity label | – |
+| Data loss prevention (DLP) | Microsoft Purview policies that can block Copilot, Copilot Chat, and Cowork from processing sensitive prompts or labeled files and emails, or from using web search for sensitive prompts. | [S-101] | DLP (data loss prevention) | – |
+| Certification tier | North Star classification (personal, departmental, enterprise or high-impact) that sets the minimum evidence for an extension. Not a Microsoft-defined term. | [S-001] | certification tier | – |
+| Copilot connector | A Microsoft 365 Copilot connector that brings external data into Copilot and Microsoft Search: synced (indexed into Microsoft Graph) or federated (fetched live through MCP). Distinct from a Cowork connector. | [S-163] | Copilot connector (synced or federated) | Graph connector (older name) |
+| Federated connector | A Copilot connector that uses Model Context Protocol to fetch data in real time with the user's identity, without indexing it into Microsoft 365. | [S-164] | federated connector | – |
+| Synced connector | A Copilot connector that indexes external data into Microsoft Graph and respects source permissions. | [S-163] | synced connector | – |
+| Copilot adoption community | A prebuilt Viva Engage community where users ask questions, learn best practices, and get peer and IT support for Copilot. | [S-140] | Copilot adoption community in Viva Engage | – |
+| Microsoft Copilot Dashboard | A dashboard in Viva Insights (Copilot Analytics) covering readiness, adoption, impact, and sentiment for Copilot. | [S-141], [S-142], [S-141] | Microsoft Copilot Dashboard (Copilot Dashboard) | – |
+| Viva Pulse | A survey tool whose results can feed Copilot sentiment into the Copilot Dashboard. | [S-143] | Viva Pulse | – |
+| KPI | A measure with a dimension, a type (leading or outcome), a definition, a data source, a review cadence, and a known coverage gap. | [S-001] | KPI | – |
+| Leading indicator | A KPI that predicts an outcome and can be acted on before the outcome appears. | [S-001] | leading indicator | – |
+| Outcome metric | A KPI that shows the result achieved. | [S-001] | outcome metric | – |
+| Maturity stage | One of five North Star stages (Foundation, Controlled pilot, Production, Scale, Agentic enterprise), each with objectives, mandatory controls, KPIs, and exit criteria. A North Star design, not a Microsoft-defined model. | [S-001] | maturity stage | – |
+| Stage gate | A review at which the AI council advances, holds, or reverts a maturity stage based on an evidence pack. | [S-001] | stage gate | – |
+| Frontier | Microsoft's opt-in program that gives admin-selected users preview access to features before general availability; managed under Copilot > Settings in the Microsoft 365 admin center. Preview, subject to change. | [S-223] | Frontier | – |
+| Standard release and Deferred release | The default release audience for generally available features, and an audience that receives them about 30 days later; they apply to the services listed in the source, not to Microsoft 365 Apps. | [S-223], [S-224] | Standard release, Deferred release | – |
+| Message center | The Microsoft 365 admin center feed (Health > Message center) of upcoming changes, with a relevance recommendation and release status. | [S-222] | Message center | – |
+| Evaluation record | The North Star record of a feature's assessment, pilot result, owner, and adopt, defer, or decline decision. | [S-001] | evaluation record | – |
+
+## Canonical roles
+
+Front matter `audience` values in section pages must come from this list.
+
+| Role | Responsibility summary |
+|---|---|
+| platform owner | Owns the Copilot and Cowork platform configuration, policy baseline, and reference architecture. |
+| security and compliance reviewer | Approves data, tool, and permission use; reviews security and responsible AI evidence. |
+| business owner | Owns the use case value, funding, and acceptance of risk and support. |
+| maker/developer | Builds and maintains skills, plugins, and agents. |
+| operations and support | Monitors, supports, and handles incidents. |
+| adoption champion | Drives local adoption, shares practices, and gathers feedback. |
+| AI council | Decides enterprise AI policy, risk tiers, and exceptions. |
+| program lead | Runs the Copilot and Cowork program, roadmap, and measurement. |
+| enterprise architect | Owns the North Star architecture and its consistency. |
+
+## Architecture components
+
+Component names are identical across all layers and diagrams. Each component has a row in the [traceability view](./traceability.md).
+
+| Component | Layer | Description |
+|---|---|---|
+| Users and personas | Context | The people who use Copilot and Cowork. |
+| Microsoft 365 Copilot experience | Experience | Copilot in Microsoft 365 apps and Copilot Chat. |
+| Copilot Cowork experience | Experience | Cowork tasks run on behalf of users. |
+| Extensibility plane | Extensibility | Skills, plugins, connectors, and agents. |
+| Data and action plane | Data and action | Microsoft Graph, Work IQ, Microsoft 365 content, and approved external systems. |
+| Control plane | Control | Identity, data protection, governance, cost, and lifecycle controls. |
+| Observability | Operations | Usage, cost, audit, quality, and reliability telemetry. |
+| Adoption and enablement | Operations | Training, community, champions, and communications that move users from access to sustained use. |

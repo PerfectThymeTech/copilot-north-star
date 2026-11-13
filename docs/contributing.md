@@ -1,0 +1,100 @@
+# Contributing to the North Star documentation
+
+This page explains where content belongs, which conventions apply, and how later specs extend the documentation. The authoritative rules are the [constitution](../.specify/memory/constitution.md) and the structure contracts in `specs/001-north-star-docs-foundation/contracts/`.
+
+## Ownership and one home per topic
+
+Each topic has exactly one home section. Other sections link to it instead of repeating it. If a topic seems to fit two sections, put the explanation in the one that decides or owns it and link from the other.
+
+### Topic lookup
+
+| Sample topic | Home section |
+|---|---|
+| Which products and clouds are covered | [01 Vision and scope](./01-vision-and-scope/index.md) |
+| Component names and architecture layers | [02 Target architecture](./02-target-architecture/index.md) |
+| Spending policies and Copilot Credits | [03 Licensing and cost](./03-licensing-and-cost/index.md) |
+| Who approves a plugin for broad publication | [04 Governance and operating model](./04-governance-operating-model/index.md) |
+| Microsoft Agent 365 inventory and lifecycle | [04 Governance and operating model](./04-governance-operating-model/index.md) |
+| Sensitivity labels, DLP, oversharing | [05 Security, compliance, and responsible AI](./05-security-compliance-responsible-ai/index.md) |
+| Skill versus plugin versus agent | [06 Extensibility](./06-extensibility/index.md) |
+| Champions, training, communication plan | [07 Adoption and change management](./07-adoption-change/index.md) |
+| Connectors and grounding patterns | [08 Integration and workflows](./08-integration-workflows/index.md) |
+| KPI definitions and data sources | [09 Measurement and KPIs](./09-measurement-kpis/index.md) |
+| Exit criteria for a maturity stage | [10 Roadmap and maturity](./10-roadmap-maturity/index.md) |
+| Evaluating a newly announced feature | [11 Continuous evaluation](./11-continuous-evaluation/index.md) |
+| Term definitions and canonical role names | [Glossary](./12-appendix/glossary.md) |
+| Which sources were verified and when | [Source register](./12-appendix/source-register.md) |
+| Why a design or terminology decision was made | [Decision log](./12-appendix/decision-log.md) |
+
+## Conventions
+
+- **Section pages (01–11)** follow `specs/001-north-star-docs-foundation/contracts/section-page.md`: front matter, then Summary, Purpose and audience, Key considerations, Recommendations, Diagrams, Security, governance, and measurement implications, Known limitations and status, Deferred detail, Related sections, and References. Aim for about one to two pages.
+- **Recommendations stay short** and focused on the core action. Add a one-sentence note on assumptions, trade-offs, alternatives, or cost only where it is material.
+- **Diagrams**: every content section has one generic diagram (inline Mermaid) and one product-specific diagram (`.drawio.svg` with uncompressed XML). Each has an id `D-<section>-<nn>`, a legend, a caption stating the decision it supports, a text description, and sources. List each diagram once in the [diagram index](./12-appendix/diagram-index.md).
+- **Icons**: use only official Microsoft icons, unmodified (no cropping, flipping, rotating, recoloring, or distortion). Where no official icon exists, use a generic glyph or a labeled neutral shape and say so in the legend. Icon sets are never committed: keep them in the ignored `docs/assets/icons/` folder, and embed only the icons a diagram uses.
+- **Citations and status labels**: cite product claims with a source id `[S-nnn]` from the [source register](./12-appendix/source-register.md), prefer Microsoft Learn, and label preview, limited, or regional items with status and verification date. Commercial cloud is assumed.
+- **Terminology**: use the names in the [glossary](./12-appendix/glossary.md). Use "declarative agent". Copilot Studio is out of scope and appears only in scope statements or short factual notes in the appendix.
+- **Components and roles**: use the glossary's component and role names. Each component shown in a diagram has a row in the [traceability view](./12-appendix/traceability.md).
+- **Exceptions** use the [exception template](./12-appendix/exception-template.md): every exception has an owner, a rationale, and an expiry.
+- **Confidentiality**: no secrets, tenant identifiers, customer data, or non-public information.
+- **Researcher's draft** (`docs/reference/`) is input only and is never committed. Where it differs from official sources, official sources win and the difference goes in the decision log.
+
+## Extending a section in a later spec
+
+1. Find the section's `Deferred detail` entry for your topic and the section or page it names.
+2. Add depth as new pages inside the section folder (for example `docs/06-extensibility/test-packs.md`) and link them from the section page. Do not restructure existing sections.
+3. Remove or update the `Deferred:` entry in the section page once covered, and keep at least one entry if detail remains.
+4. Update the source register, diagram index, glossary, and traceability view for anything you add.
+5. Run `pwsh -File tools/validate-docs.ps1`.
+
+## Follow-up topics for later specs
+
+Consolidated from each section's `Deferred detail` entries.
+
+| Section | Deferred topic | Where it would be added |
+|---|---|---|
+| 01 | Scope decision rules for borderline products and requests | 04-governance-operating-model |
+| 01 | Non-commercial cloud guidance | 12-appendix |
+| 01 | Organization-specific principles and risk appetite statement | 04-governance-operating-model |
+| 02 | Tenant, environment, and multi-geo topology | 08-integration-workflows |
+| 02 | Component-level reference designs and sizing | 02-target-architecture |
+| 02 | Network and endpoint requirements | 08-integration-workflows |
+| 03 | Price points, discount programs, and purchase models for credits | A commercial annex to 03-licensing-and-cost |
+| 03 | Cost forecasting model and per-persona budgets | 09-measurement-kpis |
+| 04 | Risk-tier definitions and certification criteria per tier | 06-extensibility |
+| 04 | AI council charter, meeting cadence, and escalation paths | 12-appendix |
+| 05 | Threat model and red-team scenarios for skills and plugins | 06-extensibility |
+| 05 | Tenant-specific label taxonomy and DLP policy catalog | 12-appendix |
+| 06 | Certification evidence templates per tier | 04-governance-operating-model |
+| 06 | Worked examples per persona and industry | 08-integration-workflows |
+| 06 | Plugin and agent test packs and evaluation metrics | 11-continuous-evaluation |
+| 06 | Plugin CI/CD, packaging, and manifest version guidance | 06-extensibility |
+| 07 | KPI definitions, baselines, and value reporting for adoption | 09-measurement-kpis |
+| 07 | Role-specific training curricula and use-case libraries per persona | 07-adoption-change playbook pages |
+| 07 | Champion program operating details and incentives | 04-governance-operating-model |
+| 08 | Per-system integration reference designs and connector selection catalog | 08-integration-workflows pattern pages |
+| 08 | Plugin, skill, and connector build and publish mechanics | 06-extensibility |
+| 08 | Network, proxy, and identity configuration runbooks | 05-security-compliance-responsible-ai |
+| 09 | Numeric KPI thresholds and baselines per use case | A later measurement specification under 09-measurement-kpis |
+| 09 | Power BI and Insights Analyst report templates | 09-measurement-kpis |
+| 09 | Unit economics model for Copilot Credits | 03-licensing-and-cost |
+| 10 | Sample evidence pack templates per gate | 10-roadmap-maturity |
+| 10 | Numeric thresholds per KPI and use-case tier | 09-measurement-kpis |
+| 10 | A calendar-based rollout plan for a specific organization | 07-adoption-change |
+| 11 | Evaluation record template and scoring scale | 11-continuous-evaluation |
+| 11 | Automation of Message center intake with a ticketing tool | 08-integration-workflows |
+| 11 | Communication templates for adopted features | 07-adoption-change |
+
+## Commits and pull requests
+
+- Use Conventional Commits only: `type(scope): description`, for example `docs(extensibility): add plugin test pack guidance`.
+- The pull request title follows the same style.
+- Check each pull request against the five constitution principles: architecture first and implementation-grounded; visual-first with two diagram tiers; layered and consistent views with traceability; secure, governed, and compliant by design; scalable, phased, and measurable adoption. Justify any deviation in the description.
+
+## Validate before you commit
+
+```powershell
+pwsh -File tools/validate-docs.ps1
+```
+
+The script fails on structural problems (missing headings, broken links, unknown source ids, missing diagram metadata, secrets or tenant-identifier patterns, tracked icon files) and warns on length and duplicated headings. The one-home-section rule and fact accuracy remain manual review items.
