@@ -10,11 +10,11 @@ last-reviewed: 2026-11-13
 
 ## Summary
 
-Governance for Microsoft 365 Copilot and Copilot Cowork works when decision rights are explicit and enforced by tooling. Use four connected policy layers: enterprise AI policy, platform policy, solution assurance, and lifecycle governance. Give each decision one accountable role, keep makers from approving their own work, and record every exception with an owner, a rationale, and an expiry. Microsoft Agent 365 is a required part of the control plane for agent and skill inventory and lifecycle management. Its baseline inventory is included with Microsoft 365 plans, while advanced features need a separate license, so confirm what you hold before relying on it.
+Governance for Microsoft 365 Copilot and Copilot Cowork works when decision rights are explicit and enforced by tooling. Use four policy layers, give each decision one accountable role, keep makers from approving their own work, and record every exception with an owner, rationale, and expiry. Microsoft Agent 365 is a required control-plane component for agent and skill inventory and lifecycle; baseline inventory is included with Microsoft 365 plans, advanced features need a separate license.
 
 ## Purpose and audience
 
-This section defines who decides what, which policies apply at which layer, and which control-plane products enforce them. It serves the AI council, platform owners, security and compliance reviewers, business owners, program leads, and enterprise architects.
+This section defines who decides what, which policies apply at which layer, and which products enforce them.
 
 ## Key considerations
 
@@ -22,58 +22,55 @@ This section defines who decides what, which policies apply at which layer, and 
 
 | Layer | Decides | Decision owner |
 |---|---|---|
-| 1. Enterprise AI policy | Acceptable use, prohibited and high-impact scenarios, autonomy and human-approval rules, risk tiers | AI council |
-| 2. Platform policy | Licenses, Cowork spending access, models, browser use, agent and plugin availability, connectors | platform owner |
-| 3. Solution assurance | Owner, data classification, permissions, threat model, responsible AI assessment, tests, cost forecast, support plan | security and compliance reviewer, business owner |
-| 4. Lifecycle governance | Inventory, certification, publishing, monitoring, recertification, ownership transfer, retirement | platform owner |
+| 1. Enterprise AI policy | Acceptable use, prohibited and high-impact scenarios, autonomy rules, risk tiers | AI council |
+| 2. Platform policy | Licenses, Cowork spending, models, browser use, agent, plugin, and connector availability | platform owner |
+| 3. Solution assurance | Owner, data classification, permissions, threat model, responsible AI, tests, cost, support | security and compliance reviewer, business owner |
+| 4. Lifecycle governance | Inventory, certification, publishing, monitoring, recertification, retirement | platform owner |
 
 ### Responsibility allocation
 
-**R** = does the work, **A** = accountable decision, **C** = consulted, **I** = informed.
+**R** = does the work, **A** = accountable, **C** = consulted, **I** = informed.
 
-| Activity | platform owner | security and compliance reviewer | business owner | maker/developer | operations and support | adoption champion | AI council | program lead | enterprise architect |
+| Activity | platform owner | security reviewer | business owner | maker | operations | champion | AI council | program lead | architect |
 |---|---|---|---|---|---|---|---|---|---|
-| Enterprise AI policy and risk tiers | **C** | **C** | **C** | **I** | **I** | **I** | **A**/**R** | **C** | **C** |
+| Enterprise AI policy, risk tiers, and exceptions | **C** | **C** | **R** | **I** | **I** | **I** | **A**/**R** | **C** | **C** |
 | Platform policy and reference architecture | **A**/**R** | **C** | **I** | **I** | **C** | **I** | **C** | **I** | **R** |
 | Use-case value and funding | **C** | **C** | **A**/**R** | **C** | **I** | **C** | **I** | **C** | **I** |
 | Data, tool, and permission approval | **C** | **A**/**R** | **C** | **C** | **I** | **I** | **I** | **I** | **C** |
 | Build and maintain | **C** | **C** | **A** | **R** | **C** | **I** | **I** | **I** | **C** |
-| Evaluation and release evidence | **A** | **R** | **C** | **R** | **C** | **I** | **I** | **I** | **C** |
-| Publishing and audience assignment | **A**/**R** | **C** | **C** | **I** | **I** | **C** | **I** | **I** | **I** |
-| Monitoring and incident handling | **A** | **C** | **C** | **C** | **R** | **I** | **I** | **I** | **I** |
-| Recertification and retirement | **A** | **C** | **R** | **R** | **R** | **I** | **I** | **I** | **I** |
-| Exceptions | **C** | **C** | **R** | **I** | **I** | **I** | **A**/**R** | **I** | **C** |
+| Evaluation, release evidence, and publishing | **A**/**R** | **R** | **C** | **R** | **C** | **C** | **I** | **I** | **C** |
+| Monitoring, recertification, and retirement | **A** | **C** | **R** | **R** | **R** | **I** | **I** | **I** | **I** |
 | Roadmap, adoption, and measurement | **C** | **I** | **C** | **I** | **C** | **R** | **I** | **A**/**R** | **C** |
 
 ### Separation of duties
 
-Makers must not self-approve broad publication, sensitive connectors, production credentials, high-risk exceptions, or their own security and responsible AI evidence. Enforce this in the publishing workflow, not only in policy.
+Makers must not self-approve broad publication, sensitive connectors, production credentials, high-risk exceptions, or their own security and responsible AI evidence. Enforce this in the publishing workflow.
 
 ### Inventory and lifecycle
 
-The agent registry in the Microsoft 365 admin center lists Microsoft, partner, organization-published, and creator-shared agents, with owners, usage, ownerless agents, and unmanaged agents [S-082]. Admins can enable, assign, block, or remove agents [S-083] and control plugin, skill, and MCP server availability by publisher and audience [S-084][S-006]. Record owner, purpose, data classification, permissions, retention, and residency for every production extension. Stage-by-stage lifecycle detail is in [Extensibility](../06-extensibility/index.md).
+The agent registry in the Microsoft 365 admin center lists Microsoft, partner, organization-published, and creator-shared agents, with owners, usage, and ownerless and unmanaged agents [S-082]. Admins can enable, assign, block, or remove agents [S-083] and control plugin, skill, and MCP server availability by publisher and audience [S-084][S-006]. Record owner, purpose, data classification, permissions, and retention for every production extension. Lifecycle: [Extensibility](../06-extensibility/index.md).
 
 ### Exceptions
 
-Every exception has an owner, a rationale, and an expiry. Record it with the [exception template](../12-appendix/exception-template.md), review it at expiry, and close or renew it explicitly.
+Every exception has an owner, a rationale, and an expiry. Record it with the [exception template](../12-appendix/exception-template.md), and close or renew it at expiry.
 
 ### Microsoft Agent 365 as a required control-plane component
 
-Microsoft Agent 365 provides the control plane for discovering, managing, governing, and securing agents, including third-party agents [S-081][S-080]. Status verified 2026-11-13:
+Microsoft Agent 365 is the control plane for discovering, managing, governing, and securing agents, including third-party agents [S-081][S-024]. Status verified 2026-11-13:
 
-- **Availability**: generally available for the Commercial segment, per user [S-080].
-- **Licensing**: a stand-alone subscription for eligible Microsoft 365 subscriptions, and included with Microsoft 365 E7 [S-081]. At least one user needs a qualifying license; Microsoft E5 works best as a prerequisite [S-080].
-- **Included with Microsoft 365 plans**: registry inventory, basic governance actions, and rules-based lifecycle automation [S-081].
-- **Needs Agent 365 or E7/G7**: policy templates, observability, tenant-wide tool control, and Entra, Purview, Defender, and Intune extensions for agents [S-081].
+- **Availability**: generally available for the Commercial segment, per user [S-024].
+- **Licensing**: stand-alone, or included with Microsoft 365 E7 [S-081]; one qualifying user license is needed, preferably Microsoft E5 [S-024].
+- **In Microsoft 365 plans**: registry inventory, basic governance actions, rules-based lifecycle automation [S-081].
+- **Needs Agent 365 or E7/G7**: policy templates, observability, tenant-wide tool control, and Entra, Purview, Defender, and Intune extensions [S-081].
 
 ## Recommendations
 
 1. Adopt the four policy layers with a named owner each; the AI council owns layer 1 and approves risk tiers.
-2. Adopt the responsibility allocation above and keep exactly one accountable role per activity.
-3. Implement Microsoft Agent 365 as the inventory and lifecycle control point; start with the baseline registry and confirm your license before planning advanced controls. *Cost: advanced features need Agent 365 or E7 licenses; see [Licensing and cost](../03-licensing-and-cost/index.md).*
+2. Adopt the responsibility allocation with one accountable role per activity.
+3. Implement Microsoft Agent 365 as the inventory and lifecycle control point; start with the baseline registry and confirm your license first. *Cost: see [Licensing and cost](../03-licensing-and-cost/index.md).*
 4. Require a named owner for every agent, skill, and plugin, and review ownerless and unmanaged entries monthly.
-5. Route every deviation through the exception template and expire it.
-6. Tier controls by risk so that personal experiments carry lighter assurance than enterprise workloads.
+5. Route every deviation through the exception template with an expiry.
+6. Tier controls by risk, so personal experiments carry lighter assurance.
 
 ## Diagrams
 
@@ -116,16 +113,15 @@ flowchart TD
 
 **Description**: The Microsoft 365 admin center sets availability for the extensibility plane. Microsoft Agent 365 provides its inventory and lifecycle management. Microsoft Entra governs access to the Microsoft 365 Copilot experience and the Copilot Cowork experience. Microsoft Purview applies labels and data loss prevention to Cowork. Cost controls set Cowork access and limits.
 
-**Sources**: [S-002], [S-003], [S-004], [S-005], [S-006], [S-080], [S-081].
+**Sources**: [S-002], [S-003], [S-004], [S-005], [S-006], [S-024], [S-081].
 
 ## Security, governance, and measurement implications
 
-Technical controls for identity and data are in [Security](../05-security-compliance-responsible-ai/index.md). Spending policies are access controls; see [Licensing and cost](../03-licensing-and-cost/index.md). Governance KPIs are in [Measurement](../09-measurement-kpis/index.md).
+Identity and data controls: [Security](../05-security-compliance-responsible-ai/index.md). Spending policies: [Licensing and cost](../03-licensing-and-cost/index.md). Governance KPIs: [Measurement](../09-measurement-kpis/index.md).
 
 ## Known limitations and status
 
-- Agent 365 tiers (verified 2026-11-13): the Microsoft Graph API, network protection, and most Purview and Defender extensions are not available in GCC; FedRAMP High authorization is pending final approval [S-081]. Commercial cloud is assumed.
-- Duplicate-looking registry rows for one agent are expected, because they track separate publisher records [S-082].
+- Agent 365 (verified 2026-11-13): the Microsoft Graph API, network protection, and most Purview and Defender extensions are not available in GCC; FedRAMP High authorization is pending [S-081]. Commercial cloud is assumed.
 - Plugin and MCP governance features evolve; revalidate before each design authority [S-084].
 
 ## Deferred detail
@@ -142,7 +138,7 @@ Technical controls for identity and data are in [Security](../05-security-compli
 
 ## References
 
-- [S-080] Microsoft Agent 365 overview: https://learn.microsoft.com/en-us/microsoft-agent-365/overview
+- [S-024] Microsoft Agent 365 overview: https://learn.microsoft.com/en-us/microsoft-agent-365/overview
 - [S-081] Microsoft Agent 365 – Service Descriptions: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
 - [S-082] Agent Registry in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview
 - [S-083] Manage agents in the Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-copilot-agents-integrated-apps

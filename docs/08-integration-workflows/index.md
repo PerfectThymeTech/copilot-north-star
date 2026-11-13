@@ -20,10 +20,10 @@ For enterprise architects, platform owners, makers, and security reviewers who d
 
 ### How Copilot and Cowork fit existing tools
 
-- **Microsoft 365 apps first.** Copilot works in Microsoft 365 apps and Copilot Chat; Cowork acts across Outlook, Teams, OneDrive, SharePoint, and Office files, and the user approves each action [S-145]. Cowork and Code need a Microsoft 365 Copilot license plus an assigned usage-based billing policy [S-161].
-- **Grounding.** Responses are grounded in the web and/or organizational data through Microsoft Graph and Work IQ, and access is scoped by user permissions [S-161]. Work IQ is a permission-aware intelligence layer over Microsoft 365 and external data, exposed to agents through A2A, MCP, and REST; its API usage is billed by consumption, independent of Microsoft 365 Copilot licensing [S-162].
-- **Connectors.** Synced connectors index external data into Microsoft Graph, respect source permissions, and support cloud and on-premises sources; federated connectors use MCP to fetch data live without indexing and use the user's identity [S-163] [S-164]. Federated connectors are supported in Copilot Chat, agents, Cowork, and Copilot in Word, Excel, PowerPoint, and Outlook; Researcher is read-only [S-164].
-- **Plugins and agents.** A plugin packages agents, skills, connector references, and remote MCP integrations for a task [S-165]; Cowork plugins can contain skills, connectors, or both [S-007].
+- **Microsoft 365 apps first.** Copilot works in Microsoft 365 apps and Copilot Chat; Cowork acts across Outlook, Teams, OneDrive, SharePoint, and Office files, and the user approves each action [S-021]. Cowork and Code need a Microsoft 365 Copilot license plus an assigned usage-based billing policy [S-020].
+- **Grounding.** Responses are grounded in the web and/or organizational data through Microsoft Graph and Work IQ, and access is scoped by user permissions [S-020]. Work IQ is a permission-aware intelligence layer over Microsoft 365 and external data, exposed to agents through A2A, MCP, and REST; its API usage is billed by consumption, independent of Microsoft 365 Copilot licensing [S-043].
+- **Connectors.** Synced connectors index external data into Microsoft Graph, respect source permissions, and support cloud and on-premises sources; federated connectors use MCP to fetch data live without indexing and use the user's identity [S-163] [S-164]. Federated connectors are supported in Copilot Chat, agents, Cowork, and Copilot in Word, Excel, PowerPoint, and Outlook; Researcher is read-only.
+- **Plugins and agents.** A plugin packages agents, skills, connector references, and remote MCP integrations for a task [S-042]; Cowork plugins can contain skills, connectors, or both [S-007].
 
 ### Integration patterns
 
@@ -73,7 +73,7 @@ flowchart LR
 
 **Description**: A user works in an AI assistant experience. The experience grounds answers in an enterprise data graph and intelligence layer, which reads workplace content. The experience also uses an extension layer, which can index external data into the graph, fetch data live from external systems, or take actions in them.
 
-**Sources**: facts only (see [S-161], [S-163], [S-164])
+**Sources**: facts only (see [S-020], [S-163], [S-164])
 
 ### D-08-02 – Integration landscape in Microsoft 365
 
@@ -87,20 +87,20 @@ flowchart LR
 
 **Description**: The Microsoft 365 Copilot experience and the Copilot Cowork experience work in Microsoft 365 apps. Copilot is grounded in Microsoft Graph (which includes Microsoft 365 content) and Work IQ. In the extensibility plane, Copilot connectors either index external data into Microsoft Graph (synced) or fetch it live from external systems (federated). Cowork extends through plugins, which use remote MCP servers that call external systems (SaaS and on-premises).
 
-**Sources**: [S-161], [S-162], [S-163], [S-164], [S-165], [S-002]
+**Sources**: [S-020], [S-043], [S-163], [S-164], [S-042], [S-002]
 
 ## Security, governance, and measurement implications
 
 - Connectors, plugins, and agents run under user permissions but widen data reach; review and approve them per [Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md) and [Governance](../04-governance-operating-model/index.md).
-- Federated connector activity can be audited in Microsoft Purview [S-164]; Work IQ logs tool invocations [S-162].
+- Federated connector activity can be audited in Microsoft Purview [S-164]; Work IQ logs tool invocations [S-043].
 - Track integration usage and value in [Measurement and KPIs](../09-measurement-kpis/index.md).
 
 ## Known limitations and status
 
 - Work IQ Dev Tools (`wiqd`) are described as experimental preview tooling, not production-ready (verified 2026-11-13) [S-164].
-- Cowork for personal accounts is in preview (verified 2026-11-13) [S-145].
-- Microsoft Learn now names the product Microsoft Copilot (formerly Microsoft 365 Copilot); this documentation keeps the glossary name until it is updated (verified 2026-11-13) [S-161].
-- Availability in government and sovereign clouds, and in all markets, is not assessed here; check regional availability [S-161].
+- Cowork for personal accounts is in preview (verified 2026-11-13) [S-021].
+- Microsoft Learn now names the product Microsoft Copilot (formerly Microsoft 365 Copilot); this documentation keeps the glossary name until it is updated (verified 2026-11-13) [S-020].
+- Availability in government and sovereign clouds, and in all markets, is not assessed here; check regional availability [S-020].
 
 ## Deferred detail
 
@@ -118,12 +118,12 @@ flowchart LR
 ## References
 
 - [S-160] Microsoft Copilot requirements: https://learn.microsoft.com/en-us/copilot/plan/microsoft-copilot-requirements
-- [S-161] What is Microsoft Copilot?: https://learn.microsoft.com/en-us/copilot/plan/copilot-overview
-- [S-162] Work IQ overview: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/
+- [S-020] What is Microsoft Copilot?: https://learn.microsoft.com/en-us/copilot/plan/copilot-overview
+- [S-043] Work IQ overview: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/
 - [S-163] Copilot connectors overview: https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/overview
 - [S-164] Federated connectors overview: https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/federated-connectors-overview
-- [S-165] What is a Microsoft 365 Copilot plugin?: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugins-overview
+- [S-042] What is a Microsoft 365 Copilot plugin?: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugins-overview
 - [S-166] Secure & Governed Data Foundation for Microsoft Copilot - Foundational Deployment Guidance: https://learn.microsoft.com/en-us/copilot/plan/secure-govern-copilot-foundational-deployment-guidance
-- [S-145] Copilot Cowork overview: https://learn.microsoft.com/en-us/copilot/cowork/
+- [S-021] Copilot Cowork overview: https://learn.microsoft.com/en-us/copilot/cowork/
 - [S-007] Use plugins with Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugins
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates

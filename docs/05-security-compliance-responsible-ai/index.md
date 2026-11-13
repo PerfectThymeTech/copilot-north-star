@@ -20,19 +20,19 @@ This section sets the security, compliance, and responsible AI baseline for secu
 
 ### Identity and access
 
-Microsoft Entra Conditional Access is the policy engine for access decisions [S-108]. Microsoft recommends applying Zero Trust across seven layers before introducing Copilot, including identity, devices, and user permissions to data [S-107]. Apply least privilege and restrict user consent to verified publishers [S-109]. Cowork browser tasks run on the user's device and inherit your Conditional Access, DLP, and browsing policies [S-006]. Automated tasks run with the creating user's permissions; by default Cowork asks for approval before sending, posting, or changing shared systems, but users can pre-authorize actions, which widens blast radius [S-006].
+Microsoft Entra Conditional Access is the policy engine for access decisions [S-108]. Microsoft recommends applying Zero Trust across seven layers before introducing Copilot, including identity, devices, and user permissions to data [S-107]. Apply least privilege and restrict user consent to verified publishers [S-109]. Cowork browser tasks run on the user's device and inherit your Conditional Access, DLP, and browsing policies [S-006]. Automated tasks run with the creating user's permissions; by default Cowork asks for approval before sending, posting, or changing shared systems, but users can pre-authorize actions, which widens blast radius.
 
 ### Data classification, protection, and oversharing
 
-Copilot honors sensitivity labels and encryption: for encrypted content the user needs both VIEW and EXTRACT rights [S-102]. Purview DLP can stop Copilot, Copilot Chat, and Cowork from processing prompts with sensitive information types, from using labeled files and emails, and from using web search for sensitive prompts [S-101]. Oversharing is the main risk: Purview Data Security Posture Management runs a default weekly data risk assessment on the top 100 SharePoint sites and supports custom assessments [S-106]. Remediate before broad rollout.
+Copilot honors sensitivity labels and encryption: for encrypted content the user needs both VIEW and EXTRACT rights [S-041]. Purview DLP can stop Copilot, Copilot Chat, and Cowork from processing prompts with sensitive information types, from using labeled files and emails, and from using web search for sensitive prompts [S-101]. Oversharing is the main risk: Purview Data Security Posture Management runs a default weekly data risk assessment on the top 100 SharePoint sites and supports custom assessments [S-106]. Remediate before broad rollout.
 
 ### Audit and retention
 
-Copilot and Cowork interactions are audited automatically under Audit (Standard) [S-103]. Cowork audit events include conversations, skill or plugin changes, scheduled prompts, browser tasks, and uploads [S-100]. Retention policies use the **Microsoft Copilot experiences** location [S-100][S-104]. eDiscovery covers Cowork transcripts, created files, scheduled prompts, and uploaded files [S-100].
+Copilot and Cowork interactions are audited automatically under Audit (Standard) [S-103]. Cowork audit events include conversations, skill or plugin changes, scheduled prompts, browser tasks, and uploads [S-100]. Retention policies use the **Microsoft Copilot experiences** location[S-104]. eDiscovery covers Cowork transcripts, created files, scheduled prompts, and uploaded files.
 
 ### Regulatory and data residency
 
-Cowork follows the Copilot residency model, with an at-rest commitment for prompts and responses when the tenant's default geography is in a listed set of 15 countries or regions; workspace files and custom skills follow SharePoint and OneDrive residency [S-105][S-006]. Cowork processes user files in a temporary, isolated environment inside the service boundary [S-006]. Admins can disable Anthropic models [S-006]. Validate regulatory fit against Product Terms; commercial cloud is assumed.
+Cowork follows the Copilot residency model, with an at-rest commitment for prompts and responses when the tenant's default geography is in a listed set of 15 countries or regions; workspace files and custom skills follow SharePoint and OneDrive residency [S-105][S-006]. Cowork processes user files in a temporary, isolated environment inside the service boundary. Admins can disable Anthropic models. Validate regulatory fit against Product Terms; commercial cloud is assumed.
 
 ### Responsible AI responsibilities
 
@@ -77,7 +77,7 @@ flowchart LR
 
 **Description**: A user passes an identity check or is blocked. The prompt is checked against policy and may be restricted. Allowed prompts are grounded in content the user may access. A label and encryption check withholds content the user is not permitted to use. The response is returned, an audit record is written, and the record feeds retention and investigation.
 
-**Sources**: Facts only: [S-101], [S-102], [S-103], [S-108].
+**Sources**: Facts only: [S-101], [S-041], [S-103], [S-108].
 
 ### D-05-02 – Protection flow with Microsoft products
 
@@ -124,7 +124,7 @@ Cowork and Microsoft Purview, verified 2026-11-13 [S-100]:
 
 - [S-100] Use Microsoft Purview to manage data security & compliance for Microsoft 365 Copilot Cowork: https://learn.microsoft.com/en-us/purview/ai-copilot-cowork
 - [S-101] Microsoft Purview DLP for Microsoft 365 Copilot and Cowork: https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about
-- [S-102] Data protection and auditing for Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/plan/architecture-data-protection-auditing
+- [S-041] Data protection and auditing for Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/plan/architecture-data-protection-auditing
 - [S-103] Audit logs for Copilot and AI applications: https://learn.microsoft.com/en-us/purview/audit-copilot
 - [S-104] Learn about retention for Copilot and AI apps: https://learn.microsoft.com/en-us/purview/retention-policies-copilot
 - [S-105] Data Residency for Microsoft 365 Copilot and Copilot Chat: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-service-copilot

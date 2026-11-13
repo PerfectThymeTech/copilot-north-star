@@ -10,77 +10,73 @@ last-reviewed: 2026-11-13
 
 ## Summary
 
-Organizations extend Microsoft 365 Copilot and Copilot Cowork with skills, plugins, connectors, and agents. This section gives a decision path for choosing the smallest extension type that meets a need, from built-in capability through skill, plugin, no-code, declarative, and custom-engine agent. It defines one lifecycle from intake to retirement with evidence per stage, three certification tiers, catalog and reuse practices, and recertification triggers. Host support and packaging differ by Microsoft experience, so nothing is assumed to be portable. Preview and evolving items are labeled in the limitations block.
+Organizations extend Microsoft 365 Copilot and Copilot Cowork with skills, plugins, connectors, and agents. This section gives a decision path for choosing the smallest extension type, one evidence-gated lifecycle, three certification tiers, reuse practices, and recertification triggers.
 
 ## Purpose and audience
 
-This section helps platform owners, makers and developers, reviewers, and architects classify an extension request and take it through a repeatable path (FR-010). Copilot Studio is out of scope for this North Star and is not used as a design basis. Approval roles and the council are described in [Governance](../04-governance-operating-model/index.md); risk, data, and responsible AI controls in [Security](../05-security-compliance-responsible-ai/index.md); licensing and credit cost in [Licensing and cost](../03-licensing-and-cost/index.md).
+This section helps platform owners, makers, reviewers, and architects classify an extension request and take it through a repeatable path. Copilot Studio is out of scope. Approval roles: [Governance](../04-governance-operating-model/index.md); risk controls: [Security](../05-security-compliance-responsible-ai/index.md); credit cost: [Licensing and cost](../03-licensing-and-cost/index.md).
 
 ## Key considerations
 
 ### Extension types and how to choose
 
-| Type | Choose it when | Host and portability notes |
-|---|---|---|
-| Built-in capability | Copilot or Cowork already meets the need, including Cowork built-in skills [S-125] | Nothing to build |
-| Skill (`SKILL.md` directory) | Repeatable instructions for one job [S-121] | Support and limits vary by host; agent-attached skills are not reusable across agents [S-132]; Cowork skills ship in plugins [S-125] |
-| Plugin and connector | A job needs external data or tools, or one distributable bundle. A Cowork plugin holds skills, connectors, or both [S-007]; other Microsoft 365 Copilot plugins can also include declarative agents and MCP integration [S-120] | A Cowork connector is a remote MCP server; Copilot connectors are synced or federated [S-124]. The MCP server runs outside the package [S-123] |
-| No-code agent | A maker needs a personal or team assistant from instructions and knowledge; it is a declarative agent built in Agent Builder [S-131] | No external-service actions; not usable in Teams group or 1:1 chats [S-131] |
-| Declarative agent | A dedicated conversational experience on Copilot's orchestrator and models [S-130] | Inherits Microsoft 365 compliance; user-initiated only [S-129] |
-| Custom-engine agent | Own orchestration or models, proactive messaging, or use outside Microsoft 365 [S-129] | Extra hosting cost; you own compliance evidence [S-129] |
+Choose the first type that fits (D-06-01) and add nothing only because a tool supports it [S-122]:
 
-Decision rule: prefer the first row that fits (D-06-01). Do not add a component only because a tool supports it [S-122]. Cowork is an agentic system, distinct from an agent [S-006].
+- **Built-in capability**: Copilot or Cowork already meets the need, including built-in skills [S-125].
+- **Skill** (`SKILL.md`): repeatable instructions for one job [S-121]. Support varies by host; agent-attached skills are not reusable [S-132]; Cowork skills ship in plugins [S-125].
+- **Plugin and connector**: external data or tools, or a distributable bundle. Cowork plugins hold skills, connectors, or both [S-007]; others can add agents and MCP [S-042]. Cowork connectors are remote MCP servers; Copilot connectors are synced or federated [S-124]. The MCP server runs outside the package [S-123].
+- **No-code agent**: a maker-built assistant in Agent Builder; no external-service actions, not usable in Teams chats [S-131].
+- **Declarative agent**: a dedicated experience on Copilot's orchestrator and models; inherits Microsoft 365 compliance, user-initiated only [S-130][S-025].
+- **Custom-engine agent**: own orchestration or models, proactive messaging, or use outside Microsoft 365; you host it and own compliance evidence [S-025].
+
+Cowork is an agentic system, not an agent [S-006].
 
 ### Lifecycle and required evidence
 
-| Stage | Required evidence |
-|---|---|
-| Intake | Problem, users, outcome, owner, constraints [S-136] |
-| Triage | Type decision and reuse search result |
-| Design | Data flows, permissions, confirmed actions, dependencies, hosts [S-122] |
-| Build | Approved template, version, no embedded secrets [S-125] |
-| Evaluate | Functional, authorization, adversarial, and cost tests ([Continuous evaluation](../11-continuous-evaluation/index.md)) |
-| Certify | Tier and reviewer sign-off |
-| Deploy | Audience, version, consent steps, support owner [S-127] |
-| Operate | Usage, quality, incident, and credit reviews |
-| Recertify or retire | Trigger record, or retirement plan that removes access and keeps shared resources [S-128] |
+- **Intake**: problem, users, outcome, owner [S-136].
+- **Triage**: type and reuse search.
+- **Design**: data flows, permissions, confirmed actions, dependencies, hosts [S-122].
+- **Build**: approved template, version, no embedded secrets [S-125].
+- **Evaluate**: functional, authorization, adversarial, and cost tests ([Continuous evaluation](../11-continuous-evaluation/index.md)).
+- **Certify**: tier and reviewer sign-off.
+- **Deploy**: audience, version, consent steps, support owner [S-127].
+- **Operate**: usage, quality, incident, credit reviews.
+- **Recertify or retire**: trigger record, or a retirement plan that removes access [S-128].
 
 ### Certification tiers
 
-These tiers are a North Star design, not a Microsoft-defined classification.
+North Star design, not a Microsoft classification:
 
-| Tier | Typical scope | Minimum evidence |
-|---|---|---|
-| Personal | One user or direct sharing with named people | Owner, no secrets, no sensitive actions without confirmation |
-| Departmental | One team or group | Plus test results, named support contact, reviewer sign-off |
-| Enterprise or high-impact | Organization-wide, regulated data, or consequential actions | Plus security and responsible AI review, cost estimate, recertification date, council approval |
+- **Personal** (one user or named people): owner, no secrets, confirmation for sensitive actions.
+- **Departmental** (one team): plus tests, support contact, reviewer sign-off.
+- **Enterprise or high-impact** (organization-wide, regulated data, consequential actions): plus security and responsible AI review, cost estimate, recertification date, council approval.
 
-In Cowork, organization-wide publication of a user-uploaded plugin needs administrator approval, but sharing with specific people does not [S-126].
+In Cowork, organization-wide publication of a user-uploaded plugin needs administrator approval; sharing with specific people does not [S-126].
 
 ### Reuse and catalog practices
 
-Search for an approved asset before building, then choose reuse as-is, reuse with configuration, extend, or build new [S-122]. Catalog entries record owner, version, supported hosts, dependencies, tier, and support contact [S-121]. Microsoft Agent 365 provides separate inventories: a Tools registry for plugin packages, skills, MCP servers, and connectors, and an Agent registry for agents [S-127, S-134]. Administrators set plugin availability by publisher category, user, or group [S-135]. A control on a plugin does not govern every dependency; check agent, connector, and MCP server controls separately [S-127].
+Search for an approved asset first, then reuse, configure, extend, or build new [S-122]. Catalog owner, version, hosts, dependencies, tier, and support contact [S-121]. Microsoft Agent 365 provides a Tools registry (plugins, skills, MCP servers, connectors) and an Agent registry [S-127, S-024]. Plugin availability is set by publisher category, user, or group [S-084]; check agent, connector, and MCP server controls separately [S-127].
 
 ### Recertification triggers
 
-Recertify when any of these change: owner, model, data sources, permissions, connector or MCP server, policy, or business process.
+Recertify when owner, model, data sources, permissions, connector, MCP server, policy, or business process changes.
 
 ### Worked classification examples
 
-1. **Standard weekly status format for one team.** Repeatable instructions, no external data: a skill (personal or departmental tier). Lifecycle: abbreviated intake, triage, build, evaluate, certify; no separate hosting [S-133].
-2. **Cowork tasks that must read and update a line-of-business system.** A plugin with skills plus a remote MCP connector (enterprise tier). Full lifecycle; tools declare MCP annotations; the MCP server owner remains responsible for its runtime [S-123, S-125].
-3. **Loan approval with fixed decision rules, own models, and proactive triggers.** A custom-engine agent (enterprise or high-impact tier). Full lifecycle with hosting, compliance, and cost evidence [S-129].
+1. **Weekly status format for one team.** Repeatable instructions, no external data: a skill (personal or departmental tier) [S-133].
+2. **Cowork tasks updating a line-of-business system.** A plugin with skills plus a remote MCP connector (enterprise tier); the MCP server owner owns its runtime [S-123, S-125].
+3. **Loan approval with fixed rules, own models, and proactive triggers.** A custom-engine agent (high-impact tier) [S-025].
 
 Deferred: Worked examples per persona and industry (deepen in [Integration and workflows](../08-integration-workflows/index.md)).
 
 ## Recommendations
 
-1. Run triage in order: built-in, skill, plugin with connectors, no-code agent, declarative agent, custom-engine agent, and record the choice at intake.
-2. Treat the plugin as the unit of distribution and govern the package, and also check separately for agent, connector, and MCP server controls.
-3. Adopt the three certification tiers and require enterprise-tier evidence for organization-wide or consequential use.
-4. Keep a catalog with owner, version, host, and dependencies, and search it before building; use Agent 365 registries where adopted. Agent 365 requires its own licensing (see [Licensing and cost](../03-licensing-and-cost/index.md)).
-5. Define recertification triggers and review dates per extension, and retire unused extensions.
-6. Test in every target host and pin preview tooling versions; do not assume portability across hosts.
+1. Triage in order: built-in, skill, plugin, no-code, declarative, custom-engine; record the choice at intake.
+2. Treat the plugin as the unit of distribution, and check agent, connector, and MCP server controls separately.
+3. Adopt the three tiers; require enterprise-tier evidence for organization-wide or consequential use.
+4. Keep and search a catalog before building; use Agent 365 registries where adopted ([Licensing and cost](../03-licensing-and-cost/index.md)).
+5. Define recertification triggers and review dates; retire unused extensions.
+6. Test in every target host and pin preview tooling versions.
 
 ## Diagrams
 
@@ -111,7 +107,7 @@ flowchart TD
 
 **Description**: Start with the business need. If a built-in capability meets it, use that. Otherwise, if only repeatable instructions are needed, use a skill. If external data or tools are needed, use a plugin with a connector. If a dedicated conversational experience is not needed, use a skill. If it is needed and requires own orchestration, models, or proactive actions, use a custom-engine agent; otherwise a maker without code builds a no-code agent, and a developer builds a declarative agent.
 
-**Sources**: [S-121], [S-129], [S-130], [S-131]
+**Sources**: [S-121], [S-025], [S-130], [S-131]
 
 ### D-06-02 – Extension lifecycle
 
@@ -148,22 +144,17 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-Approval authority, tier ownership, and the council are in [Governance](../04-governance-operating-model/index.md). Data protection, tool confirmation, and responsible AI evidence are in [Security](../05-security-compliance-responsible-ai/index.md). Adoption and reuse measures are in [Measurement](../09-measurement-kpis/index.md).
+Approval authority: [Governance](../04-governance-operating-model/index.md). Data and responsible AI evidence: [Security](../05-security-compliance-responsible-ai/index.md). Reuse measures: [Measurement](../09-measurement-kpis/index.md).
 
 ## Known limitations and status
 
 Verified 2026-11-13.
 
-| Item | Status | Source |
-|---|---|---|
-| wiqd plugin CLI and Work IQ Dev Tools | Preview; commands and output can change | [S-125, S-129] |
-| Microsoft Purview Information Barriers for plugin and skill management and sharing | Not supported; in IB tenants embedded knowledge uploads are blocked and end users cannot add skills to declarative agents they create | [S-125, S-126, S-132] |
-| API key authentication in Cowork connectors | Not yet available; use OAuth, Dynamic Client Registration, or `None` | [S-125] |
-| MCP confirmation for non-Microsoft servers | Annotation-driven confirmation rolling out progressively; unannotated tools are treated as destructive | [S-125] |
-| Custom plugins in Cowork on mobile | Not supported | [S-125] |
-| Tenant-wide switch to disable plugin sharing | None; org-wide publication needs approval | [S-126] |
-| Declarative agents in US government clouds | Varies by cloud; DoD limited to pro-code (caveat only) | [S-130] |
-| Microsoft Agent 365 | Generally available for the Commercial segment | [S-134] |
+- wiqd plugin CLI and Work IQ Dev Tools: **preview**; commands and output can change [S-125, S-025].
+- Purview Information Barriers: **not supported** for plugin and skill management and sharing; in IB tenants, embedded knowledge uploads are blocked and users cannot add skills to declarative agents [S-125, S-126, S-132].
+- Cowork connectors: API key authentication **not yet available** (use OAuth, Dynamic Client Registration, or `None`); non-Microsoft MCP confirmation is **rolling out progressively** and unannotated tools count as destructive; mobile custom plugins are **not supported** [S-125].
+- No tenant-wide switch disables plugin sharing [S-126].
+- Declarative agents in US government clouds: **varies by cloud**; DoD limited to pro-code [S-130].
 
 ## Deferred detail
 
@@ -187,7 +178,7 @@ Verified 2026-11-13.
 - [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
 - [S-006] Manage Copilot Cowork for your organization: https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance
 - [S-007] Use plugins with Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugins
-- [S-120] What is a Microsoft 365 Copilot plugin?: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugins-overview
+- [S-042] What is a Microsoft 365 Copilot plugin?: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugins-overview
 - [S-121] Skills as plugin capabilities: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugin-type-skills
 - [S-122] Choose capabilities for your Microsoft 365 Copilot plugin: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/choose-plugin-components
 - [S-123] MCP servers as plugin capabilities: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugin-type-mcp-servers
@@ -196,11 +187,11 @@ Verified 2026-11-13.
 - [S-126] Manage plugins for Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-manage-plugins
 - [S-127] Make your Microsoft 365 Copilot plugin available and govern access: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/govern-plugins
 - [S-128] Retire your Microsoft 365 Copilot plugin: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/retire-plugin
-- [S-129] Compare declarative and custom engine agents: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview
+- [S-025] Compare declarative and custom engine agents: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview
 - [S-130] Declarative agents for Microsoft 365 Copilot: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-declarative-agent
 - [S-131] Agent Builder overview: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder
 - [S-132] Skills in declarative agents: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/declarative-agent-skills
 - [S-133] Build skills for Microsoft 365 Copilot Chat: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/build-copilot-chat-skills
-- [S-134] Microsoft Agent 365 overview: https://learn.microsoft.com/en-us/microsoft-agent-365/overview
-- [S-135] Manage plugins, skills, and MCP servers in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
+- [S-024] Microsoft Agent 365 overview: https://learn.microsoft.com/en-us/microsoft-agent-365/overview
+- [S-084] Manage plugins, skills, and MCP servers in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
 - [S-136] Plan your plugin: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/planning-guide

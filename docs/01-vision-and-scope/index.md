@@ -10,37 +10,37 @@ last-reviewed: 2026-11-13
 
 ## Summary
 
-The North Star treats Microsoft 365 Copilot and Copilot Cowork as an enterprise platform to be adopted, governed, and evolved, not as a license rollout. It combines everyday AI assistance, delegated multi-step work, reusable extensibility, a shared control plane, and a program that measures value before it scales. Both experiences operate on organizational data and, in Cowork's case, take actions, so trust, cost, and ownership are designed in from the start. Copilot Studio is out of scope. The documentation assumes the Microsoft commercial cloud and flags other clouds as caveats. This page defines the vision, scope, guiding principles, audiences, and where each requested topic is explained.
+The North Star treats Microsoft 365 Copilot and Copilot Cowork as an enterprise platform to be adopted, governed, and evolved, not as a license rollout. It combines everyday AI assistance, delegated multi-step work, reusable extensibility, a shared control plane, and a program that measures value before it scales. Copilot Studio is out of scope. The documentation assumes the Microsoft commercial cloud and flags other clouds as caveats. This page defines the vision, scope, principles, audiences, and where each topic is explained.
 
 ## Purpose and audience
 
-This page is the entry point to the design intent. It tells enterprise architects, program leads, platform owners, business owners, and the AI council what the North Star covers, what it excludes, and which section owns each topic. It does not repeat detail that lives in other sections.
+This page is the entry point to the design intent. It tells enterprise architects, program leads, platform owners, business owners, and the AI council what the North Star covers, what it excludes, and which section owns each topic.
 
 ## Key considerations
 
 ### Vision
 
-Adopt Copilot and Cowork as one platform with shared foundations. Users gain assisted work in Microsoft 365 apps and chat [S-020] and delegated task execution through Cowork, which carries out multi-step work across Microsoft 365 apps and asks for approval before important actions [S-021]. Cowork is an agentic system, distinct from an agent [S-006]. Five pillars guide the design: experiences, extensibility, trust (security and governance), measured value, and evidence-gated evolution (diagram D-01-01).
+Adopt Copilot and Cowork as one platform with shared foundations. Users gain assisted work in Microsoft 365 apps and chat [S-020] and delegated multi-step work through Cowork, which asks for approval before important actions [S-021]. Cowork is an agentic system, distinct from an agent [S-006]. Five pillars guide the design: experiences, extensibility, trust, measured value, and evidence-gated evolution (D-01-01).
 
 ### Scope
 
-- **In scope**: Microsoft 365 Copilot (including Copilot Chat) and Copilot Cowork, plus the capabilities they depend on: extensions (skills, plugins, connectors, no-code, declarative, and custom-engine agents), Microsoft Graph and Work IQ grounding, Microsoft Entra, Microsoft Purview, and Microsoft Agent 365 [S-020, S-022, S-024, S-025].
-- **Out of scope**: Copilot Studio. It is not used as a design basis anywhere in this documentation.
-- Copilot and Cowork work from organizational data that the signed-in user is permitted to access [S-022]. Copilot Chat (Basic) mainly uses web data and uses organizational content only when the user provides it [S-020].
+- **In scope**: Microsoft 365 Copilot (including Copilot Chat) and Copilot Cowork, plus what they depend on: extensions (skills, plugins, connectors, declarative and custom-engine agents), Microsoft Graph and Work IQ, Microsoft Entra, Microsoft Purview, and Microsoft Agent 365 [S-020, S-022, S-024, S-025].
+- **Out of scope**: Copilot Studio, which is not a design basis anywhere in this documentation.
+- Copilot and Cowork work from organizational data the signed-in user may access [S-022]. Copilot Chat (Basic) mainly uses web data [S-020].
 
 ### Guiding principles
 
 The repository constitution sets five principles that every section follows:
 
-1. **Enterprise architecture first, implementation-grounded**: each concept names the Microsoft capability that realizes it.
+1. **Enterprise architecture first**: each concept names the Microsoft capability that realizes it.
 2. **Visual first**: each topic has a generic and a product-specific diagram.
-3. **Layered, consistent views**: component names stay identical from context to operations (see [Target architecture](../02-target-architecture/index.md)).
-4. **Secure, governed, and compliant by design**: Zero Trust, least privilege, and recorded exceptions.
-5. **Scalable, phased, measurable adoption**: entry and exit criteria, owners, and metrics for every stage.
+3. **Layered, consistent views**: component names stay identical (see [Target architecture](../02-target-architecture/index.md)).
+4. **Secure, governed, and compliant by design**: Zero Trust, least privilege, recorded exceptions.
+5. **Scalable, phased, measurable adoption**: entry and exit criteria, owners, and metrics per stage.
 
 ### Audiences and roles
 
-Roles are the canonical names in the [glossary](../12-appendix/glossary.md).
+Roles use the canonical names in the [glossary](../12-appendix/glossary.md).
 
 | Role | Starts with |
 |---|---|
@@ -56,7 +56,7 @@ Roles are the canonical names in the [glossary](../12-appendix/glossary.md).
 
 ### Cloud assumption
 
-The documentation assumes the Microsoft commercial cloud. Microsoft states that Copilot is available in the U.S. government clouds (GCC, GCC High, and DoD), but feature availability can differ and release timing typically lags commercial [S-023]. Cowork availability in those clouds and in other sovereign clouds is not verified here; treat it as a caveat and check the Microsoft service descriptions before planning.
+The documentation assumes the Microsoft commercial cloud. Copilot is available in the U.S. government clouds (GCC, GCC High, and DoD), but features can differ and release timing typically lags commercial [S-023]. Cowork availability in those and other sovereign clouds is not verified here; check the Microsoft service descriptions before planning.
 
 ### Map of requested topics
 
@@ -71,10 +71,10 @@ The documentation assumes the Microsoft commercial cloud. Microsoft states that 
 
 ## Recommendations
 
-1. Adopt this scope statement and the five pillars as the shared frame for every Copilot and Cowork decision, and cite this page when scope is disputed.
-2. Plan Copilot and Cowork as one platform with shared extensibility, data, control, and observability foundations, rather than two separate rollouts. Cowork is billed and enabled through different controls than Microsoft 365 Copilot, so see [Licensing and cost](../03-licensing-and-cost/index.md).
+1. Adopt this scope statement and the five pillars as the shared frame for every Copilot and Cowork decision.
+2. Plan Copilot and Cowork as one platform with shared extensibility, data, control, and observability foundations. Cowork is billed and enabled differently from Microsoft 365 Copilot; see [Licensing and cost](../03-licensing-and-cost/index.md).
 3. Keep Copilot Studio out of the design basis, and route any request that depends on it to the AI council as an exception.
-4. Give each topic exactly one home section and link to it, so detail stays consistent as later specs deepen the content.
+4. Give each topic exactly one home section and link to it.
 5. Advance only on evidence: let [Roadmap](../10-roadmap-maturity/index.md) gate progression on measured security, value, reliability, cost, and ownership criteria.
 
 ## Diagrams
@@ -129,10 +129,10 @@ flowchart TB
 
 ## Known limitations and status
 
-- Cowork for work or school accounts is generally available; Cowork for personal accounts is in preview (verified 2026-11-13) [S-021]. The Cowork App skill is a Frontier preview feature (verified 2026-11-13) [S-021]. This North Star addresses work or school accounts.
-- Microsoft Agent 365 is generally available for the Commercial segment on a per-user basis; Microsoft recommends Microsoft E5 as a prerequisite (verified 2026-11-13) [S-024].
-- Microsoft Learn now names the app "Microsoft Copilot" and the chat experience "Microsoft Copilot Chat" [S-020]. This documentation keeps the glossary names until the glossary is revised.
-- Government and other sovereign clouds: availability of Cowork is not verified (2026-11-13); see the caveat above [S-023].
+- Cowork for work or school accounts is generally available; Cowork for personal accounts is in preview, and the Cowork App skill is a Frontier preview feature (verified 2026-11-13) [S-021]. This North Star addresses work or school accounts.
+- Microsoft Agent 365 is generally available for the Commercial segment, per user; Microsoft recommends Microsoft E5 (verified 2026-11-13) [S-024].
+- Microsoft Learn now names the app "Microsoft Copilot" and the chat "Microsoft Copilot Chat" [S-020]; this documentation keeps the glossary names.
+- Government and other sovereign clouds: Cowork availability is not verified (2026-11-13) [S-023].
 
 ## Deferred detail
 

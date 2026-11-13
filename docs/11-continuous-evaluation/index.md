@@ -10,11 +10,11 @@ last-reviewed: 2026-11-13
 
 ## Summary
 
-Microsoft 365 Copilot and Copilot Cowork change monthly, so the North Star needs a repeatable way to handle new features. The process has five steps: monitor Microsoft release information, assess each feature against fixed criteria, pilot with a named audience, then adopt, defer, or decline, and record the decision. The program lead runs the cadence, the platform owner and the security and compliance reviewer assess, and the AI council decides high-risk cases. Microsoft's Frontier, Standard release, and Deferred release audiences provide the pilot and rollout rings where they apply. Every decision is recorded with its rationale so it can be revisited.
+Microsoft 365 Copilot and Copilot Cowork change monthly, so new features need a repeatable process: monitor Microsoft release information, assess against fixed criteria, pilot with a named audience, then adopt, defer, or decline, and record the decision. The program lead runs the cadence, the platform owner and the security and compliance reviewer assess, and the AI council decides high-risk cases. Frontier, Standard release, and Deferred release audiences provide the pilot and rollout rings where they apply.
 
 ## Purpose and audience
 
-This section lets a program lead process a new feature from announcement to decision without further guidance. Platform owners and security and compliance reviewers use the criteria to assess features, enterprise architects use it to judge architectural impact, and the AI council uses it to decide escalations.
+This section lets a program lead take a new feature from announcement to decision. Platform owners, security and compliance reviewers, and enterprise architects assess features; the AI council decides escalations.
 
 ## Key considerations
 
@@ -22,46 +22,46 @@ This section lets a program lead process a new feature from announcement to deci
 
 | Step | What happens | Owner | Output |
 |---|---|---|---|
-| Monitor | Review Message center, Copilot release notes, and the Cowork what's new page weekly; log relevant items | platform owner | Intake log entry |
-| Assess | Score the feature against the decision criteria; classify risk as low, medium, or high | platform owner, security and compliance reviewer, enterprise architect | Evaluation record |
-| Pilot | Enable for a named audience for a fixed period with success criteria and a rollback step | program lead, adoption champion | Pilot result against criteria |
-| Decide | Adopt, extend the pilot, defer with a revisit date, or decline | program lead (low and medium risk), AI council (high risk or policy exception) | Decision record with rationale |
-| Review | Revalidate sources and open decisions on cadence using the [revalidation checklist](../12-appendix/revalidation-checklist.md) | program lead | Updated intake log and register |
+| Monitor | Review Message center, Copilot release notes, and Cowork what's new weekly; log relevant items | platform owner | Intake log entry |
+| Assess | Score against the criteria; classify risk low, medium, or high | platform owner, security and compliance reviewer, enterprise architect | Evaluation record |
+| Pilot | Enable for a named audience, fixed period, success criteria, rollback | program lead, adoption champion | Pilot result |
+| Decide | Adopt, extend the pilot, defer with a revisit date, or decline | program lead (low and medium risk), AI council (high risk or policy exception) | Decision record |
+| Review | Revalidate sources and open decisions with the [revalidation checklist](../12-appendix/revalidation-checklist.md) | program lead | Updated intake log |
 
-A feature that is generally available, does not change data access, actions, cost, or policy, and has no new provider can skip the pilot. The platform owner records it and informs the program lead.
+A generally available feature that does not change data access, actions, cost, or policy, and has no new provider, can skip the pilot.
 
 ### Sources to monitor
 
-Message center, reached from Health in the Microsoft 365 admin center, announces changes, gives a High, Medium, or Low relevance recommendation, and shows a release status of Scheduled, Rolling out, or Launched for limited feature announcements. Major updates that need action are announced at least 30 days ahead [S-222]. The release notes list features that reach general availability and note that features roll out gradually within a tenant [S-220]. The what's new page for Cowork lists monthly features and marks Frontier items [S-221].
+Message center (Microsoft 365 admin center > Health) announces changes; major updates that need action are announced at least 30 days ahead [S-222]. The release notes list features reaching general availability, which roll out gradually within a tenant [S-220]. The Cowork what's new page marks Frontier items [S-221].
 
 ### Pilot and rollout rings
 
-Frontier is the opt-in preview audience; Standard release is the default; Deferred release follows about 30 days after Standard begins [S-223]. Admins set Frontier access under Copilot > Settings as No access (default), All users, or specific users and groups [S-223]. These release options apply to listed services such as Teams, SharePoint, and the Microsoft 365 admin center, while Microsoft 365 Apps use update channels [S-224]. Targeted release is announced for retirement in January 2027 and a unified release preferences experience is announced for November 2026 [S-223].
+Frontier is the opt-in preview audience; Standard release is the default; Deferred release follows about 30 days after Standard begins [S-223]. Admins set Frontier access under Copilot > Settings (No access by default, All users, or specific groups). Options apply to listed services such as Teams and SharePoint; Microsoft 365 Apps use update channels [S-224].
 
 ### Decision criteria
 
 | Criterion | Question |
 |---|---|
-| Value | Does it serve a prioritized use case, with a KPI from [Measurement](../09-measurement-kpis/index.md) that can show benefit? |
+| Value | Does it serve a prioritized use case with a [KPI](../09-measurement-kpis/index.md)? |
 | Risk and data | Does it change data access, actions, providers, or models? New providers or models need a data-handling review [S-221]. |
-| Control coverage | Are audit, labeling, and DLP supported for it? Check the Purview support matrix [S-185]. |
-| Cost | Does it change Copilot Credit consumption or the spending policy scope? |
-| Support | Are owners, support paths, and training ready? |
-| Availability | Is it GA, preview, or limited, and does it apply to the organization's cloud and region? |
-| Reversibility | Can it be switched off or removed, and who does it? |
+| Control coverage | Are audit, labeling, and DLP supported [S-100]? |
+| Cost | Does it change Copilot Credit use or spending policy scope? |
+| Support | Are owners, support, and training ready? |
+| Availability | Is it GA, preview, or limited, in our cloud and region? |
+| Reversibility | Can it be switched off, and by whom? |
 | Stage fit | Is it allowed at the current [maturity stage](../10-roadmap-maturity/index.md)? |
 
 ### Worked example
 
-A new model appears in the Cowork model selector [S-221]. The platform owner logs it, the security and compliance reviewer checks provider data handling, and the platform owner confirms that admins can disable specific models under Copilot > Settings [S-006]. A pilot group uses it for two weeks against a quality KPI. If criteria are met the program lead records an adopt decision and updates communications; otherwise the model is disabled and the decision is recorded as decline or defer.
+A new model appears in the Cowork model selector [S-221]. The platform owner logs it, the security and compliance reviewer checks provider data handling, and admins can disable specific models under Copilot > Settings [S-006]. A pilot group tests it for two weeks; the program lead records adopt, or the model is disabled and the decision is decline or defer.
 
 ## Recommendations
 
-1. Run the monitor step weekly and assign a named owner, so announcements are not missed between reviews.
-2. Use the same decision criteria and evaluation record for every feature, and keep the record as the audit trail.
-3. Pilot every feature that changes data access, actions, providers, or cost, using Frontier or the Standard release audience for a named group. *Frontier features are preview and subject to change, so keep them out of production use [S-223].*
-4. Review spending policies when new services are announced: with Auto-apply new services on, newly supported services are added to a policy automatically, so turn it off for controlled populations [S-200].
-5. Escalate high-risk features and policy exceptions to the AI council, and revalidate open decisions before each design authority.
+1. Run the monitor step weekly with a named owner.
+2. Use the same criteria and evaluation record for every feature as the audit trail.
+3. Pilot every feature that changes data access, actions, providers, or cost, using Frontier or the Standard release audience. *Frontier features are preview and subject to change, so keep them out of production use [S-223].*
+4. Review spending policies when new services are announced: with Auto-apply new services on, they are added automatically, so turn it off for controlled populations [S-063].
+5. Escalate high-risk features and policy exceptions to the AI council; revalidate open decisions before each design authority.
 
 ## Diagrams
 
@@ -109,14 +109,14 @@ flowchart TD
 
 ## Security, governance, and measurement implications
 
-Security and compliance review of features uses the controls in [Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md). Decision rights and exception handling are in [Governance](../04-governance-operating-model/index.md), and benefit is measured with the KPIs in [Measurement and KPIs](../09-measurement-kpis/index.md). Declined or deferred features are recorded, and any exception to a policy gets an owner, rationale, and expiry using the [exception template](../12-appendix/exception-template.md).
+Security review uses the controls in [Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md). Decision rights and exceptions are in [Governance](../04-governance-operating-model/index.md); benefit is measured with [Measurement and KPIs](../09-measurement-kpis/index.md). Policy exceptions need an owner, rationale, and expiry ([exception template](../12-appendix/exception-template.md)).
 
 ## Known limitations and status
 
 - Frontier features: preview, subject to change; verified 2026-11-13 [S-223].
-- Targeted release retirement (January 2027) and the unified release preferences experience (November 2026) are announced changes; verify the new admin navigation when it appears (2026-11-13) [S-223].
-- Release options for Standard and Deferred release apply only to the services listed in [S-224]; Microsoft 365 Apps use update channels.
-- Message center release status is available only for limited feature announcements [S-222]. Government and sovereign cloud availability of features is not assessed here.
+- Targeted release retirement (January 2027) and a unified release preferences experience (November 2026) are announced changes; verify the new admin navigation when it appears (2026-11-13) [S-223].
+- Standard and Deferred release options apply only to the services listed in [S-224]; Microsoft 365 Apps use update channels.
+- Message center release status is available only for limited feature announcements [S-222]. Government and sovereign cloud availability is not assessed.
 
 ## Deferred detail
 
@@ -135,8 +135,8 @@ Security and compliance review of features uses the controls in [Security, compl
 ## References
 
 - [S-006] Manage Copilot Cowork for your organization: https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance
-- [S-185] Microsoft Purview for Copilot Cowork: https://learn.microsoft.com/en-us/purview/ai-copilot-cowork
-- [S-200] Managing AI experiences enabled by usage-based billing: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-credits
+- [S-100] Microsoft Purview for Copilot Cowork: https://learn.microsoft.com/en-us/purview/ai-copilot-cowork
+- [S-063] Managing AI experiences enabled by usage-based billing: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-credits
 - [S-220] Release Notes for Microsoft 365 Copilot: https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes
 - [S-221] What's new in Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/whats-new
 - [S-222] Prepare for Microsoft 365 updates with Message center: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center
