@@ -1,0 +1,360 @@
+#!/usr/bin/env pwsh
+<#
+.SYNOPSIS
+  Validates the North Star documentation against the structure contracts in
+  specs/001-north-star-docs-foundation/contracts/.
+.DESCRIPTION
+  Failures make the script exit with code 1. Warnings are reported but do not fail the run.
+  Requires PowerShell 7+. No external dependencies.
+.PARAMETER Root
+  Repository root. Defaults to the parent folder of this script.
+#>
+[CmdletBinding()]
+param(
+  [string]$Root = (Split-Path -Parent $PSScriptRoot)
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+$failures = [System.Collections.Generic.List[string]]::new()
+$warnings = [System.Collections.Generic.List[string]]::new()
+$notes = [System.Collections.Generic.List[string]]::new()
+function Fail([string]$m) { $script:failures.Add($m) }
+function Warn([string]$m) { $script:warnings.Add($m) }
+function Rel([string]$p) { [System.IO.Path]::GetRelativePath($Root, $p).Replace('\', '/') }
+
+$docs = Join-Path $Root 'docs'
+$appendix = Join-Path $docs '12-appendix'
+
+function Read-Text([string]$p) { if (Test-Path $p) { Get-Content -Raw -LiteralPath $p } else { $null } }
+
+# ---------- Markdown table helper ----------
+function Get-TableRows([string]$text, [string]$afterHeading) {
+  if (-not $text) { return @() }
+  $lines = $text -split "`r?`n"
+  $start = 0
+  if ($afterHeading) {
+    $start = [array]::IndexOf($lines, ($lines | Where-Object { $_ -match "^#{2,3}\s+$([regex]::Escape($afterHeading))\s*$" } | Select-Object -First 1))
+    if ($start -lt 0) { return @() }
+  }
+  $rows = @()
+  $inTable = $false
+  for ($i = $start; $i -lt $lines.Count; $i++) {
+    $l = $lines[$i]
+    if ($l -match '^\|') {
+      $inTable = $true
+      if ($l -match '^\|\s*-{2,}') { continue }
+      $cells = ($l.Trim().Trim('|') -split '\|') | ForEach-Object { $_.Trim() }
+      $rows += , $cells
+    }
+    elseif ($inTable) { break }
+  }
+  if ($rows.Count -gt 1) { $rows = $rows[1..($rows.Count - 1)] } else { $rows = @() }  # drop header
+  return $rows
+}
+
+# ---------- Glossary: roles and components ----------
+$glossaryPath = Join-Path $appendix 'glossary.md'
+$glossary = Read-Text $glossaryPath
+$roles = @(Get-TableRows $glossary 'Canonical roles' | ForEach-Object { $_[0].ToLowerInvariant() })
+$components = @(Get-TableRows $glossary 'Architecture components' | ForEach-Object { $_[0] })
+if (-not $glossary) { Fail 'docs/12-appendix/glossary.md is missing' }
+elseif ($roles.Count -eq 0) { Fail 'glossary.md has no canonical roles table' }
+
+# ---------- Source register ----------
+$sourceIds = @{}
+$registerPath = Join-Path $appendix 'source-register.md'
+$register = Read-Text $registerPath
+$allowedStatus = 'verified', 'preview', 'limited', 'unverified', 'draft-only'
+if (-not $register) { Fail 'docs/12-appendix/source-register.md is missing' }
+else {
+  foreach ($r in (Get-TableRows $register $null)) {
+    if ($r.Count -lt 7) { Fail "source-register.md: row has fewer than 7 columns: $($r[0])"; continue }
+    $id = $r[0]
+    if ($id -notmatch '^S-\d{3,}$') { Fail "source-register.md: invalid id '$id'"; continue }
+    if ($sourceIds.ContainsKey($id)) { Fail "source-register.md: duplicate id $id" }
+    $sourceIds[$id] = $r[4]
+    if ($r[3] -notmatch '^\d{4}-\d{2}-\d{2}$') { Fail "source-register.md: $id has an invalid Retrieved date '$($r[3])'" }
+    if ($r[4] -notin $allowedStatus) { Fail "source-register.md: $id has an invalid status '$($r[4])'" }
+  }
+}
+
+# ---------- Collect markdown pages ----------
+$mdFiles = Get-ChildItem -Path $docs -Recurse -Filter *.md -File |
+Where-Object { $_.FullName -notmatch '[\\/](assets|reference)[\\/]' }
+
+# ---------- Front matter parser ----------
+function Get-FrontMatter([string]$text) {
+  $m = [regex]::Match($text, '^---\r?\n(.*?)\r?\n---\r?\n', 'Singleline')
+  if (-not $m.Success) { return $null }
+  $h = @{}
+  foreach ($line in ($m.Groups[1].Value -split "`r?`n")) {
+    if ($line -match '^([A-Za-z-]+):\s*(.*?)\s*(#.*)?$') { $h[$Matches[1]] = $Matches[2] }
+  }
+  return $h
+}
+
+$requiredHeadings = @(
+  'Summary', 'Purpose and audience', 'Key considerations', 'Recommendations', 'Diagrams',
+  'Security, governance, and measurement implications', 'Known limitations and status',
+  'Deferred detail', 'Related sections', 'References')
+
+$diagramDefs = @{}     # id -> file
+$headingSeen = @{}     # duplicate ### heading detection
+
+# ---------- Section pages 01-11 ----------
+foreach ($sec in (Get-ChildItem -Path $docs -Directory | Where-Object { $_.Name -match '^(0[1-9]|1[01])-' } | Sort-Object Name)) {
+  $page = Join-Path $sec.FullName 'index.md'
+  $rel = Rel $page
+  $text = Read-Text $page
+  if (-not $text) { Fail "$rel is missing"; continue }
+
+  # front matter
+  $fm = Get-FrontMatter $text
+  if (-not $fm) { Fail "$rel has no front matter" }
+  else {
+    foreach ($k in 'title', 'section', 'status', 'audience', 'last-reviewed') {
+      if (-not $fm.ContainsKey($k) -or [string]::IsNullOrWhiteSpace($fm[$k])) { Fail "$rel front matter is missing '$k'" }
+    }
+    if ($fm.ContainsKey('section') -and $fm['section'] -ne $sec.Name) { Fail "$rel front matter section '$($fm['section'])' must equal folder '$($sec.Name)'" }
+    if ($fm.ContainsKey('status') -and $fm['status'] -notin 'foundation', 'deferred') { Fail "$rel status must be foundation or deferred" }
+    if ($fm.ContainsKey('last-reviewed') -and $fm['last-reviewed'] -notmatch '^\d{4}-\d{2}-\d{2}$') { Fail "$rel last-reviewed must be YYYY-MM-DD" }
+    if ($fm.ContainsKey('audience')) {
+      $aud = $fm['audience'].Trim('[', ']') -split ',' | ForEach-Object { $_.Trim().ToLowerInvariant() } | Where-Object { $_ }
+      foreach ($a in $aud) { if ($a -notin $roles) { Fail "$rel audience '$a' is not in the glossary role list" } }
+    }
+  }
+
+  $body = $text -replace '^---\r?\n.*?\r?\n---\r?\n', ''
+  $lines = $body -split "`r?`n"
+
+  # h1
+  if (($lines | Where-Object { $_ -match '^# \S' } | Measure-Object).Count -lt 1) { Fail "$rel has no level-1 heading" }
+
+  # required headings in order
+  $h2 = @($lines | Where-Object { $_ -match '^## ' } | ForEach-Object { $_.Substring(3).Trim() })
+  $pos = -1
+  foreach ($req in $requiredHeadings) {
+    $idx = [array]::IndexOf($h2, $req)
+    if ($idx -lt 0) { Fail "$rel is missing heading '## $req'" }
+    elseif ($idx -lt $pos) { Fail "$rel heading '## $req' is out of order" }
+    else { $pos = $idx }
+  }
+
+  # sections by heading
+  function Get-Block([string[]]$ls, [string]$name) {
+    $start = [array]::IndexOf($ls, "## $name")
+    if ($start -lt 0) { return '' }
+    $end = $ls.Count
+    for ($i = $start + 1; $i -lt $ls.Count; $i++) { if ($ls[$i] -match '^## ') { $end = $i; break } }
+    return ($ls[($start + 1)..($end - 1)] -join "`n")
+  }
+
+  $summary = Get-Block $lines 'Summary'
+  $summaryWords = ($summary -split '\s+' | Where-Object { $_ }).Count
+  if ($summaryWords -gt 150) { Warn "$rel Summary has $summaryWords words (limit 150)" }
+
+  $deferred = Get-Block $lines 'Deferred detail'
+  $dLines = @($deferred -split "`n" | Where-Object { $_ -match 'Deferred:' })
+  if ($dLines.Count -lt 1) { Fail "$rel needs at least one 'Deferred:' entry" }
+  foreach ($d in $dLines) { if ($d -notmatch '\(deepen in .+\)') { Fail "$rel Deferred entry must name where it would be added: $($d.Trim())" } }
+
+  $related = Get-Block $lines 'Related sections'
+  if ($related -notmatch '\]\((\.\./|\./)[^)]+\)') { Fail "$rel needs at least one relative link in 'Related sections'" }
+
+  $refs = Get-Block $lines 'References'
+  if ($refs -notmatch '\[S-\d+\]') { Fail "$rel References must cite source ids like [S-nnn]" }
+
+  # length warning (excluding diagrams and references)
+  $core = ($lines -join "`n")
+  $core = $core -replace '(?s)## Diagrams.*?(?=\n## )', ''
+  $core = $core -replace '(?s)## References.*$', ''
+  $words = ($core -split '\s+' | Where-Object { $_ }).Count
+  if ($words -lt 300 -or $words -gt 1400) { Warn "$rel is $words words outside diagrams and references (target about 400-900)" }
+
+  # diagrams
+  $diagBlock = Get-Block $lines 'Diagrams'
+  $dMatches = [regex]::Matches($diagBlock, '(?m)^### (D-\d{2}-\d{2}) – (.+)$')
+  $tiers = @()
+  for ($i = 0; $i -lt $dMatches.Count; $i++) {
+    $m = $dMatches[$i]
+    $id = $m.Groups[1].Value
+    $start = $m.Index
+    $end = if ($i + 1 -lt $dMatches.Count) { $dMatches[$i + 1].Index } else { $diagBlock.Length }
+    $blk = $diagBlock.Substring($start, $end - $start)
+    if ($diagramDefs.ContainsKey($id)) { Fail "$rel diagram id $id is defined more than once ($($diagramDefs[$id]))" }
+    $diagramDefs[$id] = $rel
+    if ($id -notmatch "^D-$($sec.Name.Substring(0,2))-") { Fail "$rel diagram id $id does not match the section number" }
+    $tm = [regex]::Match($blk, '\*\*Tier\*\*:\s*(generic|product-specific)')
+    if (-not $tm.Success) { Fail "$rel $id is missing **Tier** (generic or product-specific)" } else { $tiers += $tm.Groups[1].Value }
+    foreach ($f in 'Legend', 'Caption', 'Description', 'Sources') {
+      if ($blk -notmatch "\*\*$f\*\*:\s*\S") { Fail "$rel $id is missing **$f**" }
+    }
+    if ($tm.Success -and $tm.Groups[1].Value -eq 'generic' -and $blk -notmatch '```mermaid') { Fail "$rel $id is generic but has no mermaid block" }
+    if ($tm.Success -and $tm.Groups[1].Value -eq 'product-specific') {
+      $im = [regex]::Match($blk, '!\[([^\]]+)\]\(([^)]+\.drawio\.svg)\)')
+      if (-not $im.Success) { Fail "$rel $id is product-specific but has no ![alt](….drawio.svg) image with alt text" }
+      else {
+        $svgPath = Join-Path (Split-Path $page) $im.Groups[2].Value
+        if (-not (Test-Path $svgPath)) { Fail "$rel $id references a missing file $($im.Groups[2].Value)" }
+        else {
+          $svg = Get-Content -Raw -LiteralPath $svgPath
+          if ($svg -notmatch 'content="&lt;mxfile') { Fail "$(Rel $svgPath) has no draw.io content metadata" }
+          elseif ($svg -notmatch '&lt;mxGraphModel') { Fail "$(Rel $svgPath) draw.io XML must be stored uncompressed" }
+          if ($svg -match 'assets/icons') { Fail "$(Rel $svgPath) references docs/assets/icons; icons must be embedded" }
+        }
+      }
+    }
+  }
+  if ('generic' -notin $tiers) { Fail "$rel needs a generic diagram" }
+  if ('product-specific' -notin $tiers) { Fail "$rel needs a product-specific diagram" }
+
+  # duplicate ### headings across pages (warning)
+  foreach ($l in $lines) {
+    if ($l -match '^### (?!D-\d)(.+)$') {
+      $k = $Matches[1].Trim().ToLowerInvariant()
+      if ($headingSeen.ContainsKey($k) -and $headingSeen[$k] -ne $rel) { Warn "Duplicate heading '### $($Matches[1].Trim())' in $rel and $($headingSeen[$k])" }
+      else { $headingSeen[$k] = $rel }
+    }
+  }
+}
+
+# ---------- Entry page ----------
+$readme = Read-Text (Join-Path $docs 'README.md')
+if (-not $readme) { Fail 'docs/README.md is missing' }
+else {
+  if ($readme -notmatch '(?m)^# \S') { Fail 'docs/README.md needs a title heading' }
+  $e = [regex]::Matches($readme, '(?m)^### (D-00-\d{2}) – (.+)$')
+  if ($e.Count -lt 1) { Fail 'docs/README.md needs a generic overview diagram with id D-00-nn' }
+  foreach ($m in $e) { $diagramDefs[$m.Groups[1].Value] = 'docs/README.md' }
+  foreach ($s in (Get-ChildItem $docs -Directory | Where-Object { $_.Name -match '^(0[1-9]|1[01])-' })) {
+    if ($readme -notmatch [regex]::Escape($s.Name)) { Fail "docs/README.md does not link to section $($s.Name)" }
+  }
+  if ($readme -notmatch '12-appendix') { Fail 'docs/README.md does not link to the appendix' }
+}
+
+# ---------- Light checks: contributing and appendix pages ----------
+foreach ($p in 'contributing.md', '12-appendix/glossary.md', '12-appendix/decision-log.md', '12-appendix/source-register.md',
+  '12-appendix/diagram-index.md', '12-appendix/traceability.md', '12-appendix/exception-template.md', '12-appendix/revalidation-checklist.md') {
+  $full = Join-Path $docs $p
+  $t = Read-Text $full
+  if (-not $t) { Fail "docs/$p is missing" }
+  elseif ($t -notmatch '(?m)^# \S') { Fail "docs/$p needs a title heading" }
+}
+
+# ---------- Diagram index ----------
+$indexText = Read-Text (Join-Path $appendix 'diagram-index.md')
+$indexIds = @{}
+foreach ($r in (Get-TableRows $indexText $null)) {
+  $id = $r[0]
+  if ($id -notmatch '^D-\d{2}-\d{2}$') { Fail "diagram-index.md: invalid id '$id'"; continue }
+  if ($indexIds.ContainsKey($id)) { Fail "diagram-index.md lists $id more than once" }
+  $indexIds[$id] = $true
+}
+foreach ($id in $diagramDefs.Keys) { if (-not $indexIds.ContainsKey($id)) { Fail "Diagram $id ($($diagramDefs[$id])) is not listed in diagram-index.md" } }
+foreach ($id in $indexIds.Keys) { if (-not $diagramDefs.ContainsKey($id)) { Fail "diagram-index.md lists $id, which is not defined in any page" } }
+
+# ---------- Decision log ----------
+$dl = Read-Text (Join-Path $appendix 'decision-log.md')
+if ($dl) {
+  $dms = [regex]::Matches($dl, '(?m)^## (DR-\d{3}) – .+$')
+  $seen = @{}
+  $n = 0
+  foreach ($m in $dms) {
+    $n++
+    $id = $m.Groups[1].Value
+    if ($seen.ContainsKey($id)) { Fail "decision-log.md duplicate $id" }
+    $seen[$id] = $true
+    if ($id -ne ('DR-{0:000}' -f $n)) { Fail "decision-log.md ids must be sequential; expected DR-$('{0:000}' -f $n), found $id" }
+  }
+  $blocks = [regex]::Split($dl, '(?m)^(?=## DR-)') | Where-Object { $_ -match '^## DR-' }
+  foreach ($b in $blocks) {
+    $id = [regex]::Match($b, '^## (DR-\d{3})').Groups[1].Value
+    foreach ($f in 'Status', 'Date', 'Context', 'Options considered', 'Decision', 'Consequences', 'Affects', 'Sources') {
+      if ($b -notmatch "\*\*$f\*\*:\s*\S") { Fail "decision-log.md $id is missing **$f**" }
+    }
+    if ($b -notmatch '\*\*Status\*\*:\s*(proposed|accepted|superseded)') { Fail "decision-log.md $id has an invalid status" }
+  }
+}
+
+# ---------- Traceability ----------
+$tr = Read-Text (Join-Path $appendix 'traceability.md')
+if ($tr) {
+  $names = @{}
+  foreach ($r in (Get-TableRows $tr $null)) {
+    $c = $r[0]
+    if ($names.ContainsKey($c)) { Fail "traceability.md lists component '$c' more than once" }
+    $names[$c] = $true
+    if ($components.Count -gt 0 -and $c -notin $components) { Fail "traceability.md component '$c' is not in the glossary" }
+    if ($r.Count -lt 5 -or ($r[1..4] | Where-Object { [string]::IsNullOrWhiteSpace($_) })) { Fail "traceability.md row for '$c' has empty columns" }
+  }
+  foreach ($c in $components) { if (-not $names.ContainsKey($c)) { Warn "Glossary component '$c' has no traceability row" } }
+}
+
+# ---------- Exception template ----------
+$ex = Read-Text (Join-Path $appendix 'exception-template.md')
+if ($ex) { foreach ($f in 'Owner', 'Rationale', 'Expires') { if ($ex -notmatch "\*\*$f\*\*") { Fail "exception-template.md is missing the $f field" } } }
+
+# ---------- Links, source ids, content safety (all pages) ----------
+$guid = '\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b'
+$secret = '(?i)(password|passwd|secret|api[_-]?key|token)\s*[:=]\s*["'']?[A-Za-z0-9/+_\-]{12,}|-----BEGIN [A-Z ]*PRIVATE KEY|AKIA[0-9A-Z]{16}|eyJ[A-Za-z0-9_\-]{20,}\.'
+$studio = [System.Collections.Generic.List[string]]::new()
+foreach ($f in $mdFiles) {
+  $rel = Rel $f.FullName
+  $t = Get-Content -Raw -LiteralPath $f.FullName
+  $inFence = $false
+  $ln = 0
+  foreach ($line in ($t -split "`r?`n")) {
+    $ln++
+    if ($line -match '^```') { $inFence = -not $inFence; continue }
+    if ($inFence) { continue }
+    foreach ($m in [regex]::Matches($line, '\]\(([^)\s]+)\)')) {
+      $target = $m.Groups[1].Value
+      if ($target -match '^(https?:|mailto:|#)') { continue }
+      $path = ($target -split '#')[0]
+      if (-not $path) { continue }
+      $resolved = Join-Path (Split-Path $f.FullName) $path
+      if (-not (Test-Path -LiteralPath $resolved)) { Fail "${rel}:$ln broken link '$target'" }
+    }
+    if ($line -match 'Copilot Studio') { $studio.Add("${rel}:$ln") }
+  }
+  foreach ($m in [regex]::Matches($t, '\[(S-\d{3,})\]')) {
+    if (-not $sourceIds.ContainsKey($m.Groups[1].Value)) { Fail "$rel cites unknown source $($m.Groups[1].Value)" }
+  }
+  if ($t -match $guid) { Fail "$rel contains a GUID-like identifier (possible tenant or object id)" }
+  if ($t -match $secret) { Fail "$rel contains a possible secret" }
+}
+foreach ($svg in (Get-ChildItem $docs -Recurse -Filter *.drawio.svg -File | Where-Object { $_.FullName -notmatch '[\\/]assets[\\/]' })) {
+  $t = Get-Content -Raw -LiteralPath $svg.FullName
+  $stripped = $t -replace 'base64,[A-Za-z0-9+/=]+', 'base64,'
+  $stripped = $stripped -replace 'image=data:image/svg\+xml,[A-Za-z0-9+/=]+', 'image=data:'
+  if ($stripped -match $guid) { Fail "$(Rel $svg.FullName) contains a GUID-like identifier" }
+}
+
+# ---------- Git hygiene ----------
+try {
+  Push-Location $Root
+  foreach ($p in 'docs/assets', 'docs/reference') {
+    $tracked = @(git ls-files $p 2>$null)
+    if ($tracked.Count -gt 0) { Fail "Files under $p are tracked by Git (icon sets and reference input must never be committed): $($tracked[0])" }
+  }
+}
+catch { Warn 'Could not run git to check tracked files' }
+finally { Pop-Location }
+
+if ($studio.Count -gt 0) { $notes.Add("Copilot Studio mentions to review manually (scope statements and reference notes only): $($studio.Count)`n  " + (($studio | Select-Object -First 40) -join "`n  ")) }
+
+# ---------- Report ----------
+Write-Host ''
+Write-Host "North Star documentation validation: $($mdFiles.Count) pages, $($diagramDefs.Count) diagrams, $($sourceIds.Count) sources"
+foreach ($n in $notes) { Write-Host "NOTE: $n" -ForegroundColor Cyan }
+foreach ($w in $warnings) { Write-Host "WARN: $w" -ForegroundColor Yellow }
+foreach ($f in $failures) { Write-Host "FAIL: $f" -ForegroundColor Red }
+Write-Host ''
+if ($failures.Count -gt 0) {
+  Write-Host "FAILED: $($failures.Count) failure(s), $($warnings.Count) warning(s)" -ForegroundColor Red
+  exit 1
+}
+Write-Host "PASSED: 0 failures, $($warnings.Count) warning(s)" -ForegroundColor Green
+exit 0

@@ -1,4 +1,5 @@
 docs/reference/*
+docs/assets/icons/*
 .specify/*
 !.specify/memory/
 .specify/memory/*
