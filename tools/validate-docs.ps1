@@ -171,7 +171,7 @@ foreach ($sec in (Get-ChildItem -Path $docs -Directory | Where-Object { $_.Name 
   $core = $core -replace '(?s)## Diagrams.*?(?=\n## )', ''
   $core = $core -replace '(?s)## References.*$', ''
   $words = ($core -split '\s+' | Where-Object { $_ }).Count
-  if ($words -lt 300 -or $words -gt 1400) { Warn "$rel is $words words outside diagrams and references (target about 400-900)" }
+  if ($words -lt 400 -or $words -gt 900) { Warn "$rel is $words words outside diagrams and references (target about 400-900)" }
 
   # diagrams
   $diagBlock = Get-Block $lines 'Diagrams'
@@ -290,6 +290,53 @@ if ($tr) {
     if ($r.Count -lt 5 -or ($r[1..4] | Where-Object { [string]::IsNullOrWhiteSpace($_) })) { Fail "traceability.md row for '$c' has empty columns" }
   }
   foreach ($c in $components) { if (-not $names.ContainsKey($c)) { Warn "Glossary component '$c' has no traceability row" } }
+
+  # section and requirement ids referenced by the traceability view must exist
+  $specText = Read-Text (Join-Path $Root 'specs/001-north-star-docs-foundation/spec.md')
+  $sectionNumbers = @(Get-ChildItem $docs -Directory | Where-Object { $_.Name -match '^\d\d-' } | ForEach-Object { $_.Name.Substring(0, 2) })
+  foreach ($r in (Get-TableRows $tr $null)) {
+    if ($r.Count -lt 5) { continue }
+    foreach ($s in ($r[3] -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })) {
+      if ($s -notin $sectionNumbers) { Fail "traceability.md '$($r[0])' references unknown section '$s'" }
+    }
+    foreach ($q in ($r[4] -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })) {
+      if ($specText -and $specText -notmatch "\*\*$([regex]::Escape($q))\*\*") { Fail "traceability.md '$($r[0])' references unknown requirement '$q'" }
+    }
+  }
+}
+
+# ---------- Decision log Affects references ----------
+if ($dl) {
+  foreach ($m in [regex]::Matches($dl, '(?m)^- \*\*Affects\*\*:\s*(.+)$')) {
+    foreach ($d in [regex]::Matches($m.Groups[1].Value, '\bD-\d\d-\d\d\b')) {
+      if (-not $diagramDefs.ContainsKey($d.Value)) { Fail "decision-log.md Affects references unknown diagram $($d.Value)" }
+    }
+    foreach ($s in [regex]::Matches($m.Groups[1].Value, '\b(\d\d)-[a-z][a-z-]+\b')) {
+      if (-not (Test-Path (Join-Path $docs $s.Value))) { Fail "decision-log.md Affects references unknown section folder $($s.Value)" }
+    }
+  }
+}
+
+# ---------- Every register source is cited (or draft-only / icon set) ----------
+if ($register) {
+  $citedText = (($mdFiles | Where-Object { $_.FullName -ne $registerPath } | ForEach-Object { Get-Content -Raw -LiteralPath $_.FullName }) -join "`n")
+  foreach ($r in (Get-TableRows $register $null)) {
+    if ($r.Count -lt 7) { continue }
+    if ($r[4] -eq 'draft-only' -or $r[5] -match 'icon') { continue }
+    if ($citedText -notmatch "\b$([regex]::Escape($r[0]))\b") { Fail "source-register.md: $($r[0]) is not cited by any page" }
+  }
+}
+
+# ---------- Product-specific diagram labels vs traceability (warning) ----------
+if ($tr -and $components.Count -gt 0) {
+  $traced = @(Get-TableRows $tr $null | ForEach-Object { $_[0] })
+  foreach ($svg in (Get-ChildItem $docs -Recurse -Filter *.drawio.svg -File | Where-Object { $_.FullName -notmatch '[\\/]assets[\\/]' })) {
+    $t = [System.Net.WebUtility]::HtmlDecode((Get-Content -Raw -LiteralPath $svg.FullName))
+    $labels = ([regex]::Matches($t, 'value="([^"]*)"') | ForEach-Object { $_.Groups[1].Value }) -join "`n"
+    foreach ($c in $components) {
+      if ($labels -match [regex]::Escape($c) -and $c -notin $traced) { Warn "$(Rel $svg.FullName) shows component '$c' that has no traceability row" }
+    }
+  }
 }
 
 # ---------- Exception template ----------

@@ -290,3 +290,17 @@ Task: "Create docs/05-security-compliance-responsible-ai/index.md ..."
 - The validator must pass for every completed story before its checkpoint
 - Never commit secrets, tenant identifiers, non-public information, or icon sets
 - Commit after each task or logical group using `type(scope): description`
+
+---
+
+## Phase 11: Convergence
+
+- [X] T065 Trim each section page under `docs/01-vision-and-scope/` through `docs/11-continuous-evaluation/` (`index.md`) to about 900 words outside diagrams and references, starting with 06 (about 1,300), 09, 11, 04, 01, and 10, moving surplus detail into `Deferred:` entries; keep the Summary at 150 words or less per FR-003 and SC-001 (partial)
+- [X] T066 Change the word-count warning in `tools/validate-docs.ps1` to warn outside 400–900 words, matching `specs/001-north-star-docs-foundation/contracts/section-page.md`, and re-run it so any remaining overage is visible per plan: validator (partial)
+- [X] T067 Render all 14 inline Mermaid diagrams (in `docs/README.md` and sections 01–11 `index.md`) with a Mermaid renderer and fix any syntax or layout errors per Constitution II (partial)
+- [X] T068 Review all 11 `.drawio.svg` diagrams under `docs/*/diagrams/` rendered, fix overlapping edge labels and crossing arrows (for example `docs/06-extensibility/diagrams/extension-landscape.drawio.svg` and `docs/04-governance-operating-model/diagrams/control-plane.drawio.svg`) by re-laying out in draw.io, and confirm each is understandable in grayscale per FR-017, T062, and Constitution II (partial)
+- [X] T069 Spot-check five product claims across sections 03–06 against current Microsoft Learn pages and record the result (claim, source id, outcome) in the PR #3 description per SC-004 and T060 (partial)
+- [X] T070 Merge the 16 groups of duplicate source rows in `docs/12-appendix/source-register.md` (same URL under several ids, for example S-020, S-060, and S-161) into one id each and update every `[S-nnn]` citation in `docs/**` and the cross-references in `docs/12-appendix/decision-log.md`, per the source-register contract (partial)
+- [X] T071 Extend `tools/validate-docs.ps1` with the missing contract checks: traceability section and requirement ids exist, decision-log `Affects` ids exist, every source-register row is cited or is `draft-only` or an icon set, and a warning when a diagram component label is absent from `docs/12-appendix/traceability.md`, per contracts/traceability.md, decision-record.md, source-register.md, and diagram.md (partial)
+- [X] T072 Condense the Capability and Realizing product cells in `docs/12-appendix/traceability.md` so each component has one concise capability and one product list with `[S-nnn]`, per contracts/traceability.md (partial)
+- [X] T073 Review and remove DR-010 (diagram helper bug) from `docs/12-appendix/decision-log.md`, since the helper is not part of the repository and the entry is not a product or design decision (unrequested)
