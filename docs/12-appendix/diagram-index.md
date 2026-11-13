@@ -1,0 +1,31 @@
+# Diagram index
+
+Every diagram in the documentation, listed once. Generic diagrams are inline Mermaid in the page; product-specific diagrams are editable `.drawio.svg` files. A diagram reused on another page keeps its original id and is not listed again. Format: see the diagram contract in the feature specification (`specs/001-north-star-docs-foundation/contracts/diagram.md`).
+
+| Id | Title | Tier | Section | Source |
+|---|---|---|---|---|
+| D-01-01 | North Star pillars and scope boundary | generic | 01 | inline |
+| D-01-02 | North Star scope: in scope and out of scope | product-specific | 01 | docs/01-vision-and-scope/diagrams/north-star-scope.drawio.svg |
+| D-02-01 | Capability context | generic | 02 | inline |
+| D-02-02 | Logical architecture | generic | 02 | inline |
+| D-02-03 | Solution overview | product-specific | 02 | docs/02-target-architecture/diagrams/solution-overview.drawio.svg |
+| D-03-01 | Entitlement and cost control flow | generic | 03 | inline |
+| D-03-02 | Entitlement and cost control with Microsoft products | product-specific | 03 | docs/03-licensing-and-cost/diagrams/entitlement-and-cost.drawio.svg |
+| D-04-01 | Governance layers and decision flow | generic | 04 | inline |
+| D-04-02 | Control plane with Microsoft products | product-specific | 04 | docs/04-governance-operating-model/diagrams/control-plane.drawio.svg |
+| D-05-01 | Data protection and identity flow | generic | 05 | inline |
+| D-05-02 | Protection flow with Microsoft products | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/protection-flow.drawio.svg |
+| D-06-01 | Extension type decision tree | generic | 06 | inline |
+| D-06-02 | Extension lifecycle | generic | 06 | inline |
+| D-06-03 | Extension landscape | product-specific | 06 | docs/06-extensibility/diagrams/extension-landscape.drawio.svg |
+| D-07-01 | Adoption journey and feedback loop | generic | 07 | inline |
+| D-07-02 | Adoption enablers in Microsoft 365 | product-specific | 07 | docs/07-adoption-change/diagrams/adoption-enablers.drawio.svg |
+| D-08-01 | Integration patterns | generic | 08 | inline |
+| D-08-02 | Integration landscape in Microsoft 365 | product-specific | 08 | docs/08-integration-workflows/diagrams/integration-landscape.drawio.svg |
+| D-09-01 | Measurement framework and review cadence | generic | 09 | inline |
+| D-09-02 | Measurement sources for Copilot and Cowork | product-specific | 09 | docs/09-measurement-kpis/diagrams/measurement-sources.drawio.svg |
+| D-10-01 | Maturity stage gates | generic | 10 | inline |
+| D-10-02 | Microsoft controls introduced at each maturity stage | product-specific | 10 | docs/10-roadmap-maturity/diagrams/maturity-controls.drawio.svg |
+| D-11-01 | Feature evaluation flow | generic | 11 | inline |
+| D-11-02 | Feature intake from Microsoft release information | product-specific | 11 | docs/11-continuous-evaluation/diagrams/feature-intake.drawio.svg |
+| D-00-01 | North Star at a glance | generic | 00 (docs/README.md) | inline |
