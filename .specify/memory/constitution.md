@@ -53,8 +53,9 @@ trust is a precondition for adoption.
 ### V. Scalable, Phased, and Measurable Adoption
 Architecture and adoption plans MUST be designed for enterprise scale (multi-geo, multi-business
 unit, large user populations) and delivered in phases with explicit entry/exit criteria, owners,
-dependencies, and success metrics (adoption, value, risk, cost). Recommendations MUST state
-assumptions, trade-offs, alternatives considered, and licensing/cost implications.
+dependencies, and success metrics (adoption, value, risk, cost). Recommendations MUST be concise
+and focused on the core recommendation; assumptions, trade-offs, alternatives considered, and
+licensing/cost implications SHOULD be noted briefly inline only where they are material.
 Rationale: scale and measurability turn a North Star from aspiration into a managed program.
 
 ## Architecture Deliverable Standards
@@ -105,4 +106,4 @@ set. Complexity and deviations MUST be justified in writing. Runtime guidance fo
 contributors lives in `.github/` and `.specify/`; where it conflicts with this constitution, the
 constitution wins.
 
-**Version**: 1.1.0 | **Ratified**: 2026-11-13 | **Last Amended**: 2026-11-13
+**Version**: 1.2.0 | **Ratified**: 2026-11-13 | **Last Amended**: 2026-11-13
