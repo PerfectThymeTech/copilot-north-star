@@ -101,18 +101,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Affects**: 02
 - **Sources**: S-020, S-021
 
-## DR-010 – draw.io helper writes the content attribute with single quotes
-
-- **Status**: accepted
-- **Date**: 2026-11-13
-- **Context**: gen_drawio.py emits `content='<mxfile ...>'` (via quoteattr, because the XML contains double quotes), but tools/validate-docs.ps1 matches `content="&lt;mxfile`, so generated files fail validation with "no draw.io content metadata".
-- **Options considered**: Change the validator; change the helper; post-process generated files.
-- **Decision**: Post-process the two section 01 and 02 diagrams so the attribute is double-quoted with `&quot;` escapes. The helper should be fixed for the remaining diagrams.
-- **Consequences**: Files pass validation and still open in draw.io; the helper needs a one-line fix for other sections.
-- **Affects**: all product-specific diagrams
-- **Sources**: –
-
-## DR-011 – Cowork access and license prerequisites differ between Learn pages
+## DR-010 – Cowork access and license prerequisites differ between Learn pages
 
 - **Status**: accepted
 - **Date**: 2026-11-13
@@ -123,40 +112,40 @@ Architecture and policy decisions, including differences found between the resea
 - **Affects**: 02, 03
 - **Sources**: S-006, S-020, S-045
 
-## DR-012 – Licensing terminology: add-on versus Basic and Premium
+## DR-011 – Licensing terminology: add-on versus Basic and Premium
 
 - **Status**: accepted
 - **Date**: 2026-11-13
 - **Context**: The draft states that newer Learn pages describe Copilot Chat (Basic), Microsoft 365 Copilot (Basic) and Microsoft 365 Copilot (Premium), while other pages still use "Microsoft 365 Copilot add-on". The glossary marks "Copilot add-on" as older wording.
 - **Options considered**: (1) Treat "add-on" as deprecated. (2) Use Basic/Premium only and ignore "add-on". (3) Use Basic/Premium, state that "add-on" wording coexists, and send readers to Product Terms.
-- **Decision**: Option 3. Verified on 2026-11-13: [S-060] (page dated 2026-11-10) uses Basic/Premium yet defines Premium as having "the Microsoft 365 Copilot add-on license"; [S-061] (2026-10-19) says Copilot is "an add-on" or included with Microsoft 365 E7, and also lists Microsoft Copilot Business (up to 300 users). The draft's observation is confirmed, and "add-on" is not retired. Section 03 tells readers to validate commercial terms against Product Terms, the service description and the pricing page.
+- **Decision**: Option 3. Verified on 2026-11-13: [S-020] (page dated 2026-11-10) uses Basic/Premium yet defines Premium as having "the Microsoft 365 Copilot add-on license"; [S-061] (2026-10-19) says Copilot is "an add-on" or included with Microsoft 365 E7, and also lists Microsoft Copilot Business (up to 300 users). The draft's observation is confirmed, and "add-on" is not retired. Section 03 tells readers to validate commercial terms against Product Terms, the service description and the pricing page.
 - **Consequences**: The glossary note on "Copilot add-on" must be reworded; the term stays in the "recognized wording" list. Learn also now titles many pages "Microsoft Copilot"; the North Star keeps "Microsoft 365 Copilot" as the canonical product name.
 - **Affects**: 03, glossary, all sections naming licenses.
-- **Sources**: [S-060], [S-061]
+- **Sources**: [S-020], [S-061]
 
-## DR-013 – Cowork billing and spending-policy claims
+## DR-012 – Cowork billing and spending-policy claims
 
 - **Status**: accepted
 - **Date**: 2026-11-13
 - **Context**: The draft states Cowork needs a Microsoft 365 Copilot license plus usage-based billing, that a spending policy is both access grant and cost control, that a tiny limit does not deny access, that users must be removed from all Cowork-selecting policies to block access, and that auto-apply to new services is on by default.
 - **Options considered**: Accept the draft as written; correct it to the verified wording and add nuances found in Learn.
-- **Decision**: All five claims are confirmed by [S-006], [S-060], [S-062], [S-063] and [S-066] on 2026-11-13. Added or corrected: (a) limit enforcement is asynchronous, so tasks can start after a limit is reached [S-066]; (b) Microsoft requires at least 2,000 credits per user per month in a policy [S-063]; (c) the agent-based access control (All agents > Cowork) from Frontier and preview is deprecated, and Cowork is generally available [S-006], whereas the draft lists Frontier and preview risk generically; (d) prepaid credits are consumed before pay-as-you-go [S-063]. The draft's 50/75/90 percent alert thresholds and its monthly budget envelopes are the draft's recommendations, not Microsoft guidance, and are not carried into the page as Microsoft facts. The draft's Copilot Studio and custom-engine billing rows are out of scope and not used.
+- **Decision**: All five claims are confirmed by [S-006], [S-020], [S-062], [S-063] and [S-045] on 2026-11-13. Added or corrected: (a) limit enforcement is asynchronous, so tasks can start after a limit is reached; (b) Microsoft requires at least 2,000 credits per user per month in a policy; (c) the agent-based access control (All agents > Cowork) from Frontier and preview is deprecated, and Cowork is generally available, whereas the draft lists Frontier and preview risk generically; (d) prepaid credits are consumed before pay-as-you-go. The draft's 50/75/90 percent alert thresholds and its monthly budget envelopes are the draft's recommendations, not Microsoft guidance, and are not carried into the page as Microsoft facts. The draft's Copilot Studio and custom-engine billing rows are out of scope and not used.
 - **Consequences**: Section 03 cites these facts; thresholds are left to tenant design.
 - **Affects**: 03, 09
-- **Sources**: [S-006], [S-062], [S-063], [S-066]
+- **Sources**: [S-006], [S-062], [S-063], [S-045]
 
-## DR-014 – Microsoft Agent 365 as a required control-plane component: availability and licensing
+## DR-013 – Microsoft Agent 365 as a required control-plane component: availability and licensing
 
 - **Status**: accepted
 - **Date**: 2026-11-13
 - **Context**: The draft lists Microsoft Agent 365 only as "where licensed and adopted" and flags its availability for revalidation. The specification requires it as a required control-plane component for agent and skill inventory and lifecycle management, with status labeled and dated (FR-007).
 - **Options considered**: (1) Keep it optional as in the draft. (2) Require it and treat the license as a prerequisite for all features. (3) Require it, and separate the baseline that Learn lists as included with Microsoft 365 plans from the features that need a separate license.
-- **Decision**: Option 3. Verified on 2026-11-13: [S-080] (dated 2026-11-11) says Agent 365 is generally available for the Commercial segment on a per-user basis and that at least one user must hold a qualifying license to enable it. [S-081] (dated 2026-09-30) says it is a stand-alone subscription and is included with Microsoft 365 E7; registry inventory, basic governance actions, and lifecycle rules are included with Microsoft 365 plans, while policy templates, observability, tenant-wide tool control, the Graph API, and Entra, Purview, Defender and Intune extensions need Agent 365 or E7/G7. Some items are not in GCC, and FedRAMP High final authorization is pending as of 2026-10-01. Section 04 labels these statuses with the date.
+- **Decision**: Option 3. Verified on 2026-11-13: [S-024] (dated 2026-11-11) says Agent 365 is generally available for the Commercial segment on a per-user basis and that at least one user must hold a qualifying license to enable it. [S-081] (dated 2026-09-30) says it is a stand-alone subscription and is included with Microsoft 365 E7; registry inventory, basic governance actions, and lifecycle rules are included with Microsoft 365 plans, while policy templates, observability, tenant-wide tool control, the Graph API, and Entra, Purview, Defender and Intune extensions need Agent 365 or E7/G7. Some items are not in GCC, and FedRAMP High final authorization is pending as of 2026-10-01. Section 04 labels these statuses with the date.
 - **Consequences**: The North Star keeps Agent 365 required; customers confirm which tier they hold. Section 06 should reuse the same status wording. The draft's "Agent Registry where applicable" remark is confirmed by [S-082] and [S-083].
 - **Affects**: 04, 06, 09, glossary
-- **Sources**: [S-080], [S-081], [S-082], [S-083]
+- **Sources**: [S-024], [S-081], [S-082], [S-083]
 
-## DR-015 – Role names in the responsibility allocation
+## DR-014 – Role names in the responsibility allocation
 
 - **Status**: accepted
 - **Date**: 2026-11-13
@@ -167,18 +156,18 @@ Architecture and policy decisions, including differences found between the resea
 - **Affects**: 04, 06
 - **Sources**: Draft (S-001), glossary
 
-## DR-016 – Purview support matrix for Cowork: draft confirmed, with additions
+## DR-015 – Purview support matrix for Cowork: draft confirmed, with additions
 
 - **Status**: accepted
 - **Date**: 2026-11-13
 - **Context**: The draft states that for Cowork, Purview supports DSPM, audit, sensitivity labels, encryption, DLP, Insider Risk Management, communication compliance, eDiscovery and lifecycle management; that data classification and Compliance Manager are unsupported; and that Cowork activity does not appear in the Apps and agents dashboard or AI observability page but does appear in Activity Explorer.
 - **Options considered**: Accept as written; correct against Learn and add other support gaps found.
-- **Decision**: Every draft claim is confirmed by [S-100] (page dated 2026-11-09, verified 2026-11-13). Additions recorded in section 05's Known limitations: user-defined permission labels are not supported for label inheritance on Cowork-created content, no label is applied for files over 50 MB or when the label is unavailable to the user [S-100]; the DLP external-email restriction is preview and described only for Copilot and Copilot Chat [S-101]; Copilot Managed Runtime is labeled preview [S-006]; Cowork's at-rest residency commitment covers 15 listed countries or regions [S-105]. The draft gave residency only generically.
+- **Decision**: Every draft claim is confirmed by [S-100] (page dated 2026-11-09, verified 2026-11-13). Additions recorded in section 05's Known limitations: user-defined permission labels are not supported for label inheritance on Cowork-created content, no label is applied for files over 50 MB or when the label is unavailable to the user; the DLP external-email restriction is preview and described only for Copilot and Copilot Chat [S-101]; Copilot Managed Runtime is labeled preview [S-006]; Cowork's at-rest residency commitment covers 15 listed countries or regions [S-105]. The draft gave residency only generically.
 - **Consequences**: The matrix is volatile; the revalidation checklist should keep "Purview support matrix for Cowork" with the page date 2026-11-09.
 - **Affects**: 05, 09, 10, revalidation checklist
 - **Sources**: [S-100], [S-101], [S-105], [S-006]
 
-## DR-017 – Responsible AI shared responsibility wording
+## DR-016 – Responsible AI shared responsibility wording
 
 - **Status**: accepted
 - **Date**: 2026-11-13
@@ -189,18 +178,18 @@ Architecture and policy decisions, including differences found between the resea
 - **Affects**: 05, 06
 - **Sources**: [S-110], [S-006]
 
-## DR-018 – Plugin contents differ between sources
+## DR-017 – Plugin contents differ between sources
 
 - **Status**: accepted
 - **Date**: 2026-11-13
-- **Context**: The draft states Cowork plugins are Microsoft 365 app packages containing skills, connectors, or both. Learn confirms this for Cowork [S-125, S-126]. The general Microsoft 365 Copilot plugin overview additionally lists declarative agents and MCP integration as plugin capabilities [S-120].
+- **Context**: The draft states Cowork plugins are Microsoft 365 app packages containing skills, connectors, or both. Learn confirms this for Cowork [S-125, S-126]. The general Microsoft 365 Copilot plugin overview additionally lists declarative agents and MCP integration as plugin capabilities [S-042].
 - **Options considered**: Use the draft's two-part definition everywhere; use the broader definition everywhere; scope the definition by host.
 - **Decision**: Scope by host: in Cowork a plugin contains skills, connectors, or both; in other Microsoft 365 Copilot experiences it can also include supported declarative agents and MCP integration. Do not assume every capability is available in every host.
 - **Consequences**: The decision guide states host and packaging per row; builders must confirm host support before committing to a package design.
 - **Affects**: 02, 06, glossary (plugin)
-- **Sources**: [S-120], [S-125], [S-126]
+- **Sources**: [S-042], [S-125], [S-126]
 
-## DR-019 – Connector means two different things
+## DR-018 – Connector means two different things
 
 - **Status**: accepted
 - **Date**: 2026-11-13
@@ -211,29 +200,29 @@ Architecture and policy decisions, including differences found between the resea
 - **Affects**: 02, 06, 08, glossary (connector)
 - **Sources**: [S-123], [S-124], [S-125]
 
-## DR-020 – "No-code agent" is not a separate Learn agent type
+## DR-019 – "No-code agent" is not a separate Learn agent type
 
 - **Status**: accepted
 - **Date**: 2026-11-13
-- **Context**: The draft and glossary list the no-code agent next to the declarative agent. Learn describes Agent Builder as the tool that builds declarative agents; "declarative" and "custom engine" are the two documented approaches [S-129, S-131].
+- **Context**: The draft and glossary list the no-code agent next to the declarative agent. Learn describes Agent Builder as the tool that builds declarative agents; "declarative" and "custom engine" are the two documented approaches [S-025, S-131].
 - **Options considered**: Drop the term; present it as a separate type; keep it as a maker-built subset of declarative agents.
 - **Decision**: Keep "no-code agent" as the North Star name for a declarative agent that a maker builds in Agent Builder, and state this equivalence in the decision guide and D-06-03.
 - **Consequences**: Triage can distinguish maker-built from developer-built agents for tiering without implying a separate Microsoft product category. The glossary row for "no-code agent" should note the source is [S-131], not the draft.
 - **Affects**: 06, glossary (no-code agent, declarative agent)
-- **Sources**: [S-129], [S-131]
+- **Sources**: [S-025], [S-131]
 
-## DR-021 – Agent hosting and Copilot Studio removed from the draft's agent guidance
+## DR-020 – Agent hosting and Copilot Studio removed from the draft's agent guidance
 
 - **Status**: accepted
 - **Date**: 2026-11-13
-- **Context**: The draft says agents are built with Agent Builder, Copilot Studio, or a custom-engine approach, and the triage ladder ends with "Copilot Studio/custom engine". Copilot Studio is out of scope, and Learn describes custom-engine agents as needing their own orchestration, models, and hosting [S-129].
+- **Context**: The draft says agents are built with Agent Builder, Copilot Studio, or a custom-engine approach, and the triage ladder ends with "Copilot Studio/custom engine". Copilot Studio is out of scope, and Learn describes custom-engine agents as needing their own orchestration, models, and hosting [S-025].
 - **Options considered**: Keep the draft's wording; reframe; remove.
 - **Decision**: The ladder ends with the custom-engine agent only; Copilot Studio is stated as out of scope. Custom-engine tooling is described by the pro-code approach in Learn.
 - **Consequences**: Consistent with DR-003; no design guidance depends on Copilot Studio.
 - **Affects**: 06
-- **Sources**: [S-129]
+- **Sources**: [S-025]
 
-## DR-022 – Skill reuse and portability limits are narrower than the draft implies
+## DR-021 – Skill reuse and portability limits are narrower than the draft implies
 
 - **Status**: accepted
 - **Date**: 2026-11-13
@@ -244,18 +233,18 @@ Architecture and policy decisions, including differences found between the resea
 - **Affects**: 06, 08
 - **Sources**: [S-121], [S-125], [S-132], [S-133]
 
-## DR-023 – Known limitations re-verified (draft status confirmed)
+## DR-022 – Known limitations re-verified (draft status confirmed)
 
 - **Status**: accepted
 - **Date**: 2026-11-13
 - **Context**: The draft listed: wiqd CLI preview, Information Barriers unsupported for plugin and skill management and sharing, API-key authentication not yet available in Cowork, and MCP confirmation rolling out progressively.
 - **Options considered**: Copy the draft statements; re-verify each on Learn and add status and date.
-- **Decision**: All four were confirmed on 2026-11-13 on [S-125] (wiqd CLI also on [S-129]); Information Barriers also on [S-126] and [S-132] with the added detail that end users cannot add skills to declarative agents they create in IB tenants. Additional verified limits were added: no Cowork mobile support for custom plugins, no single tenant setting to disable plugin sharing, and Agent Builder limits.
+- **Decision**: All four were confirmed on 2026-11-13 on [S-125] (wiqd CLI also on [S-025]); Information Barriers also on [S-126] and [S-132] with the added detail that end users cannot add skills to declarative agents they create in IB tenants. Additional verified limits were added: no Cowork mobile support for custom plugins, no single tenant setting to disable plugin sharing, and Agent Builder limits.
 - **Consequences**: Limits are time-bound and belong on the section 06 revalidation list.
 - **Affects**: 06, 12 (revalidation checklist)
-- **Sources**: [S-125], [S-126], [S-129], [S-131], [S-132]
+- **Sources**: [S-125], [S-126], [S-025], [S-131], [S-132]
 
-## DR-024 – Certification tiers are a North Star design, not a Microsoft classification
+## DR-023 – Certification tiers are a North Star design, not a Microsoft classification
 
 - **Status**: accepted
 - **Date**: 2026-11-13
@@ -266,7 +255,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Affects**: 04, 06
 - **Sources**: [S-001], [S-126], [S-127]
 
-## DR-025 – Viva Engage (not Teams) as the verified champion and community channel
+## DR-024 – Viva Engage (not Teams) as the verified champion and community channel
 
 - **Status**: accepted
 - **Date**: 2026-11-13
@@ -277,7 +266,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Affects**: 07
 - **Sources**: [S-140]
 
-## DR-026 – Microsoft Learn now names the product "Microsoft Copilot" (formerly Microsoft 365 Copilot)
+## DR-025 – Microsoft Learn now names the product "Microsoft Copilot" (formerly Microsoft 365 Copilot)
 
 - **Status**: accepted
 - **Date**: 2026-11-13
@@ -288,7 +277,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Affects**: all sections, glossary
 - **Sources**: [S-141], [S-142]
 
-## DR-027 – Draft's reference to Copilot Studio analytics not used
+## DR-026 – Draft's reference to Copilot Studio analytics not used
 
 - **Status**: accepted
 - **Date**: 2026-11-13
@@ -299,7 +288,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Affects**: 07
 - **Sources**: [S-142]
 
-## DR-028 – Draft's adoption claims (+30% active days with community) not used
+## DR-027 – Draft's adoption claims (+30% active days with community) not used
 
 - **Status**: accepted
 - **Date**: 2026-11-13
@@ -310,7 +299,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Affects**: 07
 - **Sources**: [S-140]
 
-## DR-029 – Product naming on Microsoft Learn differs from the glossary
+## DR-028 – Product naming on Microsoft Learn differs from the glossary
 
 - **Status**: accepted
 - **Date**: 2026-11-13
@@ -319,9 +308,9 @@ Architecture and policy decisions, including differences found between the resea
 - **Decision**: Keep glossary names in sections 07 and 08 and note the rename in Known limitations; the glossary owner should decide at merge.
 - **Consequences**: Possible reader confusion until aligned.
 - **Affects**: all sections, glossary
-- **Sources**: [S-160], [S-161]
+- **Sources**: [S-160], [S-020]
 
-## DR-030 – Work IQ API usage is independent of Microsoft 365 Copilot licensing
+## DR-029 – Work IQ API usage is independent of Microsoft 365 Copilot licensing
 
 - **Status**: accepted
 - **Date**: 2026-11-13
@@ -330,9 +319,9 @@ Architecture and policy decisions, including differences found between the resea
 - **Decision**: Both are mentioned; licensing and cost detail is deferred to section 03.
 - **Consequences**: Section 03 should cover Work IQ usage-based billing.
 - **Affects**: 03, 08
-- **Sources**: [S-162]
+- **Sources**: [S-043]
 
-## DR-031 – Copilot Studio excluded from the integration patterns
+## DR-030 – Copilot Studio excluded from the integration patterns
 
 - **Status**: accepted
 - **Date**: 2026-11-13
@@ -341,31 +330,31 @@ Architecture and policy decisions, including differences found between the resea
 - **Decision**: Excluded per scope; patterns use plugins, declarative agents, connectors, and MCP.
 - **Consequences**: None for scope.
 - **Affects**: 08
-- **Sources**: [S-160], [S-165]
+- **Sources**: [S-160], [S-042]
 
-## DR-032 – Cowork and Purview dashboard gap confirmed and made precise
+## DR-031 – Cowork and Purview dashboard gap confirmed and made precise
 
 - **Status**: accepted
 - **Date**: 2026-11-13
 - **Context**: The draft says Cowork activity does not yet appear in the Purview Apps and agents dashboard or AI observability page, although it appears in Activity Explorer. The task brief asked to confirm or correct this.
 - **Options considered**: Keep the draft statement as written; correct; confirm with detail.
-- **Decision**: Confirmed on 2026-11-13 against the Purview Cowork page [S-185]. Cowork interactions display in activity explorer (AI activities tab) but not in the Apps and agents dashboard or the AI observability page; data classification and Compliance Manager are also marked unsupported for Cowork. The page does not say "yet" or give a date, so the section states the gap as current and lists it for revalidation.
+- **Decision**: Confirmed on 2026-11-13 against the Purview Cowork page [S-100]. Cowork interactions display in activity explorer (AI activities tab) but not in the Apps and agents dashboard or the AI observability page; data classification and Compliance Manager are also marked unsupported for Cowork. The page does not say "yet" or give a date, so the section states the gap as current and lists it for revalidation.
 - **Consequences**: Security KPIs for Cowork rely on audit and activity explorer, not those dashboards. The item belongs on the revalidation checklist (Purview support matrix).
 - **Affects**: 05, 09, 12 (revalidation checklist)
-- **Sources**: [S-185]
+- **Sources**: [S-100]
 
-## DR-033 – Copilot Studio analytics removed from the measurement source list
+## DR-032 – Copilot Studio analytics removed from the measurement source list
 
 - **Status**: accepted
 - **Date**: 2026-11-13
-- **Context**: The draft says to use admin reports, Copilot Dashboard and Copilot Analytics, Copilot Studio analytics, Purview, and Cost Management together. Learn lists Power Platform and Copilot Studio analytics as a fourth reporting source [S-181].
+- **Context**: The draft says to use admin reports, Copilot Dashboard and Copilot Analytics, Copilot Studio analytics, Purview, and Cost Management together. Learn lists Power Platform and Copilot Studio analytics as a fourth reporting source [S-142].
 - **Options considered**: Keep it; replace with the Microsoft Agent 365 agent registry; omit.
-- **Decision**: Omit Copilot Studio analytics (out of scope, DR-003). The combined set is admin center reports, the Copilot Dashboard in Viva Insights, Microsoft Purview, Cost Management, and the agent registry [S-134].
+- **Decision**: Omit Copilot Studio analytics (out of scope, DR-003). The combined set is admin center reports, the Copilot Dashboard in Viva Insights, Microsoft Purview, Cost Management, and the agent registry [S-024].
 - **Consequences**: Agent-level analytics built on Copilot Studio are not covered by this North Star.
 - **Affects**: 09
-- **Sources**: [S-181], [S-134]
+- **Sources**: [S-142], [S-024]
 
-## DR-034 – KPI table formalized and "Quality/RAI" renamed
+## DR-033 – KPI table formalized and "Quality/RAI" renamed
 
 - **Status**: accepted
 - **Date**: 2026-11-13
@@ -376,18 +365,18 @@ Architecture and policy decisions, including differences found between the resea
 - **Affects**: 09, 10
 - **Sources**: [S-001]
 
-## DR-035 – Product naming for reports and the cost dashboard
+## DR-034 – Product naming for reports and the cost dashboard
 
 - **Status**: accepted
 - **Date**: 2026-11-13
-- **Context**: The draft says "Cost Management" and "Copilot Analytics". Learn places Copilot Credit cost management in the Microsoft 365 admin center under Copilot > Cost Management [S-187], names the analytics experience the Microsoft Copilot Dashboard in Viva Insights [S-183], and calls the Cowork consumption view the Consumption Dashboard in Insights [S-184]. Page titles also vary between Microsoft Copilot, Microsoft 365 Copilot Cowork, and Copilot Cowork [S-185].
+- **Context**: The draft says "Cost Management" and "Copilot Analytics". Learn places Copilot Credit cost management in the Microsoft 365 admin center under Copilot > Cost Management [S-065], names the analytics experience the Microsoft Copilot Dashboard in Viva Insights [S-141], and calls the Cowork consumption view the Consumption Dashboard in Insights [S-184]. Page titles also vary between Microsoft Copilot, Microsoft 365 Copilot Cowork, and Copilot Cowork [S-100].
 - **Options considered**: Use the draft names; use the Learn names with a qualifier.
 - **Decision**: Use "Cost Management (Copilot Credits) in the Microsoft 365 admin center", "Copilot Dashboard (Viva Insights)", and "Consumption Dashboard in Insights". The glossary term "Copilot Cowork" is unchanged. The diagram uses the Azure Cost Management icon only as a visual cue and the legend says so, because no official icon exists for the admin center dashboard.
 - **Consequences**: The glossary should add Copilot Dashboard and Copilot Credits. Readers must not confuse the admin center dashboard with Azure Cost Management.
 - **Affects**: 03, 09, glossary
-- **Sources**: [S-183], [S-184], [S-185], [S-187]
+- **Sources**: [S-141], [S-184], [S-100], [S-065]
 
-## DR-036 – Cowork Value tab is a Frontier preview and assisted hours are directional
+## DR-035 – Cowork Value tab is a Frontier preview and assisted hours are directional
 
 - **Status**: accepted
 - **Date**: 2026-11-13
@@ -398,7 +387,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Affects**: 09, 10
 - **Sources**: [S-180]
 
-## DR-037 – Agents usage report availability not verified
+## DR-036 – Agents usage report availability not verified
 
 - **Status**: accepted
 - **Date**: 2026-11-13
@@ -409,7 +398,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Affects**: 09, 12
 - **Sources**: [S-220]
 
-## DR-038 – Five maturity stages kept; presented as a North Star design with evidence gates
+## DR-037 – Five maturity stages kept; presented as a North Star design with evidence gates
 
 - **Status**: accepted
 - **Date**: 2026-11-13
@@ -418,31 +407,31 @@ Architecture and policy decisions, including differences found between the resea
 - **Decision**: Keep the five stages, with stage names in sentence case ("Controlled pilot", "Agentic enterprise"). Rework controls to verified Microsoft capabilities, add explicit entry criteria equal to the previous stage's exit criteria, a Foundation entry criterion (sponsor and program lead named), KPI ids from section 09 in exit criteria, and an evidence pack with an AI council gate decision. Thresholds are set at stage entry.
 - **Consequences**: Exit criteria are testable but need organization-specific thresholds, which are deferred. The stage model must not be presented as Microsoft guidance.
 - **Affects**: 04, 09, 10
-- **Sources**: [S-001], [S-006], [S-185]
+- **Sources**: [S-001], [S-006], [S-100]
 
-## DR-039 – "Kill switch" mapped to verified controls
+## DR-038 – "Kill switch" mapped to verified controls
 
 - **Status**: accepted
 - **Date**: 2026-11-13
-- **Context**: The draft requires a kill switch from Scale and Agentic enterprise. Learn documents two relevant controls: removing a user from every spending policy that selects Cowork removes access [S-006], and Microsoft Agent 365 can block a risky agent [S-134].
+- **Context**: The draft requires a kill switch from Scale and Agentic enterprise. Learn documents two relevant controls: removing a user from every spending policy that selects Cowork removes access [S-006], and Microsoft Agent 365 can block a risky agent [S-024].
 - **Options considered**: Keep "kill switch" as a generic term; name the verified controls.
 - **Decision**: State the requirement as "a tested way to block an agent or remove Cowork access" and name the two documented mechanisms in section 10 and the diagram.
 - **Consequences**: Other extension types (for example plugins) rely on admin allow and block controls in section 06.
 - **Affects**: 04, 06, 10
-- **Sources**: [S-006], [S-134]
+- **Sources**: [S-006], [S-024]
 
-## DR-040 – Draft control "spending disabled except approved groups" restated against Learn
+## DR-039 – Draft control "spending disabled except approved groups" restated against Learn
 
 - **Status**: accepted
 - **Date**: 2026-11-13
-- **Context**: The draft says spending disabled except approved groups at Foundation. Learn states that a spending policy is an access control, not only a budget, that a low credit limit does not block access, and that the agent-based access control from Frontier and preview is deprecated [S-006, S-200].
+- **Context**: The draft says spending disabled except approved groups at Foundation. Learn states that a spending policy is an access control, not only a budget, that a low credit limit does not block access, and that the agent-based access control from Frontier and preview is deprecated [S-006, S-063].
 - **Options considered**: Keep the wording; restate as spending policy scope.
 - **Decision**: Restate as "Cowork access limited to approved groups through a spending policy", scoped by Microsoft Entra security groups.
 - **Consequences**: Confirms the draft and removes the implication that a limit alone controls access.
 - **Affects**: 03, 04, 10
-- **Sources**: [S-006], [S-200]
+- **Sources**: [S-006], [S-063]
 
-## DR-041 – Pilot and rollout rings use Microsoft's audience-based release model
+## DR-040 – Pilot and rollout rings use Microsoft's audience-based release model
 
 - **Status**: accepted
 - **Date**: 2026-11-13
@@ -453,18 +442,18 @@ Architecture and policy decisions, including differences found between the resea
 - **Affects**: 04, 11, 12 (revalidation checklist)
 - **Sources**: [S-223], [S-224]
 
-## DR-042 – Auto-apply new services added as an evaluation trigger
+## DR-041 – Auto-apply new services added as an evaluation trigger
 
 - **Status**: accepted
 - **Date**: 2026-11-13
-- **Context**: The draft recommends turning off auto-apply for controlled populations. Learn confirms that with Auto-apply new services on, newly supported Copilot services and agents are added to a spending policy automatically, and that it is on by default [S-200].
+- **Context**: The draft recommends turning off auto-apply for controlled populations. Learn confirms that with Auto-apply new services on, newly supported Copilot services and agents are added to a spending policy automatically, and that it is on by default [S-063].
 - **Options considered**: Leave to the cost section only; reference it in the evaluation process.
 - **Decision**: Keep the control in the cost and governance sections and reference it as a recommendation in section 11, because a new service can gain Cowork-adjacent access to a policy without a review.
 - **Consequences**: The evaluation process includes a spending policy review whenever new services are announced.
 - **Affects**: 03, 04, 11
-- **Sources**: [S-200]
+- **Sources**: [S-063]
 
-## DR-043 – Copilot Studio removed from monitoring guidance
+## DR-042 – Copilot Studio removed from monitoring guidance
 
 - **Status**: accepted
 - **Date**: 2026-11-13
