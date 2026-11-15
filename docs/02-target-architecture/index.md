@@ -14,7 +14,7 @@ The target architecture is one platform with two experiences. Users work in the 
 
 ## Purpose and audience
 
-This section is the home of the architecture overview. Enterprise architects, platform owners, security and compliance reviewers, and program leads use it to see how components fit and to keep names consistent. Other topics are explained in their own sections and only linked here.
+This section is the architecture overview home. Enterprise architects, platform owners, security and compliance reviewers, and program leads use it to see how components fit and to keep names consistent. Other topics are linked, not repeated.
 
 ## Key considerations
 
@@ -50,7 +50,7 @@ Operating the platform means inventorying, owning, and approving agents and watc
 
 1. Use the seven component names unchanged in every design artifact; add any new component to the glossary and traceability view first.
 2. Build extensions, data access, controls, and telemetry once on the shared planes for both experiences.
-3. Treat the Control plane as required from the first pilot, realized by Microsoft Entra, Microsoft Purview, and Microsoft Agent 365. Agent 365 is licensed separately per user (see [Licensing and cost](../03-licensing-and-cost/index.md)).
+3. Treat the Control plane as required from the first pilot, realized by Microsoft Entra, Microsoft Purview, and Microsoft Agent 365. Agent 365 is per user, stand-alone or in Microsoft 365 E7; baseline registry features come with Microsoft 365 plans [S-081], [S-069] ([purchasing](../03-licensing-and-cost/purchasing-and-bundles.md)).
 4. Resolve oversharing before widening access; grounding follows existing permissions and adds no boundary of its own [S-022].
 5. Stand up Observability for usage, cost, and audit at the pilot stage so maturity gates have evidence.
 
@@ -181,6 +181,8 @@ flowchart TB
 - [S-021] Copilot Cowork overview: https://learn.microsoft.com/en-us/copilot/cowork/
 - [S-022] Data, Privacy, and Security for Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy
 - [S-024] Microsoft Agent 365 overview: https://learn.microsoft.com/en-us/microsoft-agent-365/overview
+- [S-069] Compare Copilot in E3, E5, and E7: https://learn.microsoft.com/en-us/copilot/plan/compare-copilot-e3-e5-e7
+- [S-081] Microsoft Agent 365 - Service Descriptions: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
 - [S-040] Security for Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/plan/security-microsoft-copilot
 - [S-041] Data protection and auditing for Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/plan/architecture-data-protection-auditing
 - [S-042] What Is a Microsoft 365 Copilot Plugin?: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugins-overview
