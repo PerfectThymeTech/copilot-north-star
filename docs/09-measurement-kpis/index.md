@@ -10,11 +10,11 @@ last-reviewed: 2026-11-13
 
 ## Summary
 
-Microsoft 365 Copilot and Copilot Cowork are measured across eight KPI dimensions: adoption, business value, quality, security and compliance, reliability, cost, reuse, and governance. Each KPI is a leading indicator, which predicts the outcome, or an outcome measure, which shows the result. No single Microsoft report covers all eight, so the program combines admin center reports, the Copilot Dashboard in Viva Insights, Purview, Cost Management, and the Microsoft Agent 365 agent registry, and fills gaps with owner-supplied evidence. Maturity exit criteria name these KPIs.
+Microsoft 365 Copilot and Copilot Cowork are measured across eight KPI dimensions: adoption, business value, quality, security and compliance, reliability, cost, reuse, and governance. Each KPI is a leading indicator or an outcome measure. No single Microsoft report covers all eight, so the program combines admin center reports, the Copilot Dashboard in Viva Insights, Purview, Cost Management, and the Microsoft Agent 365 agent registry, and fills gaps with owner-supplied evidence. Maturity exit criteria name these KPIs.
 
 ## Purpose and audience
 
-Lets program leads select a pilot KPI set, see where each KPI is measured, and set review cadence; platform, business, and security owners see what the Microsoft tools can and cannot evidence.
+Lets program leads select a pilot KPI set, its data sources, and review cadence; owners see what Microsoft tools can and cannot evidence.
 
 ## Key considerations
 
@@ -38,8 +38,8 @@ Cadence: **W** weekly (pilot), **M** monthly, **Q** quarterly. "Owner" = owner-s
 | SEC-O (Security and compliance, outcome) | Policy matches, incidents, findings | Purview audit, activity explorer [S-100, S-103] | M | Cowork only in activity explorer [S-100] |
 | REL-L (Reliability, leading) | Releases with regression evidence and rollback test | Release records (owner) | M | No Microsoft report |
 | REL-O (Reliability, outcome) | Failure rate, recovery time, incidents | Incident records | M | No Copilot-specific report verified |
-| COS-L (Cost, leading) | Users under a spending policy | Cost Management [S-065] | M | Prepaid detail also in Power Platform admin center [S-065] |
-| COS-O (Cost, outcome) | Credits per completed task; budget variance | Cost Management [S-065]; Consumption Dashboard [S-184] | M | Dashboard: Cowork only; not billing [S-184] |
+| COS-L (Cost, leading) | Users under a spending policy; licensed users active (utilization); unassigned licenses; policies with alerts and a cost owner | Cost Management [S-065]; usage report [S-182] | M | Prepaid detail also in Power Platform admin center [S-065] |
+| COS-O (Cost, outcome) | Credits per completed task; budget variance; licenses reclaimed and reassigned | Cost Management [S-065]; Consumption Dashboard [S-184]; license records | M | Dashboard: Cowork only; not billing [S-184] |
 | REU-L (Reuse, leading) | Production extensions in the catalog | Catalog; agent registry [S-024] | M | Cowork skill coverage unverified |
 | REU-O (Reuse, outcome) | Reused components; fewer duplicates | Catalog; agents usage report [S-220] | Q | Report not verified (2026-11-13) |
 | GOV-L (Governance, leading) | Assets with owner and current review | Agent registry [S-024] | M | Agents only |
@@ -112,7 +112,7 @@ Security evidence comes from Purview ([Security, compliance, and responsible AI]
 
 - Deferred: numeric KPI thresholds and baselines per use case (deepen in a later measurement specification under 09-measurement-kpis)
 - Deferred: Power BI and Insights Analyst report templates (deepen in 09-measurement-kpis)
-- Deferred: unit economics model for Copilot Credits (deepen in 03-licensing-and-cost)
+- Unit economics: [Optimization and unit economics](../03-licensing-and-cost/optimization-and-unit-economics.md)
 
 ## Related sections
 

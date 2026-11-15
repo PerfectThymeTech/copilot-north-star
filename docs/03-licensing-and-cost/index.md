@@ -2,133 +2,156 @@
 title: Licensing and cost
 section: 03-licensing-and-cost
 status: foundation
-audience: [platform owner, business owner, program lead, enterprise architect]
-last-reviewed: 2026-11-13
+audience: [program lead, platform owner, business owner, cost owner, finance partner, AI council, enterprise architect]
+last-reviewed: 2026-11-16
+diagram-style: reference
 ---
 
 # Licensing and cost
 
 ## Summary
 
-Microsoft 365 Copilot is funded by a per-user license, while advanced agentic work such as Copilot Cowork is funded by usage-based billing in Copilot Credits. Cowork needs both: a Microsoft 365 Copilot license and membership in a spending policy that selects Cowork. That policy is an access grant as well as a budget, so scope it deliberately and give every policy a cost owner. Show consumption back to those owners and judge value by cost per completed task, not cost per prompt. Microsoft's licensing wording has changed and still mixes older and newer terms, so validate every commercial decision against the Product Terms before you commit funds.
+Microsoft 365 Copilot is paid through two cost models: per-user licenses and usage-based billing in Copilot Credits. Copilot Cowork needs both, a Microsoft 365 Copilot license and a spending policy that selects Cowork, and that policy is an access grant as well as a budget. Copilot Chat agents use a separate path: pay-as-you-go billing policies linked to an Azure subscription. Manage all three with group-based assignment, named cost owners, monthly showback, and a quarterly optimization review. This section states no prices. It uses units (licenses, Copilot Credits, credits per task) and links to official pricing, because prices depend on your agreement. Start with the reading path below.
 
 ## Purpose and audience
 
-This section explains how entitlement and spend are controlled so that platform owners, business owners, program leads, and enterprise architects can budget, allocate, and review cost for Microsoft 365 Copilot and Cowork. Prices are not stated; they change and belong in your commercial agreement.
+This section helps program leads, platform owners, business owners, cost owners, and finance partners plan licenses, budget credits, control spend, and prove value. This page is the overview and reading path; each topic has one home page.
 
 ## Key considerations
 
-### Entitlement models
+### Three billing paths
 
-| Experience | Entitlement (verified 2026-11-13) | Implication |
-|---|---|---|
-| Copilot Chat (Basic) | Included with eligible Microsoft 365 licenses; web-grounded, work content only when you provide it [S-020] | Broad baseline; not full Graph and Work IQ grounding |
-| Microsoft 365 Copilot (Basic) | No add-on license; standard access in Word, Excel, PowerPoint, and OneNote [S-020] | Limited in-app use under fair-use limits |
-| Microsoft 365 Copilot (Premium) | Per-user license with priority access and work-data grounding [S-020] | Assign to sustained, work-grounded roles |
-| Cowork | Microsoft 365 Copilot license plus an assigned usage-based billing policy [S-020][S-006] | Metered; every use consumes Copilot Credits |
+| Path | What it funds | Control | Where managed |
+|---|---|---|---|
+| Per-user license | Microsoft 365 Copilot (Premium); Copilot Chat is included with eligible licenses [S-020], [S-061] | Group-based license assignment [S-068] | Microsoft 365 admin center, licenses |
+| Copilot Credits | Cowork, advanced work in SharePoint and OneDrive, Work IQ API, Copilot Managed Runtime (preview) [S-077], Teams Phone Agent, Code (Frontier) [S-062] | Spending policy: scope, limits, alerts, billing method [S-063] | Microsoft 365 admin center, Copilot > Cost management |
+| Copilot pay-as-you-go | Copilot Chat agents, SharePoint agents, Retrieval API (preview) [S-066] | Billing policy linked to an Azure subscription, with budget notifications [S-066] | Microsoft 365 admin center, Billing > Pay-as-you-go; Azure Cost Management |
 
-Plugins, skills, and connectors add Cowork activity that consumes credits; account separately for external-service costs [S-007][S-062]. The licensing and availability of Microsoft Agent 365 are covered in [Governance](../04-governance-operating-model/index.md).
+Copilot Credits are consumed from prepaid capacity packs first, then from a Copilot Credit Pre-purchase Plan (P3), then pay-as-you-go through an Azure subscription [S-064].
 
-### Terminology: add-on versus Basic and Premium
+### Cowork access needs a license and a policy
 
-Current Microsoft Learn pages use both sets of terms. The overview compares Basic and Premium licenses yet describes Premium as having "the Microsoft 365 Copilot add-on license" [S-020], and the license-options page calls Microsoft Copilot "an add-on" or part of Microsoft 365 E7 [S-061]. Neither wording is retired. Use the Basic/Premium names in this North Star and validate commercial terms against the [Product Terms](https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all) and the licensing guide, as itself directs.
+Cowork requires a Microsoft 365 Copilot license [S-020], [S-062], and access is granted only through a spending policy that selects Cowork, even one with a very small limit [S-045]. Limits are enforced asynchronously, so budgets need headroom [S-045]. What happens to Cowork access when the license is removed while the user is still in such a policy is not documented by Microsoft (verified 2026-11-16).
 
-### Cost controls and budgeting
+### Reading path
 
-- A spending policy selecting Cowork grants access; a tiny credit limit does not block it. To remove access, remove the user from every policy that selects Cowork [S-045][S-006].
-- Limits are enforced asynchronously, so tasks may start after a limit is reached; control access by scope, not by limit [S-045].
-- **Auto-apply new services** is on by default; review it per policy [S-062][S-063].
-- Policies set monthly policy and per-user limits, alerts, and billing method; Microsoft states a minimum of 2,000 credits per user per month [S-063]. Prepaid credits are consumed before pay-as-you-go.
-- Users can request access or higher limits; requests can be routed to your own workflow [S-065].
-- Separate roles create, edit, and read: Global and Billing administrators set billing methods, reader roles review consumption only [S-064].
+| Question | Page |
+|---|---|
+| Who gets which license? | [Entitlements and license planning](./entitlements-and-license-planning.md) |
+| How do we buy: channels, bundles, Microsoft Agent 365? | [Purchasing and bundles](./purchasing-and-bundles.md) |
+| When do we reclaim an unused license? | [License lifecycle](./license-lifecycle.md) |
+| How much will Cowork cost us, and how is it funded? | [Credit budgeting and forecasting](./credit-budgeting-and-forecasting.md) |
+| Who has access, which limits apply, why did a user lose access? | [Spending policy patterns](./spending-policy-patterns.md) |
+| How do we report cost by department? | [Usage tracking and showback](./usage-tracking-and-showback.md) |
+| How do we reduce spend and prove value per task? | [Optimization and unit economics](./optimization-and-unit-economics.md) |
 
-### Showback and unit cost
+### Terminology
 
-Consumption is reportable by policy, user, group, agent, service, and funding source [S-062][S-065]. Use it for showback to business owners by capability and process. Unit-cost thinking means credits per successful task and per business outcome, with forecast scenarios (pilot, expected, high volume, retry load) built with Microsoft's Copilot Credit Estimator [S-006].
+Learn's license page names the product "Microsoft Copilot" and calls it an add-on or part of Microsoft 365 E7 [S-061]; the service description distinguishes Microsoft 365 Copilot (Basic) and (Premium) features [S-070]. This North Star uses Microsoft 365 Copilot (Premium) for the full license. Validate commercial terms against the Product Terms.
 
 ## Recommendations
 
-1. Assign Microsoft 365 Copilot licenses to personas with sustained, work-grounded use and measurable value; keep the rest on Copilot Chat.
-2. Create Cowork spending policies on Microsoft Entra security groups and review overlapping policies, because one permissive policy grants access.
-3. Set a policy limit, a per-user limit, and alerts; turn off auto-apply where new services need review first. *Trade-off: tight limits protect budget but interrupt users mid-month.*
-4. Name a cost owner per policy and publish monthly showback by capability, process, and owner.
-5. Track credits per completed task, forecast scenarios before each stage gate, and retire low-value or duplicate skills quarterly.
-6. Before each design authority, revalidate terminology and entitlement against the Product Terms and service descriptions.
+1. Assign Microsoft 365 Copilot (Premium) by persona through groups, and keep everyone else on Copilot Chat until a persona shows sustained, work-grounded value.
+2. Treat every spending policy that selects Cowork as an access control: scope it to security groups and name a cost owner.
+3. Forecast credits in four scenarios before each stage gate and fund them in the documented consumption order.
+4. Run monthly showback with cost owners and a quarterly optimization review that reclaims unused licenses and right-sizes limits.
+5. Revalidate licensing terms with the [revalidation checklist](../12-appendix/revalidation-checklist.md) before each design authority.
 
 ## Diagrams
 
-### D-03-01 – Entitlement and cost control flow
+### D-03-01 – Licensing and cost operating model
 
 **Tier**: generic
 
 ```mermaid
 flowchart LR
-    A["Persona need"] --> B["Base per-user entitlement"]
-    B --> C{"Needs metered advanced use?"}
-    C -- "No" --> G["Stay on base entitlement"]
-    C -- "Yes" --> D["Policy scope grants access"]
-    D --> E["Limits, alerts, funding source"]
-    E --> F["Consumption reporting"]
-    F --> H["Showback to cost owner"]
-    H --> I["Unit-cost review"]
-    I --> D
+    P["Persona need"] --> L["Per-user license"]
+    L --> C{"Needs delegated, metered work?"}
+    C -- "Yes" --> S["Policy grants access and sets limits"]
+    C -- "No" --> R["Usage and consumption reporting"]
+    F["Funding: prepaid first, then pay-as-you-go"] --> S
+    S --> R
+    R --> B["Showback to cost owners"]
+    B --> O["Quarterly optimization"]
+    O -- "Reclaim, right-size" --> L
+    O -- "Adjust limits" --> S
 ```
 
-**Legend**: Rectangles are steps, the diamond is a decision, arrows show flow; the last arrow is the feedback loop.
+**Legend**: Rectangles are steps, the diamond is a decision, arrows show flow; the two arrows from optimization are the feedback loops.
 
-**Caption**: Supports the decision on who receives metered access, under what limits, and who reviews the resulting cost.
+**Caption**: Supports the decision on how licenses, metered access, funding, and reviews fit together before any page-level detail.
 
-**Description**: A persona need is met first by a base per-user entitlement. If the persona needs metered advanced use, a policy scope grants access, limits, alerts, and a funding source are set, consumption is reported, shown back to the cost owner, and reviewed as unit cost, which feeds back into the policy scope.
+**Description**: A persona need is met first by a per-user license. If the persona needs delegated, metered work, a policy grants access and sets limits, funded from prepaid credits first and then pay-as-you-go. Usage and consumption are reported and shown back to cost owners. A quarterly optimization review reclaims or right-sizes licenses and adjusts policy limits.
 
-**Sources**: Facts only: [S-020], [S-062], [S-063], [S-045].
+**Sources**: [S-020], [S-045], [S-062], [S-064].
 
-### D-03-02 – Entitlement and cost control with Microsoft products
+### D-03-02 – Licensing and cost with Microsoft products
 
 **Tier**: product-specific
 
-![Diagram of Microsoft 365 Copilot and Copilot Cowork entitlement: a Copilot license and a Microsoft Entra security group scoped spending policy, funded by a billing method, grant Cowork access; consumption reports feed showback and unit-cost review that adjust the policy.](./diagrams/entitlement-and-cost.drawio.svg)
+![Reference architecture: Microsoft Entra ID groups assign Microsoft 365 Copilot licenses and scope a spending policy in the Microsoft 365 admin center; the policy grants Copilot Cowork access and is funded through an Azure subscription; a separate pay-as-you-go billing policy bills Copilot Chat agents; the usage report and cost management dashboard feed the cost owner and Azure Cost Management feeds the finance partner.](./diagrams/licensing-cost-overview.drawio.svg)
 
-**Legend**: Three lanes: control plane in the Microsoft 365 admin center, entitlement, and observability. Arrows are labeled. Entra and Cost Management icons are official; the Cost Management icon is a visual cue only, because Copilot spending policies are set in the Microsoft 365 admin center. Generic Microsoft 365 glyphs are used where no official product icon exists; the label names the product.
+**Steps**:
 
-**Caption**: Shows that Cowork access needs both a license and an in-scope spending policy, and that cost review closes the loop.
+1. Microsoft Entra ID groups assign Microsoft 365 Copilot licenses through group-based licensing [S-068].
+2. The same groups scope a spending policy in Copilot > Cost management [S-063].
+3. The spending policy grants access to Copilot Cowork and other Copilot Credit services and sets limits; Cowork also needs the license [S-045], [S-020].
+4. Credits are funded by capacity packs, then P3, then pay-as-you-go through the Azure subscription [S-064].
+5. A separate pay-as-you-go billing policy bills Copilot Chat agents to the Azure subscription [S-066].
+6. The Copilot usage report gives each user's last activity date for license reclamation [S-182].
+7. The cost management dashboard shows consumption by policy, user, group, agent, service, and funding source for showback [S-062], [S-065].
+8. Azure Cost Management shows pay-as-you-go costs and budgets to the finance partner [S-066], [S-076].
 
-**Description**: A Microsoft Entra security group scopes a spending policy in Cost Management, and a billing method funds it. The policy grants the Copilot Cowork experience access and limits. Cowork also requires a Microsoft 365 Copilot license assigned to the users and personas who use it. Credit use appears in consumption reports, then showback to cost owners, then unit-cost review, which informs adjustments to policy limits.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; official icons from the Microsoft Entra, Azure, and Microsoft 365 (generic glyphs) sets [S-002], [S-003], [S-005]; products without an official icon (Copilot Cowork, the Microsoft 365 admin center features) use a generic Microsoft 365 glyph labeled with the product name.
 
-**Sources**: [S-002], [S-003], [S-005], [S-006], [S-020], [S-063], [S-045].
+**Caption**: Supports the decision on which Microsoft control governs each cost path and who receives each report.
+
+**Description**: Inside the Microsoft 365 tenant, Microsoft Entra ID groups assign Microsoft 365 Copilot licenses and scope a spending policy for Copilot Credits in the Microsoft 365 admin center. The policy grants access to Copilot Cowork and other credit services. An Azure subscription funds pay-as-you-go consumption after prepaid credits, and a separate pay-as-you-go billing policy bills Copilot Chat agents to the same subscription. The Copilot usage report and the cost management dashboard feed the cost owner; Azure Cost Management feeds the finance partner.
+
+**Sources**: [S-002], [S-003], [S-005], [S-020], [S-045], [S-062], [S-063], [S-064], [S-065], [S-066], [S-068], [S-076], [S-182].
 
 ## Security, governance, and measurement implications
 
-Spending policy scope is an access control, so policy creation belongs to the governance model in [Governance](../04-governance-operating-model/index.md). Identity and data controls are in [Security](../05-security-compliance-responsible-ai/index.md); cost KPIs and review cadence are in [Measurement](../09-measurement-kpis/index.md).
+Spending policy scope is an access control. Only Global and Billing administrators create policies and set billing methods [S-064]; decision rights are in [Governance](../04-governance-operating-model/index.md). Cost KPIs (COS-L, COS-O) are defined in [Measurement and KPIs](../09-measurement-kpis/index.md), and the cost evidence for each stage gate is in [Roadmap and maturity](../10-roadmap-maturity/index.md).
 
 ## Known limitations and status
 
-- Terminology: add-on and Basic/Premium wording coexist (verified 2026-11-13) [S-020][S-061].
-- Copilot Managed Runtime, a usage-based service, is labeled preview in Cowork documentation (status preview, 2026-11-13) [S-006].
-- Services under usage-based billing are expanding; the list changes [S-062].
-- Government and sovereign cloud availability of Cowork and Copilot Credit services was not verified; commercial cloud is assumed. License options differ for US Government plans [S-061].
+- Licensing terminology mixes "add-on" and Basic/Premium wording (verified 2026-11-16) [S-061], [S-070].
+- Services under usage-based billing are expanding (list as of 2026-11-16) [S-062]; Copilot Managed Runtime and the Retrieval API are in preview [S-077], [S-066].
+- Cowork access after license removal while still in a policy: not documented by Microsoft (verified 2026-11-16).
+- Government and sovereign cloud availability of Cowork and Copilot Credit services is not verified; commercial cloud is assumed, and license options differ for US Government plans [S-061].
 
 ## Deferred detail
 
-- Deferred: price points, discount programs, and purchase models for credits (deepen in a future commercial annex to this section)
-- Deferred: cost forecasting model and per-persona budgets (deepen in 09-measurement-kpis)
+- Price points: not stated; use unit-based models and the official pricing page [S-072].
+- Purchase models: [Purchasing and bundles](./purchasing-and-bundles.md). Discount programs are agreement-specific and out of scope; confirm them with your commercial agreement.
+- Forecasting and per-persona budgets: [Credit budgeting and forecasting](./credit-budgeting-and-forecasting.md).
+- Deferred: automated showback exports through the Copilot Cost Management API, currently beta (deepen in 09-measurement-kpis)
 
 ## Related sections
 
-- [Governance](../04-governance-operating-model/index.md)
+- [Governance and operating model](../04-governance-operating-model/index.md)
 - [Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md)
 - [Measurement and KPIs](../09-measurement-kpis/index.md)
+- [Roadmap and maturity](../10-roadmap-maturity/index.md)
+- [Revalidation checklist](../12-appendix/revalidation-checklist.md)
 
 ## References
 
 - [S-020] What is Microsoft Copilot? (compare licenses): https://learn.microsoft.com/en-us/copilot/plan/copilot-overview
 - [S-061] License options for Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/plan/copilot-license-options
+- [S-070] Microsoft Copilot - Service Descriptions: https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 - [S-062] Usage-based billing and cost management for Copilot Credits: https://learn.microsoft.com/en-us/copilot/plan/usage-based-billing-overview-copilot-credits
 - [S-063] Managing AI experiences enabled by usage-based billing: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-credits
 - [S-064] Set up usage-based billing for Copilot Credits: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-copilot-credits-setup
 - [S-065] Monitor Copilot Credit spending: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-copilot-credits-monitor-spending
 - [S-045] Determine access controls for Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-access
+- [S-077] What is Microsoft Copilot Managed Runtime (preview): https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/
+- [S-066] Microsoft Copilot pay-as-you-go overview: https://learn.microsoft.com/en-us/copilot/plan/pay-as-you-go-overview
+- [S-068] Manage licenses for groups in the Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses
+- [S-072] Microsoft Copilot pricing (enterprise): https://www.microsoft.com/en-us/copilot/solutions/enterprise
+- [S-076] Create and manage budgets (Azure Cost Management): https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets
+- [S-182] Microsoft Copilot usage report: https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
 - [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
 - [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
-- [S-006] Manage Copilot Cowork for your organization: https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance
-- [S-007] Use plugins with Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugins

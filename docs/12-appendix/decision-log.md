@@ -463,3 +463,80 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: None for in-scope design.
 - **Affects**: 11, 12
 - **Sources**: [S-220], [S-221], [S-222]
+
+## DR-043 – Reference-architecture style for section 03 product-specific diagrams
+
+- **Status**: accepted
+- **Date**: 2026-11-16
+- **Context**: The licensing and cost guidance explains flows across several scopes (Microsoft 365 tenant, Microsoft 365 admin center, Azure subscription, finance). The foundation swimlane layout did not show scopes or the order of steps clearly.
+- **Options considered**: Keep the swimlane layout; adopt the Microsoft reference-architecture style (white canvas, titled boundary boxes, official icons with product names, numbered steps explained below the diagram).
+- **Decision**: Product-specific diagrams in section 03 use the reference-architecture style, and each one carries a numbered **Steps** list. Pages opt in with `diagram-style: reference` in the front matter, which the validator checks. Other sections keep the swimlane layout for now; evaluate the style for them when they are deepened.
+- **Consequences**: Numbers and box titles carry meaning without color, which keeps diagrams legible in grayscale. Two layouts coexist until other sections are revised.
+- **Affects**: 03-licensing-and-cost, 12-appendix
+- **Sources**: [S-002], [S-005], [S-073]
+
+## DR-044 – Power Platform icon set added for Microsoft Agent 365
+
+- **Status**: accepted
+- **Date**: 2026-11-16
+- **Context**: Microsoft Agent 365 is a required control-plane component, and the Microsoft 365 icon set has no icon for it. The official Power Platform icon set on Microsoft Learn contains a Microsoft Agent 365 icon.
+- **Options considered**: Keep a generic glyph; add the official Power Platform icon set; use community icon collections.
+- **Decision**: Add the Power Platform icon set and use only its Microsoft Agent 365 icon. Its Copilot Studio icon is never used because Copilot Studio is out of scope. Community collections are not official and are excluded. No official icon exists for Microsoft 365 Copilot, Copilot Cowork, Microsoft Purview, or the Microsoft 365 admin center, so the generic glyph or labeled neutral shape rule still applies and each legend says so.
+- **Consequences**: The set is kept locally in the ignored `docs/assets/icons/` folder and never committed; icons are embedded in the diagrams that use them.
+- **Affects**: 03-licensing-and-cost, 12-appendix
+- **Sources**: [S-073], [S-002]
+
+## DR-045 – Unit-based cost models without prices
+
+- **Status**: accepted
+- **Date**: 2026-11-16
+- **Context**: Prices differ by agreement, channel, and region and change over time. Stating list prices would go stale and could expose agreement details.
+- **Options considered**: State list prices; use unit-based models and link to official pricing.
+- **Decision**: Cost guidance uses units only (licenses, Copilot Credits, credits per task). It links to the official pricing page, and every number in an example is labeled "Illustrative example". Discount programs are agreement-specific and out of scope.
+- **Consequences**: Readers apply their own prices from their agreement. Forecasts stay valid when prices change.
+- **Affects**: 03-licensing-and-cost
+- **Sources**: [S-061], [S-072]
+
+## DR-046 – North Star defaults for license reclamation and spending alerts
+
+- **Status**: accepted
+- **Date**: 2026-11-16
+- **Context**: Organizations need starting values for reviewing unused licenses and for budget alerts. Microsoft provides the signals (per-user last activity date in the Copilot usage report; configurable alerts in spending policies) but no recommended thresholds.
+- **Options considered**: No defaults; align with the report's fixed period views (28 and 90 days); set North Star defaults.
+- **Decision**: Review a license after 30 days without Copilot activity and reclaim it after 60 days unless the cost owner records a justification; both apply to the per-user last activity date. Spending policy alerts are set at 50%, 75%, and 90% of the monthly policy limit. All values are labeled "North Star default, adjustable" and are not Microsoft guidance.
+- **Consequences**: Reclamation is a group membership change through group-based licensing, so it is auditable. Organizations can change the values without changing the process.
+- **Affects**: 03-licensing-and-cost
+- **Sources**: [S-182], [S-063], [S-068]
+
+## DR-047 – Cost owner and finance partner roles
+
+- **Status**: accepted
+- **Date**: 2026-11-16
+- **Context**: Cost decisions (budgets, spending policies, credit requests, reclamation) need accountable owners. The existing business owner role owned "funding", which overlapped with new cost responsibilities.
+- **Options considered**: Assign cost duties to the business owner; add cost owner and finance partner as canonical roles.
+- **Decision**: Add "cost owner" (accountable for the budget, spending policies, and license reclamation for a scope; often the business owner or a named delegate) and "finance partner" (sets the funding approach, reviews forecasts and allocation). The business owner keeps use-case value and the funding request. The full cost responsibility allocation lives on the spending policy patterns page; section 04 names the roles in one line.
+- **Consequences**: Every spending policy and budget has a named cost owner. Administrative roles in the Microsoft 365 admin center stay separate from these accountability roles.
+- **Affects**: 03-licensing-and-cost, 04-governance-operating-model, 12-appendix
+- **Sources**: [S-064]
+
+## DR-048 – Cost content placement in placeholder sections
+
+- **Status**: accepted
+- **Date**: 2026-11-16
+- **Context**: Sections 04 to 11 are placeholders that later specifications will deepen. The cost guidance needs cost KPIs, gate evidence, and role references to have one home each without restructuring those sections.
+- **Options considered**: Add new KPI ids, table columns, and sections; extend existing content minimally and keep the detail in section 03.
+- **Decision**: Extend the existing COS-L and COS-O KPI definitions instead of adding KPI ids; add a short "Cost evidence:" clause to each stage's exit criteria in the roadmap stage table; add one line on cost owner and finance partner under the governance responsibility table; replace the measurement section's unit-economics deferred entry with a pointer to section 03. Purchasing channels, bundles, and Microsoft Agent 365 licensing get their own page in section 03 to keep pages within the length target.
+- **Consequences**: Placeholder sections keep their structure for later specifications. Cost detail is maintained in section 03.
+- **Affects**: 03-licensing-and-cost, 04-governance-operating-model, 09-measurement-kpis, 10-roadmap-maturity
+- **Sources**: [S-065]
+
+## DR-049 – Licensing and credit facts revalidated for the licensing and cost guidance
+
+- **Status**: accepted
+- **Date**: 2026-11-16
+- **Context**: Rewriting section 03 re-verified the foundation statements against Microsoft Learn. Four points differ from or extend what was written on 2026-11-13.
+- **Options considered**: Keep the foundation wording; update the guidance to the current Learn statements and record the differences.
+- **Decision**: (1) Copilot Credits are consumed in three tiers: prepaid capacity packs, then the Copilot Credit Pre-purchase Plan (P3), then pay-as-you-go; the foundation said only "prepaid before pay-as-you-go". (2) The license options page uses "Microsoft Copilot" add-on wording and does not use Basic/Premium; the service description still distinguishes Basic and Premium features, so the North Star keeps Microsoft 365 Copilot (Premium) for the full license. (3) Learn states both that Cowork requires a Microsoft 365 Copilot license and that access is granted only through a spending policy; the effect of removing the license while a user is still in a policy that selects Cowork is not documented, so the guidance labels it "not documented" and treats both as required. (4) Section 02 said Microsoft Agent 365 "is licensed separately per user"; it is licensed per user, stand-alone or included with Microsoft 365 E7, and baseline registry features come with Microsoft 365 plans, so section 02 now says so and links to the purchasing page.
+- **Consequences**: Funding guidance and limits use the three-tier order. Reclamation guidance warns that Cowork behavior after license removal must be confirmed.
+- **Affects**: 02-target-architecture, 03-licensing-and-cost
+- **Sources**: [S-064], [S-061], [S-070], [S-020], [S-045], [S-075], [S-069], [S-081]
