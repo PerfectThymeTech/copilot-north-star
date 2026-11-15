@@ -10,11 +10,11 @@ last-reviewed: 2026-11-13
 
 ## Summary
 
-Governance for Microsoft 365 Copilot and Copilot Cowork works when decision rights are explicit and enforced by tooling. Use four policy layers, give each decision one accountable role, keep makers from approving their own work, and record every exception with an owner, rationale, and expiry. Microsoft Agent 365 is a required control-plane component for agent and skill inventory and lifecycle; baseline inventory is included with Microsoft 365 plans, advanced features need a separate license.
+Governance for Microsoft 365 Copilot and Copilot Cowork works when decision rights are explicit and enforced by tooling. Use four policy layers, give each decision one accountable role, keep makers from approving their own work, and record every exception with an owner, rationale, and expiry. Microsoft Agent 365 is a required control-plane component for agent and skill inventory and lifecycle; baseline inventory comes with Microsoft 365 plans, advanced features need a separate license.
 
 ## Purpose and audience
 
-This section defines who decides what, which policies apply at which layer, and which products enforce them.
+This section defines who decides what, at which policy layer, and which products enforce it.
 
 ## Key considerations
 
@@ -35,30 +35,32 @@ This section defines who decides what, which policies apply at which layer, and 
 |---|---|---|---|---|---|---|---|---|---|
 | Enterprise AI policy, risk tiers, and exceptions | **C** | **C** | **R** | **I** | **I** | **I** | **A**/**R** | **C** | **C** |
 | Platform policy and reference architecture | **A**/**R** | **C** | **I** | **I** | **C** | **I** | **C** | **I** | **R** |
-| Use-case value and funding | **C** | **C** | **A**/**R** | **C** | **I** | **C** | **I** | **C** | **I** |
+| Use-case value and funding request | **C** | **C** | **A**/**R** | **C** | **I** | **C** | **I** | **C** | **I** |
 | Data, tool, and permission approval | **C** | **A**/**R** | **C** | **C** | **I** | **I** | **I** | **I** | **C** |
 | Build and maintain | **C** | **C** | **A** | **R** | **C** | **I** | **I** | **I** | **C** |
 | Evaluation, release evidence, and publishing | **A**/**R** | **R** | **C** | **R** | **C** | **C** | **I** | **I** | **C** |
 | Monitoring, recertification, and retirement | **A** | **C** | **R** | **R** | **R** | **I** | **I** | **I** | **I** |
 | Roadmap, adoption, and measurement | **C** | **I** | **C** | **I** | **C** | **R** | **I** | **A**/**R** | **C** |
 
+Cost owner: accountable for budgets, spending policies, and license reclamation; finance partner: sets the funding approach ([details](../03-licensing-and-cost/spending-policy-patterns.md)).
+
 ### Separation of duties
 
-Makers must not self-approve broad publication, sensitive connectors, production credentials, high-risk exceptions, or their own security and responsible AI evidence. Enforce this in the publishing workflow.
+Makers must not self-approve broad publication, sensitive connectors, production credentials, high-risk exceptions, or their own assurance evidence. Enforce this in the publishing workflow.
 
 ### Inventory and lifecycle
 
-The agent registry in the Microsoft 365 admin center lists Microsoft, partner, organization-published, and creator-shared agents, with owners, usage, and ownerless and unmanaged agents [S-082]. Admins can enable, assign, block, or remove agents [S-083] and control plugin, skill, and MCP server availability by publisher and audience [S-084][S-006]. Record owner, purpose, data classification, permissions, and retention for every production extension. Lifecycle: [Extensibility](../06-extensibility/index.md).
+The agent registry in the Microsoft 365 admin center lists Microsoft, partner, organization-published, and creator-shared agents, with owners, usage, and ownerless and unmanaged agents [S-082]. Admins can enable, assign, block, or remove agents [S-083] and control plugin, skill, and MCP server availability by publisher and audience [S-084][S-006]. Record owner, purpose, data classification, permissions, and retention per production extension. Lifecycle: [Extensibility](../06-extensibility/index.md).
 
 ### Exceptions
 
-Every exception has an owner, a rationale, and an expiry. Record it with the [exception template](../12-appendix/exception-template.md), and close or renew it at expiry.
+Record every exception (owner, rationale, expiry) with the [exception template](../12-appendix/exception-template.md); close or renew it at expiry.
 
 ### Microsoft Agent 365 as a required control-plane component
 
 Microsoft Agent 365 is the control plane for discovering, managing, governing, and securing agents, including third-party agents [S-081][S-024]. Status verified 2026-11-13:
 
-- **Availability**: generally available for the Commercial segment, per user [S-024].
+- **Availability**: generally available, Commercial segment, per user [S-024].
 - **Licensing**: stand-alone, or included with Microsoft 365 E7 [S-081]; one qualifying user license is needed, preferably Microsoft E5 [S-024].
 - **In Microsoft 365 plans**: registry inventory, basic governance actions, rules-based lifecycle automation [S-081].
 - **Needs Agent 365 or E7/G7**: policy templates, observability, tenant-wide tool control, and Entra, Purview, Defender, and Intune extensions [S-081].
@@ -66,11 +68,11 @@ Microsoft Agent 365 is the control plane for discovering, managing, governing, a
 ## Recommendations
 
 1. Adopt the four policy layers with a named owner each; the AI council owns layer 1 and approves risk tiers.
-2. Adopt the responsibility allocation with one accountable role per activity.
+2. Assign one accountable role per activity.
 3. Implement Microsoft Agent 365 as the inventory and lifecycle control point; start with the baseline registry and confirm your license first. *Cost: see [Licensing and cost](../03-licensing-and-cost/index.md).*
 4. Require a named owner for every agent, skill, and plugin, and review ownerless and unmanaged entries monthly.
 5. Route every deviation through the exception template with an expiry.
-6. Tier controls by risk, so personal experiments carry lighter assurance.
+6. Tier controls by risk; personal experiments carry lighter assurance.
 
 ## Diagrams
 
@@ -117,7 +119,7 @@ flowchart TD
 
 ## Security, governance, and measurement implications
 
-Identity and data controls: [Security](../05-security-compliance-responsible-ai/index.md). Spending policies: [Licensing and cost](../03-licensing-and-cost/index.md). Governance KPIs: [Measurement](../09-measurement-kpis/index.md).
+Identity and data controls: [Security](../05-security-compliance-responsible-ai/index.md). Spending policies and cost roles: [Licensing and cost](../03-licensing-and-cost/index.md). Governance KPIs: [Measurement](../09-measurement-kpis/index.md).
 
 ## Known limitations and status
 

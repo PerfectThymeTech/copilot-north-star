@@ -12,7 +12,13 @@ Each topic has exactly one home section. Other sections link to it instead of re
 |---|---|
 | Which products and clouds are covered | [01 Vision and scope](./01-vision-and-scope/index.md) |
 | Component names and architecture layers | [02 Target architecture](./02-target-architecture/index.md) |
-| Spending policies and Copilot Credits | [03 Licensing and cost](./03-licensing-and-cost/index.md) |
+| Who gets a Microsoft 365 Copilot license | [03 Entitlements and license planning](./03-licensing-and-cost/entitlements-and-license-planning.md) |
+| Purchasing channels, bundles, and Microsoft Agent 365 licensing | [03 Purchasing and bundles](./03-licensing-and-cost/purchasing-and-bundles.md) |
+| License reclamation and reassignment | [03 License lifecycle](./03-licensing-and-cost/license-lifecycle.md) |
+| Copilot Credit forecasting and funding | [03 Credit budgeting and forecasting](./03-licensing-and-cost/credit-budgeting-and-forecasting.md) |
+| Spending policies, limits, and credit requests | [03 Spending policy patterns](./03-licensing-and-cost/spending-policy-patterns.md) |
+| Showback and cost reports | [03 Usage tracking and showback](./03-licensing-and-cost/usage-tracking-and-showback.md) |
+| Cost optimization and unit cost | [03 Optimization and unit economics](./03-licensing-and-cost/optimization-and-unit-economics.md) |
 | Who approves a plugin for broad publication | [04 Governance and operating model](./04-governance-operating-model/index.md) |
 | Microsoft Agent 365 inventory and lifecycle | [04 Governance and operating model](./04-governance-operating-model/index.md) |
 | Sensitivity labels, DLP, oversharing | [05 Security, compliance, and responsible AI](./05-security-compliance-responsible-ai/index.md) |
@@ -28,9 +34,9 @@ Each topic has exactly one home section. Other sections link to it instead of re
 
 ## Conventions
 
-- **Section pages (01–11)** follow `specs/001-north-star-docs-foundation/contracts/section-page.md`: front matter, then Summary, Purpose and audience, Key considerations, Recommendations, Diagrams, Security, governance, and measurement implications, Known limitations and status, Deferred detail, Related sections, and References. Aim for about one to two pages.
+- **Section pages (01–11)** follow `specs/001-north-star-docs-foundation/contracts/section-page.md`: front matter, then Summary, Purpose and audience, Key considerations, Recommendations, Diagrams, Security, governance, and measurement implications, Known limitations and status, Deferred detail, Related sections, and References. Aim for about one to two pages. Additional pages inside a section folder (for example `docs/03-licensing-and-cost/license-lifecycle.md`) follow the same contract (`specs/002-licensing-cost-management/contracts/section-subpage.md`) and link back to the section page.
 - **Recommendations stay short** and focused on the core action. Add a one-sentence note on assumptions, trade-offs, alternatives, or cost only where it is material.
-- **Diagrams**: every content section has one generic diagram (inline Mermaid) and one product-specific diagram (`.drawio.svg` with uncompressed XML). Each has an id `D-<section>-<nn>`, a legend, a caption stating the decision it supports, a text description, and sources. List each diagram once in the [diagram index](./12-appendix/diagram-index.md).
+- **Diagrams**: every content section has one generic diagram (inline Mermaid) and one product-specific diagram (`.drawio.svg` with uncompressed XML). Each has an id `D-<section>-<nn>`, a legend, a caption stating the decision it supports, a text description, and sources. List each diagram once in the [diagram index](./12-appendix/diagram-index.md). Pages with `diagram-style: reference` in the front matter use the reference-architecture style (titled boundary boxes, numbered steps) and need a numbered **Steps** list below each product-specific diagram.
 - **Icons**: use only official Microsoft icons, unmodified (no cropping, flipping, rotating, recoloring, or distortion). Where no official icon exists, use a generic glyph or a labeled neutral shape and say so in the legend. Icon sets are never committed: keep them in the ignored `docs/assets/icons/` folder, and embed only the icons a diagram uses.
 - **Citations and status labels**: cite product claims with a source id `[S-nnn]` from the [source register](./12-appendix/source-register.md), prefer Microsoft Learn, and label preview, limited, or regional items with status and verification date. Commercial cloud is assumed.
 - **Terminology**: use the names in the [glossary](./12-appendix/glossary.md). Use "declarative agent". Copilot Studio is out of scope and appears only in scope statements or short factual notes in the appendix.
@@ -59,8 +65,16 @@ Consolidated from each section's `Deferred detail` entries.
 | 02 | Tenant, environment, and multi-geo topology | 08-integration-workflows |
 | 02 | Component-level reference designs and sizing | 02-target-architecture |
 | 02 | Network and endpoint requirements | 08-integration-workflows |
-| 03 | Price points, discount programs, and purchase models for credits | A commercial annex to 03-licensing-and-cost |
-| 03 | Cost forecasting model and per-persona budgets | 09-measurement-kpis |
+| 03 | Automated showback exports and unit economics workbook on the Copilot Cost Management API (beta) | 09-measurement-kpis |
+| 03 | Industry-specific persona catalogs | 07-adoption-change |
+| 03 | Channel-specific commercial terms for Copilot licenses (discount programs stay out of scope) | 03-licensing-and-cost/purchasing-and-bundles.md |
+| 03 | Government and sovereign cloud purchasing | 03-licensing-and-cost |
+| 03 | Automation of the monthly inactivity check and licensing group changes | 11-continuous-evaluation |
+| 03 | User and manager notification templates for license review and reclamation | 07-adoption-change |
+| 03 | Per-service credits-per-task benchmarks and Copilot Chat pay-as-you-go meter-level forecasting | 03-licensing-and-cost |
+| 03 | Spending policy templates for regulated business units | 05-security-compliance-responsible-ai |
+| 03 | Chargeback rate cards and internal invoicing rules | A commercial annex to 03-licensing-and-cost |
+| 03 | Support cost allocation for extensions | 04-governance-operating-model |
 | 04 | Risk-tier definitions and certification criteria per tier | 06-extensibility |
 | 04 | AI council charter, meeting cadence, and escalation paths | 12-appendix |
 | 05 | Threat model and red-team scenarios for skills and plugins | 06-extensibility |
@@ -77,7 +91,6 @@ Consolidated from each section's `Deferred detail` entries.
 | 08 | Network, proxy, and identity configuration runbooks | 05-security-compliance-responsible-ai |
 | 09 | Numeric KPI thresholds and baselines per use case | A later measurement specification under 09-measurement-kpis |
 | 09 | Power BI and Insights Analyst report templates | 09-measurement-kpis |
-| 09 | Unit economics model for Copilot Credits | 03-licensing-and-cost |
 | 10 | Sample evidence pack templates per gate | 10-roadmap-maturity |
 | 10 | Numeric thresholds per KPI and use-case tier | 09-measurement-kpis |
 | 10 | A calendar-based rollout plan for a specific organization | 07-adoption-change |

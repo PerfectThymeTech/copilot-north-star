@@ -9,8 +9,22 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-02-01 | Capability context | generic | 02 | inline |
 | D-02-02 | Logical architecture | generic | 02 | inline |
 | D-02-03 | Solution overview | product-specific | 02 | docs/02-target-architecture/diagrams/solution-overview.drawio.svg |
-| D-03-01 | Entitlement and cost control flow | generic | 03 | inline |
-| D-03-02 | Entitlement and cost control with Microsoft products | product-specific | 03 | docs/03-licensing-and-cost/diagrams/entitlement-and-cost.drawio.svg |
+| D-03-01 | Licensing and cost operating model | generic | 03 | inline |
+| D-03-02 | Licensing and cost with Microsoft products | product-specific | 03 | docs/03-licensing-and-cost/diagrams/licensing-cost-overview.drawio.svg |
+| D-03-03 | Persona-to-entitlement decision | generic | 03 | inline |
+| D-03-04 | License planning with Microsoft products | product-specific | 03 | docs/03-licensing-and-cost/diagrams/license-planning.drawio.svg |
+| D-03-05 | Purchase decision by channel and bundle | generic | 03 | inline |
+| D-03-06 | Purchasing routes and bundles with Microsoft products | product-specific | 03 | docs/03-licensing-and-cost/diagrams/purchasing-and-bundles.drawio.svg |
+| D-03-07 | License lifecycle states | generic | 03 | inline |
+| D-03-08 | License lifecycle with Microsoft products | product-specific | 03 | docs/03-licensing-and-cost/diagrams/license-lifecycle.drawio.svg |
+| D-03-09 | Forecast to limits flow | generic | 03 | inline |
+| D-03-10 | Copilot Credit funding and Copilot Chat pay-as-you-go | product-specific | 03 | docs/03-licensing-and-cost/diagrams/credit-funding.drawio.svg |
+| D-03-11 | Policy decision flow | generic | 03 | inline |
+| D-03-12 | Spending policy patterns in the Microsoft 365 admin center | product-specific | 03 | docs/03-licensing-and-cost/diagrams/spending-policy-patterns.drawio.svg |
+| D-03-13 | Consumption to showback flow | generic | 03 | inline |
+| D-03-14 | Usage tracking with Microsoft products | product-specific | 03 | docs/03-licensing-and-cost/diagrams/usage-tracking.drawio.svg |
+| D-03-15 | Optimization cycle | generic | 03 | inline |
+| D-03-16 | Optimization levers with Microsoft products | product-specific | 03 | docs/03-licensing-and-cost/diagrams/optimization-levers.drawio.svg |
 | D-04-01 | Governance layers and decision flow | generic | 04 | inline |
 | D-04-02 | Control plane with Microsoft products | product-specific | 04 | docs/04-governance-operating-model/diagrams/control-plane.drawio.svg |
 | D-05-01 | Data protection and identity flow | generic | 05 | inline |

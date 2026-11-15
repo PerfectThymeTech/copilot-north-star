@@ -10,25 +10,25 @@ last-reviewed: 2026-11-13
 
 ## Summary
 
-The North Star is reached in five stages: Foundation, Controlled pilot, Production, Scale, and Agentic enterprise. Each stage has objectives, mandatory controls, KPIs, and exit criteria; each stage's entry criteria are the previous stage's exit criteria. Progression is gated on evidence (KPI results, test results, audit samples, cost reports), not elapsed time, and the AI council decides each gate. The stages are a North Star recommendation, not Microsoft-defined levels; revalidate the named controls before each review.
+The North Star is reached in five stages: Foundation, Controlled pilot, Production, Scale, and Agentic enterprise. Each stage has objectives, mandatory controls, KPIs, and exit criteria; each stage's entry criteria are the previous stage's exit criteria. Progression is gated on evidence (KPI results, test results, audit samples, cost reports), not elapsed time, and the AI council decides each gate. Revalidate the named controls before each review.
 
 ## Purpose and audience
 
-This section lets a program lead place the organization on the maturity path and know what is needed to advance. The AI council uses it for gate decisions, enterprise architects to sequence architecture, and platform owners to schedule control rollout.
+Program leads place the organization on the maturity path and see what is needed to advance; the AI council uses it for gate decisions, architects and platform owners to sequence architecture and controls.
 
 ## Key considerations
 
 ### Maturity path
 
-KPI ids refer to the [KPI catalog](../09-measurement-kpis/index.md). Numeric thresholds are set at stage entry and recorded with the baseline.
+KPI ids refer to the [KPI catalog](../09-measurement-kpis/index.md).
 
 | Stage | Objectives | Mandatory controls | KPIs | Entry criteria | Exit criteria |
 |---|---|---|---|---|---|
-| 1. Foundation | Agree taxonomy, risk tiers, architecture, operating model; make data ready | AI council and platform owner named; audit enabled; oversharing assessment; Cowork access limited by spending policy; asset inventory schema; incident path | SEC-L, COS-L, GOV-L, VAL-L | Executive sponsor and program lead named | Architecture and policies approved; pilot scope risk-assessed; SEC-L and COS-L meet thresholds; audit and cost controls tested; baselines recorded (VAL-L) |
-| 2. Controlled pilot | Validate scenarios with named groups; built-in capabilities and skills-only plugins first | Identity policies for pilot group; audit review; ring-scoped rollout; human approval of actions; weekly review; support channel; baseline test sets | ADO-L, ADO-O, QUA-O, SEC-O, COS-O, VAL-O | Foundation exit criteria met | Outcome targets met (VAL-O); no unresolved critical findings (SEC-O); cost forecast validated (COS-O); owners accept risk |
-| 3. Production | Promote repeatable scenarios to supported service | Dev, test, and production separation; release approval; regression, adversarial, and security testing; service levels; DLP and sensitivity labels; incident runbooks | REL-L, REL-O, QUA-L, QUA-O, SEC-O, COS-O | Controlled pilot exit criteria met | Two stable release cycles (REL-L, REL-O); tested rollback; operational acceptance; audit evidence complete (SEC-O) |
-| 4. Scale | Federate delivery across business units with reusable components | Certification tiers; catalog; inventory reconciled with deployed assets; quarterly owner, access, and value review; showback | REU-L, REU-O, GOV-L, GOV-O, ADO-L, COS-O | Production exit criteria met | Several business units deliver without weakening controls; GOV-O within threshold; inventory reconciles; cost and value reviewed (VAL-O, COS-O) |
-| 5. Agentic enterprise | Delegate bounded multi-step work across systems with defined autonomy limits | Continuous evaluation; runtime risk monitoring; tested way to block an agent or remove Cowork access; model-change regression; executive risk review | VAL-O, SEC-O, REL-O, GOV-O, QUA-O | Scale exit criteria met | Agentic processes improve outcomes within approved risk and cost limits and stay reversible and accountable; reviewed annually |
+| 1. Foundation | Agree taxonomy, risk tiers, architecture, operating model; make data ready | AI council and platform owner named; audit enabled; oversharing assessment; Cowork access limited by spending policy; asset inventory schema; incident path | SEC-L, COS-L, GOV-L, VAL-L | Executive sponsor and program lead named | Architecture and policies approved; pilot scope risk-assessed; SEC-L and COS-L meet thresholds; audit and cost controls tested; baselines recorded (VAL-L); Cost evidence: persona entitlement plan, cost owners named |
+| 2. Controlled pilot | Validate scenarios with named groups; built-in capabilities and skills-only plugins first | Identity policies for pilot group; audit review; ring-scoped rollout; human approval of actions; weekly review; support channel; baseline test sets | ADO-L, ADO-O, QUA-O, SEC-O, COS-O, VAL-O | Foundation exit criteria met | Outcome targets met (VAL-O); no unresolved critical findings (SEC-O); cost forecast validated (COS-O); owners accept risk; Cost evidence: pilot spending policy with alerts, forecast |
+| 3. Production | Promote repeatable scenarios to supported service | Dev, test, and production separation; release approval; regression, adversarial, and security testing; service levels; DLP and sensitivity labels; incident runbooks | REL-L, REL-O, QUA-L, QUA-O, SEC-O, COS-O | Controlled pilot exit criteria met | Two stable release cycles (REL-L, REL-O); tested rollback; operational acceptance; audit evidence complete (SEC-O); Cost evidence: monthly showback, license reclamation active |
+| 4. Scale | Federate delivery across business units with reusable components | Certification tiers; catalog; inventory reconciled with deployed assets; quarterly owner, access, and value review; showback | REU-L, REU-O, GOV-L, GOV-O, ADO-L, COS-O | Production exit criteria met | Several business units deliver without weakening controls; GOV-O within threshold; inventory reconciles; cost and value reviewed (VAL-O, COS-O); Cost evidence: unit cost per successful task, optimization review held |
+| 5. Agentic enterprise | Delegate bounded multi-step work across systems with defined autonomy limits | Continuous evaluation; runtime risk monitoring; tested way to block an agent or remove Cowork access; model-change regression; executive risk review | VAL-O, SEC-O, REL-O, GOV-O, QUA-O | Scale exit criteria met | Agentic processes improve outcomes within approved risk and cost limits and stay reversible and accountable; reviewed annually; Cost evidence: total cost per extension reviewed |
 
 ### Evidence-gated progression
 
@@ -40,10 +40,10 @@ Entra security groups scope the spending policy that grants Cowork access, an ac
 
 ## Recommendations
 
-1. Start at Foundation and declare the current stage openly; do not skip stages, because each stage's controls feed the next stage's entry criteria.
+1. Start at Foundation, declare the current stage openly, and do not skip stages.
 2. Set numeric thresholds for each exit criterion at stage entry and record them with the baseline.
 3. Require an evidence pack for every gate and have the AI council record each decision, including holds and reversions.
-4. Pilot built-in capabilities and skills-only plugins first. *This trades breadth for lower risk, because write-capable connectors raise the approval burden.*
+4. Pilot built-in capabilities and skills-only plugins first. *Trades breadth for lower risk.*
 5. Re-run the gate review when a major capability, policy, or model changes; see [Continuous evaluation](../11-continuous-evaluation/index.md).
 
 ## Diagrams

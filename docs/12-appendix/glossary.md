@@ -25,6 +25,13 @@ Copilot Studio is out of scope for this North Star; it is not defined here.
 | Usage-based billing | A billing model that charges for AI experiences by actual consumption, measured in Copilot Credits; it complements per-user subscription licensing. Cowork access requires it. | [S-062] | usage-based billing | pay-as-you-go (a separate, related billing method; do not use as a synonym) |
 | Copilot Credits | The unit in which usage-based consumption is measured for eligible Microsoft services such as Cowork; consumption is reviewed in Cost Management in the Microsoft 365 admin center. | [S-062], [S-065] | Copilot Credits | – |
 | Spending policy | A policy in Cost Management in the Microsoft 365 admin center that scopes users or groups, selects agents and services such as Cowork, sets limits and alerts, and selects a billing method. For Cowork it is also the access grant, so it is an access control and not only a budget. | [S-006], [S-063], [S-045] | spending policy | budget (do not use as a synonym) |
+| Copilot Credit Pre-purchase Plan (P3) | A prepaid purchase of Copilot Credits used as a billing method for usage-based billing; prepaid credits are consumed before pay-as-you-go. | [S-063], [S-064] | Copilot Credit Pre-purchase Plan (P3) | – |
+| Prepaid capacity pack | Existing prepaid Copilot Credit capacity that can fund usage-based billing alongside or instead of a pre-purchase plan. | [S-064] | prepaid capacity pack | – |
+| Pay-as-you-go billing policy | A billing policy in the Microsoft 365 admin center (Billing > Pay-as-you-go) that bills Copilot Chat agents, SharePoint agents, and the Retrieval API to a linked Azure subscription. It is a separate billing method from Copilot Credit spending policies. | [S-066] | pay-as-you-go billing policy | spending policy (do not use as a synonym) |
+| License reclamation | North Star term for removing an unused Microsoft 365 Copilot license from a user, preferably by group membership, so it returns to the license pool for reassignment. | [S-067], [S-068] | license reclamation | – |
+| Showback | North Star default cost allocation model: consumption and cost are reported to business units, capabilities, and processes without internal billing. | [S-001] | showback | – |
+| Chargeback | Optional cost allocation model in which consumption is billed internally to business units; depends on the organization's finance model. | [S-001] | chargeback | – |
+| Unit cost | North Star measure of licenses or Copilot Credits per unit of value, such as per active licensed user, per successful task, or per business outcome. | [S-001] | unit cost | – |
 | Microsoft 365 Copilot (Basic) and (Premium) | Current Learn license names: Basic has standard access and no add-on license; Premium has the Microsoft 365 Copilot add-on license with priority access and work-data grounding. Learn also still uses "add-on" wording, so validate commercial terms against Product Terms. | [S-020], [S-061] | Microsoft 365 Copilot (Premium) for the full license; Microsoft 365 Copilot (Basic) for the standard tier | – |
 | Agent registry | The inventory in the Microsoft 365 admin center (Agents > All Agents > Registry) that lists Microsoft, partner, organization-published, and creator-shared agents, with owners and unmanaged or ownerless counts. | [S-082] | agent registry | Agent Registry (capitalize only as a UI label) |
 | Conditional Access | The Microsoft Entra policy engine that combines signals such as user, device, location, and risk to enforce access decisions. | [S-108] | Conditional Access | – |
@@ -55,13 +62,15 @@ Front matter `audience` values in section pages must come from this list.
 |---|---|
 | platform owner | Owns the Copilot and Cowork platform configuration, policy baseline, and reference architecture. |
 | security and compliance reviewer | Approves data, tool, and permission use; reviews security and responsible AI evidence. |
-| business owner | Owns the use case value, funding, and acceptance of risk and support. |
+| business owner | Owns the use case value, funding request, and acceptance of risk and support. |
 | maker/developer | Builds and maintains skills, plugins, and agents. |
 | operations and support | Monitors, supports, and handles incidents. |
 | adoption champion | Drives local adoption, shares practices, and gathers feedback. |
 | AI council | Decides enterprise AI policy, risk tiers, and exceptions. |
 | program lead | Runs the Copilot and Cowork program, roadmap, and measurement. |
 | enterprise architect | Owns the North Star architecture and its consistency. |
+| cost owner | Accountable for the budget, spending policies, and license reclamation decisions for a scope; often the business owner or a named delegate. |
+| finance partner | Sets the funding approach and reviews forecasts and cost allocation. |
 
 ## Architecture components
 
