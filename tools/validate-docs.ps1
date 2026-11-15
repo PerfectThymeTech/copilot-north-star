@@ -2,7 +2,9 @@
 <#
 .SYNOPSIS
   Validates the North Star documentation against the structure contracts in
-  specs/001-north-star-docs-foundation/contracts/.
+  specs/001-north-star-docs-foundation/contracts/ and
+  specs/002-licensing-cost-management/contracts/ (every page in a section folder,
+  reference-style diagram Steps lists).
 .DESCRIPTION
   Failures make the script exit with code 1. Warnings are reported but do not fail the run.
   Requires PowerShell 7+. No external dependencies.
@@ -103,12 +105,20 @@ $requiredHeadings = @(
 $diagramDefs = @{}     # id -> file
 $headingSeen = @{}     # duplicate ### heading detection
 
-# ---------- Section pages 01-11 ----------
-foreach ($sec in (Get-ChildItem -Path $docs -Directory | Where-Object { $_.Name -match '^(0[1-9]|1[01])-' } | Sort-Object Name)) {
-  $page = Join-Path $sec.FullName 'index.md'
+# ---------- Section pages 01-11 (index.md and every other page in the section folder) ----------
+$sectionPages = foreach ($sec in (Get-ChildItem -Path $docs -Directory | Where-Object { $_.Name -match '^(0[1-9]|1[01])-' } | Sort-Object Name)) {
+  $idx = Join-Path $sec.FullName 'index.md'
+  if (-not (Test-Path -LiteralPath $idx)) { Fail "$(Rel $idx) is missing" }
+  Get-ChildItem -Path $sec.FullName -Filter *.md -File |
+  Sort-Object @{ Expression = { $_.Name -ne 'index.md' } }, Name |
+  ForEach-Object { [pscustomobject]@{ Section = $sec; Path = $_.FullName } }
+}
+foreach ($sp in $sectionPages) {
+  $sec = $sp.Section
+  $page = $sp.Path
   $rel = Rel $page
   $text = Read-Text $page
-  if (-not $text) { Fail "$rel is missing"; continue }
+  if (-not $text) { Fail "$rel is empty"; continue }
 
   # front matter
   $fm = Get-FrontMatter $text
@@ -124,7 +134,9 @@ foreach ($sec in (Get-ChildItem -Path $docs -Directory | Where-Object { $_.Name 
       $aud = $fm['audience'].Trim('[', ']') -split ',' | ForEach-Object { $_.Trim().ToLowerInvariant() } | Where-Object { $_ }
       foreach ($a in $aud) { if ($a -notin $roles) { Fail "$rel audience '$a' is not in the glossary role list" } }
     }
+    if ($fm.ContainsKey('diagram-style') -and $fm['diagram-style'] -ne 'reference') { Fail "$rel diagram-style must be 'reference' when set" }
   }
+  $referenceStyle = ($fm -and $fm.ContainsKey('diagram-style') -and $fm['diagram-style'] -eq 'reference')
 
   $body = $text -replace '^---\r?\n.*?\r?\n---\r?\n', ''
   $lines = $body -split "`r?`n"
@@ -152,7 +164,7 @@ foreach ($sec in (Get-ChildItem -Path $docs -Directory | Where-Object { $_.Name 
   }
 
   $summary = Get-Block $lines 'Summary'
-  $summaryWords = ($summary -split '\s+' | Where-Object { $_ }).Count
+  $summaryWords = @($summary -split '\s+' | Where-Object { $_ }).Count
   if ($summaryWords -gt 150) { Warn "$rel Summary has $summaryWords words (limit 150)" }
 
   $deferred = Get-Block $lines 'Deferred detail'
@@ -170,7 +182,7 @@ foreach ($sec in (Get-ChildItem -Path $docs -Directory | Where-Object { $_.Name 
   $core = ($lines -join "`n")
   $core = $core -replace '(?s)## Diagrams.*?(?=\n## )', ''
   $core = $core -replace '(?s)## References.*$', ''
-  $words = ($core -split '\s+' | Where-Object { $_ }).Count
+  $words = @($core -split '\s+' | Where-Object { $_ }).Count
   if ($words -lt 400 -or $words -gt 900) { Warn "$rel is $words words outside diagrams and references (target about 400-900)" }
 
   # diagrams
@@ -193,6 +205,11 @@ foreach ($sec in (Get-ChildItem -Path $docs -Directory | Where-Object { $_.Name 
     }
     if ($tm.Success -and $tm.Groups[1].Value -eq 'generic' -and $blk -notmatch '```mermaid') { Fail "$rel $id is generic but has no mermaid block" }
     if ($tm.Success -and $tm.Groups[1].Value -eq 'product-specific') {
+      if ($referenceStyle) {
+        $sm = [regex]::Match($blk, '(?s)\*\*Steps\*\*:\s*\n(.*?)(?=\n\*\*[A-Z][a-z]+\*\*:|\z)')
+        $stepCount = if ($sm.Success) { ([regex]::Matches($sm.Groups[1].Value, '(?m)^\d+\.\s+\S')).Count } else { 0 }
+        if ($stepCount -lt 2) { Fail "$rel $id uses diagram-style reference but has no **Steps**: list with at least two numbered items" }
+      }
       $im = [regex]::Match($blk, '!\[([^\]]+)\]\(([^)]+\.drawio\.svg)\)')
       if (-not $im.Success) { Fail "$rel $id is product-specific but has no ![alt](….drawio.svg) image with alt text" }
       else {
