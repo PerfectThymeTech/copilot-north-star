@@ -123,7 +123,7 @@ flowchart LR
 5. Cost analysis provides the pay-as-you-go costs to the showback report.
 6. The showback report goes to the monthly cost review, attended by the cost owner and finance partner.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; official icons from the Microsoft Entra, Azure, Microsoft 365 (generic glyphs) and Power Platform (Microsoft Agent 365) sets [S-002], [S-003], [S-005], [S-073]; products without an official icon (Microsoft 365 Copilot, Copilot Cowork, Microsoft 365 admin center, Microsoft Purview) use a generic Microsoft 365 glyph or a dashed neutral shape labeled with the product name.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; dashed connectors link the monthly review to its attendees and are unnumbered; official Azure Cost Management and Cost Analysis icons [S-005]; generic Microsoft 365 glyphs [S-002] for the Copilot usage report, cost management dashboard, and pay-as-you-go billing policy (no official Microsoft 365 admin center icon exists), the showback report, the monthly review, and roles.
 
 **Caption**: Shows which Microsoft reports feed showback, and that Copilot Chat pay-as-you-go is tracked in the Azure subscription, separate from Copilot Credits.
 
@@ -164,6 +164,4 @@ User-level consumption and activity are personal data; share them in aggregate b
 - [S-182] Microsoft Copilot usage report (Microsoft 365 admin center): https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage
 - [S-184] How to use the Consumption Dashboard in Insights: https://learn.microsoft.com/en-us/viva/insights/org-team-insights/ai-cost-dashboard
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
-- [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
 - [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
-- [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons

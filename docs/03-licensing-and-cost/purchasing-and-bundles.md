@@ -107,7 +107,7 @@ flowchart TD
 6. Add-on licenses become available to licensed users.
 7. P3 credits fund spending policies.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; official icons from the Microsoft Entra, Azure, Microsoft 365 (generic glyphs) and Power Platform (Microsoft Agent 365) sets [S-002], [S-003], [S-005], [S-073]; products without an official icon (Microsoft 365 Copilot, Copilot Cowork, Microsoft 365 admin center, Microsoft Purview) use a generic Microsoft 365 glyph or a dashed neutral shape labeled with the product name.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; official icons: Azure Subscriptions and the Azure Entra Identity Licenses icon for Microsoft 365 Copilot (Premium) licenses [S-005], and Microsoft Agent 365 from the Power Platform set [S-073]; generic Microsoft 365 glyphs [S-002] for the channel, the Microsoft 365 E7 bundle, the Copilot Credit Pre-purchase Plan, licensed users, and spending policies (no official icons exist for Microsoft 365 Copilot or Microsoft 365 E7).
 
 **Caption**: Shows which purchase routes produce licenses and which produce credits, so bundle and credit decisions are made together.
 

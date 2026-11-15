@@ -217,3 +217,8 @@ Task: "Create docs/03-licensing-and-cost/usage-tracking-and-showback.md ..."
 
 - Never commit icon sets, prices, or agreement details
 - Commit after each phase with `type(scope): description`
+
+## Phase 11: Convergence
+
+- [X] T048 Re-verify on Microsoft Learn the current status of Copilot Managed Runtime (preview per S-006) and Code (Frontier or generally available) and label each with status and verification date wherever the Copilot Credit services are listed in `docs/03-licensing-and-cost/index.md` and `docs/03-licensing-and-cost/credit-budgeting-and-forecasting.md`, updating the source register if a new source is needed per SC-006 (partial)
+- [X] T049 Rewrite the **Legend** of each product-specific diagram in `docs/03-licensing-and-cost/` (entitlements-and-license-planning, purchasing-and-bundles, license-lifecycle, credit-budgeting-and-forecasting, spending-policy-patterns, usage-tracking-and-showback, optimization-and-unit-economics) so it lists only the icon sets and icon gaps actually shown in that diagram (drop the Power Platform/Microsoft Agent 365 set and S-073 where the Agent 365 icon is not used, and drop products such as Microsoft Purview that the diagram does not show) per Constitution II and contracts/reference-diagram.md (partial)

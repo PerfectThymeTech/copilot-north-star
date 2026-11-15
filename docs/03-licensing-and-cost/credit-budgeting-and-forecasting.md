@@ -21,7 +21,7 @@ Cost owners, finance partners, platform owners, and program leads use this page 
 
 ### Two billing paths
 
-- **Copilot Credits** (verified 2026-11-16): Cowork, advanced work in SharePoint and OneDrive, Work IQ API, Copilot Managed Runtime, Teams Phone Agent, and Code. Cowork, advanced work, and Code also require a Microsoft 365 Copilot license [S-062], [S-075]. The list is expanding [S-062]; Copilot Managed Runtime is labeled preview [S-006].
+- **Copilot Credits** (verified 2026-11-16): Cowork, advanced work in SharePoint and OneDrive, Work IQ API, Copilot Managed Runtime, Teams Phone Agent, and Code. Cowork, advanced work, and Code also require a Microsoft 365 Copilot license [S-062], [S-075]. The list is expanding [S-062]; Copilot Managed Runtime is in preview [S-077] and Code is in the Frontier program [S-062] (verified 2026-11-16).
 - **Copilot pay-as-you-go**: Copilot Chat agents, SharePoint agents, and the Copilot Retrieval API (preview, verified 2026-11-16). It is off by default; a billing policy links an Azure subscription to a set of users, with an optional budget and percentage email notifications [S-066]. Azure budget notifications do not stop consumption, and cost data arrives within 8 to 24 hours [S-076].
 
 ### Funding approaches
@@ -110,7 +110,7 @@ flowchart LR
 6. The billing policy charges its linked Azure subscription.
 7. Azure Cost Management shows the costs, budgets, and notifications.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; official icons from the Microsoft Entra, Azure, Microsoft 365 (generic glyphs) and Power Platform (Microsoft Agent 365) sets [S-002], [S-003], [S-005], [S-073]; products without an official icon (Microsoft 365 Copilot, Copilot Cowork, Microsoft 365 admin center, Microsoft Purview) use a generic Microsoft 365 glyph or a dashed neutral shape labeled with the product name. Here the Reservations icon is a visual cue for P3, and Copilot Chat agents are a dashed neutral shape.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; official Azure icons for the Azure subscription, Reservations, and Cost Management [S-005]; generic Microsoft 365 glyphs [S-002] for the Copilot Credit services (Copilot Cowork has no official icon), spending policy, capacity pack, and pay-as-you-go billing policy; Copilot Chat agents are a dashed neutral shape. The Reservations icon is a visual cue for P3.
 
 **Caption**: Shows the credit consumption order and that Copilot Chat pay-as-you-go is a separate path to budget and track.
 
@@ -143,9 +143,7 @@ The finance partner and cost owner approve funding and limits per the [spending 
 ## References
 
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
-- [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
 - [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
-- [S-006] Manage Copilot Cowork for your organization: https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance
 - [S-045] Determine access controls for Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-access
 - [S-062] Usage-Based Billing and Cost Management for Copilot Credits: https://learn.microsoft.com/en-us/copilot/plan/usage-based-billing-overview-copilot-credits
 - [S-063] Managing AI experiences enabled by usage-based billing: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-credits
@@ -153,7 +151,7 @@ The finance partner and cost owner approve funding and limits per the [spending 
 - [S-066] Microsoft Copilot pay-as-you-go overview: https://learn.microsoft.com/en-us/copilot/plan/pay-as-you-go-overview
 - [S-071] Copilot Credit Estimator: https://aka.ms/CopilotCreditPlanningModel
 - [S-072] Microsoft Copilot pricing (enterprise): https://www.microsoft.com/en-us/copilot/solutions/enterprise
-- [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
 - [S-074] Copilot Credit Pre-purchase Plan (P3): https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/copilot-credit-p3
 - [S-075] User subscription licenses and usage-based billing: https://learn.microsoft.com/en-us/copilot/plan/user-subscription-license-usage-based-billing
 - [S-076] Create and manage budgets (Azure Cost Management): https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets
+- [S-077] What is Microsoft Copilot Managed Runtime (preview): https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/

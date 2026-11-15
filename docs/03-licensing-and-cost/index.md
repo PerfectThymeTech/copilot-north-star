@@ -24,7 +24,7 @@ This section helps program leads, platform owners, business owners, cost owners,
 | Path | What it funds | Control | Where managed |
 |---|---|---|---|
 | Per-user license | Microsoft 365 Copilot (Premium); Copilot Chat is included with eligible licenses [S-020], [S-061] | Group-based license assignment [S-068] | Microsoft 365 admin center, licenses |
-| Copilot Credits | Cowork, advanced work in SharePoint and OneDrive, Work IQ API, Copilot Managed Runtime, Teams Phone Agent, Code [S-062] | Spending policy: scope, limits, alerts, billing method [S-063] | Microsoft 365 admin center, Copilot > Cost management |
+| Copilot Credits | Cowork, advanced work in SharePoint and OneDrive, Work IQ API, Copilot Managed Runtime (preview) [S-077], Teams Phone Agent, Code (Frontier) [S-062] | Spending policy: scope, limits, alerts, billing method [S-063] | Microsoft 365 admin center, Copilot > Cost management |
 | Copilot pay-as-you-go | Copilot Chat agents, SharePoint agents, Retrieval API (preview) [S-066] | Billing policy linked to an Azure subscription, with budget notifications [S-066] | Microsoft 365 admin center, Billing > Pay-as-you-go; Azure Cost Management |
 
 Copilot Credits are consumed from prepaid capacity packs first, then from a Copilot Credit Pre-purchase Plan (P3), then pay-as-you-go through an Azure subscription [S-064].
@@ -117,7 +117,7 @@ Spending policy scope is an access control. Only Global and Billing administrato
 ## Known limitations and status
 
 - Licensing terminology mixes "add-on" and Basic/Premium wording (verified 2026-11-16) [S-061], [S-070].
-- Services under usage-based billing are expanding; the list is as of 2026-11-16 [S-062]. The Retrieval API is in preview [S-066].
+- Services under usage-based billing are expanding (list as of 2026-11-16) [S-062]; Copilot Managed Runtime and the Retrieval API are in preview [S-077], [S-066].
 - Cowork access after license removal while still in a policy: not documented by Microsoft (verified 2026-11-16).
 - Government and sovereign cloud availability of Cowork and Copilot Credit services is not verified; commercial cloud is assumed, and license options differ for US Government plans [S-061].
 
@@ -146,6 +146,7 @@ Spending policy scope is an access control. Only Global and Billing administrato
 - [S-064] Set up usage-based billing for Copilot Credits: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-copilot-credits-setup
 - [S-065] Monitor Copilot Credit spending: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-copilot-credits-monitor-spending
 - [S-045] Determine access controls for Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-access
+- [S-077] What is Microsoft Copilot Managed Runtime (preview): https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/
 - [S-066] Microsoft Copilot pay-as-you-go overview: https://learn.microsoft.com/en-us/copilot/plan/pay-as-you-go-overview
 - [S-068] Manage licenses for groups in the Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses
 - [S-072] Microsoft Copilot pricing (enterprise): https://www.microsoft.com/en-us/copilot/solutions/enterprise

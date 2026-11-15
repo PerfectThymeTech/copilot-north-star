@@ -102,7 +102,7 @@ flowchart LR
 4. At 60 days without activity and with no justification, the platform owner removes the user from the licensing group in Microsoft Entra ID; the license returns to the pool.
 5. The platform owner adds a waiting user to the licensing group, and the license is reassigned.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; the dashed connector is group-based license assignment; official icons from the Microsoft Entra, Azure, Microsoft 365 (generic glyphs) and Power Platform (Microsoft Agent 365) sets [S-002], [S-003], [S-005], [S-073]; products without an official icon (Microsoft 365 Copilot, Copilot Cowork, Microsoft 365 admin center, Microsoft Purview) use a generic Microsoft 365 glyph or a dashed neutral shape labeled with the product name.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; the dashed connector is group-based license assignment; official icons: Microsoft Entra ID [S-003] and the Azure Entra Identity Licenses icon for Microsoft 365 Copilot licenses (no official Microsoft 365 Copilot icon exists) [S-005]; generic Microsoft 365 glyphs [S-002] for the Copilot usage report (no official Microsoft 365 admin center icon exists), the licensing group, the review list, and roles.
 
 **Caption**: Shows where the inactivity signal comes from, who decides, and that reclamation and reassignment are licensing group changes.
 
@@ -146,4 +146,3 @@ Per-user activity is personal data; limit usage report access to roles that need
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
 - [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
 - [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
-- [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
