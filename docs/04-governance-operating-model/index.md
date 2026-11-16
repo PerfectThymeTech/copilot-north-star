@@ -2,137 +2,138 @@
 title: Governance and operating model
 section: 04-governance-operating-model
 status: foundation
-audience: [platform owner, security and compliance reviewer, business owner, AI council, program lead, enterprise architect]
-last-reviewed: 2026-11-13
+audience: [AI council, platform owner, security and compliance reviewer, business-unit governance lead, business owner, program lead, enterprise architect]
+last-reviewed: 2026-11-16
+diagram-style: reference
 ---
 
 # Governance and operating model
 
 ## Summary
 
-Governance for Microsoft 365 Copilot and Copilot Cowork works when decision rights are explicit and enforced by tooling. Use four policy layers, give each decision one accountable role, keep makers from approving their own work, and record every exception with an owner, rationale, and expiry. Microsoft Agent 365 is a required control-plane component for agent and skill inventory and lifecycle; baseline inventory comes with Microsoft 365 plans, advanced features need a separate license.
+Governance for Microsoft 365 Copilot and Copilot Cowork works when decision rights are explicit and enforced by Microsoft controls. The North Star default is a hub-and-spoke operating model: an AI council sets enterprise AI policy and risk appetite, a Copilot center of excellence runs the platform, and business-unit governance leads handle intake and Low-tier approvals. Every request gets one risk tier (Low, Medium, High) or is Prohibited, and the tier sets evidence, approver, decision time, and recertification. Microsoft Agent 365, the Microsoft 365 admin center, Microsoft Entra, and Microsoft Purview enforce the decisions and produce the evidence that the governance forums review. This page is the entry point; eight pages hold the detail.
 
 ## Purpose and audience
 
-This section defines who decides what, at which policy layer, and which products enforce it.
+Shows the operating model at a glance and routes each governance question to the page that answers it.
 
 ## Key considerations
 
-### Policy layers and decision rights
+### Governance at a glance
 
-| Layer | Decides | Decision owner |
+- **Bodies**: AI council (policy, risk tiers, High-tier approvals, exceptions); Copilot center of excellence (platform owner, program lead, enterprise architect, security and compliance reviewer); business-unit governance; security and compliance function.
+- **Operating model**: hub-and-spoke by default; policy, risk tiers, High-tier approvals, platform configuration, and exceptions stay central.
+- **Policy layers**: enterprise AI policy, platform policy, solution assurance, lifecycle governance.
+- **Risk tiers**: the highest tier triggered by audience, data, actions, external connectivity, or autonomy wins; third-party agents are never below Medium.
+- **Defaults** (North Star default, adjustable): decisions in 5, 10, or 20 business days; recertification every 12, 6, or 3 months; exceptions of at most 90 days; ownerless agents resolved within 30 days.
+
+### Governance reading path
+
+| Question | Page |
+|---|---|
+| Which bodies govern, and which operating model fits? | [Operating model](./operating-model.md) |
+| Who is accountable for each activity, and which forum decides? | [Decision rights and forums](./decision-rights-and-forums.md) |
+| Which policy applies, and is a request in scope? | [Policy framework](./policy-framework.md) |
+| Which risk tier is this request, and who approves it? | [Risk tiers](./risk-tiers.md) |
+| How do agents and plugins move from request to retirement, including ownerless agents? | [Agent and extension lifecycle](./agent-and-extension-lifecycle.md) |
+| Who decides on oversharing, and which evidence is reviewed? | [Data governance oversight](./data-governance-oversight.md) |
+| How do approvals, separation of duties, and exceptions work? | [Approvals and exceptions](./approvals-and-exceptions.md) |
+| How is governance monitored and improved? | [Monitoring and improvement](./monitoring-and-improvement.md) |
+
+### Mapping to Copilot controls
+
+Microsoft's framework is Copilot controls (formerly Copilot Control System) [S-085]. Its overview does not name Copilot Cowork or Microsoft Agent 365 (verified 2026-11-16); the North Star maps them. Copilot Studio controls are out of scope.
+
+| Microsoft pillar | Capability areas | North Star page |
 |---|---|---|
-| 1. Enterprise AI policy | Acceptable use, prohibited and high-impact scenarios, autonomy rules, risk tiers | AI council |
-| 2. Platform policy | Licenses, Cowork spending, models, browser use, agent, plugin, and connector availability | platform owner |
-| 3. Solution assurance | Owner, data classification, permissions, threat model, responsible AI, tests, cost, support | security and compliance reviewer, business owner |
-| 4. Lifecycle governance | Inventory, certification, publishing, monitoring, recertification, retirement | platform owner |
-
-### Responsibility allocation
-
-**R** = does the work, **A** = accountable, **C** = consulted, **I** = informed.
-
-| Activity | platform owner | security reviewer | business owner | maker | operations | champion | AI council | program lead | architect |
-|---|---|---|---|---|---|---|---|---|---|
-| Enterprise AI policy, risk tiers, and exceptions | **C** | **C** | **R** | **I** | **I** | **I** | **A**/**R** | **C** | **C** |
-| Platform policy and reference architecture | **A**/**R** | **C** | **I** | **I** | **C** | **I** | **C** | **I** | **R** |
-| Use-case value and funding request | **C** | **C** | **A**/**R** | **C** | **I** | **C** | **I** | **C** | **I** |
-| Data, tool, and permission approval | **C** | **A**/**R** | **C** | **C** | **I** | **I** | **I** | **I** | **C** |
-| Build and maintain | **C** | **C** | **A** | **R** | **C** | **I** | **I** | **I** | **C** |
-| Evaluation, release evidence, and publishing | **A**/**R** | **R** | **C** | **R** | **C** | **C** | **I** | **I** | **C** |
-| Monitoring, recertification, and retirement | **A** | **C** | **R** | **R** | **R** | **I** | **I** | **I** | **I** |
-| Roadmap, adoption, and measurement | **C** | **I** | **C** | **I** | **C** | **R** | **I** | **A**/**R** | **C** |
-
-Cost owner: accountable for budgets, spending policies, and license reclamation; finance partner: sets the funding approach ([details](../03-licensing-and-cost/spending-policy-patterns.md)).
-
-### Separation of duties
-
-Makers must not self-approve broad publication, sensitive connectors, production credentials, high-risk exceptions, or their own assurance evidence. Enforce this in the publishing workflow.
-
-### Inventory and lifecycle
-
-The agent registry in the Microsoft 365 admin center lists Microsoft, partner, organization-published, and creator-shared agents, with owners, usage, and ownerless and unmanaged agents [S-082]. Admins can enable, assign, block, or remove agents [S-083] and control plugin, skill, and MCP server availability by publisher and audience [S-084][S-006]. Record owner, purpose, data classification, permissions, and retention per production extension. Lifecycle: [Extensibility](../06-extensibility/index.md).
-
-### Exceptions
-
-Record every exception (owner, rationale, expiry) with the [exception template](../12-appendix/exception-template.md); close or renew it at expiry.
+| Security and governance | Data security, AI security, compliance and privacy | [Data governance oversight](./data-governance-oversight.md), [Policy framework](./policy-framework.md) |
+| Management controls | Licensing and metering, agent lifecycle, customization | [Agent and extension lifecycle](./agent-and-extension-lifecycle.md), [Risk tiers](./risk-tiers.md) |
+| Measurement and reporting | Adoption and impact | [Monitoring and improvement](./monitoring-and-improvement.md) |
 
 ### Microsoft Agent 365 as a required control-plane component
 
-Microsoft Agent 365 is the control plane for discovering, managing, governing, and securing agents, including third-party agents [S-081][S-024]. Status verified 2026-11-13:
-
-- **Availability**: generally available, Commercial segment, per user [S-024].
-- **Licensing**: stand-alone, or included with Microsoft 365 E7 [S-081]; one qualifying user license is needed, preferably Microsoft E5 [S-024].
-- **In Microsoft 365 plans**: registry inventory, basic governance actions, rules-based lifecycle automation [S-081].
-- **Needs Agent 365 or E7/G7**: policy templates, observability, tenant-wide tool control, and Entra, Purview, Defender, and Intune extensions [S-081].
+Microsoft Agent 365 is the inventory and lifecycle control point for agents, including third-party agents [S-024], [S-081]. Baseline registry inventory, basic actions, and rule-based lifecycle come with Microsoft 365 plans; policy templates, observability, and the Entra, Purview, and Defender extensions need Agent 365 or Microsoft 365 E7 [S-081]. Detail: [Agent and extension lifecycle](./agent-and-extension-lifecycle.md); licensing: [Purchasing and bundles](../03-licensing-and-cost/purchasing-and-bundles.md).
 
 ## Recommendations
 
-1. Adopt the four policy layers with a named owner each; the AI council owns layer 1 and approves risk tiers.
-2. Assign one accountable role per activity.
-3. Implement Microsoft Agent 365 as the inventory and lifecycle control point; start with the baseline registry and confirm your license first. *Cost: see [Licensing and cost](../03-licensing-and-cost/index.md).*
-4. Require a named owner for every agent, skill, and plugin, and review ownerless and unmanaged entries monthly.
-5. Route every deviation through the exception template with an expiry.
-6. Tier controls by risk; personal experiments carry lighter assurance.
+1. Adopt the hub-and-spoke model and charter the AI council before the controlled pilot.
+2. Classify every request with the risk tiers and route it to its approver.
+3. Assign exactly one accountable role per activity and enforce separation of duties in the publishing workflow.
+4. Use the agent registry as the single inventory; resolve ownerless agents within 30 days (North Star default, adjustable) [S-082].
+5. Give every exception an owner, compensating controls, and an expiry of at most 90 days.
+6. Review governance evidence quarterly and feed findings back into policy.
 
 ## Diagrams
 
-### D-04-01 – Governance layers and decision flow
+### D-04-01 – Governance operating model
 
 **Tier**: generic
 
 ```mermaid
-flowchart TD
-    L1["1 Enterprise AI policy"] --> L2["2 Platform policy"]
-    L2 --> L3["3 Solution assurance"]
-    L3 --> L4["4 Lifecycle governance"]
-    L4 -->|"incidents and findings"| L1
-    R["Change request"] --> D{"Within policy?"}
-    D -- "Yes" --> L3
-    D -- "No" --> E["Exception request: owner, rationale, expiry"]
-    E --> C{"Council decision"}
-    C -- "Approved" --> X["Time-boxed exception, review at expiry"]
-    C -- "Rejected" --> J["Return to maker"]
-    X --> L4
+flowchart LR
+    C["AI council: policy, risk appetite, risk tiers"] --> E["Center of excellence: platform and catalog"]
+    B["Business-unit governance: intake, Low tier"] --> E
+    E --> T{"Risk tier"}
+    T -- "Low" --> B
+    T -- "Medium" --> E
+    T -- "High" --> C
+    E --> P["Controls: publish, configure, assign"]
+    P --> V["Evidence: inventory, audit, reviews"]
+    V --> Q["Quarterly governance review"]
+    Q --> C
 ```
 
-**Legend**: Rectangles are layers or steps, diamonds are decisions, and the loop from layer 4 to layer 1 is feedback.
+**Legend**: Rectangles are governance bodies, controls, evidence, and reviews; the diamond routes a request by risk tier; the loop from review to the AI council is continuous improvement.
 
-**Caption**: Supports the decision on where each rule is set and how deviations are approved.
+**Caption**: Supports the decision on which body decides each risk tier and how evidence returns to policy.
 
-**Description**: Four policy layers cascade from enterprise AI policy to platform policy, solution assurance, and lifecycle governance, which feeds incidents back to layer 1. A change request is checked against policy. Within policy, it goes to solution assurance. Otherwise, an exception request with owner, rationale, and expiry goes to the council, which approves a time-boxed exception or returns it to the maker.
+**Description**: The AI council sets policy, risk appetite, and risk tiers for the Copilot center of excellence; business-unit governance sends requests to it. Each request is tiered: Low goes back to business-unit governance, Medium is decided by the center of excellence, and High by the AI council. Approved requests are enforced by controls that publish, configure, and assign access. Those controls produce inventory, audit, and review evidence for the quarterly governance review, which feeds the AI council.
 
-**Sources**: Facts only: [S-081], [S-083].
+**Sources**: Facts only: [S-085].
 
-### D-04-02 – Control plane with Microsoft products
+### D-04-02 – Governance operating model with Microsoft controls
 
 **Tier**: product-specific
 
-![Diagram of the control plane: Microsoft 365 admin center, Microsoft Agent 365, Microsoft Entra, Microsoft Purview, and cost controls govern the extensibility plane, the Microsoft 365 Copilot experience, and the Copilot Cowork experience.](./diagrams/control-plane.drawio.svg)
+![Diagram of governance with Microsoft controls: the AI council sets policy for the Copilot center of excellence, business-unit governance escalates requests, the center of excellence publishes through the Microsoft Agent 365 agent registry and Agents > Tools, configures Copilot settings and Cost management, and assigns Microsoft Entra roles and groups; Microsoft Purview and Entra access reviews feed an evidence pack and decision log that the AI council reviews.](./diagrams/governance-overview.drawio.svg)
 
-**Legend**: The first lane is the control plane and the second is what it governs. Labeled arrows show the control exercised. Entra and cost icons are official; the cost icon is a visual cue for the spending policies set in the Microsoft 365 admin center. Generic Microsoft 365 glyphs are used where no official product icon exists; the label names the product, and Microsoft Purview has a neutral shape.
+**Steps**:
 
-**Caption**: Shows which product enforces which governance decision, and that Agent 365 is the inventory and lifecycle point.
+1. The AI council sets policy, risk appetite, and risk tiers for the Copilot center of excellence.
+2. Business-unit governance approves Low-tier requests and escalates Medium and High requests.
+3. The center of excellence publishes approved agents in the agent registry and plugins, skills, and MCP servers in Agents > Tools [S-082], [S-084].
+4. It configures Copilot settings and Cost management, where spending policies grant Cowork access [S-006].
+5. It assigns administrative roles and groups in Microsoft Entra ID; access reviews run where Entra ID Governance is licensed [S-202].
+6. Microsoft Purview produces DSPM and audit evidence for the evidence pack and decision log [S-100].
+7. The AI council reviews the evidence each quarter and updates policy.
 
-**Description**: The Microsoft 365 admin center sets availability for the extensibility plane. Microsoft Agent 365 provides its inventory and lifecycle management. Microsoft Entra governs access to the Microsoft 365 Copilot experience and the Copilot Cowork experience. Microsoft Purview applies labels and data loss prevention to Cowork. Cost controls set Cowork access and limits.
+**Legend**: Boundary boxes show governance bodies, Microsoft 365 admin center, Microsoft Entra ID, Microsoft Purview, and governance records; numbered markers match the Steps list; dashed lines are unnumbered related flows. Official icons: Microsoft Agent 365 from the Power Platform set [S-073], Microsoft Entra ID [S-003], and Azure Identity Governance [S-005]; Microsoft 365 generic glyphs [S-002] for bodies, settings, and records. The Microsoft 365 admin center and Microsoft Purview have no official icon; Purview is a labeled neutral shape [S-004].
 
-**Sources**: [S-002], [S-003], [S-004], [S-005], [S-006], [S-024], [S-081].
+**Caption**: Shows which Microsoft control enforces each governance decision and where its evidence returns.
+
+**Description**: In the governance bodies box, the AI council directs the Copilot center of excellence and business-unit governance escalates to it. In the Microsoft 365 admin center, the center of excellence publishes through the Microsoft Agent 365 agent registry and Agents > Tools, and configures Copilot settings and Cost management. In Microsoft Entra ID, it assigns roles and groups; Entra ID Governance access reviews feed the governance records. Microsoft Purview evidence also flows into the evidence pack and decision log, which returns to the AI council for the quarterly review.
+
+**Sources**: [S-002], [S-003], [S-004], [S-005], [S-006], [S-073], [S-082], [S-084], [S-100], [S-202].
 
 ## Security, governance, and measurement implications
 
-Identity and data controls: [Security](../05-security-compliance-responsible-ai/index.md). Spending policies and cost roles: [Licensing and cost](../03-licensing-and-cost/index.md). Governance KPIs: [Measurement](../09-measurement-kpis/index.md).
+Control configuration: [Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md). Cost decisions and cost roles: [Spending policy patterns](../03-licensing-and-cost/spending-policy-patterns.md). Governance KPIs GOV-L and GOV-O: [Measurement](../09-measurement-kpis/index.md). Stage gate evidence: [Roadmap and maturity](../10-roadmap-maturity/index.md).
 
 ## Known limitations and status
 
-- Agent 365 (verified 2026-11-13): the Microsoft Graph API, network protection, and most Purview and Defender extensions are not available in GCC; FedRAMP High authorization is pending [S-081]. Commercial cloud is assumed.
-- Plugin and MCP governance features evolve; revalidate before each design authority [S-084].
+- Microsoft Agent 365 (verified 2026-11-16): the Microsoft Graph API, network protection, and most Purview and Defender extensions are not available in GCC; FedRAMP High authorization is pending [S-081]. Commercial cloud is assumed.
+- Copilot controls does not cover Copilot Cowork or Agent 365 by name (verified 2026-11-16) [S-085].
+- Plugin, MCP server, and Cowork governance features change often; revalidate before each design authority review [S-084], [S-083].
+- Risk tiers, bodies, forums, and defaults are North Star designs, not Microsoft guidance.
 
 ## Deferred detail
 
-- Deferred: risk-tier definitions and certification criteria per tier (deepen in 06-extensibility)
-- Deferred: AI council charter, meeting cadence, and escalation paths (deepen in 12-appendix)
+- Deferred: certification evidence templates per tier (deepen in 04-governance-operating-model)
 
 ## Related sections
 
+- [Operating model](./operating-model.md)
+- [Risk tiers](./risk-tiers.md)
 - [Licensing and cost](../03-licensing-and-cost/index.md)
 - [Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md)
 - [Extensibility](../06-extensibility/index.md)
@@ -140,13 +141,17 @@ Identity and data controls: [Security](../05-security-compliance-responsible-ai/
 
 ## References
 
+- [S-085] Copilot controls overview: https://learn.microsoft.com/en-us/copilot/implement/copilot-controls-overview
 - [S-024] Microsoft Agent 365 overview: https://learn.microsoft.com/en-us/microsoft-agent-365/overview
 - [S-081] Microsoft Agent 365 – Service Descriptions: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
 - [S-082] Agent Registry in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview
 - [S-083] Manage agents in the Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-copilot-agents-integrated-apps
 - [S-084] Manage plugins, skills, and MCP servers in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
 - [S-006] Manage Copilot Cowork for your organization: https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance
+- [S-100] Use Microsoft Purview to manage data security & compliance for Microsoft 365 Copilot Cowork: https://learn.microsoft.com/en-us/purview/ai-copilot-cowork
+- [S-202] What are access reviews? (Microsoft Entra ID Governance): https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
 - [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
 - [S-004] Microsoft Purview referential architecture diagrams (icon gap): https://techcommunity.microsoft.com/blog/microsoft-purview-blog/microsoft-purview-referential-architecture-diagrams/4510925
 - [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
+- [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons

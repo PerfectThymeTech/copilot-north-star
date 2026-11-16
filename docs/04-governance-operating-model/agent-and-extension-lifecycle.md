@@ -1,0 +1,185 @@
+---
+title: Agent and extension lifecycle
+section: 04-governance-operating-model
+status: foundation
+audience: [platform owner, security and compliance reviewer, business-unit governance lead, maker/developer, AI council]
+last-reviewed: 2026-11-16
+diagram-style: reference
+length-justification: Keeps the stage, licensing, and Cowork tables on one page so a platform owner can trace any asset end to end.
+---
+
+# Agent and extension lifecycle
+
+## Summary
+
+Every agent, plugin, skill, and MCP server moves through seven stages, each with a gate, evidence, one approver, and a Microsoft 365 admin center control that enforces it. Ownerless agents get the platform owner as temporary owner and are resolved within 30 days; third-party agents are never below Medium. The registry and basic actions come with Microsoft 365 plans; policy templates, observability, and tenant-wide tool control need Microsoft Agent 365 or Microsoft 365 E7 [S-081], otherwise add a monthly manual registry review. Copilot Cowork access is decided in spending policies [S-006]. Preview features never stand alone as a High-tier control.
+
+## Purpose and audience
+
+Platform owners run the lifecycle; tier approvers decide; makers request and own assets. Copilot Studio requests are out of scope.
+
+## Key considerations
+
+### Lifecycle stages and enforcing controls
+
+Agent 365 governance moves from visibility to accountability (an owner per agent) to control [S-091]. Approvers decide; an AI Administrator applies the decision.
+
+| Stage | Gate | Evidence | Approver | Enforcing control |
+|---|---|---|---|---|
+| Requested | Named owner and purpose | Intake record | business-unit governance lead | Agent requests [S-083]; plugin **Request access** [S-084] |
+| Reviewed (tier assigned) | [Risk tier](./risk-tiers.md) set | Criteria record | Tier approver | Registry entry [S-082] |
+| Approved | Tier evidence complete | Evidence; vendor review if third party | Low: business-unit governance lead; Medium: platform owner; High: AI council after security and compliance review | Approve or reject submission [S-086]; MCP **Requests (preview, 2026-11-16)** tab [S-084] |
+| Published | Audience fits tier | Target group | platform owner | Just me, Entire organization, or Specific users/groups [S-090]; publisher categories and audience [S-084] |
+| Monitored | Owner present; usage expected | Registry cards, usage | platform owner | Registry [S-082]; management rules [S-087] |
+| Recertified | Every 12, 6, 3 months (North Star default, adjustable) | Owner attestation, findings | Tier approver | Registry review; access reviews where licensed [S-202] |
+| Retired or blocked | Unowned, unused, or risky | Decision record | platform owner | Block, delete, restore [S-086]; block plugin or MCP server [S-084] |
+
+### Lifecycle: ownerless and unmanaged agents
+
+- Registry cards show **Agents without owners** and **Unmanaged agents** (outside Agent 365 risk protection and observability) [S-082].
+- The platform owner becomes temporary owner and, within 30 days, assigns a new owner, blocks, or deletes the agent (North Star default, adjustable) [S-086].
+- Management rules can reassign ownerless Agent Builder agents to a manager and block unused ownerless agents [S-087].
+- Unmanaged agents get an owner and a risk tier, then are onboarded or blocked.
+
+### Lifecycle: third-party and partner agents
+
+They use the same criteria, are never below Medium, and pass a vendor review before the platform owner makes them available ([risk tiers](./risk-tiers.md)). Partner agents are registered and observable in Agent 365 [S-097]. Publisher verification beyond the "certified external publishers" category is not documented by Microsoft (verified 2026-11-16) [S-084].
+
+### Lifecycle: licensing boundary
+
+- **Included with Microsoft 365 plans**: registry inventory, basic actions (publish, deploy, block, delete, approve, assign, reassign owner), and conditions-based rules [S-081].
+- **Needs Agent 365 or Microsoft 365 E7**: policy templates [S-088], observability, tenant-wide tool control, the Graph API, and Entra, Purview, Defender, and Intune extensions [S-081]; registry risk signals [S-082]. Agent identity governance needs E7, or Agent 365 with Entra P1 or Microsoft 365 E3 [S-093].
+- **Compensating process**: a monthly manual registry review of owners, unmanaged agents, and usage, plus access reviews of owner and audience groups where licensed [S-202]. Options: [Purchasing and bundles](../03-licensing-and-cost/purchasing-and-bundles.md).
+
+### Lifecycle: Copilot Cowork settings
+
+| Setting | Control | Decides |
+|---|---|---|
+| Access | Spending policy scope; the Cowork entry under All Agents no longer controls access [S-006], [S-045] | cost owner ([patterns](../03-licensing-and-cost/spending-policy-patterns.md)) |
+| Organization-wide plugin publication | Admin approval of user-uploaded plugins; not needed for sharing with specific people, and there is no single tenant switch for sharing [S-126] | platform owner |
+| Plugin block | Applies to everyone, including people it was shared with [S-126] | platform owner |
+| Models | Disabled tenant-wide under Copilot > Settings; model templates on spending policies [S-006], [S-063] | platform owner |
+| Browser use | Cowork Browsing tenant setting; browser tasks audited [S-006] | platform owner after security and compliance review |
+| Automated actions | Users approve before Cowork sends email, posts, or changes shared systems (default) [S-006] | AI council (autonomy policy) |
+
+### Lifecycle: administrative roles
+
+- **AI Administrator**: privileged role that manages Copilot, agents, extensibility, and agent identities, and publishes line-of-business agents [S-095]; with Global Administrator, it approves MCP servers [S-084] and manages agent configurations [S-089].
+- **AI Reader and Global Reader**: read-only [S-089], [S-095].
+- AI Administrators cannot configure Conditional Access or Entra access package policies [S-086] ([security](../05-security-compliance-responsible-ai/index.md)).
+- Assign AI Administrator to platform staff who do not build agents.
+
+### Lifecycle: preview features
+
+Labeled preview in the Agent 365 documentation (verified 2026-11-16) [S-024]: Shadow AI (public preview, Frontier), local agents, agents on multiple tenants, and agents with their own identity. The [preview rule](./risk-tiers.md) applies.
+
+## Recommendations
+
+1. Run every asset through the seven stages; the tier approver decides and an AI Administrator enforces.
+2. Publish to the narrowest audience that fits the tier; allow only reviewed publisher categories.
+3. Review ownerless and unmanaged cards at each operations review; resolve ownerless agents within 30 days (North Star default).
+4. Turn on ownerless-agent rules; without Agent 365 or E7, add the monthly manual registry review.
+5. Decide Cowork access only in spending policies; record organization-wide plugin approvals.
+
+## Diagrams
+
+### D-04-11 – Lifecycle states with the ownerless path
+
+**Tier**: generic
+
+```mermaid
+flowchart LR
+    R["Requested"] --> V["Reviewed (tier assigned)"]
+    V -- "Prohibited" --> J["Rejected"]
+    V --> A{"Approved?"}
+    A -- "No" --> J
+    A -- "Yes" --> P["Published to audience"]
+    P --> M["Monitored"]
+    M --> C["Recertified"]
+    C --> M
+    C -- "not renewed" --> X["Retired or blocked"]
+    M -- "owner leaves" --> O["Ownerless: temporary owner"]
+    O -- "new owner" --> M
+    O -- "unresolved in 30 days" --> X
+```
+
+**Legend**: Rectangles are states, the diamond is the approval decision, arrows are transitions; labeled arrows are exception paths.
+
+**Caption**: Supports deciding the next state of any asset, including ownerless ones.
+
+**Description**: A request is reviewed and assigned a risk tier. Prohibited or rejected requests stop. Approved assets are published to an audience and monitored, and recertification returns them to monitoring or retires them. When an owner leaves, the asset becomes ownerless with a temporary owner; a new owner returns it to monitoring, otherwise it is retired or blocked within 30 days.
+
+**Sources**: Facts only: [S-082], [S-086], [S-087].
+
+### D-04-12 – Agent lifecycle in Microsoft 365 admin center
+
+**Tier**: product-specific
+
+![Diagram of the agent lifecycle: a maker's request reaches the Requests tab under Agents > Tools in the Microsoft 365 admin center, approval places the agent in the Microsoft Agent 365 registry, the agent is published to Microsoft Entra ID groups, the registry cards show ownerless agents when an owner account is removed, and agent actions reassign, block, or delete the agent.](./diagrams/agent-lifecycle.drawio.svg)
+
+**Steps**:
+
+1. A maker requests an agent, plugin, skill, or MCP server.
+2. After the tier approver decides, an AI Administrator approves the request and the asset is listed.
+3. The agent is published to an audience of Microsoft Entra ID groups; dashed lines show approved plugins listed under Tools and Cowork access by spending policy scope.
+4. The platform owner monitors owners and usage in the registry cards.
+5. A removed owner account surfaces the agent under Agents without owners.
+6. The platform owner reassigns the owner or blocks the agent.
+7. An agent that stays unowned, unused, or risky is retired by deletion.
+
+**Legend**: Boundary boxes show scopes and admin center pages; numbered markers match the Steps list; dashed lines are unnumbered parallel flows; official Power Platform (Microsoft Agent 365) [S-073] and Microsoft Entra [S-003] icons; Microsoft 365 generic glyphs [S-002] for people, requests, catalogs, cards, actions, and spending policies; the Microsoft 365 admin center has no official icon and is shown as a labeled boundary.
+
+**Caption**: Shows which admin center page and approver act at each lifecycle step, including the ownerless path.
+
+**Description**: A maker raises a request in Agents > Tools. After approval, the asset appears in the agent registry or the plugin catalog and is published to Microsoft Entra ID groups; Cowork access comes from spending policy scope under Copilot > Cost management. The registry cards show agents without owners when an owner account is removed. Agent actions assign a new owner, block, or delete the agent.
+
+**Sources**: [S-002], [S-003], [S-073], [S-045], [S-082], [S-084], [S-086], [S-090].
+
+## Security, governance, and measurement implications
+
+Separation of duties follows [Approvals and exceptions](./approvals-and-exceptions.md); ownerless and recertification measures feed [Monitoring and improvement](./monitoring-and-improvement.md).
+
+## Known limitations and status
+
+- MCP **Requests (preview)** tab; tool-level MCP control is rolling out for specific server types (verified 2026-11-16) [S-084].
+- Several Agent 365 capabilities are not available in GCC (verified 2026-11-16); commercial cloud is assumed [S-081].
+- The "Copilot administrator role" named for Cowork plugin management is not defined in the Microsoft Entra roles reference (verified 2026-11-16) [S-126], [S-095].
+
+## Deferred detail
+
+- Deferred: certification evidence templates per tier (deepen in 04-governance-operating-model)
+- Deferred: registry review runbook (deepen in 04-governance-operating-model)
+
+## Related sections
+
+- [Governance operating model overview](./index.md)
+- [Risk tiers](./risk-tiers.md)
+- [Approvals and exceptions](./approvals-and-exceptions.md)
+- [Data governance oversight](./data-governance-oversight.md)
+- [Purchasing and bundles](../03-licensing-and-cost/purchasing-and-bundles.md)
+- [Spending policy patterns](../03-licensing-and-cost/spending-policy-patterns.md)
+
+## References
+
+- [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
+- [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
+- [S-006] Manage Copilot Cowork for your organization: https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance
+- [S-024] Microsoft Agent 365 overview: https://learn.microsoft.com/en-us/microsoft-agent-365/overview
+- [S-045] Determine access controls for Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-access
+- [S-063] Managing AI experiences enabled by usage-based billing: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-credits
+- [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
+- [S-081] Microsoft Agent 365 - Service Descriptions: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
+- [S-082] Agent Registry in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview
+- [S-083] Manage agents in the Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-copilot-agents-integrated-apps
+- [S-084] Manage plugins, skills, and MCP servers in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
+- [S-086] Governance and Lifecycle actions for agents available in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-actions
+- [S-087] Agent settings in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-settings
+- [S-088] Policy templates: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/policy-template
+- [S-089] Agent management roles and permissions in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-roles-perms
+- [S-090] Agents admin guide for Microsoft 365: https://learn.microsoft.com/en-us/microsoft-365/copilot/agent-essentials/m365-agents-admin-guide
+- [S-091] How do we start governing agents without slowing innovation?: https://learn.microsoft.com/en-us/microsoft-agent-365/guidance/govern-agents-support-innovation
+- [S-093] Governing Agent Identities - Microsoft Entra ID Governance: https://learn.microsoft.com/en-us/entra/id-governance/agent-id-governance-overview
+- [S-095] Microsoft Entra built-in roles: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference
+- [S-097] Ecosystem partner agents available in Agent 365: https://learn.microsoft.com/en-us/microsoft-agent-365/third-party-agents
+- [S-126] Manage plugins for Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-manage-plugins
+- [S-202] What are access reviews? (Microsoft Entra ID Governance): https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview

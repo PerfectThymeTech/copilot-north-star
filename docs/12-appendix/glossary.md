@@ -37,7 +37,11 @@ Copilot Studio is out of scope for this North Star; it is not defined here.
 | Conditional Access | The Microsoft Entra policy engine that combines signals such as user, device, location, and risk to enforce access decisions. | [S-108] | Conditional Access | – |
 | Sensitivity label | A Microsoft Purview label that classifies and can encrypt content; Copilot and Cowork honor it, and encrypted content requires VIEW and EXTRACT usage rights. | [S-100], [S-041] | sensitivity label | – |
 | Data loss prevention (DLP) | Microsoft Purview policies that can block Copilot, Copilot Chat, and Cowork from processing sensitive prompts or labeled files and emails, or from using web search for sensitive prompts. | [S-101] | DLP (data loss prevention) | – |
-| Certification tier | North Star classification (personal, departmental, enterprise or high-impact) that sets the minimum evidence for an extension. Not a Microsoft-defined term. | [S-001] | certification tier | – |
+| Certification tier | Retired North Star classification (personal, departmental, enterprise or high-impact). Replaced by risk tiers: personal maps to Low, departmental to Medium, and enterprise or high-impact to High. | [S-001] | risk tier | certification tier (retired; use risk tier) |
+| Risk tier | North Star classification (Low, Medium, High) that sets the minimum evidence, approver, decision time, and recertification cadence for an agent, plugin, skill, connector, or Cowork scenario. The highest tier triggered by any criterion wins. A North Star design, not a Microsoft classification; it replaces the certification tier. | [S-001] | risk tier (Low, Medium, High) | certification tier |
+| Prohibited (risk category) | North Star category for requests that are not allowed at any tier, such as consequential automated decisions about people without human review. Any Prohibited criterion makes the whole request Prohibited. | [S-001] | Prohibited | – |
+| Copilot center of excellence | North Star central governance body, staffed by the platform owner, program lead, enterprise architect, and security and compliance reviewer, that runs the platform, the policy catalog, and Medium-tier approvals. A body, not a role. | [S-001] | Copilot center of excellence | CoE (abbreviation only after first use) |
+| Copilot controls | Microsoft's framework for governing Microsoft 365 Copilot and agents, organized in three pillars: Security and governance, Management controls, and Measurement and reporting. Formerly named "Copilot Control System". | [S-085] | Copilot controls | Copilot Control System (former name) |
 | Copilot connector | A Microsoft 365 Copilot connector that brings external data into Copilot and Microsoft Search: synced (indexed into Microsoft Graph) or federated (fetched live through MCP). Distinct from a Cowork connector. | [S-163] | Copilot connector (synced or federated) | Graph connector (older name) |
 | Federated connector | A Copilot connector that uses Model Context Protocol to fetch data in real time with the user's identity, without indexing it into Microsoft 365. | [S-164] | federated connector | – |
 | Synced connector | A Copilot connector that indexes external data into Microsoft Graph and respects source permissions. | [S-163] | synced connector | – |
@@ -66,7 +70,8 @@ Front matter `audience` values in section pages must come from this list.
 | maker/developer | Builds and maintains skills, plugins, and agents. |
 | operations and support | Monitors, supports, and handles incidents. |
 | adoption champion | Drives local adoption, shares practices, and gathers feedback. |
-| AI council | Decides enterprise AI policy, risk tiers, and exceptions. |
+| AI council | Decides enterprise AI policy, risk appetite, risk tiers, High-tier approvals, and exceptions. |
+| business-unit governance lead | Runs intake, first-line approval of Low-tier requests, and local reviews for a business unit. |
 | program lead | Runs the Copilot and Cowork program, roadmap, and measurement. |
 | enterprise architect | Owns the North Star architecture and its consistency. |
 | cost owner | Accountable for the budget, spending policies, and license reclamation decisions for a scope; often the business owner or a named delegate. |

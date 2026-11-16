@@ -4,7 +4,9 @@
   Validates the North Star documentation against the structure contracts in
   specs/001-north-star-docs-foundation/contracts/ and
   specs/002-licensing-cost-management/contracts/ (every page in a section folder,
-  reference-style diagram Steps lists).
+  reference-style diagram Steps lists), and
+  specs/003-governance-operating-model/contracts/ (optional 'length-justification' front matter
+  for pages above 900 words).
 .DESCRIPTION
   Failures make the script exit with code 1. Warnings are reported but do not fail the run.
   Requires PowerShell 7+. No external dependencies.
@@ -183,7 +185,13 @@ foreach ($sp in $sectionPages) {
   $core = $core -replace '(?s)## Diagrams.*?(?=\n## )', ''
   $core = $core -replace '(?s)## References.*$', ''
   $words = @($core -split '\s+' | Where-Object { $_ }).Count
-  if ($words -lt 400 -or $words -gt 900) { Warn "$rel is $words words outside diagrams and references (target about 400-900)" }
+  $justification = if ($fm -and $fm.ContainsKey('length-justification')) { $fm['length-justification'].Trim().Trim('"', "'") } else { '' }
+  if ($words -lt 400) { Warn "$rel is $words words outside diagrams and references (target about 400-900)" }
+  elseif ($words -gt 900) {
+    if ($justification) { $notes.Add("$rel is $words words, accepted: $justification") }
+    else { Warn "$rel is $words words outside diagrams and references (target about 400-900; add a one-sentence 'length-justification' to the front matter if the extra content adds significant value)" }
+  }
+  elseif ($fm -and $fm.ContainsKey('length-justification')) { Warn "$rel has a 'length-justification' but is only $words words (unnecessary at 900 words or fewer)" }
 
   # diagrams
   $diagBlock = Get-Block $lines 'Diagrams'

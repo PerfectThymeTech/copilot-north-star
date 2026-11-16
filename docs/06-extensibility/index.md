@@ -3,18 +3,18 @@ title: Extensibility
 section: 06-extensibility
 status: foundation
 audience: [platform owner, maker/developer, security and compliance reviewer, enterprise architect, AI council]
-last-reviewed: 2026-11-13
+last-reviewed: 2026-11-16
 ---
 
 # Extensibility
 
 ## Summary
 
-Organizations extend Microsoft 365 Copilot and Copilot Cowork with skills, plugins, connectors, and agents. This section gives a decision path for choosing the smallest extension type, one evidence-gated lifecycle, three certification tiers, reuse practices, and recertification triggers.
+Organizations extend Microsoft 365 Copilot and Copilot Cowork with skills, plugins, connectors, and agents. This section gives a decision path for choosing the smallest extension type, one evidence-gated lifecycle, risk tier classification, reuse practices, and recertification triggers.
 
 ## Purpose and audience
 
-This section helps platform owners, makers, reviewers, and architects classify an extension request and take it through a repeatable path. Copilot Studio is out of scope. Approval roles: [Governance](../04-governance-operating-model/index.md); risk controls: [Security](../05-security-compliance-responsible-ai/index.md); credit cost: [Licensing and cost](../03-licensing-and-cost/index.md).
+This section helps platform owners, makers, reviewers, and architects classify an extension request and take it through a repeatable path. Copilot Studio is out of scope. Approval roles: [Risk tiers](../04-governance-operating-model/risk-tiers.md); risk controls: [Security](../05-security-compliance-responsible-ai/index.md); credit cost: [Licensing and cost](../03-licensing-and-cost/index.md).
 
 ## Key considerations
 
@@ -38,24 +38,20 @@ Cowork is an agentic system, not an agent [S-006].
 - **Design**: data flows, permissions, confirmed actions, dependencies, hosts [S-122].
 - **Build**: approved template, version, no embedded secrets [S-125].
 - **Evaluate**: functional, authorization, adversarial, and cost tests ([Continuous evaluation](../11-continuous-evaluation/index.md)).
-- **Certify**: tier and reviewer sign-off.
+- **Certify**: risk tier and approver sign-off.
 - **Deploy**: audience, version, consent steps, support owner [S-127].
 - **Operate**: usage, quality, incident, credit reviews.
 - **Recertify or retire**: trigger record, or a retirement plan that removes access [S-128].
 
-### Certification tiers
+### Risk tiers
 
-North Star design, not a Microsoft classification:
-
-- **Personal** (one user or named people): owner, no secrets, confirmation for sensitive actions.
-- **Departmental** (one team): plus tests, support contact, reviewer sign-off.
-- **Enterprise or high-impact** (organization-wide, regulated data, consequential actions): plus security and responsible AI review, cost estimate, recertification date, council approval.
+Every extension is classified Low, Medium, or High, or Prohibited, by audience, data, actions, external connectivity, and autonomy; the highest tier triggered wins. Criteria, evidence, approvers, and recertification are defined in [Risk tiers](../04-governance-operating-model/risk-tiers.md). They replace the retired certification tiers (personal, departmental, enterprise or high-impact).
 
 In Cowork, organization-wide publication of a user-uploaded plugin needs administrator approval; sharing with specific people does not [S-126].
 
 ### Reuse and catalog practices
 
-Search for an approved asset first, then reuse, configure, extend, or build new [S-122]. Catalog owner, version, hosts, dependencies, tier, and support contact [S-121]. Microsoft Agent 365 provides a Tools registry (plugins, skills, MCP servers, connectors) and an Agent registry [S-127, S-024]. Plugin availability is set by publisher category, user, or group [S-084]; check agent, connector, and MCP server controls separately [S-127].
+Search for an approved asset first, then reuse, configure, extend, or build new [S-122]. Catalog owner, version, hosts, dependencies, risk tier, and support contact [S-121]. Microsoft Agent 365 provides a Tools registry (plugins, skills, MCP servers, connectors) and an Agent registry [S-127, S-024]. Plugin availability is set by publisher category, user, or group [S-084]; check agent, connector, and MCP server controls separately [S-127].
 
 ### Recertification triggers
 
@@ -63,15 +59,15 @@ Recertify when owner, model, data sources, permissions, connector, MCP server, p
 
 ### Worked classification examples
 
-1. **Weekly status format for one team.** Repeatable instructions, no external data: a skill (personal or departmental tier) [S-133].
-2. **Cowork tasks updating a line-of-business system.** A plugin with skills plus a remote MCP connector (enterprise tier); the MCP server owner owns its runtime [S-123, S-125].
-3. **Loan approval with fixed rules, own models, and proactive triggers.** A custom-engine agent (high-impact tier) [S-025].
+1. **Weekly status format for one team.** Repeatable instructions, no external data: a skill (Low; Medium if shared with the team) [S-133].
+2. **Cowork tasks updating a line-of-business system.** A plugin with skills plus a remote MCP connector (High: writes to a business system); the MCP server owner owns its runtime [S-123, S-125].
+3. **Loan approval with fixed rules, own models, and proactive triggers.** A custom-engine agent (High with human review of each decision; Prohibited without it) [S-025].
 
 ## Recommendations
 
 1. Triage in order: built-in, skill, plugin, no-code, declarative, custom-engine; record the choice at intake.
 2. Treat the plugin as the unit of distribution, and check agent, connector, and MCP server controls separately.
-3. Adopt the three tiers; require enterprise-tier evidence for organization-wide or consequential use.
+3. Classify every extension with the [risk tiers](../04-governance-operating-model/risk-tiers.md) before build.
 4. Keep and search a catalog before building; use Agent 365 registries where adopted ([Licensing and cost](../03-licensing-and-cost/index.md)).
 5. Define recertification triggers and review dates; retire unused extensions.
 6. Test in every target host and pin preview tooling versions.

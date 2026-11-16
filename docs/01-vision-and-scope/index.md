@@ -3,7 +3,7 @@ title: Vision and scope
 section: 01-vision-and-scope
 status: foundation
 audience: [enterprise architect, program lead, platform owner, business owner, AI council]
-last-reviewed: 2026-11-13
+last-reviewed: 2026-11-16
 ---
 
 # Vision and scope
@@ -124,7 +124,7 @@ flowchart TB
 ## Security, governance, and measurement implications
 
 - Security: Copilot honors existing permissions and Microsoft 365 protections [S-022]; see [Security and compliance](../05-security-compliance-responsible-ai/index.md).
-- Governance: ownership, policy layers, and the Microsoft Agent 365 control plane are in [Governance](../04-governance-operating-model/index.md).
+- Governance: operating model, risk tiers, and the Microsoft Agent 365 control plane are in [Governance](../04-governance-operating-model/index.md).
 - Measurement: KPIs and review cadence are in [Measurement](../09-measurement-kpis/index.md).
 
 ## Known limitations and status
@@ -136,9 +136,8 @@ flowchart TB
 
 ## Deferred detail
 
-- Deferred: scope decision rules for borderline products and requests (deepen in 04-governance-operating-model)
+- Scope decision rules and risk appetite: [Policy framework](../04-governance-operating-model/policy-framework.md)
 - Deferred: non-commercial cloud guidance (deepen in 12-appendix)
-- Deferred: organization-specific principles and risk appetite statement (deepen in 04-governance-operating-model)
 
 ## Related sections
 

@@ -3,7 +3,7 @@ title: Measurement and KPIs
 section: 09-measurement-kpis
 status: foundation
 audience: [program lead, platform owner, business owner, security and compliance reviewer]
-last-reviewed: 2026-11-13
+last-reviewed: 2026-11-16
 ---
 
 # Measurement and KPIs
@@ -14,13 +14,13 @@ Microsoft 365 Copilot and Copilot Cowork are measured across eight KPI dimension
 
 ## Purpose and audience
 
-Lets program leads select a pilot KPI set, its data sources, and review cadence; owners see what Microsoft tools can and cannot evidence.
+Lets program leads select pilot KPIs, data sources, and cadence, and shows what Microsoft tools can evidence.
 
 ## Key considerations
 
 ### No single report covers everything
 
-Copilot reporting spans admin center reports, Viva Insights Copilot Analytics, Purview audit logs, and Power Platform analytics [S-142]. Cowork adds an admin center dashboard [S-180], Cost Management views [S-065], and the Consumption Dashboard in Insights [S-184]. Treat them as a combined set.
+Copilot reporting spans admin center reports, Viva Insights Copilot Analytics, Purview audit logs, and Power Platform analytics [S-142]. Cowork adds an admin center dashboard [S-180], Cost Management views [S-065], and the Consumption Dashboard in Insights [S-184].
 
 ### KPI catalog
 
@@ -42,16 +42,16 @@ Cadence: **W** weekly (pilot), **M** monthly, **Q** quarterly. "Owner" = owner-s
 | COS-O (Cost, outcome) | Credits per completed task; budget variance; licenses reclaimed and reassigned | Cost Management [S-065]; Consumption Dashboard [S-184]; license records | M | Dashboard: Cowork only; not billing [S-184] |
 | REU-L (Reuse, leading) | Production extensions in the catalog | Catalog; agent registry [S-024] | M | Cowork skill coverage unverified |
 | REU-O (Reuse, outcome) | Reused components; fewer duplicates | Catalog; agents usage report [S-220] | Q | Report not verified (2026-11-13) |
-| GOV-L (Governance, leading) | Assets with owner and current review | Agent registry [S-024] | M | Agents only |
-| GOV-O (Governance, outcome) | Orphaned assets, overdue exceptions | Agent registry [S-024]; exception register | Q | Exceptions owner-supplied |
+| GOV-L (Governance, leading) | Assets with owner and current review; ownerless agents resolved within 30 days; recertifications on time | Agent registry [S-082]; approval records | M | Agents only |
+| GOV-O (Governance, outcome) | Orphaned assets, overdue exceptions, approval decisions within target time | Agent registry [S-082]; exception register; approval records | Q | Exceptions, approvals owner-supplied |
 
 ## Recommendations
 
 1. Select at least one leading and one outcome KPI per dimension for the pilot, and record baselines at stage entry.
 2. Enable admin center reports, the Copilot Dashboard, Purview audit, and Cost Management before the pilot. *Use least-privileged report roles, not Global Administrator [S-142].*
 3. Assign one owner per KPI and review at the listed cadence.
-4. Build one combined scorecard, reconcile usage, cost, audit, and support data quarterly, and treat assisted hours as estimates.
-5. Name KPI ids and numeric thresholds in each maturity stage's exit criteria before the stage starts.
+4. Build one combined scorecard, reconcile it quarterly, and treat assisted hours as estimates.
+5. Name KPI ids and thresholds in each stage's exit criteria before it starts.
 
 ## Diagrams
 
@@ -99,7 +99,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-Security evidence comes from Purview ([Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md)); KPI owner and exception decision rights are in [Governance](../04-governance-operating-model/index.md); spending policies are in [Licensing and cost](../03-licensing-and-cost/index.md). Use least-privilege report access; user-level views can identify employees, so confirm privacy expectations first [S-184].
+Security evidence comes from Purview ([Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md)); governance targets and decision rights are in [Governance](../04-governance-operating-model/index.md); spending policies are in [Licensing and cost](../03-licensing-and-cost/index.md). Use least-privilege report access; user-level views can identify employees, so confirm privacy expectations first [S-184].
 
 ## Known limitations and status
 
@@ -132,6 +132,7 @@ Security evidence comes from Purview ([Security, compliance, and responsible AI]
 - [S-100] Microsoft Purview for Copilot Cowork: https://learn.microsoft.com/en-us/purview/ai-copilot-cowork
 - [S-103] Audit logs for Copilot and AI applications: https://learn.microsoft.com/en-us/purview/audit-copilot
 - [S-065] Monitor Copilot Credit spending: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-copilot-credits-monitor-spending
+- [S-082] Agent Registry in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview
 - [S-024] Microsoft Agent 365 overview: https://learn.microsoft.com/en-us/microsoft-agent-365/overview
 - [S-220] Release Notes for Microsoft 365 Copilot: https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates

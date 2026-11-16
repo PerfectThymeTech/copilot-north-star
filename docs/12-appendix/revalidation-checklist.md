@@ -28,6 +28,19 @@ Pages to update: [Licensing and cost](../03-licensing-and-cost/index.md) and its
 - [ ] Microsoft Agent 365 licensing (stand-alone or with Microsoft 365 E7) [S-081].
 - [ ] Copilot Credit Estimator link and official icon availability for Microsoft 365 Copilot and Copilot Cowork [S-071], [S-073].
 
+## Governance items
+
+Pages to update: [Governance operating model](../04-governance-operating-model/index.md) and its subpages.
+
+- [ ] Copilot controls framing: framework name (formerly Copilot Control System), the three pillars, and whether the overview now names Copilot Cowork or Microsoft Agent 365 [S-085].
+- [ ] Microsoft Agent 365 licensing boundary (included with Microsoft 365 plans versus Agent 365 or Microsoft 365 E7) and preview items [S-081].
+- [ ] Agent registry cards (agents without owners, unmanaged agents), registry actions, and management rules [S-082], [S-086], [S-087].
+- [ ] Plugin, skill, and MCP server controls: publisher categories, audience, the Requests tab (preview), and tool-level control (rolling out) [S-084].
+- [ ] Copilot Cowork governance settings: access through spending policies, plugin approval and sharing, model and browsing settings [S-006], [S-126].
+- [ ] Microsoft Purview support matrix for Cowork and its gaps [S-100].
+- [ ] SharePoint Advanced Management features included with a Microsoft Copilot license [S-092].
+- [ ] Administrative roles: AI Administrator, AI Reader, Global Reader, and their limits [S-095], [S-089].
+- [ ] Message center screening scope for governance features (Copilot, Cowork, Agent 365, Purview, SharePoint Advanced Management) [S-222].
 ## How to revalidate
 
 1. Open the [source register](./source-register.md) and re-check sources in the order above.

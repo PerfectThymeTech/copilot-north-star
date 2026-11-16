@@ -25,8 +25,24 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-03-14 | Usage tracking with Microsoft products | product-specific | 03 | docs/03-licensing-and-cost/diagrams/usage-tracking.drawio.svg |
 | D-03-15 | Optimization cycle | generic | 03 | inline |
 | D-03-16 | Optimization levers with Microsoft products | product-specific | 03 | docs/03-licensing-and-cost/diagrams/optimization-levers.drawio.svg |
-| D-04-01 | Governance layers and decision flow | generic | 04 | inline |
-| D-04-02 | Control plane with Microsoft products | product-specific | 04 | docs/04-governance-operating-model/diagrams/control-plane.drawio.svg |
+| D-04-01 | Governance operating model | generic | 04 | inline |
+| D-04-02 | Governance operating model with Microsoft controls | product-specific | 04 | docs/04-governance-operating-model/diagrams/governance-overview.drawio.svg |
+| D-04-03 | Hub-and-spoke governance structure | generic | 04 | inline |
+| D-04-04 | Governance bodies with Microsoft 365 controls | product-specific | 04 | docs/04-governance-operating-model/diagrams/operating-model.drawio.svg |
+| D-04-05 | Decision flow across forums | generic | 04 | inline |
+| D-04-06 | Forum decisions applied in Microsoft 365 | product-specific | 04 | docs/04-governance-operating-model/diagrams/decision-rights-and-forums.drawio.svg |
+| D-04-07 | Policy layers and scope decision | generic | 04 | inline |
+| D-04-08 | Policy enforcement by layer | product-specific | 04 | docs/04-governance-operating-model/diagrams/policy-framework.drawio.svg |
+| D-04-09 | Risk tier classification | generic | 04 | inline |
+| D-04-10 | Risk tier approval and availability | product-specific | 04 | docs/04-governance-operating-model/diagrams/risk-tiers.drawio.svg |
+| D-04-11 | Lifecycle states with the ownerless path | generic | 04 | inline |
+| D-04-12 | Agent lifecycle in Microsoft 365 admin center | product-specific | 04 | docs/04-governance-operating-model/diagrams/agent-lifecycle.drawio.svg |
+| D-04-13 | Evidence to decision loop | generic | 04 | inline |
+| D-04-14 | Data governance evidence in Microsoft products | product-specific | 04 | docs/04-governance-operating-model/diagrams/data-governance.drawio.svg |
+| D-04-15 | Approval and exception flow | generic | 04 | inline |
+| D-04-16 | Approvals and exceptions in the Microsoft 365 admin center | product-specific | 04 | docs/04-governance-operating-model/diagrams/approvals-exceptions.drawio.svg |
+| D-04-17 | Governance improvement cycle | generic | 04 | inline |
+| D-04-18 | Governance monitoring with Microsoft products | product-specific | 04 | docs/04-governance-operating-model/diagrams/governance-monitoring.drawio.svg |
 | D-05-01 | Data protection and identity flow | generic | 05 | inline |
 | D-05-02 | Protection flow with Microsoft products | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/protection-flow.drawio.svg |
 | D-06-01 | Extension type decision tree | generic | 06 | inline |

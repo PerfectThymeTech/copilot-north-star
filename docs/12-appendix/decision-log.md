@@ -246,7 +246,7 @@ Architecture and policy decisions, including differences found between the resea
 
 ## DR-023 – Certification tiers are a North Star design, not a Microsoft classification
 
-- **Status**: accepted
+- **Status**: superseded (by DR-050)
 - **Date**: 2026-11-13
 - **Context**: The draft names personal, departmental, and enterprise or high-impact tiers; no Learn page defines tiers. Learn does define related controls: administrator approval for organization-wide Cowork plugin publication [S-126] and registry-based governance [S-127].
 - **Options considered**: Present tiers as Microsoft guidance; present as a North Star design.
@@ -540,3 +540,80 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Funding guidance and limits use the three-tier order. Reclamation guidance warns that Cowork behavior after license removal must be confirmed.
 - **Affects**: 02-target-architecture, 03-licensing-and-cost
 - **Sources**: [S-064], [S-061], [S-070], [S-020], [S-045], [S-075], [S-069], [S-081]
+
+## DR-050 – Risk tiers replace certification tiers
+
+- **Status**: accepted
+- **Date**: 2026-11-16
+- **Context**: The certification tiers from DR-023 (personal, departmental, enterprise or high-impact) are scoped by audience only and cannot express data sensitivity, actions, external connectivity, or autonomy. Microsoft does not define a risk tiering for agents, plugins, or Cowork scenarios; it provides the controls that enforce a tier, such as availability by audience and publisher categories [S-082], [S-084], [S-126].
+- **Options considered**: Keep certification tiers and add criteria; replace them with risk tiers classified by several criteria.
+- **Decision**: Use three risk tiers, Low, Medium, and High, plus a Prohibited category. Requests are classified by audience, data sensitivity, write or action capability, external connectivity, and autonomy; the highest tier triggered by any criterion wins, and any Prohibited criterion makes the request Prohibited. Third-party and partner agents are never below Medium. The retired tiers map as personal to Low, departmental to Medium, and enterprise or high-impact to High. Risk tiers are a North Star design, not a Microsoft classification.
+- **Consequences**: Section 04 is the single home for tier criteria and evidence; section 06 links to it. Supersedes DR-023.
+- **Affects**: 04-governance-operating-model, 06-extensibility, 10-roadmap-maturity
+- **Sources**: [S-001], [S-082], [S-084], [S-126]
+
+## DR-051 – Business-unit governance lead role and Copilot center of excellence body
+
+- **Status**: accepted
+- **Date**: 2026-11-16
+- **Context**: A hub-and-spoke operating model needs a named owner for business-unit intake and Low-tier approvals and a named central body for platform decisions. The canonical roles had no business-unit role, and "center of excellence" was used both as a team and as a role.
+- **Options considered**: Reuse the adoption champion or business owner role; add a new canonical role and define the center of excellence as a body.
+- **Decision**: Add the canonical role "business-unit governance lead" (runs intake, first-line approval of Low-tier requests, and local reviews). Define the Copilot center of excellence as a governance body staffed by the platform owner, program lead, enterprise architect, and security and compliance reviewer; it is not a role and does not appear in role columns.
+- **Consequences**: Every responsibility table keeps exactly one accountable role per activity. Small organizations can assign the business-unit governance lead to an existing role holder.
+- **Affects**: 04-governance-operating-model, 12-appendix
+- **Sources**: [S-001]
+
+## DR-052 – North Star governance defaults
+
+- **Status**: accepted
+- **Date**: 2026-11-16
+- **Context**: Governance processes need starting values. Microsoft provides the controls (registry, agent rules, availability, exception-relevant settings) but no recommended decision times, expiry periods, or recertification cadences [S-082].
+- **Options considered**: No defaults; set North Star defaults that organizations can adjust.
+- **Decision**: Decision times of 5, 10, and 20 business days for Low, Medium, and High; ownerless agents resolved within 30 days with the platform owner as temporary owner; exceptions of at most 90 days that lapse automatically; recertification every 12, 6, and 3 months for Low, Medium, and High; forum cadences of monthly plus ad hoc (AI council), every 2 weeks (design authority and publishing board), monthly (business-unit governance review), weekly in pilots and monthly in production (operations review), and quarterly (governance review). When separation of duties prevents the normal approver, the Copilot center of excellence or another business unit's governance lead approves. All values are labeled "North Star default, adjustable" and are not Microsoft guidance.
+- **Consequences**: Governance KPIs and stage gate evidence measure against these values. Organizations can change them without changing the process.
+- **Affects**: 04-governance-operating-model, 09-measurement-kpis, 10-roadmap-maturity
+- **Sources**: [S-001], [S-082]
+
+## DR-053 – Copilot controls mapping
+
+- **Status**: accepted
+- **Date**: 2026-11-16
+- **Context**: Microsoft's framework for governing Copilot and agents is now named "Copilot controls" (formerly Copilot Control System), with three pillars: Security and governance, Management controls, and Measurement and reporting [S-085]. Its overview lists Copilot Studio agents and does not name Copilot Cowork or Microsoft Agent 365 (verified 2026-11-16).
+- **Options considered**: Structure section 04 by the three pillars; keep the North Star structure and map the pillars to it.
+- **Decision**: Keep the North Star operating model structure and add one compact mapping table "Microsoft pillar | Capability areas | North Star page" to the section overview. Use the current name with the former name in parentheses. Copilot Studio controls in the framework are excluded under DR-003; Cowork and Agent 365 controls are mapped by the North Star, not by the framework.
+- **Consequences**: Readers who know the Microsoft framework can find the matching North Star page. The mapping is revalidated with the framework page.
+- **Affects**: 04-governance-operating-model, 12-appendix
+- **Sources**: [S-085], [S-081]
+
+## DR-054 – Aspirational word limit with recorded justification
+
+- **Status**: accepted
+- **Date**: 2026-11-16
+- **Context**: The governance pages carry decision tables (responsibility allocation, tier criteria, lifecycle gates) whose text counts toward the 400–900 word target. Splitting them across more pages would hurt readability.
+- **Options considered**: Enforce 900 words strictly; allow longer pages only with a recorded reason.
+- **Decision**: Treat 900 words as aspirational. A page may exceed it only with a one-sentence `length-justification` in its front matter stating the added value; the validator reports such pages as accepted notes and warns when a long page has no justification or a short page has an unnecessary one.
+- **Consequences**: Length exceptions are visible in every validation run and reviewable in pull requests.
+- **Affects**: 04-governance-operating-model, 12-appendix
+- **Sources**: [S-001]
+
+## DR-055 – Governance content placement in placeholder sections
+
+- **Status**: accepted
+- **Date**: 2026-11-16
+- **Context**: Sections 05 to 11 remain placeholders for later specifications. The governance guidance resolves deferred topics owned by sections 01 and 06 and needs governance KPIs and stage gate evidence without restructuring sections 09 and 10.
+- **Options considered**: Add new KPI ids, columns, and subsections; make minimal edits and keep the detail in section 04.
+- **Decision**: Section 01 replaces its scope rules and risk appetite deferred entries with pointers to the policy framework page; section 06 replaces its certification tier detail with a short risk tiers subsection that links to section 04; section 09 extends the existing GOV-L and GOV-O definitions; section 10 appends a short "Governance evidence:" clause to each stage's exit criteria and renames "Certification tiers" to "Risk tiers". No new KPI ids or table columns.
+- **Consequences**: Placeholder sections keep their structure. Governance detail is maintained in section 04.
+- **Affects**: 01-vision-and-scope, 06-extensibility, 09-measurement-kpis, 10-roadmap-maturity
+- **Sources**: [S-001]
+
+## DR-056 – Governance facts revalidated for the governance operating model
+
+- **Status**: accepted
+- **Date**: 2026-11-16
+- **Context**: Rewriting section 04 re-verified the foundation statements and the planning research against Microsoft Learn. Several points differ from what was written earlier or from the research notes.
+- **Options considered**: Keep the earlier wording; update the guidance to current Learn statements and record the differences.
+- **Decision**: (1) Cowork access is granted only through spending policies; the Cowork entry under Agents > All Agents no longer controls access [S-006], [S-045]. (2) The availability source planned for agent audiences described Copilot Studio agents, so the North Star cites the general agents admin guide instead (Just me, Entire organization, Specific users/groups) [S-090]. (3) Model templates for Cowork are documented on spending policies [S-063], although the planning research found no mention on the Cowork pages. (4) The Cowork plugin page refers to a "Copilot administrator" role that the Entra built-in roles reference does not define [S-126], [S-095]; the guidance names AI Administrator and Global Administrator. (5) The responsibility table, policy layers, and separation of duties moved from the section overview to subpages; the overview no longer restates them. (6) Microsoft's framework is now named Copilot controls [S-085].
+- **Consequences**: Section 04 pages cite the current sources; revalidation covers these items in the governance block of the revalidation checklist.
+- **Affects**: 04-governance-operating-model, 12-appendix
+- **Sources**: [S-006], [S-045], [S-063], [S-085], [S-090], [S-095], [S-126]

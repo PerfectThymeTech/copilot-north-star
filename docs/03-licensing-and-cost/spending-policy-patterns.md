@@ -135,7 +135,7 @@ flowchart TD
 
 ## Security, governance, and measurement implications
 
-Policy changes follow the separation of duties in [Governance](../04-governance-operating-model/index.md); alerts and requests feed the cost review in [Usage tracking and showback](./usage-tracking-and-showback.md).
+Policy changes follow separation of duties in [Approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md); alerts and requests feed the cost review in [Usage tracking and showback](./usage-tracking-and-showback.md).
 
 ## Known limitations and status
 
