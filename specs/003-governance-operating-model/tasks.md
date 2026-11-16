@@ -51,8 +51,8 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 Confirm the branch is `003-governance-operating-model`, that `git check-ignore -v docs/assets/icons/powerplatform/Agent365_scalable.svg` reports the icon as ignored, and that the local icon sets exist in `docs/assets/icons/` (m365, entra, azure, powerplatform); confirm the session-local helper `gen_reference.py` runs on a sample spec
-- [ ] T002 Commit the spec artifacts in `specs/003-governance-operating-model/` with `docs(spec): add governance operating model spec, plan, and tasks`
+- [X] T001 Confirm the branch is `003-governance-operating-model`, that `git check-ignore -v docs/assets/icons/powerplatform/Agent365_scalable.svg` reports the icon as ignored, and that the local icon sets exist in `docs/assets/icons/` (m365, entra, azure, powerplatform); confirm the session-local helper `gen_reference.py` runs on a sample spec
+- [X] T002 Commit the spec artifacts in `specs/003-governance-operating-model/` with `docs(spec): add governance operating model spec, plan, and tasks`
 
 ---
 
@@ -60,21 +60,21 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T003 Extend `tools/validate-docs.ps1` with the optional front-matter field `length-justification` per `specs/003-governance-operating-model/contracts/governance-page.md`:
+- [X] T003 Extend `tools/validate-docs.ps1` with the optional front-matter field `length-justification` per `specs/003-governance-operating-model/contracts/governance-page.md`:
   - above 900 words with a non-empty single-line justification: a NOTE "accepted: <reason>";
   - above 900 words without one: a WARN;
   - a justification on a page at or below 900 words: a WARN (unnecessary);
   - below 400 words: a WARN.
 
   Run a temporary negative test page to confirm all cases, delete it, and confirm the existing docs still pass with 0 failures and 0 warnings.
-- [ ] T004 Update `docs/12-appendix/glossary.md`:
+- [X] T004 Update `docs/12-appendix/glossary.md`:
   - add the canonical role `business-unit governance lead` ("Runs intake, first-line approval of Low-tier requests, and local reviews for a business unit.");
   - add the terms `Risk tier` (Low, Medium, High; North Star design, not a Microsoft classification; replaces certification tier), `Prohibited (risk category)`, and `Copilot center of excellence` (central governance body staffed by platform owner, program lead, enterprise architect, and security and compliance reviewer; not a role);
   - add the term `Copilot controls` (Microsoft's framework, formerly "Copilot Control System"), cited [S-085];
   - mark `Certification tier` as retired with "use risk tier";
   - update the AI council role summary to "Decides enterprise AI policy, risk appetite, risk tiers, High-tier approvals, and exceptions."
-- [ ] T005 Add source row S-085 (Copilot controls overview, cited by the glossary entry from T004) to `docs/12-appendix/source-register.md` in the section 04 id block (after S-084), verified on the retrieval date. The other new sources (S-086 to S-097, titles and URLs in the New sources table of `specs/003-governance-operating-model/research.md`) are added by the register task of the story whose pages first cite them, so no source is ever uncited (the validator fails uncited sources). Add `04` to the `Used in` column of reused sources: S-006, S-044, S-045, S-063, S-100, S-103, S-106, S-126, S-202, S-222.
-- [ ] T006 Add decision records to `docs/12-appendix/decision-log.md` (next sequential ids):
+- [X] T005 Add source row S-085 (Copilot controls overview, cited by the glossary entry from T004) to `docs/12-appendix/source-register.md` in the section 04 id block (after S-084), verified on the retrieval date. The other new sources (S-086 to S-097, titles and URLs in the New sources table of `specs/003-governance-operating-model/research.md`) are added by the register task of the story whose pages first cite them, so no source is ever uncited (the validator fails uncited sources). Add `04` to the `Used in` column of reused sources: S-006, S-044, S-045, S-063, S-100, S-103, S-106, S-126, S-202, S-222.
+- [X] T006 Add decision records to `docs/12-appendix/decision-log.md` (next sequential ids):
   - **Risk tiers replace certification tiers**: Low, Medium, High, and Prohibited; highest-criterion rule; third-party minimum Medium; mapping personal→Low, departmental→Medium, enterprise or high-impact→High. Set DR-023 **Status** to `superseded` and reference the new record. **Affects**: 04-governance-operating-model, 06-extensibility, 10-roadmap-maturity.
   - **Business-unit governance lead role and Copilot center of excellence body**.
   - **North Star governance defaults**: decision times, ownerless resolution, exception expiry, recertification, forum cadences, and the alternative approver (Copilot center of excellence or another business unit's governance lead).
@@ -83,8 +83,8 @@
   - **Governance content placement in placeholder sections**: sections 01, 06, 09, and 10 get minimal edits.
 
   Decision records cite only sources already in the register at this point (S-085 and existing ids).
-- [ ] T007 Extend `docs/12-appendix/exception-template.md` with a `**Compensating controls**` field, the default "at most 90 days (North Star default, adjustable)" in the Expires guidance, and the rule "An exception that reaches its expiry without renewal lapses and the control applies again"; keep the existing Owner, Rationale, and Expires fields that the validator checks
-- [ ] T008 Run `pwsh -File tools/validate-docs.ps1` and confirm 0 failures before story work
+- [X] T007 Extend `docs/12-appendix/exception-template.md` with a `**Compensating controls**` field, the default "at most 90 days (North Star default, adjustable)" in the Expires guidance, and the rule "An exception that reaches its expiry without renewal lapses and the control applies again"; keep the existing Owner, Rationale, and Expires fields that the validator checks
+- [X] T008 Run `pwsh -File tools/validate-docs.ps1` and confirm 0 failures before story work
 
 **Checkpoint**: Validator, glossary, sources, decisions, and exception template ready
 
