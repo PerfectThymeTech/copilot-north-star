@@ -14,7 +14,7 @@ Organizations extend Microsoft 365 Copilot and Copilot Cowork with skills, plugi
 
 ## Purpose and audience
 
-This section helps platform owners, makers, reviewers, and architects classify an extension request and take it through a repeatable path. Copilot Studio is out of scope. Approval roles: [Governance](../04-governance-operating-model/index.md); risk controls: [Security](../05-security-compliance-responsible-ai/index.md); credit cost: [Licensing and cost](../03-licensing-and-cost/index.md).
+This section helps platform owners, makers, reviewers, and architects classify an extension request and take it through a repeatable path. Copilot Studio is out of scope. Approval roles: [Risk tiers](../04-governance-operating-model/risk-tiers.md); risk controls: [Security](../05-security-compliance-responsible-ai/index.md); credit cost: [Licensing and cost](../03-licensing-and-cost/index.md).
 
 ## Key considerations
 

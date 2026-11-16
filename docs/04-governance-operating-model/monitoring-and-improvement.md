@@ -144,7 +144,7 @@ KPI definitions live in [Measurement and KPIs](../09-measurement-kpis/index.md) 
 ## Deferred detail
 
 - Deferred: governance review agendas and evidence pack templates (deepen in 04-governance-operating-model)
-- Deferred: operations runbooks (deepen in 08-operations-support)
+- Deferred: governance operations runbooks (deepen in 04-governance-operating-model)
 
 ## Related sections
 

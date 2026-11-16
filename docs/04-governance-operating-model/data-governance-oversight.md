@@ -131,7 +131,7 @@ Configuration of DSPM, labels, DLP, insider risk, and SharePoint controls belong
 ## Deferred detail
 
 - Deferred: control configuration detail (deepen in 05-security-compliance-responsible-ai)
-- Deferred: wave remediation runbook for site owners (deepen in 08-operations-support)
+- Deferred: wave remediation runbook for site owners (deepen in 05-security-compliance-responsible-ai)
 
 ## Related sections
 

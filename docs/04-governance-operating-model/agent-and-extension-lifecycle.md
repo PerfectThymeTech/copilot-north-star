@@ -148,7 +148,7 @@ Separation of duties follows [Approvals and exceptions](./approvals-and-exceptio
 ## Deferred detail
 
 - Deferred: certification evidence templates per tier (deepen in 04-governance-operating-model)
-- Deferred: registry review runbook (deepen in 08-operations-support)
+- Deferred: registry review runbook (deepen in 04-governance-operating-model)
 
 ## Related sections
 

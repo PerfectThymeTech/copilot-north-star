@@ -19,8 +19,14 @@ Each topic has exactly one home section. Other sections link to it instead of re
 | Spending policies, limits, and credit requests | [03 Spending policy patterns](./03-licensing-and-cost/spending-policy-patterns.md) |
 | Showback and cost reports | [03 Usage tracking and showback](./03-licensing-and-cost/usage-tracking-and-showback.md) |
 | Cost optimization and unit cost | [03 Optimization and unit economics](./03-licensing-and-cost/optimization-and-unit-economics.md) |
-| Who approves a plugin for broad publication | [04 Governance and operating model](./04-governance-operating-model/index.md) |
-| Microsoft Agent 365 inventory and lifecycle | [04 Governance and operating model](./04-governance-operating-model/index.md) |
+| Governance bodies, AI council charter, and operating model choice | [04 Operating model](./04-governance-operating-model/operating-model.md) |
+| Who is accountable for each governance activity, and forum cadences | [04 Decision rights and forums](./04-governance-operating-model/decision-rights-and-forums.md) |
+| Policy catalog, risk appetite, and scope decision rules | [04 Policy framework](./04-governance-operating-model/policy-framework.md) |
+| Risk tiers and who approves each tier | [04 Risk tiers](./04-governance-operating-model/risk-tiers.md) |
+| Who approves a plugin for broad publication; ownerless agents; Microsoft Agent 365 inventory and lifecycle | [04 Agent and extension lifecycle](./04-governance-operating-model/agent-and-extension-lifecycle.md) |
+| Who decides on oversharing remediation | [04 Data governance oversight](./04-governance-operating-model/data-governance-oversight.md) |
+| Approval workflow, separation of duties, and exceptions | [04 Approvals and exceptions](./04-governance-operating-model/approvals-and-exceptions.md) |
+| Governance reviews and recertification | [04 Monitoring and improvement](./04-governance-operating-model/monitoring-and-improvement.md) |
 | Sensitivity labels, DLP, oversharing | [05 Security, compliance, and responsible AI](./05-security-compliance-responsible-ai/index.md) |
 | Skill versus plugin versus agent | [06 Extensibility](./06-extensibility/index.md) |
 | Champions, training, communication plan | [07 Adoption and change management](./07-adoption-change/index.md) |
@@ -34,7 +40,7 @@ Each topic has exactly one home section. Other sections link to it instead of re
 
 ## Conventions
 
-- **Section pages (01–11)** follow `specs/001-north-star-docs-foundation/contracts/section-page.md`: front matter, then Summary, Purpose and audience, Key considerations, Recommendations, Diagrams, Security, governance, and measurement implications, Known limitations and status, Deferred detail, Related sections, and References. Aim for about one to two pages. Additional pages inside a section folder (for example `docs/03-licensing-and-cost/license-lifecycle.md`) follow the same contract (`specs/002-licensing-cost-management/contracts/section-subpage.md`) and link back to the section page.
+- **Section pages (01–11)** follow `specs/001-north-star-docs-foundation/contracts/section-page.md`: front matter, then Summary, Purpose and audience, Key considerations, Recommendations, Diagrams, Security, governance, and measurement implications, Known limitations and status, Deferred detail, Related sections, and References. Aim for about one to two pages. Additional pages inside a section folder (for example `docs/03-licensing-and-cost/license-lifecycle.md`) follow the same contract (`specs/002-licensing-cost-management/contracts/section-subpage.md`) and link back to the section page. Aim for 400–900 words; a page may go above 900 words only with a one-sentence `length-justification` in its front matter stating the added value, which the validator reports as an accepted note.
 - **Recommendations stay short** and focused on the core action. Add a one-sentence note on assumptions, trade-offs, alternatives, or cost only where it is material.
 - **Diagrams**: every content section has one generic diagram (inline Mermaid) and one product-specific diagram (`.drawio.svg` with uncompressed XML). Each has an id `D-<section>-<nn>`, a legend, a caption stating the decision it supports, a text description, and sources. List each diagram once in the [diagram index](./12-appendix/diagram-index.md). Pages with `diagram-style: reference` in the front matter use the reference-architecture style (titled boundary boxes, numbered steps) and need a numbered **Steps** list below each product-specific diagram.
 - **Icons**: use only official Microsoft icons, unmodified (no cropping, flipping, rotating, recoloring, or distortion). Where no official icon exists, use a generic glyph or a labeled neutral shape and say so in the legend. Icon sets are never committed: keep them in the ignored `docs/assets/icons/` folder, and embed only the icons a diagram uses.
@@ -59,9 +65,7 @@ Consolidated from each section's `Deferred detail` entries.
 
 | Section | Deferred topic | Where it would be added |
 |---|---|---|
-| 01 | Scope decision rules for borderline products and requests | 04-governance-operating-model |
 | 01 | Non-commercial cloud guidance | 12-appendix |
-| 01 | Organization-specific principles and risk appetite statement | 04-governance-operating-model |
 | 02 | Tenant, environment, and multi-geo topology | 08-integration-workflows |
 | 02 | Component-level reference designs and sizing | 02-target-architecture |
 | 02 | Network and endpoint requirements | 08-integration-workflows |
@@ -75,8 +79,12 @@ Consolidated from each section's `Deferred detail` entries.
 | 03 | Spending policy templates for regulated business units | 05-security-compliance-responsible-ai |
 | 03 | Chargeback rate cards and internal invoicing rules | A commercial annex to 03-licensing-and-cost |
 | 03 | Support cost allocation for extensions | 04-governance-operating-model |
-| 04 | Risk-tier definitions and certification criteria per tier | 06-extensibility |
-| 04 | AI council charter, meeting cadence, and escalation paths | 12-appendix |
+| 04 | Certification evidence templates per tier | 04-governance-operating-model |
+| 04 | Organization-specific policy texts and attestation records | 04-governance-operating-model |
+| 04 | Council member onboarding, forum agendas and minutes, and governance evidence pack templates | 04-governance-operating-model |
+| 04 | Registry review and governance operations runbooks | 04-governance-operating-model |
+| 04 | Approval and exception workflow automation in the service desk | 08-integration-workflows |
+| 04 | Wave remediation runbook for site owners and control configuration detail | 05-security-compliance-responsible-ai |
 | 05 | Threat model and red-team scenarios for skills and plugins | 06-extensibility |
 | 05 | Tenant-specific label taxonomy and DLP policy catalog | 12-appendix |
 | 06 | Certification evidence templates per tier | 04-governance-operating-model |

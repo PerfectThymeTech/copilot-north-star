@@ -606,3 +606,14 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Placeholder sections keep their structure. Governance detail is maintained in section 04.
 - **Affects**: 01-vision-and-scope, 06-extensibility, 09-measurement-kpis, 10-roadmap-maturity
 - **Sources**: [S-001]
+
+## DR-056 – Governance facts revalidated for the governance operating model
+
+- **Status**: accepted
+- **Date**: 2026-11-16
+- **Context**: Rewriting section 04 re-verified the foundation statements and the planning research against Microsoft Learn. Several points differ from what was written earlier or from the research notes.
+- **Options considered**: Keep the earlier wording; update the guidance to current Learn statements and record the differences.
+- **Decision**: (1) Cowork access is granted only through spending policies; the Cowork entry under Agents > All Agents no longer controls access [S-006], [S-045]. (2) The availability source planned for agent audiences described Copilot Studio agents, so the North Star cites the general agents admin guide instead (Just me, Entire organization, Specific users/groups) [S-090]. (3) Model templates for Cowork are documented on spending policies [S-063], although the planning research found no mention on the Cowork pages. (4) The Cowork plugin page refers to a "Copilot administrator" role that the Entra built-in roles reference does not define [S-126], [S-095]; the guidance names AI Administrator and Global Administrator. (5) The responsibility table, policy layers, and separation of duties moved from the section overview to subpages; the overview no longer restates them. (6) Microsoft's framework is now named Copilot controls [S-085].
+- **Consequences**: Section 04 pages cite the current sources; revalidation covers these items in the governance block of the revalidation checklist.
+- **Affects**: 04-governance-operating-model, 12-appendix
+- **Sources**: [S-006], [S-045], [S-063], [S-085], [S-090], [S-095], [S-126]

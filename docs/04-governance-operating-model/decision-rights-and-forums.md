@@ -43,7 +43,7 @@ Forum chairs and role holders use this page to check who decides and when. Bodie
 | Monitoring and retirement | I | A | C | I | R | R | R | I | I | I |
 | Roadmap, adoption, and measurement | I | C | I | R | C | I | C | R | A/R | C |
 
-The platform owner temporarily owns ownerless agents until they are resolved within 30 days (North Star default, adjustable). Cost activities follow the cost responsibility allocation on [Spending policy patterns](../03-licensing-and-cost/spending-policy-patterns.md).
+The platform owner temporarily owns ownerless agents until they are resolved within 30 days (North Star default, adjustable). Cost activities (cost owner, finance partner) follow the cost responsibility allocation on [Spending policy patterns](../03-licensing-and-cost/spending-policy-patterns.md).
 
 ### Forum calendar
 

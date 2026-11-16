@@ -26,7 +26,7 @@ Read in order for the full picture, or jump to the topic you need. Each section 
 | [01 Vision and scope](./01-vision-and-scope/index.md) | What the North Star covers, what it excludes, and where each topic lives | foundation |
 | [02 Target architecture](./02-target-architecture/index.md) | Layered architecture views with consistent component names | foundation |
 | [03 Licensing and cost](./03-licensing-and-cost/index.md) | Entitlements, purchasing, license lifecycle, credit budgeting, spending policies, showback, and optimization | foundation |
-| [04 Governance and operating model](./04-governance-operating-model/index.md) | Decision rights, policy layers, roles, and the control plane including Microsoft Agent 365 | foundation |
+| [04 Governance and operating model](./04-governance-operating-model/index.md) | Operating model, decision rights and forums, policy framework, risk tiers, agent lifecycle, approvals and exceptions, and governance monitoring, with Microsoft Agent 365 as a required control-plane component | foundation |
 | [05 Security, compliance, and responsible AI](./05-security-compliance-responsible-ai/index.md) | Identity, data protection, audit, and responsible AI baseline | foundation |
 | [06 Extensibility](./06-extensibility/index.md) | Choosing and scaling skills, plugins, connectors, and agents across their lifecycle | foundation |
 | [07 Adoption and change management](./07-adoption-change/index.md) | Personas, enablement, champions, communication, and feedback | foundation |

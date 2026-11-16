@@ -25,8 +25,8 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-03-14 | Usage tracking with Microsoft products | product-specific | 03 | docs/03-licensing-and-cost/diagrams/usage-tracking.drawio.svg |
 | D-03-15 | Optimization cycle | generic | 03 | inline |
 | D-03-16 | Optimization levers with Microsoft products | product-specific | 03 | docs/03-licensing-and-cost/diagrams/optimization-levers.drawio.svg |
-| D-04-01 | Governance layers and decision flow | generic | 04 | inline |
-| D-04-02 | Control plane with Microsoft products | product-specific | 04 | docs/04-governance-operating-model/diagrams/control-plane.drawio.svg |
+| D-04-01 | Governance operating model | generic | 04 | inline |
+| D-04-02 | Governance operating model with Microsoft controls | product-specific | 04 | docs/04-governance-operating-model/diagrams/governance-overview.drawio.svg |
 | D-04-03 | Hub-and-spoke governance structure | generic | 04 | inline |
 | D-04-04 | Governance bodies with Microsoft 365 controls | product-specific | 04 | docs/04-governance-operating-model/diagrams/operating-model.drawio.svg |
 | D-04-05 | Decision flow across forums | generic | 04 | inline |

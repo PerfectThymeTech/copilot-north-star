@@ -294,7 +294,7 @@
 
 **Purpose**: Rewrite the overview, replace the old diagrams, and update shared navigation
 
-- [ ] T041 Rewrite `docs/04-governance-operating-model/index.md` completely as the section overview per `contracts/governance-page.md`. It contains:
+- [X] T041 Rewrite `docs/04-governance-operating-model/index.md` completely as the section overview per `contracts/governance-page.md`. It contains:
   - a summary;
   - the governance operating model at a glance (bodies, hub-and-spoke default, policy layers, risk tiers);
   - a reading path table linking all eight pages with the question each answers (SC-008);
@@ -305,17 +305,17 @@
   Remove content now homed on subpages (policy layers, responsibility table, separation of duties, inventory) and keep the Agent 365 required-component statement short with a link to the lifecycle page. Resolve the existing Deferred entries (risk tiers resolved to `./risk-tiers.md`; AI council charter resolved to `./operating-model.md`) and keep one entry of its own: `Deferred: certification evidence templates per tier (deepen in 04-governance-operating-model)`. The champion program and support cost allocation entries stay in their source sections (07 and 03); T044 keeps them in the follow-up topics.
 
   New generic diagram `D-04-01` (governance operating model) replaces the old one (FR-002, SC-009).
-- [ ] T042 Replace the product-specific overview diagram with a new reference-style `docs/04-governance-operating-model/diagrams/governance-overview.drawio.svg` and embed it in `docs/04-governance-operating-model/index.md`, then delete the old `docs/04-governance-operating-model/diagrams/control-plane.drawio.svg` (depends on T041). It is `D-04-02`:
+- [X] T042 Replace the product-specific overview diagram with a new reference-style `docs/04-governance-operating-model/diagrams/governance-overview.drawio.svg` and embed it in `docs/04-governance-operating-model/index.md`, then delete the old `docs/04-governance-operating-model/diagrams/control-plane.drawio.svg` (depends on T041). It is `D-04-02`:
   - **Boundaries**: governance bodies (AI council, Copilot center of excellence, business-unit governance); Microsoft 365 admin center (Agent 365 registry, Agents > Tools, Copilot settings, Cost management); Microsoft Entra ID (roles, groups, access reviews); Microsoft Purview (labeled shape).
   - **Numbered steps**: across policy, approval, enforcement, evidence, and review.
-- [ ] T043 Update `docs/12-appendix/diagram-index.md` (new titles and source paths for `D-04-01` and `D-04-02`), `docs/12-appendix/traceability.md` (Control plane row: Agent 365 actions and registry, Entra ID Governance access reviews, SharePoint Advanced Management; products and sections only), and `docs/12-appendix/decision-log.md` (any divergence between earlier section 04 statements and current Learn, for example that the Cowork entry under All Agents no longer controls access) (depends on T041, T042)
-- [ ] T044 Update `docs/contributing.md`:
+- [X] T043 Update `docs/12-appendix/diagram-index.md` (new titles and source paths for `D-04-01` and `D-04-02`), `docs/12-appendix/traceability.md` (Control plane row: Agent 365 actions and registry, Entra ID Governance access reviews, SharePoint Advanced Management; products and sections only), and `docs/12-appendix/decision-log.md` (any divergence between earlier section 04 statements and current Learn, for example that the Cowork entry under All Agents no longer controls access) (depends on T041, T042)
+- [X] T044 Update `docs/contributing.md`:
   - topic lookup rows for each new governance page (who approves a plugin; risk tiers; ownerless agents; oversharing decisions; exceptions; AI council);
   - follow-up topics: remove the resolved rows "01 | Scope decision rules…", "01 | Organization-specific principles and risk appetite statement", "04 | Risk-tier definitions and certification criteria per tier", and "04 | AI council charter, meeting cadence, and escalation paths"; keep the rows for certification evidence templates, champion program, and support cost allocation; add the new section 04 deferred topics;
   - the conventions paragraph: mention `length-justification`.
 
   Update the section 04 row purpose in `docs/README.md` (depends on T041).
-- [ ] T045 Search all docs for statements that conflict with the new governance content and fix them to match: "certification tier", "personal tier", "departmental", "enterprise or high-impact", the "Agents > All Agents" Cowork access control, and the old responsibility table references (for example in `docs/02-target-architecture/index.md`, `docs/03-licensing-and-cost/*.md`, `docs/05-…/index.md`, `docs/06-…/index.md`, `docs/10-…/index.md`). Keep each edited page within 900 words and record any substantive correction in `docs/12-appendix/decision-log.md` (Constitution III).
+- [X] T045 Search all docs for statements that conflict with the new governance content and fix them to match: "certification tier", "personal tier", "departmental", "enterprise or high-impact", the "Agents > All Agents" Cowork access control, and the old responsibility table references (for example in `docs/02-target-architecture/index.md`, `docs/03-licensing-and-cost/*.md`, `docs/05-…/index.md`, `docs/06-…/index.md`, `docs/10-…/index.md`). Keep each edited page within 900 words and record any substantive correction in `docs/12-appendix/decision-log.md` (Constitution III).
 
 ---
 

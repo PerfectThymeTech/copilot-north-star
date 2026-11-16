@@ -125,7 +125,6 @@ Role assignments in Microsoft Entra ID enforce the split between bodies; AI Admi
 
 ## Deferred detail
 
-- Deferred: champion program (deepen in 07-adoption-change)
 - Deferred: council member onboarding and decision templates (deepen in 04-governance-operating-model)
 
 ## Related sections
