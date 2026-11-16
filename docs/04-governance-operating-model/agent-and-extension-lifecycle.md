@@ -28,7 +28,7 @@ Agent 365 governance moves from visibility to accountability (an owner per agent
 |---|---|---|---|---|
 | Requested | Named owner and purpose | Intake record | business-unit governance lead | Agent requests [S-083]; plugin **Request access** [S-084] |
 | Reviewed (tier assigned) | [Risk tier](./risk-tiers.md) set | Criteria record | Tier approver | Registry entry [S-082] |
-| Approved | Tier evidence complete | Evidence; vendor review if third party | Low: business-unit governance lead; Medium: platform owner; High: AI council after security and compliance review | Approve or reject submission [S-086]; MCP **Requests (preview)** tab [S-084] |
+| Approved | Tier evidence complete | Evidence; vendor review if third party | Low: business-unit governance lead; Medium: platform owner; High: AI council after security and compliance review | Approve or reject submission [S-086]; MCP **Requests (preview, 2026-11-16)** tab [S-084] |
 | Published | Audience fits tier | Target group | platform owner | Just me, Entire organization, or Specific users/groups [S-090]; publisher categories and audience [S-084] |
 | Monitored | Owner present; usage expected | Registry cards, usage | platform owner | Registry [S-082]; management rules [S-087] |
 | Recertified | Every 12, 6, 3 months (North Star default, adjustable) | Owner attestation, findings | Tier approver | Registry review; access reviews where licensed [S-202] |
@@ -142,7 +142,7 @@ Separation of duties follows [Approvals and exceptions](./approvals-and-exceptio
 ## Known limitations and status
 
 - MCP **Requests (preview)** tab; tool-level MCP control is rolling out for specific server types (verified 2026-11-16) [S-084].
-- Several Agent 365 capabilities are not available in GCC; commercial cloud is assumed [S-081].
+- Several Agent 365 capabilities are not available in GCC (verified 2026-11-16); commercial cloud is assumed [S-081].
 - The "Copilot administrator role" named for Cowork plugin management is not defined in the Microsoft Entra roles reference (verified 2026-11-16) [S-126], [S-095].
 
 ## Deferred detail

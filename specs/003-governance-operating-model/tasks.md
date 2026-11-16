@@ -321,16 +321,16 @@
 
 ## Phase 10: Polish & Validation
 
-- [ ] T046 Run `pwsh -File tools/validate-docs.ps1` across all docs and fix remaining failures and warnings. Confirm that pages above 900 words appear only as accepted NOTEs with a justification, and that `git ls-files docs/assets` prints nothing. Read each section 04 page and confirm every product or licensing statement carries an `[S-nnn]` citation and every preview, limited, or changing item has a status and date (SC-006, SC-007).
-- [ ] T047 Render all section 04 Mermaid diagrams with Mermaid and all section 04 `.drawio.svg` files. Check that:
+- [X] T046 Run `pwsh -File tools/validate-docs.ps1` across all docs and fix remaining failures and warnings. Confirm that pages above 900 words appear only as accepted NOTEs with a justification, and that `git ls-files docs/assets` prints nothing. Read each section 04 page and confirm every product or licensing statement carries an `[S-nnn]` citation and every preview, limited, or changing item has a status and date (SC-006, SC-007).
+- [X] T047 Render all section 04 Mermaid diagrams with Mermaid and all section 04 `.drawio.svg` files. Check that:
   - numbered markers match each Steps list;
   - labels do not overlap;
   - diagrams read in grayscale;
   - legends list only the icons and gaps shown;
   - only official icons are used, and no Copilot Studio or Wikimedia icon appears.
-- [ ] T048 Spot-check five governance claims against Microsoft Learn and record claim, source id, and outcome for the PR description (SC-006)
-- [ ] T049 Run the reader tests in `specs/003-governance-operating-model/quickstart.md` (SC-001, SC-002, SC-003, SC-004, SC-008) and record the results for the PR description
-- [ ] T050 Commit with Conventional Commit messages, push the branch, and open a pull request titled `docs(governance): add governance operating model guidance`. Include the constitution compliance check, spot-check results, and reader test results, using `--body-file`.
+- [X] T048 Spot-check five governance claims against Microsoft Learn and record claim, source id, and outcome for the PR description (SC-006)
+- [X] T049 Run the reader tests in `specs/003-governance-operating-model/quickstart.md` (SC-001, SC-002, SC-003, SC-004, SC-008) and record the results for the PR description
+- [X] T050 Commit with Conventional Commit messages, push the branch, and open a pull request titled `docs(governance): add governance operating model guidance`. Include the constitution compliance check, spot-check results, and reader test results, using `--body-file`.
 
 ---
 
