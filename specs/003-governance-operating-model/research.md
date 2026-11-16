@@ -161,17 +161,17 @@ Product facts below were checked on Microsoft Learn on 2026-11-16 to shape the d
 | Planned id | Title | URL |
 |---|---|---|
 | S-085 | Copilot controls overview | https://learn.microsoft.com/en-us/copilot/implement/copilot-controls-overview |
-| S-086 | Agent actions in the Microsoft 365 admin center | https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-actions |
-| S-087 | Agent settings and management rules | https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-settings |
-| S-088 | Agent 365 policy templates | https://learn.microsoft.com/en-us/microsoft-agent-365/admin/policy-template |
-| S-089 | Agent 365 roles and permissions | https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-roles-perms |
-| S-090 | Agent availability and deployment | https://learn.microsoft.com/en-us/microsoft-365/copilot/agent-essentials/agent-lifecycle/agent-availability |
-| S-091 | Govern agents while supporting innovation (Agent 365 guidance) | https://learn.microsoft.com/en-us/microsoft-agent-365/guidance/govern-agents-support-innovation |
-| S-092 | SharePoint Advanced Management features with a Microsoft Copilot license | https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-features-copilot-license |
-| S-093 | Microsoft Entra Agent ID governance overview | https://learn.microsoft.com/en-us/entra/id-governance/agent-id-governance-overview |
-| S-094 | Agents center of excellence: roles and responsibilities | https://learn.microsoft.com/en-us/agents/center-of-excellence/roles-responsibilities |
-| S-095 | Microsoft Entra built-in roles (AI Administrator, AI Reader) | https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference |
-| S-096 | Secure and govern Copilot: foundational deployment guidance | https://learn.microsoft.com/en-us/copilot/plan/secure-govern-copilot-foundational-deployment-guidance |
-| S-097 | Third-party agents in Microsoft Agent 365 | https://learn.microsoft.com/en-us/microsoft-agent-365/third-party-agents |
+| S-086 | Governance and Lifecycle actions for agents available in Microsoft 365 admin center | https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-actions |
+| S-087 | Agent settings in Microsoft 365 admin center | https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-settings |
+| S-088 | Policy templates | https://learn.microsoft.com/en-us/microsoft-agent-365/admin/policy-template |
+| S-089 | Agent management roles and permissions in Microsoft 365 admin center | https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-roles-perms |
+| S-090 | Agents admin guide for Microsoft 365 | https://learn.microsoft.com/en-us/microsoft-365/copilot/agent-essentials/m365-agents-admin-guide |
+| S-091 | How do we start governing agents without slowing innovation? | https://learn.microsoft.com/en-us/microsoft-agent-365/guidance/govern-agents-support-innovation |
+| S-092 | SharePoint Advanced Management features in Microsoft Copilot licenses | https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-features-copilot-license |
+| S-093 | Governing Agent Identities - Microsoft Entra ID Governance | https://learn.microsoft.com/en-us/entra/id-governance/agent-id-governance-overview |
+| S-094 | Define roles, responsibilities, and decision rights | https://learn.microsoft.com/en-us/agents/center-of-excellence/roles-responsibilities |
+| S-095 | Microsoft Entra built-in roles | https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference |
+| S-096 | Secure & Governed Data Foundation for Microsoft Copilot - Foundational Deployment Guidance | https://learn.microsoft.com/en-us/copilot/plan/secure-govern-copilot-foundational-deployment-guidance |
+| S-097 | Ecosystem partner agents available in Agent 365 | https://learn.microsoft.com/en-us/microsoft-agent-365/third-party-agents |
 
 Existing sources reused: S-006, S-024, S-044, S-045, S-063, S-081 to S-084, S-100, S-103, S-106, S-126, S-202, S-222.

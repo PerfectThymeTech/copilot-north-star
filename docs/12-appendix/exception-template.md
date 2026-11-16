@@ -18,7 +18,7 @@ Use this template to record a time-bound, approved deviation from a policy, cont
 
 ## Guidance
 
-- Approvers are roles from the [glossary](./glossary.md), typically the AI council or the security and compliance reviewer.
+- Approvers are roles from the [glossary](./glossary.md): the AI council approves exceptions after the security and compliance reviewer assesses the risk (see [approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md)).
 - Review the exception at or before the review date; renew it with a new approval, or close it.
 - An exception that reaches its expiry without renewal lapses and the control applies again.
 - Every exception lists compensating controls; an exception without them is not approved.

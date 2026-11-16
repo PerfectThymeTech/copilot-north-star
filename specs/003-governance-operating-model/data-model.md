@@ -74,7 +74,7 @@ Each transition names the gate, the evidence, the approver, and the enforcing co
 
 ## Exception
 
-Fields: id, scope, owner (role), rationale, compensating controls, approver (role), granted, expires (at most 90 days, North Star default), review date, status (active, expired, closed). Default at expiry: the exception lapses and the control applies again.
+Fields: id, scope, owner (role), rationale, compensating controls, approver (role), granted, expires (at most 90 days, North Star default), review date, status (active, lapsed, closed). Default at expiry: the exception lapses and the control applies again.
 
 ## Governance evidence
 

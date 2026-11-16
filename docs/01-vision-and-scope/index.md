@@ -3,7 +3,7 @@ title: Vision and scope
 section: 01-vision-and-scope
 status: foundation
 audience: [enterprise architect, program lead, platform owner, business owner, AI council]
-last-reviewed: 2026-11-13
+last-reviewed: 2026-11-16
 ---
 
 # Vision and scope
@@ -136,9 +136,8 @@ flowchart TB
 
 ## Deferred detail
 
-- Deferred: scope decision rules for borderline products and requests (deepen in 04-governance-operating-model)
+- Scope decision rules and risk appetite: [Policy framework](../04-governance-operating-model/policy-framework.md)
 - Deferred: non-commercial cloud guidance (deepen in 12-appendix)
-- Deferred: organization-specific principles and risk appetite statement (deepen in 04-governance-operating-model)
 
 ## Related sections
 

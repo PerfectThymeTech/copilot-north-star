@@ -96,27 +96,27 @@
 
 **Independent Test**: Draft a governance structure for a five-business-unit enterprise with bodies, mandates, operating model choice, one accountable role per activity, and a forum calendar (spec US1, SC-001, SC-002).
 
-- [ ] T009 [P] [US1] Create `docs/04-governance-operating-model/operating-model.md`. It covers:
+- [X] T009 [P] [US1] Create `docs/04-governance-operating-model/operating-model.md`. It covers:
   - the governance bodies table "Body | Mandate | Members (roles) | Decides | Cadence" with at least four rows: AI council; Copilot center of excellence (staffed by platform owner, program lead, enterprise architect, and security and compliance reviewer); business-unit governance (led by the business-unit governance lead); security and compliance function (FR-007);
   - the AI council charter as a short list: purpose, membership, quorum, decision rights, escalation path, cadence (monthly plus ad hoc for High-tier decisions, North Star default, adjustable) (FR-023);
   - the operating model options table "Option | Choose when | Kept central | Federated | Trade-off" for centralized, federated, and hub-and-spoke, recommending hub-and-spoke as the North Star default. Kept central: enterprise AI policy, risk tiers, High-tier approvals, platform configuration, exceptions. Federated: Low-tier intake and approval, local reviews, adoption (FR-008);
   - one sentence mapping Microsoft's agents center-of-excellence roles to the North Star roles [S-094], noting that no Copilot-specific CoE page exists on Learn (verified date);
   - the edge case of a business unit that wants its own governance;
   - generic diagram `D-04-03` (hub-and-spoke governance structure).
-- [ ] T010 [US1] Create the product-specific diagram `docs/04-governance-operating-model/diagrams/operating-model.drawio.svg` and embed it in `docs/04-governance-operating-model/operating-model.md` with Steps, Legend, Caption, Description, and Sources (depends on T009). It is `D-04-04`:
+- [X] T010 [US1] Create the product-specific diagram `docs/04-governance-operating-model/diagrams/operating-model.drawio.svg` and embed it in `docs/04-governance-operating-model/operating-model.md` with Steps, Legend, Caption, Description, and Sources (depends on T009). It is `D-04-04`:
   - **Boundaries**: AI council; Copilot center of excellence; business units (two business-unit governance leads); Microsoft 365 admin center.
   - **Nodes**: Microsoft Entra ID (role and group assignments) with its official icon; Microsoft Agent 365 with its official icon; Microsoft 365 admin center controls as a labeled glyph.
   - **Numbered steps**: policy set by the council, platform configuration by the center of excellence, Low-tier decisions by business-unit leads, escalation of High-tier decisions to the council.
-- [ ] T011 [P] [US1] Create `docs/04-governance-operating-model/decision-rights-and-forums.md`. It covers:
+- [X] T011 [P] [US1] Create `docs/04-governance-operating-model/decision-rights-and-forums.md`. It covers:
   - the responsibility allocation table with R/A/C/I and **exactly one A per activity**, using canonical role columns (including business-unit governance lead and AI council). High-tier approval: AI council **A**, security and compliance reviewer **R** (its review must pass first). Activities include at least: enterprise AI policy and risk appetite, risk-tier definitions, Low-tier approval, Medium-tier approval, High-tier approval, broad plugin or agent publication, ownerless agent resolution, oversharing remediation, exception approval, data, tool, and permission approval, quarterly recertification, and monitoring and retirement. Cost activities are linked to `../03-licensing-and-cost/spending-policy-patterns.md`, not repeated (FR-009). Copy and adapt the current responsibility table from `index.md` here without editing `index.md` (T041 removes it from the overview);
   - the forums table "Forum | Members | Cadence | Inputs | Decisions | Records", with North Star default, adjustable cadences: AI council monthly plus ad hoc; design authority and publishing board every 2 weeks; business-unit governance review monthly; operations review weekly in pilots and monthly in production; quarterly governance review (FR-010);
   - the separation of duties principle in one sentence (the link to `./approvals-and-exceptions.md` is added by T033 once that page exists);
   - generic diagram `D-04-05` (decision flow from forum to forum).
-- [ ] T012 [US1] Create the product-specific diagram `docs/04-governance-operating-model/diagrams/decision-rights-and-forums.drawio.svg` and embed it in `docs/04-governance-operating-model/decision-rights-and-forums.md` (depends on T011). It is `D-04-06`:
+- [X] T012 [US1] Create the product-specific diagram `docs/04-governance-operating-model/diagrams/decision-rights-and-forums.drawio.svg` and embed it in `docs/04-governance-operating-model/decision-rights-and-forums.md` (depends on T011). It is `D-04-06`:
   - **Boundaries**: governance forums (AI council, design authority and publishing board, business-unit review, operations review); Microsoft 365 admin center (Agent 365 registry, Copilot settings, Cost management); Microsoft Entra ID (admin roles).
   - **Numbered steps**: which forum decides, which administrative role (AI Administrator, Global Administrator, AI Reader per [S-095], [S-089]) applies the decision, and where it is recorded.
-- [ ] T013 [US1] Update `docs/12-appendix/diagram-index.md` (`D-04-03` to `D-04-06`) and `docs/12-appendix/source-register.md` (add rows S-089, S-094, S-095 if cited by the US1 pages; `Used in`) (depends on T009–T012)
-- [ ] T014 [US1] Run `pwsh -File tools/validate-docs.ps1`, fix failures in the two US1 pages, and run the US1 independent test and SC-002 from `specs/003-governance-operating-model/quickstart.md`
+- [X] T013 [US1] Update `docs/12-appendix/diagram-index.md` (`D-04-03` to `D-04-06`) and `docs/12-appendix/source-register.md` (add rows S-089, S-094, S-095 if cited by the US1 pages; `Used in`) (depends on T009–T012)
+- [X] T014 [US1] Run `pwsh -File tools/validate-docs.ps1`, fix failures in the two US1 pages, and run the US1 independent test and SC-002 from `specs/003-governance-operating-model/quickstart.md`
 
 **Checkpoint**: US1 complete and independently reviewable (MVP)
 
@@ -128,16 +128,16 @@
 
 **Independent Test**: Classify the ten sample requests in `quickstart.md` with at least 9 of 10 correct in 15 minutes (spec US2, SC-003).
 
-- [ ] T015 [P] [US2] Create `docs/04-governance-operating-model/policy-framework.md`. It covers:
+- [X] T015 [P] [US2] Create `docs/04-governance-operating-model/policy-framework.md`. It covers:
   - the four policy layers (enterprise AI policy, platform policy, solution assurance, lifecycle governance; copied and adapted from `index.md` without editing it, since T041 removes it there);
   - the policy catalog table "Policy area | Layer | Owner | Enforcing capability | Review cadence" with at least: acceptable use; data access and protection (link to section 05); extensibility (agents, plugins, skills, connectors, MCP servers [S-084]); autonomy and human approval for Cowork actions [S-006]; cost (link to section 03) (FR-011);
   - the risk appetite statement structure "Risk category | Appetite (avoid, minimize, accept with controls) | Tolerance indicator | Owner", with organization-specific values as labeled placeholders;
   - the scope decision rules table "Request | Rule | Outcome", with outcomes in scope, out of scope, or escalate. Copilot Studio requests are routed out of scope without design (FR-013, FR-023);
   - generic diagram `D-04-07` (policy layers cascade with the scope decision).
-- [ ] T016 [US2] Create the product-specific diagram `docs/04-governance-operating-model/diagrams/policy-framework.drawio.svg` and embed it in `docs/04-governance-operating-model/policy-framework.md` (depends on T015). It is `D-04-08`:
+- [X] T016 [US2] Create the product-specific diagram `docs/04-governance-operating-model/diagrams/policy-framework.drawio.svg` and embed it in `docs/04-governance-operating-model/policy-framework.md` (depends on T015). It is `D-04-08`:
   - **Boundaries**: enterprise AI policy (AI council); platform policy (Microsoft 365 admin center: Copilot settings, Agents and Tools settings, Cost management); data policy (Microsoft Purview as a labeled shape, Microsoft Entra ID).
   - **Numbered steps**: each policy layer is enforced by the named capability.
-- [ ] T017 [P] [US2] Create `docs/04-governance-operating-model/risk-tiers.md`. It covers:
+- [X] T017 [P] [US2] Create `docs/04-governance-operating-model/risk-tiers.md`. It covers:
   - the criteria table "Criterion | Low | Medium | High | Prohibited" for audience size, data sensitivity, write or action capability, external connectivity, and autonomy, with these thresholds:
     - audience: personal = Low; team or department = Medium; organization-wide or external = Medium unless another criterion raises it;
     - data: the user's own or public data = Low; internal business data = Medium; confidential or regulated data = High;
@@ -160,17 +160,17 @@
   - the mapping from the retired certification tiers;
   - three worked classifications taken from the quickstart cases (for example the organization-wide read-only HR agent = Medium, the Cowork scenario sending external email = High, the personal agent summarizing the user's own mail = Low);
   - generic diagram `D-04-09` (classification decision tree).
-- [ ] T018 [US2] Create the product-specific diagram `docs/04-governance-operating-model/diagrams/risk-tiers.drawio.svg` and embed it in `docs/04-governance-operating-model/risk-tiers.md` (depends on T017). It is `D-04-10`:
+- [X] T018 [US2] Create the product-specific diagram `docs/04-governance-operating-model/diagrams/risk-tiers.drawio.svg` and embed it in `docs/04-governance-operating-model/risk-tiers.md` (depends on T017). It is `D-04-10`:
   - **Boundaries**: request intake; classification (criteria); approval by tier (business-unit governance lead, platform owner, AI council after security and compliance review); Microsoft 365 admin center (availability by audience [S-090], Microsoft Agent 365 registry with its official icon).
   - **Numbered steps**: from request to tier to approver to availability scope.
-- [ ] T019 [US2] Replace the certification tiers in `docs/06-extensibility/index.md` with the new risk tiers:
+- [X] T019 [US2] Replace the certification tiers in `docs/06-extensibility/index.md` with the new risk tiers:
   - lines with "Certification tiers", personal, departmental, enterprise, and high-impact tier wording (summary, the `### Certification tiers` subsection, worked examples, recommendation 3) become a short subsection "Risk tiers" that links to `../04-governance-operating-model/risk-tiers.md` instead of restating criteria;
   - map the worked examples to Low, Medium, and High;
   - keep the deferred entry for certification evidence templates pointing to section 04;
   - keep the page within 900 words (FR-012, FR-023).
-- [ ] T020 [US2] In `docs/01-vision-and-scope/index.md`, replace the deferred entries "scope decision rules for borderline products and requests" and "organization-specific principles and risk appetite statement" with pointers to `../04-governance-operating-model/policy-framework.md`. Keep at least one remaining Deferred entry and keep the page within 900 words (FR-023, SC-009).
-- [ ] T021 [US2] Update `docs/12-appendix/diagram-index.md` (`D-04-07` to `D-04-10`), `docs/12-appendix/source-register.md` (add rows S-090, S-097 if not yet present; `Used in`), and `docs/12-appendix/traceability.md` (Control plane products; requirements keep foundation (001) ids) for US2 (depends on T015–T020)
-- [ ] T022 [US2] Run `pwsh -File tools/validate-docs.ps1`, fix failures in the US2 pages and sections 01 and 06, and run SC-003 from `quickstart.md`
+- [X] T020 [US2] In `docs/01-vision-and-scope/index.md`, replace the deferred entries "scope decision rules for borderline products and requests" and "organization-specific principles and risk appetite statement" with pointers to `../04-governance-operating-model/policy-framework.md`. Keep at least one remaining Deferred entry and keep the page within 900 words (FR-023, SC-009).
+- [X] T021 [US2] Update `docs/12-appendix/diagram-index.md` (`D-04-07` to `D-04-10`), `docs/12-appendix/source-register.md` (add rows S-090, S-097 if not yet present; `Used in`), and `docs/12-appendix/traceability.md` (Control plane products; requirements keep foundation (001) ids) for US2 (depends on T015–T020)
+- [X] T022 [US2] Run `pwsh -File tools/validate-docs.ps1`, fix failures in the US2 pages and sections 01 and 06, and run SC-003 from `quickstart.md`
 
 **Checkpoint**: US1 and US2 work independently
 
@@ -182,7 +182,7 @@
 
 **Independent Test**: Trace a plugin from request to broad publication and an ownerless agent from detection to resolution (spec US3, SC-004).
 
-- [ ] T023 [P] [US3] Create `docs/04-governance-operating-model/agent-and-extension-lifecycle.md`. It covers:
+- [X] T023 [P] [US3] Create `docs/04-governance-operating-model/agent-and-extension-lifecycle.md`. It covers:
   - the lifecycle table "Stage | Gate | Evidence | Approver | Enforcing control" for requested, reviewed (tier assigned), approved, published, monitored, recertified, and retired or blocked. Controls: Agent 365 registry and actions [S-082], [S-086]; availability Just me, Entire organization, or Specific users or groups [S-090]; publisher categories and audience for plugins, skills, and MCP servers [S-084]; MCP Requests tab (preview); tool-level control (rolling out) (FR-014);
   - ownerless agents: registry card [S-082], management rules [S-087], the platform owner as temporary owner, and resolution within 30 days (North Star default, adjustable);
   - unmanaged agents;
@@ -199,11 +199,11 @@
   - administrative roles: AI Administrator; AI Reader and Global Reader read-only; AI Administrators cannot configure Conditional Access [S-089], [S-095], [S-086];
   - preview items labeled with date: Shadow AI, local agents, agents with their own identity, with a link to the preview rule in `./risk-tiers.md`;
   - generic diagram `D-04-11` (lifecycle states with the ownerless path).
-- [ ] T024 [US3] Create the product-specific diagram `docs/04-governance-operating-model/diagrams/agent-lifecycle.drawio.svg` and embed it in `docs/04-governance-operating-model/agent-and-extension-lifecycle.md` (depends on T023). It is `D-04-12`:
+- [X] T024 [US3] Create the product-specific diagram `docs/04-governance-operating-model/diagrams/agent-lifecycle.drawio.svg` and embed it in `docs/04-governance-operating-model/agent-and-extension-lifecycle.md` (depends on T023). It is `D-04-12`:
   - **Boundaries**: makers and requesters; Microsoft 365 admin center (Agents > All Agents > Registry with the Microsoft Agent 365 icon; Agents > Tools for plugins, skills, and MCP servers; Copilot > Cost management for Cowork access); Microsoft Entra ID (owner and groups).
   - **Numbered steps**: request, approval, publish to audience, monitor, ownerless detection, reassign or block, retire.
-- [ ] T025 [US3] Update `docs/12-appendix/diagram-index.md` (`D-04-11`, `D-04-12`), `docs/12-appendix/source-register.md` (add rows S-086, S-087, S-088, S-091, S-093 and any of S-089, S-090, S-095, S-097 not yet present; `Used in`), and `docs/12-appendix/traceability.md` (Control plane and Extensibility plane products, changing only products and sections) (depends on T023, T024)
-- [ ] T026 [US3] Run `pwsh -File tools/validate-docs.ps1`, fix failures, and run SC-004 from `quickstart.md`
+- [X] T025 [US3] Update `docs/12-appendix/diagram-index.md` (`D-04-11`, `D-04-12`), `docs/12-appendix/source-register.md` (add rows S-086, S-087, S-088, S-091, S-093 and any of S-089, S-090, S-095, S-097 not yet present; `Used in`), and `docs/12-appendix/traceability.md` (Control plane and Extensibility plane products, changing only products and sections) (depends on T023, T024)
+- [X] T026 [US3] Run `pwsh -File tools/validate-docs.ps1`, fix failures, and run SC-004 from `quickstart.md`
 
 **Checkpoint**: US1–US3 work independently
 
@@ -215,7 +215,7 @@
 
 **Independent Test**: List the Purview and SharePoint evidence reviewed per forum, the owner of each remediation decision, and the Cowork gaps (spec US4).
 
-- [ ] T027 [P] [US4] Create `docs/04-governance-operating-model/data-governance-oversight.md`. It covers:
+- [X] T027 [P] [US4] Create `docs/04-governance-operating-model/data-governance-oversight.md`. It covers:
   - oversharing remediation decisions per rollout wave: owner (security and compliance reviewer accountable, site owners responsible), timing (before the wave enters the controlled pilot), and record (FR-017);
   - the evidence table "Evidence | Producing capability | Forum | Cadence":
     - Purview DSPM weekly oversharing data risk assessment of the top 100 sites (custom assessments in preview) [S-106];
@@ -226,11 +226,11 @@
   - Cowork gaps with status and date and a compensating control each: no data classification or Compliance Manager; not in the Apps and agents dashboard or AI observability; labels with user-defined permissions not supported [S-100];
   - control configuration linked to section 05;
   - generic diagram `D-04-13` (evidence to decision loop).
-- [ ] T028 [US4] Create the product-specific diagram `docs/04-governance-operating-model/diagrams/data-governance.drawio.svg` and embed it in `docs/04-governance-operating-model/data-governance-oversight.md` (depends on T027). It is `D-04-14`:
+- [X] T028 [US4] Create the product-specific diagram `docs/04-governance-operating-model/diagrams/data-governance.drawio.svg` and embed it in `docs/04-governance-operating-model/data-governance-oversight.md` (depends on T027). It is `D-04-14`:
   - **Boundaries**: Microsoft Purview (DSPM, Audit, Insider Risk Management as labeled shapes); SharePoint Advanced Management (labeled glyph); Microsoft Entra ID Governance (access reviews, with the official Identity Governance icon); governance forums.
   - **Numbered steps**: evidence produced, reviewed by the forum, decision recorded, remediation by site owners.
-- [ ] T029 [US4] Update `docs/12-appendix/diagram-index.md` (`D-04-13`, `D-04-14`) and `docs/12-appendix/source-register.md` (add rows S-092, S-096; `Used in`) (depends on T027, T028)
-- [ ] T030 [US4] Run `pwsh -File tools/validate-docs.ps1`, fix failures, and confirm the US4 independent test
+- [X] T029 [US4] Update `docs/12-appendix/diagram-index.md` (`D-04-13`, `D-04-14`) and `docs/12-appendix/source-register.md` (add rows S-092, S-096; `Used in`) (depends on T027, T028)
+- [X] T030 [US4] Run `pwsh -File tools/validate-docs.ps1`, fix failures, and confirm the US4 independent test
 
 **Checkpoint**: US1–US4 work independently
 
@@ -242,16 +242,16 @@
 
 **Independent Test**: Trace three requests (Low, Medium, High) through intake, review, approval, and publication, and handle one exception from request to expiry (spec US5).
 
-- [ ] T031 [P] [US5] Create `docs/04-governance-operating-model/approvals-and-exceptions.md`. It covers:
+- [X] T031 [P] [US5] Create `docs/04-governance-operating-model/approvals-and-exceptions.md`. It covers:
   - the approval workflow table "Step | Low | Medium | High" (intake, classification, evidence, review, approval, publication, record), with approvers and decision times of 5, 10, and 20 business days (North Star default, adjustable) (FR-018);
   - separation of duties conflicts: a maker approving their own work, broad publication, sensitive connectors, production credentials, own assurance evidence, and High-risk exceptions (copied and adapted from `index.md` without editing it; T041 removes it there). Alternative approvers: the Copilot center of excellence or another business unit's governance lead;
   - the exception process: request, assessment, compensating controls, approval, expiry (at most 90 days, North Star default, adjustable), review, and automatic lapse with the control applying again. Use `../12-appendix/exception-template.md` (FR-019);
   - generic diagram `D-04-15` (approval and exception flow).
-- [ ] T032 [US5] Create the product-specific diagram `docs/04-governance-operating-model/diagrams/approvals-exceptions.drawio.svg` and embed it in `docs/04-governance-operating-model/approvals-and-exceptions.md` (depends on T031). It is `D-04-16`:
+- [X] T032 [US5] Create the product-specific diagram `docs/04-governance-operating-model/diagrams/approvals-exceptions.drawio.svg` and embed it in `docs/04-governance-operating-model/approvals-and-exceptions.md` (depends on T031). It is `D-04-16`:
   - **Boundaries**: requesters and makers; approvers by tier; Microsoft 365 admin center (agent requests and approvals [S-086], plugin access requests [S-084], Microsoft Agent 365 icon); exception register (governance system, neutral shape).
   - **Numbered steps**: request, tier-based approval, publish or reject, exception path with expiry.
-- [ ] T033 [US5] Update `docs/12-appendix/diagram-index.md` (`D-04-15`, `D-04-16`) and `docs/12-appendix/source-register.md` (add any cited new source not yet present, for example S-086; `Used in`), and in `docs/04-governance-operating-model/decision-rights-and-forums.md` link the separation of duties sentence to `./approvals-and-exceptions.md` (depends on T011, T031, T032)
-- [ ] T034 [US5] Run `pwsh -File tools/validate-docs.ps1`, fix failures, and confirm the US5 independent test
+- [X] T033 [US5] Update `docs/12-appendix/diagram-index.md` (`D-04-15`, `D-04-16`) and `docs/12-appendix/source-register.md` (add any cited new source not yet present, for example S-086; `Used in`), and in `docs/04-governance-operating-model/decision-rights-and-forums.md` link the separation of duties sentence to `./approvals-and-exceptions.md` (depends on T011, T031, T032)
+- [X] T034 [US5] Run `pwsh -File tools/validate-docs.ps1`, fix failures, and confirm the US5 independent test
 
 **Checkpoint**: US1–US5 work independently
 
@@ -263,8 +263,8 @@
 
 **Independent Test**: List governance KPIs with data sources, periodic reviews with cadence and owner, and governance evidence per maturity stage gate (spec US6).
 
-- [ ] T035 [US6] In `docs/09-measurement-kpis/index.md` (placeholder section; minimal edits), extend the definitions of `GOV-L` (add: ownerless agents resolved within 30 days, recertifications on time) and `GOV-O` (add: approval decisions within target time) and their data sources (Agent 365 registry [S-082], exception register, approval records), without new KPI ids or rows. Trim equivalent words so the page stays within 900 words (FR-020).
-- [ ] T036 [US6] In the stage table of `docs/10-roadmap-maturity/index.md` (placeholder section; no new column), append a short "Governance evidence: …" clause (about 3–8 words) to each stage's Exit criteria. For example:
+- [X] T035 [US6] In `docs/09-measurement-kpis/index.md` (placeholder section; minimal edits), extend the definitions of `GOV-L` (add: ownerless agents resolved within 30 days, recertifications on time) and `GOV-O` (add: approval decisions within target time) and their data sources (Agent 365 registry [S-082], exception register, approval records), without new KPI ids or rows. Trim equivalent words so the page stays within 900 words (FR-020).
+- [X] T036 [US6] In the stage table of `docs/10-roadmap-maturity/index.md` (placeholder section; no new column), append a short "Governance evidence: …" clause (about 3–8 words) to each stage's Exit criteria. For example:
   - Foundation: bodies, charter, and risk tiers approved.
   - Controlled pilot: approvals within target times, oversharing remediated for the pilot scope.
   - Production: registry owners complete, exceptions within expiry.
@@ -272,7 +272,7 @@
   - Agentic enterprise: High-tier agents recertified quarterly.
 
   Also replace "Certification tiers" with "Risk tiers" in the Scale controls. Trim prose to stay within 900 words (FR-021, SC-005).
-- [ ] T037 [US6] Create `docs/04-governance-operating-model/monitoring-and-improvement.md`. It covers:
+- [X] T037 [US6] Create `docs/04-governance-operating-model/monitoring-and-improvement.md`. It covers:
   - the governance reviews table "Review | Cadence | Owner | Evidence | Capability": monthly registry and ownerless review [S-082]; quarterly recertification by tier; quarterly access reviews [S-202]; operations review; exception review at expiry; incident and audit finding feedback into policy;
   - how each GOV-L and GOV-O measure is produced (link `../09-measurement-kpis/index.md`, do not restate definitions);
   - how to produce each stage's "Governance evidence" clause (link `../10-roadmap-maturity/index.md` without restating gate criteria);
@@ -280,11 +280,11 @@
   - generic diagram `D-04-17` (governance improvement cycle).
 
   Depends on T035 and T036.
-- [ ] T038 [US6] Create the product-specific diagram `docs/04-governance-operating-model/diagrams/governance-monitoring.drawio.svg` and embed it in `docs/04-governance-operating-model/monitoring-and-improvement.md` (depends on T037). It is `D-04-18`:
+- [X] T038 [US6] Create the product-specific diagram `docs/04-governance-operating-model/diagrams/governance-monitoring.drawio.svg` and embed it in `docs/04-governance-operating-model/monitoring-and-improvement.md` (depends on T037). It is `D-04-18`:
   - **Boundaries**: Microsoft 365 admin center (Agent 365 registry with its official icon, Message center); Microsoft Entra ID Governance (access reviews); Microsoft Purview (Audit, labeled shape); governance forums (quarterly governance review, AI council).
   - **Numbered steps**: signals, review, decision, policy update.
-- [ ] T039 [US6] Add governance items to `docs/12-appendix/revalidation-checklist.md`: Copilot controls framing and pillars [S-085]; Agent 365 licensing boundary and preview items [S-081]; registry cards and actions [S-082], [S-086]; plugin, skill, and MCP controls including preview tabs [S-084]; Cowork governance settings [S-006], [S-126]; Purview Cowork support matrix [S-100]; SharePoint Advanced Management with a Copilot license [S-092]; administrative roles [S-095] (FR-022). Also update `docs/12-appendix/diagram-index.md` (`D-04-17`, `D-04-18`) and `docs/12-appendix/source-register.md` (`Used in`).
-- [ ] T040 [US6] Run `pwsh -File tools/validate-docs.ps1`, fix failures in sections 09, 10, and 12, and confirm the US6 independent test
+- [X] T039 [US6] Add governance items to `docs/12-appendix/revalidation-checklist.md`: Copilot controls framing and pillars [S-085]; Agent 365 licensing boundary and preview items [S-081]; registry cards and actions [S-082], [S-086]; plugin, skill, and MCP controls including preview tabs [S-084]; Cowork governance settings [S-006], [S-126]; Purview Cowork support matrix [S-100]; SharePoint Advanced Management with a Copilot license [S-092]; administrative roles [S-095] (FR-022). Also update `docs/12-appendix/diagram-index.md` (`D-04-17`, `D-04-18`) and `docs/12-appendix/source-register.md` (`Used in`).
+- [X] T040 [US6] Run `pwsh -File tools/validate-docs.ps1`, fix failures in sections 09, 10, and 12, and confirm the US6 independent test
 
 **Checkpoint**: All user stories complete
 
