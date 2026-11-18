@@ -3,7 +3,8 @@ title: Measurement and KPIs
 section: 09-measurement-kpis
 status: foundation
 audience: [program lead, platform owner, business owner, security and compliance reviewer]
-last-reviewed: 2026-11-16
+last-reviewed: 2026-11-18
+length-justification: The KPI catalog is the single home for the cost, governance, and security measures that sections 03, 04, and 05 define, so the extended definitions must stay together in one table.
 ---
 
 # Measurement and KPIs
@@ -34,8 +35,8 @@ Cadence: **W** weekly (pilot), **M** monthly, **Q** quarterly. "Owner" = owner-s
 | VAL-O (Business value, outcome) | Change vs baseline (cycle time, throughput, quality) | Business owner; Dashboard impact [S-141] | Q | Assisted hours directional only [S-180] |
 | QUA-L (Quality, leading) | Test-set coverage and pass rate | [Extensibility](../06-extensibility/index.md) evidence | M | No Microsoft report |
 | QUA-O (Quality, outcome) | Task success rate; satisfaction | Sampled review; Dashboard sentiment [S-141] | M, Q | 50+ licenses needed; no Cowork task report |
-| SEC-L (Security and compliance, leading) | Oversharing sites remediated | Purview DSPM [S-100] | W | No Cowork data classification [S-100] |
-| SEC-O (Security and compliance, outcome) | Policy matches, incidents, findings | Purview audit, activity explorer [S-100, S-103] | M | Cowork only in activity explorer [S-100] |
+| SEC-L (Security and compliance, leading) | Wave sites remediated per closure criterion; label coverage; users under the Conditional Access default | Purview DSPM [S-106]; Conditional Access report-only results | W | No Cowork data classification [S-100] |
+| SEC-O (Security and compliance, outcome) | Policy matches, findings; AI incidents by severity contained within target | Purview audit, activity explorer [S-100, S-103]; incident records | M | Cowork only in activity explorer [S-100] |
 | REL-L (Reliability, leading) | Releases with regression evidence and rollback test | Release records (owner) | M | No Microsoft report |
 | REL-O (Reliability, outcome) | Failure rate, recovery time, incidents | Incident records | M | No Copilot-specific report verified |
 | COS-L (Cost, leading) | Users under a spending policy; licensed users active (utilization); unassigned licenses; policies with alerts and a cost owner | Cost Management [S-065]; usage report [S-182] | M | Prepaid detail also in Power Platform admin center [S-065] |
@@ -131,6 +132,7 @@ Security evidence comes from Purview ([Security, compliance, and responsible AI]
 - [S-184] Consumption Dashboard in Insights: https://learn.microsoft.com/en-us/viva/insights/org-team-insights/ai-cost-dashboard
 - [S-100] Microsoft Purview for Copilot Cowork: https://learn.microsoft.com/en-us/purview/ai-copilot-cowork
 - [S-103] Audit logs for Copilot and AI applications: https://learn.microsoft.com/en-us/purview/audit-copilot
+- [S-106] Prevent oversharing with data risk assessments from Microsoft Purview DSPM: https://learn.microsoft.com/en-us/purview/data-security-posture-management-oversharing
 - [S-065] Monitor Copilot Credit spending: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-copilot-credits-monitor-spending
 - [S-082] Agent Registry in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview
 - [S-024] Microsoft Agent 365 overview: https://learn.microsoft.com/en-us/microsoft-agent-365/overview

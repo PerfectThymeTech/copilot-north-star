@@ -3,7 +3,7 @@ title: Data governance oversight
 section: 04-governance-operating-model
 status: foundation
 audience: [security and compliance reviewer, platform owner, business-unit governance lead, operations and support, AI council]
-last-reviewed: 2026-11-16
+last-reviewed: 2026-11-18
 diagram-style: reference
 ---
 
@@ -11,11 +11,11 @@ diagram-style: reference
 
 ## Summary
 
-Microsoft 365 Copilot and Copilot Cowork surface content users can already reach, so oversharing decides the risk of every rollout wave. The security and compliance reviewer is accountable for remediation decisions, site owners remediate, and the decision is recorded before the wave enters the controlled pilot. Forums review evidence from Microsoft Purview, SharePoint Advanced Management, and Microsoft Entra access reviews on a fixed cadence. Cowork has documented Purview gaps, each with a compensating control. Control configuration lives in the security section.
+Microsoft 365 Copilot and Copilot Cowork surface content users can already reach, so oversharing decides the risk of every rollout wave. The security and compliance reviewer is accountable for remediation decisions, site owners remediate, and the decision is recorded before the wave enters the controlled pilot. Forums review Microsoft Purview, SharePoint Advanced Management, and Entra access review evidence on a fixed cadence. Cowork Purview gaps each have a compensating control.
 
 ## Purpose and audience
 
-The security and compliance reviewer and business-unit governance leads run data risk decisions; operations and support produce evidence; the AI council sees trends.
+The security and compliance reviewer and business-unit governance leads decide on data risk; operations and support produce evidence.
 
 ## Key considerations
 
@@ -25,7 +25,7 @@ Microsoft's deployment guidance is organized around remediating oversharing, set
 
 - **Accountable**: security and compliance reviewer.
 - **Responsible**: SharePoint site owners for their sites, through site access review [S-092]; the platform owner for tenant-level controls.
-- **Timing**: before the wave enters the controlled pilot; open findings block the wave or need an [exception](./approvals-and-exceptions.md).
+- **Timing**: before the wave enters the controlled pilot; open high-risk findings block the wave or need an [exception](./approvals-and-exceptions.md); see the closure criterion in [Oversharing remediation](../05-security-compliance-responsible-ai/oversharing-remediation.md).
 - **Record**: wave decision record with the sites reviewed, the findings, remediation owners, and deadlines.
 - Restricted content discovery is a temporary control [S-092]; record each use as an exception of at most 90 days (North Star default, adjustable).
 
@@ -33,7 +33,7 @@ Microsoft's deployment guidance is organized around remediating oversharing, set
 
 | Evidence | Producing capability | Forum | Cadence |
 |---|---|---|---|
-| Oversharing assessment of the top 100 SharePoint sites; custom assessments in preview (verified 2026-11-16) | Purview DSPM [S-106] | business-unit governance review | Runs weekly; reviewed monthly and before each wave |
+| Oversharing assessment of the top 100 SharePoint sites; custom assessments (verified 2026-11-18) | Purview DSPM [S-106] | business-unit governance review | Runs weekly; reviewed monthly and before each wave |
 | Copilot and Cowork interactions and audit events | Activity explorer and Audit [S-100], [S-103] | operations review; trends to quarterly governance review | Weekly in pilots, monthly in production |
 | Risky AI usage; prompt and response policy matches | Insider Risk Management, Communication Compliance [S-044], [S-100] | quarterly governance review (trends only) | Quarterly; cases stay with investigators |
 | Data access governance reports; site access review results | SharePoint Advanced Management [S-092] | business-unit governance review | Monthly and before each wave |
@@ -124,14 +124,15 @@ Configuration of DSPM, labels, DLP, insider risk, and SharePoint controls belong
 
 ## Known limitations and status
 
-- Custom DSPM data risk assessments: preview (verified 2026-11-16) [S-106].
+- Custom DSPM data risk assessments are not labeled preview on Microsoft Learn (verified 2026-11-18); results expire after 30 days [S-106].
 - Cowork lists fewer one-click DSPM policies than Microsoft 365 Copilot (verified 2026-11-16) [S-044], [S-100].
 - Access reviews for Copilot licensing or spending-policy groups: not documented by Microsoft (verified 2026-11-16).
 
 ## Deferred detail
 
-- Deferred: control configuration detail (deepen in 05-security-compliance-responsible-ai)
-- Deferred: wave remediation runbook for site owners (deepen in 05-security-compliance-responsible-ai)
+- Control configuration: [Data protection](../05-security-compliance-responsible-ai/data-protection.md)
+- Deferred: tenant-specific label taxonomy and DLP policy catalog (deepen in 12-appendix)
+- Wave remediation process for site owners: [Oversharing remediation](../05-security-compliance-responsible-ai/oversharing-remediation.md)
 
 ## Related sections
 

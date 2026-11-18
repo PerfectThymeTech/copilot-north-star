@@ -106,7 +106,7 @@ flowchart LR
 
 - Deferred: Per-system integration reference designs and connector selection catalog (deepen in 08-integration-workflows pattern pages)
 - Deferred: Plugin, skill, and connector build and publish mechanics (deepen in [Extensibility](../06-extensibility/index.md))
-- Deferred: Network, proxy, and identity configuration runbooks (deepen in [Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md))
+- Deferred: Network, proxy, and identity configuration runbooks (deepen in 08-integration-workflows)
 
 ## Related sections
 

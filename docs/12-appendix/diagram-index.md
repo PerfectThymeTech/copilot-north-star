@@ -45,6 +45,24 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-04-18 | Governance monitoring with Microsoft products | product-specific | 04 | docs/04-governance-operating-model/diagrams/governance-monitoring.drawio.svg |
 | D-05-01 | Data protection and identity flow | generic | 05 | inline |
 | D-05-02 | Protection flow with Microsoft products | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/protection-flow.drawio.svg |
+| D-05-03 | Layered control baseline with tier add-ons | generic | 05 | inline |
+| D-05-04 | Control baseline in Microsoft products | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/control-baseline.drawio.svg |
+| D-05-05 | Sign-in decision for the AI assistant | generic | 05 | inline |
+| D-05-06 | Conditional Access and admin roles for Copilot and Cowork | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/identity-and-access.drawio.svg |
+| D-05-07 | Extension review by risk tier | generic | 05 | inline |
+| D-05-08 | Extension security controls in Microsoft 365 | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/agent-and-extension-security.drawio.svg |
+| D-05-09 | Protection decision for a prompt | generic | 05 | inline |
+| D-05-10 | Data protection with Microsoft Purview, Copilot, and Microsoft Edge | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/data-protection.drawio.svg |
+| D-05-11 | Oversharing wave states | generic | 05 | inline |
+| D-05-12 | Oversharing remediation with Microsoft Purview and SharePoint Advanced Management | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/oversharing-remediation.drawio.svg |
+| D-05-13 | Attack path with control points | generic | 05 | inline |
+| D-05-14 | Threat detection across Copilot, Purview, and Defender | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/threat-protection.drawio.svg |
+| D-05-15 | AI incident lifecycle with targets | generic | 05 | inline |
+| D-05-16 | Incident containment with Microsoft products | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/incident-response.drawio.svg |
+| D-05-17 | Obligation to evidence mapping | generic | 05 | inline |
+| D-05-18 | Compliance and privacy with Microsoft products | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/compliance-and-privacy.drawio.svg |
+| D-05-19 | Responsible AI assessment flow by tier | generic | 05 | inline |
+| D-05-20 | Responsible AI practice with Copilot Cowork | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/responsible-ai.drawio.svg |
 | D-06-01 | Extension type decision tree | generic | 06 | inline |
 | D-06-02 | Extension lifecycle | generic | 06 | inline |
 | D-06-03 | Extension landscape | product-specific | 06 | docs/06-extensibility/diagrams/extension-landscape.drawio.svg |

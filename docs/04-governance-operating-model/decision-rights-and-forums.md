@@ -5,7 +5,7 @@ status: foundation
 audience: [AI council, platform owner, security and compliance reviewer, business-unit governance lead, business owner, program lead]
 last-reviewed: 2026-11-16
 diagram-style: reference
-length-justification: The ten-role responsibility allocation with sixteen activities and the five-forum calendar are needed in full on one page so every activity has exactly one accountable role.
+length-justification: The ten-role responsibility allocation with seventeen activities and the five-forum calendar are needed in full on one page so every activity has exactly one accountable role.
 ---
 
 # Decision rights and forums
@@ -41,6 +41,7 @@ Forum chairs and role holders use this page to check who decides and when. Bodie
 | Exception approval | A | C | R | C | R | I | I | I | I | C |
 | Quarterly recertification | I | A | C | R | R | R | C | I | I | I |
 | Monitoring and retirement | I | A | C | I | R | R | R | I | I | I |
+| AI incident response | I | R | A | I | C | C | R | I | I | C |
 | Roadmap, adoption, and measurement | I | C | I | R | C | I | C | R | A/R | C |
 
 The platform owner temporarily owns ownerless agents until they are resolved within 30 days (North Star default, adjustable). Cost activities (cost owner, finance partner) follow the cost responsibility allocation on [Spending policy patterns](../03-licensing-and-cost/spending-policy-patterns.md).
@@ -138,7 +139,7 @@ AI Administrator cannot configure Conditional Access or access package policies 
 ## Deferred detail
 
 - Deferred: forum agenda and minutes templates (deepen in 04-governance-operating-model)
-- Deferred: control configuration detail (deepen in 05-security-compliance-responsible-ai)
+- Administrative roles and control configuration: [Identity and access](../05-security-compliance-responsible-ai/identity-and-access.md)
 
 ## Related sections
 

@@ -11,7 +11,7 @@ diagram-style: reference
 
 ## Summary
 
-A spending policy is both an access grant and a budget. A policy that selects Copilot Cowork gives access even with a one-credit limit, and limits are enforced asynchronously. Use two patterns, a pilot group and a broad audience, each scoped to a Microsoft Entra security group with limits, alerts, a cost owner, and a credit-request approver. When policies overlap, one policy applies per service in Microsoft's documented order; check overlaps before publishing. Separate who creates, edits, and reads policies, and allocate every cost decision explicitly.
+A spending policy is both an access grant and a budget. A policy that selects Copilot Cowork gives access even with a one-credit limit, and limits are enforced asynchronously. Use two patterns, a pilot group and a broad audience, each scoped to a Microsoft Entra security group with limits, alerts, a cost owner, and a credit-request approver. Overlapping policies resolve in Microsoft's documented order; check before publishing. Separate who creates, edits, and reads policies, and allocate every cost decision explicitly.
 
 ## Purpose and audience
 
@@ -145,7 +145,8 @@ Policy changes follow separation of duties in [Approvals and exceptions](../04-g
 
 ## Deferred detail
 
-- Deferred: policy templates for regulated business units (deepen in 05-security-compliance-responsible-ai)
+- Regulated business unit pattern: [Control baseline](../05-security-compliance-responsible-ai/control-baseline.md)
+- Deferred: per-business-unit spending policy change automation (deepen in 03-licensing-and-cost)
 
 ## Related sections
 
