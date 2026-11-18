@@ -701,7 +701,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Date**: 2026-11-18
 - **Context**: Sections 06 to 11 remain placeholders. The security guidance needs KPIs, gate evidence, decision rights, and resolved deferred entries without restructuring other sections.
 - **Options considered**: New KPI ids, columns, and pages; minimal edits.
-- **Decision**: Extend SEC-L and SEC-O in section 09; append a "Security evidence:" clause per stage in section 10 (about 3–12 words; the page may exceed 900 words with a justification); add an "AI incident response" row to the section 04 responsibility table; re-point deferred entries in sections 03, 04, and 08.
+- **Decision**: Extend SEC-L and SEC-O in section 09; append a "Security evidence:" clause per stage in section 10 (about 3–12 words; the page may exceed 900 words with a justification); add an "AI incident response" row to the section 04 responsibility table; re-point deferred entries in sections 03, 04, and 08. In the section 10 stage table, the labeling baseline and DLP move to the controlled pilot mandatory controls and production adds Conditional Access for all users, matching the control baseline; incident targets for Medium and Low use the next operations review (weekly in pilots, monthly in production) as defined in section 04.
 - **Consequences**: Placeholder sections keep their structure; security detail is maintained in section 05.
 - **Affects**: 03-licensing-and-cost, 04-governance-operating-model, 08-integration-workflows, 09-measurement-kpis, 10-roadmap-maturity
 - **Sources**: [S-001]

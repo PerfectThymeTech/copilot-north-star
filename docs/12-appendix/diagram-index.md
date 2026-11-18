@@ -43,8 +43,8 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-04-16 | Approvals and exceptions in the Microsoft 365 admin center | product-specific | 04 | docs/04-governance-operating-model/diagrams/approvals-exceptions.drawio.svg |
 | D-04-17 | Governance improvement cycle | generic | 04 | inline |
 | D-04-18 | Governance monitoring with Microsoft products | product-specific | 04 | docs/04-governance-operating-model/diagrams/governance-monitoring.drawio.svg |
-| D-05-01 | Data protection and identity flow | generic | 05 | inline |
-| D-05-02 | Protection flow with Microsoft products | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/protection-flow.drawio.svg |
+| D-05-01 | Security, compliance, and responsible AI at a glance | generic | 05 | inline |
+| D-05-02 | Security, compliance, and responsible AI with Microsoft products | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/security-overview.drawio.svg |
 | D-05-03 | Layered control baseline with tier add-ons | generic | 05 | inline |
 | D-05-04 | Control baseline in Microsoft products | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/control-baseline.drawio.svg |
 | D-05-05 | Sign-in decision for the AI assistant | generic | 05 | inline |
