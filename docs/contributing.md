@@ -27,7 +27,15 @@ Each topic has exactly one home section. Other sections link to it instead of re
 | Who decides on oversharing remediation | [04 Data governance oversight](./04-governance-operating-model/data-governance-oversight.md) |
 | Approval workflow, separation of duties, and exceptions | [04 Approvals and exceptions](./04-governance-operating-model/approvals-and-exceptions.md) |
 | Governance reviews and recertification | [04 Monitoring and improvement](./04-governance-operating-model/monitoring-and-improvement.md) |
-| Sensitivity labels, DLP, oversharing | [05 Security, compliance, and responsible AI](./05-security-compliance-responsible-ai/index.md) |
+| Security controls required before the pilot, per risk tier | [05 Control baseline](./05-security-compliance-responsible-ai/control-baseline.md) |
+| Conditional Access, devices, consent, and admin roles | [05 Identity and access](./05-security-compliance-responsible-ai/identity-and-access.md) |
+| Security checks for agents, plugins, and MCP servers | [05 Agent and extension security](./05-security-compliance-responsible-ai/agent-and-extension-security.md) |
+| Sensitivity labels, DLP, Cowork Purview gaps, shadow AI | [05 Data protection](./05-security-compliance-responsible-ai/data-protection.md) |
+| Oversharing remediation per rollout wave | [05 Oversharing remediation](./05-security-compliance-responsible-ai/oversharing-remediation.md) |
+| Prompt injection, jailbreak, and AI threat detection | [05 Threat protection](./05-security-compliance-responsible-ai/threat-protection.md) |
+| AI incident severity, targets, and containment | [05 Incident response](./05-security-compliance-responsible-ai/incident-response.md) |
+| Audit, retention, residency, and regulatory mapping | [05 Compliance and privacy](./05-security-compliance-responsible-ai/compliance-and-privacy.md) |
+| Responsible AI principles and impact assessment | [05 Responsible AI](./05-security-compliance-responsible-ai/responsible-ai.md) |
 | Skill versus plugin versus agent | [06 Extensibility](./06-extensibility/index.md) |
 | Champions, training, communication plan | [07 Adoption and change management](./07-adoption-change/index.md) |
 | Connectors and grounding patterns | [08 Integration and workflows](./08-integration-workflows/index.md) |
@@ -76,7 +84,7 @@ Consolidated from each section's `Deferred detail` entries.
 | 03 | Automation of the monthly inactivity check and licensing group changes | 11-continuous-evaluation |
 | 03 | User and manager notification templates for license review and reclamation | 07-adoption-change |
 | 03 | Per-service credits-per-task benchmarks and Copilot Chat pay-as-you-go meter-level forecasting | 03-licensing-and-cost |
-| 03 | Spending policy templates for regulated business units | 05-security-compliance-responsible-ai |
+| 03 | Per-business-unit spending policy change automation | 03-licensing-and-cost |
 | 03 | Chargeback rate cards and internal invoicing rules | A commercial annex to 03-licensing-and-cost |
 | 03 | Support cost allocation for extensions | 04-governance-operating-model |
 | 04 | Certification evidence templates per tier | 04-governance-operating-model |
@@ -84,9 +92,13 @@ Consolidated from each section's `Deferred detail` entries.
 | 04 | Council member onboarding, forum agendas and minutes, and governance evidence pack templates | 04-governance-operating-model |
 | 04 | Registry review and governance operations runbooks | 04-governance-operating-model |
 | 04 | Approval and exception workflow automation in the service desk | 08-integration-workflows |
-| 04 | Wave remediation runbook for site owners and control configuration detail | 05-security-compliance-responsible-ai |
 | 05 | Threat model and red-team scenarios for skills and plugins | 06-extensibility |
 | 05 | Tenant-specific label taxonomy and DLP policy catalog | 12-appendix |
+| 05 | Vendor review questionnaire for external services | 06-extensibility |
+| 05 | Framework-specific control mappings and evidence templates for regulated industries | 12-appendix |
+| 05 | Tenant-specific Conditional Access policy set, network and proxy blocking of unapproved AI apps, and automated containment playbooks | 08-integration-workflows |
+| 05 | Tenant-specific incident runbooks, site remediation runbook, and responsible AI assessment templates | 12-appendix |
+| 05 | Detection rules and hunting queries for AI incidents | 11-continuous-evaluation |
 | 06 | Certification evidence templates per tier | 04-governance-operating-model |
 | 06 | Worked examples per persona and industry | 08-integration-workflows |
 | 06 | Plugin and agent test packs and evaluation metrics | 11-continuous-evaluation |
@@ -96,7 +108,7 @@ Consolidated from each section's `Deferred detail` entries.
 | 07 | Champion program operating details and incentives | 04-governance-operating-model |
 | 08 | Per-system integration reference designs and connector selection catalog | 08-integration-workflows pattern pages |
 | 08 | Plugin, skill, and connector build and publish mechanics | 06-extensibility |
-| 08 | Network, proxy, and identity configuration runbooks | 05-security-compliance-responsible-ai |
+| 08 | Network, proxy, and identity configuration runbooks | 08-integration-workflows |
 | 09 | Numeric KPI thresholds and baselines per use case | A later measurement specification under 09-measurement-kpis |
 | 09 | Power BI and Insights Analyst report templates | 09-measurement-kpis |
 | 10 | Sample evidence pack templates per gate | 10-roadmap-maturity |

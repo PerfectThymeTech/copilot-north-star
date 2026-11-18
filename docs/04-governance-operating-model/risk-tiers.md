@@ -138,7 +138,7 @@ Control configuration per tier: [Security, compliance, and responsible AI](../05
 ## Deferred detail
 
 - Deferred: certification evidence templates per tier (deepen in 04-governance-operating-model)
-- Deferred: control configuration detail (deepen in 05-security-compliance-responsible-ai)
+- Controls and security evidence per tier: [Control baseline](../05-security-compliance-responsible-ai/control-baseline.md)
 
 ## Related sections
 

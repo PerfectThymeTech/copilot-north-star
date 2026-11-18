@@ -145,7 +145,7 @@ Control configuration for data, identity, and responsible AI: [Security, complia
 
 ## Deferred detail
 
-- Deferred: control configuration detail (deepen in 05-security-compliance-responsible-ai)
+- Control configuration per policy area: [Control baseline](../05-security-compliance-responsible-ai/control-baseline.md)
 - Deferred: organization-specific policy texts and attestation records (deepen in 04-governance-operating-model)
 
 ## Related sections

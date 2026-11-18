@@ -41,6 +41,20 @@ Pages to update: [Governance operating model](../04-governance-operating-model/i
 - [ ] SharePoint Advanced Management features included with a Microsoft Copilot license [S-092].
 - [ ] Administrative roles: AI Administrator, AI Reader, Global Reader, and their limits [S-095], [S-089].
 - [ ] Message center screening scope for governance features (Copilot, Cowork, Agent 365, Purview, SharePoint Advanced Management) [S-222].
+## Security items
+
+Pages to update: [Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md) and its subpages.
+
+- [ ] Microsoft Purview support matrix for Cowork and Cowork label inheritance limits [S-100].
+- [ ] DLP for Copilot, Copilot Chat, and Cowork: status of prompt processing and external email blocking, and Cowork coverage [S-101].
+- [ ] Conditional Access: Copilot apps in the Office 365 app group, and whether Cowork can be targeted separately [S-113].
+- [ ] Anthropic models: default per region and EU Data Boundary status (joins starting December 2026) [S-231], [S-238].
+- [ ] Web search data handling and the "Allow web search in Copilot" policy [S-230].
+- [ ] Cowork browsing default and settings [S-006], [S-115].
+- [ ] Microsoft Entra Agent ID preview items and Agent 365 licensing for agent security [S-116], [S-227].
+- [ ] E3 versus E5 split for Purview capabilities used by Copilot [S-236], [S-102].
+- [ ] ISO/IEC 42001 scope (Copilot Cowork listed or not) and Compliance Manager templates [S-234], [S-235].
+- [ ] Built-in prompt injection and jailbreak protections [S-117].
 ## How to revalidate
 
 1. Open the [source register](./source-register.md) and re-check sources in the order above.
