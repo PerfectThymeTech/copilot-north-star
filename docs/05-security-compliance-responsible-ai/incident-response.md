@@ -48,7 +48,7 @@ Six states: **detected** (alert or report recorded), **triaged** (severity and t
 | Revoke sign-in sessions | Microsoft Entra ID (`Revoke-MgUserSignInSession`) | operations and support | Refresh tokens and session cookies invalid within a few minutes [S-228] |
 | Turn off Cowork browsing, models, or web search | Copilot > Settings; "Allow web search in Copilot" policy | platform owner | Removes a browsing or search path; does not end Cowork access [S-006], [S-230] |
 
-Agent blocking is included with Microsoft 365 plans [S-081]. A temporary turn-off of a data-handling setting during an incident is a verified risk; keeping it off needs AI council approval (North Star default, adjustable). Microsoft's default for Cowork browsing is off [S-006].
+Agent blocking is included with Microsoft 365 plans [S-081]. A temporary turn-off of a data-handling setting during an incident is a verified risk; keeping it off needs AI council approval (North Star default, adjustable). Microsoft's default for Cowork browsing is off [S-115].
 
 ### Incident investigation evidence
 
@@ -175,3 +175,4 @@ Responsibilities are in the "AI incident response" row of [decision rights and f
 - [S-230] Data, privacy, and security for web search in Microsoft Copilot: https://learn.microsoft.com/en-us/microsoft-365/copilot/manage-public-web-access
 - [S-236] Microsoft Purview service description: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
 - [S-247] Manage agent instances in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-agent-instances
+- [S-115] Copilot Cowork local browser tasks: https://learn.microsoft.com/en-us/copilot/cowork/cowork-local-browser

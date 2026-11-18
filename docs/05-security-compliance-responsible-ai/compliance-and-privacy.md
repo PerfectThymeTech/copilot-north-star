@@ -47,7 +47,7 @@ Turning a setting off needs a specific documented reason (regulatory, contractua
 |---|---|---|---|---|
 | Web search grounding | On in commercial tenants [S-230] | On, with DLP blocking web search for sensitive prompts [S-101] | Bing gets queries and client IP, not identity; DPA, HIPAA, and EU Data Boundary do not apply to queries [S-230] | Documented reason; a Work mode option disables it for Researcher and Cowork [S-230] |
 | Anthropic models | On in commercial cloud; off in EU, EFTA, and UK [S-231] | On | Microsoft subprocessor; "Anthropic models with Data Retention" is a separate opt-in under Anthropic's terms [S-231] | Documented reason; AI Administrator or Global Administrator changes it; Cowork access stays [S-231], [S-006] |
-| Cowork browsing | Off [S-006] | On, under device and browsing policies | Runs in Microsoft Edge on the device; Conditional Access, DLP, and browsing policies apply [S-115] | Documented reason; off stops browser tasks [S-006] |
+| Cowork browsing | Off [S-115] | On, under device and browsing policies | Runs in Microsoft Edge on the device; Conditional Access, DLP, and browsing policies apply [S-115] | Documented reason; off stops browser tasks [S-006] |
 
 ### Compliance regulatory mapping
 

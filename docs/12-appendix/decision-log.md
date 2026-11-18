@@ -655,12 +655,12 @@ Architecture and policy decisions, including differences found between the resea
 
 - **Status**: accepted
 - **Date**: 2026-11-18
-- **Context**: Web search grounding, Anthropic models, and Cowork browsing change where data is processed. Microsoft's defaults differ: Cowork browsing is off by default [S-006]; Anthropic models are off by default in the EU, EFTA, and UK and are outside the EU Data Boundary until they join starting December 2026; the DPA and EU Data Boundary do not apply to generated web search queries. Copilot residency commitments are documented separately [S-105].
+- **Context**: Web search grounding, Anthropic models, and Cowork browsing change where data is processed. Microsoft's defaults differ: Cowork browsing is off by default [S-115]; Anthropic models are off by default in the EU, EFTA, and UK and are outside the EU Data Boundary until they join starting December 2026; the DPA and EU Data Boundary do not apply to generated web search queries. Copilot residency commitments are documented separately [S-105].
 - **Options considered**: Off by default; on with controls; no default.
 - **Decision**: The North Star default, adjustable, keeps all three on with documented controls. Turning a setting off, including for regulated business units, needs a specific documented reason (regulatory, contractual, or data residency obligation, or a verified risk) approved by the AI council; preference is not a reason. The EU Data Boundary status of Anthropic models and of web search queries are examples of documented reasons for EU or regulated tenants. Where Microsoft's default differs, the guidance says so.
 - **Consequences**: Capability is kept by default; every deviation is recorded with a reason.
 - **Affects**: 05-security-compliance-responsible-ai
-- **Sources**: [S-006], [S-105]
+- **Sources**: [S-006], [S-105], [S-115]
 
 ## DR-061 – Conditional Access targets the Office 365 app group
 

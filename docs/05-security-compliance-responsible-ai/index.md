@@ -54,7 +54,7 @@ Microsoft's Zero Trust guidance for Copilot uses seven layers [S-107]; the secur
 
 ### Defaults at a glance
 
-North Star defaults, adjustable: multifactor authentication plus a managed or compliant device for Copilot and Cowork; web search, Anthropic models, and Cowork browsing on with documented controls (Microsoft's own defaults differ for Cowork browsing and in the EU, EFTA, and UK) [S-006], [S-231]; incident containment within 4 hours for Critical incidents; and responsible AI assessment depth scaled by risk tier.
+North Star defaults, adjustable: multifactor authentication plus a managed or compliant device for Copilot and Cowork; web search, Anthropic models, and Cowork browsing on with documented controls (Microsoft's own defaults differ for Cowork browsing and in the EU, EFTA, and UK) [S-115], [S-231]; incident containment within 4 hours for Critical incidents; and responsible AI assessment depth scaled by risk tier.
 
 ## Recommendations
 
@@ -146,7 +146,6 @@ Decision rights, risk tiers, exceptions, and the AI incident response role alloc
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
 - [S-004] Microsoft Purview referential architecture diagrams (Microsoft Community Hub): https://techcommunity.microsoft.com/blog/microsoft-purview-blog/microsoft-purview-referential-architecture-diagrams/4510925
 - [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
-- [S-006] Manage Copilot Cowork for your organization: https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance
 - [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
 - [S-082] Agent Registry in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview
 - [S-084] Manage plugins, skills, and MCP servers in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
@@ -162,3 +161,4 @@ Decision rights, risk tiers, exceptions, and the AI incident response role alloc
 - [S-117] Microsoft Copilot prompt defense in depth: https://learn.microsoft.com/en-us/copilot/plan/copilot-prompt-defense-in-depth
 - [S-231] Claude models from Anthropic in Microsoft Online Services: https://learn.microsoft.com/en-us/microsoft-365/copilot/connect-to-ai-subprocessor
 - [S-236] Microsoft Purview service description: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+- [S-115] Copilot Cowork local browser tasks: https://learn.microsoft.com/en-us/copilot/cowork/cowork-local-browser

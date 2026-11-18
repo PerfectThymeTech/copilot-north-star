@@ -56,7 +56,7 @@ Cumulative; criteria and approvers: [risk tiers](../04-governance-operating-mode
 |---|---|---|
 | Web search grounding | On; DLP blocks web search for sensitive prompts [S-101]. Microsoft default: on [S-230] | AI council, for a documented reason (regulatory, contractual, data residency, verified risk), not preference |
 | Anthropic models | On. Microsoft default: off in the EU, EFTA, and UK; outside the EU Data Boundary until December 2026 [S-231], [S-238] | Same rule |
-| Cowork browsing | On, under device and Edge policies. Microsoft default: off [S-006] | Same rule |
+| Cowork browsing | On, under device and Edge policies. Microsoft default: off [S-115] | Same rule |
 | Device access | MFA plus managed or compliant device for Copilot and Cowork; no unmanaged access | Exception only ([approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md)) |
 | Cowork action approvals | Cowork asks before sensitive actions; "Don't ask again" lasts only for the current conversation [S-119]; no tiered pre-authorization rule | No admin setting; High tier relies on DLP, spending policy and audience scope, plugin and MCP tool blocking, audit review |
 | Sensitivity labeling | Default label for new documents and email; auto-labeling (E5); encryption on highest labels; mandatory labeling only for regulated business units | [Decision rights](../04-governance-operating-model/decision-rights-and-forums.md) |
