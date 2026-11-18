@@ -48,8 +48,8 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 Confirm the branch is `004-security-compliance-rai`, that `git check-ignore -v docs/assets/icons/azure` reports the icons as ignored, that the icons named in the authoring rules exist locally (for example `Conditional-Access`, `Entra-ID-Protection`, `Intune`, `Azure-Sentinel` in `docs/assets/icons/azure`, and `Microsoft Entra ID Governance color icon` in `docs/assets/icons/entra`), and that the session-local helper `gen_reference.py` runs on a sample spec
-- [ ] T002 Commit the spec artifacts in `specs/004-security-compliance-rai/` with `docs(spec): add security, compliance, and responsible AI spec, plan, and tasks`
+- [X] T001 Confirm the branch is `004-security-compliance-rai`, that `git check-ignore -v docs/assets/icons/azure` reports the icons as ignored, that the icons named in the authoring rules exist locally (for example `Conditional-Access`, `Entra-ID-Protection`, `Intune`, `Azure-Sentinel` in `docs/assets/icons/azure`, and `Microsoft Entra ID Governance color icon` in `docs/assets/icons/entra`), and that the session-local helper `gen_reference.py` runs on a sample spec
+- [X] T002 Commit the spec artifacts in `specs/004-security-compliance-rai/` with `docs(spec): add security, compliance, and responsible AI spec, plan, and tasks`
 
 ---
 
@@ -57,7 +57,7 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T003 Update `docs/12-appendix/glossary.md` (terms only, no new roles):
+- [X] T003 Update `docs/12-appendix/glossary.md` (terms only, no new roles):
   - `Security control baseline` (North Star set of controls by layer with enforcing capability, owner, minimum risk tier, stage, license, status);
   - `Compensating control` (control that covers a documented product gap or an unlicensed capability);
   - `AI incident` (security or responsible AI event involving Copilot, Cowork, an agent, or an extension; severities Critical, High, Medium, Low);
@@ -66,8 +66,8 @@
   - `Responsible AI impact assessment` (assessment scaled by risk tier);
   - `Microsoft Entra Agent ID` (identity framework for AI agents), cited [S-116];
   - `Data Security Posture Management (DSPM)` (current Purview solution; "DSPM for AI (classic)" and "DSPM (classic)" are legacy versions), cited [S-112].
-- [ ] T004 Add source rows S-102, S-112, S-113, S-116, S-117, S-119, and S-236 (cited by the glossary from T003, by the decision records from T005, or by the overview mapping in T037) to `docs/12-appendix/source-register.md`, verified on the retrieval date, with page date and a short note. S-102, S-112, S-113, S-116, S-117, S-119 go in the section 05 id block; S-236 goes after S-224 in an overflow block. Other new sources are added by each story's register task.
-- [ ] T005 Add decision records to `docs/12-appendix/decision-log.md` (next sequential ids from DR-057), citing only sources already in the register:
+- [X] T004 Add source rows S-102, S-112, S-113, S-116, S-117, S-119, and S-236 (cited by the glossary from T003, by the decision records from T005, or by the overview mapping in T037) to `docs/12-appendix/source-register.md`, verified on the retrieval date, with page date and a short note. S-102, S-112, S-113, S-116, S-117, S-119 go in the section 05 id block; S-236 goes after S-224 in an overflow block. Other new sources are added by each story's register task.
+- [X] T005 Add decision records to `docs/12-appendix/decision-log.md` (next sequential ids from DR-057), citing only sources already in the register:
   - **E5 baseline with E3 fallbacks** for the security control baseline (Copilot controls Foundational versus Optimized split; DLP for Copilot, Audit Premium, Communication Compliance, Insider Risk Management, DSPM are E5) [S-236];
   - **North Star security defaults**: incident targets, device access, oversharing wave closure, labeling baseline, responsible AI assessment depth; and **Cowork action approvals**: the tiered pre-authorization rule from clarification is dropped because no admin control enforces it and "Don't ask again" applies only to the current conversation; High-tier scenarios rely on enforceable controls [S-119];
   - **Data-handling settings on by default**: web search grounding, Anthropic models, and Cowork browsing on with controls; turn-off needs a documented reason approved by the AI council; Microsoft's defaults differ (Cowork browsing off; Anthropic off in EU, EFTA, UK; Anthropic excluded from the EU Data Boundary until it joins starting December 2026; DPA and EU Data Boundary do not apply to web search queries) [S-006], [S-105];
@@ -75,7 +75,7 @@
   - **DSPM custom data risk assessments are not preview** (corrects section 04 "custom assessments in preview") [S-106], [S-112]; and **wave closure aligned**: section 04 now blocks a wave only on open high-risk findings without an exception, matching the closure criterion in section 05;
   - **Source id overflow**: section 05 uses S-102 and S-111 to S-120, then continues at S-225;
   - **Security content placement in placeholder sections**: SEC-L and SEC-O extended in 09, "Security evidence:" per stage in 10, deferred entries re-pointed in 03, 04, and 08.
-- [ ] T006 Run `pwsh -File tools/validate-docs.ps1` and confirm 0 failures before story work
+- [X] T006 Run `pwsh -File tools/validate-docs.ps1` and confirm 0 failures before story work
 
 **Checkpoint**: Glossary, first sources, and decisions ready
 

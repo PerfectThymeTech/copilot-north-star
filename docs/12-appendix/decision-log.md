@@ -617,3 +617,91 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Section 04 pages cite the current sources; revalidation covers these items in the governance block of the revalidation checklist.
 - **Affects**: 04-governance-operating-model, 12-appendix
 - **Sources**: [S-006], [S-045], [S-063], [S-085], [S-090], [S-095], [S-126]
+
+## DR-057 – E5 security baseline with E3 fallbacks
+
+- **Status**: accepted
+- **Date**: 2026-11-18
+- **Context**: Several AI-specific security controls need Microsoft 365 E5. Microsoft's own Copilot controls split controls into Foundational (E3) and Optimized (E5) [S-102]. The Purview service description lists DLP that restricts Copilot from processing files and emails, Audit (Premium), Premium search, Communication Compliance prompt analysis, and Insider Risk Management as E5 capabilities [S-236].
+- **Options considered**: E3 baseline with E5 add-ons; E5 baseline with E3 fallbacks; no license assumption; E7 baseline.
+- **Decision**: The security control baseline assumes Microsoft 365 E5 plus Microsoft 365 Copilot (Premium). Every control that needs E5 or an extra license (Microsoft Agent 365, Microsoft Entra ID Governance, Microsoft Sentinel) is labeled and paired with an E3 fallback or a manual compensating control. The section overview lists the required baseline licenses and links to section 03.
+- **Consequences**: E3 organizations get an explicit fallback for each gap; licensing detail stays in section 03.
+- **Affects**: 05-security-compliance-responsible-ai, 03-licensing-and-cost
+- **Sources**: [S-102], [S-236]
+
+## DR-058 – North Star security defaults
+
+- **Status**: accepted
+- **Date**: 2026-11-18
+- **Context**: Security processes need measurable starting values. Microsoft documents the controls but no organization-level targets.
+- **Options considered**: No defaults; North Star defaults that organizations can adjust.
+- **Decision**: All labeled "North Star default, adjustable": (1) incident targets: Critical triage 1 hour and containment 4 hours; High triage 4 hours and containment 24 hours; Medium and Low triage 1 business day, handled in the weekly operations review; root cause review within 10 business days for Critical and High; (2) device access: multifactor authentication plus a managed or compliant device for Microsoft 365 Copilot and Copilot Cowork, no unmanaged access; (3) oversharing wave closure: all high-risk findings fixed or under a temporary control recorded as an exception of at most 90 days, medium and low findings with owner and due date, site owner access reviews complete; (4) labeling baseline: default label, auto-labeling of sensitive information types (E5), encryption on the highest labels, mandatory labeling for regulated business units; (5) responsible AI assessment depth: Low self-check, Medium short form reviewed by the platform owner, High full assessment reviewed by the security and compliance reviewer before the AI council decides.
+- **Consequences**: Security KPIs and stage gate evidence measure against these values.
+- **Affects**: 05-security-compliance-responsible-ai, 09-measurement-kpis, 10-roadmap-maturity
+- **Sources**: [S-001]
+
+## DR-059 – Cowork action approvals without a tiered pre-authorization rule
+
+- **Status**: accepted
+- **Date**: 2026-11-18
+- **Context**: A tiered rule for letting users pre-authorize Cowork actions was proposed during clarification. Cowork asks for explicit approval of sensitive actions, and "Don't ask again" applies only to the current conversation; no admin setting controls this [S-119].
+- **Options considered**: Tiered rule enforced by policy and audit sampling; no tiered rule, rely on enforceable controls.
+- **Decision**: No tiered pre-authorization rule. The guidance states the documented built-in approval behavior; High-tier scenarios rely on enforceable controls (DLP, access scoped through the spending policy and audience, blocking plugins and MCP tools, audit review), and acceptable use guidance asks users not to skip approvals for external sends or shared-system changes.
+- **Consequences**: No unenforceable rule; High-tier protection comes from controls the organization configures.
+- **Affects**: 05-security-compliance-responsible-ai
+- **Sources**: [S-119]
+
+## DR-060 – Optional data-handling settings on by default
+
+- **Status**: accepted
+- **Date**: 2026-11-18
+- **Context**: Web search grounding, Anthropic models, and Cowork browsing change where data is processed. Microsoft's defaults differ: Cowork browsing is off by default [S-006]; Anthropic models are off by default in the EU, EFTA, and UK and are outside the EU Data Boundary until they join starting December 2026; the DPA and EU Data Boundary do not apply to generated web search queries. Copilot residency commitments are documented separately [S-105].
+- **Options considered**: Off by default; on with controls; no default.
+- **Decision**: The North Star default, adjustable, keeps all three on with documented controls. Turning a setting off, including for regulated business units, needs a specific documented reason (regulatory, contractual, or data residency obligation, or a verified risk) approved by the AI council; preference is not a reason. The EU Data Boundary status of Anthropic models and of web search queries are examples of documented reasons for EU or regulated tenants. Where Microsoft's default differs, the guidance says so.
+- **Consequences**: Capability is kept by default; every deviation is recorded with a reason.
+- **Affects**: 05-security-compliance-responsible-ai
+- **Sources**: [S-006], [S-105]
+
+## DR-061 – Conditional Access targets the Office 365 app group
+
+- **Status**: accepted
+- **Date**: 2026-11-18
+- **Context**: Microsoft's Copilot-specific Conditional Access page was removed. The Conditional Access reference lists Enterprise Copilot Platform and Copilot Data Platform inside the Office 365 app group, and the list is subject to change [S-113]. Targeting Copilot Cowork as a separate resource is not documented. Conditional Access remains the policy engine [S-108].
+- **Options considered**: Target individual Copilot apps; target the Office 365 app group.
+- **Decision**: The default policy (multifactor authentication plus a compliant device) targets the Office 365 app group, tested in report-only mode first. The guidance states that a Cowork-specific target is not documented.
+- **Consequences**: Copilot and Cowork are covered together with the rest of Microsoft 365; revalidate the app group contents.
+- **Affects**: 05-security-compliance-responsible-ai
+- **Sources**: [S-113], [S-108]
+
+## DR-062 – DSPM custom data risk assessments are not preview; wave closure aligned
+
+- **Status**: accepted
+- **Date**: 2026-11-18
+- **Context**: Section 04 described custom data risk assessments as preview and said open findings block a wave. The current DSPM page does not label custom assessments as preview [S-106], [S-112]. Section 05 now defines the wave closure criterion.
+- **Options considered**: Keep the earlier wording; correct it.
+- **Decision**: Remove the preview label for custom assessments. Section 04 blocks a wave only on open high-risk findings without an exception and links to the closure criterion in section 05.
+- **Consequences**: Sections 04 and 05 state one rule.
+- **Affects**: 04-governance-operating-model, 05-security-compliance-responsible-ai
+- **Sources**: [S-106], [S-112]
+
+## DR-063 – Source id overflow for section 05
+
+- **Status**: accepted
+- **Date**: 2026-11-18
+- **Context**: The section 05 source id block (S-100 to S-120) has too few free ids for the security guidance.
+- **Options considered**: Renumber sources; continue in a new block.
+- **Decision**: Section 05 uses S-102 and S-111 to S-120, then continues at S-225 after the last used id.
+- **Consequences**: Existing ids stay stable.
+- **Affects**: 12-appendix
+- **Sources**: [S-001]
+
+## DR-064 – Security content placement in placeholder sections
+
+- **Status**: accepted
+- **Date**: 2026-11-18
+- **Context**: Sections 06 to 11 remain placeholders. The security guidance needs KPIs, gate evidence, decision rights, and resolved deferred entries without restructuring other sections.
+- **Options considered**: New KPI ids, columns, and pages; minimal edits.
+- **Decision**: Extend SEC-L and SEC-O in section 09; append a "Security evidence:" clause per stage in section 10 (about 3–12 words; the page may exceed 900 words with a justification); add an "AI incident response" row to the section 04 responsibility table; re-point deferred entries in sections 03, 04, and 08.
+- **Consequences**: Placeholder sections keep their structure; security detail is maintained in section 05.
+- **Affects**: 03-licensing-and-cost, 04-governance-operating-model, 08-integration-workflows, 09-measurement-kpis, 10-roadmap-maturity
+- **Sources**: [S-001]
