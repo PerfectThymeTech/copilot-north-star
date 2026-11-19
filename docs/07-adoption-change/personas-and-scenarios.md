@@ -52,6 +52,7 @@ Cross-industry examples; adapt per business unit. The first five rows are the se
 - Pinning and assigning agents to users or groups are basic governance actions included with Microsoft 365 Enterprise, Business, Education, and Frontline plans; advanced controls need Microsoft Agent 365 [S-081].
 - Users find approved agents on the Plugins page under Built by your org [S-254].
 - Only agents published through the [section 06 catalog](../06-extensibility/publishing-and-catalog.md) are promoted, pinned, or installed, by group.
+- A user who shares a personal skill or plugin widely creates a user-managed extension; champions and the service desk point the maker to publishing through the [section 06 catalog](../06-extensibility/publishing-and-catalog.md) instead.
 - Admin control of the Plugins page "Featured" section: not documented by Microsoft (verified 2026-11-19).
 
 ### Persona demand signals for licensing

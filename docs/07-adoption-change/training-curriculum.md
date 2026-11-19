@@ -53,7 +53,7 @@ Verified 2026-11-19.
 
 - **Delegate multi-step work**: state the outcome, inputs, final result, constraints, and approvals (the adoption site's prompting framework) [S-289].
 - **Approve actions**: the user approves each action before it happens [S-021]; skipping future prompts ("Don't ask again") applies only to the current conversation [S-119].
-- **Watch credits**: Settings > Usage shows credits used, remaining, and the reset date; `/cost` shows usage and uses no credits; both are approximate [S-285]. At the limit, users can select "Request more" [S-289]. Credit rules: [Spending policy patterns](../03-licensing-and-cost/spending-policy-patterns.md).
+- **Watch credits**: Usage (in Settings and more) shows credits used, remaining, and the reset date; `/cost` shows usage and uses no credits; both are approximate [S-285]. At the limit, users can select "Request more" [S-289]. Credit rules: [Spending policy patterns](../03-licensing-and-cost/spending-policy-patterns.md).
 - **When not to use Cowork** (North Star guidance): quick questions and single drafts belong in Copilot Chat or the apps; never delegate work you cannot review.
 - **Acceptable use**: from [Responsible AI](../05-security-compliance-responsible-ai/responsible-ai.md).
 - Prerequisites: a Microsoft 365 Copilot license and usage-based billing for Cowork [S-283]. Teams piloting a workflow can use Microsoft's pilot charter and weekly scorecard [S-284].

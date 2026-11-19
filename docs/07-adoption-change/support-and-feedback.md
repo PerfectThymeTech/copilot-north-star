@@ -45,7 +45,7 @@ Operations and support keeps these articles current at each wave review:
 
 ### Feedback triage
 
-Channels: champions, the community, tickets, surveys (Viva Pulse Copilot impact template: Viva Suite, Viva Workplace Analytics and Employee Feedback, Viva Glint, or Microsoft Copilot [S-143]), and in-product feedback, which admins read in the Microsoft 365 admin center [S-162].
+Channels: champions, the community, tickets, surveys (Viva Pulse Copilot impact template: Viva Suite, Viva Workplace Analytics and Employee Feedback, Viva Glint, or Microsoft 365 Copilot [S-143]), and in-product feedback, which admins read in the Microsoft 365 admin center [S-162].
 
 | Item | Destination | Owner | Next step |
 |---|---|---|---|

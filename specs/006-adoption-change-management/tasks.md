@@ -348,3 +348,12 @@ Task: "Create docs/07-adoption-change/communication-templates.md ..."
 
 - Never commit icon sets, customer data, or tenant identifiers
 - Commit after each phase with `type(scope): description`
+
+---
+
+## Phase 11: Convergence
+
+- [X] T047 In `docs/07-adoption-change/personas-and-scenarios.md` (approved agents subsection), add one sentence for a user who shares a personal skill or plugin widely: champions and the service desk point the maker to publishing through the section 06 catalog (link `../06-extensibility/publishing-and-catalog.md`), without restating section 06 rules, per spec Edge Cases (user-shared extension) (missing)
+- [X] T048 Align the Cowork credit path with Learn ("Usage" in Settings and more; `/cost` uses no credits) in `docs/07-adoption-change/training-curriculum.md` and in the S-285 note of `docs/12-appendix/source-register.md` per FR-025 (partial)
+- [X] T049 Use the canonical name "Microsoft 365 Copilot" in the Viva Pulse license list of `docs/07-adoption-change/support-and-feedback.md`, matching `measuring-adoption.md`, per DR-082 and the tasks Terminology rule (contradicts)
+- [X] T050 Replace the unmapped role term "business sponsor" in `docs/07-adoption-change/adoption-strategy.md` (strategy outline and standard-wave row) with canonical roles (the executive sponsor for the program; the business owner as sponsor of a standard wave) per the tasks Terminology rule and FR-007 (contradicts)
