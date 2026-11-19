@@ -93,7 +93,7 @@ Documented behavior: sharing with specific people needs no admin approval; no si
 
 ## Agent Builder sharing
 
-Agents > Settings > Sharing (Learn default All users): North Star default Specific users or groups (trained business makers), expanded to All users at the Scale stage.
+Agents > Settings > Sharing controls org-wide sharing only (Learn default All users; direct sharing with specific people stays possible): North Star default Specific users or groups (trained business makers), expanded to All users at the Scale stage.
 
 ## Extensibility evidence
 

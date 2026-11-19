@@ -3,7 +3,7 @@ title: Agent and extension security
 section: 05-security-compliance-responsible-ai
 status: foundation
 audience: [platform owner, security and compliance reviewer, maker/developer, enterprise architect]
-last-reviewed: 2026-11-18
+last-reviewed: 2026-11-19
 diagram-style: reference
 ---
 
@@ -125,8 +125,8 @@ Check results feed [Approvals and exceptions](../04-governance-operating-model/a
 
 ## Deferred detail
 
-- Deferred: threat models and red-team scenarios for extensions (deepen in 06-extensibility)
-- Deferred: vendor review questionnaire for external services (deepen in 06-extensibility)
+- Threat model and vendor review: [Extension threat model](../06-extensibility/extension-threat-model.md).
+- Deferred: plugin and agent test packs and evaluation metrics (deepen in 11-continuous-evaluation)
 
 ## Related sections
 

@@ -3,7 +3,7 @@ title: Responsible AI
 section: 05-security-compliance-responsible-ai
 status: foundation
 audience: [AI council, business owner, security and compliance reviewer, platform owner, maker/developer]
-last-reviewed: 2026-11-18
+last-reviewed: 2026-11-19
 diagram-style: reference
 length-justification: The assessment depth table and the High-tier assessment outline must sit together so a business owner can complete a full impact assessment for a High-tier Cowork scenario from this page alone.
 ---
@@ -150,7 +150,7 @@ All verified 2026-11-18:
 ## Deferred detail
 
 - Deferred: responsible AI assessment templates and worked examples per scenario (deepen in 12-appendix)
-- Deferred: threat model and red-team scenarios for skills and plugins (deepen in 06-extensibility)
+- Threat models and red-team scenarios for skills and plugins are covered in [Extension threat model](../06-extensibility/extension-threat-model.md).
 
 ## Related sections
 

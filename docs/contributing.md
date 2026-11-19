@@ -36,7 +36,14 @@ Each topic has exactly one home section. Other sections link to it instead of re
 | AI incident severity, targets, and containment | [05 Incident response](./05-security-compliance-responsible-ai/incident-response.md) |
 | Audit, retention, residency, and regulatory mapping | [05 Compliance and privacy](./05-security-compliance-responsible-ai/compliance-and-privacy.md) |
 | Responsible AI principles and impact assessment | [05 Responsible AI](./05-security-compliance-responsible-ai/responsible-ai.md) |
-| Skill versus plugin versus agent | [06 Extensibility](./06-extensibility/index.md) |
+| Skill versus plugin versus agent; custom-engine agents | [06 Extension types](./06-extensibility/extension-types.md) |
+| Skill, plugin, and declarative agent authoring rules and manifests | [06 Build standard](./06-extensibility/build-standard.md) |
+| Releasing a plugin or agent through a pipeline; rollback | [06 Release pipeline](./06-extensibility/release-pipeline.md) |
+| Connecting a line-of-business system; MCP server hosting and authentication | [06 Connectors and actions](./06-extensibility/connectors-and-actions.md) |
+| Threat model, red-team depth, and vendor review for extensions | [06 Extension threat model](./06-extensibility/extension-threat-model.md) |
+| Publishing extensions, finding approved extensions, the catalog, user-shared plugins, retirement | [06 Publishing and catalog](./06-extensibility/publishing-and-catalog.md) |
+| Testing extensions, monitoring signals, and when to recertify | [06 Testing and operations](./06-extensibility/testing-and-operations.md) |
+| Who may build which extension; Agent Builder sharing; templates | [06 Maker enablement](./06-extensibility/maker-enablement.md) |
 | Champions, training, communication plan | [07 Adoption and change management](./07-adoption-change/index.md) |
 | Connectors and grounding patterns | [08 Integration and workflows](./08-integration-workflows/index.md) |
 | KPI definitions and data sources | [09 Measurement and KPIs](./09-measurement-kpis/index.md) |
@@ -92,22 +99,22 @@ Consolidated from each section's `Deferred detail` entries.
 | 04 | Council member onboarding, forum agendas and minutes, and governance evidence pack templates | 04-governance-operating-model |
 | 04 | Registry review and governance operations runbooks | 04-governance-operating-model |
 | 04 | Approval and exception workflow automation in the service desk | 08-integration-workflows |
-| 05 | Threat model and red-team scenarios for skills and plugins | 06-extensibility |
 | 05 | Tenant-specific label taxonomy and DLP policy catalog | 12-appendix |
-| 05 | Vendor review questionnaire for external services | 06-extensibility |
 | 05 | Framework-specific control mappings and evidence templates for regulated industries | 12-appendix |
 | 05 | Tenant-specific Conditional Access policy set, network and proxy blocking of unapproved AI apps, and automated containment playbooks | 08-integration-workflows |
 | 05 | Tenant-specific incident runbooks, site remediation runbook, and responsible AI assessment templates | 12-appendix |
 | 05 | Detection rules and hunting queries for AI incidents | 11-continuous-evaluation |
+| 05 | Plugin and agent test packs and evaluation metrics | 11-continuous-evaluation |
 | 06 | Certification evidence templates per tier | 04-governance-operating-model |
 | 06 | Worked examples per persona and industry | 08-integration-workflows |
-| 06 | Plugin and agent test packs and evaluation metrics | 11-continuous-evaluation |
-| 06 | Plugin CI/CD, packaging, and manifest version guidance | 06-extensibility |
+| 06 | Plugin and agent test packs and evaluation metrics, including red-team prompt sets | 11-continuous-evaluation |
+| 06 | Azure hosting architecture, model selection, and runtime operations for custom-engine agents and MCP servers | 08-integration-workflows |
+| 06 | Governance record template and registry export automation | 04-governance-operating-model |
+| 06 | Maker training curriculum and community operating model | 07-adoption-change |
 | 07 | KPI definitions, baselines, and value reporting for adoption | 09-measurement-kpis |
 | 07 | Role-specific training curricula and use-case libraries per persona | 07-adoption-change playbook pages |
 | 07 | Champion program operating details and incentives | 04-governance-operating-model |
 | 08 | Per-system integration reference designs and connector selection catalog | 08-integration-workflows pattern pages |
-| 08 | Plugin, skill, and connector build and publish mechanics | 06-extensibility |
 | 08 | Network, proxy, and identity configuration runbooks | 08-integration-workflows |
 | 09 | Numeric KPI thresholds and baselines per use case | A later measurement specification under 09-measurement-kpis |
 | 09 | Power BI and Insights Analyst report templates | 09-measurement-kpis |

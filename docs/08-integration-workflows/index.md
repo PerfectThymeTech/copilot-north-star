@@ -3,7 +3,7 @@ title: Integration and workflows
 section: 08-integration-workflows
 status: foundation
 audience: [enterprise architect, platform owner, maker/developer, security and compliance reviewer]
-last-reviewed: 2026-11-13
+last-reviewed: 2026-11-19
 ---
 
 # Integration and workflows
@@ -97,7 +97,7 @@ flowchart LR
 
 ## Known limitations and status
 
-- Work IQ Dev Tools (`wiqd`) are described as experimental preview tooling, not production-ready (verified 2026-11-13) [S-164].
+- Work IQ Dev Tools (`wiqd`): status differs across Learn pages (verified 2026-11-19) [S-164], [S-267]; see [Build standard](../06-extensibility/build-standard.md).
 - Cowork for personal accounts is in preview (verified 2026-11-13) [S-021].
 - Microsoft Learn now names the product Microsoft Copilot (formerly Microsoft 365 Copilot); this documentation keeps the glossary name until it is updated (verified 2026-11-13) [S-020].
 - Availability in government and sovereign clouds, and in all markets, is not assessed here; check regional availability [S-020].
@@ -105,7 +105,7 @@ flowchart LR
 ## Deferred detail
 
 - Deferred: Per-system integration reference designs and connector selection catalog (deepen in 08-integration-workflows pattern pages)
-- Deferred: Plugin, skill, and connector build and publish mechanics (deepen in [Extensibility](../06-extensibility/index.md))
+- Plugin, skill, and connector build and publish mechanics are covered in [Build standard](../06-extensibility/build-standard.md) and [Release pipeline](../06-extensibility/release-pipeline.md).
 - Deferred: Network, proxy, and identity configuration runbooks (deepen in 08-integration-workflows)
 
 ## Related sections
@@ -122,6 +122,7 @@ flowchart LR
 - [S-043] Work IQ overview: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/
 - [S-163] Copilot connectors overview: https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/overview
 - [S-164] Federated connectors overview: https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/federated-connectors-overview
+- [S-267] MCP and API plugins for declarative agents: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-plugins
 - [S-042] What is a Microsoft 365 Copilot plugin?: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugins-overview
 - [S-166] Secure & Governed Data Foundation for Microsoft Copilot - Foundational Deployment Guidance: https://learn.microsoft.com/en-us/copilot/plan/secure-govern-copilot-foundational-deployment-guidance
 - [S-021] Copilot Cowork overview: https://learn.microsoft.com/en-us/copilot/cowork/
