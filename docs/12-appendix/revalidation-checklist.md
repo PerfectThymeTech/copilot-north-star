@@ -55,6 +55,26 @@ Pages to update: [Security, compliance, and responsible AI](../05-security-compl
 - [ ] E3 versus E5 split for Purview capabilities used by Copilot [S-236], [S-102].
 - [ ] ISO/IEC 42001 scope (Copilot Cowork listed or not) and Compliance Manager templates [S-234], [S-235].
 - [ ] Built-in prompt injection and jailbreak protections [S-117].
+## Extensibility items
+
+Pages to update: [Extensibility](../06-extensibility/index.md) and its subpages.
+
+- [ ] Work IQ Dev Tools status (generally available versus preview and experimental across Learn pages) [S-129], [S-267], [S-125], [S-164].
+- [ ] App manifest (latest 1.30) and declarative agent schema (latest 1.9) versions and limits [S-250], [S-139].
+- [ ] Federated Copilot connector write tools versus the Copilot connectors overview's read-only wording [S-164], [S-163].
+- [ ] Agent Builder versus "Plugin Builder (formerly Agent Builder)" naming [S-131], [S-258].
+- [ ] Tools registry fields (owner and version not documented) and Agent registry fields [S-255], [S-082].
+- [ ] MCP server Requests tab (preview) and tool-level control rollout [S-084].
+- [ ] Cowork plugin limits (skills and connectors per package, custom skills, upload limits) and unsupported hosts [S-125], [S-258].
+- [ ] Microsoft Entra Agent ID scope for declarative and custom-engine agents [S-116].
+- [ ] Package update and rollback documentation for manually uploaded plugins [S-268].
+- [ ] A tenant control for sharing plugins with specific people; re-decide the user-managed extension stance if it appears [S-126].
+- [ ] Agent 365 licensing split for registry, governance, and tool controls [S-081].
+- [ ] Agents usage report preview status [S-256].
+- [ ] Agents > Settings > Sharing scope (org-wide sharing of Agent Builder agents only) [S-265].
+- [ ] Cowork API key authentication for MCP connectors (not available versus `ApiKeyPluginVault` listed) and whether Cowork still needs the MCP tool description file at manifest 1.29 or later [S-125], [S-126], [S-137].
+- [ ] `wiqd plugin validate` mode names (`--mode package` versus the older `--mode deep`) [S-135], [S-125].
+- [ ] Plugin guidance moving to `/en-us/plugins/` URLs; update register URLs when the old ones stop redirecting [S-135], [S-268].
 ## How to revalidate
 
 1. Open the [source register](./source-register.md) and re-check sources in the order above.

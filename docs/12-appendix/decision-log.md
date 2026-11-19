@@ -389,7 +389,7 @@ Architecture and policy decisions, including differences found between the resea
 
 ## DR-036 – Agents usage report availability not verified
 
-- **Status**: accepted
+- **Status**: superseded (by DR-075)
 - **Date**: 2026-11-13
 - **Context**: The Copilot release notes of 2026-11-04 describe a new agents usage report in the admin center using "will be available" wording and a roadmap id [S-220].
 - **Options considered**: Treat as available; treat as announced.
@@ -705,3 +705,124 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Placeholder sections keep their structure; security detail is maintained in section 05.
 - **Affects**: 03-licensing-and-cost, 04-governance-operating-model, 08-integration-workflows, 09-measurement-kpis, 10-roadmap-maturity
 - **Sources**: [S-001]
+
+## DR-065 – Plugin terminology and the Plugins page
+
+- **Status**: accepted
+- **Date**: 2026-11-19
+- **Context**: Microsoft Learn now describes a plugin as an installable package that adds capabilities, states that a single packaged skill is also a plugin and that agents are a type of plugin, and renames the user-facing Agent Store to the Plugins page. API and MCP plugins are agent actions of declarative agents. One Cowork page names "Plugin Builder (formerly Agent Builder)".
+- **Options considered**: Keep the foundation wording; adopt the Learn terminology.
+- **Decision**: Adopt the Learn terms in the glossary and section 06 (plugin, Plugins page, agent action). Keep "Agent Builder" as the tool name and note the "Plugin Builder" variant until Learn is consistent (verified 2026-11-19).
+- **Consequences**: The glossary entry for plugin is updated and new entries are added; the naming variant is a revalidation item.
+- **Affects**: 06-extensibility, 12-appendix
+- **Sources**: [S-042], [S-254], [S-267]
+
+## DR-066 – Work IQ Dev Tools as the default pro-code tooling
+
+- **Status**: accepted
+- **Date**: 2026-11-19
+- **Context**: Learn names Work IQ Dev Tools (`wiqd` CLI) the default professional-developer path for plugins and declarative agents. Its status conflicts: "generally available" on the plugin prerequisites and MCP and API plugins pages, "preview" on the Cowork development page, and "preview … experimental, prerelease" on the federated connectors overview (re-verified 2026-11-19).
+- **Options considered**: Microsoft 365 Agents Toolkit as the default; Work IQ Dev Tools as the default.
+- **Decision**: Recommend Work IQ Dev Tools for plugins and declarative agents; keep Microsoft 365 Agents Toolkit for existing projects and custom-engine agents. State the status conflict with the date. High-tier releases follow the section 04 preview rule: a generally available or manual control (validation on upload and manual review of the approval record) accompanies any preview tool.
+- **Consequences**: Section 06 pins tool and schema versions; the status is a revalidation item.
+- **Affects**: 06-extensibility, 08-integration-workflows
+- **Sources**: [S-129], [S-267], [S-125], [S-164]
+
+## DR-067 – North Star extensibility defaults
+
+- **Status**: accepted
+- **Date**: 2026-11-19
+- **Context**: Section 06 needs defaults for who builds what, where MCP servers run, which extensions use a pipeline, how much adversarial testing each tier gets, the minimum tier of custom-engine agents, and how much notice users get before retirement. Learn does not prescribe these.
+- **Options considered**: Leave each decision to the organization; set adjustable defaults.
+- **Decision**: Adopt these defaults, labeled "North Star default, adjustable": maker personas (business makers build skills and no-code agents at Low and Medium; a plugin package with only skills counts as a skill; pro developers build plugins, declarative agents, connectors, and MCP integrations; the platform team builds custom-engine agents, shared connectors and MCP servers, and templates; High tier is built or reviewed by pro developers or the platform team); MCP hosting (organization-hosted at any tier, vendor-hosted only after the vendor review and never below Medium, no maker or ad hoc hosting); pipeline required for Medium and High extensions published to the organization, with a platform team shared pipeline for business makers; red-team depth (Low self-check, Medium threat-model review, High red-team before release and at each recertification); custom-engine agents never below Medium; 30 days' notice before retirement or a breaking major version, immediate removal for security incidents.
+- **Consequences**: Each default has one home page in section 06; other pages link to it.
+- **Affects**: 06-extensibility
+- **Sources**: [S-134], [S-137]
+
+## DR-068 – Catalog: Microsoft Agent 365 registries plus a governance record
+
+- **Status**: accepted
+- **Date**: 2026-11-19
+- **Context**: The Agent registry documents owner and version; the Tools registry (plugins, skills, MCP servers) documents only Name, Status, Type, and Publisher. Risk tier, recertification date, support contact, and reuse count are not documented in either.
+- **Options considered**: A separate catalog system; registries only; registries plus a governance record.
+- **Decision**: For extensions published to the organization, the registries are the system of record. A lightweight governance record per extension holds the owner of Tools registry entries, risk tier, recertification date, support contact, reuse count, and catalog status, and links to the registry entry and to the source repository, where the package manifest holds the version.
+- **Consequences**: No extra system is introduced; the record schema lives in section 06.
+- **Affects**: 06-extensibility, 09-measurement-kpis
+- **Sources**: [S-255], [S-082]
+
+## DR-069 – Publishing to the organization is the only controlled path
+
+- **Status**: accepted
+- **Date**: 2026-11-19
+- **Context**: Sharing a Cowork plugin with specific people needs no admin approval, and no single tenant setting turns plugin sharing off. Users can also keep personal skills and share Agent Builder agents with specific people. A shared plugin can only do what the underlying Microsoft 365 controls allow and grants no extra access.
+- **Options considered**: Require registration of every shared extension (not enforceable); set a size threshold (not enforceable); treat personal and user-shared extensions as user-managed.
+- **Decision**: Personal skills and plugins or Agent Builder agents shared with specific people are user-managed extensions outside the catalog and pipeline. Controls apply after sharing: block publishers, plugins, or MCP servers in Agents > Tools; DLP; audit of plugin activity (a share event itself is not documented); monthly review of shared items, including "Shared by creator" agents. Acceptable-use guidance asks users to publish to the organization instead of sharing widely. This is recorded as a known product gap with compensating controls: owner platform owner, revalidated at every review, and re-decided when Microsoft adds a sharing control. Medium tiering of skills-only plugins follows the section 04 criteria.
+- **Consequences**: Section 04 lifecycle stages apply to extensions published to the organization; the gap is a revalidation item.
+- **Affects**: 04-governance-operating-model, 06-extensibility
+- **Sources**: [S-126], [S-084]
+
+## DR-070 – Licensing of catalog and tool controls
+
+- **Status**: accepted
+- **Date**: 2026-11-19
+- **Context**: The Agent 365 service description splits the controls section 06 uses. Agent Registry inventory and basic governance actions (publish, deploy, block, delete, approve, assign, reassign owner) are included with Microsoft 365 plans. Policy templates, tenant-wide control of which tools and MCP servers agents can access, Purview DLP that blocks agents from sensitive content, and Defender blocking of tool invocations need Agent 365 or Microsoft 365 E7.
+- **Options considered**: State licensing once in section 03; label each control where it is used.
+- **Decision**: Label each catalog, governance, and tool control in section 06 with its license, consistent with DR-013. Agent 365 stays a required North Star component, so no separate fallback is written. Some items are not available in GCC.
+- **Consequences**: Section 06 links section 03 for prices and plans.
+- **Affects**: 06-extensibility
+- **Sources**: [S-081]
+
+## DR-071 – Org-wide sharing of Agent Builder agents limited to trained business makers
+
+- **Status**: accepted
+- **Date**: 2026-11-19
+- **Context**: Agents > Settings > Sharing controls who can share Agent Builder agents with the whole organization; Microsoft's default is All users. Disabling org-wide sharing does not prevent direct sharing with specific people (verified 2026-11-19).
+- **Options considered**: Keep All users; limit to trained makers; turn sharing off until a later stage.
+- **Decision**: Set org-wide sharing to Specific users or groups (business makers who completed maker training) and expand to All users at the Scale stage (North Star default, adjustable). Agent Builder agents shared with specific people are user-managed extensions (DR-069).
+- **Consequences**: Section 10 Scale evidence includes "Agent Builder sharing widened".
+- **Affects**: 06-extensibility, 10-roadmap-maturity
+- **Sources**: [S-084], [S-265]
+
+## DR-072 – Federated Copilot connectors can expose write tools
+
+- **Status**: accepted
+- **Date**: 2026-11-19
+- **Context**: The federated connectors overview documents write, update, and delete tools that default to "Needs approval"; custom federated connectors are set up by a Global Administrator or AI Administrator. The Copilot connectors overview still states that federated connectors are read-only, and the federated connectors overview says they remain read-only in one experience.
+- **Options considered**: Treat federated connectors as read-only; follow the setup page.
+- **Decision**: Follow the federated connectors overview: federated connectors can expose write tools that default to "Needs approval". State the divergence with the date and treat write-capable connectors as write actions for tiering.
+- **Consequences**: The overview wording is a revalidation item.
+- **Affects**: 06-extensibility, 08-integration-workflows
+- **Sources**: [S-163], [S-164], [S-260]
+
+## DR-073 – Source id overflow for section 06
+
+- **Status**: accepted
+- **Date**: 2026-11-19
+- **Context**: The section 06 source id block has six free ids (S-129, S-134, S-135, S-137, S-138, S-139) for 26 new sources.
+- **Options considered**: Renumber sources; continue in the overflow block.
+- **Decision**: Use the free section 06 ids first, then continue at S-250 after the last used id.
+- **Consequences**: Existing ids stay stable.
+- **Affects**: 12-appendix
+- **Sources**: [S-001]
+
+## DR-074 – Extensibility content placement and diagram replacement
+
+- **Status**: accepted
+- **Date**: 2026-11-19
+- **Context**: Sections 07 to 11 remain placeholders. The extensibility guidance needs KPIs, gate evidence, and resolved deferred entries without restructuring other sections. The foundation diagrams D-06-01 to D-06-03 do not cover the new pages.
+- **Options considered**: New KPI ids and columns; minimal edits.
+- **Decision**: Extend REU-L and REU-O in section 09; append an "Extensibility evidence:" clause per stage in section 10; re-point deferred entries in sections 05 and 08. Replace D-06-01 to D-06-03 with D-06-01 to D-06-18 and delete `extension-landscape.drawio.svg`; the D-06-03 reference in DR-019 is historical.
+- **Consequences**: Placeholder sections keep their structure; extensibility detail is maintained in section 06.
+- **Affects**: 05-security-compliance-responsible-ai, 06-extensibility, 08-integration-workflows, 09-measurement-kpis, 10-roadmap-maturity
+- **Sources**: [S-001]
+
+## DR-075 – Agents usage report verified (supersedes DR-036)
+
+- **Status**: accepted
+- **Date**: 2026-11-19
+- **Context**: DR-036 recorded that the agents usage report was only announced in the release notes and that its availability was not verified. Microsoft Learn now documents the Agents usage report (preview) in the Microsoft 365 admin center.
+- **Options considered**: Keep citing the release notes; cite the report page.
+- **Decision**: REU-O in section 09 cites the report page with the status preview (verified 2026-11-19) instead of the release notes. The release notes stay cited in section 11.
+- **Consequences**: DR-036 is superseded; the preview status is a revalidation item.
+- **Affects**: 06-extensibility, 09-measurement-kpis
+- **Sources**: [S-256]
