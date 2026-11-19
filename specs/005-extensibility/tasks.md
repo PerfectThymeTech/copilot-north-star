@@ -350,3 +350,7 @@ Task: "Create docs/06-extensibility/extension-threat-model.md ..."
 
 - Never commit icon sets, customer data, or tenant identifiers
 - Commit after each phase with `type(scope): description`
+
+## Phase 11: Convergence
+
+- [X] T047 Add license labels per [S-081] to the remaining control mentions: Agent Builder org-wide sharing (Agents > Settings > Sharing) in `docs/06-extensibility/maker-enablement.md` ("Not listed in [S-081]", as on the publishing page) and the block in Agents > Tools in the rollback step of `docs/06-extensibility/release-pipeline.md` (basic governance action, included with Microsoft 365 plans), adding the [S-081] reference line where missing, per plan: licensing labels authoring rule (partial)

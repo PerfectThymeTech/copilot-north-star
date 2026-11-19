@@ -39,7 +39,7 @@ A skill adds no connector, but the host carries out its instructions with the us
 
 ### Documented enablers
 
-- **Agent Builder sharing**: Agents > Settings > Sharing offers All users (default), Specific users or groups, or No users. It controls who can share agents with the whole organization; direct sharing with specific people stays possible, and changes apply only to new sharing actions [S-265]. Direct shares are user-managed ([Publishing and catalog](./publishing-and-catalog.md)).
+- **Agent Builder sharing**: Agents > Settings > Sharing offers All users (default), Specific users or groups, or No users. It controls who can share agents with the whole organization; direct sharing with specific people stays possible, and changes apply only to new sharing actions [S-265]. License: not listed in [S-081] (verified 2026-11-19). Direct shares are user-managed ([Publishing and catalog](./publishing-and-catalog.md)).
 - **North Star default, adjustable (Agent Builder sharing)**: set Specific users or groups to the business makers who completed maker training; expand to All users at the Scale stage.
 - **Upload custom apps**: the Teams setup policy that allows sideloading for testing [S-270]; turn it on only for pro developers and the platform team (North Star practice).
 - **Work IQ Dev Tools** is the recommended pro-code tool [S-129]; its status conflicts on Learn: "generally available" [S-267] versus preview [S-125], [S-164] (verified 2026-11-19). One Cowork page says "Plugin Builder (formerly Agent Builder)"; the North Star keeps Agent Builder [S-125].
@@ -163,6 +163,7 @@ Verified 2026-11-19.
 - [S-042] What Is a Microsoft 365 Copilot Plugin?: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugins-overview
 - [S-065] Monitor Copilot Credit spending: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-copilot-credits-monitor-spending
 - [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
+- [S-081] Microsoft Agent 365 - Service Descriptions: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
 - [S-125] Build plugins for Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugin-development
 - [S-129] Choose Development Tools for Your Microsoft 365 Copilot Plugin: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/choose-plugin-development-tools
 - [S-140] The Copilot adoption community in Viva Engage: https://learn.microsoft.com/en-us/viva/engage/engage-365-copilot-adoption-platform
