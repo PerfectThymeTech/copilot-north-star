@@ -3,7 +3,7 @@ title: Agent and extension lifecycle
 section: 04-governance-operating-model
 status: foundation
 audience: [platform owner, security and compliance reviewer, business-unit governance lead, maker/developer, AI council]
-last-reviewed: 2026-11-16
+last-reviewed: 2026-11-19
 diagram-style: reference
 length-justification: Keeps the stage, licensing, and Cowork tables on one page so a platform owner can trace any asset end to end.
 ---
@@ -12,7 +12,7 @@ length-justification: Keeps the stage, licensing, and Cowork tables on one page 
 
 ## Summary
 
-Every agent, plugin, skill, and MCP server moves through seven stages, each with a gate, evidence, one approver, and a Microsoft 365 admin center control that enforces it. Ownerless agents get the platform owner as temporary owner and are resolved within 30 days; third-party agents are never below Medium. The registry and basic actions come with Microsoft 365 plans; policy templates, observability, and tenant-wide tool control need Microsoft Agent 365 or Microsoft 365 E7 [S-081], otherwise add a monthly manual registry review. Copilot Cowork access is decided in spending policies [S-006]. Preview features never stand alone as a High-tier control.
+Every agent, plugin, skill, and MCP server published to the organization moves through seven stages, each with a gate, evidence, one approver, and a Microsoft 365 admin center control that enforces it. Ownerless agents get the platform owner as temporary owner and are resolved within 30 days; third-party agents are never below Medium. The registry and basic actions come with Microsoft 365 plans; policy templates, observability, and tenant-wide tool control need Microsoft Agent 365 or Microsoft 365 E7 [S-081], otherwise add a monthly manual registry review. Copilot Cowork access is decided in spending policies [S-006]. Preview features never stand alone as a High-tier control. Personal skills and plugins or Agent Builder agents shared with specific people are user-managed extensions: no tenant control prevents them, so they are controlled after sharing (see [Publishing and catalog](../06-extensibility/publishing-and-catalog.md)).
 
 ## Purpose and audience
 

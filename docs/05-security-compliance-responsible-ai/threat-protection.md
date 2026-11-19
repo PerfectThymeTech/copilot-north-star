@@ -3,7 +3,7 @@ title: Threat protection
 section: 05-security-compliance-responsible-ai
 status: foundation
 audience: [security and compliance reviewer, operations and support, platform owner]
-last-reviewed: 2026-11-18
+last-reviewed: 2026-11-19
 diagram-style: reference
 length-justification: The protection, detection, and eight-scenario tables must sit together so a responder can map any AI threat to its control, detection, containment, and evidence.
 ---
@@ -136,7 +136,7 @@ Detections feed [incident response](./incident-response.md); decision rights are
 
 ## Deferred detail
 
-- Deferred: threat model and red-team scenarios for skills and plugins (deepen in 06-extensibility)
+- Threat models and red-team scenarios for skills and plugins are covered in [Extension threat model](../06-extensibility/extension-threat-model.md).
 - Deferred: detection rules and hunting queries for AI incidents (deepen in 11-continuous-evaluation)
 
 ## Related sections

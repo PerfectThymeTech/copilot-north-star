@@ -63,9 +63,8 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-05-18 | Compliance and privacy with Microsoft products | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/compliance-and-privacy.drawio.svg |
 | D-05-19 | Responsible AI assessment flow by tier | generic | 05 | inline |
 | D-05-20 | Responsible AI practice with Copilot Cowork | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/responsible-ai.drawio.svg |
-| D-06-01 | Extension type decision tree | generic | 06 | inline |
-| D-06-02 | Extension lifecycle | generic | 06 | inline |
-| D-06-03 | Extension landscape | product-specific | 06 | docs/06-extensibility/diagrams/extension-landscape.drawio.svg |
+| D-06-01 | Extensibility at a glance | generic | 06 | inline |
+| D-06-02 | Extensibility with Microsoft products | product-specific | 06 | docs/06-extensibility/diagrams/extensibility-overview.drawio.svg |
 | D-07-01 | Adoption journey and feedback loop | generic | 07 | inline |
 | D-07-02 | Adoption enablers in Microsoft 365 | product-specific | 07 | docs/07-adoption-change/diagrams/adoption-enablers.drawio.svg |
 | D-08-01 | Integration patterns | generic | 08 | inline |
@@ -77,3 +76,19 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-11-01 | Feature evaluation flow | generic | 11 | inline |
 | D-11-02 | Feature intake from Microsoft release information | product-specific | 11 | docs/11-continuous-evaluation/diagrams/feature-intake.drawio.svg |
 | D-00-01 | North Star at a glance | generic | 00 (docs/README.md) | inline |
+| D-06-03 | Extension type decision path | generic | 06 | inline |
+| D-06-04 | Extension types, hosts, and owners | product-specific | 06 | docs/06-extensibility/diagrams/extension-types.drawio.svg |
+| D-06-05 | Plugin package anatomy | generic | 06 | inline |
+| D-06-06 | Building a plugin package | product-specific | 06 | docs/06-extensibility/diagrams/build-standard.drawio.svg |
+| D-06-07 | Release stages with tier gates | generic | 06 | inline |
+| D-06-08 | Release pipeline in Microsoft 365 | product-specific | 06 | docs/06-extensibility/diagrams/release-pipeline.drawio.svg |
+| D-06-09 | Choosing a connection pattern | generic | 06 | inline |
+| D-06-10 | Connectors, MCP servers, and the Microsoft 365 service boundary | product-specific | 06 | docs/06-extensibility/diagrams/connectors-and-actions.drawio.svg |
+| D-06-11 | Threat points along an extension call | generic | 06 | inline |
+| D-06-12 | Extension threats and controls in Microsoft 365 | product-specific | 06 | docs/06-extensibility/diagrams/extension-threat-model.drawio.svg |
+| D-06-13 | Catalog status lifecycle | generic | 06 | inline |
+| D-06-14 | Publishing and catalog in Microsoft 365 | product-specific | 06 | docs/06-extensibility/diagrams/publishing-and-catalog.drawio.svg |
+| D-06-15 | Test, release, monitor, and recertify loop | generic | 06 | inline |
+| D-06-16 | Testing and operations in Microsoft 365 | product-specific | 06 | docs/06-extensibility/diagrams/testing-and-operations.drawio.svg |
+| D-06-17 | Maker personas to extension types and tiers | generic | 06 | inline |
+| D-06-18 | Maker enablement in Microsoft 365 | product-specific | 06 | docs/06-extensibility/diagrams/maker-enablement.drawio.svg |

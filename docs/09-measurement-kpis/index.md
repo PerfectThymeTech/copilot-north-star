@@ -3,8 +3,8 @@ title: Measurement and KPIs
 section: 09-measurement-kpis
 status: foundation
 audience: [program lead, platform owner, business owner, security and compliance reviewer]
-last-reviewed: 2026-11-18
-length-justification: The KPI catalog is the single home for the cost, governance, and security measures that sections 03, 04, and 05 define, so the extended definitions must stay together in one table.
+last-reviewed: 2026-11-19
+length-justification: The KPI catalog is the single home for the cost, governance, and security measures that sections 03, 04, and 05 define and the reuse measures from section 06, so the extended definitions must stay together in one table.
 ---
 
 # Measurement and KPIs
@@ -41,8 +41,8 @@ Cadence: **W** weekly (pilot), **M** monthly, **Q** quarterly. "Owner" = owner-s
 | REL-O (Reliability, outcome) | Failure rate, recovery time, incidents | Incident records | M | No Copilot-specific report verified |
 | COS-L (Cost, leading) | Users under a spending policy; licensed users active (utilization); unassigned licenses; policies with alerts and a cost owner | Cost Management [S-065]; usage report [S-182] | M | Prepaid detail also in Power Platform admin center [S-065] |
 | COS-O (Cost, outcome) | Credits per completed task; budget variance; licenses reclaimed and reassigned | Cost Management [S-065]; Consumption Dashboard [S-184]; license records | M | Dashboard: Cowork only; not billing [S-184] |
-| REU-L (Reuse, leading) | Production extensions in the catalog | Catalog; agent registry [S-024] | M | Cowork skill coverage unverified |
-| REU-O (Reuse, outcome) | Reused components; fewer duplicates | Catalog; agents usage report [S-220] | Q | Report not verified (2026-11-13) |
+| REU-L (Reuse, leading) | Production extensions in the catalog; catalog coverage of published extensions; search-before-build checks recorded | Agent and Tools registries [S-024], [S-255]; governance record | M | User-managed extensions are outside the catalog |
+| REU-O (Reuse, outcome) | Reused components; reuse count per shared component; duplicates retired | Governance record; Agents usage report [S-256] | Q | Report in preview (verified 2026-11-19) |
 | GOV-L (Governance, leading) | Assets with owner and current review; ownerless agents resolved within 30 days; recertifications on time | Agent registry [S-082]; approval records | M | Agents only |
 | GOV-O (Governance, outcome) | Orphaned assets, overdue exceptions, approval decisions within target time | Agent registry [S-082]; exception register; approval records | Q | Exceptions, approvals owner-supplied |
 
@@ -106,7 +106,7 @@ Security evidence comes from Purview ([Security, compliance, and responsible AI]
 
 - Cowork Value tab (assisted hours): Frontier preview, directional only. Verified 2026-11-13 [S-180].
 - Cowork in Purview: no data classification or Compliance Manager; absent from the Apps and agents dashboard and AI observability page. Verified 2026-11-13 [S-100].
-- Agents usage report: announced, availability not verified. 2026-11-13 [S-220].
+- Agents usage report: preview (verified 2026-11-19) [S-256].
 - Dashboard features vary by license count [S-141]; government and sovereign cloud availability is not assessed.
 
 ## Deferred detail
@@ -136,6 +136,7 @@ Security evidence comes from Purview ([Security, compliance, and responsible AI]
 - [S-065] Monitor Copilot Credit spending: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-copilot-credits-monitor-spending
 - [S-082] Agent Registry in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview
 - [S-024] Microsoft Agent 365 overview: https://learn.microsoft.com/en-us/microsoft-agent-365/overview
-- [S-220] Release Notes for Microsoft 365 Copilot: https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes
+- [S-255] Overview of the Tools page in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-tools-overview
+- [S-256] Microsoft Copilot Agents Usage Report (Preview) - Microsoft 365 admin: https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
 - [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/

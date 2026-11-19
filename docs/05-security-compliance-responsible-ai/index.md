@@ -3,7 +3,7 @@ title: Security, compliance, and responsible AI
 section: 05-security-compliance-responsible-ai
 status: foundation
 audience: [security and compliance reviewer, platform owner, AI council, enterprise architect, operations and support, business owner]
-last-reviewed: 2026-11-18
+last-reviewed: 2026-11-19
 diagram-style: reference
 ---
 
@@ -130,7 +130,7 @@ Decision rights, risk tiers, exceptions, and the AI incident response role alloc
 
 ## Deferred detail
 
-- Deferred: threat model and red-team scenarios for skills and plugins (deepen in 06-extensibility)
+- Threat models and red-team scenarios for skills and plugins are covered in [Extension threat model](../06-extensibility/extension-threat-model.md).
 - Deferred: tenant-specific label taxonomy and DLP policy catalog (deepen in 12-appendix)
 
 ## Related sections
