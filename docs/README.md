@@ -29,7 +29,7 @@ Read in order for the full picture, or jump to the topic you need. Each section 
 | [04 Governance and operating model](./04-governance-operating-model/index.md) | Operating model, decision rights and forums, policy framework, risk tiers, agent lifecycle, approvals and exceptions, and governance monitoring, with Microsoft Agent 365 as a required control-plane component | foundation |
 | [05 Security, compliance, and responsible AI](./05-security-compliance-responsible-ai/index.md) | Control baseline, identity and access, agent and extension security, data protection and oversharing, threat protection and incident response, compliance and privacy, and responsible AI for Copilot and Cowork | foundation |
 | [06 Extensibility](./06-extensibility/index.md) | Choosing, building, connecting, publishing, operating, and scaling skills, plugins, connectors, and agents | foundation |
-| [07 Adoption and change management](./07-adoption-change/index.md) | Personas, enablement, champions, communication, and feedback | foundation |
+| [07 Adoption and change management](./07-adoption-change/index.md) | Adoption strategy and waves, personas and training, champions, change and communication, support and feedback, and measuring adoption | foundation |
 | [08 Integration and workflows](./08-integration-workflows/index.md) | How Copilot and Cowork fit existing tools and workflows | foundation |
 | [09 Measurement and KPIs](./09-measurement-kpis/index.md) | KPI dimensions, data sources, and review cadence | foundation |
 | [10 Roadmap and maturity](./10-roadmap-maturity/index.md) | Evidence-gated maturity stages | foundation |

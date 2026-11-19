@@ -126,7 +126,8 @@ Premium grounding is scoped by user permissions [S-020], so fix oversharing firs
 
 ## Deferred detail
 
-- Deferred: industry-specific persona catalogs (deepen in 07-adoption-change)
+- Cross-industry persona scenarios: [Personas and scenarios](../07-adoption-change/personas-and-scenarios.md)
+- Deferred: industry-specific persona catalogs (deepen in 08-integration-workflows)
 - Inactivity thresholds, reclamation, and reassignment: [License lifecycle](./license-lifecycle.md)
 
 ## Related sections
