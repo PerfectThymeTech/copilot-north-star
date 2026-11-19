@@ -299,7 +299,7 @@
 - [X] T043 Render all section 06 Mermaid diagrams with Mermaid and all section 06 `.drawio.svg` files. Check that numbered markers match each Steps list, labels do not overlap, diagrams read in grayscale, legends list only the icons and gaps shown, and only official icons are used (no Copilot Studio, no third-party logos, Azure icons labeled as the organization's choice).
 - [X] T044 Spot-check five extensibility claims against Microsoft Learn (Cowork plugin package limits, declarative agent schema 1.9 limits, federated connector write tools default, Work IQ Dev Tools status, Tools registry columns) and record claim, source id, and outcome for the PR description (SC-006)
 - [X] T045 Run the reader tests in `specs/005-extensibility/quickstart.md` (SC-001 to SC-005, SC-008) and the cross-section checks (SC-009, SC-010), and record the results for the PR description
-- [ ] T046 Commit with Conventional Commit messages, push the branch, and open a pull request titled `docs(extensibility): add extensibility guidance`. Include the constitution compliance check, spot-check results, and reader test results, using `--body-file`.
+- [X] T046 Commit with Conventional Commit messages, push the branch, and open a pull request titled `docs(extensibility): add extensibility guidance`. Include the constitution compliance check, spot-check results, and reader test results, using `--body-file`.
 
 ---
 
