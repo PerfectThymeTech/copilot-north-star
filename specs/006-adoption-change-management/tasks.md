@@ -296,7 +296,7 @@
 - [X] T043 Render all section 07 Mermaid diagrams with Mermaid and all section 07 `.drawio.svg` files. Check that numbered markers match each Steps list, labels do not overlap, diagrams read in grayscale, legends list only the icons and gaps shown, and only official icons are used (no Copilot Studio, no Viva or Copilot logos from unofficial sources).
 - [X] T044 Spot-check five adoption claims against Microsoft Learn or the adoption site (Copilot Dashboard minimum group size and license thresholds, report name concealment default, feedback policy names and defaults, Copilot Academy availability, Frontier enrollment) and record claim, source id, and outcome for the PR description (SC-007)
 - [X] T045 Run the reader tests in `specs/006-adoption-change-management/quickstart.md` (SC-001 to SC-006, SC-009) and the cross-section checks (SC-010, SC-011), and record the results for the PR description
-- [ ] T046 Commit with Conventional Commit messages, push the branch, and open a pull request titled `docs(adoption): add adoption and change management guidance`. Include the constitution compliance check, spot-check results, and reader test results, using `--body-file`.
+- [X] T046 Commit with Conventional Commit messages, push the branch, and open a pull request titled `docs(adoption): add adoption and change management guidance`. Include the constitution compliance check, spot-check results, and reader test results, using `--body-file`.
 
 ---
 
