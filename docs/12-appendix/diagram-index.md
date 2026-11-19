@@ -65,8 +65,6 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-05-20 | Responsible AI practice with Copilot Cowork | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/responsible-ai.drawio.svg |
 | D-06-01 | Extensibility at a glance | generic | 06 | inline |
 | D-06-02 | Extensibility with Microsoft products | product-specific | 06 | docs/06-extensibility/diagrams/extensibility-overview.drawio.svg |
-| D-07-01 | Adoption journey and feedback loop | generic | 07 | inline |
-| D-07-02 | Adoption enablers in Microsoft 365 | product-specific | 07 | docs/07-adoption-change/diagrams/adoption-enablers.drawio.svg |
 | D-08-01 | Integration patterns | generic | 08 | inline |
 | D-08-02 | Integration landscape in Microsoft 365 | product-specific | 08 | docs/08-integration-workflows/diagrams/integration-landscape.drawio.svg |
 | D-09-01 | Measurement framework and review cadence | generic | 09 | inline |
@@ -92,3 +90,21 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-06-16 | Testing and operations in Microsoft 365 | product-specific | 06 | docs/06-extensibility/diagrams/testing-and-operations.drawio.svg |
 | D-06-17 | Maker personas to extension types and tiers | generic | 06 | inline |
 | D-06-18 | Maker enablement in Microsoft 365 | product-specific | 06 | docs/06-extensibility/diagrams/maker-enablement.drawio.svg |
+| D-07-01 | Adoption at a glance | generic | 07 | inline |
+| D-07-02 | Adoption with Microsoft products | product-specific | 07 | docs/07-adoption-change/diagrams/adoption-overview.drawio.svg |
+| D-07-03 | Wave lifecycle and organization-wide launch | generic | 07 | inline |
+| D-07-04 | Adoption strategy and waves in Microsoft 365 | product-specific | 07 | docs/07-adoption-change/diagrams/adoption-strategy.drawio.svg |
+| D-07-05 | Persona to entitlement, scenarios, and training path | generic | 07 | inline |
+| D-07-06 | Personas, hosts, scenarios, and agents in Microsoft 365 | product-specific | 07 | docs/07-adoption-change/diagrams/personas-and-scenarios.drawio.svg |
+| D-07-07 | Training tracks by entitlement with gates | generic | 07 | inline |
+| D-07-08 | Training curriculum with Microsoft learning resources | product-specific | 07 | docs/07-adoption-change/diagrams/training-curriculum.drawio.svg |
+| D-07-09 | Champion lifecycle | generic | 07 | inline |
+| D-07-10 | Champion network and community in Microsoft 365 | product-specific | 07 | docs/07-adoption-change/diagrams/champions-and-community.drawio.svg |
+| D-07-11 | Change journey for an adoption wave | generic | 07 | inline |
+| D-07-12 | Change management for a wave in Microsoft 365 | product-specific | 07 | docs/07-adoption-change/diagrams/change-management.drawio.svg |
+| D-07-13 | Template use along the wave timeline | generic | 07 | inline |
+| D-07-14 | Communication templates in Microsoft 365 | product-specific | 07 | docs/07-adoption-change/diagrams/communication-templates.drawio.svg |
+| D-07-15 | Support intake, tiers, and routing | generic | 07 | inline |
+| D-07-16 | Support and feedback in Microsoft 365 | product-specific | 07 | docs/07-adoption-change/diagrams/support-and-feedback.drawio.svg |
+| D-07-17 | Measure, review, and act with a privacy gate | generic | 07 | inline |
+| D-07-18 | Adoption measurement in Microsoft 365 | product-specific | 07 | docs/07-adoption-change/diagrams/measuring-adoption.drawio.svg |

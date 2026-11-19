@@ -75,6 +75,22 @@ Pages to update: [Extensibility](../06-extensibility/index.md) and its subpages.
 - [ ] Cowork API key authentication for MCP connectors (not available versus `ApiKeyPluginVault` listed) and whether Cowork still needs the MCP tool description file at manifest 1.29 or later [S-125], [S-126], [S-137].
 - [ ] `wiqd plugin validate` mode names (`--mode package` versus the older `--mode deep`) [S-135], [S-125].
 - [ ] Plugin guidance moving to `/en-us/plugins/` URLs; update register URLs when the old ones stop redirecting [S-135], [S-268].
+## Adoption items
+
+Pages to update: [Adoption and change management](../07-adoption-change/index.md) and its subpages.
+
+- [ ] Microsoft adoption phase models and adoption site URLs [S-151], [S-288], [S-145], [S-149].
+- [ ] Copilot Dashboard license thresholds and minimum group size (default 10, at least 5; another Viva Insights page cites five) [S-141], [S-154], [S-155].
+- [ ] Report name concealment default and the Usage Summary Reports Reader role; whether concealment affects organizational message usage targeting [S-159], [S-291].
+- [ ] Organizational message requirements: custom message licensing, the 28-day "Inactive Copilot users" segment, Windows 11 Enterprise versions, usage targeting for Teams notifications, and the premade usage-report message [S-291], [S-147].
+- [ ] Feedback policy names and defaults and their applicability to Copilot Chat and Cowork [S-162].
+- [ ] Copilot Academy availability, languages, and the restriction setting [S-279].
+- [ ] In-app Copilot onboarding Frontier status and languages [S-148].
+- [ ] Viva Pulse pre-built audiences preview [S-143].
+- [ ] Frontier enrollment and Frontier-only agent availability [S-223].
+- [ ] Champion ratio and time commitment still undocumented by Microsoft [S-152].
+- [ ] "Microsoft Copilot" naming on Learn adoption pages [S-147].
+
 ## How to revalidate
 
 1. Open the [source register](./source-register.md) and re-check sources in the order above.

@@ -855,7 +855,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Date**: 2026-11-19
 - **Context**: Microsoft's champion guidance documents no champion ratio or time commitment; champion duties sit alongside the core job (verified 2026-11-19).
 - **Options considered**: No ratio; third-party ratio figures; a North Star default.
-- **Decision**: Use about one champion per 50 users, at least one per team or site, with 2 hours a week during a wave's first 3 months and 2 hours a month afterwards. Do not cite third-party ratio figures.
+- **Decision**: Use about one champion per 50 users, at least one per team or site, with 2 hours a week during a wave's first 3 months and 2 hours a month afterwards. A champion counts as inactive after two months without activity, and the business-unit governance lead names a replacement within one month. Do not cite third-party ratio figures.
 - **Consequences**: The ratio is labeled as a North Star default and revalidated if Microsoft publishes guidance.
 - **Affects**: 07-adoption-change
 - **Sources**: [S-151], [S-152]
