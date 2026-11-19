@@ -2,122 +2,165 @@
 title: Adoption and change management
 section: 07-adoption-change
 status: foundation
-audience: [program lead, adoption champion, business owner, platform owner]
-last-reviewed: 2026-11-13
+audience: [program lead, adoption champion, business owner, platform owner, AI council, operations and support]
+last-reviewed: 2026-11-19
+diagram-style: reference
 ---
 
 # Adoption and change management
 
 ## Summary
 
-Technical activation of Microsoft 365 Copilot and Copilot Cowork does not create value by itself; people change how they work only when enablement matches their role and tasks. This section sets a repeatable adoption model for many departments: define personas, enable a few high-value use cases per persona, build a champion network, provide training and a clear support path, plan communications, and close the loop with usage and sentiment data. Each department is a wave that follows the same pattern and feeds lessons back. Adoption goals must trace to organizational goals, not to license counts alone.
+Licenses and settings do not change how people work; enablement that fits each role does. This section is the single home for moving people from access to sustained use of Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork. It builds on Microsoft's adoption guidance; each page holds the adjustable defaults for its topic. Licensing, governance, security, and KPI definitions stay in sections 03, 04, 05, and 09. Copilot Studio is out of scope.
 
 ## Purpose and audience
 
-For program leads, adoption champions, business owners, and platform owners who need to turn a platform rollout into sustained, role-relevant use. Governance decisions are in [Governance](../04-governance-operating-model/index.md); metric definitions are in [Measurement and KPIs](../09-measurement-kpis/index.md).
+Routes adoption questions to the right page. Roles follow the glossary: the executive sponsor is an AI council member ([operating model](../04-governance-operating-model/operating-model.md)), the service desk is operations and support, the platform team is the platform owner's team, and people managers are line managers, not a governance role.
 
 ## Key considerations
 
-- **Align to organizational goals.** Start each wave from a business outcome (for example, faster case handling), name a business owner, and record the baseline before enablement.
-- **Personas and use cases.** Group users by role and daily tasks, not department alone. Per persona, pick two or three use cases in Microsoft 365 apps and, for suitable roles, Cowork. Cowork carries out multi-step work and asks the user to approve each action [S-021]; teach that approval habit.
-- **Champions and community.** Champions are local peers who demonstrate use cases and collect feedback. Microsoft provides a prebuilt Copilot adoption community in Viva Engage with pinned resources, editable content, and designated experts; it needs no Viva Suite or Copilot license [S-140].
-- **Training and support.** Combine role-based learning, in-the-flow tips, and one support path (champion, service desk, platform team). Microsoft Learn offers an administrator module on readiness and phased rollout [S-144].
-- **Communication planning.** Plan by wave: announce, invite, launch, reinforce, using the same channels for what is new, what works, and known limits.
-- **Feedback loops.** The Copilot Dashboard in Viva Insights covers readiness, adoption, impact, and sentiment [S-141]; Viva Pulse surveys can feed sentiment into it [S-143]; the Microsoft 365 admin center provides readiness and usage reports [S-142].
-- **Culture of continuous learning.** Make new capabilities a standing agenda item: monthly champion sessions, shared examples, and updated guidance.
-- **Multiple departments.** Standardize the wave pattern and kit; let each department tune personas, use cases, and cadence.
+### Adoption model at a glance
 
-### One-department rollout example
+- **Program scope**: the Copilot Chat light track for all employees, from the Controlled pilot stage once the section 05 identity and access controls cover everyone who can reach Copilot Chat, otherwise from Production; the full wave program for Microsoft 365 Copilot (Premium) and Cowork users ([adoption strategy](./adoption-strategy.md)).
+- **Waves**: a pilot wave, standard waves, and a final organization-wide launch, each running Microsoft's four User Enablement Guide phases: Get ready, Onboard & engage, Deliver impact, Extend & optimize [S-151].
+- **Personas and training**: scenarios per host and a training path per entitlement ([personas](./personas-and-scenarios.md), [training](./training-curriculum.md)).
+- **Champions**: a network per team, the Viva Engage Copilot adoption community, and a Frontier subset for new features ([champions](./champions-and-community.md)).
+- **Communication and progress reporting**: sponsors and people managers lead, with a wave calendar, message templates, and progress reports ([change management](./change-management.md), [templates](./communication-templates.md)).
+- **Support**: tiers, response targets, and feedback triage ([support](./support-and-feedback.md)).
+- **Measurement**: group-level signals with a privacy threshold; re-enablement before reclamation ([measuring adoption](./measuring-adoption.md)).
 
-An illustrative 300-person customer-service department (example values, not Microsoft recommendations):
+### Adoption resources from Microsoft
 
-- **Audience**: agents, team leads, and quality analysts as three personas; a business owner; one champion per team of about 15.
-- **Enablement**: a 45-minute role-based session, two use cases per persona (for example, case-thread summaries in Outlook and Teams meeting recaps), and a manager guide. Cowork is a pilot for team leads and analysts.
-- **Communication cadence**: announcement four weeks before launch, invitation and readiness check two weeks before, a launch-day message, a weekly tip for six weeks, then a monthly "what's new" post in Viva Engage.
-- **Support path**: champion, then service desk with a Copilot knowledge article, then the platform team for access, data, or defects.
-- **Feedback mechanism**: Viva Pulse survey at weeks 2 and 6, a monthly dashboard and admin-center review, and a champion retrospective feeding the next wave.
+- The Microsoft Adoption hub has Copilot role pages for users, leaders, champions, and IT admins [S-149].
+- The Copilot Success Kit holds implementation, user enablement, and technical readiness guides, the Scenario Library, a checklist, and engagement templates [S-150].
+- The Learn IT admin guide gives five steps and recommends completing the readiness assessment first [S-145].
+- Naming: Learn now calls the app "Microsoft Copilot"; the North Star keeps "Microsoft 365 Copilot" (DR-025) [S-147].
+
+### Adoption reading path
+
+| Question | Page |
+|---|---|
+| How do we plan rollout waves and the organization-wide launch? | [Adoption strategy and waves](./adoption-strategy.md) |
+| Which scenarios and agents fit each persona? | [Personas and scenarios](./personas-and-scenarios.md) |
+| What training does each role, including a Cowork user, need? | [Training curriculum](./training-curriculum.md) |
+| How many champions do we need? | [Champions and community](./champions-and-community.md) |
+| How do leaders drive the change and report progress? | [Change management](./change-management.md) |
+| How do we tell users their license is being reviewed? | [Communication templates](./communication-templates.md) |
+| Who answers questions, and where does feedback go? | [Support and feedback](./support-and-feedback.md) |
+| How do we measure adoption? | [Measuring adoption](./measuring-adoption.md) |
 
 ## Recommendations
 
-1. Define 3–5 personas per department with two or three use cases each, linked to a stated organizational goal and a baseline.
-2. Appoint a business owner and a champion network (roughly one per team) before launch, and open the Viva Engage Copilot adoption community. *Champions need protected time; budget it.*
-3. Deliver role-based training and publish one support path with named owners and response expectations.
-4. Run rollout in waves by department using one communication plan template and cadence.
-5. Review readiness, adoption, impact, and sentiment monthly, and update enablement from the findings.
-6. Hold a standing champion forum and share validated examples to sustain learning.
+1. Open the light track once its identity condition holds, and start with a pilot wave tied to a business outcome and baseline.
+2. Run every wave on the Copilot Success Kit and the four User Enablement Guide phases [S-150], [S-151].
+3. Name champions, brief people managers, and ready communication and support before each launch.
+4. Gate Cowork access on the Cowork module; teach section 05 acceptable use in every track.
+5. Report adoption at group level only, and re-enable before reclaiming any license.
+6. Close every wave with a review that updates the kit for the next wave.
 
 ## Diagrams
 
-### D-07-01 – Adoption journey and feedback loop
+### D-07-01 – Adoption at a glance
 
 **Tier**: generic
 
 ```mermaid
 flowchart LR
-    A["Define goals and personas"] --> B["Enable use cases"]
-    B --> C["Train and support"]
-    C --> D["Communicate and launch wave"]
-    D --> E["Use in daily work"]
-    E --> F["Measure usage and sentiment"]
-    F --> G["Gather champion and user feedback"]
-    G --> B
-    G --> A
+  O["Outcomes and baseline"] --> P["Plan waves"]
+  P --> GR["Prepare"]
+  GR --> LA["Launch"]
+  LA --> SU["Support"]
+  SU --> RV["Review"]
+  RV -->|"Next wave"| GR
+  RV -->|"Kit stable"| OW["Organization-wide launch"]
+  EN["Champions, training, communication"] -.-> LA
+  SU --> ME["Measure at group level"]
+  ME --> RE["Re-enable, then license review"]
+  ME --> RV
+  LT["Light track for all employees"] -.-> ME
 ```
 
-**Legend**: Boxes are adoption activities; arrows show the order. The two arrows leaving "Gather champion and user feedback" are the feedback loop.
+**Legend**: Boxes are adoption activities; solid arrows show the order; labeled arrows are decisions at the wave review; dashed arrows are inputs that run alongside the waves.
 
-**Caption**: Supports the decision to run adoption as a repeating cycle per department, with measured feedback changing enablement and goals.
+**Caption**: Supports agreeing one repeatable wave pattern, with a light track for everyone and group-level measurement that drives re-enablement and the next wave.
 
-**Description**: A left-to-right sequence: define goals and personas, enable use cases, train and support, communicate and launch a wave, use in daily work, measure usage and sentiment, gather champion and user feedback. Feedback returns to two earlier steps: enable use cases and define goals and personas.
+**Description**: Business outcomes and baselines lead to a wave plan. Each wave runs prepare, launch, support, and review. The review either starts the next wave or, once the kit is stable, the organization-wide launch. Champions, training, and communication feed each launch. During support, adoption is measured at group level; the results feed the review and trigger re-enablement before any license review. A light track for all employees runs independently of the waves and is measured the same way.
 
-**Sources**: facts only (see [S-140], [S-141], [S-143] for the Microsoft capabilities that realize the steps)
+**Sources**: [S-151]
 
-### D-07-02 – Adoption enablers in Microsoft 365
+### D-07-02 – Adoption with Microsoft products
 
 **Tier**: product-specific
 
-![Diagram showing Microsoft Learn training and the Viva Engage Copilot adoption community supporting users and personas, who use the Microsoft 365 Copilot experience and the Copilot Cowork experience; Copilot usage flows to Microsoft 365 admin center Copilot reports and the Copilot Dashboard in Viva Insights, which can send a Viva Pulse survey and give insights to the adoption team and champions, who post to the community.](./diagrams/adoption-enablers.drawio.svg)
+![Adoption at a glance: the executive sponsor and business owners set outcomes for the program lead, who enables each wave with adoption champions, the Viva Engage Copilot adoption community, and Copilot Academy; champions launch and support Premium and Cowork wave users while all employees follow the Copilot Chat light track; usage in Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork is measured in the Microsoft Copilot Dashboard and Microsoft 365 admin center reports, and the group-level adoption review triggers re-enablement and feeds the next wave](./diagrams/adoption-overview.drawio.svg)
 
-**Legend**: Boxes are products or components with their names as labels; arrows are labeled flows. Lanes group enablement, observability, and experience and users. Generic Microsoft 365 glyphs are used where no official product icon exists; the label names the product.
+**Steps**:
 
-**Caption**: Supports the decision on which Microsoft channels carry enablement out and usage and sentiment data back to the adoption team.
+1. The executive sponsor and business owners set outcomes and baselines; the program lead plans the waves.
+2. The program lead enables each wave with adoption champions and training.
+3. Champions launch and support the Microsoft 365 Copilot (Premium) and Cowork users of the wave.
+4. Usage in Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork is measured at group level in the Microsoft Copilot Dashboard.
+5. The group-level review leads to re-enablement offers for low-usage groups, or to license review and reclamation under section 03.
+6. Review results feed the plan for the next wave.
 
-**Description**: Microsoft Learn training supplies skills and the Viva Engage Copilot adoption community supplies tips and Q&A to users and personas. Users work in the Microsoft 365 Copilot experience and the Copilot Cowork experience. Copilot usage appears in Microsoft 365 admin center Copilot reports and in the Copilot Dashboard in Viva Insights (shown as one box); the dashboard can send a Viva Pulse survey. These reports give insights to the adoption team and champions, who post updates to the Viva Engage community.
+**Legend**: Microsoft 365 generic glyphs for the program lead, sponsor and business owners, champions, user groups, Copilot Academy (Hat Graduation), the Copilot hosts, and the adoption review (Data Trending); Copilot Academy, Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork have no official icon. Dashed neutral shapes: Viva Engage Copilot adoption community, Microsoft Copilot Dashboard, and Microsoft 365 admin center reports (no official icon). Dashed arrows are supporting relationships.
 
-**Sources**: [S-140], [S-141], [S-142], [S-143], [S-144], [S-002]
+**Caption**: Supports locating the Microsoft capabilities that carry enablement out to users and usage signals back to the program.
+
+**Description**: The executive sponsor and business owners set outcomes, and the program lead plans the waves. Champions run the Viva Engage Copilot adoption community, which needs no Viva Suite or Copilot license [S-140]. Copilot Academy in Viva Learning is enabled by default for all Microsoft 365 users and carries the Copilot Chat light track [S-279]. Champions launch and support Premium and Cowork wave users. Usage in Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork reaches the Microsoft Copilot Dashboard, which needs no Viva Insights or Copilot license to view and shows adoption insights once the tenant has at least one Copilot license [S-141], and the Microsoft 365 admin center reports [S-159]. The group-level adoption review triggers re-enablement or license review and feeds the next wave.
+
+**Sources**: [S-002], [S-140], [S-141], [S-159], [S-279]
 
 ## Security, governance, and measurement implications
 
-- Security and responsible use training content belongs in enablement; the controls are in [Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md).
-- Governance of champions, waves, and exceptions is in [Governance](../04-governance-operating-model/index.md).
-- Dashboard roles (for example AI Administrator) and metric definitions are covered in [Measurement and KPIs](../09-measurement-kpis/index.md) [S-142]. Report on groups, not individuals, and follow your privacy and works-council requirements.
+- **Security**: all tracks teach the [acceptable use guidance](../05-security-compliance-responsible-ai/responsible-ai.md); the light track depends on the [control baseline](../05-security-compliance-responsible-ai/control-baseline.md), which also holds the in-product feedback settings; suspected data exposure goes to [incident response](../05-security-compliance-responsible-ai/incident-response.md).
+- **Governance**: roles and forums in [decision rights](../04-governance-operating-model/decision-rights-and-forums.md); license review, reclamation, and the group-level license-decision rule in [license lifecycle](../03-licensing-and-cost/license-lifecycle.md).
+- **Measurement**: ADO and VAL KPIs in [section 09](../09-measurement-kpis/index.md), "Adoption evidence:" per stage in [section 10](../10-roadmap-maturity/index.md), feature evaluation in [section 11](../11-continuous-evaluation/index.md).
 
 ## Known limitations and status
 
-- Some Copilot Dashboard capabilities depend on license counts (for example agent insights and benchmarks need at least 50 Copilot or Viva Insights licenses); many dashboard features are available in Government Community Cloud (GCC) environments, but government and sovereign clouds can differ, so verify per environment (verified 2026-11-13) [S-141].
-- Pre-built Viva Pulse audience groups are in public preview (verified 2026-11-13) [S-143].
-- Cowork for personal accounts is in preview; work or school accounts are generally available (verified 2026-11-13) [S-021].
+Verified 2026-11-19; commercial cloud is assumed.
+
+- **Phase models conflict**: four User Enablement Guide phases [S-151]; Set the strategy, Get ready, Launch Copilot, Track impact on the leaders page [S-288]; five steps in the IT admin guide [S-145].
+- **Minimum group size conflicts**: Copilot Dashboard default 10, at least 5 [S-154]; another Viva Insights page cites five [S-155].
+- **Champion ratio**: not documented by Microsoft (verified 2026-11-19) [S-152].
+- **Preview**: Frontier features [S-223]; in-app Copilot onboarding (Frontier, English only) [S-148]; Viva Pulse pre-built audiences (public preview) [S-143].
+- **Government and sovereign clouds**: Copilot Dashboard features differ by environment [S-141]; the Viva Pulse integration and the readiness page are worldwide only (not GCC Moderate or GCC High) [S-307]; in-app onboarding excludes government cloud tenants [S-148].
 
 ## Deferred detail
 
-- Deferred: KPI definitions, baselines, and value reporting for adoption (deepen in [Measurement and KPIs](../09-measurement-kpis/index.md))
-- Deferred: Role-specific training curricula and use-case libraries per persona (deepen in 07-adoption-change playbook pages)
-- Deferred: Champion program operating details and incentives (deepen in [Governance](../04-governance-operating-model/index.md))
+- Deferred: KPI definitions, baselines, and value reporting for adoption (deepen in 09-measurement-kpis)
+- Deferred: Industry-specific scenario libraries (deepen in 08-integration-workflows)
 
 ## Related sections
 
+- [Vision and scope](../01-vision-and-scope/index.md)
+- [Licensing and cost](../03-licensing-and-cost/index.md)
 - [Governance operating model](../04-governance-operating-model/index.md)
 - [Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md)
+- [Extensibility](../06-extensibility/index.md)
 - [Integration and workflows](../08-integration-workflows/index.md)
 - [Measurement and KPIs](../09-measurement-kpis/index.md)
 - [Roadmap and maturity](../10-roadmap-maturity/index.md)
+- [Continuous evaluation](../11-continuous-evaluation/index.md)
 
 ## References
 
+- [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
 - [S-140] The Copilot adoption community in Viva Engage: https://learn.microsoft.com/en-us/viva/engage/engage-365-copilot-adoption-platform
 - [S-141] Connect to the Microsoft Copilot Dashboard for Microsoft 365 customers: https://learn.microsoft.com/en-us/viva/insights/org-team-insights/copilot-dashboard
-- [S-142] Microsoft Copilot reports for IT admins: https://learn.microsoft.com/en-us/copilot/manage/copilot-admin-reports
 - [S-143] Measure Copilot impact in your organization (Viva Pulse): https://learn.microsoft.com/en-us/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization
-- [S-144] Assess readiness and roll out Microsoft Copilot (training module): https://learn.microsoft.com/en-us/training/modules/enable-manage-microsoft-365-copilot/
-- [S-021] Copilot Cowork overview: https://learn.microsoft.com/en-us/copilot/cowork/
-- [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
+- [S-145] Microsoft Copilot adoption and onboarding guide for IT admins: https://learn.microsoft.com/en-us/copilot/adopt/enablement-resources
+- [S-147] Drive adoption with Microsoft Copilot Usage report Organizational Messaging: https://learn.microsoft.com/en-us/copilot/adopt/track-copilot-adoption
+- [S-148] Roll out Microsoft Copilot onboarding (Frontier): https://learn.microsoft.com/en-us/copilot/adopt/roll-out-copilot-onboarding
+- [S-149] Microsoft Copilot – Microsoft Adoption: https://adoption.microsoft.com/en-us/copilot/
+- [S-150] Copilot Success Kit – Microsoft Adoption: https://adoption.microsoft.com/en-us/copilot/success-kit/
+- [S-151] User Enablement Guide for Microsoft 365 Copilot (Copilot Success Kit): https://adoption.microsoft.com/files/copilot/3_UserEnablementGuide_Microsoft365Copilot.pptx
+- [S-152] Build a Champion Program guide: https://adoption.microsoft.com/files/champions/Build_Champions_Program_Guide.pptx
+- [S-154] Manage settings for the Microsoft Copilot Dashboard, Agent Dashboard, and Viva Insights web app: https://learn.microsoft.com/en-us/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [S-155] Advanced analysis privacy: https://learn.microsoft.com/en-us/viva/insights/advanced/privacy/privacy
+- [S-159] Microsoft 365 Admin Center Usage Reports Overview: https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/activity-reports
+- [S-223] Get started with the Microsoft Frontier Program: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/get-started-frontier
+- [S-279] Microsoft Copilot Academy: https://learn.microsoft.com/en-us/viva/learning/academy-copilot
+- [S-288] Microsoft Copilot for AI Leaders – Microsoft Adoption: https://adoption.microsoft.com/en-us/copilot/leaders/
+- [S-307] Supported Microsoft 365 environments for Viva Insights features: https://learn.microsoft.com/en-us/viva/insights/advanced/setup-maint/supported-environments
