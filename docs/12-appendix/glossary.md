@@ -74,6 +74,16 @@ Copilot Studio is out of scope for this North Star; it is not defined here.
 | Maker persona | North Star grouping of extension builders (business maker, pro developer, platform team) that sets which extension types and risk tiers each may build. | [S-001] | maker persona | – |
 | Vendor review | North Star questionnaire for external services and partner extensions covering data handling and residency, permissions, publisher verification, security posture, support, change notification, and exit. | [S-001] | vendor review | – |
 | User-managed extension | North Star term for a personal skill, or a plugin or Agent Builder agent shared with specific people. It is outside the catalog and pipeline because no tenant control prevents it, and is controlled after sharing by blocking, DLP, audit, and registry review. | [S-126] | user-managed extension | – |
+| Adoption wave | North Star unit of rollout: a pilot wave, a standard wave, or the organization-wide launch, each with a business outcome and baseline, a sponsor, readiness criteria, and a support period. | [S-001] | adoption wave | rollout ring (for adoption) |
+| Organization-wide launch | North Star final adoption wave that enables all remaining Microsoft 365 Copilot (Premium) and Cowork users once the pilot wave and at least one standard wave have closed and the kit is stable. | [S-001] | organization-wide launch | big-bang launch |
+| Copilot Chat light track | North Star enablement for all employees with Copilot Chat (Basic): self-paced basics, responsible use, and community. It opens at the Controlled pilot stage once Conditional Access covers all employees, otherwise at Production, independent of waves. | [S-001] | Copilot Chat light track | – |
+| Manager briefing | North Star session of about 45 minutes for people managers before a wave launch: the wave outcome, modeling use, responding to job and monitoring concerns, and the group-level reporting stance. | [S-001] | manager briefing | – |
+| Re-enablement offer | North Star champion offer (a 15-minute session or two role scenarios) made at the 30-day inactivity review, before license reclamation. | [S-001] | re-enablement offer | – |
+| Frontier subset | North Star named group of about 10% of adoption champions plus the platform team, enrolled in Frontier as the default pilot audience for new features. | [S-223] | Frontier subset | – |
+| Copilot Success Kit | Microsoft's adoption kit on the Microsoft Adoption site with implementation, user enablement, and technical readiness guides, the Scenario Library, and engagement templates. | [S-150] | Copilot Success Kit | – |
+| Copilot Academy | Microsoft's learning program for Copilot in Viva Learning, enabled by default for Microsoft 365 users; knowledge administrators can restrict it. | [S-279] | Copilot Academy | – |
+| Adoption Score (AI adoption) | Microsoft 365 admin center Adoption Score category for AI; a score of 100 means every licensed user is active on at least 12 of the past 28 days. | [S-161] | Adoption Score | – |
+| Organizational messages | Messages scheduled in the Microsoft 365 admin center and delivered on Windows surfaces, in Teams, or by premade email; premade or, in E3 or E5 tenants, fully custom; they can target groups or licensed users who stopped using Copilot. | [S-291] | organizational messages | – |
 
 ## Canonical roles
 

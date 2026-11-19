@@ -826,3 +826,102 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: DR-036 is superseded; the preview status is a revalidation item.
 - **Affects**: 06-extensibility, 09-measurement-kpis
 - **Sources**: [S-256]
+
+## DR-076 – North Star adoption defaults
+
+- **Status**: accepted
+- **Date**: 2026-11-19
+- **Context**: Microsoft's adoption guidance gives no program scope, wave sizes, champion ratio, support targets, or re-enablement steps. Section 07 needs adjustable defaults so a program can start without inventing them.
+- **Options considered**: Microsoft guidance only, without values; labeled North Star defaults.
+- **Decision**: Adopt these defaults, each labeled "North Star default, adjustable" on one home page in section 07: program scope (Copilot Chat light track for all employees from the Controlled pilot stage once Conditional Access covers all employees, otherwise from Production; full wave program for Premium and Cowork users); waves (pilot 6–8 weeks with 50–300 users; standard waves of about 500–2,000 users over 8 weeks; the organization-wide launch is the final wave for the remaining Premium and Cowork users once the pilot and at least one standard wave have closed and the kit is stable); a 45-minute manager briefing with at least 80% of people managers briefed; a 30-minute Cowork module before Cowork access; Premium onboarding within two weeks; Copilot Academy available to all users; about one champion per 50 users with protected time and non-monetary recognition; support targets of 1, 2, and 5 business days with immediate incident routing; a re-enablement offer by custom organizational message to inactive Copilot users; a monthly, quarterly, and wave-close progress-reporting rhythm; organizational message roles (program lead as Writer, platform owner as Approver, cost owner signs off notices).
+- **Consequences**: Organizations adjust values on the home page and record material changes here. None of these values is Microsoft guidance.
+- **Affects**: 07-adoption-change
+- **Sources**: [S-001], [S-291]
+
+## DR-077 – Phase model for adoption waves
+
+- **Status**: accepted
+- **Date**: 2026-11-19
+- **Context**: Microsoft's pages use different phase models: the User Enablement Guide has four phases, the leaders page four differently named phases, and the IT admin guide five steps (verified 2026-11-19). The Microsoft Adoption hub links the kits that use these models.
+- **Options considered**: Pick one Microsoft model; invent a North Star model; map the Microsoft models onto the wave.
+- **Decision**: Every wave uses the four User Enablement Guide phases (prepare = Get ready; launch = Onboard & engage; support = Deliver impact; review = Extend & optimize). The IT admin guide's five steps serve as the technical readiness checklist. Section 07 states the conflict with its verification date.
+- **Consequences**: Readers can map Microsoft material to each wave; the phase names are a revalidation item.
+- **Affects**: 07-adoption-change
+- **Sources**: [S-151], [S-288], [S-145], [S-149]
+
+## DR-078 – Champion ratio is a North Star design
+
+- **Status**: accepted
+- **Date**: 2026-11-19
+- **Context**: Microsoft's champion guidance documents no champion ratio or time commitment; champion duties sit alongside the core job (verified 2026-11-19).
+- **Options considered**: No ratio; third-party ratio figures; a North Star default.
+- **Decision**: Use about one champion per 50 users, at least one per team or site, with 2 hours a week during a wave's first 3 months and 2 hours a month afterwards. Do not cite third-party ratio figures.
+- **Consequences**: The ratio is labeled as a North Star default and revalidated if Microsoft publishes guidance.
+- **Affects**: 07-adoption-change
+- **Sources**: [S-151], [S-152]
+
+## DR-079 – In-product feedback deviates from Microsoft's recommendation
+
+- **Status**: accepted
+- **Date**: 2026-11-19
+- **Context**: Microsoft recommends enabling feedback and log files and content samples, which may include Copilot prompts and responses; policies left Not Configured behave as Enabled.
+- **Options considered**: Follow Microsoft's recommendation; turn all feedback off; keep feedback on without content.
+- **Decision**: Keep feedback and in-product surveys on; turn screenshots and attachments, log files and content samples, and Microsoft follow-up off; leave feedback portal access at Microsoft's default. A regulated business unit may turn feedback and surveys off with a documented reason. The defaults live as one row in the section 05 control baseline default settings table; section 07 explains the feedback loop.
+- **Consequences**: Microsoft receives less diagnostic detail; internal channels (champions, surveys, service desk) capture it instead.
+- **Affects**: 05-security-compliance-responsible-ai, 07-adoption-change
+- **Sources**: [S-162]
+
+## DR-080 – Reporting privacy and report name concealment
+
+- **Status**: accepted
+- **Date**: 2026-11-19
+- **Context**: Adoption reporting can expose individuals. The Copilot Dashboard minimum group size defaults to 10 (at least 5) while another Viva Insights page cites five; admin center reports conceal user, group, and site names by default, and showing identifiable data is audited. The section 03 license review needs per-user last-activity data.
+- **Options considered**: Identifiable reports for everyone with report access; concealment on permanently; concealment on unless a privacy assessment approves identifiable reports.
+- **Decision**: Report adoption at group level only, with a minimum group size of Microsoft's threshold or at least 10. Keep "Conceal user, group, and site names in all reports" on unless a privacy assessment (and works council consultation where required) approves identifiable reports for the section 03 license review; if approved, give user-detail report roles only to the cost owner and platform owner and Usage Summary Reports Reader (with no user details) to other viewers. Without approval, the group-level fallback applies: the 30-day organizational message still reaches inactive users without names, champions run open sessions for low-usage groups, no manager notice is sent, and license decisions are made per licensing group under the section 03 rule.
+- **Consequences**: Per-user reclamation runs only after a documented privacy approval.
+- **Affects**: 03-licensing-and-cost, 07-adoption-change
+- **Sources**: [S-154], [S-155], [S-159], [S-291]
+
+## DR-081 – Frontier subset of champions
+
+- **Status**: accepted
+- **Date**: 2026-11-19
+- **Context**: New features need a small, trained audience to try them before broad release. Frontier enrollment covers specific users or groups and needs no Copilot license; Frontier agents published from 2026-03-29 are available only to Frontier-enrolled users.
+- **Options considered**: Enroll all users; enroll only the platform team; a named subset of champions plus the platform team.
+- **Decision**: About 10% of champions plus the platform team are enrolled in Frontier and form the default named audience of the section 11 Pilot step; everyone else stays on Standard release.
+- **Consequences**: Champions prepare scenarios and messages before features reach their teams; section 07 is the single home of the subset.
+- **Affects**: 07-adoption-change, 11-continuous-evaluation
+- **Sources**: [S-223]
+
+## DR-082 – Naming in adoption guidance
+
+- **Status**: accepted
+- **Date**: 2026-11-19
+- **Context**: Microsoft Learn adoption pages name the app "Microsoft Copilot", while the Copilot Success Kit and Cowork pages say "Microsoft 365 Copilot".
+- **Options considered**: Follow Learn; keep the canonical name.
+- **Decision**: Keep "Microsoft 365 Copilot" as the canonical name (DR-025) and note Learn's "Microsoft Copilot" once on the section 07 overview.
+- **Consequences**: Product names stay consistent across sections; the naming is a revalidation item.
+- **Affects**: 07-adoption-change
+- **Sources**: [S-147]
+
+## DR-083 – Source id overflow for section 07
+
+- **Status**: accepted
+- **Date**: 2026-11-19
+- **Context**: The section 07 source id block (S-145 to S-162) has too few free ids for the adoption sources.
+- **Options considered**: Renumber sources; continue in the overflow block.
+- **Decision**: Use S-145 to S-159, S-161, and S-162 in the section 07 block, then S-279 onward after S-278.
+- **Consequences**: Existing ids stay stable.
+- **Affects**: 12-appendix
+- **Sources**: [S-001]
+
+## DR-084 – Adoption content placement and diagram replacement
+
+- **Status**: accepted
+- **Date**: 2026-11-19
+- **Context**: Sections 08 to 11 remain placeholders. The adoption guidance needs KPI extensions, stage evidence, resolved deferred entries, and a few single-home additions in other sections without restructuring them. The foundation diagrams D-07-01 and D-07-02 do not cover the new pages.
+- **Options considered**: New KPI ids and columns; minimal edits.
+- **Decision**: Extend ADO-L, ADO-O, VAL-L, and VAL-O in section 09; append an "Adoption evidence:" clause per stage in section 10; re-point deferred entries in sections 03, 06, 10, and 11; add the in-product feedback row to the section 05 settings table, the Frontier subset as the default audience in the section 11 Pilot row, and the report name concealment note with the group-level license rule in section 03. Replace D-07-01 and D-07-02 with D-07-01 to D-07-18 and delete `adoption-enablers.drawio.svg`.
+- **Consequences**: Placeholder sections keep their structure; adoption detail is maintained in section 07.
+- **Affects**: 03-licensing-and-cost, 05-security-compliance-responsible-ai, 06-extensibility, 07-adoption-change, 09-measurement-kpis, 10-roadmap-maturity, 11-continuous-evaluation
+- **Sources**: [S-001]

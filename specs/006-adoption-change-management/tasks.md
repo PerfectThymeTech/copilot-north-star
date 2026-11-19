@@ -62,8 +62,8 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 Confirm the branch is `006-adoption-change-management`, that `git check-ignore -v docs/assets/icons/m365` reports the icons as ignored, that the glyphs named in the authoring rules exist in `docs/assets/icons/m365/Microsoft Blue/48x48 Dark Blue Icon/` (for example `Megaphone Loud.svg`, `Hat Graduation.svg`, `Headset.svg`, `People Community.svg`, `Ribbon Star.svg`), that `docs/assets/icons/powerplatform/Agent365_scalable.svg` exists, and that the session-local helper `gen_reference.py` runs on a sample spec
-- [ ] T002 Commit the spec artifacts in `specs/006-adoption-change-management/` with `docs(spec): add adoption and change management spec, plan, and tasks`
+- [X] T001 Confirm the branch is `006-adoption-change-management`, that `git check-ignore -v docs/assets/icons/m365` reports the icons as ignored, that the glyphs named in the authoring rules exist in `docs/assets/icons/m365/Microsoft Blue/48x48 Dark Blue Icon/` (for example `Megaphone Loud.svg`, `Hat Graduation.svg`, `Headset.svg`, `People Community.svg`, `Ribbon Star.svg`), that `docs/assets/icons/powerplatform/Agent365_scalable.svg` exists, and that the session-local helper `gen_reference.py` runs on a sample spec
+- [X] T002 Commit the spec artifacts in `specs/006-adoption-change-management/` with `docs(spec): add adoption and change management spec, plan, and tasks`
 
 ---
 
@@ -71,7 +71,7 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T003 Update `docs/12-appendix/glossary.md` (terms only, no new roles):
+- [X] T003 Update `docs/12-appendix/glossary.md` (terms only, no new roles):
   - add `Adoption wave` (North Star unit of rollout: pilot wave, standard wave, or organization-wide launch, each with outcome, sponsor, readiness criteria, and support period);
   - add `Organization-wide launch` (North Star final wave that enables all remaining Microsoft 365 Copilot (Premium) and Cowork users once the pilot wave and at least one standard wave have closed and the kit is stable);
   - add `Copilot Chat light track` (North Star enablement for all employees with Copilot Chat (Basic): self-paced basics, responsible use, community; open from the Controlled pilot stage once Conditional Access covers all employees, otherwise from Production; independent of waves);
@@ -82,8 +82,8 @@
   - add `Copilot Academy` (Microsoft learning program in Viva Learning, enabled by default for Microsoft 365 users) [S-279];
   - add `Adoption Score (AI adoption)` (admin center category: 100 means every licensed user is active on at least 12 of the past 28 days) [S-161];
   - add `Organizational messages` (messages scheduled in the Microsoft 365 admin center and delivered on Windows surfaces, in Teams, or by premade email; premade or, in E3 or E5 tenants, fully custom; can target groups or licensed users who stopped using Copilot) [S-291].
-- [ ] T004 Add source rows S-145, S-147, S-149, S-151, S-154, S-155, S-159, S-162 (section 07 block), and S-288, S-291 (overflow block after S-278) to `docs/12-appendix/source-register.md`, plus S-150, S-161, S-279 cited by the glossary, verified on the retrieval date with page date and a short note from [research.md](./research.md) and the session research report. Add `07` to `Used in` for S-223 if missing. Other new sources are added by each story's register task.
-- [ ] T005 Add decision records to `docs/12-appendix/decision-log.md` (next sequential ids from DR-076), citing only sources already in the register; each record's **Affects** line lists section folders only (for example `03-licensing-and-cost`, `05-security-compliance-responsible-ai`, `07-adoption-change`, `12-appendix`), and diagram ids appear only in the Decision text, as in DR-074, because D-07-03 to D-07-18 do not exist when T006 runs:
+- [X] T004 Add source rows S-145, S-147, S-149, S-151, S-152, S-154, S-155, S-159, S-162 (section 07 block), and S-288, S-291 (overflow block after S-278) to `docs/12-appendix/source-register.md`, plus S-150, S-161, S-279 cited by the glossary, verified on the retrieval date with page date and a short note from [research.md](./research.md) and the session research report. Add `07` to `Used in` for S-223 if missing. Other new sources are added by each story's register task.
+- [X] T005 Add decision records to `docs/12-appendix/decision-log.md` (next sequential ids from DR-076), citing only sources already in the register; each record's **Affects** line lists section folders only (for example `03-licensing-and-cost`, `05-security-compliance-responsible-ai`, `07-adoption-change`, `12-appendix`), and diagram ids appear only in the Decision text, as in DR-074, because D-07-03 to D-07-18 do not exist when T006 runs:
   - **North Star adoption defaults**: program scope (Copilot Chat light track for all employees from the Controlled pilot stage once Conditional Access covers all employees, otherwise from Production; full program for Premium and Cowork), wave sizes and durations, organization-wide launch as the final wave for the remaining Premium and Cowork users and its condition (pilot plus at least one standard wave closed; stable kit), manager briefing at 80%, Cowork module before Cowork access, Premium onboarding within two weeks, Copilot Academy available to all users, champion ratio, time, and recognition, support targets, re-enablement offer by custom organizational message to inactive Copilot users, progress reporting rhythm, organizational message roles (program lead Writer, platform owner Approver, cost owner signs off notices) [S-001], [S-291];
   - **Phase model**: each wave uses the four User Enablement Guide phases; Microsoft's pages use different phase models (verified 2026-11-19) [S-151], [S-288], [S-145];
   - **Champion ratio is a North Star design**: Microsoft documents no ratio or time commitment; third-party figures are not used [S-151];
@@ -93,7 +93,7 @@
   - **Naming**: Learn's "Microsoft Copilot" app name noted; the North Star keeps "Microsoft 365 Copilot" (DR-025) [S-147];
   - **Source id overflow for section 07**: S-145 to S-159, S-161, S-162, then S-279 onward;
   - **Adoption content placement and diagram replacement**: ADO-L, ADO-O, VAL-L, VAL-O extended in 09; "Adoption evidence:" per stage in 10; deferred entries re-pointed in 03, 06, 10, 11; the in-product feedback row in the section 05 settings table; the Frontier subset as the default audience in the section 11 Pilot row; D-07-01 and D-07-02 replaced by D-07-01 to D-07-18; `adoption-enablers.drawio.svg` deleted.
-- [ ] T006 Run `pwsh -File tools/validate-docs.ps1` and confirm 0 failures before story work
+- [X] T006 Run `pwsh -File tools/validate-docs.ps1` and confirm 0 failures before story work
 
 **Checkpoint**: Glossary, first sources, and decisions ready
 
@@ -175,7 +175,7 @@
 - [ ] T018 [US3] Create `docs/07-adoption-change/diagrams/champions-and-community.drawio.svg` and embed it in `champions-and-community.md` (depends on T017). It is `D-07-10`:
   - **Boundaries**: business unit (business-unit governance lead, champions, teams as glyphs); community (Viva Engage Copilot adoption community, champion forum, maker community as labeled shapes); Microsoft 365 admin center (labeled shape: Frontier enrollment for the subset); program (program lead, sponsor recognition).
   - **Numbered steps**: champions selected per team, onboarded with the champion track, active in the community, Frontier subset tests new features, quarterly recognition, inactive champions replaced.
-- [ ] T019 [US3] In `docs/11-continuous-evaluation/index.md`, change the Pilot row of the process table from "Enable for a named audience, fixed period, success criteria, rollback" to "Enable for a named audience (default: the [Frontier subset](../07-adoption-change/champions-and-community.md) of champions and the platform team), fixed period, success criteria, rollback" (minimal edit; section 07 stays the single home of the subset; keep the page's length state accurate). Then update `docs/12-appendix/diagram-index.md` (`D-07-09`, `D-07-10`) and `docs/12-appendix/source-register.md` (add S-152, S-153, S-290 and any other new id cited; `Used in` 07 for S-140, S-223) (depends on T017, T018)
+- [ ] T019 [US3] In `docs/11-continuous-evaluation/index.md`, change the Pilot row of the process table from "Enable for a named audience, fixed period, success criteria, rollback" to "Enable for a named audience (default: the [Frontier subset](../07-adoption-change/champions-and-community.md) of champions and the platform team), fixed period, success criteria, rollback" (minimal edit; section 07 stays the single home of the subset; keep the page's length state accurate). Then update `docs/12-appendix/diagram-index.md` (`D-07-09`, `D-07-10`) and `docs/12-appendix/source-register.md` (add S-153, S-290 and any other new id cited; `Used in` 07 for S-140, S-223) (depends on T017, T018)
 - [ ] T020 [US3] Run `pwsh -File tools/validate-docs.ps1`, fix failures in the story's files (keep broken links to sibling section 07 pages that a later story creates, per the Links rule), and run SC-003 from `quickstart.md`
 
 **Checkpoint**: US1–US3 work independently
