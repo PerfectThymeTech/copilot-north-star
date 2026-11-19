@@ -44,7 +44,15 @@ Each topic has exactly one home section. Other sections link to it instead of re
 | Publishing extensions, finding approved extensions, the catalog, user-shared plugins, retirement | [06 Publishing and catalog](./06-extensibility/publishing-and-catalog.md) |
 | Testing extensions, monitoring signals, and when to recertify | [06 Testing and operations](./06-extensibility/testing-and-operations.md) |
 | Who may build which extension; Agent Builder sharing; templates | [06 Maker enablement](./06-extensibility/maker-enablement.md) |
-| Champions, training, communication plan | [07 Adoption and change management](./07-adoption-change/index.md) |
+| Plan rollout waves, readiness, and the organization-wide launch | [07 Adoption strategy](./07-adoption-change/adoption-strategy.md) |
+| Persona scenarios and approved agents to promote | [07 Personas and scenarios](./07-adoption-change/personas-and-scenarios.md) |
+| Training per role, the Cowork module, and Copilot Academy | [07 Training curriculum](./07-adoption-change/training-curriculum.md) |
+| Champion network size, recognition, and the Frontier subset | [07 Champions and community](./07-adoption-change/champions-and-community.md) |
+| Stakeholders, manager briefing, and progress reporting | [07 Change management](./07-adoption-change/change-management.md) |
+| License review and reclamation notices; organizational message roles | [07 Communication templates](./07-adoption-change/communication-templates.md) |
+| Support targets and feedback triage | [07 Support and feedback](./07-adoption-change/support-and-feedback.md) |
+| In-product feedback to Microsoft defaults | [05 Control baseline](./05-security-compliance-responsible-ai/control-baseline.md) |
+| Measuring adoption, reporting privacy, and re-enablement | [07 Measuring adoption](./07-adoption-change/measuring-adoption.md) |
 | Connectors and grounding patterns | [08 Integration and workflows](./08-integration-workflows/index.md) |
 | KPI definitions and data sources | [09 Measurement and KPIs](./09-measurement-kpis/index.md) |
 | Exit criteria for a maturity stage | [10 Roadmap and maturity](./10-roadmap-maturity/index.md) |
@@ -85,11 +93,10 @@ Consolidated from each section's `Deferred detail` entries.
 | 02 | Component-level reference designs and sizing | 02-target-architecture |
 | 02 | Network and endpoint requirements | 08-integration-workflows |
 | 03 | Automated showback exports and unit economics workbook on the Copilot Cost Management API (beta) | 09-measurement-kpis |
-| 03 | Industry-specific persona catalogs | 07-adoption-change |
+| 03 | Industry-specific persona catalogs | 08-integration-workflows |
 | 03 | Channel-specific commercial terms for Copilot licenses (discount programs stay out of scope) | 03-licensing-and-cost/purchasing-and-bundles.md |
 | 03 | Government and sovereign cloud purchasing | 03-licensing-and-cost |
 | 03 | Automation of the monthly inactivity check and licensing group changes | 11-continuous-evaluation |
-| 03 | User and manager notification templates for license review and reclamation | 07-adoption-change |
 | 03 | Per-service credits-per-task benchmarks and Copilot Chat pay-as-you-go meter-level forecasting | 03-licensing-and-cost |
 | 03 | Per-business-unit spending policy change automation | 03-licensing-and-cost |
 | 03 | Chargeback rate cards and internal invoicing rules | A commercial annex to 03-licensing-and-cost |
@@ -110,20 +117,22 @@ Consolidated from each section's `Deferred detail` entries.
 | 06 | Plugin and agent test packs and evaluation metrics, including red-team prompt sets | 11-continuous-evaluation |
 | 06 | Azure hosting architecture, model selection, and runtime operations for custom-engine agents and MCP servers | 08-integration-workflows |
 | 06 | Governance record template and registry export automation | 04-governance-operating-model |
-| 06 | Maker training curriculum and community operating model | 07-adoption-change |
 | 07 | KPI definitions, baselines, and value reporting for adoption | 09-measurement-kpis |
-| 07 | Role-specific training curricula and use-case libraries per persona | 07-adoption-change playbook pages |
-| 07 | Champion program operating details and incentives | 04-governance-operating-model |
+| 07 | Industry-specific scenario libraries, persona catalogs, wave sequencing, champion networks, module catalogs, and template variants | 08-integration-workflows |
+| 07 | Training completion targets and support volume and resolution KPIs | 09-measurement-kpis |
+| 07 | Champion coverage targets per maturity stage | 10-roadmap-maturity |
+| 07 | Country-specific works council and employee representative requirements | 05-security-compliance-responsible-ai |
+| 07 | Ticket categories and service desk tool integration | 08-integration-workflows |
+| 07 | Automation of license review notices and the monthly re-enablement record | 11-continuous-evaluation |
+| 07 | Test sets built from recurring wrong answers | 11-continuous-evaluation |
 | 08 | Per-system integration reference designs and connector selection catalog | 08-integration-workflows pattern pages |
 | 08 | Network, proxy, and identity configuration runbooks | 08-integration-workflows |
 | 09 | Numeric KPI thresholds and baselines per use case | A later measurement specification under 09-measurement-kpis |
 | 09 | Power BI and Insights Analyst report templates | 09-measurement-kpis |
 | 10 | Sample evidence pack templates per gate | 10-roadmap-maturity |
 | 10 | Numeric thresholds per KPI and use-case tier | 09-measurement-kpis |
-| 10 | A calendar-based rollout plan for a specific organization | 07-adoption-change |
 | 11 | Evaluation record template and scoring scale | 11-continuous-evaluation |
 | 11 | Automation of Message center intake with a ticketing tool | 08-integration-workflows |
-| 11 | Communication templates for adopted features | 07-adoption-change |
 
 ## Commits and pull requests
 

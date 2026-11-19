@@ -5,6 +5,7 @@ status: foundation
 audience: [platform owner, cost owner, business owner, operations and support]
 last-reviewed: 2026-11-16
 diagram-style: reference
+length-justification: The lifecycle states, inactivity thresholds, and the group-level rule for unapproved identifiable reports must sit together so the cost owner can run the license review from one page.
 ---
 
 # License lifecycle
@@ -60,6 +61,7 @@ Reclaiming a Microsoft 365 Copilot license also affects Cowork access, because C
 3. When moving users between licensing groups, add them to the new group before removing them from the old one.
 4. Remove reclaimed users from Cowork spending policies in the same change.
 5. Reassign from a waiting list, and report unassigned licenses at every monthly cost review and before renewal.
+6. When the privacy assessment does not approve identifiable reports, the cost owner decides license changes per licensing group from group-level usage in the Microsoft Copilot Dashboard [S-141], and no per-user reclamation runs (North Star default, adjustable).
 
 ## Diagrams
 
@@ -119,11 +121,12 @@ Per-user activity is personal data; limit usage report access to roles that need
 - Whether group-based licensing needs a Microsoft Entra ID P1 license is not documented by Microsoft (verified 2026-11-16); confirm with your agreement or account team.
 - The effect on Cowork access when a user loses the license but stays in a spending policy that selects Cowork is not documented by Microsoft (verified 2026-11-16); confirm with your agreement or account team.
 - Mid-term reduction of Copilot license quantities is not documented by Microsoft (verified 2026-11-16); confirm with your agreement or account team.
+- The Microsoft 365 admin center conceals user, group, and site names in all reports by default; a Global Administrator changes the setting, and showing identifiable information is audited [S-159]. The license review needs identifiable last-activity data, so see the reporting privacy default in [Measuring adoption](../07-adoption-change/measuring-adoption.md).
 
 ## Deferred detail
 
 - Deferred: automation of the monthly inactivity check and licensing group changes (deepen in 11-continuous-evaluation)
-- Deferred: user and manager notification templates for review and reclamation (deepen in 07-adoption-change)
+- User and manager notification templates for review and reclamation: [Communication templates](../07-adoption-change/communication-templates.md)
 
 ## Related sections
 
@@ -142,6 +145,8 @@ Per-user activity is personal data; limit usage report access to roles that need
 - [S-067] Assign Microsoft 365 licenses to users: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/assign-licenses-to-users
 - [S-068] Manage licenses for groups in the Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses
 - [S-075] User subscription licenses and usage-based billing: https://learn.microsoft.com/en-us/copilot/plan/user-subscription-license-usage-based-billing
+- [S-141] Connect to the Microsoft Copilot Dashboard for Microsoft 365 customers: https://learn.microsoft.com/en-us/viva/insights/org-team-insights/copilot-dashboard
+- [S-159] Microsoft 365 Admin Center Usage Reports Overview: https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/activity-reports
 - [S-182] Microsoft Copilot usage report (Microsoft 365 admin center): https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
 - [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons

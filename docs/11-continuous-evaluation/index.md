@@ -24,7 +24,7 @@ This section lets a program lead take a new feature from announcement to decisio
 |---|---|---|---|
 | Monitor | Review Message center, Copilot release notes, and Cowork what's new weekly; log relevant items | platform owner | Intake log entry |
 | Assess | Score against the criteria; classify risk low, medium, or high | platform owner, security and compliance reviewer, enterprise architect | Evaluation record |
-| Pilot | Enable for a named audience, fixed period, success criteria, rollback | program lead, adoption champion | Pilot result |
+| Pilot | Enable for a named audience (default: the [Frontier subset](../07-adoption-change/champions-and-community.md) of champions and the platform team), fixed period, success criteria, rollback | program lead, adoption champion | Pilot result |
 | Decide | Adopt, extend the pilot, defer with a revisit date, or decline | program lead (low and medium risk), AI council (high risk or policy exception) | Decision record |
 | Review | Revalidate sources and open decisions with the [revalidation checklist](../12-appendix/revalidation-checklist.md) | program lead | Updated intake log |
 
@@ -122,7 +122,7 @@ Security review uses the controls in [Security, compliance, and responsible AI](
 
 - Deferred: evaluation record template and scoring scale (deepen in 11-continuous-evaluation)
 - Deferred: automation of Message center intake with a ticketing tool (deepen in 08-integration-workflows)
-- Deferred: communication templates for adopted features (deepen in 07-adoption-change)
+- Communication templates for adopted features: [Communication templates](../07-adoption-change/communication-templates.md)
 
 ## Related sections
 
