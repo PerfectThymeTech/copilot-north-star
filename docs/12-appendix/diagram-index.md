@@ -65,8 +65,8 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-05-20 | Responsible AI practice with Copilot Cowork | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/responsible-ai.drawio.svg |
 | D-06-01 | Extensibility at a glance | generic | 06 | inline |
 | D-06-02 | Extensibility with Microsoft products | product-specific | 06 | docs/06-extensibility/diagrams/extensibility-overview.drawio.svg |
-| D-08-01 | Integration patterns | generic | 08 | inline |
-| D-08-02 | Integration landscape in Microsoft 365 | product-specific | 08 | docs/08-integration-workflows/diagrams/integration-landscape.drawio.svg |
+| D-08-01 | Integration architecture at a glance | generic | 08 | inline |
+| D-08-02 | Integration architecture | product-specific | 08 | docs/08-integration-workflows/diagrams/integration-architecture.drawio.svg |
 | D-09-01 | Measurement framework and review cadence | generic | 09 | inline |
 | D-09-02 | Measurement sources for Copilot and Cowork | product-specific | 09 | docs/09-measurement-kpis/diagrams/measurement-sources.drawio.svg |
 | D-10-01 | Maturity stage gates | generic | 10 | inline |
@@ -108,3 +108,26 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-07-16 | Support and feedback in Microsoft 365 | product-specific | 07 | docs/07-adoption-change/diagrams/support-and-feedback.drawio.svg |
 | D-07-17 | Measure, review, and act with a privacy gate | generic | 07 | inline |
 | D-07-18 | Adoption measurement in Microsoft 365 | product-specific | 07 | docs/07-adoption-change/diagrams/measuring-adoption.drawio.svg |
+| D-08-03 | Choosing an integration pattern | generic | 08 | inline |
+| D-08-04 | Integration patterns in Microsoft 365 | product-specific | 08 | docs/08-integration-workflows/diagrams/integration-patterns.drawio.svg |
+| D-08-05 | System categories and connection options | generic | 08 | inline |
+| D-08-06 | Reference designs in Microsoft 365 and Azure | product-specific | 08 | docs/08-integration-workflows/diagrams/reference-designs.drawio.svg |
+| D-08-07 | Environments and geographies | generic | 08 | inline |
+| D-08-08 | Environments and geographies in Microsoft 365 and Azure | product-specific | 08 | docs/08-integration-workflows/diagrams/tenant-and-environments.drawio.svg |
+| D-08-09 | Traffic classes and treatment | generic | 08 | inline |
+| D-08-10 | Network paths for Copilot and Cowork | product-specific | 08 | docs/08-integration-workflows/diagrams/network-runbook.drawio.svg |
+| D-08-11 | Sign-in checks | generic | 08 | inline |
+| D-08-12 | Identity controls for Copilot, Cowork, agents, and custom integration components | product-specific | 08 | docs/08-integration-workflows/diagrams/identity-runbook.drawio.svg |
+| D-08-13 | AI prepares, the system approves | generic | 08 | inline |
+| D-08-14 | Workflow approvals with Copilot Cowork and a system of record | product-specific | 08 | docs/08-integration-workflows/diagrams/workflow-design.drawio.svg |
+| D-08-15 | Hosting layers for custom integration components | generic | 08 | inline |
+| D-08-16 | Reference hosting architecture on Azure | product-specific | 08 | docs/08-integration-workflows/diagrams/hosting-architecture.drawio.svg |
+| D-08-17 | Integration operating loop | generic | 08 | inline |
+| D-08-18 | Integration operations in Microsoft 365 and Azure | product-specific | 08 | docs/08-integration-workflows/diagrams/integration-operations.drawio.svg |
+| D-08-19 | ITSM event routing | generic | 08 | inline |
+| D-08-20 | ITSM integration with Microsoft products | product-specific | 08 | docs/08-integration-workflows/diagrams/itsm-integration.drawio.svg |
+| D-08-21 | Worked example anatomy | generic | 08 | inline |
+| D-08-22 | Field service: approved agent on a synced connector in Copilot Chat | product-specific | 08 | docs/08-integration-workflows/diagrams/example-field-service.drawio.svg |
+| D-08-23 | Compliance evidence: Copilot Cowork with a federated connector | product-specific | 08 | docs/08-integration-workflows/diagrams/example-compliance-evidence.drawio.svg |
+| D-08-24 | Bid management: Copilot Cowork with a vendor-hosted MCP server | product-specific | 08 | docs/08-integration-workflows/diagrams/example-bid-management.drawio.svg |
+| D-08-25 | Customer briefing: CRM connector and the Work IQ API variant | product-specific | 08 | docs/08-integration-workflows/diagrams/example-customer-briefing.drawio.svg |

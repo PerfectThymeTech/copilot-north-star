@@ -955,9 +955,9 @@ Architecture and policy decisions, including differences found between the resea
 - **Context**: Section 06 deferred the hosting architecture for MCP servers and custom-engine agents; business units also host their own components.
 - **Options considered**: One mandatory central platform; free hosting per business unit; shared platform with conditional business-unit hosting.
 - **Decision**: North Star default, adjustable: a shared hosting platform operated by the platform team with a central API gateway. Business units may host custom integration components that follow the reference architecture, publish through the gateway, meet tier service levels, and have an integration record; other hosting needs a section 04 exception. The gateway also fronts custom-engine agent messaging endpoints where the channel allows; Foundry-published agents use Foundry's managed channel with tool calls through the gateway. Vendor-hosted MCP servers connect directly. On-premises systems are never exposed directly; live access goes through a custom integration component over VPN or ExpressRoute. Components are hosted in the geography of the data they process. Azure services are the organization's choice.
-- **Consequences**: One governed entry point for organization-built components; vendor services are governed by vendor review and tool controls instead.
+- **Consequences**: One governed entry point for custom integration components; vendor services are governed by vendor review and tool controls instead. Behind the gateway, a custom-engine agent still validates the Azure Bot Service token itself [S-393] (verified 2026-11-23).
 - **Affects**: 06-extensibility, 08-integration-workflows
-- **Sources**: [S-350]
+- **Sources**: [S-350], [S-393]
 
 ## DR-088 – Operating defaults for custom integration components
 
@@ -1009,10 +1009,10 @@ Architecture and policy decisions, including differences found between the resea
 - **Date**: 2026-11-20
 - **Context**: Several sections deferred service desk automation, Message center intake, access requests, and containment playbooks to section 08.
 - **Options considered**: Manual processes; full automation; automation with least privilege and severity limits.
-- **Decision**: Daily Message center pull into the ITSM tool. Access and Premium license requests through Graph group membership after manager and, for licenses, cost owner approval. Credit requests redirected to the ITSM tool for the cost owner. Containment automatic only for Critical severity, using generally available and beta APIs labeled beta (decided 2026-11-20). Automation identities: each automation is a High-tier custom integration component (automation workflow) with a managed identity; group writes use a role scoped to an administrative unit; the containment identity is separate and alerted on use. The containment playbook keeps the High service level with a second region; request and intake automations record Medium.
-- **Consequences**: Faster, auditable operations without tenant-wide write permissions; beta API use is labeled and revalidated.
+- **Decision**: Daily Message center pull into the ITSM tool. Access and Premium license requests through Graph group membership after manager and, for licenses, cost owner approval. Credit requests redirected to the ITSM tool for the cost owner. Containment automatic only for Critical severity, using generally available and beta APIs labeled beta (decided 2026-11-20). Automation identities: each automation is a High-tier custom integration component (automation workflow) with a managed identity; group writes use a role scoped to an administrative unit; the containment identity is separate and alerted on use. The containment playbook keeps the High service level with a second region; request and intake automations record Medium. Verified 2026-11-23: service principals, including managed identities, can hold roles scoped to an administrative unit but use them only with Directory Readers at tenant scope [S-397]; managed identity support for Power Automate cloud flows calling Microsoft Graph is not documented, so Power Automate handles approvals only and Azure Logic Apps makes the Graph changes [S-398].
+- **Consequences**: Faster, auditable operations without tenant-wide write permissions (tenant-wide read through Directory Readers remains); beta API use is labeled and revalidated.
 - **Affects**: 03-licensing-and-cost, 04-governance-operating-model, 05-security-compliance-responsible-ai, 07-adoption-change, 08-integration-workflows, 11-continuous-evaluation
-- **Sources**: [S-001]
+- **Sources**: [S-001], [S-397], [S-398]
 
 ## DR-093 – Integration content placement and diagram replacement
 
@@ -1024,3 +1024,25 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Placeholder sections keep their structure; integration detail is maintained in section 08.
 - **Affects**: 02-target-architecture, 03-licensing-and-cost, 04-governance-operating-model, 05-security-compliance-responsible-ai, 06-extensibility, 07-adoption-change, 08-integration-workflows, 09-measurement-kpis, 10-roadmap-maturity, 11-continuous-evaluation, 12-appendix
 - **Sources**: [S-001]
+
+## DR-094 – Retrieval API status in section 03
+
+- **Status**: accepted
+- **Date**: 2026-11-20
+- **Context**: Section 03 described the Copilot Retrieval API as preview. The Retrieval API overview documents a v1.0 API; only its pay-as-you-go billing is preview [S-340], [S-341].
+- **Options considered**: Keep the preview label; qualify it as billing in preview.
+- **Decision**: Section 03 now states that pay-as-you-go billing for the Retrieval API is in preview; the section 08 overview and integration patterns page state that the API itself is generally available.
+- **Consequences**: Licensing pages stay correct without restructuring; the API status is maintained in section 08.
+- **Affects**: 03-licensing-and-cost, 08-integration-workflows
+- **Sources**: [S-340], [S-341]
+
+## DR-095 – Conditional Access must permit the Cowork host app
+
+- **Status**: accepted
+- **Date**: 2026-11-23
+- **Context**: DR-061 stated that a Cowork-specific Conditional Access target is not documented. The current Cowork network endpoints page names the Cowork host app as the token audience for Cowork requests and says Conditional Access policies must permit it [S-312]. Whether the host app belongs to the Office 365 app group is not documented.
+- **Options considered**: Keep the Office 365 app group alone; add the Cowork host app to the Copilot policy.
+- **Decision**: The default policy targets the Office 365 app group and the Cowork host app. Section 05 states the requirement; the section 08 identity runbook carries the reference policy. DR-061 otherwise stands.
+- **Consequences**: Cowork sign-ins meet the same multifactor authentication and compliant device policy; revalidate the host app's relation to the Office 365 app group.
+- **Affects**: 05-security-compliance-responsible-ai, 08-integration-workflows
+- **Sources**: [S-312], [S-113]
