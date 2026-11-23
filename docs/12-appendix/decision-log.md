@@ -925,3 +925,102 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Placeholder sections keep their structure; adoption detail is maintained in section 07.
 - **Affects**: 03-licensing-and-cost, 05-security-compliance-responsible-ai, 06-extensibility, 07-adoption-change, 09-measurement-kpis, 10-roadmap-maturity, 11-continuous-evaluation
 - **Sources**: [S-001]
+
+## DR-085 – Integration pattern catalog and reuse before build
+
+- **Status**: accepted
+- **Date**: 2026-11-20
+- **Context**: Section 08 had a five-row foundation pattern table and no rule for choosing between Microsoft-built connectors, vendor services, and custom builds, or for sources whose permissions can't be mapped.
+- **Options considered**: Free choice per project; build first; reuse before build with a permission rule.
+- **Decision**: Define ten integration patterns, including Microsoft 365 grounding in other apps and multi-agent hand-offs. Apply the North Star preference order (default, adjustable): built-in Microsoft 365 capability, Microsoft-built Copilot connector, vendor-hosted MCP server or vendor connector after the section 06 vendor review, then a custom integration component. Synced connectors index with permissions mapped from the source; content whose permissions can't be mapped is indexed for everyone only with the content owner's confirmation and without High-sensitivity data, otherwise live fetch or out of scope. Diagrams D-08-03 to D-08-06 show the patterns and reference designs.
+- **Consequences**: Custom builds need a documented reason; oversharing through connectors is prevented at design time.
+- **Affects**: 06-extensibility, 08-integration-workflows
+- **Sources**: [S-163], [S-164]
+
+## DR-086 – Platform foundation defaults
+
+- **Status**: accepted
+- **Date**: 2026-11-20
+- **Context**: Integrations depend on test environments, residency, network, and identity configuration that earlier sections deferred to section 08.
+- **Options considered**: Dedicated test tenant always; scoped test audience; Multi-Geo always; organization's choice for residency and network.
+- **Decision**: North Star defaults, adjustable: test with a scoped test audience in production using nonproduction data, with a dedicated test tenant only when justified and recorded. Multinational organizations use Microsoft 365 Multi-Geo, except where the organization relies on the EU Data Boundary: Multi-Geo customers are not in scope for the EU Data Boundary, so Multi-Geo then needs the security and compliance reviewer's acceptance, recorded as a decision (decided 2026-11-20). The Multi-Geo license facts get a short subsection on the section 03 purchasing page. TLS inspection and proxy authentication are bypassed for the Microsoft 365 endpoints Copilot and Cowork use. Tenant restrictions are the organization's choice between universal tenant restrictions v2 through Global Secure Access and proxy header injection.
+- **Consequences**: Residency trade-offs are explicit; the only documented TLS exception is decryption of sign-in domains for proxy-based tenant restrictions.
+- **Affects**: 03-licensing-and-cost, 05-security-compliance-responsible-ai, 08-integration-workflows
+- **Sources**: [S-318]
+
+## DR-087 – Hosting model for custom integration components
+
+- **Status**: accepted
+- **Date**: 2026-11-20
+- **Context**: Section 06 deferred the hosting architecture for MCP servers and custom-engine agents; business units also host their own components.
+- **Options considered**: One mandatory central platform; free hosting per business unit; shared platform with conditional business-unit hosting.
+- **Decision**: North Star default, adjustable: a shared hosting platform operated by the platform team with a central API gateway. Business units may host custom integration components that follow the reference architecture, publish through the gateway, meet tier service levels, and have an integration record; other hosting needs a section 04 exception. The gateway also fronts custom-engine agent messaging endpoints where the channel allows; Foundry-published agents use Foundry's managed channel with tool calls through the gateway. Vendor-hosted MCP servers connect directly. On-premises systems are never exposed directly; live access goes through a custom integration component over VPN or ExpressRoute. Components are hosted in the geography of the data they process. Azure services are the organization's choice.
+- **Consequences**: One governed entry point for organization-built components; vendor services are governed by vendor review and tool controls instead.
+- **Affects**: 06-extensibility, 08-integration-workflows
+- **Sources**: [S-350]
+
+## DR-088 – Operating defaults for custom integration components
+
+- **Status**: accepted
+- **Date**: 2026-11-20
+- **Context**: Custom integration components need service levels, resilience, logging, and ownership rules.
+- **Options considered**: No targets; uniform targets; targets by risk tier.
+- **Decision**: North Star defaults, adjustable: service levels by risk tier (Low best effort; Medium 99.5% monthly, recovery within 1 business day; High 99.9% monthly, recovery within 4 hours). Zone redundancy for every tier; a second region in the same geography for High-tier components and components a business-critical process depends on, as classified by the organization's business impact analysis. Metadata-only logging, with content logging only temporarily, approved by the security and compliance reviewer, and kept 30 days. No response-time target beyond documented host limits.
+- **Consequences**: Operating cost scales with risk; prompts and tool content are not retained by default.
+- **Affects**: 08-integration-workflows, 09-measurement-kpis
+- **Sources**: [S-001]
+
+## DR-089 – One integration inventory
+
+- **Status**: accepted
+- **Date**: 2026-11-20
+- **Context**: The section 06 catalog recorded only extensions published to the organization, so connectors, hosted components, and external consumers had no owner or recertification record.
+- **Options considered**: Separate integration register; extend the section 06 catalog; no inventory.
+- **Decision**: Extend the section 06 catalog to every integration through integration records: Microsoft-built connectors, vendor-hosted MCP servers and vendor connectors, custom integration components, and reverse-direction consumers (admin consent only after the record exists). Section 08 is the single home of the rule; the section 06 catalog page links to it.
+- **Consequences**: Every integration has an owner, tier, service level, recertification date, vendor review, consented permissions, and billing link.
+- **Affects**: 06-extensibility, 08-integration-workflows
+- **Sources**: [S-001]
+
+## DR-090 – AI prepares, the system approves
+
+- **Status**: accepted
+- **Date**: 2026-11-20
+- **Context**: Cowork asks the user before changing shared systems, but consequential changes in systems of record often need a second person.
+- **Options considered**: User approval for every change; a second approver inside the workflow; drafts or requests approved by the system of record.
+- **Decision**: For consequential changes in a system of record, Copilot and Cowork create drafts or requests, and the system's existing approval and segregation-of-duties controls are never bypassed; the user's Cowork approval covers only non-consequential changes. The workflow design template is mandatory before go-live for High-tier workflows. Section 08 is the single home; the section 04 autonomy policy links to it.
+- **Consequences**: Existing control frameworks and audit evidence stay intact.
+- **Affects**: 04-governance-operating-model, 08-integration-workflows
+- **Sources**: [S-006]
+
+## DR-091 – Reverse direction and multi-agent hand-offs
+
+- **Status**: accepted
+- **Date**: 2026-11-20
+- **Context**: Organization apps and non-Microsoft AI tools can use Microsoft 365 data through the Work IQ API or the Copilot Retrieval API; connected agents and the Work IQ agent-to-agent endpoint are documented without a preview label.
+- **Options considered**: Out of scope; organization apps only; a governed pattern. For hand-offs: preview-only; documented hand-offs allowed under normal tiers.
+- **Decision**: Include Microsoft 365 grounding in other apps as a pattern with delegated identity; non-Microsoft AI tools need a vendor review and are never below Medium tier. Allow multi-agent hand-offs in production where Microsoft documents them, under the normal section 04 tiers; undocumented or preview hand-offs go to section 11 first. This supersedes the earlier preview-only clarification (decided 2026-11-20).
+- **Consequences**: Data leaving the Microsoft 365 boundary is governed; documented capabilities aren't blocked.
+- **Affects**: 08-integration-workflows, 11-continuous-evaluation
+- **Sources**: [S-334], [S-338], [S-340], [S-346]
+
+## DR-092 – ITSM automation defaults
+
+- **Status**: accepted
+- **Date**: 2026-11-20
+- **Context**: Several sections deferred service desk automation, Message center intake, access requests, and containment playbooks to section 08.
+- **Options considered**: Manual processes; full automation; automation with least privilege and severity limits.
+- **Decision**: Daily Message center pull into the ITSM tool. Access and Premium license requests through Graph group membership after manager and, for licenses, cost owner approval. Credit requests redirected to the ITSM tool for the cost owner. Containment automatic only for Critical severity, using generally available and beta APIs labeled beta (decided 2026-11-20). Automation identities: each automation is a High-tier custom integration component (automation workflow) with a managed identity; group writes use a role scoped to an administrative unit; the containment identity is separate and alerted on use. The containment playbook keeps the High service level with a second region; request and intake automations record Medium.
+- **Consequences**: Faster, auditable operations without tenant-wide write permissions; beta API use is labeled and revalidated.
+- **Affects**: 03-licensing-and-cost, 04-governance-operating-model, 05-security-compliance-responsible-ai, 07-adoption-change, 08-integration-workflows, 11-continuous-evaluation
+- **Sources**: [S-001]
+
+## DR-093 – Integration content placement and diagram replacement
+
+- **Status**: accepted
+- **Date**: 2026-11-20
+- **Context**: Sections 08 to 11 remain mostly placeholders. Integration guidance needs KPI extensions, stage evidence, resolved deferred entries, and a few pointers in other sections without restructuring them. The foundation diagrams D-08-01 and D-08-02 do not cover the new pages.
+- **Options considered**: New KPI ids and columns; minimal edits.
+- **Decision**: Extend REL-L, REL-O, and COS-O in section 09; append an "Integration evidence:" clause per stage in section 10; resolve or re-point deferred entries in sections 02 to 07 and 11, with model selection re-pointed to section 11; add pointer links from the section 06 catalog page and the section 04 autonomy policy; add a Microsoft 365 Multi-Geo add-on subsection on the section 03 purchasing page; add the glossary terms "integration" and "custom integration component". Replace D-08-01 and D-08-02 with D-08-01 to D-08-25 and delete `integration-landscape.drawio.svg`.
+- **Consequences**: Placeholder sections keep their structure; integration detail is maintained in section 08.
+- **Affects**: 02-target-architecture, 03-licensing-and-cost, 04-governance-operating-model, 05-security-compliance-responsible-ai, 06-extensibility, 07-adoption-change, 08-integration-workflows, 09-measurement-kpis, 10-roadmap-maturity, 11-continuous-evaluation, 12-appendix
+- **Sources**: [S-001]

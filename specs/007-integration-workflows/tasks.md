@@ -123,7 +123,7 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T003 Update `docs/12-appendix/glossary.md` (terms only, no new roles). Fill the "Preferred name" and "Deprecated or avoided synonyms" columns for every new term (for example `Custom integration component`: avoid "custom component", "organization-hosted component", "organization-built component"):
+- [X] T003 Update `docs/12-appendix/glossary.md` (terms only, no new roles). Fill the "Preferred name" and "Deprecated or avoided synonyms" columns for every new term (for example `Custom integration component`: avoid "custom component", "organization-hosted component", "organization-built component"):
   - add `Integration`: anything in the North Star integration inventory (a Microsoft-built connector, a vendor-hosted MCP server or vendor connector, a custom integration component, or a reverse-direction consumer, meaning an organization app or non-Microsoft AI tool using the Work IQ API or Copilot Retrieval API); each has one integration record;
   - add `Custom integration component`: an MCP server, custom-engine agent, connector back end, or automation workflow (for example an ITSM automation) that the organization or a business unit builds and hosts; service level, hosting, region, logging, and resilience rules apply only to these;
   - add `Integration record`: the governance record of an integration in the section 06 catalog (owner, risk tier, business-critical classification, service level, hosting model, recertification date, Agent 365 registry link, vendor review, consented API permissions, billing link);
@@ -135,8 +135,8 @@
   - add `Business-critical integration`: an integration that a process classified as business-critical in the organization's business impact analysis depends on;
   - add `Microsoft Graph connector agent`: Microsoft's agent, installed on a Windows host in the source network, that synced Copilot connectors need for on-premises sources; short form "connector agent"; avoid "on-premises connector agent" [S-328];
   - add `Microsoft 365 grounding in other apps`: the reverse-direction pattern in which the organization's apps or non-Microsoft AI tools use Microsoft 365 data through the Work IQ API or the Copilot Retrieval API with the user's delegated identity [S-334], [S-340].
-- [ ] T004 Register the sources cited by the glossary and the decision log with `sources_007.py add`: S-318, S-328, S-334, S-338, S-340, S-346, S-350 (from `sources-007-rows.json`). Add `08` to `Used in` for S-163 and S-164 if missing. Other new sources are added by each story's register task.
-- [ ] T005 Add decision records to `docs/12-appendix/decision-log.md` (next sequential ids from DR-085), citing only sources already in the register. Each record's **Affects** line lists section folders only (for example `04-governance-operating-model`, `06-extensibility`, `08-integration-workflows`, `12-appendix`); diagram ids appear only in the Decision text, because D-08-03 to D-08-25 don't exist when T006 runs:
+- [X] T004 Register the sources cited by the glossary and the decision log with `sources_007.py add`: S-318, S-328, S-334, S-338, S-340, S-346, S-350 (from `sources-007-rows.json`). Add `08` to `Used in` for S-163 and S-164 if missing. Other new sources are added by each story's register task.
+- [X] T005 Add decision records to `docs/12-appendix/decision-log.md` (next sequential ids from DR-085), citing only sources already in the register. Each record's **Affects** line lists section folders only (for example `04-governance-operating-model`, `06-extensibility`, `08-integration-workflows`, `12-appendix`); diagram ids appear only in the Decision text, because D-08-03 to D-08-25 don't exist when T006 runs:
   - **DR-085 Integration pattern catalog and reuse before build**: ten patterns; the preference order; the synced connector rule for unmappable permissions [S-163], [S-164];
   - **DR-086 Platform foundation defaults**:
     - scoped test audience in production, with a dedicated test tenant only when justified;
@@ -175,7 +175,7 @@
     - a Microsoft 365 Multi-Geo add-on subsection on the section 03 purchasing page;
     - glossary terms "integration" and "custom integration component";
     - D-08-01 and D-08-02 replaced by D-08-01 to D-08-25, and `integration-landscape.drawio.svg` deleted.
-- [ ] T006 Run `pwsh -File tools/validate-docs.ps1` and confirm 0 failures before story work
+- [X] T006 Run `pwsh -File tools/validate-docs.ps1` and confirm 0 failures before story work
 
 **Checkpoint**: Glossary, first sources, and decisions ready
 
