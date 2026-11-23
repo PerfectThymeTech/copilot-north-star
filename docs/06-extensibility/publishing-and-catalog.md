@@ -43,7 +43,7 @@ Status verified 2026-11-19. A single skill in a package can't be blocked, so pac
 
 ### Catalog model
 
-North Star default, adjustable: for extensions published to the organization, the Microsoft Agent 365 agent and tools registries are the system of record. A governance record holds the owner of Tools registry entries, risk tier, recertification date, support contact, reuse count, and catalog status, and links to the registry entry. The version of plugins, skills, and MCP servers comes from the package manifest in source control; the record links to the source repository. The Tools registry shows Name, Status, Type, and Publisher, not owner or version [S-255]; the Agent registry includes both [S-082].
+North Star default, adjustable: for extensions published to the organization, the Microsoft Agent 365 agent and tools registries are the system of record. A governance record holds the owner of Tools registry entries, risk tier, recertification date, support contact, reuse count, and catalog status, and links to the registry entry. The version of plugins, skills, and MCP servers comes from the package manifest in source control; the record links to the source repository. The Tools registry shows Name, Status, Type, and Publisher, not owner or version [S-255]; the Agent registry includes both [S-082]. Connectors, vendor-hosted servers, custom integration components, and reverse-direction consumers also get records under the [one integration inventory](../08-integration-workflows/integration-operations.md) rule.
 
 | Field | Source (registry or governance record) | Required for |
 |---|---|---|
@@ -155,7 +155,7 @@ Approvals follow [Approvals and exceptions](../04-governance-operating-model/app
 ## Deferred detail
 
 - Deferred: Governance record template and registry export automation (deepen in 04-governance-operating-model)
-- Deferred: Worked examples per persona and industry (deepen in 08-integration-workflows)
+- Worked examples per persona and industry: [Worked examples](../08-integration-workflows/worked-examples.md)
 
 ## Related sections
 

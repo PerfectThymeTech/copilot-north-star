@@ -148,7 +148,7 @@ flowchart LR
 
 ## Deferred detail
 
-- Deferred: Ticket categories and service desk tool integration (deepen in 08-integration-workflows)
+- Ticket categories and service desk tool integration: [ITSM integration](../08-integration-workflows/itsm-integration.md)
 - Deferred: Support volume and resolution KPI definitions (deepen in 09-measurement-kpis)
 - Deferred: Test sets built from recurring wrong answers (deepen in 11-continuous-evaluation)
 

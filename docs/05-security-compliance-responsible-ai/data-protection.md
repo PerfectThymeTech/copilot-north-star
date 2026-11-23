@@ -154,7 +154,7 @@ Label coverage and DLP matches feed SEC-L in [Measurement](../09-measurement-kpi
 ## Deferred detail
 
 - Deferred: tenant-specific label taxonomy and DLP policy catalog (deepen in 12-appendix)
-- Deferred: network and proxy blocking of unapproved AI apps (deepen in 08-integration-workflows)
+- Network and cloud-app blocking of unapproved AI apps: [Network runbook](../08-integration-workflows/network-runbook.md)
 
 ## Related sections
 

@@ -198,7 +198,7 @@ Verified 2026-11-19.
 
 ## Deferred detail
 
-- Deferred: Industry-specific template variants and worked examples (deepen in 08-integration-workflows)
+- Industry-specific template variants and worked examples: [Worked examples](../08-integration-workflows/worked-examples.md) (example level; full catalogs stay organization-specific)
 - Deferred: Automation of notice sending from the license review (deepen in 11-continuous-evaluation)
 
 ## Related sections

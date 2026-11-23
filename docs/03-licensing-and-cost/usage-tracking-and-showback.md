@@ -138,7 +138,7 @@ User-level consumption and activity are personal data; share them in aggregate b
 ## Known limitations and status
 
 - The Copilot Cost Management API is beta and not supported for production (verified 2026-11-16) [S-062].
-- The Copilot Retrieval API is in preview (verified 2026-11-16) [S-066].
+- Pay-as-you-go billing for the Copilot Retrieval API is in preview (verified 2026-11-16) [S-066].
 - Services billed in Copilot Credits are expanding, so dimensions and services change [S-062].
 
 ## Deferred detail

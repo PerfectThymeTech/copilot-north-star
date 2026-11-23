@@ -5,6 +5,7 @@ status: foundation
 audience: [program lead, finance partner, cost owner, platform owner, enterprise architect]
 last-reviewed: 2026-11-16
 diagram-style: reference
+length-justification: The Multi-Geo add-on subsection keeps the residency add-on's license facts next to the other purchase routes so the cost owner can price a multinational rollout from one page.
 ---
 
 # Purchasing and bundles
@@ -44,6 +45,10 @@ P3 is bought in the Microsoft 365 admin center or the Azure portal; credits are 
 ### Microsoft Agent 365 licensing
 
 Microsoft Agent 365 is a stand-alone subscription for eligible Microsoft 365 subscriptions and is included with Microsoft 365 E7 [S-081]. Registry inventory and basic governance come with Enterprise, Business, Education, and Frontline plans; policy templates, observability, and Microsoft Entra, Purview, Defender, and Intune integrations need E7 (G7 for government) or Agent 365 [S-081]. Status: available; some features not in GCC; FedRAMP High authorization pending (verified 2026-11-16) [S-081].
+
+### Microsoft 365 Multi-Geo add-on
+
+Multi-Geo is an add-on license for each user hosted in a satellite geography. Enterprise Agreement customers buy licenses for at least 5% of their eligible users; eligible base plans include Microsoft 365 E3, E5, and E7 and Office 365 E3 and E5; small business and education plans don't qualify. Customers who buy or use Multi-Geo are not in scope for the EU Data Boundary [S-318]. When to use it is decided in [Tenant and environments](../08-integration-workflows/tenant-and-environments.md) (verified 2026-11-20).
 
 ### Bundles in unit cost
 
@@ -153,3 +158,4 @@ E7 or Agent 365 unlocks advanced agent governance [S-081] ([Governance](../04-go
 - [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
 - [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
 - [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
+- [S-318] Microsoft 365 Multi-Geo: Overview and requirements: https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-multi-geo

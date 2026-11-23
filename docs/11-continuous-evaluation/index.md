@@ -121,7 +121,7 @@ Security review uses the controls in [Security, compliance, and responsible AI](
 ## Deferred detail
 
 - Deferred: evaluation record template and scoring scale (deepen in 11-continuous-evaluation)
-- Deferred: automation of Message center intake with a ticketing tool (deepen in 08-integration-workflows)
+- Automation of Message center intake with a ticketing tool: [ITSM integration](../08-integration-workflows/itsm-integration.md)
 - Communication templates for adopted features: [Communication templates](../07-adoption-change/communication-templates.md)
 
 ## Related sections

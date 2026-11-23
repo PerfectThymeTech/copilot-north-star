@@ -37,10 +37,10 @@ Cadence: **W** weekly (pilot), **M** monthly, **Q** quarterly. "Owner" = owner-s
 | QUA-O (Quality, outcome) | Task success rate; satisfaction | Sampled review; Dashboard sentiment [S-141] | M, Q | 50+ licenses needed; no Cowork task report |
 | SEC-L (Security and compliance, leading) | Wave sites remediated per closure criterion; label coverage; users under the Conditional Access default | Purview DSPM [S-106]; Conditional Access report-only results | W | No Cowork data classification [S-100] |
 | SEC-O (Security and compliance, outcome) | Policy matches, findings; AI incidents by severity contained within target | Purview audit, activity explorer [S-100, S-103]; incident records | M | Cowork only in activity explorer [S-100] |
-| REL-L (Reliability, leading) | Releases with regression evidence and rollback test | Release records (owner) | M | No Microsoft report |
-| REL-O (Reliability, outcome) | Failure rate, recovery time, incidents | Incident records | M | No Copilot-specific report verified |
+| REL-L (Reliability, leading) | Releases with regression evidence and rollback test; custom integration components with monitoring, a runbook, and a recovery test | Release records (owner); integration records | M | No Microsoft report |
+| REL-O (Reliability, outcome) | Failure rate, recovery time, incidents; custom integration component availability against the recorded service level; integration error rate | Incident records; gateway metrics and Application Insights [S-369] | M | No Copilot-specific report verified |
 | COS-L (Cost, leading) | Users under a spending policy; licensed users active (utilization); unassigned licenses; policies with alerts and a cost owner | Cost Management [S-065]; usage report [S-182] | M | Prepaid detail also in Power Platform admin center [S-065] |
-| COS-O (Cost, outcome) | Credits per completed task; budget variance; licenses reclaimed and reassigned | Cost Management [S-065]; Consumption Dashboard [S-184]; license records | M | Dashboard: Cowork only; not billing [S-184] |
+| COS-O (Cost, outcome) | Credits per completed task; budget variance; licenses reclaimed and reassigned; metered integration consumption per completed task | Cost Management [S-065]; Consumption Dashboard [S-184]; license records | M | Dashboard: Cowork only; not billing [S-184] |
 | REU-L (Reuse, leading) | Production extensions in the catalog; catalog coverage of published extensions; search-before-build checks recorded | Agent and Tools registries [S-024], [S-255]; governance record | M | User-managed extensions are outside the catalog |
 | REU-O (Reuse, outcome) | Reused components; reuse count per shared component; duplicates retired | Governance record; Agents usage report [S-256] | Q | Report in preview (verified 2026-11-19) |
 | GOV-L (Governance, leading) | Assets with owner and current review; ownerless agents resolved within 30 days; recertifications on time | Agent registry [S-082]; approval records | M | Agents only |
@@ -134,6 +134,7 @@ Security evidence comes from Purview ([Security, compliance, and responsible AI]
 - [S-103] Audit logs for Copilot and AI applications: https://learn.microsoft.com/en-us/purview/audit-copilot
 - [S-106] Prevent oversharing with data risk assessments from Microsoft Purview DSPM: https://learn.microsoft.com/en-us/purview/data-security-posture-management-oversharing
 - [S-065] Monitor Copilot Credit spending: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-copilot-credits-monitor-spending
+- [S-369] Monitor MCP server traffic in Azure API Management: https://learn.microsoft.com/en-us/azure/api-management/monitor-mcp-servers
 - [S-082] Agent Registry in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview
 - [S-024] Microsoft Agent 365 overview: https://learn.microsoft.com/en-us/microsoft-agent-365/overview
 - [S-255] Overview of the Tools page in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-tools-overview

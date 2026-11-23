@@ -5,6 +5,7 @@ status: foundation
 audience: [program lead, platform owner, business owner, cost owner, enterprise architect]
 last-reviewed: 2026-11-16
 diagram-style: reference
+length-justification: The persona-to-entitlement matrix and its planning rules stay together with the pointers to adoption scenarios, worked examples, and the license lifecycle so the program lead can plan entitlements per persona in one pass.
 ---
 
 # Entitlements and license planning
@@ -127,7 +128,8 @@ Premium grounding is scoped by user permissions [S-020], so fix oversharing firs
 ## Deferred detail
 
 - Cross-industry persona scenarios: [Personas and scenarios](../07-adoption-change/personas-and-scenarios.md)
-- Deferred: industry-specific persona catalogs (deepen in 08-integration-workflows)
+- Cross-industry worked examples: [Worked examples](../08-integration-workflows/worked-examples.md)
+- Deferred: Full industry persona catalogs (deepen in an organization-specific annex, outside the North Star)
 - Inactivity thresholds, reclamation, and reassignment: [License lifecycle](./license-lifecycle.md)
 
 ## Related sections

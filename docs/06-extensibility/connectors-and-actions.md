@@ -33,7 +33,7 @@ Status verified 2026-11-19. Learn conflict: the federated connectors overview sa
 
 ### North Star MCP server hosting
 
-North Star default, adjustable. Tier criteria and approvers: [risk tiers](../04-governance-operating-model/risk-tiers.md).
+North Star default, adjustable. Tier criteria and approvers: [risk tiers](../04-governance-operating-model/risk-tiers.md). Where and how organization-hosted servers run: [Hosting architecture](../08-integration-workflows/hosting-architecture.md).
 
 | Host | Allowed tiers | Condition |
 |---|---|---|
@@ -144,8 +144,9 @@ Pattern, hosting, and authentication choices are approval evidence ([Approvals a
 
 ## Deferred detail
 
-- Deferred: Azure hosting architecture for custom-engine agents and MCP servers (deepen in 08-integration-workflows)
-- Deferred: Worked connector examples per persona and industry (deepen in 08-integration-workflows)
+- Azure hosting architecture for custom-engine agents and MCP servers: [Hosting architecture](../08-integration-workflows/hosting-architecture.md)
+- Worked connector examples: [Reference designs](../08-integration-workflows/reference-designs.md) and [Worked examples](../08-integration-workflows/worked-examples.md)
+- Deferred: Vendor-specific connector configurations (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections
 

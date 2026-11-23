@@ -146,7 +146,7 @@ Responsibilities are in the "AI incident response" row of [decision rights and f
 ## Deferred detail
 
 - Deferred: tenant-specific incident runbooks and admin contact lists (deepen in 12-appendix)
-- Deferred: automated containment playbooks (deepen in 08-integration-workflows)
+- Automated containment playbooks: [ITSM integration](../08-integration-workflows/itsm-integration.md)
 
 ## Related sections
 

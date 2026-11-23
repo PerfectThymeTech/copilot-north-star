@@ -130,7 +130,7 @@ Verified 2026-11-19; commercial cloud is assumed.
 ## Deferred detail
 
 - Deferred: KPI definitions, baselines, and value reporting for adoption (deepen in 09-measurement-kpis)
-- Deferred: Industry-specific scenario libraries (deepen in 08-integration-workflows)
+- Industry-specific scenario libraries: [Worked examples](../08-integration-workflows/worked-examples.md) (example level; full catalogs stay organization-specific)
 
 ## Related sections
 

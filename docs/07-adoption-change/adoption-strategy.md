@@ -167,7 +167,7 @@ Verified 2026-11-19.
 ## Deferred detail
 
 - Deferred: Value reporting per wave against baseline (deepen in 09-measurement-kpis)
-- Deferred: Industry-specific wave sequencing examples (deepen in 08-integration-workflows)
+- Industry-specific wave sequencing examples: [Worked examples](../08-integration-workflows/worked-examples.md) (example level; full catalogs stay organization-specific)
 
 ## Related sections
 

@@ -137,9 +137,9 @@ Verified 2026-11-19.
 ## Deferred detail
 
 - Deferred: Certification evidence templates per tier (deepen in 04-governance-operating-model)
-- Deferred: Worked examples per persona and industry (deepen in 08-integration-workflows)
+- Worked examples per persona and industry: [Worked examples](../08-integration-workflows/worked-examples.md)
 - Deferred: Plugin and agent test packs and evaluation metrics (deepen in 11-continuous-evaluation)
-- Deferred: Azure hosting architecture for custom-engine agents and MCP servers (deepen in 08-integration-workflows)
+- Azure hosting architecture for custom-engine agents and MCP servers: [Hosting architecture](../08-integration-workflows/hosting-architecture.md)
 
 ## Related sections
 

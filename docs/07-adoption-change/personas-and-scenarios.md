@@ -130,7 +130,7 @@ Verified 2026-11-19.
 
 ## Deferred detail
 
-- Deferred: industry-specific persona catalogs and scenario libraries (deepen in 08-integration-workflows)
+- Industry-specific persona catalogs and scenario libraries: [Worked examples](../08-integration-workflows/worked-examples.md) (example level; full catalogs stay organization-specific)
 - Deferred: value baselines and targets per scenario (deepen in 09-measurement-kpis)
 
 ## Related sections
