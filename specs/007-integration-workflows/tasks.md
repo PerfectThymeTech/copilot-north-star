@@ -736,7 +736,7 @@
   - synced connector access permissions can't be changed after creation;
   - the Package Management API is beta and delegated only.
 - [X] T049 Run the reader tests in `specs/007-integration-workflows/quickstart.md` (SC-001 to SC-006, SC-009) and the cross-section checks (SC-010, SC-011), and record the results for the PR description
-- [ ] T050 Commit `docs/` and `specs/007-integration-workflows/` with Conventional Commit messages, push the branch, and open a pull request titled `docs(integration): add integration and workflows guidance`. Include the constitution compliance check, spot-check results, and reader test results, using `--body-file`.
+- [X] T050 Commit `docs/` and `specs/007-integration-workflows/` with Conventional Commit messages, push the branch, and open a pull request titled `docs(integration): add integration and workflows guidance`. Include the constitution compliance check, spot-check results, and reader test results, using `--body-file`.
 
 ---
 
