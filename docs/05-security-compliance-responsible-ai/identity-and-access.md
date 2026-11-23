@@ -5,6 +5,7 @@ status: foundation
 audience: [platform owner, security and compliance reviewer, enterprise architect, operations and support]
 last-reviewed: 2026-11-18
 diagram-style: reference
+length-justification: The access defaults, Cowork host app requirement, and role table stay together with the pointers to the section 08 network and identity runbooks so a reviewer can verify identity controls from one page.
 ---
 
 # Identity and access
@@ -22,7 +23,7 @@ Platform owners design access policies and role assignments; security and compli
 ### Conditional Access default for Copilot and Cowork
 
 - **North Star default, adjustable**: multifactor authentication plus a managed or compliant device (grant control "Device marked as compliant") for both Microsoft 365 Copilot and Copilot Cowork; no access from unmanaged devices [S-114].
-- **Target**: the Office 365 app group, which includes "Enterprise Copilot Platform" and "Copilot Data Platform"; the list is subject to change [S-113]. A Cowork-specific target is not documented by Microsoft (verified 2026-11-18); see [DR-061](../12-appendix/decision-log.md).
+- **Target**: the Office 365 app group, which includes "Enterprise Copilot Platform" and "Copilot Data Platform"; the list is subject to change [S-113]. Also permit the Cowork host app (verified 2026-11-20) [S-312]; see [DR-095](../12-appendix/decision-log.md).
 - **Rollout**: Conditional Access combines identity, device, and risk signals [S-108]. Start in report-only mode or with policy impact, then enforce [S-114].
 - **License**: multifactor authentication and Intune compliance are E3 capabilities; risk-based Conditional Access needs Microsoft Entra ID P2, included in E5 [S-107], [S-114]. E3 fallback: the same policy without risk conditions, plus manual review of risky sign-ins ([Purchasing and bundles](../03-licensing-and-cost/purchasing-and-bundles.md)).
 
@@ -117,14 +118,15 @@ These are identity-layer controls in the [Control baseline](./control-baseline.m
 
 ## Known limitations and status
 
-- A Cowork-specific Conditional Access target: not documented by Microsoft (verified 2026-11-18); Office 365 app group membership can change [S-113].
+- Cowork host app membership in the Office 365 app group: not documented by Microsoft (verified 2026-11-20) [S-312]; the group can change [S-113].
 - Agent risk in Conditional Access is preview (verified 2026-11-18) [S-244].
 - Commercial cloud is assumed.
 
 ## Deferred detail
 
-- Deferred: network, proxy, and identity configuration runbooks (deepen in 08-integration-workflows)
-- Deferred: tenant-specific Conditional Access policy set and named locations (deepen in 08-integration-workflows)
+- Network and proxy runbook: [Network runbook](../08-integration-workflows/network-runbook.md)
+- Reference Conditional Access policies and named locations: [Identity runbook](../08-integration-workflows/identity-runbook.md)
+- Deferred: Tenant-specific Conditional Access values and named location ranges (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections
 
@@ -151,6 +153,7 @@ These are identity-layer controls in the [Control baseline](./control-baseline.m
 - [S-108] Microsoft Entra Conditional Access: Zero Trust policy engine: https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview
 - [S-109] Configure how users consent to applications: https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent
 - [S-113] Office 365 App in Conditional Access reference: https://learn.microsoft.com/en-us/entra/identity/conditional-access/reference-office-365-application-contents
+- [S-312] Cowork network endpoints: https://learn.microsoft.com/en-us/copilot/cowork/cowork-network-endpoints
 - [S-114] Plan your Microsoft Entra Conditional Access deployment: https://learn.microsoft.com/en-us/entra/identity/conditional-access/plan-conditional-access
 - [S-115] Copilot Cowork local browser tasks: https://learn.microsoft.com/en-us/copilot/cowork/cowork-local-browser
 - [S-230] Data, privacy, and security for web search in Microsoft Copilot: https://learn.microsoft.com/en-us/microsoft-365/copilot/manage-public-web-access

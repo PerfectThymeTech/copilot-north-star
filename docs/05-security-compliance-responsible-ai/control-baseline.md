@@ -26,7 +26,7 @@ Licenses: Microsoft 365 E5 and Microsoft 365 Copilot, plus Microsoft Agent 365 f
 
 | Layer | Control | Enforcing capability | Owner | Min tier | Stage | License (E3 fallback) | Status |
 |---|---|---|---|---|---|---|---|
-| Identity and access | Multifactor authentication (MFA) plus compliant device for Copilot and Cowork | Conditional Access, Office 365 app group [S-113], [S-114] | platform owner | Low | Controlled pilot | E5 baseline | GA |
+| Identity and access | Multifactor authentication (MFA) plus compliant device for Copilot and Cowork | Conditional Access, Office 365 app group and the Cowork host app [S-113], [S-114], [S-312] | platform owner | Low | Controlled pilot | E5 baseline | GA |
 | Identity and access | User consent limited to verified publishers | User consent settings [S-109] | platform owner | Low | Foundation | E5 baseline | GA |
 | Devices and endpoints | Compliant devices | Intune compliance policies [S-107] | platform owner | Low | Controlled pilot | E5 baseline | GA |
 | Devices and endpoints | Browsing policies for Cowork browser tasks | Edge allow and block lists [S-115] | platform owner | Low | Controlled pilot | E5 baseline | GA |
@@ -127,7 +127,7 @@ Baseline status is Foundation stage evidence in the [roadmap](../10-roadmap-matu
 ## Known limitations and status
 
 - Preview (2026-11-18): DLP for prompts with sensitive information types (rolling out), and DLP external email blocking, which does not cover Cowork [S-101].
-- Not documented by Microsoft (verified 2026-11-18): Conditional Access targeting of Cowork as a separate resource [S-113]; the license plan for the current DSPM version.
+- Not documented by Microsoft: whether the Cowork host app belongs to the Office 365 app group (verified 2026-11-20) [S-113], [S-312]; the license plan for the current DSPM version (verified 2026-11-18).
 
 ## Deferred detail
 
@@ -160,6 +160,7 @@ Baseline status is Foundation stage evidence in the [roadmap](../10-roadmap-matu
 - [S-111] Configure usage rights for the Azure Rights Management service: https://learn.microsoft.com/en-us/purview/rights-management-usage-rights
 - [S-113] Office 365 App in Conditional Access reference: https://learn.microsoft.com/en-us/entra/identity/conditional-access/reference-office-365-application-contents
 - [S-114] Plan your Microsoft Entra Conditional Access deployment: https://learn.microsoft.com/en-us/entra/identity/conditional-access/plan-conditional-access
+- [S-312] Cowork network endpoints: https://learn.microsoft.com/en-us/copilot/cowork/cowork-network-endpoints
 - [S-115] Copilot Cowork local browser tasks: https://learn.microsoft.com/en-us/copilot/cowork/cowork-local-browser
 - [S-116] What is Microsoft Entra Agent ID?: https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id
 - [S-117] Microsoft Copilot prompt defense in depth: https://learn.microsoft.com/en-us/copilot/plan/copilot-prompt-defense-in-depth

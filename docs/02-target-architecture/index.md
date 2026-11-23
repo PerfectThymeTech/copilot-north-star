@@ -162,9 +162,9 @@ flowchart TB
 
 ## Deferred detail
 
-- Deferred: tenant, environment, and multi-geo topology (deepen in 08-integration-workflows)
+- Tenant, environment, and multi-geo topology: [Tenant and environments](../08-integration-workflows/tenant-and-environments.md)
 - Deferred: component-level reference designs and sizing (deepen in 02-target-architecture)
-- Deferred: network and endpoint requirements (deepen in 08-integration-workflows)
+- Network and endpoint requirements: [Network runbook](../08-integration-workflows/network-runbook.md)
 
 ## Related sections
 

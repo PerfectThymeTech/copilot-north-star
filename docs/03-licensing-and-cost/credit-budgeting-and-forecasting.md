@@ -22,7 +22,7 @@ Cost owners, finance partners, platform owners, and program leads use this page 
 ### Two billing paths
 
 - **Copilot Credits** (verified 2026-11-16): Cowork, advanced work in SharePoint and OneDrive, Work IQ API, Copilot Managed Runtime, Teams Phone Agent, and Code. Cowork, advanced work, and Code also require a Microsoft 365 Copilot license [S-062], [S-075]. The list is expanding [S-062]; Copilot Managed Runtime is in preview [S-077] and Code is in the Frontier program [S-062] (verified 2026-11-16).
-- **Copilot pay-as-you-go**: Copilot Chat agents, SharePoint agents, and the Copilot Retrieval API (preview, verified 2026-11-16). It is off by default; a billing policy links an Azure subscription to a set of users, with an optional budget and percentage email notifications [S-066]. Azure budget notifications do not stop consumption, and cost data arrives within 8 to 24 hours [S-076].
+- **Copilot pay-as-you-go**: Copilot Chat agents, SharePoint agents, and the Copilot Retrieval API, whose pay-as-you-go billing is in preview (verified 2026-11-16). It is off by default; a billing policy links an Azure subscription to a set of users, with an optional budget and percentage email notifications [S-066]. Azure budget notifications do not stop consumption, and cost data arrives within 8 to 24 hours [S-076].
 
 ### Funding approaches
 

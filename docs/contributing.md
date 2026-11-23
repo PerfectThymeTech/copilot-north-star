@@ -53,7 +53,18 @@ Each topic has exactly one home section. Other sections link to it instead of re
 | Support targets and feedback triage | [07 Support and feedback](./07-adoption-change/support-and-feedback.md) |
 | In-product feedback to Microsoft defaults | [05 Control baseline](./05-security-compliance-responsible-ai/control-baseline.md) |
 | Measuring adoption, reporting privacy, and re-enablement | [07 Measuring adoption](./07-adoption-change/measuring-adoption.md) |
-| Connectors and grounding patterns | [08 Integration and workflows](./08-integration-workflows/index.md) |
+| Integration architecture and North Star integration principles | [08 Integration and workflows](./08-integration-workflows/index.md) |
+| Choose an integration pattern | [08 Integration patterns](./08-integration-workflows/integration-patterns.md) |
+| Reference designs per system category | [08 Reference designs](./08-integration-workflows/reference-designs.md) |
+| Multi-Geo, data residency, and test environments | [08 Tenant and environments](./08-integration-workflows/tenant-and-environments.md) |
+| Multi-Geo add-on licensing | [03 Purchasing and bundles](./03-licensing-and-cost/purchasing-and-bundles.md) |
+| Proxy, endpoints, and blocking unapproved AI apps | [08 Network runbook](./08-integration-workflows/network-runbook.md) |
+| Tenant restrictions and Conditional Access reference | [08 Identity runbook](./08-integration-workflows/identity-runbook.md) |
+| Workflow design and approvals | [08 Workflow design](./08-integration-workflows/workflow-design.md) |
+| Hosting MCP servers and custom-engine agents | [08 Hosting architecture](./08-integration-workflows/hosting-architecture.md) |
+| Integration inventory and service levels | [08 Integration operations](./08-integration-workflows/integration-operations.md) |
+| Service desk, Message center, and containment | [08 ITSM integration](./08-integration-workflows/itsm-integration.md) |
+| Worked examples per persona and industry | [08 Worked examples](./08-integration-workflows/worked-examples.md) |
 | KPI definitions and data sources | [09 Measurement and KPIs](./09-measurement-kpis/index.md) |
 | Exit criteria for a maturity stage | [10 Roadmap and maturity](./10-roadmap-maturity/index.md) |
 | Evaluating a newly announced feature | [11 Continuous evaluation](./11-continuous-evaluation/index.md) |
@@ -89,11 +100,9 @@ Consolidated from each section's `Deferred detail` entries.
 | Section | Deferred topic | Where it would be added |
 |---|---|---|
 | 01 | Non-commercial cloud guidance | 12-appendix |
-| 02 | Tenant, environment, and multi-geo topology | 08-integration-workflows |
 | 02 | Component-level reference designs and sizing | 02-target-architecture |
-| 02 | Network and endpoint requirements | 08-integration-workflows |
 | 03 | Automated showback exports and unit economics workbook on the Copilot Cost Management API (beta) | 09-measurement-kpis |
-| 03 | Industry-specific persona catalogs | 08-integration-workflows |
+| 03 | Full industry persona catalogs | organization-specific annex (outside the North Star) |
 | 03 | Channel-specific commercial terms for Copilot licenses (discount programs stay out of scope) | 03-licensing-and-cost/purchasing-and-bundles.md |
 | 03 | Government and sovereign cloud purchasing | 03-licensing-and-cost |
 | 03 | Automation of the monthly inactivity check and licensing group changes | 11-continuous-evaluation |
@@ -105,34 +114,39 @@ Consolidated from each section's `Deferred detail` entries.
 | 04 | Organization-specific policy texts and attestation records | 04-governance-operating-model |
 | 04 | Council member onboarding, forum agendas and minutes, and governance evidence pack templates | 04-governance-operating-model |
 | 04 | Registry review and governance operations runbooks | 04-governance-operating-model |
-| 04 | Approval and exception workflow automation in the service desk | 08-integration-workflows |
 | 05 | Tenant-specific label taxonomy and DLP policy catalog | 12-appendix |
 | 05 | Framework-specific control mappings and evidence templates for regulated industries | 12-appendix |
-| 05 | Tenant-specific Conditional Access policy set, network and proxy blocking of unapproved AI apps, and automated containment playbooks | 08-integration-workflows |
+| 05 | Tenant-specific Conditional Access values and named location ranges | organization-specific annex (outside the North Star) |
 | 05 | Tenant-specific incident runbooks, site remediation runbook, and responsible AI assessment templates | 12-appendix |
 | 05 | Detection rules and hunting queries for AI incidents | 11-continuous-evaluation |
 | 05 | Plugin and agent test packs and evaluation metrics | 11-continuous-evaluation |
 | 06 | Certification evidence templates per tier | 04-governance-operating-model |
-| 06 | Worked examples per persona and industry | 08-integration-workflows |
 | 06 | Plugin and agent test packs and evaluation metrics, including red-team prompt sets | 11-continuous-evaluation |
-| 06 | Azure hosting architecture, model selection, and runtime operations for custom-engine agents and MCP servers | 08-integration-workflows |
+| 06 | Model selection and evaluation criteria for custom-engine agents | 11-continuous-evaluation |
+| 06 | Vendor-specific connector configurations | organization-specific annex (outside the North Star) |
+| 06 | Industry-specific maker scenario catalogs | organization-specific annex (outside the North Star) |
 | 06 | Governance record template and registry export automation | 04-governance-operating-model |
 | 07 | KPI definitions, baselines, and value reporting for adoption | 09-measurement-kpis |
-| 07 | Industry-specific scenario libraries, persona catalogs, wave sequencing, champion networks, module catalogs, and template variants | 08-integration-workflows |
 | 07 | Training completion targets and support volume and resolution KPIs | 09-measurement-kpis |
 | 07 | Champion coverage targets per maturity stage | 10-roadmap-maturity |
 | 07 | Country-specific works council and employee representative requirements | 05-security-compliance-responsible-ai |
-| 07 | Ticket categories and service desk tool integration | 08-integration-workflows |
 | 07 | Automation of license review notices and the monthly re-enablement record | 11-continuous-evaluation |
 | 07 | Test sets built from recurring wrong answers | 11-continuous-evaluation |
-| 08 | Per-system integration reference designs and connector selection catalog | 08-integration-workflows pattern pages |
-| 08 | Network, proxy, and identity configuration runbooks | 08-integration-workflows |
+| 08 | Integration KPI dashboards, integration usage and service-level dashboards, network readiness KPIs, and workflow value baselines | 09-measurement-kpis |
+| 08 | Integration rollout sequencing, including per industry | 10-roadmap-maturity |
+| 08 | Evaluation of preview patterns and new Copilot APIs | 11-continuous-evaluation |
+| 08 | Model selection and evaluation criteria for custom-engine agents | 11-continuous-evaluation |
+| 08 | Message center evaluation criteria and targets | 11-continuous-evaluation |
+| 08 | Vendor-specific connector, MCP, and ITSM configurations | organization-specific annex (outside the North Star) |
+| 08 | Tenant-specific Multi-Geo and residency configuration, Conditional Access values, and named location ranges | organization-specific annex (outside the North Star) |
+| 08 | Full industry scenario and persona catalogs | organization-specific annex (outside the North Star) |
+| 08 | Workflow designs for the organization's own processes and systems | organization-specific annex (outside the North Star) |
 | 09 | Numeric KPI thresholds and baselines per use case | A later measurement specification under 09-measurement-kpis |
 | 09 | Power BI and Insights Analyst report templates | 09-measurement-kpis |
 | 10 | Sample evidence pack templates per gate | 10-roadmap-maturity |
 | 10 | Numeric thresholds per KPI and use-case tier | 09-measurement-kpis |
 | 11 | Evaluation record template and scoring scale | 11-continuous-evaluation |
-| 11 | Automation of Message center intake with a ticketing tool | 08-integration-workflows |
+| 11 | Model selection and evaluation criteria for custom-engine agents | 11-continuous-evaluation |
 
 ## Commits and pull requests
 

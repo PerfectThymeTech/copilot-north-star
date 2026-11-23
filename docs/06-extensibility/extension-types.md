@@ -152,7 +152,8 @@ Verified 2026-11-19.
 
 ## Deferred detail
 
-- Deferred: Azure hosting architecture, model selection, and runtime operations for custom-engine agents and MCP servers (deepen in 08-integration-workflows)
+- Hosting and runtime operations for custom-engine agents and MCP servers: [Hosting architecture](../08-integration-workflows/hosting-architecture.md) and [Integration operations](../08-integration-workflows/integration-operations.md)
+- Deferred: Model selection and evaluation criteria for custom-engine agents (deepen in 11-continuous-evaluation)
 
 ## Related sections
 

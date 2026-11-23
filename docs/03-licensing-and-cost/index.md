@@ -117,7 +117,7 @@ Spending policy scope is an access control. Only Global and Billing administrato
 ## Known limitations and status
 
 - Licensing terminology mixes "add-on" and Basic/Premium wording (verified 2026-11-16) [S-061], [S-070].
-- Services under usage-based billing are expanding (list as of 2026-11-16) [S-062]; Copilot Managed Runtime and the Retrieval API are in preview [S-077], [S-066].
+- Services under usage-based billing are expanding (list as of 2026-11-16) [S-062]; Copilot Managed Runtime and Retrieval API billing are in preview [S-077], [S-066].
 - Cowork access after license removal while still in a policy: not documented by Microsoft (verified 2026-11-16).
 - Government and sovereign cloud availability of Cowork and Copilot Credit services is not verified; commercial cloud is assumed, and license options differ for US Government plans [S-061].
 

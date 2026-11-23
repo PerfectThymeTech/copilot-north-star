@@ -38,7 +38,7 @@ A higher layer constrains the lower ones; findings from layer 4 feed back to lay
 | Acceptable use | 1 | AI council | Purview Communication Compliance and Insider Risk Management [S-044], [S-100] | Yearly |
 | Data access and protection | 2 | security and compliance reviewer | Purview labels and DLP [S-044], SharePoint Advanced Management [S-092]; configuration in [section 05](../05-security-compliance-responsible-ai/index.md) | Quarterly |
 | Extensibility (agents, plugins, skills, connectors, MCP servers) | 2 | platform owner | Publisher and audience availability, MCP server approval [S-084]; agent availability [S-090] | Quarterly |
-| Autonomy and human approval (Cowork) | 1 | AI council | Cowork approval before email, posts, or shared-system changes; Cowork Browsing setting [S-006] | Quarterly |
+| Autonomy and human approval (Cowork) | 1 | AI council | Cowork approval before email, posts, or shared-system changes; Cowork Browsing setting [S-006]; consequential system-of-record changes follow [AI prepares, the system approves](../08-integration-workflows/workflow-design.md) | Quarterly |
 | Cost | 2 | cost owner | Spending policies [S-063]; see [spending policy patterns](../03-licensing-and-cost/spending-policy-patterns.md) | Monthly |
 | Ownership and recertification | 4 | platform owner | Agent registry, ownerless view [S-082]; management rules [S-087] | Quarterly |
 

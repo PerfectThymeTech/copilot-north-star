@@ -142,7 +142,8 @@ Verified 2026-11-19.
 
 ## Deferred detail
 
-- Deferred: Worked examples per persona and industry (deepen in 08-integration-workflows)
+- Worked examples per persona and industry: [Worked examples](../08-integration-workflows/worked-examples.md)
+- Deferred: Industry-specific maker scenario catalogs (deepen in an organization-specific annex, outside the North Star)
 - Maker training curriculum and community operating model: maker track in [Training curriculum](../07-adoption-change/training-curriculum.md); community in [Champions and community](../07-adoption-change/champions-and-community.md)
 
 ## Related sections

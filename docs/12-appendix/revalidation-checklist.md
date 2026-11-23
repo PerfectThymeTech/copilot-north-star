@@ -91,6 +91,34 @@ Pages to update: [Adoption and change management](../07-adoption-change/index.md
 - [ ] Champion ratio and time commitment still undocumented by Microsoft [S-152].
 - [ ] "Microsoft Copilot" naming on Learn adoption pages [S-147].
 
+## Integration items
+
+Pages to update: [Integration and workflows](../08-integration-workflows/index.md) and its subpages.
+
+- [ ] Work IQ API general availability and the MCP `retrieve` tool status [S-334], [S-336], [S-338].
+- [ ] Copilot Retrieval API pay-as-you-go billing, still preview [S-340], [S-341].
+- [ ] Federated connector status and processing location [S-164].
+- [ ] Synced connector quotas and Multi-Geo behavior [S-332], [S-318].
+- [ ] Cowork network endpoints and streaming timeouts [S-312].
+- [ ] Multi-Geo and EU Data Boundary scope [S-318], [S-314].
+- [ ] Tenant restrictions v2 data-plane protection, still preview [S-319].
+- [ ] Conditional Access for agents licensing [S-322].
+- [ ] Cowork host app as a Conditional Access target and its relation to the Office 365 app group; app-specific personal-account blocking for Copilot (public cloud only) [S-312], [S-319].
+- [ ] API Management MCP server support and the tiers that offer it [S-350].
+- [ ] App Service built-in MCP, Container Apps dynamic-sessions MCP, protected resource metadata, and Azure Functions self-hosted MCP servers built with the official MCP SDKs, all preview; Azure Functions MCP extension status [S-354], [S-353], [S-356], [S-401], [S-352].
+- [ ] Beta Microsoft Graph APIs: agent identity update, package block, and cost management [S-375], [S-378], [S-380].
+- [ ] Message center Planner connector, still preview [S-373].
+- [ ] Copilot Managed Runtime status: the register shows preview, the current Learn pages show no preview label [S-077].
+- [ ] Administrative-unit-scoped role assignments for service principals and managed identities, including the tenant-wide Directory Readers requirement; managed identity support for Power Automate cloud flows calling Microsoft Graph [S-384], [S-397], [S-398].
+- [ ] Multi-agent hand-offs: connected agents and Work IQ agent-to-agent status, Cowork hand-offs, and any hand-off audit record [S-346], [S-335].
+- [ ] Agent 365: per-tool MCP control and the Requests tab (both rolling out or preview), Activity metrics coverage of Cowork [S-084], [S-255], [S-382].
+- [ ] MCP-specific audit fields and DLP for plugin, MCP, or connector content [S-103], [S-101].
+- [ ] Agents SDK production guidance for messaging endpoint token validation [S-393].
+- [ ] Flex routing default and its exclusion for Multi-Geo tenants; Claude models entering the EU Data Boundary from December 2026 [S-316], [S-318], [S-238], [S-317].
+- [ ] Static egress list and Cowork PowerPlatformInfra ranges, changed with seven days' notice [S-333], [S-312].
+- [ ] Developer Program sandbox purchases (instant versus configurable sandboxes) against the section 06 release pipeline statement [S-326], [S-327], [S-270].
+- [ ] Global Secure Access and Edge for Business DLP licensing [S-387], [S-233].
+
 ## How to revalidate
 
 1. Open the [source register](./source-register.md) and re-check sources in the order above.

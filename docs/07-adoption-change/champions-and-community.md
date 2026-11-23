@@ -135,7 +135,7 @@ Verified 2026-11-19.
 
 ## Deferred detail
 
-- Deferred: Industry-specific champion network examples (deepen in 08-integration-workflows)
+- Industry-specific champion network examples: [Worked examples](../08-integration-workflows/worked-examples.md) (example level; full catalogs stay organization-specific)
 - Deferred: Champion coverage targets per maturity stage (deepen in 10-roadmap-maturity)
 
 ## Related sections

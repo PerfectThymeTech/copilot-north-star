@@ -141,7 +141,7 @@ Verified 2026-11-19.
 
 ## Deferred detail
 
-- Deferred: industry- and role-specific module catalogs (deepen in 08-integration-workflows)
+- Industry- and role-specific module catalogs: [Worked examples](../08-integration-workflows/worked-examples.md) (example level; full catalogs stay organization-specific)
 - Deferred: training completion targets and KPI baselines (deepen in 09-measurement-kpis)
 
 ## Related sections

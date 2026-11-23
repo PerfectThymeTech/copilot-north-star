@@ -147,7 +147,7 @@ Approval records and the exception register feed the governance KPIs in [Measure
 ## Deferred detail
 
 - Deferred: certification evidence templates per tier (deepen in 04-governance-operating-model)
-- Deferred: approval and exception workflow automation in the service desk (deepen in 08-integration-workflows)
+- Approval and exception workflow automation in the service desk: [ITSM integration](../08-integration-workflows/itsm-integration.md)
 
 ## Related sections
 
