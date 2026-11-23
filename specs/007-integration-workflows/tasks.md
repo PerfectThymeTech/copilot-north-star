@@ -791,3 +791,13 @@ Task: "Create docs/08-integration-workflows/integration-operations.md ..."
 
 - Never commit icon sets, customer data, tenant identifiers, or secrets
 - Commit after each phase with `type(scope): description`
+
+---
+
+## Phase 11: Convergence
+
+- [X] T051 Add a documented Microsoft Purview containment action to the containment playbook in `docs/08-integration-workflows/itsm-integration.md`. Verify it on Microsoft Learn first, for example a DLP policy for the Microsoft 365 Copilot and Cowork location or Adaptive Protection for elevated-risk users. Add it as a table row with product, status, automation level, and owner. Update the D-08-20 Steps and description if the diagram changes, link section 05 incident response, and register any new source per FR-017 and US5/AC3 (partial)
+- [X] T052 Add glossary entries to `docs/12-appendix/glossary.md` for the North Star terms used across section 08 without a definition: connection option, scoped test audience, containment identity, and workflow design template, each pointing to its home page, per FR-022 and the constitution's naming rule (partial)
+- [X] T053 Update the `length-justification` lines of `docs/09-measurement-kpis/index.md` and `docs/10-roadmap-maturity/index.md` to include the integration measures and the integration evidence clauses, per T042 (partial)
+- [X] T054 Add a Deferred entry for model selection and evaluation criteria for custom-engine agents (deepen in 11-continuous-evaluation) to `docs/11-continuous-evaluation/index.md`, per the plan's section 11 touch-point (partial)
+- [X] T055 Verify the Azure Functions self-hosted MCP server preview on Microsoft Learn. Register a source if needed. Then add the item to the "Integration items" list in `docs/12-appendix/revalidation-checklist.md`, per T044 (partial)
