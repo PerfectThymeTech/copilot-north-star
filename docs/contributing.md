@@ -146,6 +146,7 @@ Consolidated from each section's `Deferred detail` entries.
 | 10 | Sample evidence pack templates per gate | 10-roadmap-maturity |
 | 10 | Numeric thresholds per KPI and use-case tier | 09-measurement-kpis |
 | 11 | Evaluation record template and scoring scale | 11-continuous-evaluation |
+| 11 | Model selection and evaluation criteria for custom-engine agents | 11-continuous-evaluation |
 
 ## Commits and pull requests
 

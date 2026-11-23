@@ -105,7 +105,7 @@ Pages to update: [Integration and workflows](../08-integration-workflows/index.m
 - [ ] Conditional Access for agents licensing [S-322].
 - [ ] Cowork host app as a Conditional Access target and its relation to the Office 365 app group; app-specific personal-account blocking for Copilot (public cloud only) [S-312], [S-319].
 - [ ] API Management MCP server support and the tiers that offer it [S-350].
-- [ ] App Service built-in MCP, Container Apps dynamic-sessions MCP, and protected resource metadata, all preview; Azure Functions MCP extension status [S-354], [S-353], [S-356], [S-352].
+- [ ] App Service built-in MCP, Container Apps dynamic-sessions MCP, protected resource metadata, and Azure Functions self-hosted MCP servers built with the official MCP SDKs, all preview; Azure Functions MCP extension status [S-354], [S-353], [S-356], [S-401], [S-352].
 - [ ] Beta Microsoft Graph APIs: agent identity update, package block, and cost management [S-375], [S-378], [S-380].
 - [ ] Message center Planner connector, still preview [S-373].
 - [ ] Copilot Managed Runtime status: the register shows preview, the current Learn pages show no preview label [S-077].

@@ -56,9 +56,10 @@ Cowork access comes only from a spending policy that selects Cowork, scoped by s
 | 2 | Revoke sessions; remove from Cowork group | Microsoft Graph (GA) [S-376], [S-379] | Automatic / approved | Containment identity |
 | 3 | Disable agent identity | Entra admin center (GA) [S-374]; Graph (beta) [S-375] | Automatic / approved | Containment identity |
 | 4 | Block agent, plugin, or MCP server | Admin center (GA) [S-086], [S-084]; Package Management API (beta, delegated, Agent 365 license) [S-378] | Owner's sign-in / approved | Incident owner |
-| 5 | Uninstall or delete | Admin center (GA) [S-086] | Decision / decision | Platform owner |
+| 5 | Stop Copilot and Cowork processing of the affected labeled content | Purview DLP rule for the Copilot and Cowork location (no preview label) [S-101] | Manual / approved | Security and compliance reviewer |
+| 6 | Uninstall or delete | Admin center (GA) [S-086] | Decision / decision | Platform owner |
 
-An MCP server block disables all its tools [S-084]; a Cowork plugin block applies to new conversations [S-126]. Microsoft Defender real-time protection doesn't list Cowork [S-227], so Cowork containment relies on steps 2 and 4. If a beta call fails, the incident owner completes the step in the admin center (generally available), so containment never depends on a beta API alone.
+An MCP server block disables all its tools [S-084]; a Cowork plugin block applies to new conversations [S-126]. Microsoft Defender real-time protection doesn't list Cowork [S-227], so Cowork containment relies on steps 2 and 4. Step 5 changes a DLP policy in the Purview portal, per [Data protection](../05-security-compliance-responsible-ai/data-protection.md); excluded items can still appear in citations [S-101]. If a beta call fails, the incident owner completes the step in the admin center (generally available), so containment never depends on a beta API alone.
 
 ### ITSM automation identities
 
@@ -180,6 +181,7 @@ flowchart LR
 - [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
 - [S-084] Manage plugins, skills, and MCP servers in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
 - [S-086] Governance and Lifecycle actions for agents available in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-actions
+- [S-101] Microsoft Purview DLP for Microsoft 365 Copilot and Cowork: https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about
 - [S-126] Manage plugins for Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-manage-plugins
 - [S-222] Prepare for Microsoft 365 updates with Message center: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center
 - [S-227] Real-time protection for AI agents: https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-real-time-protection

@@ -4,7 +4,7 @@ section: 10-roadmap-maturity
 status: foundation
 audience: [program lead, AI council, enterprise architect, platform owner]
 last-reviewed: 2026-11-19
-length-justification: The stage table is the single home of gate criteria, and each stage needs its cost, governance, security, extensibility, and adoption evidence clauses side by side for one gate decision.
+length-justification: The stage table is the single home of gate criteria, and each stage needs its cost, governance, security, extensibility, adoption, and integration evidence clauses side by side for one gate decision.
 ---
 
 # Roadmap and maturity

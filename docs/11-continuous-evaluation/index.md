@@ -4,6 +4,7 @@ section: 11-continuous-evaluation
 status: foundation
 audience: [program lead, platform owner, security and compliance reviewer, AI council, enterprise architect]
 last-reviewed: 2026-11-13
+length-justification: The evaluation flow and the follow-up topics that sections 06 to 08 route here must stay on the one page that decides how new features are adopted.
 ---
 
 # Continuous feature evaluation
@@ -121,6 +122,7 @@ Security review uses the controls in [Security, compliance, and responsible AI](
 ## Deferred detail
 
 - Deferred: evaluation record template and scoring scale (deepen in 11-continuous-evaluation)
+- Deferred: model selection and evaluation criteria for custom-engine agents (deepen in 11-continuous-evaluation)
 - Automation of Message center intake with a ticketing tool: [ITSM integration](../08-integration-workflows/itsm-integration.md)
 - Communication templates for adopted features: [Communication templates](../07-adoption-change/communication-templates.md)
 

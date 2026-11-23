@@ -4,7 +4,7 @@ section: 09-measurement-kpis
 status: foundation
 audience: [program lead, platform owner, business owner, security and compliance reviewer]
 last-reviewed: 2026-11-19
-length-justification: The KPI catalog is the single home for the cost, governance, and security measures that sections 03, 04, and 05 define the reuse measures from section 06, and the adoption measures from section 07, so the extended definitions must stay together in one table.
+length-justification: The KPI catalog is the single home for the cost, governance, and security measures that sections 03, 04, and 05 define, the reuse measures from section 06, the adoption measures from section 07, and the integration measures from section 08, so the extended definitions must stay together in one table.
 ---
 
 # Measurement and KPIs

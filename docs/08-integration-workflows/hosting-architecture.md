@@ -121,7 +121,7 @@ Hosting designs are evidence for the section 04 [tier review](../04-governance-o
 ## Known limitations and status
 
 - API Management MCP pages carry no preview label but don't state general availability: not documented by Microsoft (verified 2026-11-20) [S-350].
-- Preview (verified 2026-11-20): App Service built-in MCP [S-354]; Container Apps dynamic sessions MCP [S-353]; protected resource metadata [S-356].
+- Preview (verified 2026-11-20): App Service built-in MCP [S-354]; Container Apps dynamic sessions MCP [S-353]; protected resource metadata [S-356]. Azure Functions hosting of servers built with the official MCP SDKs is also preview, on the Flex Consumption plan only (verified 2026-11-23) [S-401].
 - Learn conflict (verified 2026-11-20): API keys aren't supported for declarative-agent MCP plugins [S-138] and are listed but not yet available in Cowork [S-125].
 - Government and sovereign clouds are not assessed.
 
@@ -183,3 +183,4 @@ Hosting designs are evidence for the section 04 [tier review](../04-governance-o
 - [S-369] Monitor MCP server traffic in Azure API Management: https://learn.microsoft.com/en-us/azure/api-management/monitor-mcp-servers
 - [S-370] Use tags to organize your Azure resources: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources
 - [S-393] Prepare an agent for production: https://learn.microsoft.com/en-us/microsoft-365/agents-sdk/production-ready-agent/production-ready-agent
+- [S-401] Self-hosted remote MCP server on Azure Functions (public preview): https://learn.microsoft.com/en-us/azure/azure-functions/self-hosted-mcp-servers
