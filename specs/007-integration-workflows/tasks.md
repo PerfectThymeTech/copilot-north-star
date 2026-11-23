@@ -187,7 +187,7 @@
 
 **Independent Test**: For five sample workflows, a reader names pattern, identity model, extension type, and risk tier link for each (spec US1, SC-001).
 
-- [ ] T007 [P] [US1] Create `docs/08-integration-workflows/integration-patterns.md` (audience: enterprise architect, platform owner, maker/developer). It covers:
+- [X] T007 [P] [US1] Create `docs/08-integration-workflows/integration-patterns.md` (audience: enterprise architect, platform owner, maker/developer). It covers:
   - the pattern catalog table "Pattern | Use when | Data location | Identity | Hosts (status) | Cost (03) | Extension type (06) | Trade-off" with ten rows (FR-007):
     - in-app;
     - grounding through Microsoft Graph and Work IQ [S-043];
@@ -210,7 +210,7 @@
   - "not documented" items: synced connector connection and item quotas; federated connector processing location (verified 2026-11-20) [S-332], [S-164];
   - generic diagram `D-08-03` (decision flow: need → stays in Microsoft 365? → read only? → data may be indexed? → user identity? → pattern, with the preference order);
   - deferred: "Evaluation of preview patterns and new Copilot APIs (deepen in 11-continuous-evaluation)".
-- [ ] T008 [US1] Create `docs/08-integration-workflows/diagrams/integration-patterns.drawio.svg` and embed it in `integration-patterns.md` as `D-08-04` with Steps, Legend, Caption, Description, and Sources (depends on T007):
+- [X] T008 [US1] Create `docs/08-integration-workflows/diagrams/integration-patterns.drawio.svg` and embed it in `integration-patterns.md` as `D-08-04` with Steps, Legend, Caption, Description, and Sources (depends on T007):
   - **Boundaries**:
     - Microsoft 365 service boundary: Microsoft 365 Copilot and Copilot Cowork as labeled shapes, Microsoft Graph index and Work IQ as labeled shapes, Microsoft Entra ID icon;
     - organization's Azure subscription: API Management and Container Apps icons for a custom integration component;
@@ -224,7 +224,7 @@
     4. Copilot calls a custom integration component through the central API gateway.
     5. Agent action writes with confirmation.
     6. An organization app calls the Work IQ API or Retrieval API with delegated identity.
-- [ ] T009 [P] [US1] Create `docs/08-integration-workflows/reference-designs.md` (audience: enterprise architect, platform owner, business owner). It covers:
+- [X] T009 [P] [US1] Create `docs/08-integration-workflows/reference-designs.md` (audience: enterprise architect, platform owner, business owner). It covers:
   - the reference design table "System category | Pattern | Connection option | Identity | Controls (05) | Tier (04) | Owner", one row each for: customer relationship management, enterprise resource planning, IT service management, document and records management, human resources, communications, data and analytics platforms (FR-008). Vendor-neutral, applying the preference order from `integration-patterns.md`. Each row states whether a vendor-hosted MCP server is connected directly or a custom integration component is used; writes to systems of record follow "AI prepares, the system approves" (link `workflow-design.md`);
   - Microsoft-built versus partner connectors and their support models [S-329];
   - on-premises systems: the Microsoft Graph connector agent for synced connectors (Windows host, outbound 443, up to three connections per agent, no proxy authentication) [S-328], and live access through a custom integration component (link `hosting-architecture.md`);
@@ -233,7 +233,7 @@
   - a note that this resolves the per-system reference designs and connector selection catalog at category level; vendor-specific configurations stay organization-specific;
   - generic diagram `D-08-05` (system categories mapped to connection options);
   - deferred: "Vendor-specific connector and MCP configurations (deepen in an organization-specific annex, outside the North Star)" and "Integration usage dashboards (deepen in 09-measurement-kpis)".
-- [ ] T010 [US1] Create `docs/08-integration-workflows/diagrams/reference-designs.drawio.svg` and embed it in `reference-designs.md` as `D-08-06` (depends on T009):
+- [X] T010 [US1] Create `docs/08-integration-workflows/diagrams/reference-designs.drawio.svg` and embed it in `reference-designs.md` as `D-08-06` (depends on T009):
   - **Boundaries**:
     - Microsoft 365 service boundary: Copilot and Cowork shapes, Microsoft Graph index;
     - organization's Azure subscription: API Management, Container Apps, Key Vault icons;
@@ -245,11 +245,11 @@
     3. Copilot reaches the on-premises ERP through a custom integration component behind the central API gateway over VPN.
     4. The connector agent indexes an on-premises file share.
     5. A write to the ERP is created as a draft for approval in the ERP.
-- [ ] T011 [US1] Register and resolve in `docs/06-extensibility/connectors-and-actions.md`, `docs/12-appendix/diagram-index.md`, and `docs/12-appendix/source-register.md` (depends on T007–T010):
+- [X] T011 [US1] Register and resolve in `docs/06-extensibility/connectors-and-actions.md`, `docs/12-appendix/diagram-index.md`, and `docs/12-appendix/source-register.md` (depends on T007–T010):
   - in `docs/06-extensibility/connectors-and-actions.md`, replace "Deferred: Worked connector examples per persona and industry (deepen in 08-integration-workflows)" with a pointer to `../08-integration-workflows/reference-designs.md` and `../08-integration-workflows/worked-examples.md`, keeping at least one Deferred entry (the Azure hosting entry is resolved in T029);
   - add `D-08-03` to `D-08-06` to `docs/12-appendix/diagram-index.md`;
   - add the new source ids cited by the US1 pages (for example S-328, S-329, S-330, S-331, S-332, S-335, S-336, S-337, S-339, S-341, S-343, S-344, S-347) with `sources_007.py add`, and `Used in` 08 for reused sources (for example S-006, S-043, S-125, S-137, S-220, S-257, S-263).
-- [ ] T012 [US1] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US1 files (keeping broken links to sibling section 08 pages, per the Links rule), and run SC-001 from `specs/007-integration-workflows/quickstart.md`
+- [X] T012 [US1] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US1 files (keeping broken links to sibling section 08 pages, per the Links rule), and run SC-001 from `specs/007-integration-workflows/quickstart.md`
 
 **Checkpoint**: US1 complete and independently reviewable (MVP)
 
@@ -261,7 +261,7 @@
 
 **Independent Test**: For a new office in another country, a reader completes the readiness checklists on the tenant and environments, network runbook, and identity runbook pages, in the order listed on the overview, with owner and single home per item (spec US2, SC-002).
 
-- [ ] T013 [P] [US2] Create `docs/08-integration-workflows/tenant-and-environments.md` (audience: platform owner, enterprise architect, security and compliance reviewer). It covers:
+- [X] T013 [P] [US2] Create `docs/08-integration-workflows/tenant-and-environments.md` (audience: platform owner, enterprise architect, security and compliance reviewer). It covers:
   - the environment topology table "Environment | Purpose | Data | Audience | When used": development (personal deployment), test (scoped test audience in production with nonproduction data; the default), production, dedicated test tenant (only when justified). It links the section 06 release pipeline (`../06-extensibility/release-pipeline.md`) and states the sandbox facts: Developer Program sandboxes since July 2026 allow add-on purchases [S-326]; Copilot licenses are a paid purchase; a Cowork trial in a sandbox is not documented [S-327];
   - the test environment default and the Multi-Geo default with EU Data Boundary precedence, verbatim from the authoring rules (North Star default, adjustable, home here). Multi-Geo licensing: add-on per satellite user, at least 5% of eligible users on an Enterprise Agreement, no small business or education plans [S-318]; cost link to the Multi-Geo add-on subsection of `../03-licensing-and-cost/purchasing-and-bundles.md` (added in T019);
   - the residency behavior table "Service or data | Where stored (Multi-Geo behavior) | Status (date) | Source":
@@ -276,7 +276,7 @@
   - the edge cases as bullets: an organization relying on the EU Data Boundary expands to several countries; a change can't be scoped to a test audience; users and data in different geographies;
   - generic diagram `D-08-07` (production tenant with test audience and optional test tenant; primary and satellite geographies);
   - deferred: "Tenant-specific Multi-Geo and residency configuration (deepen in an organization-specific annex, outside the North Star)".
-- [ ] T014 [US2] Create `docs/08-integration-workflows/diagrams/tenant-and-environments.drawio.svg` and embed it as `D-08-08` (depends on T013):
+- [X] T014 [US2] Create `docs/08-integration-workflows/diagrams/tenant-and-environments.drawio.svg` and embed it as `D-08-08` (depends on T013):
   - **Boundaries**:
     - production tenant: primary geography and a satellite geography, each with People glyphs, Copilot and Cowork shapes, and OneDrive and SharePoint as Document glyphs;
     - the scoped test audience inside production;
@@ -289,7 +289,7 @@
     4. User data stored by Preferred Data Location.
     5. Custom integration components deployed in the same geography.
     6. EU Data Boundary check before Multi-Geo.
-- [ ] T015 [P] [US2] Create `docs/08-integration-workflows/network-runbook.md` (audience: platform owner, operations and support, security and compliance reviewer). It covers:
+- [X] T015 [P] [US2] Create `docs/08-integration-workflows/network-runbook.md` (audience: platform owner, operations and support, security and compliance reviewer). It covers:
   - the network runbook table "Traffic or endpoint | Treatment | Verification | Owner | Source (status)":
     - Microsoft 365 required endpoints by category from the web service [S-313], [S-309];
     - the whole `*.cloud.microsoft` domain and full WebSocket Secure connectivity to `*.office.com`, `*.cloud.microsoft`, and `copilot.cloud.microsoft` [S-160];
@@ -310,7 +310,7 @@
   - the inconsistency note: Optimize, Allow, and Default names (verified 2026-11-20);
   - generic diagram `D-08-09` (traffic classes: Microsoft 365 direct with bypass; general internet inspected; unapproved AI blocked);
   - deferred: "Network readiness KPIs (deepen in 09-measurement-kpis)".
-- [ ] T016 [US2] Create `docs/08-integration-workflows/diagrams/network-runbook.drawio.svg` and embed it as `D-08-10` (depends on T015):
+- [X] T016 [US2] Create `docs/08-integration-workflows/diagrams/network-runbook.drawio.svg` and embed it as `D-08-10` (depends on T015):
   - **Boundaries**:
     - user device: Laptop glyph with Edge as a labeled shape;
     - corporate network: proxy and firewall as labeled shapes;
@@ -324,7 +324,7 @@
     3. Endpoint lists refreshed from the web service.
     4. An unapproved AI app is blocked by Network Protection or the Global Secure Access AI category.
     5. Microsoft's static egress reaches the organization's API gateway.
-- [ ] T017 [P] [US2] Create `docs/08-integration-workflows/identity-runbook.md` (audience: security and compliance reviewer, platform owner). It covers:
+- [X] T017 [P] [US2] Create `docs/08-integration-workflows/identity-runbook.md` (audience: security and compliance reviewer, platform owner). It covers:
   - tenant restrictions for personal and foreign-tenant accounts (the organization's choice; no default):
     - universal tenant restrictions v2 through Global Secure Access (no decryption, all devices and platforms);
     - proxy header injection, which decrypts only the documented sign-in domains (Microsoft's documented exception to the TLS bypass);
@@ -347,7 +347,7 @@
   - "not documented" item: whether the Cowork host app is part of the Office 365 app group (verified 2026-11-20);
   - generic diagram `D-08-11` (sign-in checks: tenant restrictions → Conditional Access → named location → grant);
   - deferred: "Tenant-specific Conditional Access values and named location ranges (deepen in an organization-specific annex, outside the North Star)".
-- [ ] T018 [US2] Create `docs/08-integration-workflows/diagrams/identity-runbook.drawio.svg` and embed it as `D-08-12` (depends on T017):
+- [X] T018 [US2] Create `docs/08-integration-workflows/diagrams/identity-runbook.drawio.svg` and embed it as `D-08-12` (depends on T017):
   - **Boundaries**:
     - users and agents: Person glyph, Bot glyph;
     - Microsoft Entra ID: Conditional Access, tenant restrictions v2, Agent ID as Entra icons or labeled shapes;
@@ -360,14 +360,14 @@
     3. The Cowork host app is allowed.
     4. An agent identity is blocked unless approved.
     5. A custom integration component uses a managed identity and on-behalf-of.
-- [ ] T019 [US2] Register and resolve in `docs/03-licensing-and-cost/purchasing-and-bundles.md`, `docs/02-target-architecture/index.md`, `docs/05-security-compliance-responsible-ai/data-protection.md`, `docs/05-security-compliance-responsible-ai/identity-and-access.md`, and `docs/12-appendix/` (depends on T013–T018):
+- [X] T019 [US2] Register and resolve in `docs/03-licensing-and-cost/purchasing-and-bundles.md`, `docs/02-target-architecture/index.md`, `docs/05-security-compliance-responsible-ai/data-protection.md`, `docs/05-security-compliance-responsible-ai/identity-and-access.md`, and `docs/12-appendix/` (depends on T013–T018):
   - in `docs/02-target-architecture/index.md`, replace the two deferred entries "tenant, environment, and multi-geo topology" and "network and endpoint requirements" with pointers to `../08-integration-workflows/tenant-and-environments.md` and `../08-integration-workflows/network-runbook.md`, keeping its remaining Deferred entry;
   - in `docs/03-licensing-and-cost/purchasing-and-bundles.md`, after the "Microsoft Agent 365 licensing" subsection, add a short subsection "Microsoft 365 Multi-Geo add-on" (analysis decision 2026-11-20; FR-001). Content: add-on license per user hosted in a satellite geography; Enterprise Agreement customers buy at least 5% of eligible users; eligible base plans (for example Microsoft 365 E3, E5, E7; Office 365 E3, E5); small business and education plans don't qualify; Multi-Geo customers are not in scope for the EU Data Boundary [S-318]; a link to `../08-integration-workflows/tenant-and-environments.md` for the North Star default and the EU Data Boundary precedence. Keep the page's length rule (add or update `length-justification` if it now exceeds 900 words), and link this subsection from `tenant-and-environments.md`;
   - in `docs/05-security-compliance-responsible-ai/data-protection.md`, replace "network and proxy blocking of unapproved AI apps" with a pointer to `../08-integration-workflows/network-runbook.md`;
   - in `docs/05-security-compliance-responsible-ai/identity-and-access.md`, replace both entries ("network, proxy, and identity configuration runbooks", "tenant-specific Conditional Access policy set and named locations") with pointers to `network-runbook.md` and `identity-runbook.md`, and add "Deferred: Tenant-specific Conditional Access values and named location ranges (deepen in an organization-specific annex, outside the North Star)";
   - add `D-08-07` to `D-08-12` to the diagram index;
   - add the new source ids cited by the US2 pages (for example S-308 to S-317, S-319 to S-327, S-333, S-357, S-359, S-374), and `Used in` 08 for reused sources (for example S-040, S-105, S-113, S-115, S-116, S-120, S-160, S-232, S-233, S-238, S-244, S-275).
-- [ ] T020 [US2] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US2 files (keeping broken links to sibling section 08 pages), and run SC-002 from `quickstart.md`
+- [X] T020 [US2] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US2 files (keeping broken links to sibling section 08 pages), and run SC-002 from `quickstart.md`
 
 **Checkpoint**: US1 and US2 complete (both P1 stories)
 
@@ -379,7 +379,7 @@
 
 **Independent Test**: For one business process, a reader produces a workflow design from the template (spec US3, SC-003).
 
-- [ ] T021 [US3] Create `docs/08-integration-workflows/workflow-design.md` (audience: business owner, enterprise architect, maker/developer). It covers:
+- [X] T021 [US3] Create `docs/08-integration-workflows/workflow-design.md` (audience: business owner, enterprise architect, maker/developer). It covers:
   - the method in short steps:
     1. map the process;
     2. assign the AI role per step (assist, act with approval, or none);
@@ -406,7 +406,7 @@
   - links to risk tiers (`../04-governance-operating-model/risk-tiers.md`), the lifecycle, and section 09 for value KPIs;
   - generic diagram `D-08-13` (swimlanes: user, Copilot or Cowork, system of record, approver; a draft created, then approved in the system);
   - deferred: "Workflow value baselines and KPIs (deepen in 09-measurement-kpis)".
-- [ ] T022 [US3] Create `docs/08-integration-workflows/diagrams/workflow-design.drawio.svg` and embed it as `D-08-14` (depends on T021):
+- [X] T022 [US3] Create `docs/08-integration-workflows/diagrams/workflow-design.drawio.svg` and embed it as `D-08-14` (depends on T021):
   - **Boundaries**:
     - user: Person glyph;
     - Microsoft 365 service boundary: Cowork shape, approval dialog as a labeled shape;
@@ -420,11 +420,11 @@
     4. Cowork creates a draft record through the custom integration component.
     5. The approver approves in the system of record.
     6. Audit records are written to Purview and the system history.
-- [ ] T023 [US3] Register and resolve in `docs/04-governance-operating-model/policy-framework.md` and `docs/12-appendix/` (depends on T021, T022):
+- [X] T023 [US3] Register and resolve in `docs/04-governance-operating-model/policy-framework.md` and `docs/12-appendix/` (depends on T021, T022):
   - in `docs/04-governance-operating-model/policy-framework.md`, add to the "Autonomy and human approval (Cowork)" row a short pointer link to the "AI prepares, the system approves" rule on `../08-integration-workflows/workflow-design.md`, without restating it (FR-001);
   - add `D-08-13` and `D-08-14` to the diagram index;
   - add any new source ids cited (none expected beyond earlier stories), and `Used in` 08 for reused sources (for example S-007, S-021, S-100, S-103, S-115, S-119, S-284, S-317).
-- [ ] T024 [US3] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US3 files, and run SC-003 from `quickstart.md`
+- [X] T024 [US3] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US3 files, and run SC-003 from `quickstart.md`
 
 **Checkpoint**: US3 complete
 
@@ -436,7 +436,7 @@
 
 **Independent Test**: For an MCP server that exposes an internal API, a reader produces a hosting design and labels Microsoft requirements and organization's choices (spec US4, SC-004).
 
-- [ ] T025 [P] [US4] Create `docs/08-integration-workflows/hosting-architecture.md` (audience: maker/developer, platform owner, enterprise architect). It covers:
+- [X] T025 [P] [US4] Create `docs/08-integration-workflows/hosting-architecture.md` (audience: maker/developer, platform owner, enterprise architect). It covers:
   - Microsoft requirements versus the organization's choices: Microsoft requires a public HTTPS endpoint, TLS 1.2+, and a supported transport (Cowork: Streamable HTTP, under 30 seconds per tool call) [S-137], [S-125]; the rest is the organization's choice;
   - the hosting model, vendor-hosted direct connection, on-premises access, hosting region, and logging defaults, verbatim from the authoring rules (North Star default, adjustable, home here);
   - the hosting design table "Area | North Star default or option | Microsoft requirement or organization's choice | Source" covering:
@@ -455,7 +455,7 @@
   - "not documented" items: general availability wording for API Management MCP (no preview label; verified 2026-11-20);
   - generic diagram `D-08-15` (layers: client hosts → central API gateway → compute → secrets and identity → back ends, on-premises over private connectivity);
   - deferred: "Model selection and evaluation criteria for custom-engine agents (deepen in 11-continuous-evaluation)".
-- [ ] T026 [US4] Create `docs/08-integration-workflows/diagrams/hosting-architecture.drawio.svg` and embed it as `D-08-16` (depends on T025):
+- [X] T026 [US4] Create `docs/08-integration-workflows/diagrams/hosting-architecture.drawio.svg` and embed it as `D-08-16` (depends on T025):
   - **Boundaries**:
     - Microsoft 365 service boundary: Copilot and Cowork shapes; Microsoft Entra ID icon;
     - the organization's Azure subscription, region A: API Management, Container Apps Environments, Function Apps, Key Vaults, Managed Identities, Private Endpoints, Application Insights, Log Analytics Workspaces icons;
@@ -471,7 +471,7 @@
     5. Metadata is logged to Application Insights.
     6. Failover to the second region.
     7. A vendor-hosted MCP server is called directly.
-- [ ] T027 [P] [US4] Create `docs/08-integration-workflows/integration-operations.md` (audience: platform owner, operations and support, business owner). It covers:
+- [X] T027 [P] [US4] Create `docs/08-integration-workflows/integration-operations.md` (audience: platform owner, operations and support, business owner). It covers:
   - the one-inventory rule (North Star default, adjustable, home here; section 08 is the single home and the section 06 catalog page links here). Table "Field | Content | Source (registry or governance record)" for the integration record, whose type is Microsoft-built connector, vendor-hosted MCP server or vendor connector, custom integration component (including automation workflows), or reverse-direction consumer. Fields: type, owner, risk tier, business-critical classification, service level, hosting model, recertification date, Agent 365 registry link, vendor review (date and outcome; vendor-hosted MCP servers, vendor connectors, non-Microsoft reverse-direction consumers), consented API permissions (reverse-direction consumers, granted only after the record exists, and app-only automation identities), and billing link (section 03). It reuses the section 04 lifecycle stages (Requested, Approved, Published, Monitored, Recertified, Retired or blocked) and tier cadences (link `../04-governance-operating-model/agent-and-extension-lifecycle.md`) and the section 06 governance record (link `../06-extensibility/publishing-and-catalog.md`);
   - the service levels and resilience table "Tier | Availability | Recovery | Monitoring | Resilience" and the business-critical classification, verbatim from the authoring rules (North Star default, adjustable, home here); no response-time target;
   - the operating signals table "Signal | Source (status) | Owner | Threshold or trigger | Action": gateway availability and error rate; HTTP 429 rates; registry status; audit events; credit consumption (link section 03); unexpected growth in metered integration consumption (Copilot Credits, pay-as-you-go, metered APIs) routed to the cost owner; change and recertification triggers (link `../06-extensibility/testing-and-operations.md`);
@@ -492,7 +492,7 @@
     Configuration stays in sections 04 to 06 (links);
   - generic diagram `D-08-17` (operate loop: record → monitor → alert owner → recover → recertify or retire);
   - deferred: "Integration service-level dashboards (deepen in 09-measurement-kpis)".
-- [ ] T028 [US4] Create `docs/08-integration-workflows/diagrams/integration-operations.drawio.svg` and embed it as `D-08-18` (depends on T027):
+- [X] T028 [US4] Create `docs/08-integration-workflows/diagrams/integration-operations.drawio.svg` and embed it as `D-08-18` (depends on T027):
   - **Boundaries**:
     - Microsoft 365 admin center: the Agent 365 icon for the agent and tools registries, with the integration record as a Clipboard Task List glyph;
     - Microsoft Purview: labeled shape for audit and DLP;
@@ -506,14 +506,14 @@
     4. Purview audit evidence.
     5. Recertification by tier cadence.
     6. Block or retire through the registry.
-- [ ] T029 [US4] Register and resolve in `docs/06-extensibility/` (four pages) and `docs/12-appendix/` (depends on T025–T028):
+- [X] T029 [US4] Register and resolve in `docs/06-extensibility/` (four pages) and `docs/12-appendix/` (depends on T025–T028):
   - in `docs/06-extensibility/connectors-and-actions.md`, replace "Azure hosting architecture for custom-engine agents and MCP servers" with a pointer to `../08-integration-workflows/hosting-architecture.md`, and add "Deferred: Vendor-specific connector configurations (deepen in an organization-specific annex, outside the North Star)" if no Deferred entry remains;
   - in `docs/06-extensibility/extension-types.md`, replace "Azure hosting architecture, model selection, and runtime operations for custom-engine agents and MCP servers" with a pointer to `hosting-architecture.md` and `integration-operations.md` (hosting and runtime operations), plus "Deferred: Model selection and evaluation criteria for custom-engine agents (deepen in 11-continuous-evaluation)";
   - in `docs/06-extensibility/index.md`, replace "Azure hosting architecture for custom-engine agents and MCP servers" with a pointer to `hosting-architecture.md`;
   - in `docs/06-extensibility/publishing-and-catalog.md`, after the "North Star default, adjustable: for extensions published to the organization…" paragraph, add one sentence linking the integration inventory rule on `../08-integration-workflows/integration-operations.md` (connectors and custom integration components also get integration records), without restating it (FR-001, DR-089);
   - add `D-08-15` to `D-08-18` to the diagram index;
   - add the new source ids cited (for example S-345, S-348 to S-370, S-381, S-382) and `Used in` 08 for reused sources (for example S-024, S-081, S-084, S-101, S-112, S-138, S-255).
-- [ ] T030 [US4] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US4 files, and run SC-004 from `quickstart.md`
+- [X] T030 [US4] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US4 files, and run SC-004 from `quickstart.md`
 
 **Checkpoint**: US4 complete
 
@@ -525,7 +525,7 @@
 
 **Independent Test**: For three operational events, a reader names the ITSM flow, owner, and destination (spec US5, SC-005).
 
-- [ ] T031 [US5] Create `docs/08-integration-workflows/itsm-integration.md` (audience: operations and support, platform owner, program lead, cost owner). It covers:
+- [X] T031 [US5] Create `docs/08-integration-workflows/itsm-integration.md` (audience: operations and support, platform owner, program lead, cost owner). It covers:
   - the ITSM flows table "Event | Category | Routing | Owner | Destination section | Automation level":
     - user issues by category, consistent with the section 07 support tiers (link `../07-adoption-change/support-and-feedback.md`);
     - approval and exception requests following section 04 decision rights (link `../04-governance-operating-model/approvals-and-exceptions.md`);
@@ -562,7 +562,7 @@
   - "not documented" items: an admin notification for new credit requests; a connector that reads Message center content (verified 2026-11-20);
   - generic diagram `D-08-19` (events → ITSM tool → routing → destination sections);
   - deferred: "Message center evaluation criteria and targets (deepen in 11-continuous-evaluation)" and "Vendor-specific ITSM configurations (deepen in an organization-specific annex, outside the North Star)".
-- [ ] T032 [US5] Create `docs/08-integration-workflows/diagrams/itsm-integration.drawio.svg` and embed it as `D-08-20` (depends on T031):
+- [X] T032 [US5] Create `docs/08-integration-workflows/diagrams/itsm-integration.drawio.svg` and embed it as `D-08-20` (depends on T031):
   - **Boundaries**:
     - Microsoft 365: Message center, admin center Cost Management, Copilot and Cowork as labeled shapes; Agent 365 icon;
     - Microsoft Graph: labeled shape;
@@ -579,7 +579,7 @@
     5. A Critical detection triggers the playbook.
     6. Sessions revoked and the user removed from the Cowork group; agent identity disabled (beta).
     7. The incident owner blocks the agent or MCP server in the admin center or through the beta API.
-- [ ] T033 [US5] Register and resolve in `docs/04-governance-operating-model/approvals-and-exceptions.md`, `docs/05-security-compliance-responsible-ai/incident-response.md`, `docs/07-adoption-change/support-and-feedback.md`, `docs/11-continuous-evaluation/index.md`, and `docs/12-appendix/` (depends on T031, T032):
+- [X] T033 [US5] Register and resolve in `docs/04-governance-operating-model/approvals-and-exceptions.md`, `docs/05-security-compliance-responsible-ai/incident-response.md`, `docs/07-adoption-change/support-and-feedback.md`, `docs/11-continuous-evaluation/index.md`, and `docs/12-appendix/` (depends on T031, T032):
   - in `docs/04-governance-operating-model/approvals-and-exceptions.md`, replace "approval and exception workflow automation in the service desk" with a pointer to `../08-integration-workflows/itsm-integration.md`;
   - in `docs/05-security-compliance-responsible-ai/incident-response.md`, replace "automated containment playbooks" with a pointer to `itsm-integration.md`;
   - in `docs/07-adoption-change/support-and-feedback.md`, replace "Ticket categories and service desk tool integration" with a pointer to `itsm-integration.md`;
@@ -587,7 +587,7 @@
   - keep at least one Deferred entry per page;
   - add `D-08-19` and `D-08-20` to the diagram index;
   - add the new source ids cited (for example S-371 to S-380, S-383, S-384) and `Used in` 08 for reused sources (for example S-045, S-063, S-065, S-086, S-126, S-222, S-227).
-- [ ] T034 [US5] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US5 files, and run SC-005 from `quickstart.md`
+- [X] T034 [US5] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US5 files, and run SC-005 from `quickstart.md`
 
 **Checkpoint**: US5 complete
 
@@ -599,7 +599,7 @@
 
 **Independent Test**: Given an industry and a persona, a reader finds the closest example and lists its pattern, controls, and KPIs (spec US6, SC-006).
 
-- [ ] T035 [US6] Create `docs/08-integration-workflows/worked-examples.md` (audience: program lead, business owner, enterprise architect), with `length-justification` (four examples). Each example has a worked-example table "Element | Decision | Single home" with rows: persona and entitlement, workflow, pattern and connection option, extension type and tier, controls, adoption wave, KPIs, adaptation note. The examples (FR-019):
+- [X] T035 [US6] Create `docs/08-integration-workflows/worked-examples.md` (audience: program lead, business owner, enterprise architect), with `length-justification` (four examples). Each example has a worked-example table "Element | Decision | Single home" with rows: persona and entitlement, workflow, pattern and connection option, extension type and tier, controls, adoption wave, KPIs, adaptation note. The examples (FR-019):
   - manufacturing field service: facilities technician on Copilot Chat (section 03 entitlement); an approved agent grounded on a synced connector to the maintenance system through the Microsoft Graph connector agent; billed under the section 03 pay-as-you-go policy for Copilot Chat agents (pay-as-you-go tenants get connector grounding in agents only [S-330]); read-only; Medium tier (internal data);
   - financial services compliance evidence: compliance officer, Cowork; a federated connector to the evidence repository with Purview audit; drafts only; High tier with the workflow design template;
   - public sector or construction bid management: bid manager, Cowork; a vendor-hosted MCP server for the tender portal after vendor review; submissions created as drafts; High tier (write-capable vendor MCP server, section 04), so the workflow design template is mandatory;
@@ -611,27 +611,27 @@
   - an adaptation paragraph explaining how to adapt the closest example to another industry; full industry catalogs stay organization-specific;
   - generic diagram `D-08-21` (example anatomy: persona → workflow → pattern → extension → controls → wave → KPIs);
   - deferred: "Full industry scenario and persona catalogs (deepen in an organization-specific annex, outside the North Star)" and "Integration rollout sequencing per industry (deepen in 10-roadmap-maturity)".
-- [ ] T036 [US6] Create `docs/08-integration-workflows/diagrams/example-field-service.drawio.svg` (`D-08-22`) and `docs/08-integration-workflows/diagrams/example-compliance-evidence.drawio.svg` (`D-08-23`) and embed them in `worked-examples.md` with Steps lists (depends on T035):
+- [X] T036 [US6] Create `docs/08-integration-workflows/diagrams/example-field-service.drawio.svg` (`D-08-22`) and `docs/08-integration-workflows/diagrams/example-compliance-evidence.drawio.svg` (`D-08-23`) and embed them in `worked-examples.md` with Steps lists (depends on T035):
   - `D-08-22`:
     - **Boundaries**: technician (Person and Phone glyphs); Microsoft 365 service boundary with Copilot Chat, the approved agent, and the Microsoft Graph index; Azure subscription with the pay-as-you-go billing policy (Cost Management icon); on-premises maintenance system (Database glyph) with the Microsoft Graph connector agent (Desktop Tower glyph).
     - **Steps**: connector agent indexes work orders with ACLs; technician asks the approved agent in Copilot Chat; answer trimmed to permissions; usage billed pay-as-you-go; KPIs reported.
   - `D-08-23`:
     - **Boundaries**: compliance officer; Microsoft 365 service boundary with Cowork, a federated connector, and Purview (labeled shapes); evidence repository; approver.
     - **Steps**: Cowork gathers evidence live; drafts the evidence pack; the user approves sharing; the approver signs off in the repository; Purview audit.
-- [ ] T037 [US6] Create `docs/08-integration-workflows/diagrams/example-bid-management.drawio.svg` (`D-08-24`) and `docs/08-integration-workflows/diagrams/example-customer-briefing.drawio.svg` (`D-08-25`) and embed them in `worked-examples.md` with Steps lists (depends on T035):
+- [X] T037 [US6] Create `docs/08-integration-workflows/diagrams/example-bid-management.drawio.svg` (`D-08-24`) and `docs/08-integration-workflows/diagrams/example-customer-briefing.drawio.svg` (`D-08-25`) and embed them in `worked-examples.md` with Steps lists (depends on T035):
   - `D-08-24`:
     - **Boundaries**: bid manager; Cowork; the vendor tender portal MCP server (vendor services boundary); SharePoint as a Document glyph; Agent 365 icon for the tools registry.
     - **Steps**: MCP server approved and registered; Cowork collects tender documents; drafts the bid pack in SharePoint; the user approves; the submission is created as a draft in the portal.
   - `D-08-25`:
     - **Boundaries**: sales account manager; Copilot; the CRM with a Microsoft-built connector, or the CRM-hosted assistant calling the Work IQ API (Apps glyph); Microsoft Graph.
     - **Steps**: connector grounds the CRM account; Copilot drafts the briefing from mail, meetings, and CRM; the alternative path is the CRM assistant calling the Work IQ API with delegated identity.
-- [ ] T038 [US6] Register and resolve in `docs/03-licensing-and-cost/entitlements-and-license-planning.md`, `docs/06-extensibility/`, `docs/07-adoption-change/`, and `docs/12-appendix/` (depends on T035–T037):
+- [X] T038 [US6] Register and resolve in `docs/03-licensing-and-cost/entitlements-and-license-planning.md`, `docs/06-extensibility/`, `docs/07-adoption-change/`, and `docs/12-appendix/` (depends on T035–T037):
   - in `docs/03-licensing-and-cost/entitlements-and-license-planning.md`, replace "industry-specific persona catalogs (deepen in 08-integration-workflows)" with a pointer to `../08-integration-workflows/worked-examples.md`, and add "Deferred: Full industry persona catalogs (deepen in an organization-specific annex, outside the North Star)";
   - in `docs/06-extensibility/index.md`, `maker-enablement.md`, `publishing-and-catalog.md`, and `release-pipeline.md`, replace "Worked examples per persona and industry" with a pointer to `worked-examples.md`; in `maker-enablement.md` add "Deferred: Industry-specific maker scenario catalogs (deepen in an organization-specific annex, outside the North Star)" because no Deferred entry remains;
   - in `docs/07-adoption-change/adoption-strategy.md`, `champions-and-community.md`, `communication-templates.md`, `index.md`, `personas-and-scenarios.md`, and `training-curriculum.md`, replace the industry-specific entries with pointers to `worked-examples.md` (resolved at worked-example level; full catalogs stay organization-specific);
   - add `D-08-21` to `D-08-25` to the diagram index;
   - add any new source ids cited and `Used in` 08 for reused sources.
-- [ ] T039 [US6] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US6 files, and run SC-006 from `quickstart.md`
+- [X] T039 [US6] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US6 files, and run SC-006 from `quickstart.md`
 
 **Checkpoint**: All user stories complete
 
@@ -641,7 +641,7 @@
 
 **Purpose**: Rewrite the overview, replace the old diagrams, and update shared files
 
-- [ ] T040 Rewrite `docs/08-integration-workflows/index.md` completely as the section overview per `contracts/integration-page.md` (audience: enterprise architect, platform owner, maker/developer, security and compliance reviewer, operations and support). It contains:
+- [X] T040 Rewrite `docs/08-integration-workflows/index.md` completely as the section overview per `contracts/integration-page.md` (audience: enterprise architect, platform owner, maker/developer, security and compliance reviewer, operations and support). It contains:
   - a summary and scope statement (Copilot Studio out of scope; commercial cloud);
   - the integration architecture at a glance: patterns, platform foundations, workflows, hosting, operations, ITSM;
   - the North Star integration principles as one list, each linking its home page: reuse before build; live over copy for sensitive data; delegated identity by default; "AI prepares, the system approves"; one inventory; shared hosting platform with the central API gateway;
@@ -652,7 +652,7 @@
   - generic diagram `D-08-01` (integration architecture at a glance), replacing the old pattern diagram.
 
   Remove content now homed on subpages: the old pattern table, readiness considerations, and old recommendations. Replace the deferred entries "Per-system integration reference designs and connector selection catalog" and "Network, proxy, and identity configuration runbooks" by the new pages, and add "Deferred: Integration KPI dashboards (deepen in 09-measurement-kpis)" and "Deferred: Integration rollout sequencing (deepen in 10-roadmap-maturity)" (FR-002).
-- [ ] T041 Create a new reference-style `docs/08-integration-workflows/diagrams/integration-architecture.drawio.svg` embedded in `index.md` as `D-08-02`, and delete `docs/08-integration-workflows/diagrams/integration-landscape.drawio.svg` (depends on T040):
+- [X] T041 Create a new reference-style `docs/08-integration-workflows/diagrams/integration-architecture.drawio.svg` embedded in `index.md` as `D-08-02`, and delete `docs/08-integration-workflows/diagrams/integration-landscape.drawio.svg` (depends on T040):
   - **Boundaries**:
     - users and devices;
     - Microsoft 365 service boundary: Copilot, Copilot Chat, Cowork, Microsoft Graph and Work IQ, Agent 365 registry, Purview;
@@ -668,7 +668,7 @@
     4. Delegated work in Cowork with approvals.
     5. Inventory and audit.
     6. Operations through ITSM.
-- [ ] T042 Update `docs/09-measurement-kpis/index.md` and `docs/10-roadmap-maturity/index.md`:
+- [X] T042 Update `docs/09-measurement-kpis/index.md` and `docs/10-roadmap-maturity/index.md`:
   - in `docs/09-measurement-kpis/index.md` (placeholder section; minimal edits), extend `REL-L` ("custom integration components with monitoring, a runbook, and a recovery test"), `REL-O` ("custom integration component availability against the recorded service level; integration error rate"), and `COS-O` ("metered integration consumption per completed task"), with their data sources (gateway metrics and Application Insights [S-369]; integration records), without new KPI ids or rows (FR-020);
   - in the stage table of `docs/10-roadmap-maturity/index.md` (no new column), append "Integration evidence: …" to each stage's Exit criteria (FR-021, SC-011):
     - Foundation: network and identity runbooks verified; integration inventory started;
@@ -677,12 +677,12 @@
     - Scale: shared hosting platform and reference designs reused across units;
     - Agentic enterprise: High-tier workflow designs current; containment playbooks tested;
   - keep both pages' existing `length-justification` accurate; the evidence table on the section 08 overview (T040) explains how to produce each item.
-- [ ] T043 Update `docs/contributing.md` (depends on T040):
+- [X] T043 Update `docs/contributing.md` (depends on T040):
   - topic lookup: replace "Connectors and grounding patterns" with rows for each new section 08 page (for example "Choose an integration pattern" → `integration-patterns.md`, "Reference designs per system category" → `reference-designs.md`, "Multi-Geo, residency, test environments" → `tenant-and-environments.md`, "Multi-Geo add-on licensing" → `03-licensing-and-cost/purchasing-and-bundles.md`, "Proxy, endpoints, blocking AI apps" → `network-runbook.md`, "Tenant restrictions and Conditional Access reference" → `identity-runbook.md`, "Workflow design and approvals" → `workflow-design.md`, "Hosting MCP servers and custom-engine agents" → `hosting-architecture.md`, "Integration inventory and service levels" → `integration-operations.md`, "Service desk, Message center, containment" → `itsm-integration.md`, "Worked examples" → `worked-examples.md`);
   - follow-up topics: remove the resolved rows pointing to `08-integration-workflows` (02 topology and network; 03 industry persona catalogs; 04 approval automation; 05 Conditional Access, blocking, containment; 06 worked examples; 06 Azure hosting; 07 industry items; 07 ticket integration; 08 reference designs; 08 runbooks; 11 Message center intake);
   - add rows for the new deferred topics: 06 model selection → `11-continuous-evaluation`; the section 08 pages' topics targeting sections 09, 10, and 11; organization-specific annex topics with the target "organization-specific annex (outside the North Star)";
   - update the section 08 row purpose and status in `docs/README.md`.
-- [ ] T044 Update the appendix registers in `docs/12-appendix/` (depends on T040, T041):
+- [X] T044 Update the appendix registers in `docs/12-appendix/` (depends on T040, T041):
   - `docs/12-appendix/diagram-index.md`: replace the old rows D-08-01 "Integration patterns" and D-08-02 "Integration landscape in Microsoft 365" with the new D-08-01 and D-08-02 titles and source paths, and keep D-08-03 to D-08-25 from the story tasks;
   - `docs/12-appendix/traceability.md`, products and sections only (requirement ids stay from feature 001):
     - Data and action plane: Copilot connectors (synced, federated), remote MCP servers, Work IQ API, Copilot Retrieval API, custom integration components on Azure;
@@ -703,7 +703,7 @@
     - Message center Planner connector preview;
     - Copilot Managed Runtime status (register shows preview; Learn shows none);
     - administrative-unit-scoped role assignments for service principals and managed identities.
-- [ ] T045 Search all of `docs/` for statements that conflict with the new integration content and fix them:
+- [X] T045 Search all of `docs/` for statements that conflict with the new integration content and fix them:
   - references to `integration-landscape.drawio.svg` or the old D-08-01 and D-08-02 titles;
   - statements that federated connectors are read-only or in preview;
   - "Retrieval API (preview)" without qualification;
@@ -718,24 +718,24 @@
 
 ## Phase 10: Polish & Validation
 
-- [ ] T046 Run `pwsh -File tools/validate-docs.ps1` across all docs and fix remaining failures and warnings; every link between section 08 pages now resolves. Then:
+- [X] T046 Run `pwsh -File tools/validate-docs.ps1` across all docs and fix remaining failures and warnings; every link between section 08 pages now resolves. Then:
   - confirm that pages above 900 words appear only as accepted NOTEs with a justification;
   - confirm that `git ls-files docs/assets` prints nothing;
   - confirm that only cited ids from S-308 to S-384 are registered;
   - read each section 08 page and confirm that every product or licensing statement carries an `[S-nnn]` citation, every preview, beta, conflicting, or changing item has a status and date, each North Star default is labeled on exactly one home page, and the organization's choices are labeled (SC-007, SC-008).
-- [ ] T047 Render all section 08 Mermaid diagrams with Mermaid and all section 08 `.drawio.svg` files, and check that:
+- [X] T047 Render all section 08 Mermaid diagrams with Mermaid and all section 08 `.drawio.svg` files, and check that:
   - numbered markers match each Steps list and labels do not overlap;
   - diagrams read in grayscale;
   - legends list only the icons and gaps shown;
   - only official icons are used (no Copilot Studio icon, no unofficial logos);
   - trust boundaries are shown on the hosting, network, and identity diagrams.
-- [ ] T048 Spot-check five integration claims in `docs/08-integration-workflows/` against Microsoft Learn and record claim, source id, and outcome for the PR description (SC-007):
+- [X] T048 Spot-check five integration claims in `docs/08-integration-workflows/` against Microsoft Learn and record claim, source id, and outcome for the PR description (SC-007):
   - Cowork network endpoints and streaming timeout;
   - Multi-Geo and EU Data Boundary scope;
   - Work IQ API general availability and delegated-only access;
   - synced connector access permissions can't be changed after creation;
   - the Package Management API is beta and delegated only.
-- [ ] T049 Run the reader tests in `specs/007-integration-workflows/quickstart.md` (SC-001 to SC-006, SC-009) and the cross-section checks (SC-010, SC-011), and record the results for the PR description
+- [X] T049 Run the reader tests in `specs/007-integration-workflows/quickstart.md` (SC-001 to SC-006, SC-009) and the cross-section checks (SC-010, SC-011), and record the results for the PR description
 - [ ] T050 Commit `docs/` and `specs/007-integration-workflows/` with Conventional Commit messages, push the branch, and open a pull request titled `docs(integration): add integration and workflows guidance`. Include the constitution compliance check, spot-check results, and reader test results, using `--body-file`.
 
 ---
