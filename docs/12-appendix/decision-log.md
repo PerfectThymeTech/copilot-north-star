@@ -144,6 +144,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: The North Star keeps Agent 365 required; customers confirm which tier they hold. Section 06 should reuse the same status wording. The draft's "Agent Registry where applicable" remark is confirmed by [S-082] and [S-083].
 - **Affects**: 04, 06, 09, glossary
 - **Sources**: [S-024], [S-081], [S-082], [S-083]
+- **Amended by**: DR-117 (2026-11-24)
 
 ## DR-014 – Role names in the responsibility allocation
 
@@ -408,6 +409,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Exit criteria are testable but need organization-specific thresholds, which are deferred. The stage model must not be presented as Microsoft guidance.
 - **Affects**: 04, 09, 10
 - **Sources**: [S-001], [S-006], [S-100]
+- **Amended by**: DR-113 (2026-11-24)
 
 ## DR-038 – "Kill switch" mapped to verified controls
 
@@ -1123,3 +1125,168 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: One home per measurement topic; other sections link instead of restating.
 - **Affects**: 03-licensing-and-cost, 04-governance-operating-model, 05-security-compliance-responsible-ai, 06-extensibility, 07-adoption-change, 08-integration-workflows, 09-measurement-kpis, 10-roadmap-maturity, 12-appendix
 - **Sources**: [S-001]
+
+## DR-103 – Section 10 page set and single homes
+
+- **Status**: accepted
+- **Date**: 2026-11-24
+- **Context**: Section 10 had one page with the stage table, an evidence pack paragraph, and two diagrams; six deferred entries in sections 07, 08, 09, and 10 pointed to it, and sections 06, 07, and 08 quote its evidence clauses.
+- **Options considered**: Extend the single page; one page per stage; flat pages with one reader question each.
+- **Decision**: Rewrite the section overview and add eight pages: stage criteria, maturity assessment, gate reviews, evidence packs, roadmap planning, capabilities and controls, federation, and sustain and revert. Section 10 is the single home of the stage criteria and the evidence pack template. The how-to-produce tables in sections 04, 06, 07, and 08 may quote clause text as a label, word for word (first-letter case aside) and linked to the stage criteria page, and a change to a clause updates those labels in the same change. Links that cite gate criteria move to the stage criteria page. D-10-01 and D-10-02 are replaced by D-10-01 to D-10-18, and `maturity-controls.drawio.svg` is deleted.
+- **Consequences**: One home per roadmap topic; other sections link instead of restating; quoted labels stay in sync.
+- **Affects**: 03-licensing-and-cost, 04-governance-operating-model, 05-security-compliance-responsible-ai, 06-extensibility, 07-adoption-change, 08-integration-workflows, 09-measurement-kpis, 10-roadmap-maturity, 12-appendix
+- **Sources**: [S-001]
+
+## DR-104 – Stage criteria changes
+
+- **Status**: accepted
+- **Date**: 2026-11-24
+- **Context**: The stage table had evidence clauses for six dimensions, some criteria that could not be marked met or not met, and mandatory controls outside the gate check.
+- **Options considered**: Keep the table as is; rewrite all clauses; change only what the clarifications and analysis decided.
+- **Decision**: Add a measurement evidence clause per stage and champion coverage to the adoption clauses, with an ADO-L pass-or-fail row in section 09. Define several business units, two stable release cycles (with the monthly section 06 cadence), operational acceptance, and agentic processes within limits as testable criteria. Tag each criterion with a level (organization or business unit) and a class (mandatory control, control criterion, or other). Each stage's mandatory controls are control criteria of its own gate and include the section 05 baseline controls assigned to that stage for the risk tiers in use; a control already shown by a clause is evidenced by that clause, with one pack item. The Production release criteria and the pipeline-dependent mandatory controls are not applicable when no Medium- or High-tier item exists. "Baselines recorded (VAL-L)" moves from the Foundation cross-cutting row to the Foundation measurement clause. Criteria change control: AI council approval, a decision log entry, effect from the next gate, one quarter to meet a new mandatory control; a change to a section 05 baseline control's stage or minimum tier is a criteria change.
+- **Consequences**: Every criterion can be assessed; gates check the controls they rely on; section 05 stays the home of the control list.
+- **Affects**: 05-security-compliance-responsible-ai, 06-extensibility, 07-adoption-change, 09-measurement-kpis, 10-roadmap-maturity, 12-appendix
+- **Sources**: [S-001]
+
+## DR-105 – Widened Controlled pilot objective
+
+- **Status**: accepted
+- **Date**: 2026-11-24
+- **Context**: The Controlled pilot objective was "built-in capabilities and skills-only plugins first", while the clarifications place agents, Cowork, connectors, custom integrations, and pay-as-you-go agents in the pilot for named groups.
+- **Options considered**: Keep the narrow objective; open everything at Production; widen the pilot for named pilot groups with controls.
+- **Decision**: The Controlled pilot validates scenarios with named groups: built-in capabilities, skills-only plugins, agents in Copilot Chat, Cowork through a spending policy, prebuilt connectors, custom integrations, and pay-as-you-go agents, each with its controls; waves follow from Production. Copilot Chat is available to all employees from Foundation; personal skills come with Copilot Chat and Cowork access under the section 06 rule. The autonomy rule covers agents and Cowork only [S-087], [S-485], [S-045].
+- **Consequences**: Pilots can prove value of integrations and agents early, limited to named groups.
+- **Affects**: 06-extensibility, 07-adoption-change, 08-integration-workflows, 10-roadmap-maturity, 12-appendix
+- **Sources**: [S-087], [S-485], [S-045]
+
+## DR-106 – Foundation agent access
+
+- **Status**: accepted
+- **Date**: 2026-11-24
+- **Context**: Agent access stays off at Foundation, but Microsoft doesn't document whether the admin center User access setting covers unlicensed Copilot Chat users or stops Agent Builder creation, which can't be turned off separately while agents are on (verified 2026-11-24).
+- **Options considered**: User access "No users" without a test; a tested restriction with a fallback; allow agents on public data at Foundation.
+- **Decision**: At Foundation, set User access to "Specific users or groups" with only the platform team's test group, set Agent Builder sharing to "No users", and keep pay-as-you-go billing off. Evidence is a recorded tenant test with an unlicensed and a licensed test account; a failed test is recorded as a section 04 exception with an expiry and compensating controls (no org-wide sharing, weekly registry review) (plan decision 2026-11-24).
+- **Consequences**: The undocumented part is proven per tenant; the gap is visible in the revalidation checklist.
+- **Affects**: 04-governance-operating-model, 10-roadmap-maturity, 12-appendix
+- **Sources**: [S-087], [S-265], [S-485]
+
+## DR-107 – Maturity assessment
+
+- **Status**: accepted
+- **Date**: 2026-11-24
+- **Context**: Programs need a repeatable way to place an organization and list gaps; many organizations start without the North Star.
+- **Options considered**: A maturity score; a questionnaire; the stage exit criteria only.
+- **Decision**: The assessment uses the exit criteria (including mandatory controls) only, marked met, not met, or not applicable with inventory proof; no score. Placement counts from Foundation and places the organization in the first stage whose exit criteria are not all met. Organization criteria count for a business unit while the organization meets them. The program lead runs it before each gate, when a unit joins, after an organization revert, and yearly; a routine assessment checks the next gate's criteria plus the mandatory controls of the current and passed stages.
+- **Consequences**: Placement is evidence-based and never skips an earlier gap.
+- **Affects**: 10-roadmap-maturity, 12-appendix
+- **Sources**: [S-001]
+
+## DR-108 – Gate decisions and risk acceptance
+
+- **Status**: accepted
+- **Date**: 2026-11-24
+- **Context**: Gates had three results and no rule for conditions, names, or overall risk acceptance; the executive sponsor was not a glossary role.
+- **Options considered**: Keep advance, hold, revert; add results per case; a full decision option set.
+- **Decision**: Seven results: placement, advance, advance with conditions, hold, target confirmed, scoped revert, organization revert. A gate takes the name of the stage it closes and checks the exit criteria and mandatory controls of that stage plus the mandatory controls of earlier stages. Conditions are allowed only for "other" criteria, due within one quarter. Business owners' section 04 risk acceptances are linked; the security and compliance reviewer rates the overall residual risk; the executive sponsor accepts it, which adds the executive sponsor to the glossary roles [S-094].
+- **Consequences**: Gate outcomes are comparable and residual risk has one accountable owner.
+- **Affects**: 04-governance-operating-model, 10-roadmap-maturity, 12-appendix
+- **Sources**: [S-094]
+
+## DR-109 – Evidence packs
+
+- **Status**: accepted
+- **Date**: 2026-11-24
+- **Context**: Sections 07, 09, and 10 deferred evidence pack templates to section 10.
+- **Options considered**: Free-form packs; one template for all gates; a template per gate with fixed items.
+- **Decision**: One template per gate plus placement and target confirmed variants: the KPI extract with the section 09 fields, test and rollback results, an audit sample recorded as Microsoft Purview search criteria, date, count, and result, a cost report, risk acceptance, the operational acceptance handover at the Production gate, one item for the mandatory controls of earlier stages, and one item per clause. Readings are dated within 90 days; approvals stay valid until changed. Group-level data only; packs are kept 3 years; owner-supplied evidence is used where Microsoft offers no report.
+- **Consequences**: Packs can be assembled the same way at every gate without per-user data.
+- **Affects**: 07-adoption-change, 09-measurement-kpis, 10-roadmap-maturity, 12-appendix
+- **Sources**: [S-454]
+
+## DR-110 – Roadmap defaults
+
+- **Status**: accepted
+- **Date**: 2026-11-24
+- **Context**: The roadmap had no structure, owners, horizons, or durations.
+- **Options considered**: A calendar plan; a fixed annual plan; a rolling roadmap tied to gates.
+- **Decision**: Five workstreams with owners (cost owner; platform owner for governance and extensibility; security and compliance reviewer; enterprise architect for integration; program lead for adoption, measurement, continuous evaluation, and the overall roadmap). A rolling roadmap: next quarter committed, two quarters planned, up to 18 months indicative. A target stage per organization and business unit, with Scale a valid end state and target confirmed when its criteria are met. Typical durations (Foundation 1 to 2 months, Controlled pilot 3 to 4, Production 3 to 6, Scale 6 to 12) are planning estimates; Microsoft publishes no program stage durations (verified 2026-11-24). Known Microsoft changes are planned in through Message center [S-222].
+- **Consequences**: Roadmap items tie to gate criteria; dates move when a gate holds.
+- **Affects**: 10-roadmap-maturity, 12-appendix
+- **Sources**: [S-222]
+
+## DR-111 – Federation across business units and regions
+
+- **Status**: accepted
+- **Date**: 2026-11-24
+- **Context**: Section 10 had no rule for business-unit stages, joining units, or regions.
+- **Options considered**: Units at their own pace; one organization stage only; an organization stage that caps unit stages.
+- **Decision**: The organization holds one stage; from Scale each business unit holds its own stage, never above the organization's. Units live at the organization's Production gate take Scale; later units start at Controlled pilot or take a fast track that the AI council approves; a failed fast-track check leads to conditions or a scoped revert to Controlled pilot. Regions hold no stage; residency, legal, and works council requirements are entry requirements. Integrations roll out by pattern and risk tier, with a financial services example.
+- **Consequences**: Federated delivery without weakening controls; units can't overtake the organization.
+- **Affects**: 05-security-compliance-responsible-ai, 07-adoption-change, 08-integration-workflows, 10-roadmap-maturity, 12-appendix
+- **Sources**: [S-001]
+
+## DR-112 – Targeted re-checks and reverts
+
+- **Status**: accepted
+- **Date**: 2026-11-24
+- **Context**: The old guidance said to re-run the gate review after major changes and to revert on breaches without defining scope.
+- **Options considered**: Repeat full gates; re-check only affected criteria; no re-check.
+- **Decision**: "Re-gate" is replaced by the targeted re-check: risk triggers get an extra AI council review within 10 business days; planned triggers (major Microsoft change, policy change affecting a control or criterion, expired exception) are prepared monthly and decided quarterly. A problem holds the next gate by default; scoped revert comes first; an organization revert happens only when a mandatory control fails organization-wide beyond its section 05 containment target. The path back re-evidences only the failed criteria. Business units above the new organization stage drop to it and return with it. Revert actions name their Microsoft control, including that blocking an agent doesn't revoke connected-service permissions [S-086], [S-374].
+- **Consequences**: Stages stay current without repeated full gates; reverts are proportionate.
+- **Affects**: 04-governance-operating-model, 05-security-compliance-responsible-ai, 10-roadmap-maturity, 12-appendix
+- **Sources**: [S-086], [S-374]
+
+## DR-113 – Microsoft's Agentic AI adoption maturity model
+
+- **Status**: accepted
+- **Date**: 2026-11-24
+- **Context**: DR-037 stated that no Microsoft source defines a maturity model. Microsoft now publishes the Agentic AI adoption maturity model with five levels and five pillars for Microsoft Copilot experiences and agents, which Microsoft advises against using as a one-time assessment, a scorecard, or a single overall score (verified 2026-11-24) [S-484], [S-495].
+- **Options considered**: Ignore it; map its levels as gate criteria; reference it as a diagnostic with an indicative mapping.
+- **Decision**: Name the model once on the section 10 overview as a Microsoft diagnostic, with an indicative mapping (Foundation 100 to 200, Controlled pilot 200, Production 300, Scale 400, Agentic enterprise 400 to 500) labeled a North Star interpretation; it may inform the target stage and the yearly assessment and is never a gate criterion. The five stages stay a North Star design; no Microsoft 365 Copilot-specific maturity model exists (plan decision 2026-11-24). Amends the context of DR-037.
+- **Consequences**: Readers can relate the stages to Microsoft's model without mixing levels into gate decisions.
+- **Affects**: 10-roadmap-maturity, 12-appendix
+- **Sources**: [S-484], [S-495]
+
+## DR-114 – Release audiences and Agent 365 licensing by stage
+
+- **Status**: accepted
+- **Date**: 2026-11-24
+- **Context**: Stage controls needed release audiences and an Agent 365 license position; Frontier is preview without SLA or HIPAA BAA coverage, and Deferred release covers listed services only (verified 2026-11-24).
+- **Options considered**: No stage rule; Frontier for all pilot users; audiences and licensing per stage.
+- **Decision**: Frontier only for named pilot groups and the section 07 Frontier subset, kept away from regulated data [S-223]; Standard release by default; Deferred release where time is needed, for the services it covers, with coverage of Copilot Chat, agents, and Cowork not documented by Microsoft [S-224]. The Agent 365 core registry and block are used at every stage; section 05 High-tier Agent 365 controls apply from Production; Agent 365 risk signals (Microsoft 365 E7 or Agent 365) are required for unattended agents at Agentic enterprise [S-081], [S-082]. The Microsoft controls by stage table maps each setting to a stage criterion (mandatory control, section 05 baseline control, or clause); other settings are labeled "recommended, not a gate criterion" (analysis decision 2026-11-24).
+- **Consequences**: Preview features stay with named groups; the Agent 365 purchase is tied to a stage.
+- **Affects**: 03-licensing-and-cost, 05-security-compliance-responsible-ai, 07-adoption-change, 10-roadmap-maturity, 12-appendix
+- **Sources**: [S-223], [S-224], [S-081], [S-082]
+
+## DR-115 – Release cadence and operational acceptance
+
+- **Status**: accepted
+- **Date**: 2026-11-24
+- **Context**: The Production criteria "two stable release cycles" and "operational acceptance" had no definition, and section 06 stated no release cadence.
+- **Options considered**: Leave them open; define them in section 06; define them in section 10 with a cadence default in section 06.
+- **Decision**: The section 06 pipeline releases monthly by default (North Star default, adjustable, home in section 06); a stable cycle is a scheduled release with REL-L and REL-O on track, no unplanned rollback, and no critical incident; two consecutive stable cycles meet the criterion. Operational acceptance is a handover signed by operations and support and co-signed by the business owner.
+- **Consequences**: Both Production criteria can be marked met or not met.
+- **Affects**: 06-extensibility, 10-roadmap-maturity, 12-appendix
+- **Sources**: [S-001]
+
+## DR-116 – Decision rights for the roadmap and stage gates
+
+- **Status**: accepted
+- **Date**: 2026-11-24
+- **Context**: Section 10 has the AI council approve the roadmap and target stages and decide every stage gate, while the section 04 responsibility allocation had one row, "Roadmap, adoption, and measurement", with the program lead accountable and the AI council informed.
+- **Options considered**: Leave section 04 unchanged; make the AI council accountable for the whole row; add a row for roadmap approval and stage gate decisions.
+- **Decision**: Section 04 gains the row "Roadmap and target stage approval, and stage gate decisions": the AI council is accountable, and the program lead and business-unit governance leads do the work. The existing row becomes "Roadmap upkeep, adoption, and measurement" and stays with the program lead. The AI council forum lists the roadmap and stage gates among its decisions, and section 09 quotes the renamed row. Section 10 also drops an unrecorded planning rule that placed mandatory controls and cross-cutting criteria in the workstream of their producing page; the program lead assigns their owners, as in the maturity assessment worked example. In the federation integration sequence, multi-agent hand-offs follow the custom integrations rule (named pilot groups from the Controlled pilot, waves from Production) rather than a separate Production start.
+- **Consequences**: Sections 04 and 10 name the same approver, and no new stage default is added for hand-offs.
+- **Affects**: 04-governance-operating-model, 09-measurement-kpis, 10-roadmap-maturity, 12-appendix
+- **Sources**: [S-001]
+
+## DR-117 – Agent 365 tool control and conditions-based rules licensing
+
+- **Status**: accepted
+- **Date**: 2026-11-24
+- **Context**: Sections 04, 05, 06, and 08 said tenant-wide tool control needs Microsoft Agent 365 or Microsoft 365 E7, and section 04 listed conditions-based rules as included with Microsoft 365 plans, following the service description as registered on 2026-11-13 (see DR-013). The service description dated 2026-11-16 (updated 2026-11-21) marks control of which tools Copilot and Microsoft platform agents can access tenant-wide as a core capability included with the Microsoft cloud subscription, and conditions-based lifecycle rules as premium only [S-081] (verified 2026-11-24).
+- **Options considered**: Keep the earlier statements until the next revalidation; correct only section 10; correct each statement in place.
+- **Decision**: Correct each statement in place as a minimal factual correction: tenant-wide tool control is included with Microsoft 365 plans; conditions-based rules need Agent 365 or Microsoft 365 E7. The source register note for S-081 is refreshed.
+- **Consequences**: Blocking tools tenant-wide needs no Agent 365 license; automatic ownerless-agent rules do, and the section 04 monthly manual registry review remains the fallback without it.
+- **Affects**: 04-governance-operating-model, 05-security-compliance-responsible-ai, 06-extensibility, 08-integration-workflows, 12-appendix
+- **Sources**: [S-081]

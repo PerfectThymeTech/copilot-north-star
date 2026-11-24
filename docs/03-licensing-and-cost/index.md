@@ -112,7 +112,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-Spending policy scope is an access control. Only Global and Billing administrators create policies and set billing methods [S-064]; decision rights are in [Governance](../04-governance-operating-model/index.md). Cost KPIs (COS-L, COS-O) are defined in [Measurement and KPIs](../09-measurement-kpis/kpi-catalog.md), and the cost evidence for each stage gate is in [Roadmap and maturity](../10-roadmap-maturity/index.md).
+Spending policy scope is an access control. Only Global and Billing administrators create policies and set billing methods [S-064]; decision rights are in [Governance](../04-governance-operating-model/index.md). Cost KPIs (COS-L, COS-O) are defined in [Measurement and KPIs](../09-measurement-kpis/kpi-catalog.md), and the cost evidence for each stage gate is in [Roadmap and maturity](../10-roadmap-maturity/stage-criteria.md).
 
 ## Known limitations and status
 

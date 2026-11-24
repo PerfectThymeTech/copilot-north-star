@@ -136,7 +136,7 @@ flowchart TD
 
 ## Security, governance, and measurement implications
 
-High-tier assessments are part of the High-tier evidence in [risk tiers](../04-governance-operating-model/risk-tiers.md) and of the "Security evidence:" for the agentic enterprise stage in the [roadmap](../10-roadmap-maturity/index.md). Exceptions follow [approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md). Assessment currency and incident counts feed [measurement](../09-measurement-kpis/index.md).
+High-tier assessments are part of the High-tier evidence in [risk tiers](../04-governance-operating-model/risk-tiers.md) and of the "Security evidence:" for the agentic enterprise stage in the [roadmap](../10-roadmap-maturity/stage-criteria.md). Exceptions follow [approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md). Assessment currency and incident counts feed [measurement](../09-measurement-kpis/index.md).
 
 ## Known limitations and status
 

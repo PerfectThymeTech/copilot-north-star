@@ -58,7 +58,7 @@ Microsoft 365 E7 includes E5 capabilities plus Microsoft Copilot, Microsoft Entr
 
 ### Producing cost gate evidence
 
-Gate criteria live in [Roadmap and maturity](../10-roadmap-maturity/index.md). Produce the evidence:
+Gate criteria live in [Roadmap and maturity](../10-roadmap-maturity/stage-criteria.md). Produce the evidence:
 
 - Foundation: export the [entitlement plan](./entitlements-and-license-planning.md); list policy cost owners.
 - Controlled pilot: export pilot policy alerts; compare the [forecast](./credit-budgeting-and-forecasting.md) with actuals.

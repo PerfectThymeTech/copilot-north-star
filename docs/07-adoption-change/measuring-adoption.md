@@ -79,15 +79,15 @@ Custom messages and usage targeting need an E3 or E5 tenant license (Microsoft 3
 
 ### Producing the adoption evidence per stage
 
-Gate criteria stay in [Roadmap and maturity](../10-roadmap-maturity/index.md).
+Gate criteria stay in [Stage criteria](../10-roadmap-maturity/stage-criteria.md); the adoption evidence labels below quote its clauses.
 
 | Stage | Adoption evidence | Producing activity |
 |---|---|---|
 | Foundation | adoption strategy and wave plan approved | [Adoption strategy](./adoption-strategy.md) outline and wave plan approved under section 04 decision rights |
-| Controlled pilot | pilot wave closed, champions active | Pilot wave-close summary; champion review |
-| Production | light track open, pilot and one further wave closed, support targets met | Light track open; two wave-close summaries; [support](./support-and-feedback.md) target report |
-| Scale | organization-wide launch done, re-enablement running | Organization-wide launch wave-close summary; monthly re-enablement record |
-| Agentic enterprise | Cowork module and Frontier subset sustained | [Module](./training-curriculum.md) completion before each Cowork grant; renewed Frontier subset |
+| Controlled pilot | pilot wave closed, an active champion in every pilot team | Pilot wave-close summary; champion review; champion roster per team |
+| Production | light track open, pilot and one further wave closed, support targets met, an active champion in every team of each live wave | Light track open; two wave-close summaries; [support](./support-and-feedback.md) target report; champion roster per team |
+| Scale | organization-wide launch done, re-enablement running, champion ratio met across the wave program | Organization-wide launch wave-close summary; monthly re-enablement record; champion roster per team |
+| Agentic enterprise | Cowork module, Frontier subset, and Scale champion coverage sustained | [Module](./training-curriculum.md) completion before each Cowork grant; renewed Frontier subset; champion roster per team |
 
 ## Recommendations
 

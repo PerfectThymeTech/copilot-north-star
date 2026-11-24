@@ -56,7 +56,7 @@ Reuse is measured by REU-L (catalog coverage) and REU-O (reuse count, retired du
 
 ### Producing the extensibility evidence per stage
 
-The clauses are gate evidence in [Roadmap and maturity](../10-roadmap-maturity/index.md); gate criteria stay there.
+The clauses are gate evidence in [Roadmap and maturity](../10-roadmap-maturity/stage-criteria.md); gate criteria stay there.
 
 | Stage | Extensibility evidence | How to produce it |
 |---|---|---|

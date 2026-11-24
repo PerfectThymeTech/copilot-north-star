@@ -4,6 +4,7 @@ section: 07-adoption-change
 status: foundation
 audience: [program lead, adoption champion, business owner, platform owner, AI council, operations and support]
 last-reviewed: 2026-11-19
+length-justification: The overview keeps the section 07 reading path, wave model, and deferred entries, including the pointer to the section 10 gate evidence templates, in one place.
 diagram-style: reference
 ---
 
@@ -130,7 +131,8 @@ Verified 2026-11-19; commercial cloud is assumed.
 ## Deferred detail
 
 - Adoption KPIs: [KPI catalog](../09-measurement-kpis/kpi-catalog.md), [Value measurement](../09-measurement-kpis/value-measurement.md).
-- Deferred: Gate evidence templates (deepen in 10-roadmap-maturity)
+- Gate evidence templates: [Evidence packs](../10-roadmap-maturity/evidence-packs.md).
+- Deferred: Organization-specific wave calendars and gate dates (deepen in an organization-specific annex, outside the North Star)
 - Industry-specific scenario libraries: [Worked examples](../08-integration-workflows/worked-examples.md) (example level; full catalogs stay organization-specific)
 
 ## Related sections

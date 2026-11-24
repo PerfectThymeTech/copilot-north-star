@@ -42,7 +42,7 @@ Mitigations are cumulative from Low to High; tiers per [risk tiers](../04-govern
 | 7. Unannotated destructive MCP tools | MCP tools | Annotate all tools | Reviewer checks annotations | Confirmation tested per host [S-125], [S-257] | Audit of tool calls |
 | 8. Vendor service changes without notice | Vendor-hosted servers, APIs | Not allowed | Contractual change notice | Tool list compared at each release | Recertification trigger ([lifecycle](../04-governance-operating-model/agent-and-extension-lifecycle.md)) |
 
-Licensing: blocking plugins and MCP servers is a basic governance action included with Microsoft 365 plans; tenant-wide tool control, agent DLP, and Defender tool-invocation blocking need Agent 365 or Microsoft 365 E7, and Defender tool-invocation blocking is not available in GCC [S-081] ([Licensing and cost](../03-licensing-and-cost/index.md)).
+Licensing: blocking plugins and MCP servers and tenant-wide tool control are included with Microsoft 365 plans; agent DLP and Defender tool-invocation blocking need Agent 365 or Microsoft 365 E7, and Defender tool-invocation blocking is not available in GCC [S-081] ([Licensing and cost](../03-licensing-and-cost/index.md)).
 
 ### Extension adversarial testing depth
 

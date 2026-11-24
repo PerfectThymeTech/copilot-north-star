@@ -73,7 +73,14 @@ Each topic has exactly one home section. Other sections link to it instead of re
 | Measurement data store and cost pipeline | [09 Measurement data foundation](./09-measurement-kpis/measurement-data-foundation.md) |
 | Measurement privacy | [09 Measurement privacy](./09-measurement-kpis/measurement-privacy.md) |
 | Reporting views and dashboards | [09 Reporting views](./09-measurement-kpis/reporting-views.md) |
-| Exit criteria for a maturity stage | [10 Roadmap and maturity](./10-roadmap-maturity/index.md) |
+| Stage gate criteria and evidence clauses | [10 Stage criteria](./10-roadmap-maturity/stage-criteria.md) |
+| Maturity assessment and placement | [10 Maturity assessment](./10-roadmap-maturity/maturity-assessment.md) |
+| Gate decisions and conditions | [10 Gate reviews](./10-roadmap-maturity/gate-reviews.md) |
+| Evidence pack templates | [10 Evidence packs](./10-roadmap-maturity/evidence-packs.md) |
+| Roadmap, workstreams, and horizons | [10 Roadmap planning](./10-roadmap-maturity/roadmap-planning.md) |
+| When a capability can be turned on | [10 Capabilities and controls](./10-roadmap-maturity/capabilities-and-controls.md) |
+| Business units, regions, and integration rollout | [10 Federation](./10-roadmap-maturity/federation.md) |
+| Re-checks and reverts | [10 Sustain and revert](./10-roadmap-maturity/sustain-and-revert.md) |
 | Evaluating a newly announced feature | [11 Continuous evaluation](./11-continuous-evaluation/index.md) |
 | Term definitions and canonical role names | [Glossary](./12-appendix/glossary.md) |
 | Which sources were verified and when | [Source register](./12-appendix/source-register.md) |
@@ -133,13 +140,12 @@ Consolidated from each section's `Deferred detail` entries.
 | 06 | Vendor-specific connector configurations | organization-specific annex (outside the North Star) |
 | 06 | Industry-specific maker scenario catalogs | organization-specific annex (outside the North Star) |
 | 06 | Governance record template and registry export automation | 04-governance-operating-model |
-| 07 | Champion coverage targets per maturity stage | 10-roadmap-maturity |
+| 07 | Country-specific champion recognition and incentive rules | organization-specific annex (outside the North Star) |
 | 07 | Country-specific works council and employee representative requirements | 05-security-compliance-responsible-ai |
 | 07 | Automation of license review notices and the monthly re-enablement record | 11-continuous-evaluation |
 | 07 | Test sets built from recurring wrong answers | 11-continuous-evaluation |
-| 07 | Gate evidence templates | 10-roadmap-maturity |
-| 07 | Wave calendars and business unit sequencing, industry-specific persona and scenario catalogs, and learning paths | organization-specific annex (outside the North Star) |
-| 08 | Integration rollout sequencing, including per industry | 10-roadmap-maturity |
+| 07 | Wave calendars, gate dates, and business unit sequencing, industry-specific persona and scenario catalogs, and learning paths | organization-specific annex (outside the North Star) |
+| 08 | Evaluation of new Microsoft integration capabilities | 11-continuous-evaluation |
 | 08 | Evaluation of preview patterns and new Copilot APIs | 11-continuous-evaluation |
 | 08 | Model selection and evaluation criteria for custom-engine agents | 11-continuous-evaluation |
 | 08 | Message center evaluation criteria and targets | 11-continuous-evaluation |
@@ -149,11 +155,14 @@ Consolidated from each section's `Deferred detail` entries.
 | 08 | Workflow designs for the organization's own processes and systems | organization-specific annex (outside the North Star) |
 | 08 | Service level agreements and support contracts for custom integration components, and proxy and firewall configurations | organization-specific annex (outside the North Star) |
 | 09 | Evaluation of new reports and metric definition changes, and snapshot and load step automation | 11-continuous-evaluation |
-| 09 | Evidence pack templates with the KPI extract | 10-roadmap-maturity |
+| 09 | Automated production of the KPI extract for evidence packs | 11-continuous-evaluation |
 | 09 | Government and sovereign cloud source availability | 12-appendix |
 | 09 | Country-specific works council requirements for measurement | 05-security-compliance-responsible-ai |
 | 09 | Target values, scorecard values, value metric catalogs, store implementation, and report layouts | organization-specific annex (outside the North Star) |
-| 10 | Sample evidence pack templates per gate | 10-roadmap-maturity |
+| 10 | Organization-specific numeric targets per criterion, assessment questionnaires and tooling, AI council templates and meeting records, and roadmaps, target stages, and gate dates | organization-specific annex (outside the North Star) |
+| 10 | Integration rollout sequences for other industries | organization-specific annex (outside the North Star) |
+| 10 | Automated assembly of evidence packs, evaluation of new Microsoft capabilities and their stage placement, and evaluation of Microsoft changes that trigger targeted re-checks | 11-continuous-evaluation |
+| 10 | Country-specific residency and works council requirements per region | 05-security-compliance-responsible-ai |
 | 11 | Evaluation record template and scoring scale | 11-continuous-evaluation |
 | 11 | Model selection and evaluation criteria for custom-engine agents | 11-continuous-evaluation |
 

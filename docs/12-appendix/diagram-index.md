@@ -69,8 +69,8 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-08-02 | Integration architecture | product-specific | 08 | docs/08-integration-workflows/diagrams/integration-architecture.drawio.svg |
 | D-09-01 | Measurement model at a glance | generic | 09 | inline |
 | D-09-02 | Measurement landscape | product-specific | 09 | docs/09-measurement-kpis/diagrams/measurement-landscape.drawio.svg |
-| D-10-01 | Maturity stage gates | generic | 10 | inline |
-| D-10-02 | Microsoft controls introduced at each maturity stage | product-specific | 10 | docs/10-roadmap-maturity/diagrams/maturity-controls.drawio.svg |
+| D-10-01 | Maturity path at a glance | generic | 10 | inline |
+| D-10-02 | Roadmap landscape: Microsoft control planes and evidence sources | product-specific | 10 | docs/10-roadmap-maturity/diagrams/roadmap-landscape.drawio.svg |
 | D-11-01 | Feature evaluation flow | generic | 11 | inline |
 | D-11-02 | Feature intake from Microsoft release information | product-specific | 11 | docs/11-continuous-evaluation/diagrams/feature-intake.drawio.svg |
 | D-00-01 | North Star at a glance | generic | 00 (docs/README.md) | inline |
@@ -147,3 +147,19 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-09-16 | Measurement privacy controls in Microsoft 365 | product-specific | 09 | docs/09-measurement-kpis/diagrams/measurement-privacy.drawio.svg |
 | D-09-17 | Audiences and access | generic | 09 | inline |
 | D-09-18 | Views on the store with Microsoft Entra groups | product-specific | 09 | docs/09-measurement-kpis/diagrams/reporting-views.drawio.svg |
+| D-10-03 | Stage criteria anatomy | generic | 10 | inline |
+| D-10-04 | Evidence clause production | product-specific | 10 | docs/10-roadmap-maturity/diagrams/stage-criteria.drawio.svg |
+| D-10-05 | Assessment and placement | generic | 10 | inline |
+| D-10-06 | Assessment evidence from Microsoft sources | product-specific | 10 | docs/10-roadmap-maturity/diagrams/maturity-assessment.drawio.svg |
+| D-10-07 | Gate decision flow | generic | 10 | inline |
+| D-10-08 | Gate forums and records | product-specific | 10 | docs/10-roadmap-maturity/diagrams/gate-reviews.drawio.svg |
+| D-10-09 | Evidence pack anatomy | generic | 10 | inline |
+| D-10-10 | Platform evidence flow | product-specific | 10 | docs/10-roadmap-maturity/diagrams/evidence-packs.drawio.svg |
+| D-10-11 | Workstreams, horizons, and critical path | generic | 10 | inline |
+| D-10-12 | Microsoft change intake into the roadmap | product-specific | 10 | docs/10-roadmap-maturity/diagrams/roadmap-planning.drawio.svg |
+| D-10-13 | Capability unlock sequence by stage | generic | 10 | inline |
+| D-10-14 | Microsoft controls by stage | product-specific | 10 | docs/10-roadmap-maturity/diagrams/capabilities-and-controls.drawio.svg |
+| D-10-15 | Business-unit entry paths | generic | 10 | inline |
+| D-10-16 | Integration rollout with the financial services example | product-specific | 10 | docs/10-roadmap-maturity/diagrams/federation.drawio.svg |
+| D-10-17 | Re-check and revert flow | generic | 10 | inline |
+| D-10-18 | Revert controls in Microsoft products | product-specific | 10 | docs/10-roadmap-maturity/diagrams/sustain-and-revert.drawio.svg |

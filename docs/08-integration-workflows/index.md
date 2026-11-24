@@ -60,7 +60,7 @@ For a new office, region, or business unit, complete the three readiness checkli
 
 ### Integration evidence per maturity stage
 
-Section 10 holds the gate criteria ([roadmap and maturity](../10-roadmap-maturity/index.md)); this table explains how to produce each "Integration evidence" item.
+Section 10 holds the gate criteria ([roadmap and maturity](../10-roadmap-maturity/stage-criteria.md)); this table explains how to produce each "Integration evidence" item.
 
 | Stage | Evidence (section 10 clause) | How to produce it (section 08 page) | Owner |
 |---|---|---|---|
@@ -151,7 +151,8 @@ flowchart LR
 - Network, proxy, and identity configuration runbooks: [Network runbook](./network-runbook.md) and [Identity runbook](./identity-runbook.md)
 - Plugin, skill, and connector build and publish mechanics are covered in [Build standard](../06-extensibility/build-standard.md) and [Release pipeline](../06-extensibility/release-pipeline.md).
 - Integration KPI dashboards: [Reporting views](../09-measurement-kpis/reporting-views.md).
-- Deferred: Integration rollout sequencing (deepen in 10-roadmap-maturity)
+- Integration rollout sequencing: [Federation](../10-roadmap-maturity/federation.md).
+- Deferred: Evaluation of new Microsoft integration capabilities (deepen in 11-continuous-evaluation)
 
 ## Related sections
 

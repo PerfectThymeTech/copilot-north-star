@@ -121,7 +121,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-Audit, retention, and eDiscovery evidence feeds the production stage gate in the [roadmap](../10-roadmap-maturity/index.md) and security KPIs in [measurement](../09-measurement-kpis/index.md). Cowork Purview gaps and compensating controls are in [data protection](./data-protection.md).
+Audit, retention, and eDiscovery evidence feeds the production stage gate in the [roadmap](../10-roadmap-maturity/stage-criteria.md) and security KPIs in [measurement](../09-measurement-kpis/index.md). Cowork Purview gaps and compensating controls are in [data protection](./data-protection.md).
 
 ## Known limitations and status
 

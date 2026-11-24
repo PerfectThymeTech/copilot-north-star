@@ -34,12 +34,14 @@ Licenses: Microsoft 365 E5 and Microsoft 365 Copilot, plus Microsoft Agent 365 f
 | Data protection | DLP for prompts with sensitive information and for labeled files | Purview DLP for Copilot and Cowork [S-101] | security and compliance reviewer | Low | Controlled pilot | E5 (E3: encryption without EXTRACT [S-111], restricted content discovery) | Files GA; prompts preview, rolling out (2026-11-18) |
 | Data protection | Oversharing assessment before each wave | Data Security Posture Management (DSPM) assessment [S-106] | security and compliance reviewer | Low | Foundation | E5 (E3: SharePoint Advanced Management reports [S-092]) | GA |
 | Apps, agents, and extensions | Cowork access limited to users in a spending policy that selects Cowork | Spending policy [S-006] | cost owner | Low | Foundation | E5 baseline | GA |
-| Apps, agents, and extensions | Blocking an unapproved plugin or MCP server | Agents > Tools [S-084] | platform owner | Low | Foundation | Included with Microsoft 365 (tenant-wide tool control needs Agent 365 [S-081]) | GA |
+| Apps, agents, and extensions | Blocking an unapproved plugin or MCP server | Agents > Tools [S-084] | platform owner | Low | Foundation | Included with Microsoft 365, including tenant-wide tool control [S-081] | GA |
 | Apps, agents, and extensions | Agent identities with sponsors; runtime protection | Microsoft Entra Agent ID; Defender real-time protection [S-116], [S-227] | platform owner | High | Production | Microsoft Agent 365 (manual registry review) | GA; lifecycle policies preview (2026-11-18) |
 | Threat protection | Built-in prompt injection and jailbreak protections | Copilot prompt defense [S-117] | operations and support | Low | Controlled pilot | E5 baseline | GA |
 | Threat protection | Insider Risk Management risky AI usage policy | "Risky AI usage" template [S-225] | security and compliance reviewer | Medium | Production | E5 (E3: monthly audit review) | GA |
 | Compliance and audit | Audit of Copilot and Cowork interactions | Purview Audit [S-103] | security and compliance reviewer | Low | Foundation | E5 (E3: Audit (Standard), 180 days [S-229]) | GA |
 | Compliance and audit | Retention for Copilot experiences | Retention policies [S-104] | security and compliance reviewer | Low | Controlled pilot | E5 baseline | GA |
+
+A change to a control's stage or minimum tier is a stage criteria change and follows the criteria change control in [Stage criteria](../10-roadmap-maturity/stage-criteria.md).
 
 ### Control baseline tier add-ons
 
@@ -122,7 +124,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-Baseline status is Foundation stage evidence in the [roadmap](../10-roadmap-maturity/index.md) and feeds SEC-L in [measurement](../09-measurement-kpis/kpi-catalog.md). Exceptions follow [approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md).
+Baseline status is Foundation stage evidence in the [roadmap](../10-roadmap-maturity/stage-criteria.md) and feeds SEC-L in [measurement](../09-measurement-kpis/kpi-catalog.md). Exceptions follow [approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md).
 
 ## Known limitations and status
 

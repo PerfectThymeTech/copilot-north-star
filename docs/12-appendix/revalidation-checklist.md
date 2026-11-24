@@ -141,6 +141,27 @@ Pages to update: [Measurement and KPIs](../09-measurement-kpis/index.md) and its
 - [ ] Sensitivity labels in the Microsoft Purview Data Map (preview; Purview data governance retiring) and Fabric label protection on exports [S-479], [S-478].
 - [ ] Report name concealment for the Cowork usage report and its CSV export, not documented on the Cowork report page [S-159], [S-180].
 
+## Roadmap and maturity items
+
+Pages to update: [Roadmap and maturity](../10-roadmap-maturity/index.md) and its subpages.
+
+- [ ] Whether admin center User access covers unlicensed Copilot Chat users and pay-as-you-go agents, and whether "No users" stops Agent Builder creation [S-087], [S-265].
+- [ ] Whether Standard or Deferred release governs Copilot Chat, agents, or Cowork, and the Targeted release retirement in January 2027 [S-224].
+- [ ] Frontier preview terms (no SLA, no HIPAA BAA, ISO 27001, 27002, and 27018 not met) and newly published Frontier agents only for enrolled users [S-223].
+- [ ] Agent block propagation time and the audit event for a block [S-024], [S-086].
+- [ ] Agent 365 risk view rollout, the risk-count lag, and the license needed for risk signals (E7 or Agent 365) [S-082], [S-081].
+- [ ] DSPM naming (the new DSPM, generally available, versus "DSPM for AI (classic)" in capability tables) and a DSPM license matrix [S-491], [S-112].
+- [ ] Microsoft adoption phase names (Plan, Implement, Adopt, Manage, Improve versus the Success Kit's four phases) for the section 07 wave mapping [S-494], [S-151].
+- [ ] Agentic AI adoption maturity model levels, pillars, and the guidance against a single overall score [S-484], [S-495].
+- [ ] Audit (Premium) default retention for Copilot records (180 days without a retention policy) and the 180-day audit search range [S-454], [S-488].
+- [ ] Oversharing blueprint structure (three pillars since 2026-11-11) [S-096].
+- [ ] Readiness report coverage (Microsoft 365 Copilot only) and government cloud availability [S-157].
+- [ ] A group-scoped Conditional Access enforcement report (the insights workbook filters by user) [S-465], [S-490].
+- [ ] Registry export format (CSV versus Excel) and retention of Agent 365 registry and risk data [S-082].
+- [ ] Researcher and Analyst controls: outside agent settings [S-083] versus blocked like agents [S-086].
+- [ ] Which registry agent types carry a Microsoft Entra agent identity [S-246], [S-374].
+- [ ] End date of Copilot Chat unpinning (two January 2026 dates on one page) [S-493].
+
 ## How to revalidate
 
 1. Open the [source register](./source-register.md) and re-check sources in the order above.
