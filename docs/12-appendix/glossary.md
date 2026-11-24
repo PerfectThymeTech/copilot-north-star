@@ -60,8 +60,8 @@ Copilot Studio is out of scope for this North Star; it is not defined here.
 | KPI | A measure group with a dimension, a type (leading or outcome), one or more measures, an owner, a source of record per measure, a status, a review cadence, and a known coverage gap. Defined in the section 09 KPI catalog. | [S-001] | KPI | – |
 | Leading indicator | A KPI that predicts an outcome and can be acted on before the outcome appears. | [S-001] | leading indicator | – |
 | Outcome metric | A KPI that shows the result achieved. | [S-001] | outcome metric | – |
-| Maturity stage | One of five North Star stages (Foundation, Controlled pilot, Production, Scale, Agentic enterprise), each with objectives, mandatory controls, KPIs, and exit criteria. A North Star design, not a Microsoft-defined model. | [S-001] | maturity stage | – |
-| Stage gate | A review at which the AI council advances, holds, or reverts a maturity stage based on an evidence pack. | [S-001] | stage gate | – |
+| Maturity stage | One of five North Star stages (Foundation, Controlled pilot, Production, Scale, Agentic enterprise), each with objectives, mandatory controls, KPIs, and exit criteria, and a typical duration used as a planning estimate only. A North Star design; Microsoft's Agentic AI adoption maturity model is a separate diagnostic. | [S-001] | maturity stage | phase (for a stage) |
+| Stage gate | A review at which the AI council decides a maturity stage on an evidence pack: placement, advance, advance with conditions, hold, target confirmed, scoped revert, or organization revert. A gate takes the name of the stage it closes, so the Production gate is the gate from Production to Scale. | [S-001] | stage gate | Gate 1 to Gate 4 numbering |
 | Frontier | Microsoft's opt-in program that gives admin-selected users preview access to features before general availability; managed under Copilot > Settings in the Microsoft 365 admin center. Preview, subject to change. | [S-223] | Frontier | – |
 | Standard release and Deferred release | The default release audience for generally available features, and an audience that receives them about 30 days later; they apply to the services listed in the source, not to Microsoft 365 Apps. | [S-223], [S-224] | Standard release, Deferred release | – |
 | Message center | The Microsoft 365 admin center feed (Health > Message center) of upcoming changes, with a relevance recommendation and release status. | [S-222] | Message center | – |
@@ -130,6 +130,17 @@ Copilot Studio is out of scope for this North Star; it is not defined here.
 | Pull identity | The managed identity that runs one automated measurement pull with least-privilege application permissions and recorded admin consent; separate from the load-step identity. | [S-001] | pull identity | – |
 | Restricted analyst workspace | The access-logged Power BI workspace, labeled like the restricted landing area, where only named Insights Analysts use the Viva Insights Power BI templates. | [S-001] | restricted analyst workspace | – |
 | Custom consumption query | Viva Insights advanced analysis query that returns Copilot Credit consumption (credits and sessions per person, service, and day). | [S-428] | custom consumption query | – |
+| Stage criterion | An exit criterion of a maturity stage, written so it can be marked met or not met, with a dimension, a criterion level, and a class (mandatory control, control criterion, or other). | [S-001] | stage criterion | exit requirement |
+| Evidence clause | The stage criterion for one dimension (cost, governance, security, extensibility, adoption, integration, measurement), linking the page that explains how to produce its evidence. | [S-001] | evidence clause | – |
+| Evidence pack | The set of evidence items the program lead (or a business-unit governance lead for a unit) assembles for a stage gate: the fixed items, the mandatory controls, and one item per evidence clause; group-level data only, kept 3 years. | [S-001] | evidence pack | gate package |
+| Criterion level | Organization or business unit; organization criteria count as met for a business unit while the organization's assessment shows them met. | [S-001] | criterion level | – |
+| Gate condition | An unmet criterion of class "other" that the AI council accepts at an advance, with an owner and a due date of at most one quarter. | [S-001] | gate condition | – |
+| Placement decision | The AI council decision that places an organization that started without the North Star in the first stage whose exit criteria are not all met, counting from Foundation. | [S-001] | placement decision | – |
+| Target confirmed | The AI council decision that all exit criteria of the target stage are met, without advancing the stage. | [S-001] | target confirmed | – |
+| Targeted re-check | A check of only the criteria and controls a trigger affects, never the full gate. | [S-001] | targeted re-check | re-gate |
+| Scoped revert | Withdrawing or narrowing one capability or one business unit after a problem, while the organization keeps its stage. | [S-001] | scoped revert | – |
+| Organization revert | Moving the organization back one stage, only when a mandatory control fails organization-wide beyond its section 05 containment target. | [S-001] | organization revert | – |
+| Fast track | A business unit joining at Scale that takes the organization's stage directly because it reuses only approved scenarios, extensions, and integrations and has no regulated-unit or residency requirements. | [S-001] | fast track | – |
 
 ## Canonical roles
 
@@ -149,6 +160,7 @@ Front matter `audience` values in section pages must come from this list.
 | enterprise architect | Owns the North Star architecture and its consistency. |
 | cost owner | Accountable for the budget, spending policies, and license reclamation decisions for a scope; often the business owner or a named delegate. |
 | finance partner | Sets the funding approach and reviews forecasts and cost allocation. |
+| executive sponsor | Sponsors the Copilot and Cowork program, sits on the AI council, and accepts the overall residual risk at each stage gate. Microsoft's agentic center of excellence lists the role [S-094]. |
 
 ## Architecture components
 
