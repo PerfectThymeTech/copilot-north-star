@@ -22,7 +22,7 @@ The program lead, or the business-unit governance lead for a unit, assembles the
 
 ### Evidence packs: fixed items
 
-North Star default, adjustable: the pack template per gate, made of these fixed items plus the gate tables below. The Foundation gate has no earlier-stage item; a control marked "evidenced by" a clause in [Stage criteria](./stage-criteria.md) gets no separate item; a business-unit pack links the organization's evidence for organization criteria.
+North Star default, adjustable: the pack template per gate, made of these fixed items plus the gate tables below. The Foundation gate has no earlier-stage item; a control marked "evidenced by" a clause in [Stage criteria](./stage-criteria.md) gets no separate item; a business-unit pack links the organization's evidence for organization criteria. In an assembled pack, each item also records its date and its status (met, not met, or not applicable).
 
 | Item | Content | Producer | Producing page | Acceptance rule | Evidence type (age) |
 |---|---|---|---|---|---|

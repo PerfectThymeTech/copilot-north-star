@@ -84,7 +84,7 @@ North Star default, adjustable.
 
 ### Roadmap planning: Microsoft adoption phases
 
-In the North Star, Microsoft's adoption phases run inside each wave ([Adoption strategy](../07-adoption-change/adoption-strategy.md)); the five stages are the program-level gates, and neither phase model is mapped onto them. Microsoft's phase names differ (verified 2026-11-24): the adoption site and the Microsoft Learn Copilot contents use Plan, Implement, Adopt, Manage, and Improve (Improve/Extend on the adoption site) [S-494], while the Success Kit keeps Get ready, Onboard & engage, Deliver impact, and Extend & optimize [S-151].
+How Microsoft's adoption phases relate to the stages is stated on the [overview](./index.md); neither phase model is mapped onto the stages. Microsoft's phase names differ (verified 2026-11-24): the adoption site and the Microsoft Learn Copilot contents use Plan, Implement, Adopt, Manage, and Improve (Improve/Extend on the adoption site) [S-494], while the Success Kit keeps Get ready, Onboard & engage, Deliver impact, and Extend & optimize [S-151].
 
 ## Recommendations
 

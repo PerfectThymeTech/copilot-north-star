@@ -41,7 +41,7 @@ North Star default, adjustable, for the starting stage, the fast track, and the 
 |---|---|---|---|---|---|
 | Scale entry with the organization | Live in the waves at the organization's Production gate | Met in its waves | Scale | Its wave evidence in that gate's pack | Gate rules apply |
 | Controlled pilot start | Joins after the organization reached Scale (default) | All | Controlled pilot | Unit criteria at its own Controlled pilot gate (the gate from Controlled pilot to Production) and Production gate | No wave until met; at its gates, [gate rules](./gate-reviews.md) |
-| Fast track | Joins after Scale; reuses only scenarios, extensions, and integrations approved at the organization's stage; no regulated-unit or residency requirements | All | The organization's stage, approved by the AI council | Unit criteria at the next quarterly steering review | Unit gaps: gate conditions, due within one quarter; false condition or failed mandatory control: scoped revert to Controlled pilot |
+| Fast track | Joins after Scale; reuses only scenarios, extensions, and integrations approved at the organization's stage; no regulated-unit or residency requirements | All | The organization's stage, approved by the AI council | Unit criteria at the next quarterly steering review | Unit gaps: [gate conditions](./gate-reviews.md) with an owner, due within one quarter, never on mandatory controls or control criteria; false condition or failed mandatory control: scoped revert to Controlled pilot |
 
 A fast-track condition is false when the unit has regulated-unit or residency requirements or uses unapproved items; a reverted unit then follows the Controlled pilot start. Mandatory controls and control criteria are never conditional.
 
@@ -87,7 +87,7 @@ Illustrative example, building on the compliance evidence example in [Worked exa
 
 ## Recommendations
 
-1. Keep one record per unit (stage, target stage, entry path, governance lead, regions, exceptions) in a tool of the organization's choice.
+1. Keep one record per unit (stage, target stage and target confirmed date, entry path and entry date, governance lead, regions, exceptions) in a tool of the organization's choice.
 2. Check fast-track conditions against the integration and region inventories.
 3. Clear a region's residency, legal, and works council requirements before its first wave.
 4. Apply the regulated business unit pattern before a regulated unit's first wave.

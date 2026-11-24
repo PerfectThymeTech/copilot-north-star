@@ -86,7 +86,7 @@ The AI council decision record (tool: the organization's choice) keeps for each 
 | Field | Content |
 |---|---|
 | Gate and scope | Gate name; organization or business unit |
-| Result | One of the seven decision options |
+| Result | One of the seven decision options, with the recorded rationale |
 | Named KPI status | From the KPI extract, under the section 09 gate hold rule |
 | Conditions | Criterion (class "other" only), owner, due date of at most one quarter |
 | Not-applicable confirmations | Criterion, inventory proof, reason |

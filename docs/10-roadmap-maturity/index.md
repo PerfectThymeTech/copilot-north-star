@@ -164,7 +164,7 @@ flowchart LR
 - Release preferences (verified 2026-11-24): Deferred release covers listed services only; whether it or Standard release governs Copilot Chat, agents, or Cowork is not documented by Microsoft; Targeted release retires in January 2027 [S-224].
 - Foundation agent access (verified 2026-11-24): whether User access covers unlicensed Copilot Chat users and pay-as-you-go agents, or stops Agent Builder creation, is not documented by Microsoft [S-087], [S-265]; a recorded tenant test closes the gap ([capabilities and controls](./capabilities-and-controls.md)).
 - Licensing (verified 2026-11-24): Microsoft Agent 365 is generally available for the commercial segment, per user [S-024]; its registry and block come with the Microsoft cloud subscription, while risk signals need Agent 365 or Microsoft 365 E7 [S-081], [S-082]. Conditional Access needs Microsoft Entra ID P1 [S-465], access reviews Microsoft Entra ID Governance or Microsoft Entra Suite [S-202], and Cowork a Microsoft 365 Copilot license with usage-based billing [S-045], [S-006]. Prices are in [licensing and cost](../03-licensing-and-cost/index.md).
-- Microsoft's adoption phase names differ between its adoption site and the Success Kit decks [S-151] (verified 2026-11-24); section 07 keeps its mapping.
+- Microsoft's adoption phase names differ between its adoption site and the Success Kit decks [S-151] (verified 2026-11-24; details on [roadmap planning](./roadmap-planning.md)); section 07 keeps its mapping.
 - Government and sovereign clouds: the readiness report, Deferred release, and Frontier aren't available in government clouds [S-157], [S-224].
 
 ## Deferred detail
