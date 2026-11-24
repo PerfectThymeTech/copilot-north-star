@@ -81,6 +81,15 @@ Reconcile with the monthly bill [S-437]; showback: [Usage tracking and showback]
 
 Measurement uses the monthly Graph audit query; the 7-day Management Activity API [S-456] is only a near-real-time option for section 05 security monitoring.
 
+### Data sources: integration telemetry
+
+Verified 2026-11-24. Telemetry of the custom integration components that section 08 operates; service levels and recovery targets stay in [integration operations](../08-integration-workflows/integration-operations.md).
+
+| Source | Data | Status (date) | License | Minimum group | Latency | History | Role | Export | Snapshot or load |
+|---|---|---|---|---|---|---|---|---|---|
+| Azure Monitor metrics [S-480], [S-395] | Availability, requests, and errors per component | GA | Azure subscription; platform metrics carry no ingestion or storage charge [S-480] | Not applicable | Collected every minute; availability latency not documented [S-480] | 93 days; one chart spans 30 days [S-480] | Monitoring Reader at resource group or resource scope [S-483] | Metrics REST and batch APIs; diagnostic settings to Log Analytics [S-480] | Direct; snapshot |
+| Application Insights and Log Analytics [S-369], [S-481] | Requests, dependencies, and errors of MCP servers and other components; no tool arguments or results unless payload logging is on [S-369] | GA | Azure subscription; billed by ingestion, with 31 days of retention included [S-481] | Not applicable | Under 10 seconds on average [S-482] | Application Insights 90 days [S-480]; workspace default 30 days, up to 2 years, 12 years in total [S-481] | Monitoring Reader [S-483] | Log queries, workbooks | Direct; snapshot |
+
 ### Data sources: platform contribution
 
 | Platform | Measurement contribution | KPIs | License (03) | Status |
@@ -88,7 +97,7 @@ Measurement uses the monthly Graph audit query; the 7-day Management Activity AP
 | Microsoft Agent 365 | Agent and tool inventory, ownership, agent activity | GOV, REU, ADO | Registry, first-party insights: included with Microsoft cloud subscriptions; third-party insights, Graph registry API: Agent 365 or Microsoft 365 E7 [S-081]; Package Management API: Agent 365 [S-445]; Business Analytics: 50+ Copilot licenses [S-446] | GA; third-party observability and Business Analytics (estimates) Frontier |
 | Microsoft Purview | Posture, DLP and communication compliance matches, risky AI usage, audit | SEC, plus the agent and plugin aggregate | Audit (Standard): all; Content and Activity explorer analytics: E5; Copilot prompt and response analysis: E5 plus Copilot [S-236]; risky AI usage for non-Microsoft AI apps: pay-as-you-go [S-452] | GA; risky AI usage indicators preview |
 
-Microsoft positions audit for compliance and security auditing, and reports for adoption [S-142]. Purview audit role: [Measurement data foundation](./measurement-data-foundation.md); configuration stays in sections 04 to 06. Integration telemetry: Azure Monitor and Application Insights [S-395], [S-369] and [integration records](../08-integration-workflows/integration-operations.md).
+Microsoft positions audit for compliance and security auditing, and reports for adoption [S-142]. Purview audit role: [Measurement data foundation](./measurement-data-foundation.md); configuration stays in sections 04 to 06.
 
 ### Data sources: owner-supplied records
 
@@ -276,3 +285,7 @@ Only user-detail roles expose per-user data; grant them under the section 07 def
 - [S-465] Conditional Access insights and reporting workbook: https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-insights-reporting
 - [S-466] Working with Microsoft 365 usage reports in Microsoft Graph (beta): https://learn.microsoft.com/en-us/graph/api/resources/report?view=graph-rest-beta
 - [S-467] Access query results and modify existing queries (Viva Insights): https://learn.microsoft.com/en-us/viva/insights/advanced/analyst/query-results
+- [S-480] Metrics in Azure Monitor: https://learn.microsoft.com/en-us/azure/azure-monitor/metrics/data-platform-metrics
+- [S-481] Manage data retention in a Log Analytics workspace: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-retention-configure
+- [S-482] Log data ingestion time in Azure Monitor: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-ingestion-time
+- [S-483] Roles, permissions, and security in Azure Monitor: https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/roles-permissions-security

@@ -137,7 +137,7 @@ Consolidated from each section's `Deferred detail` entries.
 | 07 | Country-specific works council and employee representative requirements | 05-security-compliance-responsible-ai |
 | 07 | Automation of license review notices and the monthly re-enablement record | 11-continuous-evaluation |
 | 07 | Test sets built from recurring wrong answers | 11-continuous-evaluation |
-| 07 | Adoption evidence templates per gate | 10-roadmap-maturity |
+| 07 | Gate evidence templates | 10-roadmap-maturity |
 | 07 | Wave calendars and business unit sequencing, industry-specific persona and scenario catalogs, and learning paths | organization-specific annex (outside the North Star) |
 | 08 | Integration rollout sequencing, including per industry | 10-roadmap-maturity |
 | 08 | Evaluation of preview patterns and new Copilot APIs | 11-continuous-evaluation |

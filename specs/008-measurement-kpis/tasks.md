@@ -680,3 +680,11 @@ Task: "Create docs/09-measurement-kpis/measurement-data-foundation.md ..."
 
 - Never commit icon sets, customer data, tenant identifiers, real KPI values, or secrets
 - Commit after each phase with `type(scope): description`
+
+---
+
+## Phase 11: Convergence
+
+- [X] T046 Record the three cross-section corrections made during implementation in `docs/12-appendix/decision-log.md`. Extend DR-099 for the section 04 operations review cadence ("weekly in pilots and wave support periods, monthly otherwise") in `decision-rights-and-forums.md` and `monitoring-and-improvement.md`. Extend DR-101 for the section 07 `change-management.md` per-user uses, which now include section 05 incident investigations. Extend DR-096 for the section 05 `data-protection.md` alignment ("Label coverage feeds SEC-L and DLP matches feed SEC-O"). Add 04, 05, and 07 to each record's Affects line where missing. Per FR-023 (partial)
+- [X] T047 Add an integration telemetry row to the source tables in `docs/09-measurement-kpis/data-sources.md`, covering Azure Monitor and Application Insights for custom integration components [S-395], [S-369]. Give data, status, license, minimum group, latency, history, role, export, and snapshot or load, each verified on Microsoft Learn or marked "not documented by Microsoft". Link section 08 integration operations as the home of service levels without restating them, and keep the page's `length-justification` accurate. Per FR-017 (partial)
+- [X] T048 Align the contributing guide's follow-up row "07 | Adoption evidence templates per gate" in `docs/contributing.md` with the `docs/07-adoption-change/index.md` deferred entry "Gate evidence templates (deepen in 10-roadmap-maturity)", so both use the same topic wording. Per FR-023 (partial)
