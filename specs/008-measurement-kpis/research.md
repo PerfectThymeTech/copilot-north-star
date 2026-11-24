@@ -330,7 +330,7 @@ Section 09's new pages carry "Deferred:" entries to sections 10 and 11 or the or
 
 ## Gaps (not documented by Microsoft, verified 2026-11-23)
 
-- A cost per task, credits per completed task, or task completion flag.
+- A cost per completed task or a task completion flag (the Consumption Dashboard shows average credits per Cowork task [S-420]; implementation note 2026-11-24).
 - Cowork in the Copilot Dashboard, Adoption Score, Agent 365 activity, or DSPM AI observability.
 - A Graph API, including beta, for the Cowork, Copilot Chat, or agents usage reports, and any scheduled export in the admin center (unlicensed Copilot Chat usage is only in the audit log [S-466]).
 - Cowork task counts in the Consumption Dashboard export or the custom consumption query (credits and sessions only).
