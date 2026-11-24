@@ -617,3 +617,14 @@ Task: "Create docs/10-roadmap-maturity/evidence-packs.md ..."
 
 - Never commit icon sets, customer data, tenant identifiers, real dates, or secrets
 - Commit after each phase with `type(scope): description`
+
+---
+
+## Phase 11: Convergence
+
+- [X] T045 Add a status label to the "Pay-as-you-go Copilot Chat agents" row of the capability unlock table in `docs/10-roadmap-maturity/capabilities-and-controls.md` (pay-as-you-go billing for Copilot Chat agents carries no preview label; only the Copilot Retrieval API billing is preview, verified 2026-11-24 [S-066]) per FR-015 (partial)
+- [X] T046 State Microsoft's adoption phases running inside each wave once, on `docs/10-roadmap-maturity/index.md`, and replace the restatement in `docs/10-roadmap-maturity/roadmap-planning.md` ("Roadmap planning: Microsoft adoption phases") with a link to the overview, keeping only the phase-name inconsistency note there per FR-026 (contradicts)
+- [X] T047 Add one sentence to the fixed items intro in `docs/10-roadmap-maturity/evidence-packs.md` that each item in an assembled pack records its date and status (met or not met) per FR-011 and Key Entities: Evidence item (partial)
+- [X] T048 Add the recorded rationale to the AI council decision record fields in `docs/10-roadmap-maturity/gate-reviews.md` per Key Entities: Gate decision (partial)
+- [X] T049 In the fast-track row of the business-unit entry table in `docs/10-roadmap-maturity/federation.md`, give unit gap conditions an owner and link the conditional advance rule on `gate-reviews.md` (never on mandatory controls or control criteria) per FR-018 (partial)
+- [X] T050 Add the target confirmed date and the entry date to the business unit record in the recommendations of `docs/10-roadmap-maturity/federation.md` per Key Entities: Business unit stage record (partial)
