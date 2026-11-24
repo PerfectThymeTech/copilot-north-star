@@ -122,7 +122,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-Baseline status is Foundation stage evidence in the [roadmap](../10-roadmap-maturity/index.md) and feeds SEC-L in [measurement](../09-measurement-kpis/index.md). Exceptions follow [approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md).
+Baseline status is Foundation stage evidence in the [roadmap](../10-roadmap-maturity/index.md) and feeds SEC-L in [measurement](../09-measurement-kpis/kpi-catalog.md). Exceptions follow [approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md).
 
 ## Known limitations and status
 

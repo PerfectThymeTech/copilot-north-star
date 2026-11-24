@@ -127,7 +127,7 @@ flowchart TD
 
 ## Security, governance, and measurement implications
 
-Control configuration per tier: [Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md). Approval steps and exceptions: [Approvals and exceptions](./approvals-and-exceptions.md). Recertification on time and decision times feed GOV-L and GOV-O in [Measurement](../09-measurement-kpis/index.md).
+Control configuration per tier: [Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md). Approval steps and exceptions: [Approvals and exceptions](./approvals-and-exceptions.md). Recertification on time and decision times feed GOV-L and GOV-O in [Measurement](../09-measurement-kpis/kpi-catalog.md).
 
 ## Known limitations and status
 

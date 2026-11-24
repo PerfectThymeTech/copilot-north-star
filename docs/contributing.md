@@ -65,7 +65,14 @@ Each topic has exactly one home section. Other sections link to it instead of re
 | Integration inventory and service levels | [08 Integration operations](./08-integration-workflows/integration-operations.md) |
 | Service desk, Message center, and containment | [08 ITSM integration](./08-integration-workflows/itsm-integration.md) |
 | Worked examples per persona and industry | [08 Worked examples](./08-integration-workflows/worked-examples.md) |
-| KPI definitions and data sources | [09 Measurement and KPIs](./09-measurement-kpis/index.md) |
+| KPI definitions and source of record | [09 KPI catalog](./09-measurement-kpis/kpi-catalog.md) |
+| KPI sets, thresholds, and status | [09 Targets and thresholds](./09-measurement-kpis/targets-and-thresholds.md) |
+| Baselines and value studies | [09 Value measurement](./09-measurement-kpis/value-measurement.md) |
+| Reviews, corrective action, and gate hold | [09 Reviews and actions](./09-measurement-kpis/reviews-and-actions.md) |
+| Measurement data sources and roles | [09 Data sources](./09-measurement-kpis/data-sources.md) |
+| Measurement data store and cost pipeline | [09 Measurement data foundation](./09-measurement-kpis/measurement-data-foundation.md) |
+| Measurement privacy | [09 Measurement privacy](./09-measurement-kpis/measurement-privacy.md) |
+| Reporting views and dashboards | [09 Reporting views](./09-measurement-kpis/reporting-views.md) |
 | Exit criteria for a maturity stage | [10 Roadmap and maturity](./10-roadmap-maturity/index.md) |
 | Evaluating a newly announced feature | [11 Continuous evaluation](./11-continuous-evaluation/index.md) |
 | Term definitions and canonical role names | [Glossary](./12-appendix/glossary.md) |
@@ -101,7 +108,6 @@ Consolidated from each section's `Deferred detail` entries.
 |---|---|---|
 | 01 | Non-commercial cloud guidance | 12-appendix |
 | 02 | Component-level reference designs and sizing | 02-target-architecture |
-| 03 | Automated showback exports and unit economics workbook on the Copilot Cost Management API (beta) | 09-measurement-kpis |
 | 03 | Full industry persona catalogs | organization-specific annex (outside the North Star) |
 | 03 | Channel-specific commercial terms for Copilot licenses (discount programs stay out of scope) | 03-licensing-and-cost/purchasing-and-bundles.md |
 | 03 | Government and sovereign cloud purchasing | 03-licensing-and-cost |
@@ -110,6 +116,7 @@ Consolidated from each section's `Deferred detail` entries.
 | 03 | Per-business-unit spending policy change automation | 03-licensing-and-cost |
 | 03 | Chargeback rate cards and internal invoicing rules | A commercial annex to 03-licensing-and-cost |
 | 03 | Support cost allocation for extensions | 04-governance-operating-model |
+| 03 | Showback on generally available APIs instead of the beta Copilot Cost Management API | 11-continuous-evaluation |
 | 04 | Certification evidence templates per tier | 04-governance-operating-model |
 | 04 | Organization-specific policy texts and attestation records | 04-governance-operating-model |
 | 04 | Council member onboarding, forum agendas and minutes, and governance evidence pack templates | 04-governance-operating-model |
@@ -126,13 +133,12 @@ Consolidated from each section's `Deferred detail` entries.
 | 06 | Vendor-specific connector configurations | organization-specific annex (outside the North Star) |
 | 06 | Industry-specific maker scenario catalogs | organization-specific annex (outside the North Star) |
 | 06 | Governance record template and registry export automation | 04-governance-operating-model |
-| 07 | KPI definitions, baselines, and value reporting for adoption | 09-measurement-kpis |
-| 07 | Training completion targets and support volume and resolution KPIs | 09-measurement-kpis |
 | 07 | Champion coverage targets per maturity stage | 10-roadmap-maturity |
 | 07 | Country-specific works council and employee representative requirements | 05-security-compliance-responsible-ai |
 | 07 | Automation of license review notices and the monthly re-enablement record | 11-continuous-evaluation |
 | 07 | Test sets built from recurring wrong answers | 11-continuous-evaluation |
-| 08 | Integration KPI dashboards, integration usage and service-level dashboards, network readiness KPIs, and workflow value baselines | 09-measurement-kpis |
+| 07 | Adoption evidence templates per gate | 10-roadmap-maturity |
+| 07 | Wave calendars and business unit sequencing, industry-specific persona and scenario catalogs, and learning paths | organization-specific annex (outside the North Star) |
 | 08 | Integration rollout sequencing, including per industry | 10-roadmap-maturity |
 | 08 | Evaluation of preview patterns and new Copilot APIs | 11-continuous-evaluation |
 | 08 | Model selection and evaluation criteria for custom-engine agents | 11-continuous-evaluation |
@@ -141,10 +147,13 @@ Consolidated from each section's `Deferred detail` entries.
 | 08 | Tenant-specific Multi-Geo and residency configuration, Conditional Access values, and named location ranges | organization-specific annex (outside the North Star) |
 | 08 | Full industry scenario and persona catalogs | organization-specific annex (outside the North Star) |
 | 08 | Workflow designs for the organization's own processes and systems | organization-specific annex (outside the North Star) |
-| 09 | Numeric KPI thresholds and baselines per use case | A later measurement specification under 09-measurement-kpis |
-| 09 | Power BI and Insights Analyst report templates | 09-measurement-kpis |
+| 08 | Service level agreements and support contracts for custom integration components, and proxy and firewall configurations | organization-specific annex (outside the North Star) |
+| 09 | Evaluation of new reports and metric definition changes, and snapshot and load step automation | 11-continuous-evaluation |
+| 09 | Evidence pack templates with the KPI extract | 10-roadmap-maturity |
+| 09 | Government and sovereign cloud source availability | 12-appendix |
+| 09 | Country-specific works council requirements for measurement | 05-security-compliance-responsible-ai |
+| 09 | Target values, scorecard values, value metric catalogs, store implementation, and report layouts | organization-specific annex (outside the North Star) |
 | 10 | Sample evidence pack templates per gate | 10-roadmap-maturity |
-| 10 | Numeric thresholds per KPI and use-case tier | 09-measurement-kpis |
 | 11 | Evaluation record template and scoring scale | 11-continuous-evaluation |
 | 11 | Model selection and evaluation criteria for custom-engine agents | 11-continuous-evaluation |
 

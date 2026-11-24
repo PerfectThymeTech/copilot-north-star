@@ -129,7 +129,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-Cowork module completion is a wave readiness criterion in [Adoption strategy](./adoption-strategy.md) and supports the Agentic enterprise adoption evidence in [Roadmap and maturity](../10-roadmap-maturity/index.md). Light track reach and Copilot Academy completion extend ADO-L in [Measurement and KPIs](../09-measurement-kpis/index.md). Completion records are personal data: report them by group ([Measuring adoption](./measuring-adoption.md)); recurring [support issues](./support-and-feedback.md) change modules.
+Cowork module completion is a wave readiness criterion in [Adoption strategy](./adoption-strategy.md) and supports the Agentic enterprise adoption evidence in [Roadmap and maturity](../10-roadmap-maturity/index.md). Light track reach and Copilot Academy completion extend ADO-L in [Measurement and KPIs](../09-measurement-kpis/kpi-catalog.md). Completion records are personal data: report them by group ([Measuring adoption](./measuring-adoption.md)); recurring [support issues](./support-and-feedback.md) change modules.
 
 ## Known limitations and status
 
@@ -142,7 +142,8 @@ Verified 2026-11-19.
 ## Deferred detail
 
 - Industry- and role-specific module catalogs: [Worked examples](../08-integration-workflows/worked-examples.md) (example level; full catalogs stay organization-specific)
-- Deferred: training completion targets and KPI baselines (deepen in 09-measurement-kpis)
+- Training completion measures (ADO-L) and targets: [KPI catalog](../09-measurement-kpis/kpi-catalog.md) and [Targets and thresholds](../09-measurement-kpis/targets-and-thresholds.md).
+- Deferred: Organization-specific learning paths and learning system integration (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections
 

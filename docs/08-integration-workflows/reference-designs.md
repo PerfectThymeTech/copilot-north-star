@@ -123,7 +123,7 @@ flowchart LR
 ## Deferred detail
 
 - Deferred: Vendor-specific connector and MCP configurations (deepen in an organization-specific annex, outside the North Star)
-- Deferred: Integration usage dashboards (deepen in 09-measurement-kpis)
+- Integration usage dashboards: [Reporting views](../09-measurement-kpis/reporting-views.md).
 
 ## Related sections
 

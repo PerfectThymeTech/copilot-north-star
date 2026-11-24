@@ -143,7 +143,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-Label coverage and DLP matches feed SEC-L in [Measurement](../09-measurement-kpis/index.md). Exceptions for Cowork gaps follow [Approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md); data decisions follow [Data governance oversight](../04-governance-operating-model/data-governance-oversight.md).
+Label coverage feeds SEC-L and DLP matches feed SEC-O in [Measurement](../09-measurement-kpis/kpi-catalog.md). Exceptions for Cowork gaps follow [Approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md); data decisions follow [Data governance oversight](../04-governance-operating-model/data-governance-oversight.md).
 
 ## Known limitations and status
 

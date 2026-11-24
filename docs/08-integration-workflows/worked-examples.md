@@ -32,7 +32,7 @@ A facilities technician looks up work orders and repair procedures on a phone.
 | Extension type and tier | Declarative agent with the connector as knowledge; Medium (internal data) | [Extension types](../06-extensibility/extension-types.md); [risk tiers](../04-governance-operating-model/risk-tiers.md) |
 | Controls | Identity and access baseline; permission-trimmed answers; Microsoft Purview audit [S-103] | [Control baseline](../05-security-compliance-responsible-ai/control-baseline.md) |
 | Adoption wave | Light track; agent pinned to the technician group | [Adoption strategy](../07-adoption-change/adoption-strategy.md) |
-| KPIs | ADO-L, VAL-O (time to diagnose), QUA-O, COS-O | [KPIs](../09-measurement-kpis/index.md) |
+| KPIs | ADO-L, VAL-O (time to diagnose), QUA-O, COS-O | [KPIs](../09-measurement-kpis/kpi-catalog.md) |
 | Adaptation note | Utilities, hospitals, retail; a cloud maintenance system needs no connector agent | [Reference designs](./reference-designs.md) |
 
 ### Worked example 2: financial services compliance evidence
@@ -47,7 +47,7 @@ A compliance officer delegates quarterly evidence collection; the system of reco
 | Extension type and tier | Connector used by Cowork; High (regulated data); workflow design template mandatory | [Extension types](../06-extensibility/extension-types.md); [risk tiers](../04-governance-operating-model/risk-tiers.md) |
 | Controls | Labels and DLP [S-101]; Purview audit of connector [S-164] and Cowork [S-100]; writes need user approval [S-164] | [Data protection](../05-security-compliance-responsible-ai/data-protection.md) |
 | Adoption wave | Pilot or standard wave after the Cowork module | [Adoption strategy](../07-adoption-change/adoption-strategy.md); [training](../07-adoption-change/training-curriculum.md) |
-| KPIs | VAL-O (evidence cycle time), QUA-O, SEC-O, COS-O | [KPIs](../09-measurement-kpis/index.md) |
+| KPIs | VAL-O (evidence cycle time), QUA-O, SEC-O, COS-O | [KPIs](../09-measurement-kpis/kpi-catalog.md) |
 | Adaptation note | Insurance, pharma, energy: recurring audit or regulator packs | [Reference designs](./reference-designs.md) |
 
 ### Worked example 3: public sector or construction bid management
@@ -62,7 +62,7 @@ A bid manager delegates tender assembly through the portal's vendor-hosted MCP s
 | Extension type and tier | Plugin with skills and the remote MCP connector; High (write-capable vendor MCP server); workflow design template mandatory | [Extension types](../06-extensibility/extension-types.md); [risk tiers](../04-governance-operating-model/risk-tiers.md) |
 | Controls | Vendor review; Requests tab approval (preview, verified 2026-11-20) [S-084]; Tools registry block [S-255] (tool control needs Agent 365 or Microsoft 365 E7 [S-081]); write confirmation [S-125]; DLP [S-101] | [Agent and extension security](../05-security-compliance-responsible-ai/agent-and-extension-security.md); [threat model](../06-extensibility/extension-threat-model.md) |
 | Adoption wave | Standard wave after the Cowork module | [Adoption strategy](../07-adoption-change/adoption-strategy.md) |
-| KPIs | VAL-O (bid cycle time), QUA-O, COS-O, GOV-L | [KPIs](../09-measurement-kpis/index.md) |
+| KPIs | VAL-O (bid cycle time), QUA-O, COS-O, GOV-L | [KPIs](../09-measurement-kpis/kpi-catalog.md) |
 | Adaptation note | Engineering, defense, grants; without a vendor MCP server, apply the preference order | [Integration patterns](./integration-patterns.md) |
 
 ### Worked example 4: professional services customer briefing
@@ -77,7 +77,7 @@ A sales account manager prepares a customer briefing from mail, meetings, and CR
 | Extension type and tier | Connector, no custom build; Medium read-only, High where CRM content is labeled confidential | [Extension types](../06-extensibility/extension-types.md); [risk tiers](../04-governance-operating-model/risk-tiers.md) |
 | Controls | Labels and DLP [S-101]; CRM permissions; Copilot audit [S-103] | [Data protection](../05-security-compliance-responsible-ai/data-protection.md) |
 | Adoption wave | Premium standard wave | [Adoption strategy](../07-adoption-change/adoption-strategy.md) |
-| KPIs | ADO-O, VAL-O (preparation time), QUA-O, SEC-L | [KPIs](../09-measurement-kpis/index.md) |
+| KPIs | ADO-O, VAL-O (preparation time), QUA-O, SEC-L | [KPIs](../09-measurement-kpis/kpi-catalog.md) |
 | Adaptation note | Banking, consulting, manufacturing sales | [Reference designs](./reference-designs.md) |
 
 **Variant: the CRM's own assistant calls the Work IQ API.** It is a non-Microsoft AI tool, so the [reverse-direction rule](./integration-patterns.md) applies: a section 06 [vendor review](../06-extensibility/extension-threat-model.md); at least Medium tier ([risk tiers](../04-governance-operating-model/risk-tiers.md)); the user's delegated identity, as application-only authentication isn't supported [S-334]; an integration record before admin consent to its permissions [S-337]; and Work IQ API billing in Copilot Credits, independent of Copilot licensing [S-043], [S-338] ([credit budgeting](../03-licensing-and-cost/credit-budgeting-and-forecasting.md)). Add COS-O.

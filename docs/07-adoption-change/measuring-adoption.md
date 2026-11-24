@@ -52,6 +52,8 @@ North Star default, adjustable:
 - Keep report name concealment on unless the organization's privacy assessment (and works council consultation where required) approves identifiable reports for that review. If approved, only the cost owner and platform owner hold roles with user details (for example Reports Reader); other viewers get Usage Summary Reports Reader (with no user details) [S-159].
 - Combine smaller groups with a neighboring group, or use Viva Pulse sentiment or champion feedback.
 
+Measurement privacy rules beyond adoption reporting: [Measurement privacy](../09-measurement-kpis/measurement-privacy.md).
+
 **Fallback without approval**: users still get the 30-day organizational message: Microsoft selects inactive recipients and shows no names [S-291]; whether name concealment affects usage targeting is not documented by Microsoft (verified 2026-11-19). The champion's offer becomes an open session for low-usage groups, no manager notice is sent, and license decisions follow the group-level rule in [License lifecycle](../03-licensing-and-cost/license-lifecycle.md).
 
 ### Re-enablement default
@@ -155,7 +157,7 @@ Verified 2026-11-19.
 
 ## Deferred detail
 
-- Deferred: Value reporting and baselines for adoption outcomes (deepen in 09-measurement-kpis)
+- Value reporting and baselines for adoption outcomes: [Value measurement](../09-measurement-kpis/value-measurement.md).
 - Deferred: Automation of the monthly re-enablement record (deepen in 11-continuous-evaluation)
 
 ## Related sections

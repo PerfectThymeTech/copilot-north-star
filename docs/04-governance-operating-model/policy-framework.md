@@ -54,7 +54,7 @@ Values in italics are organization-specific placeholders; replace them.
 | Unattended or external actions | *minimize* | *n* High-tier scenarios without a human approval step | AI council |
 | Third-party extensions | *accept with controls* | *n* partner agents without vendor review | platform owner |
 | Consequential decisions about people | *avoid* | Zero Prohibited uses in production | AI council |
-| Cost overrun | *accept with controls* | Budget variance above *x*% (COS-O) | cost owner |
+| Cost overrun | *accept with controls* | Budget variance beyond the COS-O threshold ([Targets and thresholds](../09-measurement-kpis/targets-and-thresholds.md)) | cost owner |
 | Ownerless or stale assets | *minimize* | Ownerless agents unresolved after 30 days (GOV-L) | platform owner |
 
 ### Scope decision rules

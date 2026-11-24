@@ -126,7 +126,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-Detections feed [incident response](./incident-response.md); decision rights are in [decision rights and forums](../04-governance-operating-model/decision-rights-and-forums.md). Incidents by severity are measured in SEC-O in [Measurement](../09-measurement-kpis/index.md).
+Detections feed [incident response](./incident-response.md); decision rights are in [decision rights and forums](../04-governance-operating-model/decision-rights-and-forums.md). Incidents by severity are measured in SEC-O in [Measurement](../09-measurement-kpis/kpi-catalog.md).
 
 ## Known limitations and status
 

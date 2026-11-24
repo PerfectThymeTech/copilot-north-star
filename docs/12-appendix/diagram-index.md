@@ -67,8 +67,8 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-06-02 | Extensibility with Microsoft products | product-specific | 06 | docs/06-extensibility/diagrams/extensibility-overview.drawio.svg |
 | D-08-01 | Integration architecture at a glance | generic | 08 | inline |
 | D-08-02 | Integration architecture | product-specific | 08 | docs/08-integration-workflows/diagrams/integration-architecture.drawio.svg |
-| D-09-01 | Measurement framework and review cadence | generic | 09 | inline |
-| D-09-02 | Measurement sources for Copilot and Cowork | product-specific | 09 | docs/09-measurement-kpis/diagrams/measurement-sources.drawio.svg |
+| D-09-01 | Measurement model at a glance | generic | 09 | inline |
+| D-09-02 | Measurement landscape | product-specific | 09 | docs/09-measurement-kpis/diagrams/measurement-landscape.drawio.svg |
 | D-10-01 | Maturity stage gates | generic | 10 | inline |
 | D-10-02 | Microsoft controls introduced at each maturity stage | product-specific | 10 | docs/10-roadmap-maturity/diagrams/maturity-controls.drawio.svg |
 | D-11-01 | Feature evaluation flow | generic | 11 | inline |
@@ -131,3 +131,19 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-08-23 | Compliance evidence: Copilot Cowork with a federated connector | product-specific | 08 | docs/08-integration-workflows/diagrams/example-compliance-evidence.drawio.svg |
 | D-08-24 | Bid management: Copilot Cowork with a vendor-hosted MCP server | product-specific | 08 | docs/08-integration-workflows/diagrams/example-bid-management.drawio.svg |
 | D-08-25 | Customer briefing: CRM connector and the Work IQ API variant | product-specific | 08 | docs/08-integration-workflows/diagrams/example-customer-briefing.drawio.svg |
+| D-09-03 | KPI anatomy | generic | 09 | inline |
+| D-09-04 | Source-of-record map | product-specific | 09 | docs/09-measurement-kpis/diagrams/kpi-catalog.drawio.svg |
+| D-09-05 | Status rule | generic | 09 | inline |
+| D-09-06 | Thresholds by stage and risk tier, with their control sources | product-specific | 09 | docs/09-measurement-kpis/diagrams/targets-and-thresholds.drawio.svg |
+| D-09-07 | Value study timeline | generic | 09 | inline |
+| D-09-08 | Value evidence flow | product-specific | 09 | docs/09-measurement-kpis/diagrams/value-measurement.drawio.svg |
+| D-09-09 | Review and action loop with gate hold | generic | 09 | inline |
+| D-09-10 | Evidence pack production | product-specific | 09 | docs/09-measurement-kpis/diagrams/reviews-and-actions.drawio.svg |
+| D-09-11 | Measurement source categories | generic | 09 | inline |
+| D-09-12 | Microsoft measurement sources | product-specific | 09 | docs/09-measurement-kpis/diagrams/data-sources.drawio.svg |
+| D-09-13 | Staged measurement data foundation | generic | 09 | inline |
+| D-09-14 | Production data flow with the restricted load step | product-specific | 09 | docs/09-measurement-kpis/diagrams/measurement-data-foundation.drawio.svg |
+| D-09-15 | Measurement privacy flow | generic | 09 | inline |
+| D-09-16 | Measurement privacy controls in Microsoft 365 | product-specific | 09 | docs/09-measurement-kpis/diagrams/measurement-privacy.drawio.svg |
+| D-09-17 | Audiences and access | generic | 09 | inline |
+| D-09-18 | Views on the store with Microsoft Entra groups | product-specific | 09 | docs/09-measurement-kpis/diagrams/reporting-views.drawio.svg |

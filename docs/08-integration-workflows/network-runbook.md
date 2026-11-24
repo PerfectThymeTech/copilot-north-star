@@ -141,7 +141,8 @@ flowchart LR
 
 ## Deferred detail
 
-- Deferred: Network readiness KPIs (deepen in 09-measurement-kpis)
+- Network readiness measure (REL-L): [KPI catalog](../09-measurement-kpis/kpi-catalog.md).
+- Deferred: Tenant-specific proxy and firewall configurations (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections
 
