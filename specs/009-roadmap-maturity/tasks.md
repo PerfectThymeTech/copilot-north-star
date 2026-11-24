@@ -186,7 +186,7 @@
 
 **Independent Test**: For the sample organization (Copilot Chat on for all employees, 300 Microsoft 365 Copilot licenses in two business units, Cowork not enabled, audit on, no oversharing assessment), a reader determines the current stage and lists the unmet exit criteria per dimension with their owners (spec US1, SC-001, SC-007).
 
-- [ ] T006 [P] [US1] Create `docs/10-roadmap-maturity/stage-criteria.md` (audience: program lead, AI council, enterprise architect, platform owner, security and compliance reviewer), with a `length-justification` (the five stage tables with one evidence clause per dimension must stay together as the single home of gate criteria). It covers:
+- [X] T006 [P] [US1] Create `docs/10-roadmap-maturity/stage-criteria.md` (audience: program lead, AI council, enterprise architect, platform owner, security and compliance reviewer), with a `length-justification` (the five stage tables with one evidence clause per dimension must stay together as the single home of gate criteria). It covers:
   - one line per stage (objectives, KPIs as ids linked to `../09-measurement-kpis/kpi-catalog.md`, entry criteria: the previous stage's exit criteria; Foundation: executive sponsor and program lead named), then one table per stage "Dimension | Exit criterion (evidence clause) | Level | Class | Producing page" with a mandatory controls row (class mandatory control; the stage's mandatory controls are control criteria of its own gate, with a link to the gate scope in `gate-reviews.md`; the row includes "section 05 baseline controls for this stage in place, for the risk tiers in use" linking `../05-security-compliance-responsible-ai/control-baseline.md`, which replaces the Foundation-only "security control baseline" wording; a control already shown by a clause reads "evidenced by the <dimension> clause"; the pipeline-dependent Production controls carry the not-applicable rule), a cross-cutting row, and the seven dimension rows exactly as in the research R3 table, keeping every existing clause's meaning and quoted label, moving "baselines recorded (VAL-L)" from the Foundation cross-cutting row to the Foundation measurement clause, tagging the Controlled pilot extensibility clause "business unit" (the catalog part is met with the organization's catalog evidence under the criterion-level rule), and adding only the changes marked there (Foundation security "agent access test recorded"; Controlled pilot cost "pay-as-you-go billing policy with budget and alerts where pilot groups use metered agents"; Controlled pilot governance "including the sources of pilot connectors"; the four adoption clauses with champion coverage; the five measurement clauses);
   - the Controlled pilot objective "Validate scenarios with named groups: built-in capabilities, skills-only plugins, agents, Cowork, prebuilt connectors, and custom integrations for named pilot groups", noting the change from "built-in capabilities and skills-only plugins first" with a link to the decision log;
   - mandatory controls per stage from the old overview table, plus Foundation "agent access off outside the platform test group" and "Copilot settings reviewed" (link `capabilities-and-controls.md`), and Agentic enterprise "runtime risk monitoring" realized through Microsoft Agent 365 risk signals, which need Microsoft 365 E7 or Agent 365 [S-082];
@@ -198,7 +198,7 @@
   - edge case as a short bullet: a criterion that depends on a preview or Frontier feature, or on a feature Microsoft withdraws, uses a generally available alternative or is waived through a section 04 exception with an expiry (link `../04-governance-operating-model/approvals-and-exceptions.md`), and the change follows criteria change control;
   - generic diagram `D-10-03` (stage criteria anatomy: stage → objectives, mandatory controls, KPIs, entry criteria, exit criteria → evidence clause per dimension → level (organization, business unit) → class (mandatory control, control criterion, other) → producing page → assessment status);
   - deferred: "Organization-specific numeric targets per criterion (deepen in an organization-specific annex, outside the North Star)".
-- [ ] T007 [US1] Create `docs/10-roadmap-maturity/diagrams/stage-criteria.drawio.svg` and embed it in `stage-criteria.md` as `D-10-04` (evidence clause production) with Steps, Legend, Caption, Description, and Sources (depends on T006):
+- [X] T007 [US1] Create `docs/10-roadmap-maturity/diagrams/stage-criteria.drawio.svg` and embed it in `stage-criteria.md` as `D-10-04` (evidence clause production) with Steps, Legend, Caption, Description, and Sources (depends on T006):
   - **Boundaries**:
     - Microsoft 365 admin center (labeled shape): cost management and spending policies, agent settings, usage reports;
     - Microsoft Agent 365 (`Agent365_scalable` icon): registry with owners;
@@ -215,7 +215,7 @@
     6. Integration evidence comes from integration records and Azure Monitor (section 08).
     7. Measurement evidence comes from the KPI scorecard or store (section 09).
     8. Each clause links its producing page, and the gate checks the clauses of the stage it closes.
-- [ ] T008 [P] [US1] Create `docs/10-roadmap-maturity/maturity-assessment.md` (audience: program lead, AI council, business-unit governance lead, enterprise architect); add a `length-justification` only if the page exceeds 900 words. It covers:
+- [X] T008 [P] [US1] Create `docs/10-roadmap-maturity/maturity-assessment.md` (audience: program lead, AI council, business-unit governance lead, enterprise architect); add a `length-justification` only if the page exceeds 900 words. It covers:
   - the method as numbered steps (set the scope; collect evidence per criterion; mark met, not met, or not applicable; record gaps with owner, producing page, and roadmap item; propose placement or confirm the stage; the AI council receives the result) (North Star default, home here: the assessment method);
   - the assessment record table "Criterion | Level | Status (met, not met, not applicable) | Evidence | Gap | Gap owner | Producing page | Roadmap item" with an illustrative row in placeholders;
   - the trigger and scope table "Trigger | Assessor | Criteria checked | Receives" (rows: before a gate review; a business unit joins; after an organization revert; yearly; first placement; after target confirmed) (North Star default, home here);
@@ -225,7 +225,7 @@
   - edge cases as short bullets: capabilities live beyond the placed stage; a small organization with one business unit (not applicable with inventory proof); a merger or reorganization (units assessed again);
   - generic diagram `D-10-05` (assessment and placement: scope → evidence per criterion → met, not met, not applicable (inventory proof) → count from Foundation → first stage not fully met → gaps with owner, producing page, roadmap item → AI council placement decision);
   - deferred: "Assessment questionnaires and tooling (deepen in an organization-specific annex, outside the North Star)".
-- [ ] T009 [US1] Create `docs/10-roadmap-maturity/diagrams/maturity-assessment.drawio.svg` and embed it as `D-10-06` (assessment evidence from Microsoft sources) (depends on T008):
+- [X] T009 [US1] Create `docs/10-roadmap-maturity/diagrams/maturity-assessment.drawio.svg` and embed it as `D-10-06` (assessment evidence from Microsoft sources) (depends on T008):
   - **Boundaries**:
     - Microsoft 365 admin center (labeled shape): Copilot readiness report, agent settings, spending policies;
     - Microsoft Purview (labeled shape): audit status, DSPM data risk assessment;
@@ -241,14 +241,14 @@
     6. Admin center settings show agent access, spending policies, and Cowork access.
     7. The program lead records the status per criterion and turns gaps into roadmap items.
     8. The AI council receives the result and decides the placement.
-- [ ] T010 [US1] Resolve and register for the stage criteria in `docs/07-adoption-change/measuring-adoption.md`, `docs/07-adoption-change/champions-and-community.md`, `docs/09-measurement-kpis/targets-and-thresholds.md`, `docs/06-extensibility/release-pipeline.md`, and `docs/12-appendix/` (depends on T006–T009):
+- [X] T010 [US1] Resolve and register for the stage criteria in `docs/07-adoption-change/measuring-adoption.md`, `docs/07-adoption-change/champions-and-community.md`, `docs/09-measurement-kpis/targets-and-thresholds.md`, `docs/06-extensibility/release-pipeline.md`, and `docs/12-appendix/` (depends on T006–T009):
   - in `docs/07-adoption-change/measuring-adoption.md`, update the adoption clause labels word for word with `stage-criteria.md`: Controlled pilot "pilot wave closed, an active champion in every pilot team"; Production "light track open, pilot and one further wave closed, support targets met, an active champion in every team of each live wave"; Scale "organization-wide launch done, re-enablement running, champion ratio met across the wave program"; Agentic enterprise "Cowork module, Frontier subset, and Scale champion coverage sustained"; add "champion roster per team" to the producing activity of the four rows; change the link to the gate criteria on that page to `../10-roadmap-maturity/stage-criteria.md`;
   - in `docs/07-adoption-change/champions-and-community.md`, replace "Deferred: Champion coverage targets per maturity stage (deepen in 10-roadmap-maturity)" with `- Champion coverage per stage: adoption clauses in [Stage criteria](../10-roadmap-maturity/stage-criteria.md); thresholds in [Targets and thresholds](../09-measurement-kpis/targets-and-thresholds.md).` and add "Deferred: Country-specific champion recognition and incentive rules (deepen in an organization-specific annex, outside the North Star)";
   - in `docs/09-measurement-kpis/targets-and-thresholds.md`, add the row `| ADO-L Champion coverage per team | – | 100% of pilot teams | 100% of teams in live waves | 100% of teams meet the section 07 ratio | 100% (Scale coverage sustained) | – | 0 |` after the existing ADO-L rows, and one sentence under the table linking `../07-adoption-change/champions-and-community.md` (ratio) and `../10-roadmap-maturity/stage-criteria.md` (clause);
   - in `docs/06-extensibility/release-pipeline.md`, add to "Release pipeline: update and rollback" one sentence: "North Star default, adjustable: the pipeline releases on a monthly schedule; two consecutive stable monthly releases meet the Production criterion in [Stage criteria](../10-roadmap-maturity/stage-criteria.md)."; keep the page within its length rule;
   - append `D-10-03` to `D-10-06` at the end of `docs/12-appendix/diagram-index.md` (after the last row) with the session-local helper `diagidx_005.py`;
   - add the new source ids cited by the US1 pages (S-490) with `sources_009.py add`, and `Used in` 10 for reused sources (for example S-106, S-112).
-- [ ] T011 [US1] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US1 files (keeping broken links to sibling section 10 pages, per the Links rule), and run SC-001 and SC-007 from `specs/009-roadmap-maturity/quickstart.md`
+- [X] T011 [US1] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US1 files (keeping broken links to sibling section 10 pages, per the Links rule), and run SC-001 and SC-007 from `specs/009-roadmap-maturity/quickstart.md`
 
 **Checkpoint**: US1 complete and independently reviewable (MVP)
 
@@ -260,7 +260,7 @@
 
 **Independent Test**: For the gate from Controlled pilot to Production, a reader assembles the evidence pack (every item, its producer, its producing page, and its acceptance rule) and states the decision when one control KPI has no data (spec US2, SC-002).
 
-- [ ] T012 [P] [US2] Create `docs/10-roadmap-maturity/gate-reviews.md` (audience: AI council, executive sponsor, program lead, security and compliance reviewer, business-unit governance lead); add a `length-justification` only if the page exceeds 900 words. It covers:
+- [X] T012 [P] [US2] Create `docs/10-roadmap-maturity/gate-reviews.md` (audience: AI council, executive sponsor, program lead, security and compliance reviewer, business-unit governance lead); add a `length-justification` only if the page exceeds 900 words. It covers:
   - the gate process as numbered steps: the program lead (or the business-unit governance lead for a unit) assembles the pack; the monthly program review prepares it; the security and compliance reviewer rates the residual risk; the AI council decides at the quarterly steering review or an extra review when the evidence is ready (link `../04-governance-operating-model/decision-rights-and-forums.md` and `../09-measurement-kpis/reviews-and-actions.md`); gate scope (North Star default, home here): the gate checks the exit criteria and mandatory controls of the stage it closes, plus the mandatory controls of all earlier stages;
   - gate names (North Star default, home here), with all five gates written in full;
   - the decision options table "Result | When | What changes | Record" with the seven results (North Star default, home here); target confirmed links `sustain-and-revert.md`; scoped and organization revert link `sustain-and-revert.md`; placement links `maturity-assessment.md`;
@@ -271,7 +271,7 @@
   - edge case as a short bullet: when the executive sponsor or the AI council changes, decision rights are confirmed again under section 04 before the next gate (link `../04-governance-operating-model/decision-rights-and-forums.md`);
   - generic diagram `D-10-07` (gate decision flow: pack → hold rule check → criteria met? → advance; other criteria unmet → advance with conditions or hold; control criterion unmet → hold; target stage fully met → target confirmed; problem after the stage → scoped revert or organization revert);
   - deferred: "Organization-specific AI council templates and meeting records (deepen in an organization-specific annex, outside the North Star)".
-- [ ] T013 [US2] Create `docs/10-roadmap-maturity/diagrams/gate-reviews.drawio.svg` and embed it as `D-10-08` (gate forums and records) (depends on T012):
+- [X] T013 [US2] Create `docs/10-roadmap-maturity/diagrams/gate-reviews.drawio.svg` and embed it as `D-10-08` (gate forums and records) (depends on T012):
   - **Boundaries**:
     - program: program lead (`People` glyph), monthly program review (`Calendar Month` glyph), evidence pack (`Clipboard Task List` glyph) in the evidence pack store (labeled neutral shape, the organization's choice);
     - AI council (`People Team` glyph) with the executive sponsor and the security and compliance reviewer; decision record (`Document Bullet List` glyph); section 12 decision log (labeled shape); section 04 exception (`Lock Shield` glyph);
@@ -285,7 +285,7 @@
     6. A held gate is released before recovery only through a time-limited section 04 exception.
     7. After an advance, Microsoft Entra groups and admin center settings widen per the capability unlock table.
     8. Changes to the model go to the section 12 decision log.
-- [ ] T014 [P] [US2] Create `docs/10-roadmap-maturity/evidence-packs.md` (audience: program lead, AI council, security and compliance reviewer, platform owner, cost owner), with a `length-justification` (four gate templates, the KPI extract layout, and the platform evidence table must stay together so one pack can be assembled from one page). It covers:
+- [X] T014 [P] [US2] Create `docs/10-roadmap-maturity/evidence-packs.md` (audience: program lead, AI council, security and compliance reviewer, platform owner, cost owner), with a `length-justification` (four gate templates, the KPI extract layout, and the platform evidence table must stay together so one pack can be assembled from one page). It covers:
   - fixed items and the per-gate templates: one table per gate (Foundation gate, Controlled pilot gate, Production gate, Scale gate) "Item | Content | Producer | Producing page | Acceptance rule | Evidence type (age)", listing the fixed items, the item "mandatory controls of earlier stages" (control KPI status from the KPI extract; dated confirmation by the platform owner and the security and compliance reviewer for controls without a KPI), one item per mandatory control of the closing stage not already evidenced by a clause, and one item per evidence clause of that stage (from `stage-criteria.md`); short variants for placement (all stages' criteria) and target confirmed (the target stage's criteria plus all mandatory controls) (North Star default, home here); the Production gate includes the operational acceptance handover and the "audit retention verified" item with the acceptance rule "a Purview audit retention policy covers Copilot and Cowork records for the period section 05 requires; Audit (Premium) keeps them 180 days by default" [S-454], and states that the two release criteria and the pipeline-dependent mandatory controls are not applicable, with the inventory as proof, when no Medium- or High-tier item exists (link `stage-criteria.md`);
   - the KPI extract layout: one row per KPI the stage names, grouped by dimension, with the section 09 fields linked to `../09-measurement-kpis/reviews-and-actions.md`, not redefined;
   - evidence age, privacy, and retention (North Star defaults, home here);
@@ -296,7 +296,7 @@
   - inconsistencies with dates: Audit (Premium) "up to one year" needs a retention policy for Copilot records [S-454]; registry export described as CSV and Excel [S-082]; DSPM naming ("DSPM for AI (classic)") [S-491];
   - generic diagram `D-10-09` (evidence pack anatomy: fixed items + one item per evidence clause → evidence age check → group-level check → pack → gate decision → kept 3 years);
   - deferred: "Automated assembly of evidence packs from the measurement data store (deepen in 11-continuous-evaluation)".
-- [ ] T015 [US2] Create `docs/10-roadmap-maturity/diagrams/evidence-packs.drawio.svg` and embed it as `D-10-10` (platform evidence flow) (depends on T014):
+- [X] T015 [US2] Create `docs/10-roadmap-maturity/diagrams/evidence-packs.drawio.svg` and embed it as `D-10-10` (platform evidence flow) (depends on T014):
   - **Boundaries**:
     - Microsoft 365 tenant: Microsoft Agent 365 (`Agent365_scalable` icon) registry export; Microsoft Purview (labeled shape) audit search, DSPM assessment, DLP; SharePoint Advanced Management (labeled shape) permission reports; Microsoft Entra ID (icon) sign-in logs with Conditional Access results; Microsoft Entra ID Governance (icon) access review history; Microsoft 365 admin center (labeled shape) cost management;
     - measurement: KPI scorecard or store (`Data Bar Vertical` glyph);
@@ -310,12 +310,12 @@
     6. Access review history gives completion counts.
     7. Cost management and the KPI scorecard give the cost report and the KPI extract.
     8. Only group-level summaries enter the pack, which goes to the AI council and is kept 3 years.
-- [ ] T016 [US2] Resolve and register for gates and evidence packs in `docs/07-adoption-change/index.md`, `docs/09-measurement-kpis/reviews-and-actions.md`, and `docs/12-appendix/` (depends on T012–T015):
+- [X] T016 [US2] Resolve and register for gates and evidence packs in `docs/07-adoption-change/index.md`, `docs/09-measurement-kpis/reviews-and-actions.md`, and `docs/12-appendix/` (depends on T012–T015):
   - in `docs/07-adoption-change/index.md`, replace "Deferred: Gate evidence templates (deepen in 10-roadmap-maturity)" with `- Gate evidence templates: [Evidence packs](../10-roadmap-maturity/evidence-packs.md).` and add "Deferred: Organization-specific wave calendars and gate dates (deepen in an organization-specific annex, outside the North Star)";
   - in `docs/09-measurement-kpis/reviews-and-actions.md`, replace "Deferred: Sample evidence pack templates per gate, including the KPI extract layout (deepen in 10-roadmap-maturity)" with `- Evidence pack templates and the KPI extract layout: [Evidence packs](../10-roadmap-maturity/evidence-packs.md).` and add "Deferred: Automated production of the KPI extract for evidence packs (deepen in 11-continuous-evaluation)"; change "section 10 keeps the templates" to link `[Evidence packs](../10-roadmap-maturity/evidence-packs.md)`; point the "material KPI breach" link in the gate hold rule to `../10-roadmap-maturity/stage-criteria.md`;
   - append `D-10-07` to `D-10-10` to `docs/12-appendix/diagram-index.md` with `diagidx_005.py`;
   - add the new source ids cited by the US2 pages (S-488, S-489, S-491) with `sources_009.py add`, and `Used in` 10 for reused sources (for example S-092, S-101, S-103, S-116, S-202, S-454, S-465).
-- [ ] T017 [US2] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US2 files, and run SC-002 from `specs/009-roadmap-maturity/quickstart.md`
+- [X] T017 [US2] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US2 files, and run SC-002 from `specs/009-roadmap-maturity/quickstart.md`
 
 **Checkpoint**: US2 complete
 
@@ -327,7 +327,7 @@
 
 **Independent Test**: For an organization entering the Controlled pilot, a reader drafts the roadmap for the next planning horizons with workstreams, items, dependencies, owners, and the gate criterion each item serves (spec US3, SC-003).
 
-- [ ] T018 [US3] Create `docs/10-roadmap-maturity/roadmap-planning.md` (audience: program lead, enterprise architect, platform owner, cost owner, security and compliance reviewer, AI council); add a `length-justification` only if the page exceeds 900 words. It covers:
+- [X] T018 [US3] Create `docs/10-roadmap-maturity/roadmap-planning.md` (audience: program lead, enterprise architect, platform owner, cost owner, security and compliance reviewer, AI council); add a `length-justification` only if the page exceeds 900 words. It covers:
   - the workstream table "Workstream | Owner | Sections | Evidence clauses owned" (North Star default, home here);
   - the roadmap item table "Item | Workstream | Gate criterion served | Owner | Horizon | Depends on | Status" with two illustrative rows in placeholders; status values "planned, in progress, done, held";
   - horizons, target stage, stage durations (with the consistency note: the section 07 pilot wave of 6 to 8 weeks plus the section 09 outcome window in weeks 9 to 12 fit the Controlled pilot range; two monthly release cycles fit Production; Microsoft publishes no program stage durations, verified 2026-11-24), roadmap review and change, and communication (North Star defaults, home here);
@@ -337,7 +337,7 @@
   - the roadmap tool is the organization's choice;
   - generic diagram `D-10-11` (workstreams across the three horizons, with critical-path arrows to the next gate);
   - deferred: "Organization-specific roadmaps, target stages, and gate dates (deepen in an organization-specific annex, outside the North Star)".
-- [ ] T019 [US3] Create `docs/10-roadmap-maturity/diagrams/roadmap-planning.drawio.svg` and embed it as `D-10-12` (Microsoft change intake into the roadmap) (depends on T018):
+- [X] T019 [US3] Create `docs/10-roadmap-maturity/diagrams/roadmap-planning.drawio.svg` and embed it as `D-10-12` (Microsoft change intake into the roadmap) (depends on T018):
   - **Boundaries**:
     - Microsoft: Message center (labeled shape), Microsoft Copilot Roadmap (`Globe` glyph, labeled), Microsoft 365 Copilot release notes (`Document Bullet List` glyph);
     - section 11 evaluation (labeled shape, placeholder);
@@ -352,8 +352,8 @@
     6. The monthly program review prepares roadmap changes.
     7. The AI council approves the roadmap at the quarterly steering review.
     8. Employees get the quarterly summary of the committed horizon.
-- [ ] T020 [US3] Register for the roadmap in `docs/12-appendix/` (depends on T018, T019): append `D-10-11` and `D-10-12` to `docs/12-appendix/diagram-index.md` with `diagidx_005.py`; add S-487 with `sources_009.py add`; add `Used in` 10 for S-151, S-220, S-222.
-- [ ] T021 [US3] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US3 files, and run SC-003 from `specs/009-roadmap-maturity/quickstart.md`
+- [X] T020 [US3] Register for the roadmap in `docs/12-appendix/` (depends on T018, T019): append `D-10-11` and `D-10-12` to `docs/12-appendix/diagram-index.md` with `diagidx_005.py`; add S-487 with `sources_009.py add`; add `Used in` 10 for S-151, S-220, S-222.
+- [X] T021 [US3] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US3 files, and run SC-003 from `specs/009-roadmap-maturity/quickstart.md`
 
 **Checkpoint**: All P1 stories complete
 
@@ -365,7 +365,7 @@
 
 **Independent Test**: For Cowork for a business unit, a write-capable connector, and an unattended scheduled agent, a reader names the earliest stage, the prerequisite controls with their home pages, the license, and the status (spec US4, SC-004).
 
-- [ ] T022 [US4] Create `docs/10-roadmap-maturity/capabilities-and-controls.md` (audience: platform owner, security and compliance reviewer, enterprise architect, program lead, cost owner), with a `length-justification` (the capability unlock, controls by stage, and release audience tables must stay together to answer "when can we turn this on" in one place). It covers:
+- [X] T022 [US4] Create `docs/10-roadmap-maturity/capabilities-and-controls.md` (audience: platform owner, security and compliance reviewer, enterprise architect, program lead, cost owner), with a `length-justification` (the capability unlock, controls by stage, and release audience tables must stay together to answer "when can we turn this on" in one place). It covers:
   - the capability unlock table "Capability | Pilot groups from | Waves or all users from | Prerequisite controls (home) | Autonomy | License (03) | Status (date)" with the research R8 rows: Copilot Chat prompts (Foundation, all employees; pinned by default and can no longer be unpinned since January 2026) [S-493], [S-486]; agents in Copilot Chat (prebuilt, custom, Agent Builder) (User access options; agents on public data included with Copilot Chat, agents on tenant data pay-as-you-go; creation can't be disabled separately; Researcher and Analyst outside agent settings and licensed only) [S-087], [S-485], [S-265], [S-083]; pay-as-you-go Copilot Chat agents (off by default; billing policy scoped to all users or one group; budget not enforced, alerts are) [S-066], [S-492]; Microsoft 365 Copilot by wave; skills-only plugins from the catalog (Low tier; Controlled pilot for named pilot groups, waves from Production) and personal skills (with Copilot Chat from Foundation and with Cowork access, outside the catalog per `../06-extensibility/publishing-and-catalog.md`); Copilot Cowork (GA for work accounts; access only through a spending policy that selects Cowork; a tenant-wide policy at any limit grants access; customize the default setup before activation) [S-045], [S-006], [S-064]; prebuilt connectors; custom integrations; multi-step or scheduled work with approval (Medium); unattended work (High, Agentic enterprise; Agent 365 risk signals need Microsoft 365 E7 or Agent 365) [S-082];
   - the SC-004 answers readable from the table: Cowork for a business unit (Controlled pilot for named groups; spending policy group, Cowork module; Microsoft 365 Copilot license and usage-based billing; GA); a write-capable connector (Controlled pilot for named groups with integration record, tier approval, and source permissions review; waves from Production); an unattended scheduled agent (Agentic enterprise, High tier);
   - Copilot Chat and agent access, the Foundation agent access enforcement with its tenant test, custom integrations, prebuilt connectors, pay-as-you-go agents, and autonomy per stage (North Star defaults, home here), linking the section 04 autonomy criterion (`../04-governance-operating-model/risk-tiers.md`);
@@ -377,7 +377,7 @@
   - inconsistencies with dates: Researcher and Analyst outside agent settings [S-083] versus per-agent blocking advice [S-086];
   - generic diagram `D-10-13` (capability unlock sequence: five stage columns with the capabilities that open for pilot groups and for waves, and unattended work only at Agentic enterprise);
   - deferred: "Evaluation of new Microsoft capabilities and their stage placement (deepen in 11-continuous-evaluation)".
-- [ ] T023 [US4] Create `docs/10-roadmap-maturity/diagrams/capabilities-and-controls.drawio.svg` and embed it as `D-10-14` (Microsoft controls by stage) (depends on T022):
+- [X] T023 [US4] Create `docs/10-roadmap-maturity/diagrams/capabilities-and-controls.drawio.svg` and embed it as `D-10-14` (Microsoft controls by stage) (depends on T022):
   - **Boundaries**: five stage columns (titled boundary boxes, in order); rows for Microsoft Entra ID (icon), Microsoft Purview (labeled shape), Microsoft Agent 365 (`Agent365_scalable` icon), and the Microsoft 365 admin center (labeled shape); users of Copilot Chat, Microsoft 365 Copilot, and Copilot Cowork (labeled shapes) with `People Audience` glyph.
   - **Numbered steps**:
     1. Foundation: Copilot Chat for all employees with audit on and Copilot settings reviewed.
@@ -388,8 +388,8 @@
     6. Scale: access reviews of license and spending policy groups; Agent Builder sharing widened.
     7. Agentic enterprise: Agent 365 risk signals and a tested block for unattended agents.
     8. Release preferences keep Frontier for the Frontier subset and Standard by default.
-- [ ] T024 [US4] Register for capabilities and controls in `docs/12-appendix/` (depends on T022, T023): append `D-10-13` and `D-10-14` with `diagidx_005.py`; add S-486, S-492, S-493 with `sources_009.py add`; add `Used in` 10 for reused sources (for example S-006, S-064, S-116, S-490).
-- [ ] T025 [US4] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US4 files, and run SC-004 from `specs/009-roadmap-maturity/quickstart.md`
+- [X] T024 [US4] Register for capabilities and controls in `docs/12-appendix/` (depends on T022, T023): append `D-10-13` and `D-10-14` with `diagidx_005.py`; add S-486, S-492, S-493 with `sources_009.py add`; add `Used in` 10 for reused sources (for example S-006, S-064, S-116, S-490).
+- [X] T025 [US4] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US4 files, and run SC-004 from `specs/009-roadmap-maturity/quickstart.md`
 
 **Checkpoint**: US4 complete
 
@@ -401,7 +401,7 @@
 
 **Independent Test**: A new business unit joins while the organization is at Scale; a reader states its entry requirements, its starting stage, and the evidence for its own gates (spec US5, SC-005).
 
-- [ ] T026 [US5] Create `docs/10-roadmap-maturity/federation.md` (audience: program lead, business-unit governance lead, AI council, enterprise architect, security and compliance reviewer); add a `length-justification` only if the page exceeds 900 words. It covers:
+- [X] T026 [US5] Create `docs/10-roadmap-maturity/federation.md` (audience: program lead, business-unit governance lead, AI council, enterprise architect, security and compliance reviewer); add a `length-justification` only if the page exceeds 900 words. It covers:
   - the stage unit, first business-unit stages, starting stage and fast track, and the failed fast-track check (North Star defaults, home here);
   - the business-unit entry table "Path | When | Entry requirements | Starting stage | Evidence checked | If the check fails" with rows Scale entry with the organization, Controlled pilot start, fast track;
   - entry requirements with links: a named business-unit governance lead (`../04-governance-operating-model/operating-model.md`), wave readiness (`../07-adoption-change/adoption-strategy.md`), the readiness checklists (`../08-integration-workflows/network-runbook.md`, `identity-runbook.md`, `tenant-and-environments.md`);
@@ -412,7 +412,7 @@
   - edge cases as short bullets: a unit wants to move faster than the organization (scoped pilot or section 04 exception); agentic work ready in one unit only; a small organization with one unit (not applicable with inventory proof);
   - generic diagram `D-10-15` (business-unit entry paths: joins → entry requirements → Controlled pilot start or fast track (AI council) → own gates → never above the organization's stage; live units at the organization's Production gate → Scale);
   - deferred: "Country-specific residency and works council requirements per region (deepen in 05-security-compliance-responsible-ai)".
-- [ ] T027 [US5] Create `docs/10-roadmap-maturity/diagrams/federation.drawio.svg` and embed it as `D-10-16` (integration rollout with the financial services example) (depends on T026):
+- [X] T027 [US5] Create `docs/10-roadmap-maturity/diagrams/federation.drawio.svg` and embed it as `D-10-16` (integration rollout with the financial services example) (depends on T026):
   - **Boundaries**:
     - regulated business unit (`Building` glyph) with its governance lead (`People` glyph);
     - Microsoft 365 tenant: Microsoft 365 Copilot and Copilot Cowork (labeled shapes); Copilot connectors and Cowork connectors (labeled shapes); Microsoft Agent 365 (`Agent365_scalable` icon); Microsoft Entra ID (icon) with agent identities; Microsoft Purview (labeled shape) audit;
@@ -427,11 +427,11 @@
     6. Agentic enterprise: unattended reconciliation with Agent 365 risk signals.
     7. Purview audit records every interaction for the regulated unit.
     8. Each step is gated by the unit's own stage, never above the organization's.
-- [ ] T028 [US5] Resolve and register for federation in `docs/08-integration-workflows/index.md`, `docs/08-integration-workflows/worked-examples.md`, and `docs/12-appendix/` (depends on T026, T027):
+- [X] T028 [US5] Resolve and register for federation in `docs/08-integration-workflows/index.md`, `docs/08-integration-workflows/worked-examples.md`, and `docs/12-appendix/` (depends on T026, T027):
   - in `docs/08-integration-workflows/index.md`, replace "Deferred: Integration rollout sequencing (deepen in 10-roadmap-maturity)" with `- Integration rollout sequencing: [Federation](../10-roadmap-maturity/federation.md).` and add "Deferred: Evaluation of new Microsoft integration capabilities (deepen in 11-continuous-evaluation)";
   - in `docs/08-integration-workflows/worked-examples.md`, replace "Deferred: Integration rollout sequencing per industry (deepen in 10-roadmap-maturity)" with `- Integration rollout sequencing with a financial services example: [Federation](../10-roadmap-maturity/federation.md).`, keeping the existing catalog entry;
   - append `D-10-15` and `D-10-16` with `diagidx_005.py`; add `Used in` 10 for reused sources cited by the page.
-- [ ] T029 [US5] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US5 files, and run SC-005 from `specs/009-roadmap-maturity/quickstart.md`
+- [X] T029 [US5] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US5 files, and run SC-005 from `specs/009-roadmap-maturity/quickstart.md`
 
 **Checkpoint**: US5 complete
 
@@ -443,7 +443,7 @@
 
 **Independent Test**: Given a critical incident with an agent while the organization is at Scale, a reader determines whether the stage holds or reverts, which capabilities are withdrawn, and which criteria the targeted re-check covers (spec US6, SC-006).
 
-- [ ] T030 [US6] Create `docs/10-roadmap-maturity/sustain-and-revert.md` (audience: AI council, program lead, security and compliance reviewer, platform owner, operations and support); add a `length-justification` only if the page exceeds 900 words. It covers:
+- [X] T030 [US6] Create `docs/10-roadmap-maturity/sustain-and-revert.md` (audience: AI council, program lead, security and compliance reviewer, platform owner, operations and support); add a `length-justification` only if the page exceeds 900 words. It covers:
   - target reached and sustain checks, including Agentic enterprise sustain (annual stage review, quarterly High-tier recertification per `../04-governance-operating-model/agent-and-extension-lifecycle.md`, continuous evaluation per section 11, the autonomy limits in `capabilities-and-controls.md`) (North Star default, home here);
   - the re-check trigger table "Trigger | Type | Forum | Deadline | Criteria re-checked" with risk and planned triggers, the major Microsoft change test, and the policy change test (North Star defaults, home here); the section 05 severity definition of a critical incident linked (`../05-security-compliance-responsible-ai/incident-response.md`);
   - the revert rule, path back, and business-unit stages in an organization revert (North Star defaults, home here), with the section 05 containment target as the threshold (for example 4 hours for a Critical incident, linked, not restated as a default);
@@ -453,7 +453,7 @@
   - "not documented" items: the time for an agent block to take effect (verified 2026-11-24); containment tests measure it;
   - generic diagram `D-10-17` (re-check and revert flow: trigger → risk or planned → forum and deadline → affected criteria re-checked → met → stage holds; not met → hold, scoped revert, or organization revert (mandatory control failed organization-wide beyond containment) → path back);
   - deferred: "Evaluation of Microsoft changes that trigger targeted re-checks (deepen in 11-continuous-evaluation)".
-- [ ] T031 [US6] Create `docs/10-roadmap-maturity/diagrams/sustain-and-revert.drawio.svg` and embed it as `D-10-18` (revert controls in Microsoft products) (depends on T030):
+- [X] T031 [US6] Create `docs/10-roadmap-maturity/diagrams/sustain-and-revert.drawio.svg` and embed it as `D-10-18` (revert controls in Microsoft products) (depends on T030):
   - **Boundaries**:
     - Microsoft 365 admin center (labeled shape): agent block, User access and per-agent availability, spending policies (Cowork), pay-as-you-go billing policy;
     - Microsoft Agent 365 (`Agent365_scalable` icon): registry and risk signals;
@@ -469,8 +469,8 @@
     6. The AI council decides hold, scoped revert, or organization revert within 10 business days.
     7. Employees are informed through the section 07 channels.
     8. The targeted re-check evidences the failed criteria, and the AI council decides the return.
-- [ ] T032 [US6] Register for sustain and revert in `docs/12-appendix/` (depends on T030, T031): append `D-10-17` and `D-10-18` with `diagidx_005.py`; add `Used in` 10 for reused sources (for example S-374, S-382).
-- [ ] T033 [US6] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US6 files, and run SC-006 from `specs/009-roadmap-maturity/quickstart.md`
+- [X] T032 [US6] Register for sustain and revert in `docs/12-appendix/` (depends on T030, T031): append `D-10-17` and `D-10-18` with `diagidx_005.py`; add `Used in` 10 for reused sources (for example S-374, S-382).
+- [X] T033 [US6] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US6 files, and run SC-006 from `specs/009-roadmap-maturity/quickstart.md`
 
 **Checkpoint**: All user stories complete
 
@@ -480,7 +480,7 @@
 
 **Purpose**: Rewrite the overview, replace the old diagrams, move gate evidence links, and update shared files
 
-- [ ] T034 Rewrite `docs/10-roadmap-maturity/index.md` completely as the section overview per `contracts/roadmap-page.md` (audience: program lead, AI council, executive sponsor, enterprise architect, platform owner). It contains:
+- [X] T034 Rewrite `docs/10-roadmap-maturity/index.md` completely as the section overview per `contracts/roadmap-page.md` (audience: program lead, AI council, executive sponsor, enterprise architect, platform owner). It contains:
   - a summary and scope statement (Copilot Studio out of scope; commercial cloud; Microsoft Agent 365, Microsoft Purview, and Microsoft Entra covered where they enable or evidence a stage);
   - the stage summary table "Stage | Objective | Gate it ends with | Typical duration | Main capability unlocked" (durations link `roadmap-planning.md`, objectives link `stage-criteria.md`);
   - the North Star principles as one list, each linking its home page: evidence, not elapsed time (`gate-reviews.md`); controls before capability (`capabilities-and-controls.md`); one home for gate criteria (`stage-criteria.md`); count from Foundation, never skip a gap (`maturity-assessment.md`); the organization's stage caps every business unit (`federation.md`); re-check what changed, never repeat a full gate (`sustain-and-revert.md`);
@@ -493,7 +493,7 @@
   - generic diagram `D-10-01` (maturity path at a glance: five stages, gates named by the stage they close, the target confirmed loop, and the targeted re-check loop), replacing the old stage gates diagram.
 
   Remove content now homed on subpages: the old stage table (now `stage-criteria.md`), "Evidence-gated progression" (now `gate-reviews.md` and `evidence-packs.md`), "Microsoft controls by stage" (now `capabilities-and-controls.md`), and the old recommendations and diagrams. Replace "Deferred: sample evidence pack templates per gate (deepen in 10-roadmap-maturity)" with a pointer to `evidence-packs.md`; keep the pointers to `../09-measurement-kpis/targets-and-thresholds.md` and the section 07 wave calendar template; add "Deferred: Organization-specific roadmaps, target stages, and gate dates (deepen in an organization-specific annex, outside the North Star)". Replace the old `length-justification` (the stage table has moved); keep one only if the page exceeds 900 words (FR-002).
-- [ ] T035 Create a new reference-style `docs/10-roadmap-maturity/diagrams/roadmap-landscape.drawio.svg` embedded in `index.md` as `D-10-02`, and delete `docs/10-roadmap-maturity/diagrams/maturity-controls.drawio.svg` (depends on T034):
+- [X] T035 Create a new reference-style `docs/10-roadmap-maturity/diagrams/roadmap-landscape.drawio.svg` embedded in `index.md` as `D-10-02`, and delete `docs/10-roadmap-maturity/diagrams/maturity-controls.drawio.svg` (depends on T034):
   - **Boundaries**:
     - program: AI council with the executive sponsor (`People Team` glyph), roadmap (`Flag` glyph), evidence pack (`Clipboard Task List` glyph);
     - users (`People Audience` glyph) of Copilot Chat, Microsoft 365 Copilot, and Copilot Cowork (labeled shapes);
@@ -507,13 +507,13 @@
     6. Microsoft Agent 365 registers agents and blocks them when needed.
     7. The platforms produce group-level evidence for the pack.
     8. The pack returns to the AI council for the gate decision.
-- [ ] T036 Move the links that cite gate criteria or stage evidence to `stage-criteria.md` (FR-001). On each line that refers to gate criteria, stage evidence, or an evidence clause and links `../10-roadmap-maturity/index.md`, change the target to `../10-roadmap-maturity/stage-criteria.md` (link text may stay). Related sections links stay on `index.md`. Files: `docs/03-licensing-and-cost/entitlements-and-license-planning.md` (line "gate evidence lives in"), `docs/03-licensing-and-cost/optimization-and-unit-economics.md` ("Gate criteria live in"); `docs/04-governance-operating-model/monitoring-and-improvement.md` (the stage evidence table intro); `docs/05-security-compliance-responsible-ai/control-baseline.md` ("Foundation stage evidence"; also add one sentence after the baseline table: "A change to a control's stage or minimum tier is a stage criteria change and follows the criteria change control in [Stage criteria](../10-roadmap-maturity/stage-criteria.md)."), `compliance-and-privacy.md` ("production stage gate"), `oversharing-remediation.md` ("controlled pilot exit"), `responsible-ai.md` ("Security evidence:" for the agentic enterprise stage); `docs/06-extensibility/maker-enablement.md` (the evidence table intro); `docs/08-integration-workflows/index.md` (the evidence table intro). Skip `docs/07-adoption-change/measuring-adoption.md` and `docs/09-measurement-kpis/reviews-and-actions.md` (done in T010 and T016). Confirm with a search that no line naming "gate criteria", "stage evidence", or "evidence clause" still links `10-roadmap-maturity/index.md`.
-- [ ] T037 Update `docs/contributing.md` and `docs/README.md` (depends on T034):
+- [X] T036 Move the links that cite gate criteria or stage evidence to `stage-criteria.md` (FR-001). On each line that refers to gate criteria, stage evidence, or an evidence clause and links `../10-roadmap-maturity/index.md`, change the target to `../10-roadmap-maturity/stage-criteria.md` (link text may stay). Related sections links stay on `index.md`. Files: `docs/03-licensing-and-cost/entitlements-and-license-planning.md` (line "gate evidence lives in"), `docs/03-licensing-and-cost/optimization-and-unit-economics.md` ("Gate criteria live in"); `docs/04-governance-operating-model/monitoring-and-improvement.md` (the stage evidence table intro); `docs/05-security-compliance-responsible-ai/control-baseline.md` ("Foundation stage evidence"; also add one sentence after the baseline table: "A change to a control's stage or minimum tier is a stage criteria change and follows the criteria change control in [Stage criteria](../10-roadmap-maturity/stage-criteria.md)."), `compliance-and-privacy.md` ("production stage gate"), `oversharing-remediation.md` ("controlled pilot exit"), `responsible-ai.md` ("Security evidence:" for the agentic enterprise stage); `docs/06-extensibility/maker-enablement.md` (the evidence table intro); `docs/08-integration-workflows/index.md` (the evidence table intro). Skip `docs/07-adoption-change/measuring-adoption.md` and `docs/09-measurement-kpis/reviews-and-actions.md` (done in T010 and T016). Confirm with a search that no line naming "gate criteria", "stage evidence", or "evidence clause" still links `10-roadmap-maturity/index.md`.
+- [X] T037 Update `docs/contributing.md` and `docs/README.md` (depends on T034):
   - topic lookup: replace "Exit criteria for a maturity stage" with rows for each section 10 page ("Stage gate criteria and evidence clauses" → `stage-criteria.md`; "Maturity assessment and placement" → `maturity-assessment.md`; "Gate decisions and conditions" → `gate-reviews.md`; "Evidence pack templates" → `evidence-packs.md`; "Roadmap, workstreams, and horizons" → `roadmap-planning.md`; "When a capability can be turned on" → `capabilities-and-controls.md`; "Business units, regions, and integration rollout" → `federation.md`; "Re-checks and reverts" → `sustain-and-revert.md`);
   - follow-up topics: remove the five resolved rows pointing to `10-roadmap-maturity` (07 champion coverage targets per maturity stage; 07 gate evidence templates; 08 integration rollout sequencing, including per industry; 09 evidence pack templates with the KPI extract; 10 sample evidence pack templates per gate);
   - add rows for the new deferred topics, matching each page's deferred wording: 07 country-specific champion recognition and incentive rules → organization-specific annex; 07 wave calendars and gate dates → organization-specific annex; 08 evaluation of new integration capabilities → `11-continuous-evaluation`; 09 automated production of the KPI extract → `11-continuous-evaluation`; 10 organization-specific numeric targets, questionnaires and tooling, AI council templates, roadmaps and gate dates → organization-specific annex; 10 automated assembly of evidence packs, evaluation of new capabilities and their stage placement, evaluation of Microsoft changes that trigger re-checks → `11-continuous-evaluation`; 10 country-specific residency and works council requirements → `05-security-compliance-responsible-ai`;
   - in `docs/README.md`, update the section 10 row purpose ("Stage criteria, maturity assessment, gate reviews and evidence packs, roadmap, capabilities and controls by stage, federation, and re-checks and reverts") and status to match the other deepened sections.
-- [ ] T038 Update the appendix registers in `docs/12-appendix/` (depends on T034, T035):
+- [X] T038 Update the appendix registers in `docs/12-appendix/` (depends on T034, T035):
   - `docs/12-appendix/diagram-index.md`: replace the old rows D-10-01 "Maturity stage gates" and D-10-02 (Microsoft controls by maturity stage, `maturity-controls.drawio.svg`) in place with the new D-10-01 and D-10-02 titles and source paths; keep D-10-03 to D-10-18 at the end from the story tasks;
   - `docs/12-appendix/traceability.md`: add `10` to the Sections of the "Observability" and "Adoption and enablement" rows, and add the products used as gate evidence to the Observability row: the Agent 365 registry export [S-082], Purview audit search [S-488], access review history [S-489], and Conditional Access report-only results [S-490];
   - `docs/12-appendix/revalidation-checklist.md`, new "Roadmap and maturity items" heading before "How to revalidate":
@@ -529,7 +529,7 @@
     - the oversharing blueprint structure (three pillars since 2026-11-11);
   - `docs/12-appendix/source-register.md`: refresh the notes of S-081, S-224, S-021, S-221, S-220, and S-222 with their current page dates (verified 2026-11-24), and record in the S-265 note that the URL now redirects to `https://learn.microsoft.com/en-us/plugins/agent-builder-share-manage-agents` (minimal factual corrections);
   - `docs/12-appendix/glossary.md`: confirm every term used on the section 10 pages is defined (T003), and add any missing one.
-- [ ] T039 Search all of `docs/` for statements that conflict with the new roadmap content and fix them:
+- [X] T039 Search all of `docs/` for statements that conflict with the new roadmap content and fix them:
   - "re-gate", "Re-run the gate review", or "repeat the gate" (use targeted re-check);
   - "built-in capabilities and skills-only plugins first" as the pilot objective outside a quoted historical record;
   - "advances, holds, or reverts" describing gate results (update to the seven results or link `gate-reviews.md`);
@@ -545,25 +545,25 @@
 
 ## Phase 10: Polish & Validation
 
-- [ ] T040 Run `pwsh -File tools/validate-docs.ps1` across all docs and fix remaining failures and warnings; every link between section 10 pages now resolves. Then:
+- [X] T040 Run `pwsh -File tools/validate-docs.ps1` across all docs and fix remaining failures and warnings; every link between section 10 pages now resolves. Then:
   - confirm that pages above 900 words appear only with a justification;
   - confirm that `git ls-files docs/assets` prints nothing;
   - confirm that only cited ids from S-484 to S-493 are registered;
   - confirm that the quoted clause labels in sections 06, 07, and 08 match `stage-criteria.md` word for word, first-letter case aside, and that no page in sections 03 to 09 adds or changes a gate criterion except through the section 05 control baseline under criteria change control (SC-007);
   - read each section 10 page and confirm that every product or licensing statement carries an `[S-nnn]` citation, every preview, Frontier, conflicting, or changing item has a status and date, each North Star default is labeled on exactly one home page, the maturity model mapping is labeled a North Star interpretation on `index.md` only, and the organization's choices are labeled (SC-008, SC-009).
-- [ ] T041 Render all section 10 Mermaid diagrams with Mermaid and all section 10 `.drawio.svg` files, and check that:
+- [X] T041 Render all section 10 Mermaid diagrams with Mermaid and all section 10 `.drawio.svg` files, and check that:
   - numbered markers match each Steps list and labels do not overlap;
   - diagrams read in grayscale;
   - legends list only the icons and gaps shown;
   - only official icons are used (no Copilot Studio icon, no unofficial logos);
   - the five stage names keep their order, and gates are named by the stage they close.
-- [ ] T042 Spot-check five roadmap claims in `docs/10-roadmap-maturity/` against Microsoft Learn and record claim, source id, and outcome for the PR description (SC-008):
+- [X] T042 Spot-check five roadmap claims in `docs/10-roadmap-maturity/` against Microsoft Learn and record claim, source id, and outcome for the PR description (SC-008):
   - admin center User access offers All users, No users, or Specific users or groups [S-087];
   - Cowork access is granted only through a spending policy that selects Cowork [S-045];
   - Frontier features are preview and can be scoped to specific users and groups [S-223];
   - Agent 365 registry and block are core capabilities, risk signals need Microsoft 365 E7 or Agent 365 [S-081], [S-082];
   - Microsoft's Agentic AI adoption maturity model has five levels and is "not a scorecard" [S-484].
-- [ ] T043 Run the reader tests in `specs/009-roadmap-maturity/quickstart.md` (SC-001 to SC-006, SC-010) and the completeness and cross-section checks (SC-007, SC-008, SC-009, SC-011), and record the results for the PR description
+- [X] T043 Run the reader tests in `specs/009-roadmap-maturity/quickstart.md` (SC-001 to SC-006, SC-010) and the completeness and cross-section checks (SC-007, SC-008, SC-009, SC-011), and record the results for the PR description
 - [ ] T044 Commit `docs/` and `specs/009-roadmap-maturity/` with Conventional Commit messages, push the branch, and open a pull request titled `docs(roadmap): add roadmap and maturity guidance`. Include the constitution compliance check against the five core principles, the spot-check results, and the reader test results, using `--body-file`.
 
 ---
