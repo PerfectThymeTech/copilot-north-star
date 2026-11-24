@@ -144,6 +144,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: The North Star keeps Agent 365 required; customers confirm which tier they hold. Section 06 should reuse the same status wording. The draft's "Agent Registry where applicable" remark is confirmed by [S-082] and [S-083].
 - **Affects**: 04, 06, 09, glossary
 - **Sources**: [S-024], [S-081], [S-082], [S-083]
+- **Amended by**: DR-117 (2026-11-24)
 
 ## DR-014 – Role names in the responsibility allocation
 
@@ -1239,12 +1240,12 @@ Architecture and policy decisions, including differences found between the resea
 
 - **Status**: accepted
 - **Date**: 2026-11-24
-- **Context**: DR-037 stated that no Microsoft source defines a maturity model. Microsoft now publishes the Agentic AI adoption maturity model with five levels and five pillars for Microsoft Copilot experiences and agents, described as a diagnostic, not a scorecard (verified 2026-11-24) [S-484].
+- **Context**: DR-037 stated that no Microsoft source defines a maturity model. Microsoft now publishes the Agentic AI adoption maturity model with five levels and five pillars for Microsoft Copilot experiences and agents, which Microsoft advises against using as a one-time assessment, a scorecard, or a single overall score (verified 2026-11-24) [S-484], [S-495].
 - **Options considered**: Ignore it; map its levels as gate criteria; reference it as a diagnostic with an indicative mapping.
 - **Decision**: Name the model once on the section 10 overview as a Microsoft diagnostic, with an indicative mapping (Foundation 100 to 200, Controlled pilot 200, Production 300, Scale 400, Agentic enterprise 400 to 500) labeled a North Star interpretation; it may inform the target stage and the yearly assessment and is never a gate criterion. The five stages stay a North Star design; no Microsoft 365 Copilot-specific maturity model exists (plan decision 2026-11-24). Amends the context of DR-037.
 - **Consequences**: Readers can relate the stages to Microsoft's model without mixing levels into gate decisions.
 - **Affects**: 10-roadmap-maturity, 12-appendix
-- **Sources**: [S-484]
+- **Sources**: [S-484], [S-495]
 
 ## DR-114 – Release audiences and Agent 365 licensing by stage
 
@@ -1252,7 +1253,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Date**: 2026-11-24
 - **Context**: Stage controls needed release audiences and an Agent 365 license position; Frontier is preview without SLA or HIPAA BAA coverage, and Deferred release covers listed services only (verified 2026-11-24).
 - **Options considered**: No stage rule; Frontier for all pilot users; audiences and licensing per stage.
-- **Decision**: Frontier only for named pilot groups and the section 07 Frontier subset, kept away from regulated data [S-223]; Standard release by default; Deferred release where time is needed, for the services it covers, with coverage of Copilot Chat, agents, and Cowork not documented by Microsoft [S-224]. The Agent 365 core registry and block are used at every stage; section 05 High-tier Agent 365 controls apply from Production; Agent 365 risk signals (Microsoft 365 E7 or Agent 365) are required for unattended agents at Agentic enterprise [S-081], [S-082].
+- **Decision**: Frontier only for named pilot groups and the section 07 Frontier subset, kept away from regulated data [S-223]; Standard release by default; Deferred release where time is needed, for the services it covers, with coverage of Copilot Chat, agents, and Cowork not documented by Microsoft [S-224]. The Agent 365 core registry and block are used at every stage; section 05 High-tier Agent 365 controls apply from Production; Agent 365 risk signals (Microsoft 365 E7 or Agent 365) are required for unattended agents at Agentic enterprise [S-081], [S-082]. The Microsoft controls by stage table maps each setting to a stage criterion (mandatory control, section 05 baseline control, or clause); other settings are labeled "recommended, not a gate criterion" (analysis decision 2026-11-24).
 - **Consequences**: Preview features stay with named groups; the Agent 365 purchase is tied to a stage.
 - **Affects**: 03-licensing-and-cost, 05-security-compliance-responsible-ai, 07-adoption-change, 10-roadmap-maturity, 12-appendix
 - **Sources**: [S-223], [S-224], [S-081], [S-082]
@@ -1267,3 +1268,25 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Both Production criteria can be marked met or not met.
 - **Affects**: 06-extensibility, 10-roadmap-maturity, 12-appendix
 - **Sources**: [S-001]
+
+## DR-116 – Decision rights for the roadmap and stage gates
+
+- **Status**: accepted
+- **Date**: 2026-11-24
+- **Context**: Section 10 has the AI council approve the roadmap and target stages and decide every stage gate, while the section 04 responsibility allocation had one row, "Roadmap, adoption, and measurement", with the program lead accountable and the AI council informed.
+- **Options considered**: Leave section 04 unchanged; make the AI council accountable for the whole row; add a row for roadmap approval and stage gate decisions.
+- **Decision**: Section 04 gains the row "Roadmap and target stage approval, and stage gate decisions": the AI council is accountable, and the program lead and business-unit governance leads do the work. The existing row becomes "Roadmap upkeep, adoption, and measurement" and stays with the program lead. The AI council forum lists the roadmap and stage gates among its decisions, and section 09 quotes the renamed row. Section 10 also drops an unrecorded planning rule that placed mandatory controls and cross-cutting criteria in the workstream of their producing page; the program lead assigns their owners, as in the maturity assessment worked example. In the federation integration sequence, multi-agent hand-offs follow the custom integrations rule (named pilot groups from the Controlled pilot, waves from Production) rather than a separate Production start.
+- **Consequences**: Sections 04 and 10 name the same approver, and no new stage default is added for hand-offs.
+- **Affects**: 04-governance-operating-model, 09-measurement-kpis, 10-roadmap-maturity, 12-appendix
+- **Sources**: [S-001]
+
+## DR-117 – Agent 365 tool control and conditions-based rules licensing
+
+- **Status**: accepted
+- **Date**: 2026-11-24
+- **Context**: Sections 04, 05, 06, and 08 said tenant-wide tool control needs Microsoft Agent 365 or Microsoft 365 E7, and section 04 listed conditions-based rules as included with Microsoft 365 plans, following the service description as registered on 2026-11-13 (see DR-013). The service description dated 2026-11-16 (updated 2026-11-21) marks control of which tools Copilot and Microsoft platform agents can access tenant-wide as a core capability included with the Microsoft cloud subscription, and conditions-based lifecycle rules as premium only [S-081] (verified 2026-11-24).
+- **Options considered**: Keep the earlier statements until the next revalidation; correct only section 10; correct each statement in place.
+- **Decision**: Correct each statement in place as a minimal factual correction: tenant-wide tool control is included with Microsoft 365 plans; conditions-based rules need Agent 365 or Microsoft 365 E7. The source register note for S-081 is refreshed.
+- **Consequences**: Blocking tools tenant-wide needs no Agent 365 license; automatic ownerless-agent rules do, and the section 04 monthly manual registry review remains the fallback without it.
+- **Affects**: 04-governance-operating-model, 05-security-compliance-responsible-ai, 06-extensibility, 08-integration-workflows, 12-appendix
+- **Sources**: [S-081]

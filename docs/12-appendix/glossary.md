@@ -141,6 +141,7 @@ Copilot Studio is out of scope for this North Star; it is not defined here.
 | Scoped revert | Withdrawing or narrowing one capability or one business unit after a problem, while the organization keeps its stage. | [S-001] | scoped revert | – |
 | Organization revert | Moving the organization back one stage, only when a mandatory control fails organization-wide beyond its section 05 containment target. | [S-001] | organization revert | – |
 | Fast track | A business unit joining at Scale that takes the organization's stage directly because it reuses only approved scenarios, extensions, and integrations and has no regulated-unit or residency requirements. | [S-001] | fast track | – |
+| Operational acceptance | The Production criterion met when operations and support sign a handover of incident runbooks, monitoring and tier service levels, the support model and service desk path, and a tested rollback, co-signed by the business owner. | [S-001] | operational acceptance | go-live sign-off |
 
 ## Canonical roles
 
