@@ -564,7 +564,7 @@
   - Agent 365 registry and block are core capabilities, risk signals need Microsoft 365 E7 or Agent 365 [S-081], [S-082];
   - Microsoft's Agentic AI adoption maturity model has five levels and is "not a scorecard" [S-484].
 - [X] T043 Run the reader tests in `specs/009-roadmap-maturity/quickstart.md` (SC-001 to SC-006, SC-010) and the completeness and cross-section checks (SC-007, SC-008, SC-009, SC-011), and record the results for the PR description
-- [ ] T044 Commit `docs/` and `specs/009-roadmap-maturity/` with Conventional Commit messages, push the branch, and open a pull request titled `docs(roadmap): add roadmap and maturity guidance`. Include the constitution compliance check against the five core principles, the spot-check results, and the reader test results, using `--body-file`.
+- [X] T044 Commit `docs/` and `specs/009-roadmap-maturity/` with Conventional Commit messages, push the branch, and open a pull request titled `docs(roadmap): add roadmap and maturity guidance`. Include the constitution compliance check against the five core principles, the spot-check results, and the reader test results, using `--body-file`.
 
 ---
 
