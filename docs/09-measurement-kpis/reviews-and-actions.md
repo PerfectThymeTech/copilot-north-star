@@ -27,7 +27,7 @@ North Star default, adjustable. Forums and decision rights: [Decision rights and
 | Review | Stage cadence | Section 04 home | Inputs | Decides |
 |---|---|---|---|---|
 | Operational review | Weekly in the controlled pilot and each wave's support period; monthly otherwise | Operations review | Operational measures | Corrective actions |
-| Program review | Monthly from the controlled pilot | Program lead's "Roadmap, adoption, and measurement" decision right; a working review, not a new forum | All measures; open actions | Cross-dimension actions, threshold proposals, escalations |
+| Program review | Monthly from the controlled pilot | Program lead's "Roadmap upkeep, adoption, and measurement" decision right; a working review, not a new forum | All measures; open actions | Cross-dimension actions, threshold proposals, escalations |
 | Steering review | Quarterly at every stage | AI council, with quarterly governance review inputs | KPI extract; recertification and access review results | Gate decisions, value-to-cost results, threshold changes |
 
 Inputs come from the KPI scorecard (tool: the organization's choice) before Production and from a store extract from Production ([Measurement data foundation](./measurement-data-foundation.md)).
@@ -53,7 +53,7 @@ Illustrative example: a Medium-tier integration at 99.2% availability in Product
 
 ### Reviews and actions: gate rule
 
-North Star default, adjustable. This gate hold rule and its release path define the "material KPI breach" of [Roadmap and maturity](../10-roadmap-maturity/index.md), which keeps the gate criteria. Control KPIs are SEC, REL, and GOV.
+North Star default, adjustable. This gate hold rule and its release path define the "material KPI breach" of [Stage criteria](../10-roadmap-maturity/stage-criteria.md), which keeps the gate criteria. Control KPIs are SEC, REL, and GOV.
 
 | KPI condition at the gate | Result | Release path |
 |---|---|---|
@@ -65,7 +65,7 @@ The exception follows [Approvals and exceptions](../04-governance-operating-mode
 
 ### Reviews and actions: KPI extract
 
-The program lead produces the KPI part of the evidence pack from the scorecard or store; section 10 keeps the templates.
+The program lead produces the KPI part of the evidence pack from the scorecard or store; [Evidence packs](../10-roadmap-maturity/evidence-packs.md) keeps the templates.
 
 | Field | Content |
 |---|---|
@@ -158,7 +158,8 @@ flowchart LR
 
 ## Deferred detail
 
-- Deferred: Sample evidence pack templates per gate, including the KPI extract layout (deepen in 10-roadmap-maturity)
+- Evidence pack templates and the KPI extract layout: [Evidence packs](../10-roadmap-maturity/evidence-packs.md).
+- Deferred: Automated production of the KPI extract for evidence packs (deepen in 11-continuous-evaluation)
 
 ## Related sections
 

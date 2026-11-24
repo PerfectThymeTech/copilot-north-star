@@ -136,7 +136,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-Each policy implements a control from the [Control baseline](../05-security-compliance-responsible-ai/control-baseline.md); exceptions follow [Approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md) and its exception record. Agent identities follow the [risk tiers](../04-governance-operating-model/risk-tiers.md). A verified identity runbook is Foundation evidence in the [roadmap](../10-roadmap-maturity/index.md), and Conditional Access coverage feeds [Measurement](../09-measurement-kpis/index.md).
+Each policy implements a control from the [Control baseline](../05-security-compliance-responsible-ai/control-baseline.md); exceptions follow [Approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md) and its exception record. Agent identities follow the [risk tiers](../04-governance-operating-model/risk-tiers.md). A verified identity runbook is Foundation evidence in the [roadmap](../10-roadmap-maturity/stage-criteria.md), and Conditional Access coverage feeds [Measurement](../09-measurement-kpis/index.md).
 
 ## Known limitations and status
 

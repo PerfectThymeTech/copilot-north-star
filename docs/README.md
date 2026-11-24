@@ -32,7 +32,7 @@ Read in order for the full picture, or jump to the topic you need. Each section 
 | [07 Adoption and change management](./07-adoption-change/index.md) | Adoption strategy and waves, personas and training, champions, change and communication, support and feedback, and measuring adoption | foundation |
 | [08 Integration and workflows](./08-integration-workflows/index.md) | Integration patterns and reference designs, tenant and environments, network and identity runbooks, workflow design, Azure hosting, integration operations, ITSM integration, and worked examples | foundation |
 | [09 Measurement and KPIs](./09-measurement-kpis/index.md) | KPI catalog, thresholds, value measurement, reviews, data sources and foundation, privacy, and reporting views | foundation |
-| [10 Roadmap and maturity](./10-roadmap-maturity/index.md) | Evidence-gated maturity stages | foundation |
+| [10 Roadmap and maturity](./10-roadmap-maturity/index.md) | Stage criteria, maturity assessment, gate reviews and evidence packs, roadmap, capabilities and controls by stage, federation, and re-checks and reverts | foundation |
 | [11 Continuous evaluation](./11-continuous-evaluation/index.md) | Repeatable process for evaluating and adopting new features | foundation |
 | [12 Appendix](./12-appendix/glossary.md) | Glossary, decision log, source register, diagram index, traceability, exception template, revalidation checklist | foundation |
 

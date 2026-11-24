@@ -12,7 +12,7 @@ length-justification: Keeps the stage, licensing, and Cowork tables on one page 
 
 ## Summary
 
-Every agent, plugin, skill, and MCP server published to the organization moves through seven stages, each with a gate, evidence, one approver, and a Microsoft 365 admin center control that enforces it. Ownerless agents get the platform owner as temporary owner and are resolved within 30 days; third-party agents are never below Medium. The registry and basic actions come with Microsoft 365 plans; policy templates, observability, and tenant-wide tool control need Microsoft Agent 365 or Microsoft 365 E7 [S-081], otherwise add a monthly manual registry review. Copilot Cowork access is decided in spending policies [S-006]. Preview features never stand alone as a High-tier control. Personal skills and plugins or Agent Builder agents shared with specific people are user-managed extensions: no tenant control prevents them, so they are controlled after sharing (see [Publishing and catalog](../06-extensibility/publishing-and-catalog.md)).
+Every agent, plugin, skill, and MCP server published to the organization moves through seven stages, each with a gate, evidence, one approver, and a Microsoft 365 admin center control that enforces it. Ownerless agents get the platform owner as temporary owner and are resolved within 30 days; third-party agents are never below Medium. The registry, basic actions, and tenant-wide tool control come with Microsoft 365 plans; policy templates, observability, and conditions-based rules need Microsoft Agent 365 or Microsoft 365 E7 [S-081], otherwise add a monthly manual registry review. Copilot Cowork access is decided in spending policies [S-006]. Preview features never stand alone as a High-tier control. Personal skills and plugins or Agent Builder agents shared with specific people are user-managed extensions: no tenant control prevents them, so they are controlled after sharing (see [Publishing and catalog](../06-extensibility/publishing-and-catalog.md)).
 
 ## Purpose and audience
 
@@ -47,8 +47,8 @@ They use the same criteria, are never below Medium, and pass a vendor review bef
 
 ### Lifecycle: licensing boundary
 
-- **Included with Microsoft 365 plans**: registry inventory, basic actions (publish, deploy, block, delete, approve, assign, reassign owner), and conditions-based rules [S-081].
-- **Needs Agent 365 or Microsoft 365 E7**: policy templates [S-088], observability, tenant-wide tool control, the Graph API, and Entra, Purview, Defender, and Intune extensions [S-081]; registry risk signals [S-082]. Agent identity governance needs E7, or Agent 365 with Entra P1 or Microsoft 365 E3 [S-093].
+- **Included with Microsoft 365 plans**: registry inventory, basic actions (publish, deploy, block, delete, approve, assign, reassign owner), and tenant-wide tool control [S-081].
+- **Needs Agent 365 or Microsoft 365 E7**: policy templates [S-088], observability, conditions-based rules, the Graph API, and Entra, Purview, Defender, and Intune extensions [S-081]; registry risk signals [S-082]. Agent identity governance needs E7, or Agent 365 with Entra P1 or Microsoft 365 E3 [S-093].
 - **Compensating process**: a monthly manual registry review of owners, unmanaged agents, and usage, plus access reviews of owner and audience groups where licensed [S-202]. Options: [Purchasing and bundles](../03-licensing-and-cost/purchasing-and-bundles.md).
 
 ### Lifecycle: Copilot Cowork settings

@@ -58,6 +58,7 @@ Evidence is cumulative: Low needs a catalog entry; Medium and High need the pipe
 - Learn documents no rollback and warns: "Don't assume that a new upload replaces an existing entry or preserves its availability settings." Unblocking doesn't restore an earlier version [S-268].
 - North Star practice: keep each approved package and source revision; on a failed rollout, block the plugin in Agents > Tools (a basic governance action, included with Microsoft 365 plans [S-081]) if users are at risk, redeploy the previous package version through the same route, and verify availability and the delivered version [S-268].
 - Cowork users who shared a plugin directly select Share again after uploading a new version [S-007].
+- North Star default, adjustable: the pipeline releases on a monthly schedule; two consecutive stable monthly releases meet the Production criterion in [Stage criteria](../10-roadmap-maturity/stage-criteria.md).
 
 ### Release pipeline: preview tooling and High-tier releases
 

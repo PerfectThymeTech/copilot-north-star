@@ -51,7 +51,7 @@ The registry covers agents; plugins and skills come from approval records. Rule-
 
 ### Producing stage gate evidence
 
-Gate criteria, including each "Governance evidence" clause: [Roadmap and maturity](../10-roadmap-maturity/index.md).
+Gate criteria, including each "Governance evidence" clause: [Roadmap and maturity](../10-roadmap-maturity/stage-criteria.md).
 
 | Stage | How to produce the governance evidence | Producer |
 |---|---|---|
@@ -133,7 +133,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-KPI definitions live in the [KPI catalog](../09-measurement-kpis/kpi-catalog.md) and gate criteria in [Roadmap and maturity](../10-roadmap-maturity/index.md). Audit and DSPM configuration: [Security](../05-security-compliance-responsible-ai/index.md).
+KPI definitions live in the [KPI catalog](../09-measurement-kpis/kpi-catalog.md) and gate criteria in [Roadmap and maturity](../10-roadmap-maturity/stage-criteria.md). Audit and DSPM configuration: [Security](../05-security-compliance-responsible-ai/index.md).
 
 ## Known limitations and status
 

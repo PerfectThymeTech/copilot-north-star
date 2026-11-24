@@ -118,7 +118,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-Decision rights, risk tiers, exceptions, and the AI incident response role allocation: [Governance](../04-governance-operating-model/index.md). Security KPIs SEC-L and SEC-O: [Measurement](../09-measurement-kpis/kpi-catalog.md). Security evidence per stage gate: [Roadmap and maturity](../10-roadmap-maturity/index.md).
+Decision rights, risk tiers, exceptions, and the AI incident response role allocation: [Governance](../04-governance-operating-model/index.md). Security KPIs SEC-L and SEC-O: [Measurement](../09-measurement-kpis/kpi-catalog.md). Security evidence per stage gate: [Roadmap and maturity](../10-roadmap-maturity/stage-criteria.md).
 
 ## Known limitations and status
 

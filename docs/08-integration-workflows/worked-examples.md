@@ -60,7 +60,7 @@ A bid manager delegates tender assembly through the portal's vendor-hosted MCP s
 | Workflow | Cowork collects tender documents and drafts the bid pack in SharePoint; after the user approves, it creates a draft submission, which the bid manager submits in the portal | [Workflow design](./workflow-design.md) |
 | Pattern and connection option | Vendor-hosted MCP server, connected directly after the vendor review; Cowork needs Streamable HTTP and under 30 seconds per tool call [S-125] | [Integration patterns](./integration-patterns.md); [hosting](./hosting-architecture.md) |
 | Extension type and tier | Plugin with skills and the remote MCP connector; High (write-capable vendor MCP server); workflow design template mandatory | [Extension types](../06-extensibility/extension-types.md); [risk tiers](../04-governance-operating-model/risk-tiers.md) |
-| Controls | Vendor review; Requests tab approval (preview, verified 2026-11-20) [S-084]; Tools registry block [S-255] (tool control needs Agent 365 or Microsoft 365 E7 [S-081]); write confirmation [S-125]; DLP [S-101] | [Agent and extension security](../05-security-compliance-responsible-ai/agent-and-extension-security.md); [threat model](../06-extensibility/extension-threat-model.md) |
+| Controls | Vendor review; Requests tab approval (preview, verified 2026-11-20) [S-084]; Tools registry block [S-255] (tenant-wide tool control is included with Microsoft 365 plans [S-081]); write confirmation [S-125]; DLP [S-101] | [Agent and extension security](../05-security-compliance-responsible-ai/agent-and-extension-security.md); [threat model](../06-extensibility/extension-threat-model.md) |
 | Adoption wave | Standard wave after the Cowork module | [Adoption strategy](../07-adoption-change/adoption-strategy.md) |
 | KPIs | VAL-O (bid cycle time), QUA-O, COS-O, GOV-L | [KPIs](../09-measurement-kpis/kpi-catalog.md) |
 | Adaptation note | Engineering, defense, grants; without a vendor MCP server, apply the preference order | [Integration patterns](./integration-patterns.md) |
@@ -224,7 +224,7 @@ Verified 2026-11-20.
 ## Deferred detail
 
 - Deferred: Full industry scenario and persona catalogs (deepen in an organization-specific annex, outside the North Star)
-- Deferred: Integration rollout sequencing per industry (deepen in 10-roadmap-maturity)
+- Integration rollout sequencing with a financial services example: [Federation](../10-roadmap-maturity/federation.md).
 
 ## Related sections
 

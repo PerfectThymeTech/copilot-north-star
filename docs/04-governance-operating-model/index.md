@@ -117,7 +117,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-Control configuration: [Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md). Cost decisions and cost roles: [Spending policy patterns](../03-licensing-and-cost/spending-policy-patterns.md). Governance KPIs GOV-L and GOV-O: [Measurement](../09-measurement-kpis/kpi-catalog.md). Stage gate evidence: [Roadmap and maturity](../10-roadmap-maturity/index.md).
+Control configuration: [Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md). Cost decisions and cost roles: [Spending policy patterns](../03-licensing-and-cost/spending-policy-patterns.md). Governance KPIs GOV-L and GOV-O: [Measurement](../09-measurement-kpis/kpi-catalog.md). Stage gate evidence: [Roadmap and maturity](../10-roadmap-maturity/stage-criteria.md).
 
 ## Known limitations and status
 

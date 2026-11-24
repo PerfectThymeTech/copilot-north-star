@@ -12,7 +12,7 @@ length-justification: The page is the single home of the catalog, user-managed, 
 
 ## Summary
 
-Extensions published to the organization need administrator approval in the Microsoft 365 admin center, reach a scoped audience, and appear on the Plugins page. The Microsoft Agent 365 registries plus a governance record form the catalog. Personal and user-shared extensions are user-managed and controlled after the fact. Retirement gets 30 days' notice. Registry inventory and basic governance actions are included with Microsoft 365 plans; tenant-wide tool control needs Agent 365 or Microsoft 365 E7 [S-081].
+Extensions published to the organization need administrator approval in the Microsoft 365 admin center, reach a scoped audience, and appear on the Plugins page. The Microsoft Agent 365 registries plus a governance record form the catalog. Personal and user-shared extensions are user-managed and controlled after the fact. Retirement gets 30 days' notice. Registry inventory, basic governance actions, and tenant-wide tool control are included with Microsoft 365 plans [S-081].
 
 ## Purpose and audience
 

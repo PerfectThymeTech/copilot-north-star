@@ -42,7 +42,8 @@ Forum chairs and role holders use this page to check who decides and when. Bodie
 | Quarterly recertification | I | A | C | R | R | R | C | I | I | I |
 | Monitoring and retirement | I | A | C | I | R | R | R | I | I | I |
 | AI incident response | I | R | A | I | C | C | R | I | I | C |
-| Roadmap, adoption, and measurement | I | C | I | R | C | I | C | R | A/R | C |
+| Roadmap upkeep, adoption, and measurement | I | C | I | R | C | I | C | R | A/R | C |
+| Roadmap and target stage approval, and stage gate decisions ([Gate reviews](../10-roadmap-maturity/gate-reviews.md)) | A | C | C | R | C | I | C | I | R | C |
 
 The platform owner temporarily owns ownerless agents until they are resolved within 30 days (North Star default, adjustable). Cost activities (cost owner, finance partner) follow the cost responsibility allocation on [Spending policy patterns](../03-licensing-and-cost/spending-policy-patterns.md).
 
@@ -50,7 +51,7 @@ The platform owner temporarily owns ownerless agents until they are resolved wit
 
 | Forum | Members | Cadence | Inputs | Decisions | Records |
 |---|---|---|---|---|---|
-| AI council | AI council; program lead; security and compliance reviewer | Monthly plus ad hoc | High-tier requests, exceptions, escalations | Policy, risk tiers, High tier, exceptions | Decision log |
+| AI council | AI council; program lead; security and compliance reviewer | Monthly plus ad hoc | High-tier requests, exceptions, escalations | Policy, risk tiers, High tier, exceptions, roadmap, stage gates | Decision log |
 | Design authority and publishing board | platform owner; enterprise architect; security and compliance reviewer | Every 2 weeks | Medium-tier requests, release evidence | Medium tier, publication, configuration | Agent registry |
 | Business-unit governance review | business-unit governance lead; business owner | Monthly | Intake, ownerless agents | Low tier, escalations | Intake log |
 | Operations review | operations and support; platform owner | Weekly in pilots and wave support periods, monthly otherwise ([review cadence](../09-measurement-kpis/reviews-and-actions.md)) | Incidents, alerts | Remediation, blocks | Incident records |

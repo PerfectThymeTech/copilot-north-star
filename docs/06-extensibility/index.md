@@ -121,7 +121,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-Risk tiers, approvers, and recertification cadence: [Risk tiers](../04-governance-operating-model/risk-tiers.md) and [Agent and extension lifecycle](../04-governance-operating-model/agent-and-extension-lifecycle.md). Security checks, Microsoft Entra Agent ID, and incident response: [Agent and extension security](../05-security-compliance-responsible-ai/agent-and-extension-security.md). Reuse measures REU-L and REU-O: [Measurement](../09-measurement-kpis/kpi-catalog.md). Stage evidence: "Extensibility evidence:" in the [roadmap](../10-roadmap-maturity/index.md).
+Risk tiers, approvers, and recertification cadence: [Risk tiers](../04-governance-operating-model/risk-tiers.md) and [Agent and extension lifecycle](../04-governance-operating-model/agent-and-extension-lifecycle.md). Security checks, Microsoft Entra Agent ID, and incident response: [Agent and extension security](../05-security-compliance-responsible-ai/agent-and-extension-security.md). Reuse measures REU-L and REU-O: [Measurement](../09-measurement-kpis/kpi-catalog.md). Stage evidence: "Extensibility evidence:" in the [roadmap](../10-roadmap-maturity/stage-criteria.md).
 
 ## Known limitations and status
 

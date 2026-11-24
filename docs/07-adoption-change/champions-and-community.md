@@ -136,7 +136,8 @@ Verified 2026-11-19.
 ## Deferred detail
 
 - Industry-specific champion network examples: [Worked examples](../08-integration-workflows/worked-examples.md) (example level; full catalogs stay organization-specific)
-- Deferred: Champion coverage targets per maturity stage (deepen in 10-roadmap-maturity)
+- Champion coverage per stage: adoption clauses in [Stage criteria](../10-roadmap-maturity/stage-criteria.md); thresholds in [Targets and thresholds](../09-measurement-kpis/targets-and-thresholds.md).
+- Deferred: Country-specific champion recognition and incentive rules (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections
 

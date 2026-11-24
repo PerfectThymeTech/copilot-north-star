@@ -49,7 +49,7 @@ Inactivity uses the per-user last activity date in the Copilot usage report [S-1
 ### Subscription planning by wave
 
 - Size each wave as users per entitlement, minus reclaimed licenses, plus a joiner buffer. Illustrative example: 500 users with 140 on Premium and 20 on Premium plus Cowork need 160 licenses; with 25 reclaimed, buy 135.
-- Buy for the next approved stage; gate evidence lives in [Roadmap and maturity](../10-roadmap-maturity/index.md). Size Cowork credits in [Credit budgeting and forecasting](./credit-budgeting-and-forecasting.md).
+- Buy for the next approved stage; gate evidence lives in [Roadmap and maturity](../10-roadmap-maturity/stage-criteria.md). Size Cowork credits in [Credit budgeting and forecasting](./credit-budgeting-and-forecasting.md).
 - Before committing, validate the Product Terms, licensing guide, and agreement type; confirm with your agreement where Learn is silent.
 - Assign through Microsoft Entra security groups in the Microsoft 365 admin center (no nested groups) as a License, Groups, or User Administrator [S-067], [S-068].
 

@@ -131,7 +131,7 @@ flowchart LR
 
 - Without network inspection of Copilot and Cowork traffic, Purview DLP, sensitivity labels, and audit are the compensating controls ([Data protection](../05-security-compliance-responsible-ai/data-protection.md), [Control baseline](../05-security-compliance-responsible-ai/control-baseline.md)).
 - Inspecting Copilot or Cowork traffic anyway needs an [exception](../04-governance-operating-model/approvals-and-exceptions.md) and risks the failures Microsoft lists [S-310], [S-312].
-- Passed verification tests are Foundation-stage evidence ([Roadmap and maturity](../10-roadmap-maturity/index.md)).
+- Passed verification tests are Foundation-stage evidence ([Roadmap and maturity](../10-roadmap-maturity/stage-criteria.md)).
 
 ## Known limitations and status
 

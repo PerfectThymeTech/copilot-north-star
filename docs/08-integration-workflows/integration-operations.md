@@ -69,7 +69,7 @@ The ITSM tool is the organization's choice. Edge case: when integration consumpt
 
 ### Integration operations: Microsoft Agent 365 support
 
-Microsoft Agent 365 is generally available for the commercial segment [S-024]. Registry inventory and basic governance come with Microsoft 365 plans; observability, tool control, and the Graph registry API need Microsoft 365 E7 or Agent 365 [S-081] ([plans](../03-licensing-and-cost/purchasing-and-bundles.md)).
+Microsoft Agent 365 is generally available for the commercial segment [S-024]. Registry inventory, basic governance, and tenant-wide tool control come with Microsoft 365 plans; observability and the Graph registry API need Microsoft 365 E7 or Agent 365 [S-081] ([plans](../03-licensing-and-cost/purchasing-and-bundles.md)).
 
 - **Registry**: the Tools registry lists plugins, skills, MCP servers, and connectors [S-255]; the record links the entry.
 - **Tool controls**: blocking an MCP server disables all its tools; per-tool allow or block is rolling out (verified 2026-11-20) [S-084].
@@ -144,7 +144,7 @@ flowchart LR
 ## Security, governance, and measurement implications
 
 - Tiers: [Risk tiers](../04-governance-operating-model/risk-tiers.md). Containment of a misused integration: [ITSM integration](./itsm-integration.md), [Incident response](../05-security-compliance-responsible-ai/incident-response.md). Signal sources keep the metadata-only [logging default](./hosting-architecture.md).
-- Service-level attainment, recovery tests, and metered consumption feed REL-L, REL-O, and COS-O ([Measurement and KPIs](../09-measurement-kpis/kpi-catalog.md)). Stage evidence: [Roadmap and maturity](../10-roadmap-maturity/index.md).
+- Service-level attainment, recovery tests, and metered consumption feed REL-L, REL-O, and COS-O ([Measurement and KPIs](../09-measurement-kpis/kpi-catalog.md)). Stage evidence: [Roadmap and maturity](../10-roadmap-maturity/stage-criteria.md).
 
 ## Known limitations and status
 

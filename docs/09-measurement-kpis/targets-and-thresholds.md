@@ -95,8 +95,11 @@ North Star default, adjustable. Foundation values are pass-or-fail readiness che
 | COS-O inactive licenses (60 days) reclaimed or justified | Baseline | 100% | 100% | 100% | 100% | – | 0 |
 | ADO-L Cowork module before Cowork access | Baseline | 100% | 100% | 100% | 100% | – | 0 |
 | ADO-L Premium onboarding within two weeks | Baseline | ≥ 90% | ≥ 90% | ≥ 90% | ≥ 90% | – | 10% |
+| ADO-L Champion coverage per team | – | 100% of pilot teams | 100% of teams in live waves | 100% of teams meet the section 07 ratio | 100% (Scale coverage sustained) | – | 0 |
 | ADO-O support requests resolved within section 07 targets | Baseline | ≥ 90% | ≥ 90% | ≥ 90% | ≥ 90% | – | 10% |
 | VAL-L scenarios with a baseline before go-live | 100% (pilot scenarios) | 100% | 100% | 100% | 100% | – | 0 |
+
+Champion coverage per team counts teams with at least one active champion; the ratio lives in [Champions and community](../07-adoption-change/champions-and-community.md) and the adoption clause in [Stage criteria](../10-roadmap-maturity/stage-criteria.md).
 
 All other measures (adoption rates, retention, survey, value change, reuse, and unit cost, including credits per Cowork task and per successful task) get baseline-relative targets that the business owner sets at stage entry and records with the baseline ([Value measurement](./value-measurement.md)).
 

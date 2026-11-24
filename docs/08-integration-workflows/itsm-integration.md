@@ -145,7 +145,7 @@ flowchart LR
 ## Security, governance, and measurement implications
 
 - Automation workflows follow [risk tiers](../04-governance-operating-model/risk-tiers.md), [integration operations](./integration-operations.md), [hosting](./hosting-architecture.md), and [identity controls](../05-security-compliance-responsible-ai/identity-and-access.md).
-- The ITSM tool records decisions; section 04 decision rights make them. Containment within target feeds [KPIs](../09-measurement-kpis/index.md) and [stage evidence](../10-roadmap-maturity/index.md).
+- The ITSM tool records decisions; section 04 decision rights make them. Containment within target feeds [KPIs](../09-measurement-kpis/index.md) and [stage evidence](../10-roadmap-maturity/stage-criteria.md).
 
 ## Known limitations and status
 
