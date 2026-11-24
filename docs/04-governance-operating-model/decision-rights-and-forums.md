@@ -53,7 +53,7 @@ The platform owner temporarily owns ownerless agents until they are resolved wit
 | AI council | AI council; program lead; security and compliance reviewer | Monthly plus ad hoc | High-tier requests, exceptions, escalations | Policy, risk tiers, High tier, exceptions | Decision log |
 | Design authority and publishing board | platform owner; enterprise architect; security and compliance reviewer | Every 2 weeks | Medium-tier requests, release evidence | Medium tier, publication, configuration | Agent registry |
 | Business-unit governance review | business-unit governance lead; business owner | Monthly | Intake, ownerless agents | Low tier, escalations | Intake log |
-| Operations review | operations and support; platform owner | Weekly in pilots, monthly in production | Incidents, alerts | Remediation, blocks | Incident records |
+| Operations review | operations and support; platform owner | Weekly in pilots and wave support periods, monthly otherwise ([review cadence](../09-measurement-kpis/reviews-and-actions.md)) | Incidents, alerts | Remediation, blocks | Incident records |
 | Quarterly governance review | platform owner; program lead; business-unit governance leads | Quarterly | Recertifications due, access reviews | Recertify, retire, policy updates | Review minutes |
 
 Cadences and target decision times (5, 10, and 20 business days for Low, Medium, and High) are North Star defaults, adjustable.

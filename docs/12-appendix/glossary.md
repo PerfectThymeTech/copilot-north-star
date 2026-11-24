@@ -57,7 +57,7 @@ Copilot Studio is out of scope for this North Star; it is not defined here.
 | Copilot adoption community | A prebuilt Viva Engage community where users ask questions, learn best practices, and get peer and IT support for Copilot. | [S-140] | Copilot adoption community in Viva Engage | – |
 | Microsoft Copilot Dashboard | A dashboard in Viva Insights (Copilot Analytics) covering readiness, adoption, impact, and sentiment for Copilot. | [S-141], [S-142], [S-141] | Microsoft Copilot Dashboard (Copilot Dashboard) | – |
 | Viva Pulse | A survey tool whose results can feed Copilot sentiment into the Copilot Dashboard. | [S-143] | Viva Pulse | – |
-| KPI | A measure with a dimension, a type (leading or outcome), a definition, a data source, a review cadence, and a known coverage gap. | [S-001] | KPI | – |
+| KPI | A measure group with a dimension, a type (leading or outcome), one or more measures, an owner, a source of record per measure, a status, a review cadence, and a known coverage gap. Defined in the section 09 KPI catalog. | [S-001] | KPI | – |
 | Leading indicator | A KPI that predicts an outcome and can be acted on before the outcome appears. | [S-001] | leading indicator | – |
 | Outcome metric | A KPI that shows the result achieved. | [S-001] | outcome metric | – |
 | Maturity stage | One of five North Star stages (Foundation, Controlled pilot, Production, Scale, Agentic enterprise), each with objectives, mandatory controls, KPIs, and exit criteria. A North Star design, not a Microsoft-defined model. | [S-001] | maturity stage | – |
@@ -99,6 +99,37 @@ Copilot Studio is out of scope for this North Star; it is not defined here.
 | Scoped test audience | North Star default test setup: a group of test users in the production tenant who receive release candidates with nonproduction data (test instances of business systems and nonproduction hosting); a dedicated test tenant is used only when justified. Defined on the section 08 tenant and environments page. | [S-001] | scoped test audience | – |
 | Containment identity | North Star term for the separate managed identity that only the containment playbook uses, with an alert on every use. Defined on the section 08 ITSM integration page. | [S-357] | containment identity | – |
 | Workflow design template | North Star template that records, per workflow step, the AI role, pattern, change type, approval point, data hand-off, failure handling, audit evidence, and owner; mandatory before go-live for High-tier workflows. Defined on the section 08 workflow design page. | [S-001] | workflow design template | – |
+| Measure | One calculation inside a KPI id (numerator, denominator, unit, and period); a KPI id groups one or more measures. | [S-001] | measure | sub-KPI |
+| Source of record | North Star term for the one data source that counts for a measure when Microsoft reports define it differently; a measure has one source of record per stage, with a named fallback. | [S-001] | source of record | single source of truth |
+| KPI scorecard | The program lead's combined record of readings and status per measure; before the Production stage it is the evidence of record. | [S-001] | KPI scorecard | dashboard (for the scorecard) |
+| Status rule | North Star rule that gives each KPI reading one status: on track, watch, act, or no data. | [S-001] | status rule | – |
+| Tolerance band | The range around a threshold that yields the watch status; North Star default 10% of the threshold, zero for pass-or-fail controls. | [S-001] | tolerance band | – |
+| Gate hold | A stage gate stopped because a control KPI (security and compliance, reliability, governance) is in act or has no data; released before recovery only through a time-limited section 04 exception. | [S-001] | gate hold | – |
+| Baseline | The value of a scenario or workflow metric before go-live, recorded with metric, unit, data source, sample, and date. | [S-001] | baseline | – |
+| Measurement window | The baseline window and the outcome window of a value study. | [S-001] | measurement window | – |
+| Staggered wave comparison | North Star comparison approach in which later adoption waves serve as the comparison group for earlier waves, combined with before and after in each group. | [S-001] | staggered wave comparison | control group (unless groups are randomized) |
+| Value study | The measured comparison of a scenario or workflow against its baseline. | [S-001] | value study | – |
+| Value signal | Evidence of value in one of four classes: business-system outcome, time and quality study, survey, or Microsoft-estimated signal. | [S-001] | value signal | – |
+| Microsoft-estimated signal | A model-based Microsoft figure, such as Copilot assisted hours; reported as context, never counted as value. | [S-141] | Microsoft-estimated signal | – |
+| Measured and directional | Result labels of a value study: measured needs 30 or more people per group and a comparison group; directional covers 10 to 29 people or a directional method. | [S-001] | measured, directional | – |
+| Value-to-cost calculation | Optional, conservative North Star calculation that converts evidence-backed time savings into money with the finance partner's loaded cost per hour per role family. | [S-001] | value-to-cost calculation | ROI |
+| Consolidated measurement data store | The group-level store that combines measurement sources from the Production stage; its technology is the organization's choice. | [S-001] | consolidated measurement data store (short: the store) | data lake; measurement warehouse |
+| Consumption Dashboard | The Viva Insights dashboard of Copilot Credit consumption (Cowork and the Work IQ API) by service, group, and user. Microsoft also calls it the AI Cost Dashboard. | [S-184], [S-428] | Consumption Dashboard | AI Cost Dashboard |
+| Restricted landing area | The encrypted area, labeled with the highest confidential label where the technology supports labels, where row-level extracts wait for the restricted load step; only the load-step identity reads it. | [S-001] | restricted landing area (short: landing area) | restricted area |
+| Drop zone | The write-only entry folder of the restricted landing area; named role holders and Microsoft exports add files but can't read or list them. | [S-001] | drop zone | – |
+| Restricted load step | The platform owner's step that aggregates row-level extracts to groups at or above the section 07 minimum group size and deletes the raw extract at the latest 7 days after extraction. | [S-001] | restricted load step | – |
+| Cowork task | Microsoft's count in the Cowork usage report: a conversation thread, including scheduled runs; not a completed task. | [S-180] | Cowork task | completed task (for Cowork tasks) |
+| Copilot assisted hours | Microsoft's estimate in the Microsoft Copilot Dashboard of time employees were assisted: 6 minutes per search, summary, or creation action and the meeting duration for recaps. | [S-141] | Copilot assisted hours | time saved; hours saved |
+| Successful task | A task completed and accepted, confirmed by the section 03 sampled review or the system of record. | [S-001] | successful task | – |
+| Control KPI | A KPI of the security and compliance, reliability, or governance dimension (SEC, REL, GOV); only control KPIs have risk-tier variants and hold a gate in act status or without data. | [S-001] | control KPI | – |
+| Baseline-relative target | A target that the business owner sets at stage entry relative to the recorded baseline, for adoption, value, reuse, and unit cost measures. | [S-001] | baseline-relative target | – |
+| Retrospective baseline | A baseline taken after go-live from the system of record for the 4 weeks before go-live; always labeled directional. | [S-001] | retrospective baseline | – |
+| KPI extract | The KPI part of a section 10 evidence pack that the program lead produces for each gate: threshold, baseline, last two readings, status, source, owner note, and corrective action per named measure. | [S-001] | KPI extract | – |
+| Measurement notice | The notice employees get before measurement collection starts: what is measured, why, who sees what, and how long it is kept. | [S-001] | measurement notice | – |
+| Tenant-level reading | A monthly tenant total that its owner records in the KPI scorecard from a Microsoft report without an API. | [S-001] | tenant-level reading | – |
+| Pull identity | The managed identity that runs one automated measurement pull with least-privilege application permissions and recorded admin consent; separate from the load-step identity. | [S-001] | pull identity | – |
+| Restricted analyst workspace | The access-logged Power BI workspace, labeled like the restricted landing area, where only named Insights Analysts use the Viva Insights Power BI templates. | [S-001] | restricted analyst workspace | – |
+| Custom consumption query | Viva Insights advanced analysis query that returns Copilot Credit consumption (credits and sessions per person, service, and day). | [S-428] | custom consumption query | – |
 
 ## Canonical roles
 

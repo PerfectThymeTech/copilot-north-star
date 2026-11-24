@@ -1046,3 +1046,80 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Cowork sign-ins meet the same multifactor authentication and compliant device policy; revalidate the host app's relation to the Office 365 app group.
 - **Affects**: 05-security-compliance-responsible-ai, 08-integration-workflows
 - **Sources**: [S-312], [S-113]
+
+## DR-096 – KPI catalog: measures, owners, and source of record
+
+- **Status**: accepted
+- **Date**: 2026-11-23
+- **Context**: Sections 03 to 08 and 10 reference 16 KPI ids in eight dimensions, but the foundation catalog held one-line definitions without calculation, owner, or source of record. Microsoft reports define "active" and "task" differently, the Microsoft Copilot Dashboard has no Cowork metrics, and Microsoft records no completed task for Cowork [S-180], [S-184], [S-065].
+- **Options considered**: New KPI ids for agents, support, and network readiness; measures inside the existing ids; one owner per KPI or per dimension; credits per completed task; credits per Cowork task or per session.
+- **Decision**: Keep the 16 ids and add measures inside them, each with calculation, source of record, owner, cadence, and coverage gap. One owner per dimension: program lead for ADO and VAL; platform owner for QUA, REL, REU, and GOV; security and compliance reviewer for SEC; cost owner for COS. Source of record: admin center usage reports for tenant totals and license use, cost management for cost, the Microsoft Copilot Dashboard for adoption by group, and for Cowork the Cowork usage report for tenant totals and the Consumption Dashboard for groups (decided 2026-11-23). COS-O measures credits per Cowork task (cost management credits divided by Cowork report tasks over the same period, with tasks summed from the monthly Cowork CSV from Production) and credits per successful task in value studies; from Production it adds credits per Cowork session by group from the Viva Insights custom consumption query, the one named source-of-record exception (analysis decision 2026-11-23). SEC-L gains a control baseline readiness measure for the Foundation gate, and QUA-L counts Medium and High-tier extensions only (analysis decision 2026-11-23). Deferred measures sit in existing ids: support and training in ADO, network readiness in REL-L, integration service levels in REL-O, integration usage in ADO-L, workflow value in VAL-O. Change control: the program lead approves editorial changes; calculation, gate threshold, or gate hold rule changes need the AI council and a decision record. Corrects the earlier ADO-O gap "Starts 2026-04-01; no department view": the Cowork report's user table starts 2026-04-01 [S-180], and the Consumption Dashboard now has Organization and Job function filters [S-184].
+- **Consequences**: KPI ids stay stable across sections; links that cite a definition point to the section 09 KPI catalog; Cowork task counts and completion stay owner-supplied where Microsoft offers no data. Implementation check (2026-11-24): Learn documents only a 28-day default for the Cowork usage report, so COS-O uses the report's rolling window with the same days of cost management daily usage until a calendar month is confirmed in the product; the Consumption Dashboard's average credits per Cowork task is context only [S-180], [S-420]. Cross-section alignment (2026-11-24): section 05 data protection now reads "Label coverage feeds SEC-L and DLP matches feed SEC-O", matching the catalog.
+- **Affects**: 03-licensing-and-cost, 05-security-compliance-responsible-ai, 07-adoption-change, 08-integration-workflows, 09-measurement-kpis, 10-roadmap-maturity
+- **Sources**: [S-180], [S-184], [S-065], [S-141], [S-420]
+
+## DR-097 – Targets, thresholds, and status rule
+
+- **Status**: accepted
+- **Date**: 2026-11-23
+- **Context**: Sections 09 and 10 deferred numeric thresholds per KPI and use-case tier, and the section 04 policy framework kept a budget variance placeholder. Microsoft publishes no targets for Copilot measures; its peer benchmarks need 50 or more licenses [S-141].
+- **Options considered**: Microsoft benchmarks as targets; numeric defaults for every measure; numeric defaults for control and hygiene measures with baseline-relative targets for outcomes.
+- **Decision**: Control and hygiene measures (security and compliance, governance, reliability, quality, and cost hygiene such as unassigned licenses and license utilization) get default numbers per maturity stage, with pass-or-fail values at Foundation; license utilization is cost hygiene with section 03 reclamation as the corrective action (analysis decision 2026-11-23). Outcome measures (adoption, value, reuse, unit cost) get baseline-relative targets that the business owner sets at stage entry. Risk-tier variants apply only to SEC, REL, and GOV. Status rule: on track, watch inside a tolerance band (default 10%, zero for pass-or-fail), act beyond it or after two watch readings, and no data with the owner's reason (two in a row count as act). A minimum KPI set per stage and a vanity rule (no usage measure without its outcome measure). Peer benchmarks are context only. All values are labeled "North Star default, adjustable".
+- **Consequences**: Section 10 gates have numbers to test; the section 04 budget variance placeholder links the COS-O threshold.
+- **Affects**: 04-governance-operating-model, 09-measurement-kpis, 10-roadmap-maturity
+- **Sources**: [S-141]
+
+## DR-098 – Value measurement method
+
+- **Status**: accepted
+- **Date**: 2026-11-23
+- **Context**: Sections 07 and 08 deferred value baselines and reporting. Microsoft's method asks for a baseline in the system of record, a 90-day target, the same method after go-live, and separate measured and modeled values [S-460], [S-461]; the Viva Insights business impact report needs 65 Copilot and 65 non-Copilot users and doesn't test significance [S-416].
+- **Options considered**: Plain before and after; randomized control groups; staggered waves; counting assisted hours as value.
+- **Decision**: Baseline over the 4 weeks before go-live and outcome over weeks 9 to 12; staggered wave comparison, with plain before and after labeled directional; 30 or more people per group measured, 10 to 29 directional, under 10 not reported; the business impact report only at its 65 and 65 minimum and labeled directional (decided 2026-11-23); re-baselining after material change and at least every 12 months; four value signal classes, with Microsoft-estimated signals as context only; Microsoft's Copilot impact statements as the survey default; an optional value-to-cost calculation checked by the finance partner and the program lead. All values are labeled "North Star default, adjustable".
+- **Consequences**: Section 07 wave planning links the comparison-wave constraint; value reports carry a measured or directional label.
+- **Affects**: 07-adoption-change, 08-integration-workflows, 09-measurement-kpis
+- **Sources**: [S-460], [S-461], [S-416]
+
+## DR-099 – Reviews, corrective action, and the gate hold rule
+
+- **Status**: accepted
+- **Date**: 2026-11-23
+- **Context**: Section 10 holds a gate on a "material KPI breach" without defining it, and readings had no path to decisions.
+- **Options considered**: AI council discretion for every breach; automatic holds for every KPI; automatic holds only for control KPIs.
+- **Decision**: Weekly operational reviews in the controlled pilot and wave support periods, monthly otherwise; a monthly program review; a quarterly steering review for gate decisions, mapped to the section 04 forums. A corrective action path per dimension names the decision owner and the action page in sections 03 to 08. A control KPI (security and compliance, reliability, governance) in act or without data holds the gate; release before recovery needs a time-limited section 04 exception approved by the security and compliance reviewer and the AI council; any other named KPI in act or without data goes to the AI council. The program lead produces the KPI extract for the section 10 evidence pack. All values are labeled "North Star default, adjustable".
+- **Consequences**: This defines the section 10 material KPI breach; section 10 keeps the gate criteria and evidence pack templates. Cross-section alignment (2026-11-24): the section 04 operations review in decision rights and forums and monitoring and improvement now runs weekly in pilots and wave support periods, monthly otherwise, replacing "weekly in pilots, monthly in production".
+- **Affects**: 04-governance-operating-model, 09-measurement-kpis, 10-roadmap-maturity
+- **Sources**: [S-001]
+
+## DR-100 – Measurement data foundation
+
+- **Status**: accepted
+- **Date**: 2026-11-23
+- **Context**: No single Microsoft report covers all dimensions; several sources keep 7 to 30 days of history [S-442]; audit records hold per-user data and stay 180 days in Audit (Standard) [S-103], [S-454]; the Copilot Cost Management API is beta [S-435]; and Microsoft offers no API, including beta, for the Copilot Chat, Cowork, and Agents usage reports [S-466].
+- **Options considered**: A store from the pilot; per-user data in the store; one restricted load step for row-level extracts; Microsoft-side aggregates only.
+- **Decision**: Foundation and Controlled pilot combine in-product reports manually into the KPI scorecard, which is the evidence of record; from Production, a consolidated measurement data store (technology the organization's choice) holds group-level data only, operated by the platform owner with contents decided by the program lead and quarterly access reviews (decided 2026-11-23). Short-history sources are snapshotted monthly (under 13 months) or weekly (30 days or less), with optional early snapshots at the controlled pilot. One restricted load step aggregates every row-level extract to the section 07 minimum group size (agents with fewer than 10 users merged) and deletes it at the latest 7 days after extraction; the Copilot usage report user table and the Copilot Dashboard export are never loaded. Purview audit feeds control KPIs, investigations, and a monthly agent and plugin breakdown through a monthly audit query (decided 2026-11-23). Analysis decisions (2026-11-23): one managed identity per pull with least-privilege permissions, `AuditLogsQuery.Read.All` recorded as a quarterly section 04 exception, and a load-step identity that looks up Entra group attributes with `User.Read.All` and keeps no mapping table; a write-only drop zone for manual and delegated extracts; labels and access logging for the landing area, store, and views, with a tag fallback where labels aren't supported; Power BI templates only in a restricted analyst workspace; Cowork measures from the custom consumption query, with derived values reconciled monthly against the Consumption Dashboard; Cowork tasks by group only where identifiable reports are approved; measurement automations High tier with a Medium service level, owned by the platform owner; the cost pipeline on the beta Cost Management API with the admin center export as fallback.
+- **Consequences**: Gate evidence stays reproducible without an early pipeline; no per-user data reaches the store or a view; section 03 showback and unit economics read the store. Implementation checks (2026-11-24): Fabric and Power BI items take sensitivity labels, but labels on Azure Data Lake files exist only as preview Microsoft Purview Data Map metadata while Purview data governance is retiring, so a resource tag is the recommended fallback [S-478], [S-479]; the custom consumption query names Azure Data Lake as an output without setup steps, so delivery is tested at build time with the Fabric dataflow and copy job as the alternative [S-428]; the Viva Insights "Cowork task" metric is Consumption Dashboard only, so Cowork tasks stay on the monthly Cowork CSV [S-420]; report name concealment for the Cowork report isn't documented on its page, so concealment is assumed and Cowork tasks by group keep the privacy approval [S-159], [S-180].
+- **Affects**: 03-licensing-and-cost, 05-security-compliance-responsible-ai, 09-measurement-kpis
+- **Sources**: [S-442], [S-103], [S-454], [S-435], [S-466], [S-478], [S-479], [S-420], [S-159], [S-180], [S-428]
+
+## DR-101 – Measurement privacy rules
+
+- **Status**: accepted
+- **Date**: 2026-11-23
+- **Context**: Section 07 set group-level adoption reporting with report name concealment (DR-080). Value studies, surveys, cost, and security reporting need the same trust. The customer is the data controller for advanced analysis and may need works council approval [S-155]; the Viva Insights identification policy can surface named employees [S-430]; end-user opt-out doesn't apply to Copilot usage data [S-424].
+- **Options considered**: Allow individual evaluation with safeguards; no exceptions; consent for all collection.
+- **Decision**: Copilot and Cowork data is never used to evaluate or rank individual employees, with no exceptions; per-user data serves only the section 03 license review and section 05 investigations. Survey and time-study participation is voluntary and announced in a measurement notice; the section 05 privacy assessment decides the legal basis (analysis decision 2026-11-23). Retention: aggregated history 3 years, raw survey and time-study responses 90 days after the window, raw row-level extracts per the restricted load step rule. A quarterly organization-level summary for all employees; works council consultation where required; the identification policy is not created unless the privacy assessment approves it, and never for evaluation. Extends DR-080.
+- **Consequences**: Employees see what is measured and why; no view holds per-user data. Cross-section alignment (2026-11-24): section 07 change management now names both permitted per-user uses, the section 03 license review and section 05 incident investigations, instead of the license review only.
+- **Affects**: 05-security-compliance-responsible-ai, 07-adoption-change, 09-measurement-kpis
+- **Sources**: [S-155], [S-430], [S-424]
+
+## DR-102 – Measurement content placement and diagram replacement
+
+- **Status**: accepted
+- **Date**: 2026-11-23
+- **Context**: Section 09 had one page with a KPI table and two diagrams; 18 deferred entries in sections 03, 07, 08, 09, and 10 pointed to it.
+- **Options considered**: Extend the single page; one page per user story; flat pages with one reader question each.
+- **Decision**: Rewrite the section overview and add eight pages: KPI catalog, targets and thresholds, value measurement, reviews and actions, data sources, measurement data foundation, measurement privacy, and reporting views with six audience views. Links that cite a KPI definition move to the KPI catalog; the deferred entries are resolved or replaced; section 10 points to the gate hold rule and section 07 wave planning to the comparison-wave constraint; measurement terms enter the glossary. D-09-01 and D-09-02 are replaced by D-09-01 to D-09-18, and `measurement-sources.drawio.svg` is deleted.
+- **Consequences**: One home per measurement topic; other sections link instead of restating.
+- **Affects**: 03-licensing-and-cost, 04-governance-operating-model, 05-security-compliance-responsible-ai, 06-extensibility, 07-adoption-change, 08-integration-workflows, 09-measurement-kpis, 10-roadmap-maturity, 12-appendix
+- **Sources**: [S-001]

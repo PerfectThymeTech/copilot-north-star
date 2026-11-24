@@ -112,7 +112,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-Spending policy scope is an access control. Only Global and Billing administrators create policies and set billing methods [S-064]; decision rights are in [Governance](../04-governance-operating-model/index.md). Cost KPIs (COS-L, COS-O) are defined in [Measurement and KPIs](../09-measurement-kpis/index.md), and the cost evidence for each stage gate is in [Roadmap and maturity](../10-roadmap-maturity/index.md).
+Spending policy scope is an access control. Only Global and Billing administrators create policies and set billing methods [S-064]; decision rights are in [Governance](../04-governance-operating-model/index.md). Cost KPIs (COS-L, COS-O) are defined in [Measurement and KPIs](../09-measurement-kpis/kpi-catalog.md), and the cost evidence for each stage gate is in [Roadmap and maturity](../10-roadmap-maturity/index.md).
 
 ## Known limitations and status
 
@@ -126,7 +126,8 @@ Spending policy scope is an access control. Only Global and Billing administrato
 - Price points: not stated; use unit-based models and the official pricing page [S-072].
 - Purchase models: [Purchasing and bundles](./purchasing-and-bundles.md). Discount programs are agreement-specific and out of scope; confirm them with your commercial agreement.
 - Forecasting and per-persona budgets: [Credit budgeting and forecasting](./credit-budgeting-and-forecasting.md).
-- Deferred: automated showback exports through the Copilot Cost Management API, currently beta (deepen in 09-measurement-kpis)
+- Showback exports: [measurement data foundation](../09-measurement-kpis/measurement-data-foundation.md).
+- Deferred: Showback on generally available APIs (deepen in 11-continuous-evaluation)
 
 ## Related sections
 

@@ -134,7 +134,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-Responsibilities are in the "AI incident response" row of [decision rights and forums](../04-governance-operating-model/decision-rights-and-forums.md). AI incidents by severity and containment within target are measured in SEC-O in [Measurement](../09-measurement-kpis/index.md). Tested containment is stage gate evidence in [Roadmap and maturity](../10-roadmap-maturity/index.md).
+Responsibilities are in the "AI incident response" row of [decision rights and forums](../04-governance-operating-model/decision-rights-and-forums.md). AI incidents by severity and containment within target are measured in SEC-O in [Measurement](../09-measurement-kpis/kpi-catalog.md). Tested containment is stage gate evidence in [Roadmap and maturity](../10-roadmap-maturity/index.md).
 
 ## Known limitations and status
 

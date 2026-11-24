@@ -129,7 +129,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-Sites remediated per the closure criterion feed SEC-L in [Measurement](../09-measurement-kpis/index.md). The pilot wave decision is part of the controlled pilot exit in [Roadmap and maturity](../10-roadmap-maturity/index.md).
+Sites remediated per the closure criterion feed SEC-L in [Measurement](../09-measurement-kpis/kpi-catalog.md). The pilot wave decision is part of the controlled pilot exit in [Roadmap and maturity](../10-roadmap-maturity/index.md).
 
 ## Known limitations and status
 

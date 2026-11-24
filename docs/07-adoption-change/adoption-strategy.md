@@ -27,7 +27,7 @@ The program lead plans and runs waves; the executive sponsor, an AI council memb
 | Outcomes | One to three per business unit, each with a baseline | business owner |
 | Executive sponsor | Sponsors the program; the business owner sponsors each standard wave | executive sponsor |
 | Scope | Light track and wave program (below) | program lead |
-| Success measures | ADO-L, ADO-O, VAL-L, VAL-O ([Measurement and KPIs](../09-measurement-kpis/index.md)) | program lead |
+| Success measures | ADO-L, ADO-O, VAL-L, VAL-O ([Measurement and KPIs](../09-measurement-kpis/kpi-catalog.md)) | program lead |
 | Risks | Low use, concerns, answer quality, cost; owner and mitigation each | program lead |
 
 Each wave outcome serves an organizational objective and the digital transformation strategy in [Vision and scope](../01-vision-and-scope/index.md); license counts are not outcomes.
@@ -52,6 +52,8 @@ North Star default, adjustable (waves), linked to the [section 10 stage gates](.
 |---|---|---|---|---|---|
 | Pilot wave | 50–300 users | Baseline before launch | executive sponsor; business owners | Checklist | 6–8 weeks |
 | Standard wave | About 500–2,000 users | Per business unit; baseline first | business owner (wave sponsor) | Checklist | 8 weeks each (2 weeks prepare, launch, 4 weeks support, 2 weeks review); the next wave may start after the previous launch |
+
+When a later wave is the value comparison group, it goes live only after the earlier wave's outcome window ([Value measurement](../09-measurement-kpis/value-measurement.md)).
 | Organization-wide launch (final wave) | All remaining Microsoft 365 Copilot (Premium) and Cowork users | Per business unit | executive sponsor; business owners | Checklist, once at least two waves have closed (the pilot wave plus at least one standard wave) and the kit is stable (the last closed wave met the [support targets](./support-and-feedback.md) and its review required no new template, training module, or support process) | Same communication kit and support period |
 
 ### Adoption strategy: wave readiness checklist
@@ -166,7 +168,8 @@ Verified 2026-11-19.
 
 ## Deferred detail
 
-- Deferred: Value reporting per wave against baseline (deepen in 09-measurement-kpis)
+- Value reporting per wave against the baseline: [Value measurement](../09-measurement-kpis/value-measurement.md).
+- Deferred: Organization-specific wave calendars and business unit sequencing (deepen in an organization-specific annex, outside the North Star)
 - Industry-specific wave sequencing examples: [Worked examples](../08-integration-workflows/worked-examples.md) (example level; full catalogs stay organization-specific)
 
 ## Related sections

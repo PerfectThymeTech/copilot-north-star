@@ -129,7 +129,8 @@ Verified 2026-11-19; commercial cloud is assumed.
 
 ## Deferred detail
 
-- Deferred: KPI definitions, baselines, and value reporting for adoption (deepen in 09-measurement-kpis)
+- Adoption KPIs: [KPI catalog](../09-measurement-kpis/kpi-catalog.md), [Value measurement](../09-measurement-kpis/value-measurement.md).
+- Deferred: Gate evidence templates (deepen in 10-roadmap-maturity)
 - Industry-specific scenario libraries: [Worked examples](../08-integration-workflows/worked-examples.md) (example level; full catalogs stay organization-specific)
 
 ## Related sections

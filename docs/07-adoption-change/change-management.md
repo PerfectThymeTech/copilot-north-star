@@ -42,7 +42,7 @@ The program lead plans the change for each wave. Business owners, the executive 
 ### Change management: concerns and responses
 
 - **Job impact**: describe the outcome as tasks that get faster or better, let teams shape scenarios, and let the sponsor answer job questions; never promise what is not decided.
-- **Monitoring**: state the group-level reporting stance: adoption is reported for groups above a minimum size; per-user activity serves only the section 03 license review ([Measuring adoption](./measuring-adoption.md)).
+- **Monitoring**: state the group-level reporting stance: adoption is reported for groups above a minimum size; per-user activity serves only the section 03 license review and section 05 security incident investigations ([Measuring adoption](./measuring-adoption.md); [measurement privacy](../09-measurement-kpis/measurement-privacy.md)).
 - **Quality and trust**: Copilot can be wrong, so users check outputs; Cowork asks for approval before actions [S-021]. Wrong answers go to [Support and feedback](./support-and-feedback.md); use rules are in [Responsible AI](../05-security-compliance-responsible-ai/responsible-ai.md).
 - **Shadow AI**: steer people to approved tools such as Copilot Chat [S-020]; controls stay in [Data protection](../05-security-compliance-responsible-ai/data-protection.md).
 
@@ -140,7 +140,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-- Per-user activity is personal data used only for the section 03 [license review](../03-licensing-and-cost/license-lifecycle.md); reporting privacy is homed on [Measuring adoption](./measuring-adoption.md).
+- Per-user activity is personal data used only for the section 03 [license review](../03-licensing-and-cost/license-lifecycle.md) and section 05 [incident investigations](../05-security-compliance-responsible-ai/incident-response.md); reporting privacy is homed on [Measuring adoption](./measuring-adoption.md).
 - Decisions raised in the AI council summary follow section 04 decision rights; progress reports add no KPI ids.
 
 ## Known limitations and status
@@ -151,7 +151,7 @@ flowchart LR
 ## Deferred detail
 
 - Deferred: Country-specific works council and employee representative requirements (deepen in 05-security-compliance-responsible-ai)
-- Deferred: Value reporting and baselines behind the progress reports (deepen in 09-measurement-kpis)
+- Value reporting and baselines behind the progress reports: [Value measurement](../09-measurement-kpis/value-measurement.md).
 
 ## Related sections
 

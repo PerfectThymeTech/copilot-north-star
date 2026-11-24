@@ -119,7 +119,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-Scenarios follow [Responsible AI](../05-security-compliance-responsible-ai/responsible-ai.md) acceptable use and start after [oversharing remediation](../05-security-compliance-responsible-ai/oversharing-remediation.md) closes for the wave. Agent promotion follows [Decision rights and forums](../04-governance-operating-model/decision-rights-and-forums.md). Scenarios per persona with a baseline feed VAL-L in [Measurement and KPIs](../09-measurement-kpis/index.md); agent use is measured in [Measuring adoption](./measuring-adoption.md).
+Scenarios follow [Responsible AI](../05-security-compliance-responsible-ai/responsible-ai.md) acceptable use and start after [oversharing remediation](../05-security-compliance-responsible-ai/oversharing-remediation.md) closes for the wave. Agent promotion follows [Decision rights and forums](../04-governance-operating-model/decision-rights-and-forums.md). Scenarios per persona with a baseline feed VAL-L in [Measurement and KPIs](../09-measurement-kpis/kpi-catalog.md); agent use is measured in [Measuring adoption](./measuring-adoption.md).
 
 ## Known limitations and status
 
@@ -131,7 +131,8 @@ Verified 2026-11-19.
 ## Deferred detail
 
 - Industry-specific persona catalogs and scenario libraries: [Worked examples](../08-integration-workflows/worked-examples.md) (example level; full catalogs stay organization-specific)
-- Deferred: value baselines and targets per scenario (deepen in 09-measurement-kpis)
+- Value baselines and targets per scenario: [Value measurement](../09-measurement-kpis/value-measurement.md) and [Targets and thresholds](../09-measurement-kpis/targets-and-thresholds.md).
+- Deferred: Industry-specific persona and scenario catalogs (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections
 

@@ -21,7 +21,7 @@ Program leads use it to see what is needed to advance, the AI council for gate d
 
 ### Maturity path
 
-KPI ids refer to the [KPI catalog](../09-measurement-kpis/index.md).
+KPI ids refer to the [KPI catalog](../09-measurement-kpis/kpi-catalog.md).
 
 | Stage | Objectives | Mandatory controls | KPIs | Entry criteria | Exit criteria |
 |---|---|---|---|---|---|
@@ -33,7 +33,7 @@ KPI ids refer to the [KPI catalog](../09-measurement-kpis/index.md).
 
 ### Evidence-gated progression
 
-A gate needs an evidence pack: KPI extract against thresholds, test and rollback results, an audit sample, a cost report, and risk acceptance from the business owner and the security and compliance reviewer. The program lead assembles it; the AI council advances, holds, or reverts. A material KPI breach or critical finding holds or reverts it.
+A gate needs an evidence pack: KPI extract against thresholds, test and rollback results, an audit sample, a cost report, and risk acceptance from the business owner and the security and compliance reviewer. The program lead assembles it; the AI council advances, holds, or reverts. A material KPI breach or critical finding holds or reverts it. The [gate hold rule](../09-measurement-kpis/reviews-and-actions.md) defines a material KPI breach: a control KPI (security and compliance, reliability, governance) in act or without data holds the gate; any other named KPI in act or without data goes to the AI council.
 
 ### Microsoft controls by stage
 
@@ -105,7 +105,7 @@ Control detail is in [Security, compliance, and responsible AI](../05-security-c
 ## Deferred detail
 
 - Deferred: sample evidence pack templates per gate (deepen in 10-roadmap-maturity)
-- Deferred: numeric thresholds per KPI and use-case tier (deepen in 09-measurement-kpis)
+- Thresholds per KPI, stage, and risk tier: [Targets and thresholds](../09-measurement-kpis/targets-and-thresholds.md).
 - Calendar-based rollout plans: wave calendar template in [Adoption strategy](../07-adoption-change/adoption-strategy.md); plans for a specific organization stay out of scope
 
 ## Related sections

@@ -114,7 +114,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-Per-user activity is personal data; limit usage report access to roles that need it ([Security](../05-security-compliance-responsible-ai/index.md)). Record each decision with its group change. Unassigned licenses and licensed users without activity feed COS-L; reclaimed and reassigned licenses feed COS-O ([Measurement](../09-measurement-kpis/index.md)).
+Per-user activity is personal data; limit usage report access to roles that need it ([Security](../05-security-compliance-responsible-ai/index.md)). Record each decision with its group change. Unassigned licenses and licensed users without activity feed COS-L; reclaimed and reassigned licenses feed COS-O ([Measurement](../09-measurement-kpis/kpi-catalog.md)).
 
 ## Known limitations and status
 

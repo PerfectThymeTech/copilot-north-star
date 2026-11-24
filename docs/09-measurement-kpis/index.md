@@ -2,143 +2,196 @@
 title: Measurement and KPIs
 section: 09-measurement-kpis
 status: foundation
-audience: [program lead, platform owner, business owner, security and compliance reviewer]
-last-reviewed: 2026-11-19
-length-justification: The KPI catalog is the single home for the cost, governance, and security measures that sections 03, 04, and 05 define, the reuse measures from section 06, the adoption measures from section 07, and the integration measures from section 08, so the extended definitions must stay together in one table.
+audience: [program lead, platform owner, business owner, security and compliance reviewer, cost owner, AI council]
+last-reviewed: 2026-11-24
+diagram-style: reference
+length-justification: The overview carries the measurement model, the six principles, the reading path for eight pages, and the dimension owner table, which readers need together before opening a subpage.
 ---
 
 # Measurement and KPIs
 
 ## Summary
 
-Microsoft 365 Copilot and Copilot Cowork are measured across eight KPI dimensions: adoption, business value, quality, security and compliance, reliability, cost, reuse, and governance. Each KPI is a leading indicator or an outcome measure. No single Microsoft report covers all eight, so the program combines admin center reports, the Copilot Dashboard in Viva Insights, Purview, Cost Management, and the Microsoft Agent 365 agent registry, and fills gaps with owner-supplied evidence. Maturity exit criteria name these KPIs.
+Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork are measured with 16 KPIs in eight dimensions: adoption, business value, quality, security and compliance, reliability, cost, reuse, and governance. This section is the single home for KPI definitions, thresholds and status, value measurement, reviews and gate holds, measurement data sources and the data foundation, measurement privacy, and reporting views. It routes questions to eight pages, states six measurement principles, and names the owner of each dimension. No single Microsoft report covers all dimensions, so the program combines Microsoft 365 admin center reports, Microsoft Viva Insights, cost management, Microsoft Agent 365, Microsoft Purview, and business systems. Copilot Studio is out of scope; the commercial cloud is assumed. Agent 365 and Purview are covered where they supply measurement data.
 
 ## Purpose and audience
 
-Lets program leads select pilot KPIs, data sources, and cadence, and shows what Microsoft tools can evidence.
+For program leads who run the KPI scorecard and reviews, platform owners who operate the sources and the store, business owners who set targets and supply outcome data, security and compliance reviewers who own the control KPIs, cost owners, and the AI council, which decides stage gates. Pages that produce KPI evidence link to the [KPI catalog](./kpi-catalog.md); terms are defined in the [glossary](../12-appendix/glossary.md).
 
 ## Key considerations
 
-### No single report covers everything
+### Measurement overview: the model at a glance
 
-Copilot reporting spans admin center reports, Viva Insights Copilot Analytics, Purview audit logs, and Power Platform analytics [S-142]. Cowork adds an admin center dashboard [S-180], Cost Management views [S-065], and the Consumption Dashboard in Insights [S-184].
+1. **Define** each KPI and its measures ([KPI catalog](./kpi-catalog.md)).
+2. **Baseline** each scenario before go-live ([value measurement](./value-measurement.md)).
+3. **Measure** from the sources ([data sources](./data-sources.md)) into the KPI scorecard, and from Production into the consolidated measurement data store ([measurement data foundation](./measurement-data-foundation.md)).
+4. **Set status** against each threshold ([targets and thresholds](./targets-and-thresholds.md)).
+5. **Review and act** at fixed cadences ([reviews and actions](./reviews-and-actions.md)).
+6. **Gate**: the AI council decides on the KPIs that section 10 names ([roadmap and maturity](../10-roadmap-maturity/index.md)).
+7. **Report** through the [reporting views](./reporting-views.md).
 
-### KPI catalog
+Privacy rules apply to every step ([measurement privacy](./measurement-privacy.md)).
 
-Cadence: **W** weekly (pilot), **M** monthly, **Q** quarterly. "Owner" = owner-supplied. The [roadmap](../10-roadmap-maturity/index.md) uses these ids.
+### Measurement overview: principles
 
-| KPI (dimension, type) | Definition | Data source | Cadence | Coverage gap |
-|---|---|---|---|---|
-| ADO-L (Adoption, leading) | Active / enabled users; Copilot Chat light track reach, Copilot Academy completion, champion coverage per team | Admin center usage report [S-182]; Copilot Dashboard [S-141]; Adoption Score AI adoption [S-161] | W, M | Tenant totals only; see Dashboard for roles [S-141] |
-| ADO-O (Adoption, outcome) | Retained Cowork users over 7-day periods; retained Premium and Cowork users per wave | Cowork usage report [S-180] | M | Starts 2026-04-01; no department view [S-184] |
-| VAL-L (Business value, leading) | Use cases with baseline and outcome; scenarios per persona with baseline | Program register (owner) | M | No Microsoft report |
-| VAL-O (Business value, outcome) | Change vs baseline (cycle time, throughput, quality); wave outcomes versus baseline | Business owner; Dashboard impact [S-141] | Q | Assisted hours directional only [S-180] |
-| QUA-L (Quality, leading) | Test-set coverage and pass rate | [Extensibility](../06-extensibility/index.md) evidence | M | No Microsoft report |
-| QUA-O (Quality, outcome) | Task success rate; satisfaction | Sampled review; Dashboard sentiment [S-141] | M, Q | 50+ licenses needed; no Cowork task report |
-| SEC-L (Security and compliance, leading) | Wave sites remediated per closure criterion; label coverage; users under the Conditional Access default | Purview DSPM [S-106]; Conditional Access report-only results | W | No Cowork data classification [S-100] |
-| SEC-O (Security and compliance, outcome) | Policy matches, findings; AI incidents by severity contained within target | Purview audit, activity explorer [S-100, S-103]; incident records | M | Cowork only in activity explorer [S-100] |
-| REL-L (Reliability, leading) | Releases with regression evidence and rollback test; custom integration components with monitoring, a runbook, and a recovery test | Release records (owner); integration records | M | No Microsoft report |
-| REL-O (Reliability, outcome) | Failure rate, recovery time, incidents; custom integration component availability against the recorded service level; integration error rate | Incident records; gateway metrics and Application Insights [S-369] | M | No Copilot-specific report verified |
-| COS-L (Cost, leading) | Users under a spending policy; licensed users active (utilization); unassigned licenses; policies with alerts and a cost owner | Cost Management [S-065]; usage report [S-182] | M | Prepaid detail also in Power Platform admin center [S-065] |
-| COS-O (Cost, outcome) | Credits per completed task; budget variance; licenses reclaimed and reassigned; metered integration consumption per completed task | Cost Management [S-065]; Consumption Dashboard [S-184]; license records | M | Dashboard: Cowork only; not billing [S-184] |
-| REU-L (Reuse, leading) | Production extensions in the catalog; catalog coverage of published extensions; search-before-build checks recorded | Agent and Tools registries [S-024], [S-255]; governance record | M | User-managed extensions are outside the catalog |
-| REU-O (Reuse, outcome) | Reused components; reuse count per shared component; duplicates retired | Governance record; Agents usage report [S-256] | Q | Report in preview (verified 2026-11-19) |
-| GOV-L (Governance, leading) | Assets with owner and current review; ownerless agents resolved within 30 days; recertifications on time | Agent registry [S-082]; approval records | M | Agents only |
-| GOV-O (Governance, outcome) | Orphaned assets, overdue exceptions, approval decisions within target time | Agent registry [S-082]; exception register; approval records | Q | Exceptions, approvals owner-supplied |
+Each principle is defined, with its adjustable default, on the linked home page:
+
+1. **Outcomes over usage** ([targets and thresholds](./targets-and-thresholds.md)).
+2. **One definition and one source of record per measure** ([KPI catalog](./kpi-catalog.md)).
+3. **Compare before claiming value, and label estimates as estimates** ([value measurement](./value-measurement.md)).
+4. **Control KPIs hold gates** ([reviews and actions](./reviews-and-actions.md)).
+5. **A staged, group-level data foundation** ([measurement data foundation](./measurement-data-foundation.md)).
+6. **Never evaluate individuals** ([measurement privacy](./measurement-privacy.md)).
+
+### Measurement overview: reading path
+
+| Question | Page |
+|---|---|
+| How is ADO-O calculated, and which source counts for it? | [KPI catalog](./kpi-catalog.md) |
+| Which KPIs must a stage report, and what threshold holds the pilot gate? | [Targets and thresholds](./targets-and-thresholds.md), then [reviews and actions](./reviews-and-actions.md) |
+| How do we prove that Cowork saves time? | [Value measurement](./value-measurement.md) |
+| Who reviews what, when, and what happens when a KPI is in act status? | [Reviews and actions](./reviews-and-actions.md) |
+| Which report gives which data, and which role can see per-user Copilot data? | [Data sources](./data-sources.md), then [measurement privacy](./measurement-privacy.md) |
+| How do we store measurement data and automate the pulls safely? | [Measurement data foundation](./measurement-data-foundation.md) |
+| What may we measure about people, and how long do we keep it? | [Measurement privacy](./measurement-privacy.md) |
+| Where do integration service levels and cost show up? | [Reporting views](./reporting-views.md) |
+
+### Measurement overview: dimension owners
+
+Ownership is defined in the [KPI catalog](./kpi-catalog.md). Business owners supply value data for their scenarios, operations and support supply support and incident records, and the program lead owns the combined KPI scorecard.
+
+| Dimension | KPI ids | Owner | Home section |
+|---|---|---|---|
+| Adoption | ADO-L, ADO-O | Program lead | [07 Adoption and change management](../07-adoption-change/index.md) |
+| Business value | VAL-L, VAL-O | Program lead | [09 Value measurement](./value-measurement.md) |
+| Quality | QUA-L, QUA-O | Platform owner | [06 Extensibility](../06-extensibility/index.md) |
+| Security and compliance | SEC-L, SEC-O | Security and compliance reviewer | [05 Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md) |
+| Reliability | REL-L, REL-O | Platform owner | [06 Extensibility](../06-extensibility/index.md), [08 Integration and workflows](../08-integration-workflows/index.md) |
+| Cost | COS-L, COS-O | Cost owner | [03 Licensing and cost](../03-licensing-and-cost/index.md) |
+| Reuse | REU-L, REU-O | Platform owner | [06 Extensibility](../06-extensibility/index.md) |
+| Governance | GOV-L, GOV-O | Platform owner | [04 Governance and operating model](../04-governance-operating-model/index.md) |
 
 ## Recommendations
 
-1. Select at least one leading and one outcome KPI per dimension for the pilot, and record baselines at stage entry.
-2. Enable admin center reports, the Copilot Dashboard, Purview audit, and Cost Management before the pilot. *Use least-privileged report roles, not Global Administrator [S-142].*
-3. Assign one owner per KPI and review at the listed cadence.
-4. Build one combined scorecard, reconcile it quarterly, and treat assisted hours as estimates.
-5. Name KPI ids and thresholds in each stage's exit criteria before it starts.
+1. At each stage entry, pick the minimum KPI set from [targets and thresholds](./targets-and-thresholds.md) and record a baseline for every scenario before go-live.
+2. Name one source of record per measure, as the [KPI catalog](./kpi-catalog.md) does, and record every reading with its source, window, sample size, and status.
+3. Before the pilot, enable the admin center reports, the Microsoft Copilot Dashboard, Purview audit, cost management, and Agent 365, and give report roles to named people with least privilege ([data sources](./data-sources.md)).
+4. Keep a manual KPI scorecard until Production, then build the consolidated measurement data store with its restricted load step before Scale.
+5. Report assisted hours and other Microsoft-estimated signals as estimates; claim value only from value studies.
+6. Publish a measurement notice before collection starts, and report people data only at group level.
 
 ## Diagrams
 
-### D-09-01 – Measurement framework and review cadence
+### D-09-01 – Measurement model at a glance
 
 **Tier**: generic
 
 ```mermaid
 flowchart LR
-  A["Usage and adoption data"] --> E["KPI scorecard<br/>eight dimensions"]
-  B["Impact and sentiment data"] --> E
-  C["Security and audit data"] --> E
-  D["Cost data"] --> E
-  F["Inventory and ownership data"] --> E
-  E --> G["Weekly operational review"]
-  E --> H["Monthly program review"]
-  E --> I["Quarterly steering review"]
-  G --> J["Corrective action"]
-  H --> J
-  I --> K["Maturity stage gate decision"]
-  J --> E
+  subgraph PR["Privacy rules apply to every step"]
+    D["Define KPIs and measures"] --> B["Record baselines"]
+    B --> M["Measure from sources"]
+    M --> S["Set status against thresholds"]
+    S --> R["Review and act"]
+    R -->|"corrective action"| M
+    R --> G["Stage gate decision"]
+    G --> V["Report through views"]
+  end
 ```
 
-**Legend**: Boxes are data sources, the combined scorecard, review meetings, and decisions. Arrows show data and decision flow. The loop from corrective action to the scorecard shows that actions are re-measured.
+**Legend**: Boxes are the steps of the measurement model; arrows show their order. The loop from review back to measurement shows that corrective actions are measured again. The outer box shows that the privacy rules cover every step.
 
-**Caption**: Supports the decision to combine several data sources into one scorecard and to review it at three cadences.
+**Caption**: Supports agreeing the order of measurement work before a stage starts: define, baseline, measure, set status, review, decide the gate, and report.
 
-**Description**: Five data sources (usage and adoption, impact and sentiment, security and audit, cost, inventory and ownership) feed a KPI scorecard covering eight dimensions. The scorecard is reviewed weekly (operational), monthly (program), and quarterly (steering). Weekly and monthly reviews produce corrective actions that flow back into the scorecard; the quarterly review informs the maturity stage gate decision.
+**Description**: KPIs and their measures are defined first, then baselines are recorded. Readings are measured from the sources and compared with thresholds to set a status. Reviews act on the status; corrective actions loop back into measurement. Reviews feed the stage gate decision, and results are reported through views. All steps sit inside a box labeled "Privacy rules apply to every step".
 
-**Sources**: Facts only; see [S-142].
+**Sources**: Facts only; see [S-460], [S-461].
 
-### D-09-02 – Measurement sources for Copilot and Cowork
+### D-09-02 – Measurement landscape
 
 **Tier**: product-specific
 
-![Diagram of measurement sources: Microsoft 365 Copilot and Copilot Cowork experiences feed Microsoft 365 admin center usage reports, the Copilot Dashboard in Viva Insights, Microsoft Purview audit and DSPM, and Cost Management; the Microsoft Agent 365 agent registry adds inventory; all feed a combined KPI scorecard, a program review cadence, and a maturity stage gate decision.](./diagrams/measurement-sources.drawio.svg)
+![Diagram of the measurement landscape: users of Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork; the Microsoft 365 tenant with the admin center reports and cost management, Viva Insights with the Microsoft Copilot Dashboard, Consumption Dashboard, and Viva Pulse, Microsoft Agent 365, Microsoft Purview, and Microsoft Entra ID; business systems; and the organization's Azure subscription with Application Insights and Azure Cost Management. Eight numbered steps show the sources feeding the KPI scorecard, which feeds the reviews and the AI council stage gate.](./diagrams/measurement-landscape.drawio.svg)
 
-**Legend**: Each box is labeled with the product or report name. Generic Microsoft 365 glyphs are used where no official product icon exists; the label names the product. The Cost Management node uses the Azure Cost Management icon as a visual cue only; the dashboard itself is in the Microsoft 365 admin center under Copilot. Arrows show data flow, labels name the data.
+**Steps**:
 
-**Caption**: Supports the decision on which Microsoft sources to enable and combine before a pilot starts.
+1. Usage and adoption come from admin center reports and the Copilot Dashboard.
+2. Cowork totals and groups come from the Cowork usage report and the Consumption Dashboard.
+3. Cost comes from cost management and Azure Cost Management.
+4. Inventory and agent activity come from Agent 365.
+5. Control signals come from Purview and Entra.
+6. Business outcomes and survey results come from business systems and Viva Pulse.
+7. The scorecard, and from Production the store, feeds the reviews.
+8. The AI council decides the stage gate.
 
-**Description**: The Microsoft 365 Copilot experience and the Copilot Cowork experience send usage data to Microsoft 365 admin center usage reports. The Copilot experience also feeds adoption data to the Copilot Dashboard in Viva Insights. Cowork sends audit events to Microsoft Purview audit and DSPM and credits to Cost Management. The Microsoft Agent 365 agent registry adds inventory. All five sources feed a combined KPI scorecard, which feeds the program review cadence and then the maturity stage gate decision.
+**Legend**: Boxes are boundaries; the Microsoft 365 admin center and Viva Insights are dashed boxes inside the tenant. Numbered markers follow the steps; a step with two sources has a marker on each. Solid lines carry readings to the KPI scorecard; dashed lines show activity recorded in the reports and integration telemetry from Application Insights (unnumbered). Icons: Application Insights and Azure Cost Management from the Azure set [S-005], Microsoft Entra ID from the Entra set [S-003], and Microsoft Agent 365 from the Power Platform set [S-073]; People Audience, Database, Data Bar Vertical, Calendar Month, and Checkmark Circle are generic Microsoft 365 glyphs [S-002]. Microsoft 365 Copilot, Copilot Chat, Copilot Cowork, the admin center reports and cost management, the Copilot Dashboard, the Consumption Dashboard, Viva Pulse, and Microsoft Purview have no official icon in these sets and are labeled neutral shapes.
 
-**Sources**: [S-002], [S-005], [S-180], [S-142], [S-141], [S-100], [S-065], [S-024]
+**Caption**: Supports deciding which sources to enable and combine before the pilot, and shows how their readings reach the reviews and the stage gate.
+
+**Description**: People use Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork, and their activity is recorded in the admin center reports. Usage and adoption come from the Copilot usage report, the Copilot Chat and Agents usage reports, and the Microsoft Copilot Dashboard in Viva Insights (step 1). Cowork totals come from the Cowork usage report and Cowork groups from the Consumption Dashboard (step 2). Cost comes from admin center cost management and from Azure Cost Management in the organization's Azure subscription (step 3). Inventory and agent activity come from Microsoft Agent 365 (step 4). Control signals come from Microsoft Purview and Microsoft Entra ID (step 5). Business outcomes come from business systems and survey results from Viva Pulse (step 6). Application Insights adds integration telemetry. All readings flow into the KPI scorecard, which from Production is the group-level store; the scorecard feeds the operational, program, and steering reviews (step 7), and the AI council decides the stage gate (step 8).
+
+**Sources**: [S-182], [S-158], [S-256], [S-180], [S-065], [S-141], [S-184], [S-143], [S-382], [S-112], [S-465], [S-440], [S-369], [S-002], [S-003], [S-005], [S-073]
 
 ## Security, governance, and measurement implications
 
-Security evidence comes from Purview ([Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md)); governance targets and decision rights are in [Governance](../04-governance-operating-model/index.md); spending policies are in [Licensing and cost](../03-licensing-and-cost/index.md). Use least-privilege report access; user-level views can identify employees, so confirm privacy expectations first [S-184].
+- Copilot and Cowork data is never used to evaluate or rank individual employees; the rules, retention, and transparency duties are in [measurement privacy](./measurement-privacy.md), and privacy controls stay in [compliance and privacy](../05-security-compliance-responsible-ai/compliance-and-privacy.md).
+- Pull identities, the audit permission exception, labels, and raw extract deletion are on the [measurement data foundation](./measurement-data-foundation.md) page; exceptions follow [approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md).
+- Changes to a calculation, a gate threshold, or the gate hold rule need AI council approval ([KPI catalog](./kpi-catalog.md); [decision rights and forums](../04-governance-operating-model/decision-rights-and-forums.md)).
+- Gate criteria and evidence packs stay in [roadmap and maturity](../10-roadmap-maturity/index.md); prices, budgets, and showback stay in [licensing and cost](../03-licensing-and-cost/index.md); the adoption reporting privacy default stays in [measuring adoption](../07-adoption-change/measuring-adoption.md).
 
 ## Known limitations and status
 
-- Cowork Value tab (assisted hours): Frontier preview, directional only. Verified 2026-11-13 [S-180].
-- Cowork in Purview: no data classification or Compliance Manager; absent from the Apps and agents dashboard and AI observability page. Verified 2026-11-13 [S-100].
-- Agents usage report: preview (verified 2026-11-19) [S-256].
-- Dashboard features vary by license count [S-141]; government and sovereign cloud availability is not assessed.
+- Beta (verified 2026-11-23): the Copilot Cost Management API, which has no per-agent or per-policy report [S-435].
+- Preview (verified 2026-11-23): the Agents usage report [S-256], the Copilot Dashboard export [S-411], and the Consumption Dashboard export [S-429].
+- Frontier (verified 2026-11-23): the Cowork Value tab [S-180] and Agent 365 Business Analytics, which needs 50 or more Copilot licenses [S-446], [S-447]. Both are Microsoft-estimated signals, not value.
+- Cowork coverage (verified 2026-11-23): the Copilot Dashboard has no Cowork metrics [S-141], and the Agents usage report excludes Cowork [S-256]. Cowork coverage in Adoption Score, Agent 365 activity, and DSPM AI observability is not documented by Microsoft. A Cowork task is a conversation thread, not completed work [S-180].
+- APIs: Microsoft documents no API, including beta, for the Copilot Chat, Cowork, or Agents usage reports (verified 2026-11-23); unlicensed Copilot Chat use appears only in the audit log [S-466].
+- Government and sovereign clouds: Adoption Score isn't available in GCC, GCC High, or DoD [S-402], and the Microsoft Graph audit query API is global cloud only [S-457]; other sources aren't assessed here.
 
 ## Deferred detail
 
-- Deferred: numeric KPI thresholds and baselines per use case (deepen in a later measurement specification under 09-measurement-kpis)
-- Deferred: Power BI and Insights Analyst report templates (deepen in 09-measurement-kpis)
-- Unit economics: [Optimization and unit economics](../03-licensing-and-cost/optimization-and-unit-economics.md)
+- Numeric KPI thresholds and baselines per use case: [Targets and thresholds](./targets-and-thresholds.md) and [Value measurement](./value-measurement.md).
+- Power BI and Insights Analyst report templates: [Measurement data foundation](./measurement-data-foundation.md).
+- Unit economics: [Optimization and unit economics](../03-licensing-and-cost/optimization-and-unit-economics.md).
+- Deferred: Organization-specific targets, baselines, and scorecard values (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections
 
+- [Licensing and cost](../03-licensing-and-cost/index.md)
+- [Governance and operating model](../04-governance-operating-model/index.md)
+- [Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md)
+- [Extensibility](../06-extensibility/index.md)
+- [Adoption and change management](../07-adoption-change/index.md)
+- [Integration and workflows](../08-integration-workflows/index.md)
 - [Roadmap and maturity](../10-roadmap-maturity/index.md)
 - [Continuous evaluation](../11-continuous-evaluation/index.md)
-- [Governance](../04-governance-operating-model/index.md)
-- [Licensing and cost](../03-licensing-and-cost/index.md)
-- [Adoption and change](../07-adoption-change/index.md)
 
 ## References
 
-- [S-180] Copilot Cowork usage (Microsoft 365 admin center): https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/cowork-usage-report
-- [S-142] Microsoft Copilot reports for IT admins: https://learn.microsoft.com/en-us/copilot/manage/copilot-admin-reports
-- [S-182] Microsoft Copilot usage report: https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage
-- [S-141] Microsoft Copilot Dashboard in Viva Insights: https://learn.microsoft.com/en-us/viva/insights/org-team-insights/copilot-dashboard
-- [S-184] Consumption Dashboard in Insights: https://learn.microsoft.com/en-us/viva/insights/org-team-insights/ai-cost-dashboard
-- [S-100] Microsoft Purview for Copilot Cowork: https://learn.microsoft.com/en-us/purview/ai-copilot-cowork
-- [S-103] Audit logs for Copilot and AI applications: https://learn.microsoft.com/en-us/purview/audit-copilot
-- [S-106] Prevent oversharing with data risk assessments from Microsoft Purview DSPM: https://learn.microsoft.com/en-us/purview/data-security-posture-management-oversharing
-- [S-065] Monitor Copilot Credit spending: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-copilot-credits-monitor-spending
-- [S-369] Monitor MCP server traffic in Azure API Management: https://learn.microsoft.com/en-us/azure/api-management/monitor-mcp-servers
-- [S-082] Agent Registry in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview
-- [S-024] Microsoft Agent 365 overview: https://learn.microsoft.com/en-us/microsoft-agent-365/overview
-- [S-255] Overview of the Tools page in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-tools-overview
+- [S-460] How to measure the business impact of AI, not just usage (Microsoft Adoption): https://adoption.microsoft.com/en-us/copilot/measure-business-impact/
+- [S-461] Build your AI strategy in four decisions (Microsoft Adoption): https://adoption.microsoft.com/en-us/copilot/build-your-ai-strategy/
+- [S-182] Microsoft Copilot usage report (Microsoft 365 admin center): https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage
+- [S-158] Microsoft Copilot Chat Usage Report: https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-copilot-usage
 - [S-256] Microsoft Copilot Agents Usage Report (Preview) - Microsoft 365 admin: https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new
-- [S-161] AI Adoption Category in Adoption Score: https://learn.microsoft.com/en-us/microsoft-365/admin/adoption/ai-adoption-score
+- [S-180] Copilot Cowork usage (Microsoft 365 admin center): https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/cowork-usage-report
+- [S-065] Monitor Copilot Credit spending: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-copilot-credits-monitor-spending
+- [S-141] Connect to the Microsoft Copilot Dashboard for Microsoft 365 customers: https://learn.microsoft.com/en-us/viva/insights/org-team-insights/copilot-dashboard
+- [S-184] How to use the Consumption Dashboard in Insights: https://learn.microsoft.com/en-us/viva/insights/org-team-insights/ai-cost-dashboard
+- [S-143] Measure Copilot impact in your organization (Viva Pulse): https://learn.microsoft.com/en-us/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization
+- [S-382] Agent details in Microsoft Agent 365: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-details
+- [S-112] Learn about Microsoft Purview Data Security Posture Management: https://learn.microsoft.com/en-us/purview/data-security-posture-management-learn-about
+- [S-465] Conditional Access insights and reporting workbook: https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-insights-reporting
+- [S-440] Tutorial: Create and manage Cost Management exports: https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-improved-exports
+- [S-369] Monitor MCP server traffic in Azure API Management: https://learn.microsoft.com/en-us/azure/api-management/monitor-mcp-servers
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
+- [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
 - [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
+- [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
+- [S-435] Copilot usage reports overview (Copilot Cost Management API): https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/usage-reports-overview
+- [S-411] Export Copilot metrics from the Microsoft Copilot Dashboard: https://learn.microsoft.com/en-us/viva/insights/org-team-insights/export-copilot-metrics
+- [S-429] Export AI cost metrics from the Consumption Dashboard: https://learn.microsoft.com/en-us/viva/insights/org-team-insights/export-ai-cost-metrics
+- [S-446] Understand use case classification in Cowork and Agent 365: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/business-use-case-for-agents
+- [S-447] Agent 365 Business Analytics: AI value: https://learn.microsoft.com/en-us/a365-business-analytics/reference/ai-value
+- [S-466] Working with Microsoft 365 usage reports in Microsoft Graph (beta): https://learn.microsoft.com/en-us/graph/api/resources/report?view=graph-rest-beta
+- [S-402] Microsoft Adoption Score Report Overview: https://learn.microsoft.com/en-us/microsoft-365/admin/adoption/adoption-score
+- [S-457] Create auditLogQuery (Microsoft Graph): https://learn.microsoft.com/en-us/graph/api/security-auditcoreroot-post-auditlogqueries

@@ -52,7 +52,7 @@ A skill adds no connector, but the host carries out its instructions with the us
 
 ### Reuse and cost measures
 
-Reuse is measured by REU-L (catalog coverage) and REU-O (reuse count, retired duplicates) in [Measurement](../09-measurement-kpis/index.md), using the reuse count in the governance record. Total cost per extension is in [Optimization and unit economics](../03-licensing-and-cost/optimization-and-unit-economics.md), with credits by agent from Cost Management [S-065]. Report both per business unit.
+Reuse is measured by REU-L (catalog coverage) and REU-O (reuse count, retired duplicates) in [Measurement](../09-measurement-kpis/kpi-catalog.md), using the reuse count in the governance record. Total cost per extension is in [Optimization and unit economics](../03-licensing-and-cost/optimization-and-unit-economics.md), with credits by agent from Cost Management [S-065]. Report both per business unit.
 
 ### Producing the extensibility evidence per stage
 

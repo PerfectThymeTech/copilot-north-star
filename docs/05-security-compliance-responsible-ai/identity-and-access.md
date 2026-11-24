@@ -114,7 +114,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-These are identity-layer controls in the [Control baseline](./control-baseline.md). Decision rights follow [Decision rights and forums](../04-governance-operating-model/decision-rights-and-forums.md). Users under the Conditional Access default feed SEC-L in [Measurement](../09-measurement-kpis/index.md).
+These are identity-layer controls in the [Control baseline](./control-baseline.md). Decision rights follow [Decision rights and forums](../04-governance-operating-model/decision-rights-and-forums.md). Users under the Conditional Access default feed SEC-L in [Measurement](../09-measurement-kpis/kpi-catalog.md).
 
 ## Known limitations and status
 

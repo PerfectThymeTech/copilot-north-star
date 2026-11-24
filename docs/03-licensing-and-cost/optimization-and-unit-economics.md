@@ -135,7 +135,7 @@ Removing users from a license group or spending policy changes access; only remo
 
 ## Deferred detail
 
-- Deferred: unit economics workbook on the Copilot Cost Management API (deepen in 09-measurement-kpis)
+- Unit economics workbook on the measurement store: [Measurement data foundation](../09-measurement-kpis/measurement-data-foundation.md).
 - Deferred: support cost allocation for extensions (deepen in 04-governance-operating-model)
 
 ## Related sections

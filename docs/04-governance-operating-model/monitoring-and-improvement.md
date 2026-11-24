@@ -29,14 +29,14 @@ Cadences are North Star defaults, adjustable.
 | Registry and ownerless agents | Monthly | Platform owner | Ownerless and unmanaged counts; actions taken | Agent registry [S-082]; agent rules [S-087] |
 | Recertification by tier | Quarterly review of assets due (12, 6, 3 months) | Platform owner | Owner attestation, usage, tier recheck | Agent registry [S-082]; agent actions [S-086] |
 | Access reviews | Quarterly | Security and compliance reviewer | Decisions on groups that grant Copilot or Cowork access | Microsoft Entra access reviews [S-202] |
-| Operations review | Weekly in pilots, monthly in production | Operations and support | Incidents, blocked agents, audit events | Microsoft Purview Audit [S-103] |
+| Operations review | Weekly in pilots and wave support periods, monthly otherwise | Operations and support | Incidents, blocked agents, audit events | Microsoft Purview Audit [S-103] |
 | Exception review | At each review date and expiry | Security and compliance reviewer | Register status: active, lapsed, closed | Exception register |
 | Incident and audit findings | Quarterly, ad hoc for High | AI council | Findings and proposed policy changes | Purview Audit [S-103]; DSPM [S-106] |
 | Feature revalidation | Before each design authority (every 2 weeks) | Platform owner | Relevant changes, checklist results | Message center [S-222] |
 
 ### Producing governance KPI measures
 
-Definitions and thresholds: [Measurement and KPIs](../09-measurement-kpis/index.md).
+Definitions and thresholds: [KPI catalog](../09-measurement-kpis/kpi-catalog.md), [Targets and thresholds](../09-measurement-kpis/targets-and-thresholds.md), and [Reviews and actions](../09-measurement-kpis/reviews-and-actions.md).
 
 | Measure | KPI | How to produce |
 |---|---|---|
@@ -133,7 +133,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-KPI definitions live in [Measurement and KPIs](../09-measurement-kpis/index.md) and gate criteria in [Roadmap and maturity](../10-roadmap-maturity/index.md). Audit and DSPM configuration: [Security](../05-security-compliance-responsible-ai/index.md).
+KPI definitions live in the [KPI catalog](../09-measurement-kpis/kpi-catalog.md) and gate criteria in [Roadmap and maturity](../10-roadmap-maturity/index.md). Audit and DSPM configuration: [Security](../05-security-compliance-responsible-ai/index.md).
 
 ## Known limitations and status
 

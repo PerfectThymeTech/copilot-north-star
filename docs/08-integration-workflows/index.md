@@ -136,7 +136,7 @@ flowchart LR
 - Connectors widen what Copilot can reach; finish oversharing remediation before broad connector rollout [S-166].
 - Controls stay in section 05 ([identity and access](../05-security-compliance-responsible-ai/identity-and-access.md), [data protection](../05-security-compliance-responsible-ai/data-protection.md), [incident response](../05-security-compliance-responsible-ai/incident-response.md)); the runbooks here implement them for network, identity, and containment.
 - Extension types, build, release, and the governance catalog stay in section 06 ([publishing and catalog](../06-extensibility/publishing-and-catalog.md)).
-- Integration reliability and cost extend REL-L, REL-O, and COS-O in [Measurement and KPIs](../09-measurement-kpis/index.md); prices and billing are in [Licensing and cost](../03-licensing-and-cost/index.md).
+- Integration reliability and cost extend REL-L, REL-O, and COS-O in [Measurement and KPIs](../09-measurement-kpis/kpi-catalog.md); prices and billing are in [Licensing and cost](../03-licensing-and-cost/index.md).
 
 ## Known limitations and status
 
@@ -150,7 +150,7 @@ flowchart LR
 - Per-system integration reference designs and connector selection: [Reference designs](./reference-designs.md) and [Integration patterns](./integration-patterns.md)
 - Network, proxy, and identity configuration runbooks: [Network runbook](./network-runbook.md) and [Identity runbook](./identity-runbook.md)
 - Plugin, skill, and connector build and publish mechanics are covered in [Build standard](../06-extensibility/build-standard.md) and [Release pipeline](../06-extensibility/release-pipeline.md).
-- Deferred: Integration KPI dashboards (deepen in 09-measurement-kpis)
+- Integration KPI dashboards: [Reporting views](../09-measurement-kpis/reporting-views.md).
 - Deferred: Integration rollout sequencing (deepen in 10-roadmap-maturity)
 
 ## Related sections

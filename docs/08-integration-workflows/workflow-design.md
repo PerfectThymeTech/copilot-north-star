@@ -170,7 +170,7 @@ flowchart LR
 
 ## Deferred detail
 
-- Deferred: Workflow value baselines and KPIs (deepen in 09-measurement-kpis)
+- Workflow value baselines and measures (VAL-O): [Value measurement](../09-measurement-kpis/value-measurement.md) and [KPI catalog](../09-measurement-kpis/kpi-catalog.md).
 - Deferred: Workflow designs for the organization's own processes and systems (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections

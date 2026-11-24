@@ -123,7 +123,7 @@ flowchart LR
 - Champions hold no approval rights or admin roles; they are responsible for local adoption, and intake goes to the business-unit governance lead ([Decision rights and forums](../04-governance-operating-model/decision-rights-and-forums.md)).
 - Frontier features may lack standard support commitments and service level agreements and are not covered by a HIPAA Business Associate Agreement; keep them away from regulated data and production processes until section 11 adopts them (verified 2026-11-19) [S-223].
 - Champions see group-level adoption data only ([reporting privacy](./measuring-adoption.md)). Records of champion activity are personal data: keep program activity only and tell champions what is kept (Examples only; not legal advice).
-- Champion coverage per team is part of ADO-L in [Measurement and KPIs](../09-measurement-kpis/index.md); active champions and a sustained Frontier subset are adoption evidence in [Roadmap and maturity](../10-roadmap-maturity/index.md).
+- Champion coverage per team is part of ADO-L in [Measurement and KPIs](../09-measurement-kpis/kpi-catalog.md); active champions and a sustained Frontier subset are adoption evidence in [Roadmap and maturity](../10-roadmap-maturity/index.md).
 
 ## Known limitations and status
 

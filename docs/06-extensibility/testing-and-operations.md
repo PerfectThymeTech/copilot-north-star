@@ -132,7 +132,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-Adversarial findings and incidents follow [Threat protection](../05-security-compliance-responsible-ai/threat-protection.md) and [Incident response](../05-security-compliance-responsible-ai/incident-response.md). Test evidence feeds [Approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md) and the QUA-L and REL-L KPIs in [Measurement](../09-measurement-kpis/index.md). Total cost per extension: [Optimization and unit economics](../03-licensing-and-cost/optimization-and-unit-economics.md).
+Adversarial findings and incidents follow [Threat protection](../05-security-compliance-responsible-ai/threat-protection.md) and [Incident response](../05-security-compliance-responsible-ai/incident-response.md). Test evidence feeds [Approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md) and the QUA-L and REL-L KPIs in [Measurement](../09-measurement-kpis/kpi-catalog.md). Total cost per extension: [Optimization and unit economics](../03-licensing-and-cost/optimization-and-unit-economics.md).
 
 ## Known limitations and status
 

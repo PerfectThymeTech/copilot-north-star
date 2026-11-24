@@ -149,7 +149,7 @@ flowchart LR
 ## Deferred detail
 
 - Ticket categories and service desk tool integration: [ITSM integration](../08-integration-workflows/itsm-integration.md)
-- Deferred: Support volume and resolution KPI definitions (deepen in 09-measurement-kpis)
+- Support volume and resolution measures (ADO-L, ADO-O): [KPI catalog](../09-measurement-kpis/kpi-catalog.md) and [Targets and thresholds](../09-measurement-kpis/targets-and-thresholds.md).
 - Deferred: Test sets built from recurring wrong answers (deepen in 11-continuous-evaluation)
 
 ## Related sections

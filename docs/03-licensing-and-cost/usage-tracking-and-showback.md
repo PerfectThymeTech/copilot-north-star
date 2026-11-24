@@ -133,7 +133,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-User-level consumption and activity are personal data; share them in aggregate by group and limit dashboard access to reader roles ([Security](../05-security-compliance-responsible-ai/index.md)). Decision rights for cost owners sit in [Governance](../04-governance-operating-model/index.md). Showback feeds COS-L and COS-O in [Measurement](../09-measurement-kpis/index.md).
+User-level consumption and activity are personal data; share them in aggregate by group and limit dashboard access to reader roles ([Security](../05-security-compliance-responsible-ai/index.md)). Decision rights for cost owners sit in [Governance](../04-governance-operating-model/index.md). Showback feeds COS-L and COS-O in [Measurement](../09-measurement-kpis/kpi-catalog.md).
 
 ## Known limitations and status
 
@@ -143,7 +143,7 @@ User-level consumption and activity are personal data; share them in aggregate b
 
 ## Deferred detail
 
-- Deferred: automated pipeline from the Copilot Cost Management API to a finance data store (deepen in 09-measurement-kpis)
+- Pipeline from the Copilot Cost Management API to the measurement store: [Measurement data foundation](../09-measurement-kpis/measurement-data-foundation.md).
 - Deferred: chargeback rate cards and internal invoicing rules (deepen in a future commercial annex to 03-licensing-and-cost)
 
 ## Related sections

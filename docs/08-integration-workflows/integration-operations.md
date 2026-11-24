@@ -144,7 +144,7 @@ flowchart LR
 ## Security, governance, and measurement implications
 
 - Tiers: [Risk tiers](../04-governance-operating-model/risk-tiers.md). Containment of a misused integration: [ITSM integration](./itsm-integration.md), [Incident response](../05-security-compliance-responsible-ai/incident-response.md). Signal sources keep the metadata-only [logging default](./hosting-architecture.md).
-- Service-level attainment, recovery tests, and metered consumption feed REL-L, REL-O, and COS-O ([Measurement and KPIs](../09-measurement-kpis/index.md)). Stage evidence: [Roadmap and maturity](../10-roadmap-maturity/index.md).
+- Service-level attainment, recovery tests, and metered consumption feed REL-L, REL-O, and COS-O ([Measurement and KPIs](../09-measurement-kpis/kpi-catalog.md)). Stage evidence: [Roadmap and maturity](../10-roadmap-maturity/index.md).
 
 ## Known limitations and status
 
@@ -156,7 +156,8 @@ All verified 2026-11-20.
 
 ## Deferred detail
 
-- Deferred: Integration service-level dashboards (deepen in 09-measurement-kpis)
+- Integration service-level dashboards: [Reporting views](../09-measurement-kpis/reporting-views.md).
+- Deferred: Organization-specific service level agreements and support contracts for custom integration components (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections
 

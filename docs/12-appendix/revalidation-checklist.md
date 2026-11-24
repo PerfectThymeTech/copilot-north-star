@@ -119,6 +119,28 @@ Pages to update: [Integration and workflows](../08-integration-workflows/index.m
 - [ ] Developer Program sandbox purchases (instant versus configurable sandboxes) against the section 06 release pipeline statement [S-326], [S-327], [S-270].
 - [ ] Global Secure Access and Edge for Business DLP licensing [S-387], [S-233].
 
+## Measurement items
+
+Pages to update: [Measurement and KPIs](../09-measurement-kpis/index.md) and its subpages.
+
+- [ ] Copilot Cost Management API beta status and history depth [S-435].
+- [ ] Agents usage report preview status and its Cowork exclusion [S-256].
+- [ ] Cowork Value tab and Agent 365 Business Analytics Frontier status [S-180], [S-447].
+- [ ] Copilot Dashboard export and Consumption Dashboard export preview status [S-411], [S-429].
+- [ ] Cowork coverage in the Copilot Dashboard, Adoption Score, Agent 365 activity, and DSPM AI observability [S-141], [S-402], [S-382], [S-448].
+- [ ] Graph audit query v1.0 record types, including `CopilotInteraction` [S-457].
+- [ ] Adoption Score maximum (600 versus 700 or 800) [S-402].
+- [ ] Business impact report percentile wording and minimum users [S-416].
+- [ ] Copilot Dashboard license tiers (1 to 49 and 50 or more) and satisfaction rate requirements [S-141].
+- [ ] Agent 365 observability retention of 30 days [S-442].
+- [ ] A Copilot-scoped audit query permission, which would end the `AuditLogsQuery.Read.All` exception [S-457].
+- [ ] Cowork usage report date-range options, for COS-O period alignment [S-180].
+- [ ] A Microsoft Graph API, including beta, for the Copilot Chat, Cowork, or Agents usage reports [S-405], [S-466].
+- [ ] Advanced analysis export of the Viva Insights "Cowork task" metric, marked Consumption Dashboard only [S-420].
+- [ ] Azure Data Lake delivery of the custom consumption query (only a connection link is documented) and its tables in the Fabric connector [S-428], [S-427].
+- [ ] Sensitivity labels in the Microsoft Purview Data Map (preview; Purview data governance retiring) and Fabric label protection on exports [S-479], [S-478].
+- [ ] Report name concealment for the Cowork usage report and its CSV export, not documented on the Cowork report page [S-159], [S-180].
+
 ## How to revalidate
 
 1. Open the [source register](./source-register.md) and re-check sources in the order above.
