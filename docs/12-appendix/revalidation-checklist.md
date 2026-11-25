@@ -1,12 +1,11 @@
 # Revalidation checklist
 
-Re-verify these items before each design authority review or release of this documentation. Product names, licensing, and capabilities change quickly, so the sources listed first are the most likely to have drifted.
+Re-verify the items under 'Before each review' before each design authority review (every 2 weeks), and run the full checklist quarterly before the steering review ([Process and currency](../11-continuous-evaluation/process-and-currency.md)). Product names, licensing, and capabilities change quickly, so the sources listed first are the most likely to have drifted.
 
 **Information currency**: This documentation is based on official Microsoft documentation retrieved on the dates in the [source register](./source-register.md). Treat anything older than the latest Copilot or Cowork release it describes as stale until revalidated.
 
 ## Before each review
 
-- [ ] Product Terms and the licensing guide: confirm current entitlement names and prerequisites (for example older "add-on" wording versus newer wording) against Product Terms rather than architecture documentation alone.
 - [ ] Cowork access and credit policy behavior: confirm how usage-based billing, spending policies, and access interact, and whether defaults have changed.
 - [ ] Purview support matrix for Cowork: confirm which Purview capabilities support Cowork interactions and where gaps remain.
 - [ ] Plugin manifest and tooling versions and authentication options: confirm supported packaging, tooling, and authentication for skills, plugins, and connectors.
@@ -27,6 +26,7 @@ Pages to update: [Licensing and cost](../03-licensing-and-cost/index.md) and its
 - [ ] Report availability and fields: Copilot usage report last activity date and period views; cost management dashboard views and refresh [S-182], [S-065].
 - [ ] Microsoft Agent 365 licensing (stand-alone or with Microsoft 365 E7) [S-081].
 - [ ] Copilot Credit Estimator link and official icon availability for Microsoft 365 Copilot and Copilot Cowork [S-071], [S-073].
+- [ ] Product Terms and the licensing guide: confirm current entitlement names and prerequisites (for example older "add-on" wording versus newer wording) against Product Terms rather than architecture documentation alone.
 
 ## Governance items
 
@@ -161,6 +161,39 @@ Pages to update: [Roadmap and maturity](../10-roadmap-maturity/index.md) and its
 - [ ] Researcher and Analyst controls: outside agent settings [S-083] versus blocked like agents [S-086].
 - [ ] Which registry agent types carry a Microsoft Entra agent identity [S-246], [S-374].
 - [ ] End date of Copilot Chat unpinning (two January 2026 dates on one page) [S-493].
+
+## Continuous evaluation items
+
+Pages to update: [Continuous evaluation and improvement](../11-continuous-evaluation/index.md) and its subpages.
+
+- [ ] Message center notice: at least 30 days' notice only when admins must act versus launch-day announcements; Roadmap and Message center status words (In development, Rolling out, Launched versus Scheduled, Rolling out, Launched) [S-222], [S-497], [S-487].
+- [ ] A documented mapping from roadmap ids to Message center posts, and a documented public REST API for the Microsoft Copilot Roadmap (RSS and the release communications MCP server exist) [S-501], [S-498].
+- [ ] A Copilot-, Cowork-, or agent-specific service health page, and a Copilot-specific retirement notice period [S-507], [S-502].
+- [ ] Whether release preferences (Standard or Deferred release) cover Copilot Chat, agents, or Cowork, and the Targeted release retirement [S-224], [S-499], [S-500].
+- [ ] Whether new Cowork models are on by default and whether they join customized model templates automatically [S-063], [S-317].
+- [ ] Defaults of Agent and plugin access for newly published Microsoft-built agents and tools [S-087], [S-255].
+- [ ] Claude defaults in the EU, EFTA, and UK after 9 December 2026, the apps-only option, and Cowork models in the EU Data Boundary [S-231], [S-238], [S-317].
+- [ ] Scope of model settings: the Anthropic setting scoped to users or groups versus tenant-wide model settings, and model templates per spending policy [S-006], [S-045], [S-063].
+- [ ] Claude versions on the Cowork application card versus the Cowork models page [S-119], [S-317].
+- [ ] An admin control to choose or pin a model or version in Microsoft 365 Copilot or Copilot Chat; AI subprocessor notice terms [S-504], [S-503].
+- [ ] Foundry model lifecycle and retirement notice periods, deployment types, and version upgrade notice [S-516], [S-517], [S-519].
+- [ ] Evaluations CLI status (v2 preview, v1), default evaluators and threshold, and tool-call evaluators; evaluation tooling for Cowork skills, Copilot connectors, and standalone API or MCP plugins [S-509], [S-508].
+- [ ] Foundry continuous and scheduled evaluation scope (Foundry agents and external agents), and GitHub Actions and Azure DevOps evaluation status [S-511], [S-512].
+- [ ] AI Red Teaming Agent status and regions, and a recommended red-teaming cadence [S-513], [S-514].
+- [ ] An Accessibility Conformance Report for Copilot Cowork, and accessibility testing guidance for customer-built agents [S-520].
+- [ ] A generally available programmatic API or scheduled export for Copilot Credits by user, group, policy, or service, and webhook delivery of spending policy alerts [S-380], [S-065].
+- [ ] Copilot usage user detail API and Package Management API status (beta banner with v1.0 URLs) [S-406], [S-445].
+- [ ] `CopilotInteraction` in the v1.0 audit log query record-type enum, and the audit query permissions [S-457].
+- [ ] A Copilot-inactivity trigger for lifecycle workflows [S-521].
+- [ ] Sentinel analytics rule templates for Copilot, prompt injection detection in DSPM for AI, and a Graph API for Agent 365 risk signals [S-528], [S-531], [S-082].
+- [ ] Defender detection of threats to AI agents (preview) and the licensing of Defender real-time protection for AI agents [S-526], [S-227].
+- [ ] Insider Risk Management "Risky AI usage" template label versus its preview indicators [S-225], [S-452].
+- [ ] Currency of the Microsoft Entra what's-new page (newest section June 2026 on 2026-11-24) and an Agent 365 what's-new page on Microsoft Learn [S-505], [S-506].
+- [ ] Frontier enrollment license statements: no Copilot license needed for enrollment versus the Agent 365 Frontier page [S-223], [S-533].
+- [ ] Foundry model retirement notice recipients: subscription owners versus owners and contributors [S-516], [S-519].
+- [ ] An API to create organizational messages or read their results (only a manual CSV export is documented) [S-291].
+- [ ] Microsoft Sentinel Microsoft Copilot connector status (no preview label on Microsoft Learn) [S-528].
+- [ ] DLP for Copilot licensing: E5 for restricting Copilot from processing files and emails, DLP for prompts for all users [S-236].
 
 ## How to revalidate
 

@@ -155,6 +155,8 @@ Copilot Studio is out of scope for this North Star; it is not defined here.
 | Emergency switch-off | Turning an adopted feature off or narrowing it at once when it causes harm, by the platform owner or by operations and support during an incident, confirmed or reversed by the deciding forum within 5 business days. | [S-001] | emergency switch-off | – |
 | Business change freeze | A period set by the organization (for example year-end closing) in which only emergency switch-offs change settings, while triage and evaluation continue. | [S-001] | business change freeze | – |
 | Major Microsoft change | A Microsoft change that alters a mandatory control of the current stage, where data is processed or stored, the model provider behind Copilot or Cowork, or the autonomy an agent can reach; defined in section 10 and found by the section 11 triage. | [S-001] | major Microsoft change | – |
+| Blocking criterion | An evaluation criterion (risk and data, control coverage, availability, legal and works council) whose fail can't be outweighed by value or cost; a fail leads to decline or defer, or to accept and prepare for a mandatory change. | [S-001] | blocking criterion | knock-out criterion |
+| Pre-emptive options | Deferred release where it covers the service, turning a feature off, or narrowing its scope, applied before a change reaches users when its decision can't be taken in time. | [S-001] | pre-emptive options | – |
 
 ## Canonical roles
 
