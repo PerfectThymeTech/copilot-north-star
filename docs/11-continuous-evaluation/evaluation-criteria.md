@@ -161,13 +161,14 @@ flowchart TD
   M -->|"no"| K["Skip the pilot"]
   SC -->|"yes"| P["Pilot"]
   SC -->|"no"| E["Early observation"]
+  NF -->|"adopt with conditions"| SC
 ```
 
 **Legend**: Rectangles are scores and results; diamonds are checks; labeled arrows give the answer.
 
 **Caption**: Supports turning the criteria scores of one evaluation record into a pilot, early observation, or a skipped pilot, and a recommended decision.
 
-**Description**: Each criterion is scored pass, concern, or fail. Any fail on a blocking criterion leads to decline or defer, or to accept and prepare for a mandatory change. Otherwise, a fail on a non-blocking criterion leads to defer, or to adopt with conditions when the gap closes within 90 days. A stage fit fail allows only a scoped pilot under the current stage's controls or a section 04 exception, never an adoption; a cost fail needs the cost owner's approval of a section 03 forecast before any adoption, and otherwise follows the non-blocking rule. Without fails, any concern requires a pilot where a scoping control exists, otherwise early observation. When every criterion passes, a change to data access, actions, providers, models, or cost still goes to a pilot or early observation; only a change that alters none of them skips the pilot.
+**Description**: Each criterion is scored pass, concern, or fail. Any fail on a blocking criterion leads to decline or defer, or to accept and prepare for a mandatory change. Otherwise, a fail on a non-blocking criterion leads to defer, or to adopt with conditions when the gap closes within 90 days; because not every criterion passed, adopting with conditions still needs a pilot where a scoping control exists, otherwise early observation. A stage fit fail allows only a scoped pilot under the current stage's controls or a section 04 exception, never an adoption; a cost fail needs the cost owner's approval of a section 03 forecast before any adoption, and otherwise follows the non-blocking rule. Any concern requires a pilot where a scoping control exists, otherwise early observation, whether or not a non-blocking criterion failed. When every criterion passes, a change to data access, actions, providers, models, or cost still goes to a pilot or early observation; only a change that alters none of them skips the pilot.
 
 **Sources**: North Star design ([decision log](../12-appendix/decision-log.md), DR-120); no product facts.
 
