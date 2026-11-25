@@ -241,7 +241,7 @@
   - in `docs/07-adoption-change/communication-templates.md`, change the target of "follows the [section 11 evaluation](../11-continuous-evaluation/index.md)" to `../11-continuous-evaluation/adoption-decisions.md` (the Related sections link stays for T038);
   - add `D-11-03` to `D-11-06`, `D-11-09`, and `D-11-10` to `docs/12-appendix/diagram-index.md` with the session-local helper `diagidx_005.py` (row format `| D-11-03 | Title | generic | 11 | inline |`; product rows give the `.drawio.svg` path);
   - add the new source ids cited by the US1 pages with `sources_010.py add S-496 S-501 S-502 S-505 S-506 S-507 S-520 S-525`, and `Used in` 11 with `sources_010.py used 11` for reused sources (for example S-061, S-070, S-081, S-082, S-087, S-101, S-103, S-113, S-126, S-231, S-255, S-312, S-371, S-486, S-487, S-491).
-- [ ] T013 [US1] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US1 files (keeping broken links to sibling section 11 pages, per the Links rule), and run SC-001 and the SC-007 and SC-010 checks for the US1 pages from `specs/010-continuous-evaluation/quickstart.md`
+- [X] T013 [US1] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US1 files (keeping broken links to sibling section 11 pages, per the Links rule), and run SC-001 and the SC-007 and SC-010 checks for the US1 pages from `specs/010-continuous-evaluation/quickstart.md`
 
 **Checkpoint**: US1 complete and independently reviewable (MVP)
 
@@ -285,7 +285,7 @@
   - in `docs/10-roadmap-maturity/capabilities-and-controls.md`, change the Deferred release row link to `[Pilots and release timing](../11-continuous-evaluation/pilots-and-release-timing.md)`;
   - add `D-11-07` and `D-11-08` with `diagidx_005.py`;
   - add S-500 with `sources_010.py add`, and `Used in` 11 for reused sources (for example S-045, S-084, S-087, S-164, S-220, S-223, S-224, S-486).
-- [ ] T017 [US2] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US2 files, and run SC-002 (and SC-001 again with the pilot page in place) from `specs/010-continuous-evaluation/quickstart.md`
+- [X] T017 [US2] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US2 files, and run SC-002 (and SC-001 again with the pilot page in place) from `specs/010-continuous-evaluation/quickstart.md`
 
 **Checkpoint**: US1 and US2 complete
 
@@ -338,7 +338,7 @@
   - in `docs/09-measurement-kpis/kpi-catalog.md`, extend the QUA-L row with measure "(4) Re-tests passed after Microsoft changes", calculation "(4) Re-tested affected items that passed the security categories ÷ re-tested affected items; re-tested affected items at or above their quality baseline ÷ re-tested affected items", source of record "(4) Test records (owner)", and producing page "11: [quality evaluation](../11-continuous-evaluation/quality-evaluation.md)"; in `docs/09-measurement-kpis/targets-and-thresholds.md`, add after the QUA-L rows `| QUA-L re-tests passed after Microsoft changes: security categories | – | – | 100% | 100% | 100% | – | 0 |` and `| QUA-L re-tests passed after Microsoft changes: quality at or above baseline | – | – | ≥ 90% | ≥ 90% | ≥ 95% | – | 10% |` (KPI change control: DR-128; analysis decision 2026-11-25); keep both pages within their length rule;
   - add `D-11-11` and `D-11-12` with `diagidx_005.py`;
   - add S-508 to S-515 with `sources_010.py add`, and `Used in` 11 for reused sources (for example S-082, S-117, S-119, S-134, S-162, S-237, S-253, S-256, S-382).
-- [ ] T021 [US3] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US3 files, and run SC-003 from `specs/010-continuous-evaluation/quickstart.md`
+- [X] T021 [US3] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US3 files, and run SC-003 from `specs/010-continuous-evaluation/quickstart.md`
 
 **Checkpoint**: All P1 stories complete
 
@@ -381,7 +381,7 @@
   - in `docs/08-integration-workflows/hosting-architecture.md`, replace the same deferred entry with the pointer, add "Deferred: Organization-specific Azure landing zone and quota configuration for custom-engine agents (deepen in an organization-specific annex, outside the North Star)", and change the link "selection in [section 11](../11-continuous-evaluation/index.md)" in the custom-engine agents row to `../11-continuous-evaluation/model-evaluation.md`;
   - add `D-11-13` and `D-11-14` with `diagidx_005.py`;
   - add S-516 to S-519 with `sources_010.py add`, and `Used in` 11 for reused sources (for example S-006, S-045, S-119, S-231, S-238, S-317).
-- [ ] T025 [US4] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US4 files, and run SC-004 from `specs/010-continuous-evaluation/quickstart.md`
+- [X] T025 [US4] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US4 files, and run SC-004 from `specs/010-continuous-evaluation/quickstart.md`
 
 **Checkpoint**: US4 complete
 
@@ -430,7 +430,7 @@
   - in `docs/12-appendix/revalidation-checklist.md`, change the first sentence of the introduction to "Re-verify the items under 'Before each review' before each design authority review (every 2 weeks), and run the full checklist quarterly before the steering review ([Process and currency](../11-continuous-evaluation/process-and-currency.md))." and keep the rest of the introduction; move the "Product Terms and the licensing guide" item from "Before each review" to "Licensing and cost items" (DR-131; analysis decision 2026-11-25, second pass);
   - add `D-11-19` and `D-11-20` with `diagidx_005.py`;
   - add `Used in` 11 for reused sources first cited by `process-and-currency.md`, if any.
-- [ ] T029 [US5] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US5 files, and run SC-005 from `specs/010-continuous-evaluation/quickstart.md`
+- [X] T029 [US5] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US5 files, and run SC-005 from `specs/010-continuous-evaluation/quickstart.md`
 
 **Checkpoint**: US5 complete
 
@@ -506,7 +506,7 @@
   - in `docs/10-roadmap-maturity/evidence-packs.md`, replace the evidence pack assembly entry with the pointer and add "Deferred: Evidence pack store configuration (deepen in an organization-specific annex, outside the North Star)";
   - add `D-11-15` to `D-11-18` with `diagidx_005.py`;
   - add S-521 and S-523 to S-531 with `sources_010.py add` (S-522 is not cited and stays unregistered; analysis decision 2026-11-25, eighth pass), and `Used in` 11 for reused sources (for example S-065, S-066, S-068, S-225, S-226, S-227, S-291, S-380, S-406, S-407, S-408, S-435, S-439, S-440, S-445, S-452, S-457).
-- [ ] T035 [US6] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US6 files, and run SC-011 and the US6 independent test (prioritizing a backlog of 40 open changes) from `specs/010-continuous-evaluation/quickstart.md`
+- [X] T035 [US6] Run `pwsh -File tools/validate-docs.ps1`, fix failures in US6 files, and run SC-011 and the US6 independent test (prioritizing a backlog of 40 open changes) from `specs/010-continuous-evaluation/quickstart.md`
 
 **Checkpoint**: All user stories complete
 
@@ -573,7 +573,7 @@
 
 ## Phase 10: Polish & Validation
 
-- [ ] T042 Run `pwsh -File tools/validate-docs.ps1` across all docs and fix remaining failures and warnings; every link between section 11 pages now resolves. Then:
+- [X] T042 Run `pwsh -File tools/validate-docs.ps1` across all docs and fix remaining failures and warnings; every link between section 11 pages now resolves. Then:
   - confirm that pages above 900 words appear only with a justification;
   - confirm that `git ls-files docs/assets` prints nothing;
   - confirm with a search that no page in `docs/` outside `12-appendix/decision-log.md` contains "decided 20", "plan decision", "analysis decision", or a pass number (analysis decision 2026-11-25, thirteenth pass);
@@ -582,20 +582,20 @@
   - confirm that no `Deferred:` entry in `docs/` points to `11-continuous-evaluation` and that no current statement calls section 11 a placeholder; dated decision records in `docs/12-appendix/decision-log.md` are historical and exempt (SC-006);
   - confirm that no section 11 page contains red-team prompt content or detection query content;
   - read each section 11 page and confirm that every product or licensing statement carries an `[S-nnn]` citation, every preview, Frontier, beta, conflicting, or changing item has a status and date, each North Star default is labeled on exactly one home page, and the organization's choices are labeled (SC-007, SC-008).
-- [ ] T043 Render all section 11 Mermaid diagrams with Mermaid and all section 11 `.drawio.svg` files (and the edited D-10-12), and check that:
+- [X] T043 Render all section 11 Mermaid diagrams with Mermaid and all section 11 `.drawio.svg` files (and the edited D-10-12), and check that:
   - numbered markers match each Steps list and labels do not overlap;
   - diagrams read in grayscale;
   - legends list only the icons and gaps shown;
   - only official icons are used (no Copilot Studio icon, no unofficial logos);
   - decision diagrams use the seven option names, and pilot diagrams show the scoping control branch.
-- [ ] T044 Spot-check five evaluation claims in `docs/11-continuous-evaluation/` against Microsoft Learn and record claim, source id, and outcome for the PR description (SC-007):
+- [X] T044 Spot-check five evaluation claims in `docs/11-continuous-evaluation/` against Microsoft Learn and record claim, source id, and outcome for the PR description (SC-007):
   - Message center now often posts launch-day announcements [S-497];
   - Deferred release applies only to features tagged Major update and Deferred feature, in the listed services [S-499];
   - model templates scope Cowork models per spending policy, and a user in several policies gets one policy by the selection order [S-063];
   - AI subprocessors get 30 days' notice with the ability to disable use until 6 months after notice [S-503];
   - Foundry GA models get at least 60 days' retirement notice [S-516].
-- [ ] T045 Run the reader tests in `specs/010-continuous-evaluation/quickstart.md` (SC-001 to SC-005, SC-009, SC-011) and the completeness and cross-section checks (SC-006, SC-007, SC-008, SC-010), and record the results for the PR description
-- [ ] T046 Commit `docs/` and `specs/010-continuous-evaluation/` with Conventional Commit messages, push the branch, and open a pull request titled `docs(evaluation): add continuous evaluation and improvement guidance`. Include the constitution compliance check against the five core principles and the workflow gate (the plan's design views and traceability view), the spot-check results, and the reader test results, using `--body-file`.
+- [X] T045 Run the reader tests in `specs/010-continuous-evaluation/quickstart.md` (SC-001 to SC-005, SC-009, SC-011) and the completeness and cross-section checks (SC-006, SC-007, SC-008, SC-010), and record the results for the PR description
+- [X] T046 Commit `docs/` and `specs/010-continuous-evaluation/` with Conventional Commit messages, push the branch, and open a pull request titled `docs(evaluation): add continuous evaluation and improvement guidance`. Include the constitution compliance check against the five core principles and the workflow gate (the plan's design views and traceability view), the spot-check results, and the reader test results, using `--body-file`.
 
 ---
 
