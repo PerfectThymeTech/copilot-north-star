@@ -91,7 +91,7 @@ flowchart LR
 
 **Description**: A detection rule category names its Microsoft data source. Operations and support run the detection, set the section 05 severity at triage, and follow the section 05 playbook. The category is reviewed quarterly, after each AI incident, and after each major Microsoft change, and the review updates the category. A new Microsoft detection capability reaches the review through change intake.
 
-**Sources**: North Star design; no product facts.
+**Sources**: North Star design ([decision log](../12-appendix/decision-log.md), DR-127); no product facts.
 
 ### D-11-18 – Detection signals from Microsoft security products
 
@@ -116,7 +116,7 @@ flowchart LR
 
 **Description**: In the Microsoft 365 tenant, Microsoft Purview audit records jailbreak attempts and accessed resources, and DSPM for AI, Insider Risk Management, and Communication Compliance flag oversharing and inappropriate content. Microsoft Defender XDR detects threats to AI agents and blocks unsafe tool calls. Microsoft Agent 365 risk signals and Microsoft Entra ID Protection for agents flag risky agents. These signals reach operations and support. Spending policy threshold emails from the Microsoft 365 admin center and Cost Management anomaly alerts in the organization's Azure subscription reach the cost owner, who passes patterns that suggest misuse to operations and support. Microsoft Defender for Cloud covers the Azure OpenAI and Azure AI Model Inference resources of custom-engine agents, and the Microsoft Sentinel Copilot connector brings Copilot activity into the SIEM. Operations and support act on the section 05 severity and playbook, and the security and compliance reviewer reviews the categories.
 
-**Sources**: [S-002], [S-003], [S-005], [S-073], [S-103], [S-531], [S-225], [S-226], [S-526], [S-227], [S-082], [S-527], [S-063], [S-529], [S-530], [S-528]
+**Sources**: [S-002], [S-003], [S-005], [S-073], [S-103], [S-531], [S-225], [S-226], [S-526], [S-227], [S-082], [S-527], [S-063], [S-529], [S-530], [S-528]; North Star design ([decision log](../12-appendix/decision-log.md), DR-127)
 
 ## Security, governance, and measurement implications
 

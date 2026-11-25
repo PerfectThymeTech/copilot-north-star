@@ -122,7 +122,7 @@ flowchart LR
 
 **Description**: In the process loop, evaluation records with their dates give process measures counted by feature, which go to the monthly program review. When the backlog is over capacity, the priority order 1 to 4 applies: a priority 1 or 2 item at risk goes to an extra AI council review, and an item that can't be evaluated in time gets a revisit date. In the currency loop, a decision that changes a Microsoft fact updates the pages, the source register, and the revalidation checklist within 10 business days; the full checklist runs quarterly, every page is reviewed yearly, and divergences go to the decision log.
 
-**Sources**: North Star design; no product facts.
+**Sources**: North Star design ([decision log](../12-appendix/decision-log.md), DR-128, DR-131); no product facts.
 
 ### D-11-20 – Process measures and North Star currency
 
@@ -147,7 +147,7 @@ flowchart LR
 
 **Description**: Microsoft Learn and release information, such as Message center and the Microsoft Copilot Roadmap, feed change items into the evaluation records in the program box. The records give the counts for triage time, decisions before users, and backlog age as process measures; the GOV-O and QUA-L measures go to the section 09 KPI store. The monthly program review checks the targets and sets priorities, and priority 1 or 2 items at risk go to an extra AI council review. A decision that changes a Microsoft fact updates the section pages, the source register, and the revalidation checklist within 10 business days. The checklist's "Before each review" items are re-checked every 2 weeks, and the full checklist runs quarterly against Microsoft Learn before the steering review; divergences go to the decision log. Every page is reviewed against Microsoft Learn at least yearly, and the enterprise architect checks consistency.
 
-**Sources**: [S-002], [S-222], [S-487]
+**Sources**: [S-002], [S-222], [S-487]; North Star design ([decision log](../12-appendix/decision-log.md), DR-128, DR-131)
 
 ## Security, governance, and measurement implications
 

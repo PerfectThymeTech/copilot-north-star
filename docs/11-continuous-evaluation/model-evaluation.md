@@ -110,7 +110,7 @@ flowchart TD
 
 **Description**: A notice or an observed model change is checked for a new provider. A new provider is a major Microsoft change that the AI council decides, and it stays off at the provider setting, scoped to a pilot group; other model changes go to the decision maker for their risk tier. Where a control exists, the new model is added only to the pilot policy's model template, and the affected agents are re-tested. On adopt, the production model templates are updated; on decline, the model or provider stays off. For custom-engine agents, a model from the approved model list is evaluated against the selection criteria before production; a retirement notice starts the replacement evaluation, the replacement is evaluated and the agent re-tested at least 30 days ahead, and the list is updated.
 
-**Sources**: North Star design; no product facts.
+**Sources**: North Star design ([decision log](../12-appendix/decision-log.md), DR-125); no product facts.
 
 ### D-11-14 – Model controls in Microsoft 365 and Microsoft Foundry
 
@@ -135,7 +135,7 @@ flowchart TD
 
 **Description**: A Data Protection Addendum subprocessor notice gives 30 days before a new provider is used. In the Microsoft 365 admin center, the AI providers setting keeps the new provider off, scoped to a pilot group in Microsoft Entra ID. A new Cowork model is added only to the pilot spending policy's model template, which offers it in the Copilot Cowork model selector to pilot users. Affected agents are re-tested with their test packs, and the AI council decides a new provider as a major Microsoft change; after the evaluation passes, the production model templates are updated. In the organization's Azure subscription, a custom-engine agent uses a model from the approved model list, deployed in Foundry Models or Azure OpenAI. A retirement notice reaches the enterprise architect, who starts the replacement evaluation and updates the approved model list.
 
-**Sources**: [S-002], [S-003], [S-005], [S-503], [S-231], [S-063], [S-317], [S-516], [S-517]
+**Sources**: [S-002], [S-003], [S-005], [S-503], [S-231], [S-063], [S-317], [S-516], [S-517]; North Star design ([decision log](../12-appendix/decision-log.md), DR-125)
 
 ## Security, governance, and measurement implications
 

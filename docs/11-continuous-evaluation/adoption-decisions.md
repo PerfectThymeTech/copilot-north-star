@@ -26,10 +26,10 @@ North Star default, adjustable. Every option records its rationale.
 
 | Option | When | Control that applies it | Communication (07) |
 |---|---|---|---|
-| adopt | Pilot or observation passed, or pilot skipped; generally available features only | Pilot group widened to the waves; setting or availability opened | Adopted-feature announcement |
+| adopt | Pilot or observation passed, or pilot skipped | Pilot group widened to the waves for a generally available feature, or kept to the Frontier subset until general availability for a Frontier or preview feature; setting or availability opened | Adopted-feature announcement |
 | adopt with conditions | Passed, with a non-blocking gap closable within 90 days | As adopt, limited by the conditions | Announcement with limits |
 | extend the pilot | Mixed pilot result; once only | Pilot scope kept | Pilot group |
-| defer | Non-blocking fail, failed pilot, a gap Microsoft may fix, or a passed pilot of a Frontier or preview feature (revisit at general availability) | Kept off or in pilot scope | Broad, with reason and revisit date |
+| defer | Non-blocking fail, failed pilot, or a gap Microsoft may fix | Kept off or in pilot scope | Broad, with reason and revisit date |
 | decline | Blocking fail or failed pilot; can be turned off | Setting off, block, provider off, or model kept out of templates | Broad, with reason |
 | retire or replace | Feature retired by Microsoft or withdrawn | Retirement record; replacement adopted | Replacement and date |
 | accept and prepare | No admin control turns it off; a control that only delays it, such as Deferred release, gives preparation time | Compensating controls; Deferred release where it covers the service | Announcement with limits and support contacts |
@@ -177,7 +177,7 @@ flowchart TD
 
 **Description**: The recommended decision in the evaluation record goes to the decision maker for its risk tier: the platform owner for Low, the design authority and publishing board for Medium, and the AI council for High or a major Microsoft change. The decision maker chooses one of seven options: adopt, adopt with conditions, extend the pilot, defer, decline, retire or replace, or accept and prepare. Extend the pilot returns to the decision once, after the extended pilot. Every other option applies its controls, is communicated to users, and is handed to section 10 where relevant. A deferred record gets a revisit date; any other record is closed after follow-through.
 
-**Sources**: North Star design; no product facts.
+**Sources**: North Star design ([decision log](../12-appendix/decision-log.md), DR-122, DR-123); no product facts.
 
 ### D-11-10 – Decision follow-through in Microsoft controls
 
@@ -202,7 +202,7 @@ flowchart TD
 
 **Description**: The decision maker for the risk tier (the platform owner for Low, the design authority and publishing board for Medium, the AI council for High or a major Microsoft change) records one of the seven options. The platform owner changes Copilot settings, spending policies and model templates, and release preferences in the Microsoft 365 admin center, and makes agents and tools available or blocks them in Microsoft Agent 365. Microsoft Purview DLP and audit policies are updated for the adopted feature, and Microsoft Entra ID groups widen the audience from the pilot group to the waves while Conditional Access targets include any new app. The program lead sends the section 07 announcement for adoptions, accept-and-prepare changes, declines, and deferrals, with a support knowledge base entry, and hands the capability unlock proposal, roadmap items, and targeted re-checks to section 10; the affected North Star pages are updated. An emergency switch-off by the platform owner or operations and support is confirmed or reversed by the deciding forum within 5 business days.
 
-**Sources**: [S-002], [S-003], [S-073], [S-486], [S-063], [S-224], [S-087], [S-255], [S-101], [S-103], [S-113], [S-312]
+**Sources**: [S-002], [S-003], [S-073], [S-486], [S-063], [S-224], [S-087], [S-255], [S-101], [S-103], [S-113], [S-312]; North Star design ([decision log](../12-appendix/decision-log.md), DR-122, DR-123)
 
 ## Security, governance, and measurement implications
 

@@ -151,9 +151,9 @@ flowchart TD
   M --> R
   R --> C{"Security categories 100% and quality at or above baseline?"}
   C -->|"yes"| P["Pass recorded with tool and status"]
-  C -->|"security category failed"| X["Failure to the item owner"]
-  C -->|"quality below baseline, after a smoke set"| F
-  C -->|"quality below baseline, after the full pack"| X
+  C -->|"security category failed: contain at once"| X["Failure to the item owner"]
+  C -->|"smoke set failed: run the full pack"| F
+  C -->|"full pack below baseline"| X
   X --> N["Narrow or block until fixed"]
   X --> K["Fix within the decision time and re-run"]
   X --> Q["Section 10 targeted re-check if a mandatory control is affected"]
@@ -163,9 +163,9 @@ flowchart TD
 
 **Caption**: Supports deciding which items to re-test after a schedule or trigger, at which depth, and what a failed result leads to.
 
-**Description**: A scheduled run by tier, or a trigger (a Microsoft or vendor change, an own change, recertification, recurring wrong answers, or a production signal), starts impact-based selection of the affected items. High-tier items, and Medium-tier items at recertification, run the full pack; other Medium- and Low-tier runs use the smoke set. Runs use test identities and nonproduction data. When the security categories pass 100% and quality is at or above baseline, the pass is recorded with the tool and its status. A failed security category narrows or blocks the item at once and goes to the item owner. A quality result below baseline in a smoke set leads to the full pack; below baseline in the full pack, it goes to the item owner: the item is narrowed or blocked until fixed, fixed within the decision time and re-run, and sent to the section 10 targeted re-check when a mandatory control is affected.
+**Description**: A scheduled run by tier, or a trigger (a Microsoft or vendor change, an own change, recertification, recurring wrong answers, or a production signal), starts impact-based selection of the affected items. High-tier items, and Medium-tier items at recertification, run the full pack; other Medium- and Low-tier runs use the smoke set. Runs use test identities and nonproduction data. When the security categories pass 100% and quality is at or above baseline, the pass is recorded with the tool and its status. Any failed smoke set leads to the full pack; a failed security category also narrows or blocks the item at once and goes to the item owner. A quality result below baseline in the full pack goes to the item owner: the item is narrowed or blocked until fixed, fixed within the decision time and re-run, and sent to the section 10 targeted re-check when a mandatory control is affected.
 
-**Sources**: North Star design; facts only: [S-509].
+**Sources**: North Star design ([decision log](../12-appendix/decision-log.md), DR-124, DR-129); facts only: [S-509].
 
 ### D-11-12 – Test tooling across Microsoft 365 and Azure
 
@@ -190,7 +190,7 @@ flowchart TD
 
 **Description**: In the Microsoft 365 tenant, the Microsoft Agent 365 registry finds the items affected by a Microsoft change, an own change, or a production signal and starts a run in the release pipeline, which takes the test packs from the program's test pack library. For declarative agents and API and MCP plugins in Microsoft 365 Copilot, the pipeline runs the Microsoft 365 Copilot Evaluations CLI v2 (preview, the default, with v1 as fallback) and Work IQ Dev Tools. For custom-engine agents it runs Microsoft Foundry evaluators in the organization's Azure subscription: continuous and scheduled evaluation for Foundry agents, and scheduled trace evaluation for external agents registered in Foundry. The red-team sets, kept in a restricted location, run with the AI Red Teaming Agent or the reviewer's manual run. Copilot Cowork skills and connectors run scripted test sets. Microsoft Entra ID holds the test identities used by the runs. Results go to a results summary; failures go to the item owner, and a security failure narrows or blocks the item through Microsoft Agent 365.
 
-**Sources**: [S-002], [S-003], [S-005], [S-073], [S-082], [S-134], [S-509], [S-510], [S-511], [S-513]
+**Sources**: [S-002], [S-003], [S-005], [S-073], [S-082], [S-134], [S-509], [S-510], [S-511], [S-513]; North Star design ([decision log](../12-appendix/decision-log.md), DR-124, DR-129)
 
 ## Security, governance, and measurement implications
 

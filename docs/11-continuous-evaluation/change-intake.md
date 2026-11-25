@@ -114,7 +114,7 @@ flowchart TD
 
 **Description**: Release information and vendor notices become a logged change item. If it isn't relevant, the outcome is no action and the evaluation record of the feature closes. A relevant change gets its change type and risk tier, then the major change and policy change tests, then a check of whether a scoping control exists and which. The outcome is no action or record only, which closes the record, or evaluate, which scores the feature's evaluation record against the evaluation criteria.
 
-**Sources**: North Star design; no product facts.
+**Sources**: North Star design ([decision log](../12-appendix/decision-log.md), DR-119); no product facts.
 
 ### D-11-04 – Microsoft release information intake
 
@@ -139,7 +139,7 @@ flowchart TD
 
 **Description**: Microsoft release information holds the Microsoft Copilot Roadmap with its RSS feed and release communications MCP server, Message center with its Graph service announcements API, release notes and what's-new pages, service health, and service descriptions and licensing terms. The Microsoft 365 tenant holds the Microsoft Agent 365 registry, and vendors send notices. The platform owner opens change items from Roadmap entries at the weekly review; Message center posts arrive daily as ITSM records and reach the platform owner; release notes and what's-new pages are checked weekly; the cost owner checks service descriptions and licensing terms monthly and logs licensing or pricing change items for triage; vendor notices and registry publisher or version changes become change items; service health incidents go to operations and support. The platform owner triages within 5 business days, the change item joins the one evaluation record of its feature, and the outcome is no action, record only, or evaluate.
 
-**Sources**: [S-002], [S-073], [S-487], [S-498], [S-222], [S-371], [S-220], [S-221], [S-507], [S-070], [S-081], [S-061], [S-082], [S-382]
+**Sources**: [S-002], [S-073], [S-487], [S-498], [S-222], [S-371], [S-220], [S-221], [S-507], [S-070], [S-081], [S-061], [S-082], [S-382]; North Star design ([decision log](../12-appendix/decision-log.md), DR-119)
 
 ## Security, governance, and measurement implications
 
@@ -150,6 +150,7 @@ flowchart TD
 ## Known limitations and status
 
 - The Roadmap RSS feed is linked from the Roadmap page but not documented on Microsoft Learn, and a Roadmap REST API is not documented by Microsoft (verified 2026-11-24) [S-487]; the message center connector is preview (verified 2026-11-24) [S-525].
+- What's new in Microsoft Purview is generally available and updated monthly (verified 2026-11-24) [S-491].
 - The Microsoft Entra releases page says it is updated monthly, but its newest section is June 2026 (inconsistency, verified 2026-11-24) [S-505].
 - Agent 365 release information is on the Microsoft Community Hub, not Microsoft Learn (verified 2026-11-24) [S-506].
 - Not documented by Microsoft (verified 2026-11-24): a Copilot-specific service health page [S-507]; a Copilot-specific retirement notice period, where the Modern Lifecycle Policy gives at least 30 days when customers must act [S-502].

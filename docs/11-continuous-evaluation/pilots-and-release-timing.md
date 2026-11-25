@@ -62,7 +62,7 @@ A Frontier or preview feature reaches no [adoption wave](../07-adoption-change/a
 
 North Star default, adjustable:
 
-- **Pass**: no Critical or High incident caused by the feature ([section 05 severities](../05-security-compliance-responsible-ai/incident-response.md)), no blocking criterion turned to fail, the success measures met, and no unresolved support blocker; leads to adopt or adopt with conditions, or, for a Frontier or preview feature, to defer with the revisit at general availability while the Frontier subset keeps access.
+- **Pass**: no Critical or High incident caused by the feature ([section 05 severities](../05-security-compliance-responsible-ai/incident-response.md)), no blocking criterion turned to fail, the success measures met, and no unresolved support blocker; leads to adopt or adopt with conditions; a Frontier or preview feature stays with the Frontier subset and reaches no adoption wave until it is generally available.
 - **Mixed**: no such incident or blocking fail, but a measure or support blocker is still open; allows the one extension.
 - **Fail**: such an incident or a blocking fail; leads to defer or decline, and rollback runs.
 
@@ -111,7 +111,7 @@ flowchart TD
   T{"Scoping control recorded at triage?"}
   T -->|"yes"| P["Pilot: group, duration, success measures, data restrictions"]
   P --> R{"Pilot result"}
-  R -->|"pass"| A["adopt or adopt with conditions; preview: defer to general availability"]
+  R -->|"pass"| A["adopt or adopt with conditions; preview: Frontier subset only until general availability"]
   R -->|"mixed"| X["extend the pilot, once"]
   X --> P
   R -->|"fail"| F["defer or decline, with rollback"]
@@ -124,15 +124,15 @@ flowchart TD
 
 **Caption**: Supports deciding whether a change gets a pilot or early observation, and which decision options follow.
 
-**Description**: Triage records whether a scoping control exists. If it does, a pilot runs with a pilot group, a duration, success measures, and data restrictions. A passed pilot leads to adopt or adopt with conditions, or to defer until general availability for a Frontier or preview feature; a mixed result allows one extension of the pilot, after which a decision is due; a failed pilot leads to defer or decline, with rollback. If no scoping control exists, the next question is whether the change can be turned off tenant-wide: if so, the options are adopt, adopt with conditions, defer, or decline; if not, the only option is accept and prepare. Both paths without a control use early observation: during rollout after the decision for a change announced ahead, and before the decision for a launch-day change or one first seen at rollout.
+**Description**: Triage records whether a scoping control exists. If it does, a pilot runs with a pilot group, a duration, success measures, and data restrictions. A passed pilot leads to adopt or adopt with conditions, and a Frontier or preview feature stays with the Frontier subset until it is generally available; a mixed result allows one extension of the pilot, after which a decision is due; a failed pilot leads to defer or decline, with rollback. If no scoping control exists, the next question is whether the change can be turned off tenant-wide: if so, the options are adopt, adopt with conditions, defer, or decline; if not, the only option is accept and prepare. Both paths without a control use early observation: during rollout after the decision for a change announced ahead, and before the decision for a launch-day change or one first seen at rollout.
 
-**Sources**: North Star design; no product facts.
+**Sources**: North Star design ([decision log](../12-appendix/decision-log.md), DR-121); no product facts.
 
 ### D-11-08 – Scoping controls in the Microsoft 365 admin center and Microsoft Entra
 
 **Tier**: product-specific
 
-![Diagram of scoping controls: the evaluation record in the program records whether a scoping control exists in the Microsoft 365 admin center; Copilot settings with Frontier enrollment and the AI providers setting, agent user access and availability, and spending policies with model templates are scoped to Microsoft Entra pilot groups, which hold the Frontier subset alone or with the affected users; release preferences with Standard and Deferred release delay changes for waves and all other users; the pilot group's feedback reaches support, the pilot calendar holds the pilot dates, early observation of waves and all other users also reaches support, and the result returns to the evaluation record.](./diagrams/pilots-and-release-timing.drawio.svg)
+![Diagram of scoping controls: the evaluation record in the program records whether a scoping control exists in the Microsoft 365 admin center; Copilot settings with Frontier enrollment and the AI providers setting, agent user access and availability, and spending policies with model templates are scoped to Microsoft Entra pilot groups, which hold the Frontier subset alone or with the affected users; release preferences with Standard and Deferred release delay changes for waves and all other users; feedback from the Frontier subset and the pilot group reaches support, the pilot calendar holds the pilot dates, early observation of waves and all other users also reaches support, and the result returns to the evaluation record.](./diagrams/pilots-and-release-timing.drawio.svg)
 
 **Steps**:
 
@@ -140,18 +140,18 @@ flowchart TD
 2. For a generally available change, a Microsoft Entra pilot group holds the Frontier subset and the affected users; a Frontier or preview change uses the Frontier subset group alone.
 3. A group-scoped feature setting, spending policy, or agent availability limits a generally available change to the pilot group; Frontier enrollment limits a Frontier or preview change to the Frontier subset.
 4. Spending policies and model templates scope Cowork access and models.
-5. The pilot runs 2 weeks (generally available) or at least 4 weeks (Frontier or preview), with feedback through support.
+5. The pilot runs 2 weeks (generally available) or at least 4 weeks (Frontier or preview), with feedback from the pilot group or the Frontier subset through support.
 6. Without a scoping control, early observation watches the rollout status and the first users.
 7. Deferred release delays the change for the services it covers.
 8. The result returns to the evaluation record; rollback narrows the group or turns the setting off.
 
-**Legend**: Boundary boxes show the program, the Microsoft 365 tenant with the Microsoft 365 admin center and Microsoft Entra ID, and the users; numbered markers match the Steps list, and markers 2 and 3 each appear on two connectors. The dashed arrow is early observation; the unnumbered arrow records the pilot dates on the pilot calendar. Official Microsoft Entra ID icon [S-003]. Microsoft 365 generic glyphs [S-002]: Clipboard Task List for the evaluation record, Calendar Month for the pilot calendar, Headset for support, Settings for Copilot settings and agent settings, Document Multiple for spending policies and model templates, Clock for release preferences, People Audience for the Frontier subset, People for the pilot group, and People Community for waves and all other users. The Microsoft 365 admin center has no official icon and is a labeled boundary box.
+**Legend**: Boundary boxes show the program, the Microsoft 365 tenant with the Microsoft 365 admin center and Microsoft Entra ID, and the users; numbered markers match the Steps list, and markers 2, 3, and 5 each appear on two connectors. The dashed arrow is early observation; the unnumbered arrow records the pilot dates on the pilot calendar. Official Microsoft Entra ID icon [S-003]. Microsoft 365 generic glyphs [S-002]: Clipboard Task List for the evaluation record, Calendar Month for the pilot calendar, Headset for support, Settings for Copilot settings and agent settings, Document Multiple for spending policies and model templates, Clock for release preferences, People Audience for the Frontier subset, People for the pilot group, and People Community for waves and all other users. The Microsoft 365 admin center has no official icon and is a labeled boundary box.
 
 **Caption**: Shows which Microsoft control scopes or delays each kind of change, which audience it reaches, and where the pilot or early observation result goes.
 
-**Description**: In the program, the evaluation record holds the triage result, including whether a scoping control exists in the Microsoft 365 admin center. In Microsoft Entra ID, pilot groups hold the Frontier subset alone for a Frontier or preview change, or the Frontier subset plus the affected users for a generally available change. Copilot settings (Frontier enrollment and the AI providers setting) and agent user access and availability are scoped to those groups, and spending policies with customized model templates scope Cowork access and models. The pilot group's feedback reaches support during the pilot, whose dates the pilot calendar holds. Where no scoping control exists, early observation watches waves and all other users as Microsoft rolls the change out, and release preferences delay the change for Deferred release groups in the services they cover. The pilot or early observation result returns to the evaluation record, and rollback narrows the group or turns the setting off.
+**Description**: In the program, the evaluation record holds the triage result, including whether a scoping control exists in the Microsoft 365 admin center. In Microsoft Entra ID, pilot groups hold the Frontier subset alone for a Frontier or preview change, or the Frontier subset plus the affected users for a generally available change. Copilot settings (Frontier enrollment and the AI providers setting) and agent user access and availability are scoped to those groups, and spending policies with customized model templates scope Cowork access and models. Feedback from the Frontier subset or the pilot group reaches support during the pilot, whose dates the pilot calendar holds. Where no scoping control exists, early observation watches waves and all other users as Microsoft rolls the change out, and release preferences delay the change for Deferred release groups in the services they cover. The pilot or early observation result returns to the evaluation record, and rollback narrows the group or turns the setting off.
 
-**Sources**: [S-002], [S-003], [S-223], [S-087], [S-231], [S-486], [S-063], [S-045], [S-224], [S-499], [S-220]
+**Sources**: [S-002], [S-003], [S-223], [S-087], [S-231], [S-486], [S-063], [S-045], [S-224], [S-499], [S-220]; North Star design ([decision log](../12-appendix/decision-log.md), DR-121)
 
 ## Security, governance, and measurement implications
 

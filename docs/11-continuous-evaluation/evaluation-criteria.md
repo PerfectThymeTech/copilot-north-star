@@ -165,7 +165,7 @@ flowchart TD
 
 **Description**: Each criterion is scored pass, concern, or fail. Any fail on a blocking criterion leads to decline or defer, or to accept and prepare for a mandatory change. Otherwise, a fail on a non-blocking criterion leads to defer, or to adopt with conditions when the gap closes within 90 days; stage fit and cost fails follow their own rows in the scoring rules. Without fails, any concern requires a pilot where a scoping control exists, otherwise early observation. When every criterion passes, a change to data access, actions, providers, models, or cost still goes to a pilot or early observation; only a change that alters none of them skips the pilot.
 
-**Sources**: North Star design; no product facts.
+**Sources**: North Star design ([decision log](../12-appendix/decision-log.md), DR-120); no product facts.
 
 ### D-11-06 – Evaluation evidence from Microsoft controls
 
@@ -190,7 +190,7 @@ flowchart TD
 
 **Description**: From Microsoft contracts and documentation, the Data Protection Addendum, the subprocessor list, and the AI models page give risk and data evidence, and the Accessibility Conformance Reports give accessibility evidence. In the Microsoft 365 tenant, Microsoft Purview shows audit record types and DLP support, Microsoft Agent 365 its agent and tools registries, and Microsoft Entra ID whether the feature's app is inside the Conditional Access target, together the control coverage evidence. In the Microsoft 365 admin center, spending policies and cost management give cost evidence for the section 03 forecast, and the settings and feature status give availability and reversibility evidence. The assessors score each criterion pass, concern, or fail with evidence in the shared part of the evaluation record; security findings go to a restricted part labeled Highly Confidential behind a Microsoft Entra group. The scoring rule gives pilot, early observation, or skip, and a recommended decision for the deciding forum.
 
-**Sources**: [S-002], [S-003], [S-073], [S-503], [S-504], [S-520], [S-103], [S-101], [S-082], [S-255], [S-113], [S-312], [S-063], [S-486]
+**Sources**: [S-002], [S-003], [S-073], [S-503], [S-504], [S-520], [S-103], [S-101], [S-082], [S-255], [S-113], [S-312], [S-063], [S-486]; North Star design ([decision log](../12-appendix/decision-log.md), DR-120)
 
 ## Security, governance, and measurement implications
 
