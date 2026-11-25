@@ -81,7 +81,15 @@ Each topic has exactly one home section. Other sections link to it instead of re
 | When a capability can be turned on | [10 Capabilities and controls](./10-roadmap-maturity/capabilities-and-controls.md) |
 | Business units, regions, and integration rollout | [10 Federation](./10-roadmap-maturity/federation.md) |
 | Re-checks and reverts | [10 Sustain and revert](./10-roadmap-maturity/sustain-and-revert.md) |
-| Evaluating a newly announced feature | [11 Continuous evaluation](./11-continuous-evaluation/index.md) |
+| Microsoft sources and change triage | [11 Change intake](./11-continuous-evaluation/change-intake.md) |
+| Evaluation record and scoring | [11 Evaluation criteria](./11-continuous-evaluation/evaluation-criteria.md) |
+| Pilots, scoping controls, and release timing | [11 Pilots and release timing](./11-continuous-evaluation/pilots-and-release-timing.md) |
+| Adoption decisions and follow-through | [11 Adoption decisions](./11-continuous-evaluation/adoption-decisions.md) |
+| Test packs and re-tests for agents and extensions | [11 Quality evaluation](./11-continuous-evaluation/quality-evaluation.md) |
+| Model and provider changes, and model selection | [11 Model evaluation](./11-continuous-evaluation/model-evaluation.md) |
+| Automation of recurring program tasks | [11 Automation catalog](./11-continuous-evaluation/automation-catalog.md) |
+| Detection rules for AI incidents | [11 Detection rules](./11-continuous-evaluation/detection-rules.md) |
+| Evaluation process targets and North Star revalidation | [11 Process and currency](./11-continuous-evaluation/process-and-currency.md) |
 | Term definitions and canonical role names | [Glossary](./12-appendix/glossary.md) |
 | Which sources were verified and when | [Source register](./12-appendix/source-register.md) |
 | Why a design or terminology decision was made | [Decision log](./12-appendix/decision-log.md) |
@@ -118,12 +126,12 @@ Consolidated from each section's `Deferred detail` entries.
 | 03 | Full industry persona catalogs | organization-specific annex (outside the North Star) |
 | 03 | Channel-specific commercial terms for Copilot licenses (discount programs stay out of scope) | 03-licensing-and-cost/purchasing-and-bundles.md |
 | 03 | Government and sovereign cloud purchasing | 03-licensing-and-cost |
-| 03 | Automation of the monthly inactivity check and licensing group changes | 11-continuous-evaluation |
 | 03 | Per-service credits-per-task benchmarks and Copilot Chat pay-as-you-go meter-level forecasting | 03-licensing-and-cost |
 | 03 | Per-business-unit spending policy change automation | 03-licensing-and-cost |
 | 03 | Chargeback rate cards and internal invoicing rules | A commercial annex to 03-licensing-and-cost |
 | 03 | Support cost allocation for extensions | 04-governance-operating-model |
-| 03 | Showback on generally available APIs instead of the beta Copilot Cost Management API | 11-continuous-evaluation |
+| 03 | Organization-specific showback report layouts | organization-specific annex (outside the North Star) |
+| 03 | License review tool configuration and waiting list records | organization-specific annex (outside the North Star) |
 | 04 | Certification evidence templates per tier | 04-governance-operating-model |
 | 04 | Organization-specific policy texts and attestation records | 04-governance-operating-model |
 | 04 | Council member onboarding, forum agendas and minutes, and governance evidence pack templates | 04-governance-operating-model |
@@ -132,39 +140,49 @@ Consolidated from each section's `Deferred detail` entries.
 | 05 | Framework-specific control mappings and evidence templates for regulated industries | 12-appendix |
 | 05 | Tenant-specific Conditional Access values and named location ranges | organization-specific annex (outside the North Star) |
 | 05 | Tenant-specific incident runbooks, site remediation runbook, and responsible AI assessment templates | 12-appendix |
-| 05 | Detection rules and hunting queries for AI incidents | 11-continuous-evaluation |
-| 05 | Plugin and agent test packs and evaluation metrics | 11-continuous-evaluation |
+| 05 | Organization-specific test cases for agents and extensions | organization-specific annex (outside the North Star) |
+| 05 | Tenant-specific Defender and Purview alert policy configuration | organization-specific annex (outside the North Star) |
 | 06 | Certification evidence templates per tier | 04-governance-operating-model |
-| 06 | Plugin and agent test packs and evaluation metrics, including red-team prompt sets | 11-continuous-evaluation |
-| 06 | Model selection and evaluation criteria for custom-engine agents | 11-continuous-evaluation |
 | 06 | Vendor-specific connector configurations | organization-specific annex (outside the North Star) |
 | 06 | Industry-specific maker scenario catalogs | organization-specific annex (outside the North Star) |
 | 06 | Governance record template and registry export automation | 04-governance-operating-model |
+| 06 | Organization-specific extension type decisions per scenario | organization-specific annex (outside the North Star) |
 | 07 | Country-specific champion recognition and incentive rules | organization-specific annex (outside the North Star) |
 | 07 | Country-specific works council and employee representative requirements | 05-security-compliance-responsible-ai |
-| 07 | Automation of license review notices and the monthly re-enablement record | 11-continuous-evaluation |
-| 07 | Test sets built from recurring wrong answers | 11-continuous-evaluation |
 | 07 | Wave calendars, gate dates, and business unit sequencing, industry-specific persona and scenario catalogs, and learning paths | organization-specific annex (outside the North Star) |
-| 08 | Evaluation of new Microsoft integration capabilities | 11-continuous-evaluation |
-| 08 | Evaluation of preview patterns and new Copilot APIs | 11-continuous-evaluation |
-| 08 | Model selection and evaluation criteria for custom-engine agents | 11-continuous-evaluation |
-| 08 | Message center evaluation criteria and targets | 11-continuous-evaluation |
+| 07 | Service desk tool configuration for wrong-answer reports | organization-specific annex (outside the North Star) |
+| 07 | Localized notice texts and sending tool configuration | organization-specific annex (outside the North Star) |
+| 07 | Re-enablement record store configuration | organization-specific annex (outside the North Star) |
 | 08 | Vendor-specific connector, MCP, and ITSM configurations | organization-specific annex (outside the North Star) |
 | 08 | Tenant-specific Multi-Geo and residency configuration, Conditional Access values, and named location ranges | organization-specific annex (outside the North Star) |
 | 08 | Full industry scenario and persona catalogs | organization-specific annex (outside the North Star) |
 | 08 | Workflow designs for the organization's own processes and systems | organization-specific annex (outside the North Star) |
 | 08 | Service level agreements and support contracts for custom integration components, and proxy and firewall configurations | organization-specific annex (outside the North Star) |
-| 09 | Evaluation of new reports and metric definition changes, and snapshot and load step automation | 11-continuous-evaluation |
-| 09 | Automated production of the KPI extract for evidence packs | 11-continuous-evaluation |
+| 08 | Organization-specific pattern decisions per integration | organization-specific annex (outside the North Star) |
+| 08 | Organization-specific Azure landing zone and quota configuration for custom-engine agents | organization-specific annex (outside the North Star) |
+| 08 | Government and sovereign cloud availability of integration capabilities | 12-appendix |
 | 09 | Government and sovereign cloud source availability | 12-appendix |
 | 09 | Country-specific works council requirements for measurement | 05-security-compliance-responsible-ai |
 | 09 | Target values, scorecard values, value metric catalogs, store implementation, and report layouts | organization-specific annex (outside the North Star) |
+| 09 | Organization-specific KPI targets beyond the North Star defaults | organization-specific annex (outside the North Star) |
+| 09 | Organization-specific review calendars and minutes templates | organization-specific annex (outside the North Star) |
 | 10 | Organization-specific numeric targets per criterion, assessment questionnaires and tooling, AI council templates and meeting records, and roadmaps, target stages, and gate dates | organization-specific annex (outside the North Star) |
 | 10 | Integration rollout sequences for other industries | organization-specific annex (outside the North Star) |
-| 10 | Automated assembly of evidence packs, evaluation of new Microsoft capabilities and their stage placement, and evaluation of Microsoft changes that trigger targeted re-checks | 11-continuous-evaluation |
 | 10 | Country-specific residency and works council requirements per region | 05-security-compliance-responsible-ai |
-| 11 | Evaluation record template and scoring scale | 11-continuous-evaluation |
-| 11 | Model selection and evaluation criteria for custom-engine agents | 11-continuous-evaluation |
+| 10 | Organization-specific revert runbooks | organization-specific annex (outside the North Star) |
+| 10 | Evidence pack store configuration | organization-specific annex (outside the North Star) |
+| 10 | Government and sovereign cloud availability of capabilities by stage | 12-appendix |
+| 11 | Organization-specific decision record templates and announcement texts | organization-specific annex (outside the North Star) |
+| 11 | Automation tool configurations, scripts, and connection settings | organization-specific annex (outside the North Star) |
+| 11 | Roadmap feed and ITSM feed configuration | organization-specific annex (outside the North Star) |
+| 11 | Government and sovereign cloud release information and availability | 12-appendix |
+| 11 | Detection and hunting queries and SIEM configuration | organization-specific annex (outside the North Star) |
+| 11 | Organization-specific evaluation record forms and record store configuration | organization-specific annex (outside the North Star) |
+| 11 | Organization-specific evaluation calendars and forum dates | organization-specific annex (outside the North Star) |
+| 11 | Organization-specific approved model list and model deployments | organization-specific annex (outside the North Star) |
+| 11 | Pilot calendars and business change freeze dates | organization-specific annex (outside the North Star) |
+| 11 | Organization-specific process dashboards and review minutes | organization-specific annex (outside the North Star) |
+| 11 | Red-team prompt sets and test case content | organization-specific annex (outside the North Star) |
 
 ## Commits and pull requests
 

@@ -163,4 +163,4 @@ All verified 2026-11-18:
 - [S-234] ISO/IEC 42001:2023 Artificial Intelligence Management System – Microsoft compliance: https://learn.microsoft.com/en-us/compliance/regulatory/offering-iso-42001
 - [S-235] Compliance Manager assessments: https://learn.microsoft.com/en-us/purview/compliance-manager-assessments
 - [S-236] Microsoft Purview service description: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
-- [S-238] Claude models from Anthropic and the EU Data Boundary: https://learn.microsoft.com/en-us/copilot/implement/copilot-anthropic-apps
+- [S-238] Enable Claude models only for Copilot experiences in Microsoft 365 apps: https://learn.microsoft.com/en-us/copilot/implement/copilot-anthropic-apps

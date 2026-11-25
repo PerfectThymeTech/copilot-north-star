@@ -12,7 +12,7 @@ length-justification: The champion program table, the Frontier subset, and the c
 
 ## Summary
 
-Champions carry enablement into each team and bring feedback back, which makes adoption waves repeatable. The North Star sizes the network at about one champion per 50 users, at least one per team or site, with protected time, non-monetary recognition, yearly renewal, and replacement of inactive champions. A Frontier subset of about 10% of champions plus the platform team (the platform owner's team) tries new features first and is the default audience of the section 11 Pilot step. Three internal channels scale peer learning: the Viva Engage Copilot adoption community, a monthly champion forum, and the section 06 maker community. Microsoft documents no champion ratio or time commitment, so these values are North Star defaults.
+Champions carry enablement into each team and bring feedback back, which makes adoption waves repeatable. The North Star sizes the network at about one champion per 50 users, at least one per team or site, with protected time, non-monetary recognition, yearly renewal, and replacement of inactive champions. A Frontier subset of about 10% of champions plus the platform team (the platform owner's team) tries new features first and is the default audience of section 11 [pilots](../11-continuous-evaluation/pilots-and-release-timing.md). Three internal channels scale peer learning: the Viva Engage Copilot adoption community, a monthly champion forum, and the section 06 maker community. Microsoft documents no champion ratio or time commitment, so these values are North Star defaults.
 
 ## Purpose and audience
 
@@ -47,7 +47,7 @@ Illustrative: 2,000 wave-program users in 25 teams on 4 sites need about 40 cham
 
 ### Frontier subset of champions
 
-North Star default, adjustable: a named subset of about 10% of champions plus the platform team is enrolled in Frontier; everyone else stays on Standard release. The subset tests features against the evaluation record in [Continuous evaluation](../11-continuous-evaluation/index.md), prepares scenarios and messages for adopted features, and is the default named audience of the section 11 Pilot step. Membership is reviewed at renewal.
+North Star default, adjustable: a named subset of about 10% of champions plus the platform team is enrolled in Frontier; everyone else stays on Standard release. The subset tests features against the [evaluation record](../11-continuous-evaluation/evaluation-criteria.md), prepares scenarios and messages for adopted features, and is the default named audience of section 11 [pilots](../11-continuous-evaluation/pilots-and-release-timing.md). Membership is reviewed at renewal.
 
 Microsoft facts (preview, verified 2026-11-19) [S-223]: Frontier features are subject to change; admins enroll all users or specific users and groups with the AI Administrator, Security Administrator, or Office Apps Administrator role; enrolling needs no Copilot license, but Copilot Frontier features need one; Frontier agents published from 2026-03-29 reach only enrolled users.
 
@@ -149,7 +149,7 @@ Verified 2026-11-19.
 - [Communication templates](./communication-templates.md)
 - [Operating model](../04-governance-operating-model/operating-model.md)
 - [Maker enablement](../06-extensibility/maker-enablement.md)
-- [Continuous evaluation](../11-continuous-evaluation/index.md)
+- [Continuous evaluation and improvement](../11-continuous-evaluation/index.md)
 
 ## References
 

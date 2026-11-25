@@ -137,7 +137,8 @@ Detections feed [incident response](./incident-response.md); decision rights are
 ## Deferred detail
 
 - Threat models and red-team scenarios for skills and plugins are covered in [Extension threat model](../06-extensibility/extension-threat-model.md).
-- Deferred: detection rules and hunting queries for AI incidents (deepen in 11-continuous-evaluation)
+- Covered in [Detection rules](../11-continuous-evaluation/detection-rules.md).
+- Deferred: Tenant-specific Defender and Purview alert policy configuration (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections
 

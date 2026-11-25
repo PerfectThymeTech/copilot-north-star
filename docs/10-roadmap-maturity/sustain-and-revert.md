@@ -24,7 +24,7 @@ The AI council decides holds, reverts, and returns; the program lead runs target
 
 North Star default, adjustable. The target stage ([Roadmap planning](./roadmap-planning.md)) is reached when the AI council confirms all its exit criteria are met (met or confirmed not applicable): a target confirmed decision ([Gate reviews](./gate-reviews.md)) that doesn't advance the stage, for Scale as an end state and for Agentic enterprise. Then the yearly [assessment](./maturity-assessment.md) checks the target stage's exit criteria plus all mandatory controls; a failed mandatory control is a risk trigger, and another unmet criterion becomes a roadmap item due by the next yearly review. A target raised later reopens that stage's gate as the next gate.
 
-Agentic enterprise is sustained through an annual stage review, quarterly High-tier [recertification](../04-governance-operating-model/agent-and-extension-lifecycle.md), [continuous evaluation](../11-continuous-evaluation/index.md), and the autonomy limits in [Capabilities and controls](./capabilities-and-controls.md).
+Agentic enterprise is sustained through an annual stage review, quarterly High-tier [recertification](../04-governance-operating-model/agent-and-extension-lifecycle.md), [continuous evaluation](../11-continuous-evaluation/quality-evaluation.md), and the autonomy limits in [Capabilities and controls](./capabilities-and-controls.md).
 
 ### Sustain and revert: re-check triggers
 
@@ -164,7 +164,8 @@ flowchart TD
 
 ## Deferred detail
 
-- Deferred: Evaluation of Microsoft changes that trigger targeted re-checks (deepen in 11-continuous-evaluation)
+- Covered in [Change intake](../11-continuous-evaluation/change-intake.md) and [Adoption decisions](../11-continuous-evaluation/adoption-decisions.md).
+- Deferred: Organization-specific revert runbooks (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections
 

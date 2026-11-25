@@ -43,7 +43,7 @@ North Star default, adjustable: one owner per dimension, the glossary role of it
 
 ### KPI catalog: source-of-record rule
 
-North Star default, adjustable: one source of record per measure and stage, with a named fallback; when sources disagree, the source of record decides and the owner note explains why. Cowork split decided 2026-11-23.
+North Star default, adjustable: one source of record per measure and stage, with a named fallback; when sources disagree, the source of record decides and the owner note explains why.
 
 | Purpose | Source of record | Why |
 |---|---|---|
@@ -52,7 +52,7 @@ North Star default, adjustable: one source of record per measure and stage, with
 | Cowork tenant totals | Cowork usage report [S-180] | The Copilot Dashboard has no Cowork metrics [S-141] |
 | Cowork by group, role, and wave | Consumption Dashboard in Viva Insights [S-184] | Organization and Job function filters; delegation through Combined access [S-412] |
 | Cost | Admin center cost management [S-065] | Billing view; the Consumption Dashboard is reference only [S-184] |
-| Named exception: credits per Cowork session by group, from Production | Viva Insights custom consumption query [S-428] | Only source of credits and sessions by group (analysis decision 2026-11-23) |
+| Named exception: credits per Cowork session by group, from Production | Viva Insights custom consumption query [S-428] | Only source of credits and sessions by group |
 | Agent use | Agents usage report (preview) [S-256] for users per agent; Microsoft Agent 365 activity [S-382] for sessions | Surfaces differ and don't match [S-382] |
 | Control measures | Microsoft Purview reports [S-112]; Conditional Access insights workbook [S-465] | Group-level posture, matches, coverage |
 
@@ -78,7 +78,7 @@ Budget variance, showback, and credits per Cowork task stay on cost management. 
 
 | Id (type) | Measure | Calculation | Source of record (status) | Secondary sources | Cadence | Coverage gap | Stages | Producing pages |
 |---|---|---|---|---|---|---|---|---|
-| QUA-L (leading) | (1) Test set coverage<br>(2) Test-set pass rate<br>(3) Wrong-answer triage | (1) Medium and High-tier extensions published to the organization with a current test set ÷ all such (Low tier: REL-L)<br>(2) Passed ÷ cases, at release<br>(3) Triaged in 5 business days ÷ reports | Release, test, and service desk records (owner) | – | M | No Microsoft report | Production | 06: [testing](../06-extensibility/testing-and-operations.md) |
+| QUA-L (leading) | (1) Test set coverage<br>(2) Test-set pass rate<br>(3) Wrong-answer triage<br>(4) Re-tests passed after Microsoft changes | (1) Medium and High-tier extensions published to the organization with a current test set ÷ all such (Low tier: REL-L)<br>(2) Passed ÷ cases, at release<br>(3) Triaged in 5 business days ÷ reports<br>(4) Re-tested affected items that passed the security categories ÷ re-tested affected items; re-tested affected items at or above their quality baseline ÷ re-tested affected items | (1–3) Release, test, and service desk records (owner)<br>(4) Test records (owner) | – | M | No Microsoft report | Production | 06: [testing](../06-extensibility/testing-and-operations.md); 11: [quality evaluation](../11-continuous-evaluation/quality-evaluation.md) |
 | QUA-O (outcome) | (1) Task success rate<br>(2) Satisfaction rate<br>(3) Wrong-answer reports | (1) Successful ÷ sampled tasks (30 or more per scenario)<br>(2) Thumbs up ÷ all reactions, 28 days<br>(3) Per 100 active users of the Copilot usage report | (1) Sampled review (owner)<br>(2) Copilot Dashboard [S-141]<br>(3) Service desk (owner) | – | M, Q | Satisfaction needs 30 responses from 5 users [S-141]; no Cowork task success or satisfaction report | Controlled pilot, Production, Agentic enterprise | 07: [support](../07-adoption-change/support-and-feedback.md); 08: [examples](../08-integration-workflows/worked-examples.md) |
 
 ### KPI catalog: security and compliance (SEC)
@@ -114,11 +114,11 @@ Budget variance, showback, and credits per Cowork task stay on cost management. 
 | Id (type) | Measure | Calculation | Source of record (status) | Secondary sources | Cadence | Coverage gap | Stages | Producing pages |
 |---|---|---|---|---|---|---|---|---|
 | GOV-L (leading) | (1) Owned and reviewed assets<br>(2) Ownerless agents resolved<br>(3) Recertifications on time | (1) With a named owner and current review ÷ assets<br>(2) Resolved within 30 days ÷ ownerless agents<br>(3) On time ÷ due | (1–2) Agent registry [S-082]<br>(3) Approval records (owner) | Tools registry [S-255] | M | Agents only in the agent registry | Foundation, Scale | 04: [risk tiers](../04-governance-operating-model/risk-tiers.md), [monitoring](../04-governance-operating-model/monitoring-and-improvement.md), [approvals](../04-governance-operating-model/approvals-and-exceptions.md), [overview](../04-governance-operating-model/index.md) |
-| GOV-O (outcome) | (1) Orphaned assets<br>(2) Overdue exceptions<br>(3) Approvals in time<br>(4) Unmanaged agents | (1) Ownerless beyond 30 days<br>(2, 4) Count<br>(3) Within target time ÷ decisions | (1, 4) Agent registry [S-082]<br>(2–3) Exception and approval records (owner) | – | Q | Exceptions and approvals owner-supplied | Scale, Agentic enterprise | As GOV-L |
+| GOV-O (outcome) | (1) Orphaned assets<br>(2) Overdue exceptions<br>(3) Approvals in time<br>(4) Unmanaged agents<br>(5) Changes announced ahead decided before they reach users | (1) Ownerless beyond 30 days<br>(2, 4) Count<br>(3) Within target time ÷ decisions<br>(5) Decided before reaching users ÷ changes announced ahead that needed evaluation (features, not posts) | (1, 4) Agent registry [S-082]<br>(2–3) Exception and approval records (owner)<br>(5) Evaluation records (owner) | – | Q; (5) M | Exceptions and approvals owner-supplied | Production (5), Scale, Agentic enterprise | As GOV-L; 11: [process](../11-continuous-evaluation/process-and-currency.md) |
 
 ### KPI catalog: COS-O cost per task
 
-North Star default, adjustable (decided 2026-11-23; period alignment and sessions: analysis decisions 2026-11-23):
+North Star default, adjustable:
 
 - **Credits per Cowork task** (monthly): Cowork credits from cost management [S-065] ÷ Cowork tasks in the same period, labeled conversation threads including scheduled runs, not completed work [S-180]. Before Production, tasks come from the Cowork usage report for the calendar month where offered, otherwise for the report's rolling window matched with the same days of cost management daily usage; the window is recorded. From Production, tasks are summed from the monthly per-user Cowork CSV in the [restricted load step](./measurement-data-foundation.md); cost management stays the cost source.
 - **Credits per Cowork session by group** (from Production): credits and sessions per person, service, and day from the custom consumption query [S-428], aggregated to groups; labeled sessions, the billable unit, not tasks; for the cost and operations [views](./reporting-views.md).
@@ -142,6 +142,7 @@ North Star default, adjustable: the program lead approves editorial changes and 
 - No report for a Cowork, agent, or Copilot Chat measure: state the coverage gap and an owner-supplied measure.
 - A preview, Frontier, or redefined source: keep the measure's definition, label the source with status and date, and name a generally available fallback.
 - Sources disagree: the source of record decides; the owner note explains the difference.
+- A GOV-O (5) or QUA-L (4) period with nothing to count (no change announced ahead needed evaluation, or no Microsoft change affected deployed items) is recorded as "no qualifying changes", with the section 11 evaluation records as proof, and counts as on track, not no data ([Process and currency](../11-continuous-evaluation/process-and-currency.md)).
 
 ## Recommendations
 
@@ -223,7 +224,8 @@ flowchart LR
 
 ## Deferred detail
 
-- Deferred: Evaluation of new Microsoft reports and metric definition changes (deepen in 11-continuous-evaluation)
+- Covered in [Change intake](../11-continuous-evaluation/change-intake.md).
+- Deferred: Organization-specific KPI targets beyond the North Star defaults (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections
 

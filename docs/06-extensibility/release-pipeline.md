@@ -146,7 +146,7 @@ Approval records feed [Approvals and exceptions](../04-governance-operating-mode
 ## Deferred detail
 
 - Deferred: Certification evidence templates per tier (deepen in 04-governance-operating-model)
-- Deferred: Plugin and agent test packs and evaluation metrics (deepen in 11-continuous-evaluation)
+- Covered in [Quality evaluation](../11-continuous-evaluation/quality-evaluation.md).
 - Worked examples per persona and industry: [Worked examples](../08-integration-workflows/worked-examples.md)
 
 ## Related sections

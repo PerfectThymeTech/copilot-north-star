@@ -153,7 +153,8 @@ Verified 2026-11-19.
 ## Deferred detail
 
 - Hosting and runtime operations for custom-engine agents and MCP servers: [Hosting architecture](../08-integration-workflows/hosting-architecture.md) and [Integration operations](../08-integration-workflows/integration-operations.md)
-- Deferred: Model selection and evaluation criteria for custom-engine agents (deepen in 11-continuous-evaluation)
+- Covered in [Model evaluation](../11-continuous-evaluation/model-evaluation.md).
+- Deferred: Organization-specific extension type decisions per scenario (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections
 

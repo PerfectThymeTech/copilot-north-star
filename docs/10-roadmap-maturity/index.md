@@ -180,7 +180,7 @@ flowchart LR
 - [Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md)
 - [Adoption and change management](../07-adoption-change/index.md)
 - [Measurement and KPIs](../09-measurement-kpis/index.md)
-- [Continuous evaluation](../11-continuous-evaluation/index.md)
+- [Continuous evaluation and improvement](../11-continuous-evaluation/index.md)
 - [Target architecture](../02-target-architecture/index.md)
 
 ## References

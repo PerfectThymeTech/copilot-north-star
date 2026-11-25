@@ -152,7 +152,8 @@ flowchart LR
 - Plugin, skill, and connector build and publish mechanics are covered in [Build standard](../06-extensibility/build-standard.md) and [Release pipeline](../06-extensibility/release-pipeline.md).
 - Integration KPI dashboards: [Reporting views](../09-measurement-kpis/reporting-views.md).
 - Integration rollout sequencing: [Federation](../10-roadmap-maturity/federation.md).
-- Deferred: Evaluation of new Microsoft integration capabilities (deepen in 11-continuous-evaluation)
+- Covered in [Change intake](../11-continuous-evaluation/change-intake.md).
+- Deferred: Government and sovereign cloud availability of integration capabilities (deepen in 12-appendix)
 
 ## Related sections
 
@@ -164,7 +165,7 @@ flowchart LR
 - [Adoption and change management](../07-adoption-change/index.md)
 - [Measurement and KPIs](../09-measurement-kpis/index.md)
 - [Roadmap and maturity](../10-roadmap-maturity/index.md)
-- [Continuous evaluation](../11-continuous-evaluation/index.md)
+- [Continuous evaluation and improvement](../11-continuous-evaluation/index.md)
 
 ## References
 

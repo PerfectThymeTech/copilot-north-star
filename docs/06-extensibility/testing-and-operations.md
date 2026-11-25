@@ -12,7 +12,7 @@ length-justification: The test, signal, and trigger lists must sit together so a
 
 ## Summary
 
-Each extension published to the organization is tested at its risk tier's depth before release and monitored after it. Tests cover function, permission and data boundaries, adversarial behavior, host compatibility, and cost, on the exact package that ships. After release, six signals feed a monthly operations review: usage, audit, credit consumption, quality, incidents, and registry status. An extension is recertified at its tier's cadence in section 04 and whenever its owner, model, data, permissions, connector or MCP server, host, policy, or business process changes. Detailed test packs and evaluation metrics are deferred to section 11.
+Each extension published to the organization is tested at its risk tier's depth before release and monitored after it. Tests cover function, permission and data boundaries, adversarial behavior, host compatibility, and cost, on the exact package that ships. After release, six signals feed a monthly operations review: usage, audit, credit consumption, quality, incidents, and registry status. An extension is recertified at its tier's cadence in section 04 and whenever its owner, data, permissions, tools, policy, or business process changes, or its owner changes its model, connectors, MCP servers, or hosts; Microsoft-side and vendor-side changes are re-tested through section 11. Test packs and evaluation metrics are in section 11.
 
 ## Purpose and audience
 
@@ -50,7 +50,7 @@ A connector can expose more than intended. Synced Copilot connectors store an ac
 | Usage | Agents usage report (preview): declarative, SharePoint, and custom-engine agents; 7 or 30 days [S-256] | Platform owner | Monthly |
 | Audit | Purview audit: `AgentId`, `AgentName`, `AgentVersion`, `AISystemPlugin`, `CreatePlugin`, `DeletePlugin` [S-103] | Security and compliance reviewer | Monthly; High weekly in the first month |
 | Credit consumption | Copilot > Cost Management, credits by agent and service [S-065] | Cost owner | Monthly |
-| Quality | User feedback; test set reruns | Extension owner | Each release; quarterly |
+| Quality | User feedback; test pack runs ([Quality evaluation](../11-continuous-evaluation/quality-evaluation.md)) | Extension owner | Each release; test runs by tier per section 11 |
 | Incidents | [Incident response](../05-security-compliance-responsible-ai/incident-response.md) records | Operations and support | As they occur |
 | Registry status | Agent registry and Tools registry: blocked, ownerless, shared by creator [S-082], [S-255] | Platform owner | Monthly |
 
@@ -61,12 +61,15 @@ Observability of agent activity needs Agent 365 or Microsoft 365 E7 [S-081]; on 
 Recertify at the tier cadence in [Agent and extension lifecycle](../04-governance-operating-model/agent-and-extension-lifecycle.md), and also when any of these change:
 
 - owner (an ownerless extension follows the section 04 ownerless process);
-- model (audit records can show the model provider and name; Cowork records don't [S-103]);
+- the item's own model choice (audit records can show the model provider and name; Cowork records don't [S-103]);
 - data source or permissions;
-- connector or MCP server, including a vendor change;
-- host or host limits;
+- a connector or MCP server the owner adds, swaps (including a change of vendor), or reconfigures;
+- a host the owner adds or removes;
+- a new, removed, or changed tool of a connector or MCP server, whoever makes the change;
 - policy, including tier criteria or DLP;
 - business process the extension supports.
+
+Microsoft-side and vendor-side changes to a model, connector, MCP server, host, or host limits, other than tool changes, are re-tested through the trigger runs in [Quality evaluation](../11-continuous-evaluation/quality-evaluation.md).
 
 A failed quality rerun or a security incident also starts recertification. High-tier extensions repeat the red-team test at each recertification ([threat model](./extension-threat-model.md)).
 
@@ -145,7 +148,7 @@ Verified 2026-11-19.
 
 ## Deferred detail
 
-- Deferred: Plugin and agent test packs and evaluation metrics (deepen in 11-continuous-evaluation)
+- Covered in [Quality evaluation](../11-continuous-evaluation/quality-evaluation.md).
 - Deferred: Certification evidence templates per tier (deepen in 04-governance-operating-model)
 
 ## Related sections

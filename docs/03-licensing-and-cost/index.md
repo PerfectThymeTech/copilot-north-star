@@ -5,6 +5,7 @@ status: foundation
 audience: [program lead, platform owner, business owner, cost owner, finance partner, AI council, enterprise architect]
 last-reviewed: 2026-11-16
 diagram-style: reference
+length-justification: The overview keeps the section 03 reading path, the licensing principles, and the deferred entries, including the pointer to the section 11 automation catalog, in one place.
 ---
 
 # Licensing and cost
@@ -55,7 +56,7 @@ Learn's license page names the product "Microsoft Copilot" and calls it an add-o
 2. Treat every spending policy that selects Cowork as an access control: scope it to security groups and name a cost owner.
 3. Forecast credits in four scenarios before each stage gate and fund them in the documented consumption order.
 4. Run monthly showback with cost owners and a quarterly optimization review that reclaims unused licenses and right-sizes limits.
-5. Revalidate licensing terms with the [revalidation checklist](../12-appendix/revalidation-checklist.md) before each design authority.
+5. Revalidate licensing terms through the cost owner's monthly check in [Change intake](../11-continuous-evaluation/change-intake.md) and the quarterly run of the [revalidation checklist](../12-appendix/revalidation-checklist.md).
 
 ## Diagrams
 
@@ -127,7 +128,8 @@ Spending policy scope is an access control. Only Global and Billing administrato
 - Purchase models: [Purchasing and bundles](./purchasing-and-bundles.md). Discount programs are agreement-specific and out of scope; confirm them with your commercial agreement.
 - Forecasting and per-persona budgets: [Credit budgeting and forecasting](./credit-budgeting-and-forecasting.md).
 - Showback exports: [measurement data foundation](../09-measurement-kpis/measurement-data-foundation.md).
-- Deferred: Showback on generally available APIs (deepen in 11-continuous-evaluation)
+- Covered in [Automation catalog](../11-continuous-evaluation/automation-catalog.md).
+- Deferred: Organization-specific showback report layouts (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections
 

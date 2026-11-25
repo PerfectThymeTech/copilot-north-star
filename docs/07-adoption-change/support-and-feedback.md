@@ -150,7 +150,8 @@ flowchart LR
 
 - Ticket categories and service desk tool integration: [ITSM integration](../08-integration-workflows/itsm-integration.md)
 - Support volume and resolution measures (ADO-L, ADO-O): [KPI catalog](../09-measurement-kpis/kpi-catalog.md) and [Targets and thresholds](../09-measurement-kpis/targets-and-thresholds.md).
-- Deferred: Test sets built from recurring wrong answers (deepen in 11-continuous-evaluation)
+- Covered in [Quality evaluation](../11-continuous-evaluation/quality-evaluation.md).
+- Deferred: Service desk tool configuration for wrong-answer reports (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections
 

@@ -41,7 +41,7 @@ In front of an Azure Bot Service messaging endpoint, the gateway forwards the `A
 | Endpoint | Public HTTPS, TLS 1.2+, supported transport; Cowork: Streamable HTTP, under 30 seconds per call | Microsoft requirement | [S-137], [S-125] |
 | Compute | Container Apps or App Service for custom servers; Functions for lightweight tools (MCP extension, Streamable HTTP; Premium avoids cold starts); App Service built-in MCP: preview (verified 2026-11-20) | Organization's choice | [S-355], [S-352], [S-353], [S-354] |
 | Automation workflows | Custom integration components (for example ITSM automations on Azure Logic Apps): same hosting model, region, logging, managed identity, and integration record; Power Automate only for approval steps; service level per [automation identities](./itsm-integration.md) | Organization's choice | [S-357] |
-| Custom-engine agents | Agents SDK with Azure Bot Service behind the gateway, or Foundry publishing (managed channel); Agent 365 SDK adds identity and observability, not hosting [S-345]; own models, no preview label (verified 2026-11-20); selection in [section 11](../11-continuous-evaluation/index.md) | Bot Service and agent token validation: Microsoft requirement; the rest: organization's choice | [S-343], [S-344], [S-393], [S-263] |
+| Custom-engine agents | Agents SDK with Azure Bot Service behind the gateway, or Foundry publishing (managed channel); Agent 365 SDK adds identity and observability, not hosting [S-345]; own models, no preview label (verified 2026-11-20); selection in [section 11](../11-continuous-evaluation/model-evaluation.md) | Bot Service and agent token validation: Microsoft requirement; the rest: organization's choice | [S-343], [S-344], [S-393], [S-263] |
 | Central API gateway | API Management exposes a REST API as an MCP server or governs an existing one (MCP 2025-06-18 or later); classic and v2 tiers; Entra token validation inbound; credential manager outbound; policies per MCP server | Organization's choice | [S-348], [S-349], [S-350], [S-351] |
 | Authentication | On-behalf-of for user access (user principals only); managed identities otherwise; preconfigured client ID (Entra ID has no Dynamic Client Registration); plugin authentication options | Client registration and plugin options: Microsoft requirement; design: organization's choice | [S-359], [S-357], [S-356], [S-138] |
 | Secrets | Key Vault through a managed identity | Organization's choice | [S-358] |
@@ -127,7 +127,8 @@ Hosting designs are evidence for the section 04 [tier review](../04-governance-o
 
 ## Deferred detail
 
-- Deferred: Model selection and evaluation criteria for custom-engine agents (deepen in 11-continuous-evaluation)
+- Covered in [Model evaluation](../11-continuous-evaluation/model-evaluation.md).
+- Deferred: Organization-specific Azure landing zone and quota configuration for custom-engine agents (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections
 
