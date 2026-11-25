@@ -102,7 +102,7 @@ North Star default, adjustable:
 
 - **Frontier**: preview; scoped to all users or specific users and groups; Frontier agents published since 2026-03-29 reach only enrolled users; doesn't override agent settings; no SLA or HIPAA BAA coverage (verified 2026-11-24) [S-223].
 - **Deferred release**: about 30 days' delay for deferred-eligible major updates of Outlook, OneDrive, SharePoint, Office for the web, Teams, and the admin center; up to 10,000 exceptions; coverage of Copilot Chat, agents, and Cowork not documented by Microsoft (verified 2026-11-24) [S-224].
-- **Targeted release** retires in January 2027 [S-224]. Preview and Frontier capabilities stay with these audiences until section 11 adopts them.
+- **Targeted release** retires in January 2027 [S-224]. Preview and Frontier capabilities stay with these audiences until general availability, even after section 11 adopts them ([pilot result rule](../11-continuous-evaluation/pilots-and-release-timing.md)).
 
 ## Recommendations
 

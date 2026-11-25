@@ -26,8 +26,8 @@ North Star default, adjustable. Every option records its rationale.
 
 | Option | When | Control that applies it | Communication (07) |
 |---|---|---|---|
-| adopt | Pilot or observation passed, or pilot skipped | Pilot group widened to the waves for a generally available feature, or kept to the Frontier subset until general availability for a Frontier or preview feature; setting or availability opened | Adopted-feature announcement |
-| adopt with conditions | Passed, with a non-blocking gap closable within 90 days | As adopt, limited by the conditions | Announcement with limits |
+| adopt | Pilot or observation passed, pilot skipped, or criteria passed for a change announced ahead without a scoping control (early observation during rollout) | Pilot group widened to the waves for a generally available feature, or kept to the Frontier subset until general availability for a Frontier or preview feature; setting or availability opened | Adopted-feature announcement |
+| adopt with conditions | Passed as for adopt, with a non-blocking gap closable within 90 days | As adopt, limited by the conditions | Announcement with limits |
 | extend the pilot | Mixed pilot result; once only | Pilot scope kept | Pilot group |
 | defer | Non-blocking fail, failed pilot, or a gap Microsoft may fix | Kept off or in pilot scope | Broad, with reason and revisit date |
 | decline | Blocking fail or failed pilot; can be turned off | Setting off, block, provider off, or model kept out of templates | Broad, with reason |
@@ -191,7 +191,7 @@ flowchart TD
 2. Admin center settings, spending policies, and model templates are changed.
 3. Agent 365 makes agents and tools available or blocks them.
 4. Purview policies are updated for the adopted feature.
-5. Entra groups widen the audience from the pilot group to the waves, and Conditional Access targets include any new app.
+5. Entra groups widen the audience from the pilot group to the waves for a generally available feature, while a Frontier or preview feature stays with the Frontier subset until general availability; Conditional Access targets include any new app.
 6. The section 07 announcement tells users about adoptions, accept-and-prepare changes, declines, and deferrals.
 7. Section 10 gets the capability unlock proposal, roadmap items, and targeted re-checks for major changes.
 8. An emergency switch-off by the platform owner or operations and support is confirmed or reversed within 5 business days.
@@ -200,7 +200,7 @@ flowchart TD
 
 **Caption**: Shows which Microsoft control and which program artifact apply each part of a decision, and how an emergency switch-off returns to the deciding forum.
 
-**Description**: The decision maker for the risk tier (the platform owner for Low, the design authority and publishing board for Medium, the AI council for High or a major Microsoft change) records one of the seven options. The platform owner changes Copilot settings, spending policies and model templates, and release preferences in the Microsoft 365 admin center, and makes agents and tools available or blocks them in Microsoft Agent 365. Microsoft Purview DLP and audit policies are updated for the adopted feature, and Microsoft Entra ID groups widen the audience from the pilot group to the waves while Conditional Access targets include any new app. The program lead sends the section 07 announcement for adoptions, accept-and-prepare changes, declines, and deferrals, with a support knowledge base entry, and hands the capability unlock proposal, roadmap items, and targeted re-checks to section 10; the affected North Star pages are updated. An emergency switch-off by the platform owner or operations and support is confirmed or reversed by the deciding forum within 5 business days.
+**Description**: The decision maker for the risk tier (the platform owner for Low, the design authority and publishing board for Medium, the AI council for High or a major Microsoft change) records one of the seven options. The platform owner changes Copilot settings, spending policies and model templates, and release preferences in the Microsoft 365 admin center, and makes agents and tools available or blocks them in Microsoft Agent 365. Microsoft Purview DLP and audit policies are updated for the adopted feature, and Microsoft Entra ID groups widen the audience from the pilot group to the waves for a generally available feature, while a Frontier or preview feature stays with the Frontier subset until general availability; Conditional Access targets include any new app. The program lead sends the section 07 announcement for adoptions, accept-and-prepare changes, declines, and deferrals, with a support knowledge base entry, and hands the capability unlock proposal, roadmap items, and targeted re-checks to section 10; the affected North Star pages are updated. An emergency switch-off by the platform owner or operations and support is confirmed or reversed by the deciding forum within 5 business days.
 
 **Sources**: [S-002], [S-003], [S-073], [S-486], [S-063], [S-224], [S-087], [S-255], [S-101], [S-103], [S-113], [S-312]; North Star design ([decision log](../12-appendix/decision-log.md), DR-122, DR-123)
 

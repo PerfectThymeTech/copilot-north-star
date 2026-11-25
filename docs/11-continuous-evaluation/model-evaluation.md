@@ -36,6 +36,7 @@ North Star default, adjustable. Every model or provider change gets these checks
 
 - Not every model change is announced. Message center is used when a change needs admin action, affects contractual, compliance, security, privacy, or data processing commitments, or is a significant service change [S-504]. Scheduled runs and production signals cover the rest; mitigations for a degrading model update are on [Quality evaluation](./quality-evaluation.md).
 - A control to choose or pin a model or version in Microsoft 365 Copilot or Copilot Chat is not documented by Microsoft (verified 2026-11-24).
+- A model change that no admin control can turn off or limit is decided as accept and prepare ([Adoption decisions](./adoption-decisions.md)): affected agents are re-tested, the mitigations on [Quality evaluation](./quality-evaluation.md) apply, and users are told.
 - Admins turn providers on or off in the AI providers setting [S-504]; for Anthropic, AI Administrators or Global Administrators can assign access to users or Microsoft Entra security groups [S-231]. Independent processors aren't used until an admin enables them [S-504].
 - Cowork: admins can disable models tenant-wide, model templates set the models each spending policy allows (at least two), and "Auto" picks from the remaining models [S-317], [S-063]. Whether new models join customized templates automatically is not documented by Microsoft (verified 2026-11-24).
 - Inconsistencies (verified 2026-11-24): for Claude in the EU, EFTA, and UK, one page says disabled by default [S-231], another that the apps-only option is on by default for tenants created after 25 March 2026 and that on 9 December 2026 a tenant with no selection becomes "All users" [S-238], and the Cowork models page still lists only GPT models in the EU Data Boundary [S-317]. The Anthropic setting "can be scoped" to users or groups [S-006], yet model settings "are tenant-wide" [S-045], while model templates scope Cowork models per policy [S-063]. The Cowork application card lists older Claude versions than the Cowork models page [S-119], [S-317].
@@ -92,7 +93,9 @@ flowchart TD
   P -->|"no"| T["Decision maker by risk tier"]
   M --> S["Provider setting off, scoped to a pilot group"]
   S --> C["New model only in the pilot policy's model template, where a control exists"]
-  T --> C
+  T --> K{"Admin control to turn it off or limit it?"}
+  K -->|"yes"| C
+  K -->|"no"| AP["Accept and prepare: affected agents re-tested, mitigations, communication"]
   C --> R["Affected agents re-tested"]
   R --> D{"Decision"}
   D -->|"adopt"| PT["Production model templates updated"]
@@ -100,7 +103,7 @@ flowchart TD
   L["Approved model list"] --> E["Evaluation against the selection criteria"]
   E --> A["Custom-engine agent in production"]
   A --> RN["Retirement notice"]
-  RN --> RP["Replacement evaluated and agent re-tested at least 30 days ahead"]
+  RN --> RP["Replacement evaluated and agent re-tested at least 30 days ahead, or within 10 business days of a shorter notice"]
   RP --> L
 ```
 
@@ -108,7 +111,7 @@ flowchart TD
 
 **Caption**: Supports deciding who decides a model or provider change, which control keeps it limited, and when a custom-engine agent's model replacement must be evaluated.
 
-**Description**: A notice or an observed model change is checked for a new provider. A new provider is a major Microsoft change that the AI council decides, and it stays off at the provider setting, scoped to a pilot group; other model changes go to the decision maker for their risk tier. Where a control exists, the new model is added only to the pilot policy's model template, and the affected agents are re-tested. On adopt, the production model templates are updated; on decline, the model or provider stays off. For custom-engine agents, a model from the approved model list is evaluated against the selection criteria before production; a retirement notice starts the replacement evaluation, the replacement is evaluated and the agent re-tested at least 30 days ahead, and the list is updated.
+**Description**: A notice or an observed model change is checked for a new provider. A new provider is a major Microsoft change that the AI council decides, and it stays off at the provider setting, scoped to a pilot group; other model changes go to the decision maker for their risk tier. Where a control exists, the new model is added only to the pilot policy's model template, and the affected agents are re-tested. On adopt, the production model templates are updated; on decline, the model or provider stays off. A model change that no admin control can turn off or limit is accepted and prepared for: the affected agents are re-tested, mitigations from Quality evaluation are applied, and users are told. For custom-engine agents, a model from the approved model list is evaluated against the selection criteria before production; a retirement notice starts the replacement evaluation, the replacement is evaluated and the agent re-tested at least 30 days ahead, or within 10 business days of a shorter notice, and the list is updated.
 
 **Sources**: North Star design ([decision log](../12-appendix/decision-log.md), DR-125); no product facts.
 

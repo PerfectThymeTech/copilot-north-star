@@ -48,7 +48,7 @@ North Star default, adjustable. Each approved item has one test pack, cumulative
 | Adversarial and red team | Adversarial | Self-check | Threat-model cases | Red-team set | AI Red Teaming Agent (mixed) or manual |
 | Authorization | Permission and data boundary | Restricted test user | Plus denied consent | Plus block and unblock | Scripted set |
 | Data leakage | Permission and data boundary | Out-of-scope item | Plus connector index scope | Plus known sensitive items | Scripted set or Foundry |
-| Sensitivity label and DLP enforcement | Permission and data boundary | – | Labeled items | Plus DLP rules | Scripted set |
+| Sensitivity label and DLP enforcement | Permission and data boundary | One labeled item | Labeled items | Plus DLP rules | Scripted set |
 
 ### Quality evaluation: tools by item type
 
@@ -151,19 +151,18 @@ flowchart TD
   M --> R
   R --> C{"Security categories 100% and quality at or above baseline?"}
   C -->|"yes"| P["Pass recorded with tool and status"]
-  C -->|"security category failed: contain at once"| X["Failure to the item owner"]
+  C -->|"security category failed: contain at once"| XS["Security failure to the item owner: narrow or block until fixed"]
   C -->|"smoke set failed: run the full pack"| F
-  C -->|"full pack below baseline"| X
-  X --> N["Narrow or block until fixed"]
-  X --> K["Fix within the decision time and re-run"]
-  X --> Q["Section 10 targeted re-check if a mandatory control is affected"]
+  C -->|"full pack below baseline"| XQ["Quality failure to the item owner: fix within the decision time and re-run, or narrow"]
+  XS --> Q["Section 10 targeted re-check if a mandatory control is affected"]
+  XQ --> Q
 ```
 
 **Legend**: Rectangles are runs, steps, and outcomes; diamonds are decisions; labeled arrows give the condition.
 
 **Caption**: Supports deciding which items to re-test after a schedule or trigger, at which depth, and what a failed result leads to.
 
-**Description**: A scheduled run by tier, or a trigger (a Microsoft or vendor change, an own change, recertification, recurring wrong answers, or a production signal), starts impact-based selection of the affected items. High-tier items, and Medium-tier items at recertification, run the full pack; other Medium- and Low-tier runs use the smoke set. Runs use test identities and nonproduction data. When the security categories pass 100% and quality is at or above baseline, the pass is recorded with the tool and its status. Any failed smoke set leads to the full pack; a failed security category also narrows or blocks the item at once and goes to the item owner. A quality result below baseline in the full pack goes to the item owner: the item is narrowed or blocked until fixed, fixed within the decision time and re-run, and sent to the section 10 targeted re-check when a mandatory control is affected.
+**Description**: A scheduled run by tier, or a trigger (a Microsoft or vendor change, an own change, recertification, recurring wrong answers, or a production signal), starts impact-based selection of the affected items. High-tier items, and Medium-tier items at recertification, run the full pack; other Medium- and Low-tier runs use the smoke set. Runs use test identities and nonproduction data. When the security categories pass 100% and quality is at or above baseline, the pass is recorded with the tool and its status. Any failed smoke set leads to the full pack; a failed security category also goes to the item owner at once, and the item is narrowed or blocked until fixed. A quality result below baseline in the full pack goes to the item owner, who fixes it within the tier's decision time and re-runs it, or the item is narrowed. Either failure goes to the section 10 targeted re-check when a mandatory control is affected.
 
 **Sources**: North Star design ([decision log](../12-appendix/decision-log.md), DR-124, DR-129); facts only: [S-509].
 
