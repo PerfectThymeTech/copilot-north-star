@@ -1290,3 +1290,157 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Blocking tools tenant-wide needs no Agent 365 license; automatic ownerless-agent rules do, and the section 04 monthly manual registry review remains the fallback without it.
 - **Affects**: 04-governance-operating-model, 05-security-compliance-responsible-ai, 06-extensibility, 08-integration-workflows, 12-appendix
 - **Sources**: [S-081]
+
+## DR-118 – Section 11 page set, title, and single homes
+
+- **Status**: accepted
+- **Date**: 2026-11-25
+- **Context**: The foundation section 11, "Continuous feature evaluation", was one page with a five-step process, eight criteria, and a worked example, while sections 03 and 05 to 10 deferred test packs, model selection, automation items, detection rules, and evaluation topics to it.
+- **Options considered**: Deepen the single page; split it by process step; an overview plus pages by question, covering Microsoft changes and the organization's own agents and extensions.
+- **Decision**: Section 11 becomes an overview plus nine pages: change intake, evaluation criteria, pilots and release timing, adoption decisions, quality evaluation, model evaluation, automation catalog, detection rules, and process and currency. The title becomes "Continuous evaluation and improvement"; the folder stays `11-continuous-evaluation` because other pages link it. The section runs two loops: Microsoft and vendor changes, and the quality of the organization's own agents and extensions. It resolves the automation items and detection rules other sections deferred to it. Diagrams D-11-01 and D-11-02 are replaced and `feature-intake.drawio.svg` is deleted. Single homes stay where they are: decision rights, forums, risk tiers, decision times, and exceptions in section 04; threat protection and incident response in section 05; pre-release tests and recertification triggers in section 06; the Frontier subset, communication templates, and training in section 07; the Message center ITSM intake and hosting in section 08; KPI definitions and thresholds in section 09; release audiences, the capability unlock table, change tests, and targeted re-checks in section 10.
+- **Consequences**: Each evaluation topic has one home page; other sections link it, and the link text that names section 11 changes with the title.
+- **Affects**: 01-vision-and-scope, 03-licensing-and-cost, 05-security-compliance-responsible-ai, 06-extensibility, 07-adoption-change, 08-integration-workflows, 09-measurement-kpis, 10-roadmap-maturity, 11-continuous-evaluation, 12-appendix
+- **Sources**: [S-001]
+
+## DR-119 – Change intake and early signal
+
+- **Status**: accepted
+- **Date**: 2026-11-25
+- **Context**: Message center promises at least 30 days' notice only when admins must act [S-222] and now often posts on launch day [S-497]; service descriptions, licensing terms, and third-party vendors change outside Message center.
+- **Options considered**: Message center only; Message center plus the Microsoft Copilot Roadmap; all release sources with owners and cadences.
+- **Decision**: The platform owner reviews all sources weekly, except service descriptions and licensing terms, which the cost owner checks monthly and logs as change items that the platform owner triages from the day they are logged. Message center posts arrive daily through the section 08 ITSM intake. The Microsoft Copilot Roadmap is the early signal, read through its RSS feed or the release communications MCP server [S-498]. Every relevant change is triaged within 5 business days of its post, or of being logged when there is no post, and there is one evaluation record per feature. The section 06 vendor review gains a notice clause: material changes announced at least 30 days ahead; a vendor that won't commit is accepted only through a section 04 exception with an owner, compensating controls, and an expiry of at most 90 days.
+- **Consequences**: Changes are seen before launch day where Microsoft announces them on the roadmap; vendor changes enter the same triage.
+- **Affects**: 06-extensibility, 08-integration-workflows, 11-continuous-evaluation, 12-appendix
+- **Sources**: [S-222], [S-497], [S-498]
+
+## DR-120 – Evaluation criteria and scoring
+
+- **Status**: accepted
+- **Date**: 2026-11-25
+- **Context**: The foundation listed eight criteria without a scoring scale and classified changes as low, medium, or high risk.
+- **Options considered**: A weighted overall score; pass, concern, or fail per criterion with blocking criteria; a checklist without scores.
+- **Decision**: Ten criteria: value, risk and data, control coverage, cost, support and training, availability, reversibility, stage fit, accessibility, and legal and works council (accessibility and legal and works council are new; support becomes support and training). Each is scored pass, concern, or fail, with no overall score; risk and data, control coverage, legal and works council, and availability are blocking. Scoring rules cover blocking and non-blocking fails, stage fit, cost (with a value-case exception approved by the cost owner), and availability. Evidence that Microsoft doesn't document is scored concern with a revalidation item; for a blocking criterion it is confirmed by a tenant test, the pilot, or, for a change without a scoping control, early observation before adoption, and a blocking criterion still unconfirmed at decision time counts as a fail; a non-blocking criterion with unconfirmed evidence can be adopted with a condition to confirm it within 90 days. Control coverage includes the Conditional Access target for a new app or service principal. Records have a shared and a restricted part and are kept 3 years, with test run logs kept 12 months. The section 04 risk tiers replace the foundation's low, medium, or high classification.
+- **Consequences**: One record can be filled from one page, and a fail on a blocking criterion can't be outweighed by value.
+- **Affects**: 11-continuous-evaluation, 12-appendix
+- **Sources**: [S-001]
+
+## DR-121 – Pilots and release timing
+
+- **Status**: accepted
+- **Date**: 2026-11-25
+- **Context**: Microsoft manages most rollouts; a pilot is possible only where an admin control scopes who gets a change, and Deferred release covers only some services [S-224].
+- **Options considered**: Pilot every change; pilot only where a scoping control exists; no pilots.
+- **Decision**: A pilot runs only where a scoping control exists; otherwise early observation replaces it. Generally available changes are piloted for 2 weeks with a Microsoft Entra group of the Frontier subset plus affected users; Frontier or preview features for at least 4 weeks with the Frontier subset only, with no regulated data or production processes [S-223]. A pilot may be extended once. The pilot result rule, at most 3 concurrent pilots per audience, and business change freezes apply. Deferred release is used only for the services and tags it covers [S-499]; a recorded pilot pauses the decision clock.
+- **Consequences**: Pilots are run where Microsoft allows them, and the remaining changes are watched and prepared for.
+- **Affects**: 07-adoption-change, 10-roadmap-maturity, 11-continuous-evaluation, 12-appendix
+- **Sources**: [S-223], [S-224], [S-499]
+
+## DR-122 – Adoption decisions
+
+- **Status**: accepted
+- **Date**: 2026-11-25
+- **Context**: The foundation named the program lead for low and medium risk changes and the AI council for high risk ones, with adopt, defer, or decline as options, and had no option for changes Microsoft rolls out without an off switch.
+- **Options considered**: Keep the foundation's decision makers and options; use the section 04 decision rights by risk tier with an extended option set.
+- **Decision**: Seven options: adopt, adopt with conditions, extend the pilot, defer, decline, retire or replace, and accept and prepare. Decision makers follow the section 04 risk tiers and forums: Low the platform owner, Medium the design authority and publishing board, High or a major Microsoft change the AI council. A change announced ahead is decided before it reaches users, within the section 04 decision times counted from the triage outcome "evaluate"; a launch-day change or one first seen at rollout is decided within the section 04 decision time from that outcome, using early observation; a recorded pilot pauses the clock, early observation doesn't. Conditions cover only non-blocking criteria and are due within 90 days. Deferrals carry a revisit date. A business unit may take its own decision only for a meaningful regulatory reason, never preference. An emergency switch-off is confirmed or reversed within 5 business days. Every decision is communicated, including declines and deferrals.
+- **Consequences**: Decisions follow the governance forums already in place, and changes without an off switch are prepared for instead of being declined on paper.
+- **Affects**: 04-governance-operating-model, 07-adoption-change, 10-roadmap-maturity, 11-continuous-evaluation, 12-appendix
+- **Sources**: [S-001]
+
+## DR-123 – Off until evaluated and Cowork model templates
+
+- **Status**: accepted
+- **Date**: 2026-11-25
+- **Context**: New Microsoft agents and tools, new AI providers, and new Cowork models can reach users through admin defaults [S-087], [S-255], [S-231]; the foundation's worked example disabled a new Cowork model tenant-wide.
+- **Options considered**: Accept Microsoft defaults; turn everything off tenant-wide; keep new items off or limited where a control exists and pilot them through scoped policies.
+- **Decision**: New models, providers, Microsoft agents, and tools stay off or limited until evaluated where a control exists. Changes to admin controls are recorded before and verified after rollout; a new setting for a new model, provider, agent, or tool stays off until evaluated, and a change that weakens a mandatory control goes to the section 10 targeted re-check. Cowork spending policies use customized model templates: a new model goes first into the template of a pilot spending policy that wins the selection order, then into production templates [S-063]. This replaces the foundation worked example of disabling a new Cowork model tenant-wide.
+- **Consequences**: Pilot users get new Cowork models without changing everyone else's experience.
+- **Affects**: 10-roadmap-maturity, 11-continuous-evaluation, 12-appendix
+- **Sources**: [S-063], [S-087], [S-231], [S-255]
+
+## DR-124 – Continuous quality evaluation
+
+- **Status**: accepted
+- **Date**: 2026-11-25
+- **Context**: Sections 05 and 06 deferred test packs and evaluation metrics to section 11, and section 10 makes continuous evaluation and model-change regression mandatory controls at Agentic enterprise.
+- **Options considered**: Re-test only at recertification; run full packs for every item after every change; tiered test packs with impact-based selection.
+- **Decision**: Test packs by risk tier build on the section 06 pre-release tests, each category naming the test it builds on. Security categories must pass 100%, and quality stays at or above the item's baseline, with Relevance and Coherence never below Microsoft's default threshold of 3 of 5. Scheduled runs by tier are joined by impact-based trigger runs. The maker/developer owns the pack, the platform owner runs it, and the Copilot center of excellence provides templates. Red-team sets are handled by category only. Preview test tools are allowed, with the Evaluations CLI v2 as the default, and High-tier security categories also need a non-preview path. Test run costs sit in a separate test spending policy and are recharged to business units by item count through section 03. The section 06 recertification triggers for model, connector or MCP server, and host cover the owner's own changes; Microsoft-side and vendor-side changes are re-tested through section 11 trigger runs, and tool changes trigger recertification whoever makes them.
+- **Consequences**: The two section 10 mandatory controls can be evidenced, and test effort scales with risk and impact.
+- **Affects**: 05-security-compliance-responsible-ai, 06-extensibility, 07-adoption-change, 09-measurement-kpis, 10-roadmap-maturity, 11-continuous-evaluation, 12-appendix
+- **Sources**: [S-001]
+
+## DR-125 – Model evaluation
+
+- **Status**: accepted
+- **Date**: 2026-11-25
+- **Context**: Microsoft updates the models behind Copilot and Cowork and doesn't communicate every model change [S-504]; AI subprocessors are announced 30 days ahead [S-503]; sections 06 and 08 deferred model selection for custom-engine agents to section 11.
+- **Options considered**: Treat model changes like any feature change; add model and provider checks and a model list for custom-engine agents.
+- **Decision**: Model and provider changes in Copilot and Cowork are evaluated for data handling, residency, and subprocessor notice. The enterprise architect keeps an approved model list for custom-engine agents, reviewed quarterly, with selection criteria. A replacement is evaluated at least 30 days before a model retires, or within 10 business days of a shorter notice.
+- **Consequences**: Model changes are caught even when Microsoft doesn't announce them, and makers choose from a reviewed list.
+- **Affects**: 06-extensibility, 08-integration-workflows, 11-continuous-evaluation, 12-appendix
+- **Sources**: [S-503], [S-504]
+
+## DR-126 – Automation catalog
+
+- **Status**: accepted
+- **Date**: 2026-11-25
+- **Context**: Sections 03, 07, 09, and 10 deferred the automation of recurring program tasks to section 11; some Microsoft APIs for them are beta or preview, such as the Copilot Cost Management API [S-380].
+- **Options considered**: Automate nothing until generally available APIs exist; automate everything at once; one catalog row per task with a manual procedure and a stage from which it is automated.
+- **Decision**: One catalog row per deferred program task, with a manual procedure from the stage its home page introduces it. Store feeds (source snapshots, the restricted load step, the KPI extract) are automated from Production; license and adoption tasks and evidence pack assembly from Scale. Beta or preview APIs are used where they're the only programmatic option, labeled, with a manual fallback; showback runs on the beta Copilot Cost Management API from Production and moves to generally available APIs when Microsoft releases them.
+- **Consequences**: Automation starts when the program needs it, and every task keeps a fallback.
+- **Affects**: 03-licensing-and-cost, 07-adoption-change, 09-measurement-kpis, 10-roadmap-maturity, 11-continuous-evaluation, 12-appendix
+- **Sources**: [S-380]
+
+## DR-127 – Detection rule categories
+
+- **Status**: accepted
+- **Date**: 2026-11-25
+- **Context**: Section 05 deferred detection rules and hunting queries for AI incidents to section 11.
+- **Options considered**: Publish query content; leave detection to section 05; detection rule categories without query content.
+- **Decision**: Seven detection rule categories, each with its Microsoft data source, a typical section 05 severity range and playbook, and the actual severity set at triage. The credit consumption category covers suspected misuse only; routine credit alerts stay with the section 03 cost review. The security and compliance reviewer owns the categories and operations and support runs them; they are reviewed quarterly, after each AI incident, and after each major Microsoft change. No query content is published.
+- **Consequences**: Detection is planned and owned without exposing query content.
+- **Affects**: 03-licensing-and-cost, 05-security-compliance-responsible-ai, 11-continuous-evaluation, 12-appendix
+- **Sources**: [S-001]
+
+## DR-128 – Process targets, prioritization, and section 09 measures
+
+- **Status**: accepted
+- **Date**: 2026-11-25
+- **Context**: The evaluation process had no targets, and section 09 had no measure of how evaluation keeps pace with Microsoft changes.
+- **Options considered**: No targets; targets in section 11 only; targets in section 11 with two measures added to section 09.
+- **Decision**: Process targets: 90% of relevant changes triaged within 5 business days; 95% of changes announced ahead decided before they reach users; 90% of launch-day changes decided within the section 04 decision time from the triage outcome "evaluate", less any pilot period, reported separately; no open item older than 60 days without a revisit date. Changes not announced ahead count toward the launch-day target, and a period with nothing to count is "no qualifying changes" and on track. A backlog priority order applies. Section 09 gains GOV-O measure (5) "changes announced ahead decided before they reach users" (baseline at the Controlled pilot, at least 95% from Production, band 10%) and QUA-L measure (4) "re-tests passed after Microsoft changes" (security categories 100%, band 0; quality at or above baseline for at least 90% of items at Production and Scale and 95% at Agentic enterprise, band 10%), approved under the section 09 KPI change control.
+- **Consequences**: The program can show whether evaluation keeps up with Microsoft's pace.
+- **Affects**: 09-measurement-kpis, 11-continuous-evaluation, 12-appendix
+- **Sources**: [S-001]
+
+## DR-129 – Section 10 testable definitions and placeholder labels
+
+- **Status**: accepted
+- **Date**: 2026-11-25
+- **Context**: Section 10 names "continuous evaluation" and "model-change regression" as Agentic enterprise mandatory controls without testable definitions, and labeled section 11 a placeholder.
+- **Options considered**: Define them in section 11; define them in the section 10 testable definitions table.
+- **Decision**: Both definitions are added to the section 10 testable definitions table under the section 10 criteria change control (AI council approval; applies from the next gate), with the section 11 process targets counted on the figures for the last full quarter. The "placeholder" labels for section 11 are removed from the roadmap planning page and diagram D-10-12.
+- **Consequences**: The two mandatory controls can be marked met or not met.
+- **Affects**: 10-roadmap-maturity, 11-continuous-evaluation, 12-appendix
+- **Sources**: [S-001]
+
+## DR-130 – Register refreshes and glossary corrections
+
+- **Status**: accepted
+- **Date**: 2026-11-25
+- **Context**: Verification on 2026-11-24 found newer page dates, redirected URLs, a retitled page, and changed facts in registered sources, and two glossary entries that no longer matched Microsoft's pages [S-497], [S-499]; the section 09 pages also carried the specification's decision tags.
+- **Options considered**: Leave them until the next revalidation; correct them now as minimal factual corrections.
+- **Decision**: Source notes are refreshed for S-006, S-024, S-063, S-103, S-116, S-119, S-227, S-231, S-238, S-380, and S-457; redirected URLs are recorded for S-118, S-134, S-231, and S-268; S-238 is retitled. The glossary entries "Message center" and "Standard release and Deferred release" are corrected. The decision tags on the section 09 pages are removed as an editorial correction; the decision log keeps the trail.
+- **Consequences**: The registers match Microsoft's pages as verified, without restructuring any section.
+- **Affects**: 09-measurement-kpis, 12-appendix
+- **Sources**: [S-497], [S-499]
+
+## DR-131 – Revalidation levels
+
+- **Status**: accepted
+- **Date**: 2026-11-25
+- **Context**: The revalidation checklist and the section 04 "Feature revalidation" row described different cadences, and Message center changes arrive weekly or on launch day [S-222].
+- **Options considered**: Revalidate the full checklist before each review; revalidate quarterly only; two levels.
+- **Decision**: Before each design authority review (every 2 weeks), the platform owner brings the relevant changes from the weekly section 11 review and re-checks the revalidation checklist's "Before each review" items. The full checklist runs quarterly before the steering review, with the program lead accountable. The section 04 "Feature revalidation" row and the checklist introduction are aligned as minimal corrections, and the checklist's Product Terms item moves to the licensing and cost items because the cost owner checks licensing terms monthly.
+- **Consequences**: Fast-changing facts are re-checked every two weeks and the whole North Star every quarter.
+- **Affects**: 04-governance-operating-model, 11-continuous-evaluation, 12-appendix
+- **Sources**: [S-222]
