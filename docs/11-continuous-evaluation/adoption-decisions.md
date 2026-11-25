@@ -26,13 +26,13 @@ North Star default, adjustable. Every option records its rationale.
 
 | Option | When | Control that applies it | Communication (07) |
 |---|---|---|---|
-| adopt | Pilot or observation passed, or pilot skipped | Pilot group widened to the waves; setting or availability opened | Adopted-feature announcement |
+| adopt | Pilot or observation passed, or pilot skipped; generally available features only | Pilot group widened to the waves; setting or availability opened | Adopted-feature announcement |
 | adopt with conditions | Passed, with a non-blocking gap closable within 90 days | As adopt, limited by the conditions | Announcement with limits |
 | extend the pilot | Mixed pilot result; once only | Pilot scope kept | Pilot group |
-| defer | Non-blocking fail, failed pilot, or a gap Microsoft may fix | Kept off or in pilot scope | Broad, with reason and revisit date |
+| defer | Non-blocking fail, failed pilot, a gap Microsoft may fix, or a passed pilot of a Frontier or preview feature (revisit at general availability) | Kept off or in pilot scope | Broad, with reason and revisit date |
 | decline | Blocking fail or failed pilot; can be turned off | Setting off, block, provider off, or model kept out of templates | Broad, with reason |
 | retire or replace | Feature retired by Microsoft or withdrawn | Retirement record; replacement adopted | Replacement and date |
-| accept and prepare | No admin control turns it off or delays it | Compensating controls; Deferred release where it covers the service | Announcement with limits and support contacts |
+| accept and prepare | No admin control turns it off; a control that only delays it, such as Deferred release, gives preparation time | Compensating controls; Deferred release where it covers the service | Announcement with limits and support contacts |
 
 Decided without a pilot: a skipped pilot, a fail leading to decline or defer, or a change announced ahead without a scoping control, whose early observation then runs during rollout and sets its compensating controls ([Pilots and release timing](./pilots-and-release-timing.md)). An extended pilot can't be extended again; a deferred record returns to evaluating at its revisit date; other options lead to follow-through and closure.
 
@@ -75,7 +75,7 @@ North Star default, adjustable. Where Microsoft offers group scoping, a business
 
 North Star default, adjustable. Where an admin control exists, new models and providers in Microsoft 365 Copilot and Cowork, and new Microsoft agents and tools that arrive available, stay off or limited to the [Frontier subset](../07-adoption-change/champions-and-community.md) or the pilot group until evaluated. Ordinary feature updates follow Microsoft's defaults.
 
-- **Providers**: off at the AI providers setting, scoped to users or groups [S-231]; Frontier never enables AI providers [S-223].
+- **Providers**: a newly added provider is off at the AI providers setting, scoped to users or groups [S-231]; providers already decided in [section 05](../05-security-compliance-responsible-ai/compliance-and-privacy.md), such as Anthropic, keep that decision; Frontier never enables AI providers [S-223].
 - **Cowork models**: spending policies use customized model templates, not automatic selection [S-063]. A new model joins a pilot policy's template first (Frontier subset or pilot group); that policy must apply to Cowork for the pilot users under the [section 03 selection rule](../03-licensing-and-cost/spending-policy-patterns.md) (for example the highest per-user limit), confirmed with a test account before the pilot. The model joins production templates after its evaluation passes.
 - **Microsoft agents and tools**: limited through Agent and plugin access and User access [S-087], or blocked on the Tools page [S-255].
 - Templates and the model list are checked at the weekly review ([Change intake](./change-intake.md)).

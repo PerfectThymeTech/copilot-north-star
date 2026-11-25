@@ -56,7 +56,7 @@ North Star default, adjustable. Each approved item has one test pack, cumulative
 |---|---|---|
 | Declarative agents | Evaluations CLI v2 by default, v1 as fallback where v2 doesn't cover a scenario [S-508], [S-509]; Work IQ Dev Tools `wiqd agent eval` and its CI/CD quality gate, not a whole-plugin evaluator [S-134] | v2 preview; v1 unlabeled; Work IQ Dev Tools generally available (verified 2026-11-25) [S-270] |
 | API and MCP plugins | Evaluations CLI v2 tool-call evaluators, the only ones documented [S-509]; scripted test sets for other categories | Preview |
-| Custom-engine agents (Foundry agents, or agents hosted elsewhere and registered in Foundry as external agents) | Built-in quality, safety, and agent evaluators [S-510]; continuous evaluation for Foundry agents only; scheduled dataset evaluation for Foundry agents; scheduled trace evaluation also for external agents, matched by their OpenTelemetry agent id, which needs their traces in the Application Insights resource connected to the Foundry project [S-511]; GitHub Actions and Azure DevOps evaluation [S-512] | Mixed: intent resolution, task adherence, task completion preview [S-510]; CI/CD preview [S-512] |
+| Custom-engine agents (Foundry agents, or agents hosted elsewhere and registered in Foundry as external agents) | Built-in quality, safety, and agent evaluators [S-510]; continuous evaluation for Foundry agents only; scheduled dataset evaluation for Foundry agents; scheduled trace evaluation also for external agents, matched by their OpenTelemetry agent id, which needs their traces in the Application Insights resource connected to the Foundry project [S-511]; GitHub Actions and Azure DevOps evaluation [S-512] | Mixed: intent resolution, task adherence, task completion preview [S-510]; CI/CD preview (verified 2026-11-24) [S-512] |
 | Red teaming | AI Red Teaming Agent [S-513]; planning guidance [S-514] | Mixed (see limitations) |
 | Cowork skills, Copilot connectors | None documented (verified 2026-11-24); scripted test sets | – |
 
@@ -85,7 +85,7 @@ North Star default, adjustable.
 
 ### Quality evaluation: production signals
 
-Between runs, these trigger a targeted re-test: the Agent 365 Activity tab (sessions, exceptions, run-time over 30 days; third-party agents need Microsoft 365 E7 or Agent 365) [S-382]; the Agents usage report (preview) [S-256]; user feedback in the Microsoft 365 admin center [S-162]; and recurring [support](../07-adoption-change/support-and-feedback.md) tickets.
+Between runs, these trigger a targeted re-test: the Agent 365 Activity tab (sessions, exceptions, run-time over 30 days; third-party agents need Microsoft 365 E7 or Agent 365) [S-382]; the Agents usage report (preview, verified 2026-11-24) [S-256]; user feedback in the Microsoft 365 admin center [S-162]; and recurring [support](../07-adoption-change/support-and-feedback.md) tickets.
 
 ### Quality evaluation: deadlines and failures
 
@@ -151,8 +151,9 @@ flowchart TD
   M --> R
   R --> C{"Security categories 100% and quality at or above baseline?"}
   C -->|"yes"| P["Pass recorded with tool and status"]
-  C -->|"no, after a smoke set"| F
-  C -->|"no, after the full pack"| X["Failure to the item owner"]
+  C -->|"security category failed"| X["Failure to the item owner"]
+  C -->|"quality below baseline, after a smoke set"| F
+  C -->|"quality below baseline, after the full pack"| X
   X --> N["Narrow or block until fixed"]
   X --> K["Fix within the decision time and re-run"]
   X --> Q["Section 10 targeted re-check if a mandatory control is affected"]
@@ -162,7 +163,7 @@ flowchart TD
 
 **Caption**: Supports deciding which items to re-test after a schedule or trigger, at which depth, and what a failed result leads to.
 
-**Description**: A scheduled run by tier, or a trigger (a Microsoft or vendor change, an own change, recertification, recurring wrong answers, or a production signal), starts impact-based selection of the affected items. High-tier items, and Medium-tier items at recertification, run the full pack; other Medium- and Low-tier runs use the smoke set. Runs use test identities and nonproduction data. When the security categories pass 100% and quality is at or above baseline, the pass is recorded with the tool and its status. A failed smoke set leads to the full pack. A failed full pack goes to the item owner: the item is narrowed or blocked until fixed, fixed within the decision time and re-run, and sent to the section 10 targeted re-check when a mandatory control is affected.
+**Description**: A scheduled run by tier, or a trigger (a Microsoft or vendor change, an own change, recertification, recurring wrong answers, or a production signal), starts impact-based selection of the affected items. High-tier items, and Medium-tier items at recertification, run the full pack; other Medium- and Low-tier runs use the smoke set. Runs use test identities and nonproduction data. When the security categories pass 100% and quality is at or above baseline, the pass is recorded with the tool and its status. A failed security category narrows or blocks the item at once and goes to the item owner. A quality result below baseline in a smoke set leads to the full pack; below baseline in the full pack, it goes to the item owner: the item is narrowed or blocked until fixed, fixed within the decision time and re-run, and sent to the section 10 targeted re-check when a mandatory control is affected.
 
 **Sources**: North Star design; facts only: [S-509].
 

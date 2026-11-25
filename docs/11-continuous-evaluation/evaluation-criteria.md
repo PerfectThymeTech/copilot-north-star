@@ -27,7 +27,7 @@ North Star default, adjustable. The record store is the organization's choice.
 | Field | Content |
 |---|---|
 | Feature | Microsoft service and capability, or vendor item ([record identity](./change-intake.md)) |
-| Change items | Source and id, change type, announced ahead (yes or no), post or logged date, triage date, triage outcome |
+| Change items | Source and id, change type, announced ahead (yes or no), post or logged date, date it reaches users (announced or observed, with source), triage date, triage outcome |
 | Evaluate date | Day triage sets the outcome "evaluate" |
 | Risk tier | Low, Medium, or High by the [section 04 criteria](../04-governance-operating-model/risk-tiers.md) |
 | Major change result | [Major Microsoft change and policy change tests](../10-roadmap-maturity/sustain-and-revert.md), with the control or criterion affected |
@@ -48,7 +48,7 @@ The process targets use these dates ([Process and currency](./process-and-curren
 - triaged → closed for no action or record only; triaged → evaluating for evaluate;
 - evaluating → piloting or observing: a required pilot with a scoping control, or early observation of a launch-day change, or one first seen at rollout, without a scoping control;
 - evaluating → decided without a pilot: the pilot may be skipped; a fail leads to decline or defer (for example a feature not available in the organization's cloud); or a change announced ahead has no scoping control, and its early observation runs during rollout as follow-through;
-- piloting or observing → decided; "extend the pilot" returns to piloting or observing once; "defer" returns to evaluating at the revisit date;
+- piloting or observing → decided; "extend the pilot" returns to piloting once; "defer" returns to evaluating at the revisit date;
 - any other option → followed through → closed;
 - any status → triaged when a later post re-opens triage.
 

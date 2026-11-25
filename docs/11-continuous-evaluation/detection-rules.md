@@ -22,7 +22,7 @@ The security and compliance reviewer owns and reviews the categories, operations
 
 ### Detection rules: categories
 
-Typical severity ranges are a North Star default, adjustable. They follow the section 05 examples: a blocked attempt is Medium, confirmed exposure inside the organization is High, and data leaving the organization or a harmful action is Critical. Severities are defined by impact in [incident response](../05-security-compliance-responsible-ai/incident-response.md#incident-severity-and-targets), and operations and support set the actual severity at triage. Playbooks are the section 05 [threat scenarios](../05-security-compliance-responsible-ai/threat-protection.md#threat-scenarios) and [containment actions](../05-security-compliance-responsible-ai/incident-response.md#incident-containment-actions). Status verified 2026-11-24.
+Typical severity ranges are a North Star default, adjustable. Severities are defined by impact in [incident response](../05-security-compliance-responsible-ai/incident-response.md#incident-severity-and-targets), and operations and support set the actual severity at triage. Playbooks are the section 05 [threat scenarios](../05-security-compliance-responsible-ai/threat-protection.md#threat-scenarios) and [containment actions](../05-security-compliance-responsible-ai/incident-response.md#incident-containment-actions). Status verified 2026-11-24.
 
 | Category | What it detects | Microsoft data source | Status and license | Typical severity and playbook (section 05) |
 |---|---|---|---|---|

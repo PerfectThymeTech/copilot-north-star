@@ -62,7 +62,7 @@ A Frontier or preview feature reaches no [adoption wave](../07-adoption-change/a
 
 North Star default, adjustable:
 
-- **Pass**: no Critical or High incident caused by the feature ([section 05 severities](../05-security-compliance-responsible-ai/incident-response.md)), no blocking criterion turned to fail, the success measures met, and no unresolved support blocker; leads to adopt or adopt with conditions.
+- **Pass**: no Critical or High incident caused by the feature ([section 05 severities](../05-security-compliance-responsible-ai/incident-response.md)), no blocking criterion turned to fail, the success measures met, and no unresolved support blocker; leads to adopt or adopt with conditions, or, for a Frontier or preview feature, to defer with the revisit at general availability while the Frontier subset keeps access.
 - **Mixed**: no such incident or blocking fail, but a measure or support blocker is still open; allows the one extension.
 - **Fail**: such an incident or a blocking fail; leads to defer or decline, and rollback runs.
 
@@ -111,7 +111,7 @@ flowchart TD
   T{"Scoping control recorded at triage?"}
   T -->|"yes"| P["Pilot: group, duration, success measures, data restrictions"]
   P --> R{"Pilot result"}
-  R -->|"pass"| A["adopt or adopt with conditions"]
+  R -->|"pass"| A["adopt or adopt with conditions; preview: defer to general availability"]
   R -->|"mixed"| X["extend the pilot, once"]
   X --> P
   R -->|"fail"| F["defer or decline, with rollback"]
@@ -124,7 +124,7 @@ flowchart TD
 
 **Caption**: Supports deciding whether a change gets a pilot or early observation, and which decision options follow.
 
-**Description**: Triage records whether a scoping control exists. If it does, a pilot runs with a pilot group, a duration, success measures, and data restrictions. A passed pilot leads to adopt or adopt with conditions; a mixed result allows one extension of the pilot, after which a decision is due; a failed pilot leads to defer or decline, with rollback. If no scoping control exists, the next question is whether the change can be turned off tenant-wide: if so, the options are adopt, adopt with conditions, defer, or decline; if not, the only option is accept and prepare. Both paths without a control use early observation: during rollout after the decision for a change announced ahead, and before the decision for a launch-day change or one first seen at rollout.
+**Description**: Triage records whether a scoping control exists. If it does, a pilot runs with a pilot group, a duration, success measures, and data restrictions. A passed pilot leads to adopt or adopt with conditions, or to defer until general availability for a Frontier or preview feature; a mixed result allows one extension of the pilot, after which a decision is due; a failed pilot leads to defer or decline, with rollback. If no scoping control exists, the next question is whether the change can be turned off tenant-wide: if so, the options are adopt, adopt with conditions, defer, or decline; if not, the only option is accept and prepare. Both paths without a control use early observation: during rollout after the decision for a change announced ahead, and before the decision for a launch-day change or one first seen at rollout.
 
 **Sources**: North Star design; no product facts.
 
