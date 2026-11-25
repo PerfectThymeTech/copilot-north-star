@@ -186,7 +186,7 @@ Pages to update: [Continuous evaluation and improvement](../11-continuous-evalua
 - [ ] `CopilotInteraction` in the v1.0 audit log query record-type enum, and the audit query permissions [S-457].
 - [ ] A Copilot-inactivity trigger for lifecycle workflows [S-521].
 - [ ] Sentinel analytics rule templates for Copilot, prompt injection detection in DSPM for AI, and a Graph API for Agent 365 risk signals [S-528], [S-531], [S-082].
-- [ ] Defender detection of threats to AI agents (preview) and the licensing of Defender real-time protection for AI agents [S-526], [S-227].
+- [ ] Defender detection of threats to AI agents (preview) and the licensing of Defender real-time protection for AI agents [S-526], [S-227], [S-081].
 - [ ] Insider Risk Management "Risky AI usage" template label versus its preview indicators [S-225], [S-452].
 - [ ] Currency of the Microsoft Entra what's-new page (newest section June 2026 on 2026-11-24) and an Agent 365 what's-new page on Microsoft Learn [S-505], [S-506].
 - [ ] Frontier enrollment license statements: no Copilot license needed for enrollment versus the Agent 365 Frontier page [S-223], [S-533].

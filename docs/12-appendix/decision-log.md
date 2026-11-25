@@ -1290,6 +1290,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Blocking tools tenant-wide needs no Agent 365 license; automatic ownerless-agent rules do, and the section 04 monthly manual registry review remains the fallback without it.
 - **Affects**: 04-governance-operating-model, 05-security-compliance-responsible-ai, 06-extensibility, 08-integration-workflows, 12-appendix
 - **Sources**: [S-081]
+- **Amended by**: DR-132 (2026-11-25)
 
 ## DR-118 – Section 11 page set, title, and single homes
 
@@ -1433,6 +1434,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: The registers match Microsoft's pages as verified, without restructuring any section.
 - **Affects**: 05-security-compliance-responsible-ai, 08-integration-workflows, 09-measurement-kpis, 12-appendix
 - **Sources**: [S-497], [S-499], [S-227], [S-236], [S-380]
+- **Amended by**: DR-132 (2026-11-25)
 
 ## DR-131 – Revalidation levels
 
@@ -1444,3 +1446,14 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Fast-changing facts are re-checked every two weeks and the whole North Star every quarter.
 - **Affects**: 04-governance-operating-model, 11-continuous-evaluation, 12-appendix
 - **Sources**: [S-222]
+
+## DR-132 – Agent 365 tool control and Defender real-time protection licensing
+
+- **Status**: accepted
+- **Date**: 2026-11-25
+- **Context**: After DR-117, five section 06 statements still said tenant-wide tool and MCP server control needs Microsoft Agent 365 or Microsoft 365 E7. DR-130 treated the licensing of Defender real-time protection for agents as undocumented because its own page names no license, so sections 05 and 11 disagreed with each other. The service description dated 2026-11-18 (updated 2026-11-25) lists control of which tools (plugins, skills, connectors, Microsoft MCP servers) Copilot and Microsoft platform agents can access tenant-wide as a core capability, and Defender detection, alerts, and tool-invocation blocking for agents as needing Agent 365 or E7 [S-081] (verified 2026-11-25).
+- **Options considered**: Keep the statements until the next revalidation; correct each statement in place.
+- **Decision**: Correct each statement in place as a minimal factual correction: tenant-wide tool control is included with Microsoft 365 plans, and control of non-Microsoft MCP servers is not listed; Defender real-time protection for agents needs Agent 365 or Microsoft 365 E7. The S-081 and S-227 register notes are refreshed.
+- **Consequences**: Sections 05, 06, and 11 state the same licensing; containment through tool blocking needs no Agent 365 license, while Defender blocking does.
+- **Affects**: 05-security-compliance-responsible-ai, 06-extensibility, 11-continuous-evaluation, 12-appendix
+- **Sources**: [S-081], [S-227]

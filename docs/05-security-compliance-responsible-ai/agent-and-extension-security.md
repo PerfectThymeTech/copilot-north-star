@@ -121,7 +121,7 @@ Check results feed [Approvals and exceptions](../04-governance-operating-model/a
 ## Known limitations and status
 
 - A single skill inside a plugin package can't be blocked; tool-level MCP control is rolling out for supported servers (verified 2026-11-18) [S-084].
-- Microsoft Defender real-time protection covers Agent 365 tool invocations through Work IQ and custom MCP (generally available) and Microsoft Foundry agents (preview); its licensing is not documented by Microsoft (verified 2026-11-24) [S-227].
+- Microsoft Defender real-time protection covers Agent 365 tool invocations through Work IQ and custom MCP (generally available) and Microsoft Foundry agents (preview) [S-227]; its detection, alerts, and tool-invocation blocking need Agent 365 or Microsoft 365 E7 (verified 2026-11-25) [S-081].
 - Agent-specific access reviews: not documented by Microsoft (verified 2026-11-18).
 
 ## Deferred detail
@@ -141,6 +141,7 @@ Check results feed [Approvals and exceptions](../04-governance-operating-model/a
 
 ## References
 
+- [S-081] Microsoft Agent 365 - Service Descriptions: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
 - [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
 - [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons

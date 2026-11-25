@@ -55,7 +55,7 @@ Typical min tier is a floor; the [risk tier](../04-governance-operating-model/ri
 
 - **When**: only at question 8 [S-025].
 - **Owned by the organization**: hosting outside Microsoft 365 "at an additional cost", orchestration, models, data handling, and compliance evidence [S-025].
-- **Published and governed**: admins approve it in the Microsoft 365 admin center; it then appears under Built by your org on the Plugins page [S-254] and in the Agent registry, assigned to users or groups [S-082]. Agent Registry inventory and basic governance actions are included with Microsoft 365 plans; policy templates, tenant-wide tool and MCP server control, agent DLP, and Defender tool-invocation blocking need Agent 365 or Microsoft 365 E7 [S-081].
+- **Published and governed**: admins approve it in the Microsoft 365 admin center; it then appears under Built by your org on the Plugins page [S-254] and in the Agent registry, assigned to users or groups [S-082]. Agent Registry inventory, basic governance actions, and tenant-wide control of which tools (plugins, skills, connectors, and Microsoft MCP servers) Copilot and Microsoft platform agents can access are included with Microsoft 365 plans; policy templates, agent DLP, and Defender tool-invocation blocking need Agent 365 or Microsoft 365 E7 [S-081].
 - **Risk tier**: never below Medium (North Star default, adjustable).
 - **Tooling**: Microsoft 365 Agents SDK in C#, JavaScript, or Python [S-262], and Microsoft 365 Agents Toolkit templates [S-261]; Work IQ Dev Tools doesn't target custom-engine agents [S-263].
 

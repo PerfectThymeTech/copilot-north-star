@@ -12,7 +12,7 @@ length-justification: The protection, detection, and eight-scenario tables must 
 
 ## Summary
 
-Microsoft 365 Copilot has built-in defenses against prompt injection and jailbreak at each stage of a request and reports jailbreak detections to Microsoft Defender and audit [S-117]. This page maps eight AI threat scenarios for Copilot, Copilot Cowork, agents, and plugins to a preventive control, a detection capability with license and status, a containment action, and evidence. Most detections need Microsoft 365 E5; Defender real-time protection for agents needs Microsoft Agent 365. Response targets and containment steps are in [incident response](./incident-response.md).
+Microsoft 365 Copilot has built-in defenses against prompt injection and jailbreak at each stage of a request and reports jailbreak detections to Microsoft Defender and audit [S-117]. This page maps eight AI threat scenarios for Copilot, Copilot Cowork, agents, and plugins to a preventive control, a detection capability with license and status, a containment action, and evidence. Most detections need Microsoft 365 E5; Defender real-time protection for agents needs Microsoft Agent 365 or Microsoft 365 E7 [S-081]. Response targets and containment steps are in [incident response](./incident-response.md).
 
 ## Purpose and audience
 
@@ -41,7 +41,7 @@ Status verified 2026-11-18. Licensing detail: [purchasing and bundles](../03-lic
 | Insider Risk Management "Risky AI usage" with Adaptive Protection | Sensitive prompts and responses; generative AI site visits | E5 (E3: weekly audit search) | GA [S-225], [S-236] |
 | Communication Compliance | Risky Copilot and Copilot Chat interactions | E5 plus Copilot (E3: sampled audit review) | GA [S-226], [S-236] |
 | Defender for Cloud Apps "Generative AI" category | Unsanctioned AI app use | E5 (E3: proxy logs, Edge DLP) | GA [S-120] |
-| Defender real-time protection | Unsafe Agent 365 tool invocations (Default rule audits; custom rules block) | Agent 365 (fallback: plugin and MCP tool blocking) | GA for Agent 365 tools [S-227] |
+| Defender real-time protection | Unsafe Agent 365 tool invocations (Default rule audits; custom rules block) | Agent 365 or E7, verified 2026-11-25 [S-081] (fallback: plugin and MCP tool blocking) | GA for Agent 365 tools [S-227] |
 | Microsoft Security Dashboard for AI | Combined Defender, Entra, and Purview AI signals | Not documented by Microsoft (verified 2026-11-18) | Not stated [S-118] |
 | Microsoft Sentinel (optional) | Correlation with non-Microsoft sources | Billed separately (fallback: Defender portal incidents) | GA [S-248], [S-249] |
 
@@ -150,6 +150,7 @@ Detections feed [incident response](./incident-response.md); decision rights are
 
 ## References
 
+- [S-081] Microsoft Agent 365 - Service Descriptions: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
 - [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
 - [S-044] Use Microsoft Purview to manage data security & compliance for Microsoft 365 Copilot & Microsoft 365 Copilot Chat: https://learn.microsoft.com/en-us/purview/ai-m365-copilot

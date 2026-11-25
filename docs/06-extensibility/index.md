@@ -56,7 +56,7 @@ Cowork is an agentic system, not an agent [S-006].
 
 ### Control points
 
-The Microsoft 365 admin center (Agents > Tools and Agents > Settings) controls availability by publisher, user, and group, and the Microsoft Agent 365 Agent and Tools registries record what is deployed [S-084], [S-024]. Registry inventory and basic governance actions are included with Microsoft 365 plans; tenant-wide tool and MCP server control and policy templates need Agent 365 or Microsoft 365 E7 [S-081]. Sharing a Cowork plugin with specific people needs no admin approval, and no single tenant setting turns it off [S-126].
+The Microsoft 365 admin center (Agents > Tools and Agents > Settings) controls availability by publisher, user, and group, and the Microsoft Agent 365 Agent and Tools registries record what is deployed [S-084], [S-024]. Registry inventory, basic governance actions, and tenant-wide tool control (plugins, skills, connectors, Microsoft MCP servers) are included with Microsoft 365 plans; policy templates need Agent 365 or Microsoft 365 E7 [S-081]. Sharing a Cowork plugin with specific people needs no admin approval, and no single tenant setting turns it off [S-126].
 
 ## Recommendations
 
