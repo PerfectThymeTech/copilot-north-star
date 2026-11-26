@@ -125,7 +125,8 @@ Per-user activity is personal data; limit usage report access to roles that need
 
 ## Deferred detail
 
-- Deferred: automation of the monthly inactivity check and licensing group changes (deepen in 11-continuous-evaluation)
+- Covered in [Automation catalog](../11-continuous-evaluation/automation-catalog.md).
+- Deferred: License review tool configuration and waiting list records (deepen in an organization-specific annex, outside the North Star)
 - User and manager notification templates for review and reclamation: [Communication templates](../07-adoption-change/communication-templates.md)
 
 ## Related sections

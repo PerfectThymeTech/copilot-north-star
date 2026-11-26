@@ -159,7 +159,8 @@ flowchart LR
 ## Deferred detail
 
 - Evidence pack templates and the KPI extract layout: [Evidence packs](../10-roadmap-maturity/evidence-packs.md).
-- Deferred: Automated production of the KPI extract for evidence packs (deepen in 11-continuous-evaluation)
+- Covered in [Automation catalog](../11-continuous-evaluation/automation-catalog.md).
+- Deferred: Organization-specific review calendars and minutes templates (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections
 

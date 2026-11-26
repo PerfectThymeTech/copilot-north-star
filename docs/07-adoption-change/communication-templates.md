@@ -120,7 +120,7 @@ Call to action: Manager: send a justification to <cost owner contact> by <date>
 Owner: cost owner (sender); platform owner (runs the change)
 ```
 
-The **adopted-feature announcement** follows the [section 11 evaluation](../11-continuous-evaluation/index.md); the [Frontier subset](./champions-and-community.md) prepares scenarios.
+The **adopted-feature announcement** follows the [section 11 evaluation](../11-continuous-evaluation/adoption-decisions.md); the [Frontier subset](./champions-and-community.md) prepares scenarios.
 
 ```text
 Subject: New in Copilot: <feature> (<status>)
@@ -199,7 +199,8 @@ Verified 2026-11-19.
 ## Deferred detail
 
 - Industry-specific template variants and worked examples: [Worked examples](../08-integration-workflows/worked-examples.md) (example level; full catalogs stay organization-specific)
-- Deferred: Automation of notice sending from the license review (deepen in 11-continuous-evaluation)
+- Covered in [Automation catalog](../11-continuous-evaluation/automation-catalog.md).
+- Deferred: Localized notice texts and sending tool configuration (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections
 
@@ -209,7 +210,7 @@ Verified 2026-11-19.
 - [Champions and community](./champions-and-community.md)
 - [Measuring adoption](./measuring-adoption.md)
 - [License lifecycle](../03-licensing-and-cost/license-lifecycle.md)
-- [Continuous evaluation](../11-continuous-evaluation/index.md)
+- [Continuous evaluation and improvement](../11-continuous-evaluation/index.md)
 
 ## References
 

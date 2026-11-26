@@ -22,7 +22,7 @@ For platform owners, program leads, cost owners, finance partners, and security 
 
 ### Data foundation: stages
 
-North Star default, adjustable (decided 2026-11-23):
+North Star default, adjustable:
 
 | Stage | How sources combine | Evidence of record | Owner |
 |---|---|---|---|
@@ -57,7 +57,7 @@ North Star default, adjustable: the platform owner operates the store and grants
 
 ### Data foundation: restricted load step
 
-North Star default, adjustable (decided 2026-11-23; threshold and deletion: analysis decision 2026-11-23). The platform owner runs one restricted load step for every row-level extract: Purview audit, Viva Insights queries including the custom consumption query, the monthly Cowork CSV, and the Consumption Dashboard export as a manual fallback where the query isn't available. All arrive through the drop zone.
+North Star default, adjustable. The platform owner runs one restricted load step for every row-level extract: Purview audit, Viva Insights queries including the custom consumption query, the monthly Cowork CSV, and the Consumption Dashboard export as a manual fallback where the query isn't available. All arrive through the drop zone.
 
 1. Pull or upload the extract into the restricted landing area through the drop zone.
 2. Aggregate to groups at or above the section 07 minimum ([Measuring adoption](../07-adoption-change/measuring-adoption.md)): the source's own threshold or 10 people, whichever is higher (Viva Insights default 10, at least 5 [S-154]).
@@ -70,7 +70,7 @@ The Copilot usage report user table and the Copilot Dashboard export are never l
 
 ### Data foundation: drop zone
 
-North Star default, adjustable (analysis decision 2026-11-23): manual and delegated extracts enter the restricted landing area only through a write-only drop zone, where named role holders add files but can't read or list them.
+North Star default, adjustable: manual and delegated extracts enter the restricted landing area only through a write-only drop zone, where named role holders add files but can't read or list them.
 
 - Viva Insights queries: the Fabric dataflow (signed in with the analyst's organizational account) writes to the drop zone where the landing area is a supported Dataflow Gen2 destination, for example a Fabric lakehouse; otherwise a Fabric copy job moves the data there [S-427].
 - Custom consumption query: Microsoft names Azure Data Lake as an output but documents only a connection link, no setup (verified 2026-11-23) [S-428], [S-467]; test it at build time, with the dataflow and copy job as the alternative.
@@ -79,7 +79,7 @@ North Star default, adjustable (analysis decision 2026-11-23): manual and delega
 
 ### Data foundation: reports without an API
 
-North Star default, adjustable (analysis decision 2026-11-23). Microsoft offers no API, including beta, for the Copilot Chat, Cowork, and Agents usage reports (verified 2026-11-23) [S-405], [S-466]:
+North Star default, adjustable. Microsoft offers no API, including beta, for the Copilot Chat, Cowork, and Agents usage reports (verified 2026-11-23) [S-405], [S-466]:
 
 - Cowork users, credits, sessions, and retained users by group: the custom consumption query [S-428]. Users and retention are derived from billable sessions and labeled "users with at least one billable Cowork session" and retention over 7-day periods. The program lead reconciles the tenant total monthly with the Consumption Dashboard or Cowork report; a gap above the 10% [tolerance band](./targets-and-thresholds.md) is noted in the scorecard, and the dashboard value counts for the KPI.
 - Agent use and Copilot Chat use: the monthly audit aggregate.
@@ -90,7 +90,7 @@ Section 11 tracks new APIs.
 
 ### Data foundation: identities and automation
 
-North Star default, adjustable (analysis decision 2026-11-23):
+North Star default, adjustable:
 
 - Automation classification: every measurement pull and the restricted load step are High tier ([Risk tiers](../04-governance-operating-model/risk-tiers.md)), because of app-only access to audit and per-user data, with a Medium service level ([Integration operations](../08-integration-workflows/integration-operations.md)): recovery within 1 business day; a missed run is repeated and shows as "no data".
 - Pull identities: one managed identity per automated pull (cost, usage reports, audit) [S-357] with least-privilege application permissions and recorded admin consent, run as a section 08 automation workflow with an integration record ([automation identity pattern](../08-integration-workflows/itsm-integration.md)). A separate load-step identity is the only identity with access to the restricted landing area. Named members of the platform owner's team hold the Insights Analyst and Audit Reader roles.
@@ -99,7 +99,7 @@ North Star default, adjustable (analysis decision 2026-11-23):
 
 ### Data foundation: Purview audit role
 
-North Star default, adjustable (decided 2026-11-23; monthly query: analysis decision 2026-11-23): Purview supplies control KPIs as group-level counts from its reports and supports section 05 [investigations](../05-security-compliance-responsible-ai/incident-response.md). The restricted load step also aggregates a monthly agent and plugin usage breakdown from `CopilotInteraction` records (`AgentId`, `AgentName`, `AISystemPlugin`, `AppHost`) [S-103]. Audit is never the source of record for adoption or value. Verified 2026-11-23:
+North Star default, adjustable: Purview supplies control KPIs as group-level counts from its reports and supports section 05 [investigations](../05-security-compliance-responsible-ai/incident-response.md). The restricted load step also aggregates a monthly agent and plugin usage breakdown from `CopilotInteraction` records (`AgentId`, `AgentName`, `AISystemPlugin`, `AppHost`) [S-103]. Audit is never the source of record for adoption or value. Verified 2026-11-23:
 
 - Audit (Standard) keeps 180 days; custom policies extend retention with E5 or the 10-year add-on [S-454].
 - Portal export (up to 50,000 rows in Standard, 1,000,000 in Premium [S-455]) is the manual fallback only.
@@ -108,7 +108,7 @@ North Star default, adjustable (decided 2026-11-23; monthly query: analysis deci
 
 ### Data foundation: snapshot cadence
 
-North Star default, adjustable (decided 2026-11-23): "Monthly if history is under 13 months; weekly if 30 days or less; from Production". Where time permits, start Agent 365 activity and data security posture snapshots at the controlled pilot.
+North Star default, adjustable: "Monthly if history is under 13 months; weekly if 30 days or less; from Production". Where time permits, start Agent 365 activity and data security posture snapshots at the controlled pilot.
 
 | Short-history source | History | Snapshot |
 |---|---|---|
@@ -119,7 +119,7 @@ North Star default, adjustable (decided 2026-11-23): "Monthly if history is unde
 
 ### Data foundation: data protection
 
-North Star default, adjustable (analysis decision 2026-11-23):
+North Star default, adjustable:
 
 | Location | Label (section 05) | Access | Logging and review |
 |---|---|---|---|
@@ -190,7 +190,7 @@ flowchart LR
 
 **Description**: In Foundation and Controlled pilot, in-product reports are combined manually in the scorecard, and its readings are the evidence of record. In Production, row-level extracts pass through the restricted load step, which aggregates them and deletes the raw data, while group-level sources load directly; both feed a group-level store with snapshots, and the scorecard history is loaded into it. In Scale and Agentic enterprise, the reporting views run on the store.
 
-**Sources**: North Star design (decided 2026-11-23); short source history [S-442], [S-454]
+**Sources**: North Star design; short source history [S-442], [S-454]
 
 ### D-09-14 – Production data flow with the restricted load step
 
@@ -233,7 +233,7 @@ All verified 2026-11-23.
 
 ## Deferred detail
 
-- Deferred: Automation of source snapshots and the restricted load step (deepen in 11-continuous-evaluation)
+- Covered in [Automation catalog](../11-continuous-evaluation/automation-catalog.md).
 - Deferred: Store implementation on the organization's chosen technology (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections

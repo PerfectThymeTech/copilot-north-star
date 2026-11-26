@@ -52,7 +52,7 @@ Roles use the canonical names in the [glossary](../12-appendix/glossary.md).
 | operations and support | [Measurement](../09-measurement-kpis/index.md), [Adoption](../07-adoption-change/index.md) |
 | adoption champion | [Adoption](../07-adoption-change/index.md) |
 | AI council | [Governance](../04-governance-operating-model/index.md), [Roadmap](../10-roadmap-maturity/index.md) |
-| program lead | [Roadmap](../10-roadmap-maturity/index.md), [Continuous evaluation](../11-continuous-evaluation/index.md) |
+| program lead | [Roadmap](../10-roadmap-maturity/index.md), [Continuous evaluation and improvement](../11-continuous-evaluation/index.md) |
 
 ### Cloud assumption
 
@@ -67,7 +67,7 @@ The documentation assumes the Microsoft commercial cloud. Copilot is available i
 | Security and governance | [04 Governance](../04-governance-operating-model/index.md) and [05 Security and compliance](../05-security-compliance-responsible-ai/index.md) |
 | Measurement and KPIs | [09 Measurement](../09-measurement-kpis/index.md) |
 | Roadmap | [10 Roadmap and maturity](../10-roadmap-maturity/index.md) |
-| Continuous evaluation of new features | [11 Continuous evaluation](../11-continuous-evaluation/index.md) |
+| Continuous evaluation of new features | [11 Continuous evaluation and improvement](../11-continuous-evaluation/index.md) |
 
 ## Recommendations
 

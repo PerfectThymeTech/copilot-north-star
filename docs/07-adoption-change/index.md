@@ -145,7 +145,7 @@ Verified 2026-11-19; commercial cloud is assumed.
 - [Integration and workflows](../08-integration-workflows/index.md)
 - [Measurement and KPIs](../09-measurement-kpis/index.md)
 - [Roadmap and maturity](../10-roadmap-maturity/index.md)
-- [Continuous evaluation](../11-continuous-evaluation/index.md)
+- [Continuous evaluation and improvement](../11-continuous-evaluation/index.md)
 
 ## References
 

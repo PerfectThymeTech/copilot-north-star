@@ -70,7 +70,7 @@ Custom messages and usage targeting need an E3 or E5 tenant license (Microsoft 3
 ### Reinforcement and continuous learning
 
 - After wave support, refresh tips ([Communication templates](./communication-templates.md)), add persona scenarios ([Personas and scenarios](./personas-and-scenarios.md)), and recognize teams and champions.
-- New features reach the [Frontier subset](./champions-and-community.md) first (Frontier is preview; enrollment needs no Copilot license; verified 2026-11-19) [S-223]. It tests them against the [Continuous evaluation](../11-continuous-evaluation/index.md) record and prepares scenarios; everyone else stays on Standard release.
+- Frontier and preview features reach the [Frontier subset](./champions-and-community.md) first (Frontier is preview; enrollment needs no Copilot license; verified 2026-11-19) [S-223]. It pilots them under [Pilots and release timing](../11-continuous-evaluation/pilots-and-release-timing.md), records the results in the [evaluation record](../11-continuous-evaluation/evaluation-criteria.md), and prepares scenarios; everyone else stays on Standard release.
 
 ### Agent and responsible-use signals
 
@@ -93,7 +93,7 @@ Gate criteria stay in [Stage criteria](../10-roadmap-maturity/stage-criteria.md)
 
 1. Report at group level; keep name concealment on until a privacy assessment approves identifiable reports.
 2. Send the re-enablement offer at every 30-day review, with open sessions for users the message misses.
-3. Announce new features only after the Frontier subset and section 11 have tested them.
+3. Announce new features as set in [Adoption decisions](../11-continuous-evaluation/adoption-decisions.md): once the change is decided, after its pilot where one runs, and before it reaches users where it was announced ahead.
 4. Keep a monthly re-enablement record and wave-close summaries as stage evidence.
 
 ## Diagrams
@@ -158,7 +158,8 @@ Verified 2026-11-19.
 ## Deferred detail
 
 - Value reporting and baselines for adoption outcomes: [Value measurement](../09-measurement-kpis/value-measurement.md).
-- Deferred: Automation of the monthly re-enablement record (deepen in 11-continuous-evaluation)
+- Covered in [Automation catalog](../11-continuous-evaluation/automation-catalog.md).
+- Deferred: Re-enablement record store configuration (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections
 

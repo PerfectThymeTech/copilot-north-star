@@ -71,8 +71,8 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-09-02 | Measurement landscape | product-specific | 09 | docs/09-measurement-kpis/diagrams/measurement-landscape.drawio.svg |
 | D-10-01 | Maturity path at a glance | generic | 10 | inline |
 | D-10-02 | Roadmap landscape: Microsoft control planes and evidence sources | product-specific | 10 | docs/10-roadmap-maturity/diagrams/roadmap-landscape.drawio.svg |
-| D-11-01 | Feature evaluation flow | generic | 11 | inline |
-| D-11-02 | Feature intake from Microsoft release information | product-specific | 11 | docs/11-continuous-evaluation/diagrams/feature-intake.drawio.svg |
+| D-11-01 | Continuous evaluation at a glance | generic | 11 | inline |
+| D-11-02 | Evaluation landscape in Microsoft products | product-specific | 11 | docs/11-continuous-evaluation/diagrams/evaluation-landscape.drawio.svg |
 | D-00-01 | North Star at a glance | generic | 00 (docs/README.md) | inline |
 | D-06-03 | Extension type decision path | generic | 06 | inline |
 | D-06-04 | Extension types, hosts, and owners | product-specific | 06 | docs/06-extensibility/diagrams/extension-types.drawio.svg |
@@ -163,3 +163,21 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-10-16 | Integration rollout with the financial services example | product-specific | 10 | docs/10-roadmap-maturity/diagrams/federation.drawio.svg |
 | D-10-17 | Re-check and revert flow | generic | 10 | inline |
 | D-10-18 | Revert controls in Microsoft products | product-specific | 10 | docs/10-roadmap-maturity/diagrams/sustain-and-revert.drawio.svg |
+| D-11-03 | Intake and triage flow | generic | 11 | inline |
+| D-11-04 | Microsoft release information intake | product-specific | 11 | docs/11-continuous-evaluation/diagrams/change-intake.drawio.svg |
+| D-11-05 | Scoring rule | generic | 11 | inline |
+| D-11-06 | Evaluation evidence from Microsoft controls | product-specific | 11 | docs/11-continuous-evaluation/diagrams/evaluation-criteria.drawio.svg |
+| D-11-07 | Pilot or early observation | generic | 11 | inline |
+| D-11-08 | Scoping controls in the Microsoft 365 admin center and Microsoft Entra | product-specific | 11 | docs/11-continuous-evaluation/diagrams/pilots-and-release-timing.drawio.svg |
+| D-11-09 | Decision and follow-through | generic | 11 | inline |
+| D-11-10 | Decision follow-through in Microsoft controls | product-specific | 11 | docs/11-continuous-evaluation/diagrams/adoption-decisions.drawio.svg |
+| D-11-11 | Test run lifecycle | generic | 11 | inline |
+| D-11-12 | Test tooling across Microsoft 365 and Azure | product-specific | 11 | docs/11-continuous-evaluation/diagrams/quality-evaluation.drawio.svg |
+| D-11-13 | Model and provider change flow | generic | 11 | inline |
+| D-11-14 | Model controls in Microsoft 365 and Microsoft Foundry | product-specific | 11 | docs/11-continuous-evaluation/diagrams/model-evaluation.drawio.svg |
+| D-11-15 | Automation task lifecycle | generic | 11 | inline |
+| D-11-16 | Microsoft APIs behind the automation catalog | product-specific | 11 | docs/11-continuous-evaluation/diagrams/automation-catalog.drawio.svg |
+| D-11-17 | Detection rule category cycle | generic | 11 | inline |
+| D-11-18 | Detection signals from Microsoft security products | product-specific | 11 | docs/11-continuous-evaluation/diagrams/detection-rules.drawio.svg |
+| D-11-19 | Process and currency loops | generic | 11 | inline |
+| D-11-20 | Process measures and North Star currency | product-specific | 11 | docs/11-continuous-evaluation/diagrams/process-and-currency.drawio.svg |

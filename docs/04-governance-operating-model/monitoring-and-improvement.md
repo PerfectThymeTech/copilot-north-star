@@ -32,7 +32,7 @@ Cadences are North Star defaults, adjustable.
 | Operations review | Weekly in pilots and wave support periods, monthly otherwise | Operations and support | Incidents, blocked agents, audit events | Microsoft Purview Audit [S-103] |
 | Exception review | At each review date and expiry | Security and compliance reviewer | Register status: active, lapsed, closed | Exception register |
 | Incident and audit findings | Quarterly, ad hoc for High | AI council | Findings and proposed policy changes | Purview Audit [S-103]; DSPM [S-106] |
-| Feature revalidation | Before each design authority (every 2 weeks) | Platform owner | Relevant changes, checklist results | Message center [S-222] |
+| Feature revalidation | Before each design authority (every 2 weeks); full checklist quarterly | Platform owner; program lead for the quarterly run | Relevant changes from the weekly section 11 review; "Before each review" checklist items; quarterly checklist results | Message center [S-222]; [Process and currency](../11-continuous-evaluation/process-and-currency.md) |
 
 ### Producing governance KPI measures
 
@@ -80,7 +80,7 @@ Message center tracks upcoming changes, feature updates, and required actions [S
 3. Capture intake, decision, and expiry dates for every approval and exception.
 4. Assemble the governance evidence pack before each stage gate.
 5. Route every incident or audit finding to the owner of the affected policy layer.
-6. Screen Message center before each design authority.
+6. Screen Message center weekly through section 11 [change intake](../11-continuous-evaluation/change-intake.md) and bring the relevant changes to each design authority.
 
 ## Diagrams
 

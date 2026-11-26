@@ -36,7 +36,7 @@ License per [S-081] ([Licensing and cost](../03-licensing-and-cost/purchasing-an
 | Agents > Tools > Requests | Org-wide publication waits for approval; MCP Requests tab is preview [S-126], [S-084] | Included |
 | Agents > Tools > plugin > Users | All users, No users, Specific users and groups [S-259] | Included |
 | Block, unblock (Tools, Agent registry) | Everyone, including share recipients; new conversations; per package [S-126], [S-086] | Included |
-| Tenant-wide tool and MCP server control | Tool-level control rolling out [S-084] | Agent 365 or E7 |
+| Tenant-wide tool control (plugins, skills, connectors, Microsoft MCP servers) | Tool-level control rolling out [S-084] | Included (verified 2026-11-25) [S-081] |
 | Policy templates, agent DLP, Defender tool-invocation blocking | See [section 05](../05-security-compliance-responsible-ai/agent-and-extension-security.md) | Agent 365 or E7; DLP, Defender not in GCC |
 
 Status verified 2026-11-19. A single skill in a package can't be blocked, so package a skill that may need separate control on its own [S-259]. Agent Builder sharing [S-265]: [Maker enablement](./maker-enablement.md).

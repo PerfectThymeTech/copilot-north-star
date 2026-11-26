@@ -135,7 +135,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-Approval records feed [Approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md); lifecycle gates stay in [Agent and extension lifecycle](../04-governance-operating-model/agent-and-extension-lifecycle.md). Pipeline credentials follow [Identity and access](../05-security-compliance-responsible-ai/identity-and-access.md); emergency removal follows [Incident response](../05-security-compliance-responsible-ai/incident-response.md). Failed rollouts feed [Measurement](../09-measurement-kpis/index.md). Registry inventory and basic actions (publish, block) are included with Microsoft 365 plans; tenant-wide tool and MCP server control needs Agent 365 or Microsoft 365 E7 [S-081] ([Licensing and cost](../03-licensing-and-cost/index.md)).
+Approval records feed [Approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md); lifecycle gates stay in [Agent and extension lifecycle](../04-governance-operating-model/agent-and-extension-lifecycle.md). Pipeline credentials follow [Identity and access](../05-security-compliance-responsible-ai/identity-and-access.md); emergency removal follows [Incident response](../05-security-compliance-responsible-ai/incident-response.md). Failed rollouts feed [Measurement](../09-measurement-kpis/index.md). Registry inventory, basic actions (publish, block), and tenant-wide control of which tools (plugins, skills, connectors, and Microsoft MCP servers) Copilot and Microsoft platform agents can access are included with Microsoft 365 plans; policy templates and conditions-based rules need Agent 365 or Microsoft 365 E7 [S-081] ([Licensing and cost](../03-licensing-and-cost/index.md)).
 
 ## Known limitations and status
 
@@ -146,7 +146,7 @@ Approval records feed [Approvals and exceptions](../04-governance-operating-mode
 ## Deferred detail
 
 - Deferred: Certification evidence templates per tier (deepen in 04-governance-operating-model)
-- Deferred: Plugin and agent test packs and evaluation metrics (deepen in 11-continuous-evaluation)
+- Covered in [Quality evaluation](../11-continuous-evaluation/quality-evaluation.md).
 - Worked examples per persona and industry: [Worked examples](../08-integration-workflows/worked-examples.md)
 
 ## Related sections

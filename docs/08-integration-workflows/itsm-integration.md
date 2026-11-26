@@ -26,7 +26,7 @@ For operations and support (the service desk), the platform owner, the program l
 |---|---|---|---|---|---|
 | User issue | Support | Support tier | Operations and support | [07](../07-adoption-change/support-and-feedback.md) | Manual |
 | Approval or exception | Governance | Risk tier | Tier approver | [04](../04-governance-operating-model/approvals-and-exceptions.md) | Routed; people decide |
-| Message center post | Change | Service, action date | Platform owner | [11](../11-continuous-evaluation/index.md) | Automated intake |
+| Message center post | Change | Service, action date | Platform owner | [11](../11-continuous-evaluation/change-intake.md) | Automated intake |
 | Cowork access | Access | Manager; module check | Operations and support | [03](../03-licensing-and-cost/spending-policy-patterns.md) | After approval |
 | Premium license | License | Manager; cost owner | Cost owner | [03](../03-licensing-and-cost/license-lifecycle.md) | After approval |
 | Credit request | Cost | Admin center redirect | Cost owner | [03](../03-licensing-and-cost/spending-policy-patterns.md) | Approval; manual assignment |
@@ -44,7 +44,7 @@ Microsoft Graph `serviceAnnouncement/messages` (v1.0) returns all posts with `Se
 
 **North Star default, adjustable**: a self-service request in the ITSM tool; the manager approves; the flow checks Cowork module completion ([section 07](../07-adoption-change/training-curriculum.md)) and adds the user to the spending policy group automatically through Microsoft Graph group membership [S-379]; for Microsoft 365 Copilot (Premium) license requests, the cost owner approves per the section 03 [entitlement rules](../03-licensing-and-cost/entitlements-and-license-planning.md) and the flow adds the user to the group-based licensing group ([license lifecycle](../03-licensing-and-cost/license-lifecycle.md)), with Premium onboarding (section 07) tracked, not gated; credit requests are redirected from the admin center to the ITSM tool through a custom request policy for the cost owner's approval [S-065], and the admin then assigns the credits in the admin center (the result isn't returned automatically); every decision is recorded.
 
-Cowork access comes only from a spending policy that selects Cowork, scoped by security groups [S-006], [S-045], [S-063]. Redirected credit requests show as "Handled externally" [S-065]. The Copilot Cost Management API is beta and delegated only [S-380]. An admin notification for new credit requests: not documented by Microsoft (verified 2026-11-20).
+Cowork access comes only from a spending policy that selects Cowork, scoped by security groups [S-006], [S-045], [S-063]. Redirected credit requests show as "Handled externally" [S-065]. The Copilot Cost Management API is beta; whether it supports delegated or application permissions is not yet confirmed (verified 2026-11-24) [S-380]. An admin notification for new credit requests: not documented by Microsoft (verified 2026-11-20).
 
 ### ITSM containment playbook
 
@@ -156,7 +156,7 @@ flowchart LR
 
 ## Deferred detail
 
-- Deferred: Message center evaluation criteria and targets (deepen in 11-continuous-evaluation)
+- Covered in [Evaluation criteria](../11-continuous-evaluation/evaluation-criteria.md) and [Process and currency](../11-continuous-evaluation/process-and-currency.md).
 - Deferred: Vendor-specific ITSM configurations (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections

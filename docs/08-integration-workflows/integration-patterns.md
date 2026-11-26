@@ -76,7 +76,7 @@ Typical results of the method, as starting points; confirm each tier with the se
 
 Reverse direction (North Star default, adjustable): organization-built apps and custom-engine agents use Microsoft 365 data through the Work IQ API or the Copilot Retrieval API with the user's delegated identity; non-Microsoft AI tools only after a vendor review and never below Medium tier; each consumer has an integration record, and admin consent to the Work IQ API or Retrieval API permissions [S-337] is granted only after the record exists; section 04 tiers apply; billing links [section 03](../03-licensing-and-cost/credit-budgeting-and-forecasting.md); preview items labeled.
 
-Multi-agent hand-offs (North Star default, adjustable): allowed in production where Microsoft documents them (connected agents in declarative agents [S-346]; Work IQ agent-to-agent endpoint [S-335], [S-338]), under the normal section 04 risk-tier rules; hand-offs that are undocumented or labeled preview (for example in Cowork) are evaluated by [section 11](../11-continuous-evaluation/index.md) before production use.
+Multi-agent hand-offs (North Star default, adjustable): allowed in production where Microsoft documents them (connected agents in declarative agents [S-346]; Work IQ agent-to-agent endpoint [S-335], [S-338]), under the normal section 04 risk-tier rules; hand-offs that are undocumented or labeled preview (for example in Cowork) are evaluated by [section 11](../11-continuous-evaluation/evaluation-criteria.md) before production use.
 
 Implications: Copilot Chat brokers connected agents with the user's sign-in, asks the user to confirm their API plugin calls, and needs them in the Microsoft Agent 365 registry [S-346]; Work IQ A2A uses Entra delegated authentication [S-335]; a hand-off audit record is not documented by Microsoft (verified 2026-11-20).
 
@@ -169,7 +169,8 @@ flowchart TD
 
 ## Deferred detail
 
-- Deferred: Evaluation of preview patterns and new Copilot APIs (deepen in 11-continuous-evaluation)
+- Covered in [Evaluation criteria](../11-continuous-evaluation/evaluation-criteria.md).
+- Deferred: Organization-specific pattern decisions per integration (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections
 

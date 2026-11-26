@@ -167,7 +167,7 @@ flowchart LR
 - [S-006] Manage Copilot Cowork for your organization: https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance
 - [S-105] Data Residency for Microsoft 365 Copilot and Copilot Chat: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-service-copilot
 - [S-232] Data, privacy, and security for Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy
-- [S-238] Claude models from Anthropic and the EU Data Boundary: https://learn.microsoft.com/en-us/copilot/implement/copilot-anthropic-apps
+- [S-238] Enable Claude models only for Copilot experiences in Microsoft 365 apps: https://learn.microsoft.com/en-us/copilot/implement/copilot-anthropic-apps
 - [S-275] Microsoft 365 Copilot connectors FAQ: https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/frequently-asked-questions
 - [S-314] Data Residency for Microsoft 365 Copilot Offerings: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-service-copilot-offerings
 - [S-315] Advanced Data Residency commitments: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-adr-commitments

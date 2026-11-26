@@ -149,7 +149,7 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
-The authoring rules are build evidence for the [risk tier](../04-governance-operating-model/risk-tiers.md) review; security checks are in [Agent and extension security](../05-security-compliance-responsible-ai/agent-and-extension-security.md) and threats in [Extension threat model](./extension-threat-model.md). Dependency changes trigger recertification per [Agent and extension lifecycle](../04-governance-operating-model/agent-and-extension-lifecycle.md). Template reuse feeds [Measurement](../09-measurement-kpis/index.md).
+The authoring rules are build evidence for the [risk tier](../04-governance-operating-model/risk-tiers.md) review; security checks are in [Agent and extension security](../05-security-compliance-responsible-ai/agent-and-extension-security.md) and threats in [Extension threat model](./extension-threat-model.md). Dependency changes the owner makes, and tool changes by anyone, trigger recertification per [Agent and extension lifecycle](../04-governance-operating-model/agent-and-extension-lifecycle.md); Microsoft-side and vendor-side dependency changes are re-tested through [Quality evaluation](../11-continuous-evaluation/quality-evaluation.md). Template reuse feeds [Measurement](../09-measurement-kpis/index.md).
 
 ## Known limitations and status
 
@@ -162,7 +162,7 @@ The authoring rules are build evidence for the [risk tier](../04-governance-oper
 ## Deferred detail
 
 - Deferred: Certification evidence templates per tier (deepen in 04-governance-operating-model)
-- Deferred: Plugin and agent test packs and evaluation metrics (deepen in 11-continuous-evaluation)
+- Covered in [Quality evaluation](../11-continuous-evaluation/quality-evaluation.md).
 
 ## Related sections
 

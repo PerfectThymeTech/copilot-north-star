@@ -77,10 +77,10 @@ North Star default, adjustable.
 
 ### Roadmap planning: planning ahead for Microsoft changes
 
-- Message center gives at least 30 days' notice of changes that need admin action and tags major updates and deferred features [S-222].
+- Message center gives at least 30 days' notice of changes that need admin action and tags major updates and deferred features [S-222]; other changes are now often posted on launch day [S-497], so section 11 [change intake](../11-continuous-evaluation/change-intake.md) also watches the Microsoft Copilot Roadmap.
 - The Microsoft Copilot Roadmap lists features as in development, rolling out, or launched; its dates are estimates subject to change, and the rollout start reflects Standard release [S-487].
 - The Microsoft 365 Copilot release notes describe a gradual rollout to a subset of users within a tenant before the whole organization [S-220].
-- [Continuous evaluation](../11-continuous-evaluation/index.md) (section 11, placeholder) evaluates each change and flags major ones, which also lead to a targeted re-check ([Sustain and revert](./sustain-and-revert.md)); the program lead adds the planned items to the horizons, and the release audiences in [Capabilities and controls](./capabilities-and-controls.md) time the rollout.
+- Section 11 [triages each change](../11-continuous-evaluation/change-intake.md) and flags major ones, which also lead to a targeted re-check ([Sustain and revert](./sustain-and-revert.md)); the program lead adds the planned items to the horizons, and the release audiences in [Capabilities and controls](./capabilities-and-controls.md) time the rollout.
 
 ### Roadmap planning: Microsoft adoption phases
 
@@ -189,7 +189,7 @@ flowchart LR
 - [Sustain and revert](./sustain-and-revert.md)
 - [Adoption strategy](../07-adoption-change/adoption-strategy.md)
 - [Reviews and actions](../09-measurement-kpis/reviews-and-actions.md)
-- [Continuous evaluation](../11-continuous-evaluation/index.md)
+- [Continuous evaluation and improvement](../11-continuous-evaluation/index.md)
 
 ## References
 
@@ -203,3 +203,4 @@ flowchart LR
 - [S-224] Configure new Standard and Deferred release options for Microsoft 365: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/configure-release-options
 - [S-487] Microsoft Copilot Roadmap: https://www.microsoft.com/en-us/microsoft-365/roadmap
 - [S-494] Microsoft Copilot for IT admins – Microsoft Adoption: https://adoption.microsoft.com/en-us/copilot/it-admins/
+- [S-497] What's new in Message center: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center-updates

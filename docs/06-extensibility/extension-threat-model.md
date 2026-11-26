@@ -40,7 +40,7 @@ Mitigations are cumulative from Low to High; tiers per [risk tiers](../04-govern
 | 5. Skill instruction tampering | Skills, plugins | Owner reviews changes | Source control and pipeline ([Release pipeline](./release-pipeline.md)) | Second reviewer per change | `CreatePlugin` audit [S-103]; registry review |
 | 6. Supply-chain risk in dependencies | Plugins, MCP servers, custom-engine agents | Dependencies declared | Pinned versions checked in pipeline | Owner attests each dependency | Pipeline evidence |
 | 7. Unannotated destructive MCP tools | MCP tools | Annotate all tools | Reviewer checks annotations | Confirmation tested per host [S-125], [S-257] | Audit of tool calls |
-| 8. Vendor service changes without notice | Vendor-hosted servers, APIs | Not allowed | Contractual change notice | Tool list compared at each release | Recertification trigger ([lifecycle](../04-governance-operating-model/agent-and-extension-lifecycle.md)) |
+| 8. Vendor service changes without notice | Vendor-hosted servers, APIs | Not allowed | Contractual change notice | Tool list compared at each release | Weekly registry check; a changed tool list triggers recertification; other changes get a trigger run in [Quality evaluation](../11-continuous-evaluation/quality-evaluation.md), recertification if it fails |
 
 Licensing: blocking plugins and MCP servers and tenant-wide tool control are included with Microsoft 365 plans; agent DLP and Defender tool-invocation blocking need Agent 365 or Microsoft 365 E7, and Defender tool-invocation blocking is not available in GCC [S-081] ([Licensing and cost](../03-licensing-and-cost/index.md)).
 
@@ -76,7 +76,7 @@ Applies to vendor-hosted MCP servers, external APIs, and partner extensions, whi
 | Publisher verification | Is the publisher verified? | Partner Center verified publisher; Publisher Attestation or Microsoft 365 Certification [S-252] | No verified identity |
 | Security posture | How is the service secured and tested? | Certification or test report; TLS 1.2 or later [S-137] | No security contact |
 | Support | Who supports it, how fast? | Support contact and service levels | No named contact |
-| Change notification | How are tool and version changes announced? | Versioning policy, notice period | No advance notice |
+| Change notification | How are material changes (data handling, permissions, model or subprocessor, actions, tools, versions) announced, and how far ahead? | Versioning policy; notice clause: material changes announced at least 30 days ahead ([Change intake](../11-continuous-evaluation/change-intake.md)) | No commitment to announce material changes at least 30 days ahead, unless an active [section 04 exception](../04-governance-operating-model/approvals-and-exceptions.md) covers the gap |
 | Exit and data deletion | How is data returned and deleted at exit? | Deletion commitment and timeline | No deletion commitment |
 
 The "certified external publishers" category in admin access settings is not defined on Learn (verified 2026-11-19) [S-084].
@@ -149,7 +149,7 @@ Threat model results and the vendor review are approval evidence ([Approvals and
 
 ## Deferred detail
 
-- Deferred: Plugin and agent test packs and evaluation metrics, including red-team prompt sets (deepen in 11-continuous-evaluation)
+- Covered in [Quality evaluation](../11-continuous-evaluation/quality-evaluation.md).
 - Deferred: Certification evidence templates per tier (deepen in 04-governance-operating-model)
 
 ## Related sections

@@ -164,7 +164,7 @@ flowchart LR
 - [Adoption and change management](../07-adoption-change/index.md)
 - [Integration and workflows](../08-integration-workflows/index.md)
 - [Roadmap and maturity](../10-roadmap-maturity/index.md)
-- [Continuous evaluation](../11-continuous-evaluation/index.md)
+- [Continuous evaluation and improvement](../11-continuous-evaluation/index.md)
 
 ## References
 

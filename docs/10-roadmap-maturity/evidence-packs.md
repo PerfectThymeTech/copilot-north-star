@@ -223,7 +223,8 @@ flowchart LR
 
 ## Deferred detail
 
-- Deferred: Automated assembly of evidence packs from the measurement data store (deepen in 11-continuous-evaluation)
+- Covered in [Automation catalog](../11-continuous-evaluation/automation-catalog.md).
+- Deferred: Evidence pack store configuration (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections
 

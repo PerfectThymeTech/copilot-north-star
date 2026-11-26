@@ -98,11 +98,11 @@ North Star default, adjustable:
 |---|---|---|---|
 | Frontier | Named pilot groups and the Frontier subset; never regulated data or production processes | Controlled pilot | [Champions and community](../07-adoption-change/champions-and-community.md) |
 | Standard release | Everyone else (default) | Foundation | Microsoft default [S-224] |
-| Deferred release | Groups that need time to prepare, for the services it covers | Any stage | [Continuous evaluation](../11-continuous-evaluation/index.md) |
+| Deferred release | Groups that need time to prepare, for the services it covers | Any stage | [Pilots and release timing](../11-continuous-evaluation/pilots-and-release-timing.md) |
 
 - **Frontier**: preview; scoped to all users or specific users and groups; Frontier agents published since 2026-03-29 reach only enrolled users; doesn't override agent settings; no SLA or HIPAA BAA coverage (verified 2026-11-24) [S-223].
 - **Deferred release**: about 30 days' delay for deferred-eligible major updates of Outlook, OneDrive, SharePoint, Office for the web, Teams, and the admin center; up to 10,000 exceptions; coverage of Copilot Chat, agents, and Cowork not documented by Microsoft (verified 2026-11-24) [S-224].
-- **Targeted release** retires in January 2027 [S-224]. Preview and Frontier capabilities stay with these audiences until section 11 adopts them.
+- **Targeted release** retires in January 2027 [S-224]. Preview and Frontier capabilities stay with these audiences until general availability, even after section 11 adopts them ([pilot result rule](../11-continuous-evaluation/pilots-and-release-timing.md)).
 
 ## Recommendations
 
@@ -204,7 +204,8 @@ flowchart LR
 
 ## Deferred detail
 
-- Deferred: Evaluation of new Microsoft capabilities and their stage placement (deepen in 11-continuous-evaluation)
+- Covered in [Adoption decisions](../11-continuous-evaluation/adoption-decisions.md).
+- Deferred: Government and sovereign cloud availability of capabilities by stage (deepen in 12-appendix)
 
 ## Related sections
 
@@ -216,7 +217,7 @@ flowchart LR
 - [Sustain and revert](./sustain-and-revert.md)
 - [Control baseline](../05-security-compliance-responsible-ai/control-baseline.md)
 - [Risk tiers](../04-governance-operating-model/risk-tiers.md)
-- [Continuous evaluation](../11-continuous-evaluation/index.md)
+- [Continuous evaluation and improvement](../11-continuous-evaluation/index.md)
 
 ## References
 

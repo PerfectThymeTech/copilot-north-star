@@ -57,7 +57,7 @@ The location "Microsoft Copilot, Copilot Chat, and Copilot Cowork" is in the Cus
 
 Limits: no scan of files uploaded into prompts; changes take up to four hours; simulation mode available [S-101].
 
-Licensing: DLP for Copilot is E5 [S-236]. E3 fallback: encrypt the most sensitive content without EXTRACT, and use restricted content discovery [S-111], [S-092]. Plan choices: [Purchasing and bundles](../03-licensing-and-cost/purchasing-and-bundles.md).
+Licensing: DLP that restricts Copilot from processing files and emails needs E5 or a Purview suite, while DLP for prompts is available to all users of Microsoft 365 Copilot and Copilot Chat (verified 2026-11-25) [S-236]. E3 fallback: encrypt the most sensitive content without EXTRACT, and use restricted content discovery [S-111], [S-092]. Plan choices: [Purchasing and bundles](../03-licensing-and-cost/purchasing-and-bundles.md).
 
 ### Cowork data protection gaps
 

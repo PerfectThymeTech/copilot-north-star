@@ -39,7 +39,7 @@ Vanity rule (North Star default, adjustable): no usage measure is reported witho
 North Star default, adjustable:
 
 - **Default numbers** for control and hygiene measures: SEC, GOV, REL, QUA, cost hygiene (unassigned licenses, license utilization), and process measures in ADO and VAL (training, onboarding, support resolution, recorded baselines).
-- **License utilization**: an act status leads to the section 03 license review and reclamation ([License lifecycle](../03-licensing-and-cost/license-lifecycle.md)); a business owner may set a higher stage-entry target, never a lower one (analysis decision 2026-11-23).
+- **License utilization**: an act status leads to the section 03 license review and reclamation ([License lifecycle](../03-licensing-and-cost/license-lifecycle.md)); a business owner may set a higher stage-entry target, never a lower one.
 - **Baseline-relative targets** for outcome-driven measures (adoption, business value, reuse, unit cost): the business owner sets them at stage entry and records them with the baseline.
 - **Microsoft's peer benchmarks** are context only, never the target.
 - **Record**: measure, stage, target, tolerance band, risk tier (control KPIs only), who set it, and the date; changes follow the [KPI catalog](./kpi-catalog.md) change control.
@@ -83,9 +83,12 @@ North Star default, adjustable. Foundation values are pass-or-fail readiness che
 | GOV-L recertifications on time | Baseline | – | ≥ 95% | ≥ 95% | ≥ 95% | High 100% | 10% (0 for High) |
 | GOV-O overdue exceptions | Baseline | 0 | 0 | 0 | 0 | – | 0 |
 | GOV-O approval decisions within target time | Baseline | ≥ 80% | ≥ 90% | ≥ 90% | ≥ 90% | 5, 10, 20 business days by tier | 10% |
+| GOV-O changes announced ahead decided before reaching users | – | Baseline | ≥ 95% | ≥ 95% | ≥ 95% | – | 10% |
 | QUA-L Medium and High-tier extensions with a current test set | Baseline | 100% | 100% | 100% | 100% | – | 0 |
 | QUA-L test-set pass rate at release | Baseline | ≥ 85% | ≥ 90% | ≥ 90% | ≥ 95% | – | 10% |
 | QUA-L wrong-answer reports triaged within 5 business days | Baseline | ≥ 90% | ≥ 90% | ≥ 90% | ≥ 90% | – | 10% |
+| QUA-L re-tests passed after Microsoft changes: security categories | – | – | 100% | 100% | 100% | – | 0 |
+| QUA-L re-tests passed after Microsoft changes: quality at or above baseline | – | – | ≥ 90% | ≥ 90% | ≥ 95% | – | 10% |
 | QUA-O task success rate (sampled) | Baseline | ≥ 80% | ≥ 85% | ≥ 85% | ≥ 90% | – | 10% |
 | QUA-O satisfaction rate | Baseline | ≥ 70% | ≥ 75% | ≥ 75% | ≥ 80% | – | 10% |
 | COS-L license utilization (28 days), cost hygiene | Baseline | ≥ 70% | ≥ 80% | ≥ 80% | ≥ 85% | – | 10% |
