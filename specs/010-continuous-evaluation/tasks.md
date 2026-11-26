@@ -681,3 +681,7 @@ Task: "Create docs/11-continuous-evaluation/detection-rules.md ..."
 ## Phase 13: Convergence
 
 - [X] T067 Route the "adopt with conditions" outcome of a non-blocking fail in the D-11-05 Mermaid diagram of `docs/11-continuous-evaluation/evaluation-criteria.md` through the scoping-control check (pilot where a scoping control exists, otherwise early observation), because a pilot may be skipped only when every criterion passes, and change "Without fails, any concern requires a pilot" in its Description so that any concern requires a pilot or early observation whether or not a non-blocking criterion failed, keeping the stage fit and cost paths, per FR-009 and FR-011 (contradicts)
+
+## Phase 14: Convergence
+
+- [X] T068 Replace the "Which non-blocking criterion failed?" diamond in the D-11-05 Mermaid diagram of `docs/11-continuous-evaluation/evaluation-criteria.md` with cumulative checks (stage fit failed? then a scoped pilot or a section 04 exception, never an adoption; otherwise cost failed? then the cost owner approves a section 03 forecast before any adoption; then defer or adopt with conditions), so that several non-blocking fails at once keep both restrictions, keep the adopt with conditions route through the scoping-control check, and align the Description, per FR-009 and T058 (partial)
