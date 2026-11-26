@@ -1,0 +1,606 @@
+# Tasks: Target Architecture
+
+**Input**: Design documents from `/specs/011-target-architecture/`
+
+**Prerequisites**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md), [data-model.md](./data-model.md), [contracts/](./contracts/), [quickstart.md](./quickstart.md)
+
+**Tests**: No test-first tasks were requested. Quality is enforced by `tools/validate-docs.ps1`, plus the coverage check, the diagram review, and the reader tests in [quickstart.md](./quickstart.md).
+
+**Organization**: Tasks are grouped by user story. All commits and the PR title use Conventional Commits (`type(scope): description`).
+
+## Format: `[ID] [P?] [Story] Description`
+
+- **[P]**: Can run in parallel (different files, no dependency on an incomplete task)
+- **[Story]**: The user story the task belongs to (US1–US6)
+
+## Authoring rules that apply to every content task
+
+- **Page contract.** Pages in `docs/02-target-architecture/` follow [contracts/architecture-page.md](./contracts/architecture-page.md):
+  - front matter with `section: 02-target-architecture`, `status: foundation`, `audience` from the glossary roles, `last-reviewed` set to the authoring date, and `diagram-style: reference`;
+  - the ten required headings in order: Summary; Purpose and audience; Key considerations; Recommendations; Diagrams; Security, governance, and measurement implications; Known limitations and status; Deferred detail; Related sections; References;
+  - a Summary of at most 150 words;
+  - 3–7 concise recommendations;
+  - at least one `Deferred: topic (deepen in target)` entry (each page task names its entries);
+  - a link back to `./index.md` in Related sections;
+  - Microsoft Learn references with `[S-nnn]` ids.
+- **Length.** About 400–900 words outside Diagrams and References; the limit is aspirational. A page may exceed 900 words only with a one-sentence `length-justification` in its front matter that states the added value (FR-006). An edited page in another section that crosses 900 words is shortened, or justified the same way.
+- **What section 02 is.** A high-level overview that summarizes and links. It never restates the detail homed in sections 03 to 11: configuration steps, thresholds, targets, decision rights, risk tier rules, stage criteria, KPI definitions, prices, or procedures (FR-001, SC-004).
+  - Every building block links its one owning page.
+  - Program functions name a cadence only where it identifies the function, and link it.
+- **Names.**
+  - Use the seven component names exactly: Users and personas, Microsoft 365 Copilot experience, Copilot Cowork experience, Extensibility plane, Data and action plane, Control plane, Observability (research R2).
+  - Use the building block names from the catalog in research R3 and the session file `catalog-011-draft.json` identically on every page and diagram. Names use the owning section's terms; a combined name built from them is allowed (analysis decision 2026-11-26). T005 may refine a name; it then updates the JSON in the same task so later tasks use the final name.
+  - Use the canonical glossary terms exactly, and link the glossary instead of redefining a term.
+- **Diagrams.**
+  - Each page has one generic Mermaid diagram and one product-specific `.drawio.svg`.
+  - Product diagrams follow the reference style of `specs/002-licensing-cost-management/contracts/reference-diagram.md`: a white canvas, titled boundary boxes, official icons with the product name beneath, numbered markers, and a `**Steps**:` list that matches the markers.
+  - Each diagram has a Legend, Caption, Description, and Sources. The **Legend lists only the icon sets and icon gaps that diagram actually shows**.
+  - Every product shown in a diagram or illustration is named in the catalog product cell of the building block whose owning page uses it (analysis decision 2026-11-26, fourth pass).
+  - Product diagrams are generated with the session-local helper `gen_reference.py` (kept outside the repository). Render a PNG and review it before use.
+  - Ids follow reading order (research R13): index D-02-01/02, context and capabilities 03/04, logical architecture 05/06, solution architecture 07/08, integrations 09/10, dependencies and maturity 11/12, data, identity, and security flows 13/14, operations, governance, and adoption 15/16.
+  - Product diagrams are named after their page (`diagrams/logical-architecture.drawio.svg`, and so on); the overview uses `diagrams/architecture-on-a-page.drawio.svg`.
+  - Diagrams show the full end state (the Agentic enterprise stage), and preview or Frontier building blocks are drawn like any other. Status and the introducing stage go in the Legend or catalog, not in the line style.
+  - The diagram Sources line cites the decision record that governs the diagram: "North Star design ([decision log](../12-appendix/decision-log.md), DR-xxx)".
+- **Illustrations.** Only the four in research R14 (T034–T037). Each one is:
+  - an icon-free, text-free background generated by the image tool;
+  - scaled to about 1200 pixels wide and embedded as a JPEG data URI in an SVG composition, with official icons placed on top unmodified, product names as SVG text, and a corner label "Illustrative"; each SVG stays at or below about 400 KB and is also the displayed image, with no separate export (analysis decision 2026-11-26);
+  - stored as `docs/02-target-architecture/images/<name>.svg`, referenced under Key considerations with alt text and the caption "Illustrative; the diagrams on this page are authoritative".
+
+  The raw PNG stays in the session folder, never in the repository.
+- **Tables.** Use the formats in [contracts/architecture-artifacts.md](./contracts/architecture-artifacts.md). Keep cells short, because table text counts toward length.
+- **Links.** Use relative links and verify that the target file exists before linking.
+  - Pages link each other freely inside section 02. Links to a section 02 page a later task creates may stay unresolved until that task runs; they must resolve by T042 (0 failures).
+  - Never delete a link to pass validation.
+- **Verification.** Verify every product claim on Microsoft Learn on the authoring date, using the facts in [research.md](./research.md) (R4–R12) and the session reports `research-011-A.md` (quality attributes, client surfaces) and `research-011-B.md` (AI outside the platform, connected services, icons).
+  - Cite with `[S-nnn]`, and label preview, Frontier, or changing items with status and date.
+  - Where Microsoft is silent, write "not documented by Microsoft (verified 2026-11-26)" (research "Gaps").
+  - State each research "Inconsistencies" item on the page that uses the fact.
+- **Licensing labels.** Name the plan (Microsoft 365 E5, Microsoft 365 Copilot, Microsoft Agent 365 or Microsoft 365 E7, Copilot Credits, Azure subscription for pay-as-you-go), never a price, and link [section 03](../03-licensing-and-cost/index.md).
+  - The baseline is Microsoft 365 E5 plus Microsoft 365 Copilot, plus Microsoft Agent 365 for the premium agent controls the Agentic enterprise stage needs [S-081].
+  - E3 fallbacks are linked to the [section 05 control baseline](../05-security-compliance-responsible-ai/control-baseline.md), not restated.
+  - Tenant-wide tool control is included with the Microsoft cloud subscription; Defender real-time protection for agents needs Agent 365 or Microsoft 365 E7 (DR-132).
+- **Scope.**
+  - Copilot Studio appears only as a scope label (in the "AI outside the platform" boundary, no icon).
+  - The commercial cloud and a single production tenant (Microsoft 365 Multi-Geo or the EU Data Boundary) are assumed. Multiple tenants are not mentioned anywhere in section 02.
+  - Government and sovereign clouds are caveats.
+  - Section 02 has no worked example of its own; it links the section 08 worked examples.
+- **Placeholders and confidentiality.** No customer data, tenant identifiers, real dates, personal data, or secrets. Third-party systems are named by category only. The ITSM tool, the measurement data store, and the hosting technology are labeled "the organization's choice".
+- **Decision tags.** Tags in this file such as "decided …", "plan decision …", or "analysis decision …" are traceability for the spec; never copy them into pages. The decision log holds the trail.
+- **Icons.** Official icons only, unmodified (research R13).
+  - Azure set (S-005), under `docs/assets/icons/azure/Azure_Public_Service_Icons/Icons/`:
+    - `intune/10329-icon-service-Intune.svg`;
+    - `security/10248-icon-service-Azure-Sentinel.svg` (label: Microsoft Sentinel);
+    - `security/10241-icon-service-Microsoft-Defender-for-Cloud.svg`;
+    - `security/10245-icon-service-Key-Vaults.svg`;
+    - `ai + machine learning/035746832-icon-service-AI-Foundry.svg` (label: Microsoft Foundry);
+    - `ai + machine learning/10165-icon-service-Bot-Services.svg`;
+    - `devops/10042-icon-service-API-Management-Services.svg`;
+    - `devops/00012-icon-service-Application-Insights.svg`;
+    - `compute/10029-icon-service-Function-Apps.svg`;
+    - `app services/10035-icon-service-App-Services.svg`;
+    - `general/10019-icon-service-Cost-Management.svg`;
+    - `management + governance/00001-icon-service-Monitor.svg`;
+    - `identity/10227-icon-service-Entra-Managed-Identities.svg`.
+  - Microsoft Entra set (S-003): `Microsoft Entra ID color icon.svg`, `Microsoft Entra ID Governance color icon.svg`, `Microsoft Entra Internet Access color icon.svg`.
+  - Power Platform set (S-073): `Agent365_scalable.svg` only; never Copilot Studio.
+  - Microsoft 365 generic glyphs (S-002), from `docs/assets/icons/m365/Microsoft Blue/48x48 Dark Blue Icon/`, for example: `Person`, `People`, `People Audience`, `People Community`, `People Team`, `Person Desktop`, `Phone Laptop`, `Laptop`, `Chat`, `Chat Multiple`, `Bot`, `Apps`, `Window`, `Globe`, `Cloud`, `Building`, `Building Cloud`, `Database`, `Cloud Database`, `Document Multiple`, `Document Lock`, `Document Key`, `Lock Shield`, `Shield Error`, `Key`, `Settings`, `Toolbox`, `Code`, `Deploy`, `Data Bar Vertical`, `Data Trending`, `Data Pie`, `Flag`, `Map`, `Layer Diagonal`, `Clipboard Task List`, `Headset`, `Mail`, `Megaphone Loud`, `Search`, `Wallet Credit Card`, `Receipt`, `Organization`.
+  - No official icon exists for Microsoft 365 Copilot or the Copilot app, Copilot Chat, Copilot Cowork, Microsoft Purview, Microsoft Defender XDR, Defender for Cloud Apps, Teams, Outlook, Word, Excel, PowerPoint, SharePoint, OneDrive, Microsoft Edge, Viva Insights, Microsoft Graph, Work IQ, the Microsoft 365 admin center, the ITSM tool, or the measurement data store. Use a generic glyph or labeled neutral shape and say so in the Legend.
+- **Shared files.** These are edited by one task at a time, so tasks touching them are not `[P]`:
+  - `docs/12-appendix/*.md`;
+  - `docs/02-target-architecture/index.md`;
+  - the pages of sections 03 to 11;
+  - `docs/contributing.md` and `docs/README.md`.
+- **Line endings.** The docs working tree uses CRLF (`core.autocrlf=true`). Preserve each file's line endings, and normalize any mixed endings after editing.
+- **Sources.**
+  - Reserved ids S-534 to S-552 are in the session file `sources-011-rows.json`, created in T001.
+  - The register task of the story whose pages first cite a source adds that row with the session-local helper `sources_011.py add <ids>` (inserted in numeric order, retrieval date 2026-11-26), so no source is ever uncited. Unused reserved ids are never registered.
+  - Add `02` to the `Used in` column of a reused source with `sources_011.py used 02 <ids>` when it is first cited.
+
+---
+
+## Phase 1: Setup
+
+- [X] T001 Confirm the setup for `docs/assets/icons/` and the session-local helpers:
+  - the branch is `011-target-architecture`, and `git check-ignore -v docs/assets/icons/azure` reports the icons as ignored;
+  - every icon listed in the Icons rule exists;
+  - `gen_reference.py` runs on `test-spec.json`;
+  - install Pillow into the session Python from the PyPI mirror (`python -m pip install --index-url https://packagefeedproxy.microsoft.io/pypi/simple pillow`), and check a test resize of a PNG to a JPEG 1200 pixels wide (analysis decision 2026-11-26, third pass);
+  - extend the session-local `gen_reference.py` (not committed) with an optional per-group `fill` color, stored in both the SVG `<rect>` and the draw.io `fillColor`, so the poster can draw color bands; existing specs render unchanged;
+  - create `sources_011.py` from `sources_010.py`: rows path `sources-011-rows.json`, retrieval date `2026-11-26`, default `Used in` `02`;
+  - create `mark_011.py` from `mark_010.py`, with the path `specs\011-target-architecture\tasks.md`;
+  - create `sources-011-rows.json` with 19 rows: `id`, `title`, `url`, `retrieved` 2026-11-26, `status` verified (or preview where the page is preview), `used_in` 02 (02, 05 for S-549 and S-550), and `notes` with the page date and the fact used, taken from `research-011-A.md` and `research-011-B.md`:
+
+    | Id | Title | URL |
+    |---|---|---|
+    | S-534 | Service Level Agreement for Microsoft Online Services (WW) | https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services |
+    | S-535 | Service health and continuity | https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/service-health-and-continuity |
+    | S-536 | Resiliency and continuity | https://learn.microsoft.com/en-us/compliance/assurance/assurance-resiliency-and-continuity |
+    | S-537 | Declarative agent architecture | https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/declarative-agent-architecture |
+    | S-538 | Use Copilot Cowork | https://learn.microsoft.com/en-us/copilot/cowork/use-cowork |
+    | S-539 | Use Copilot Cowork on mobile | https://learn.microsoft.com/en-us/copilot/cowork/cowork-mobile |
+    | S-540 | Manage Microsoft Graph connections | https://learn.microsoft.com/en-us/graph/connecting-external-content-manage-connections |
+    | S-541 | Deploy the unified Microsoft Copilot application | https://learn.microsoft.com/en-us/windows/client-management/deploy-unified-copilot-app |
+    | S-542 | Supported Microsoft Intune apps | https://learn.microsoft.com/en-us/intune/app-management/ref-protected-apps |
+    | S-543 | Configuring Copilot features (Microsoft Edge management service) | https://learn.microsoft.com/en-us/deployedge/microsoft-edge-management-service-copilot-features |
+    | S-544 | Understand Shadow AI in Microsoft 365 admin center | https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-shadow-ai |
+    | S-545 | Local AI agent discovery with Microsoft Defender for Endpoint | https://learn.microsoft.com/en-us/defender-endpoint/local-agent-discovery-overview |
+    | S-546 | Cloud app discovery overview | https://learn.microsoft.com/en-us/defender-cloud-apps/set-up-cloud-discovery |
+    | S-547 | Learn about Data Loss Prevention for Cloud Apps in Edge for Business | https://learn.microsoft.com/en-us/purview/dlp-browser-dlp-learn |
+    | S-548 | Use Microsoft Purview to manage data security & compliance for other AI apps | https://learn.microsoft.com/en-us/purview/ai-other-apps |
+    | S-549 | OpenAI as a subprocessor in Microsoft Online Services | https://learn.microsoft.com/en-us/copilot/implement/openai-subprocessor |
+    | S-550 | Connect to SpaceXAI models (as an independent processor) | https://learn.microsoft.com/en-us/copilot/implement/connect-to-ai-models |
+    | S-551 | Service limits and restrictions (Microsoft Entra ID) | https://learn.microsoft.com/en-us/entra/identity/users/directory-service-limits-restrictions |
+    | S-552 | Help prevent leakage of sensitive content by restricting paste actions into browsers | https://learn.microsoft.com/en-us/purview/endpoint-dlp-create-policy-restrict-paste-in-browsers |
+
+  For S-551 and S-552, use the exact page title from Microsoft Learn when registering (analysis decision 2026-11-26, third pass). S-538 is the "Use Copilot Cowork" page, which states the Cowork limits; the Cowork FAQ page doesn't (implementation correction 2026-11-26).
+
+  Before reserving an id, check `docs/12-appendix/source-register.md` for the URL (including redirects). If it is already registered, drop the row and use the existing id.
+- [X] T002 Commit the spec artifacts in `specs/011-target-architecture/` (`spec.md`, `plan.md`, `research.md`, `data-model.md`, `contracts/`, `quickstart.md`, `tasks.md`, `checklists/`) with `docs(spec): add target architecture spec, plan, and tasks`.
+
+---
+
+## Phase 2: Foundational (Blocking Prerequisites)
+
+**⚠️ CRITICAL**: No user story work can begin until this phase is complete
+
+- [ ] T003 Update `docs/12-appendix/glossary.md`, and move one row in `docs/12-appendix/traceability.md` (research R3; FR-008, FR-017). Fill the "Preferred name" and "Deprecated or avoided synonyms" columns for each new term; the source is `[S-001]`:
+  - add `Building block` to "Products and concepts": a named part of one architecture component, realized by a Microsoft product or capability (or the organization's choice), with one owning page in sections 03 to 11; avoid "module" and "subcomponent";
+  - add `Program function`: one of six program activities (cost management cycle, operating model and forums, adoption program, measurement program, roadmap and maturity, continuous evaluation) that act on the architecture components; avoid "workstream" for these;
+  - add `Microsoft-connected services`: services that process prompts outside the core Microsoft 365 service boundary, each with its processor role as Microsoft documents it (Microsoft subprocessor, independent processor, Microsoft as controller, or not documented) and EU Data Boundary status (AI model providers, web search grounding, Cowork browsing) (analysis decisions 2026-11-26, fifth and sixth pass);
+  - add `AI outside the platform`: generative AI apps, local agents, other AI platforms, and third-party agents that the platform doesn't provide, but that the Control plane discovers, governs, or blocks;
+  - remove the eighth row "Adoption and enablement" from "Architecture components": it is now the adoption program, one of the six program functions in the new "Program function" term (analysis decision 2026-11-26);
+  - in the same task, move the traceability row "Adoption and enablement" out of the component table into a new `## Program functions` table after it, renamed "Adoption program" and otherwise unchanged. The validator accepts only glossary components in the first table, so it stays green; T024 completes the table (analysis decision 2026-11-26, second pass);
+  - confirm that the seven component rows in "Architecture components" keep their names, and update their descriptions only where sections 03 to 11 changed the scope. For example, Observability now includes the measurement data foundation, and Data and action plane includes custom integration components on Azure.
+- [ ] T004 Add decision records to `docs/12-appendix/decision-log.md` after DR-132, in the existing format (Status accepted; Date 2026-11-26; Context; Options considered; Decision; Consequences; Affects; Sources):
+  - **DR-133** "Section 02 page set, building block catalog, and component names":
+    - an overview plus seven view pages;
+    - the seven component names kept, despite the Learn renaming to "Microsoft Copilot" (link DR-025, DR-028);
+    - about 44 building blocks with one owning page each, plus six program functions;
+    - the catalog homed on `logical-architecture.md`, with the traceability view as an index;
+    - every content page of sections 03 to 11 reachable;
+    - the full end state drawn, with preview items drawn like any other building block;
+    - a single production tenant;
+    - no worked example of section 02's own;
+    - the eighth row "Adoption and enablement" becomes the "Adoption program" program function: removed from the glossary's architecture components table and from the traceability view's component table, which keeps the seven components the validator checks; a second "Program functions" table lists all six program functions;
+    - Microsoft Agent 365 shown as primary in the Control plane (DR-008), with its secondary roles named;
+    - building block names use the owning section's terms.
+
+    Affects: 02-target-architecture, 03 to 11 (links), 12-appendix.
+  - **DR-134** "OpenAI-operated models and SpaceXAI models in compliance and privacy":
+    - Learn documents OpenAI-operated models as a Microsoft subprocessor (available since 2026-07-09, inside the EU Data Boundary, on unless set to "No users") [S-549];
+    - Learn documents SpaceXAI models as an opt-in independent processor for Cowork (outside the DPA, Product Terms, residency, SLA, and Customer Copyright Commitment) [S-550];
+    - decision: a minimal factual addition to section 05. North Star defaults: OpenAI-operated models on, like Anthropic models (DR-060), and turning them off needs a documented reason approved by the AI council; SpaceXAI models off until evaluated in section 11 (DR-123) (analysis decision 2026-11-26).
+
+    Affects: 02-target-architecture, 05-security-compliance-responsible-ai, 12-appendix, D-05-18. Also add "- **Amended by**: DR-134 (2026-11-26)" after DR-060's Sources line, because DR-134 adds a fourth setting to DR-060's defaults (analysis decision 2026-11-26, second pass).
+  - **DR-135** "Architecture principles and decisions at a glance": six platform principles (principle 1 applied by DR-008 and DR-087, principle 2 by DR-058 and DR-062) and 19 curated architecture-shaping decisions on `context-and-capabilities.md`. "Architecture-shaping" means the decision fixes a component's realizing product, a trust boundary, an integration path, a dependency, or a platform-wide default. Section 01's guiding principles are linked, not restated.
+  - **DR-136** "AI-generated illustrations": about four illustrations; icon-free backgrounds from the image tool; official icons placed on top unmodified in an editable SVG composition that is also the displayed image, with the background embedded as a JPEG about 1200 pixels wide (at most about 400 KB per SVG); labeled illustrative; the diagrams stay authoritative.
+
+  Register S-549 and S-550 in this task, as used in 02 and 05, with `sources_011.py add S-549 S-550` before DR-134 cites them, so that no unknown id is ever cited (depends on T001).
+
+**Checkpoint**: Glossary terms and decision records exist; user story pages can start.
+
+---
+
+## Phase 3: User Story 1 - Understand the whole platform at a glance (Priority: P1) 🎯 MVP
+
+**Goal**: A reader new to the program sees the components, their building blocks, the Microsoft products behind them, and where each detail lives, from section 02 alone.
+
+**Independent Test**: For 10 sample building blocks, a reader names the component, realizing product, and owning section using only `logical-architecture.md`, `context-and-capabilities.md`, and `solution-architecture.md` (spec US1, SC-001).
+
+- [ ] T005 [P] [US1] Create `docs/02-target-architecture/logical-architecture.md` (audience: enterprise architect, platform owner, security and compliance reviewer, maker/developer), with a `length-justification` (the catalog keeps all 44 building blocks with their products, status, stage, and owning page on one page, so every architecture question starts from one table set). It covers:
+  - the component model: the seven components in canonical order, each with a one-sentence purpose matching the glossary and two to four responsibilities;
+  - one catalog table per component under `### Logical architecture: <component>`, in the format "Building block | What it is | Microsoft product or capability | Status (date) | Stage | Detail", with the 44 rows of research R3 and `catalog-011-draft.json`:
+    - "What it is" is one line that links the glossary term where one exists;
+    - "Microsoft product or capability" names the product, with "(needs <plan>)" only where a plan beyond the baseline applies;
+    - status is verified on Learn with its date;
+    - "Stage" comes from research R12;
+    - "Detail" links the one owning page;
+    - the ITSM tool, measurement data store, and hosting technology are labeled the organization's choice;
+    - a sentence above the first table states that the baseline (Microsoft 365 E5 plus Microsoft 365 Copilot) applies to every building block, so "(needs <plan>)" marks only extra plans (analysis decision 2026-11-26);
+    - where the detail really spans sections (for example spending policies: 03, also 04 and 05), the Detail cell adds "also" with short links to the other sections, checked against the owning page's related sections (analysis decision 2026-11-26);
+    - Microsoft Agent 365 is primary in the Control plane (DR-008): "Agent and extension lifecycle and security" names the Agent 365 registry, and the "Publishing and catalog" and "Agent 365 observability" rows name Agent 365 in a secondary role (analysis decision 2026-11-26);
+    - each name is checked against its owning page: where they differ, the catalog adopts the page's term; a combined name built from section terms is allowed (analysis decision 2026-11-26);
+    - the product cells also name Microsoft Sentinel (Threat protection and incident response), Microsoft Entra Internet Access (Managed devices), and Azure Key Vault with Azure Monitor and Application Insights (Custom integration components), because section 02 diagrams and illustrations show them (analysis decision 2026-11-26, fourth pass);
+  - the building blocks for client surfaces (FR-022): "Client surfaces" in the Microsoft 365 Copilot experience (the Microsoft 365 Copilot app on web, Windows, Mac, and mobile; Teams, Outlook, Word, Excel, PowerPoint; Microsoft Edge; Windows [S-110], [S-541]); the Cowork surfaces (web, Windows and macOS desktop, iOS and Android [S-539]) in "Cowork tasks with approval"; and "Managed devices" in the Control plane (Intune compliance and app protection [S-542], Conditional Access, Edge for Business [S-543]), each linking its owning page;
+  - a short note that preview and Frontier building blocks are part of the target picture, with status in the table;
+  - a link to the section 06 [build standard](../06-extensibility/build-standard.md) from the Extensibility plane responsibilities, because it is reached through this page (coverage, research R3);
+  - trust boundaries named in one sentence each, linking [Data, identity, and security flows](./data-identity-security-flows.md);
+  - generic diagram `D-02-05` "Logical architecture" (Mermaid): users and personas → the two experiences → the Extensibility plane and the Data and action plane → approved external systems; the Control plane applies identity, protection, policy, and lifecycle (dashed) to the experiences and both planes; all send telemetry to Observability; reuse the component names exactly;
+  - deferred: "Organization-specific building block choices and owners (deepen in an organization-specific annex, outside the North Star)".
+
+  If T005 refines a building block name, update `catalog-011-draft.json` in the same task.
+- [ ] T006 [US1] Create `docs/02-target-architecture/diagrams/logical-architecture.drawio.svg` and embed it in `logical-architecture.md` as `D-02-06` "Components and building blocks", with Steps, Legend, Caption, Description, and Sources "North Star design ([decision log](../12-appendix/decision-log.md), DR-133)" plus the icon sources (depends on T005):
+  - **Boundaries**: one titled box per component, each listing its main building blocks as labeled shapes or icons:
+    - Users and personas: `People` glyph;
+    - Microsoft 365 Copilot experience: labeled shapes for Microsoft 365 Copilot and Copilot Chat; `Phone Laptop` glyph for client surfaces;
+    - Copilot Cowork experience: labeled shape for Copilot Cowork; `Wallet Credit Card` glyph for spending policies;
+    - Extensibility plane: `Toolbox` glyph for skills and plugins; `Bot` glyph for agents; `Deploy` glyph for the release pipeline;
+    - Data and action plane: labeled shapes for Microsoft Graph and Work IQ; `Cloud Database` glyph for connectors; API Management icon; Microsoft Foundry icon;
+    - Control plane: Microsoft Entra ID icon; Agent 365 icon; Intune icon; labeled shapes for Microsoft Purview and Microsoft Defender XDR;
+    - Observability: `Data Bar Vertical` glyph for reports; Cost Management icon; `Data Trending` glyph for the measurement data foundation.
+  - **Numbered steps**:
+    1. Users and personas reach both experiences through the client surfaces.
+    2. The experiences use extensions from the Extensibility plane.
+    3. The experiences and extensions ground and act through the Data and action plane.
+    4. The Control plane applies identity, data protection, lifecycle, and threat controls to every component.
+    5. Every component sends usage, cost, audit, and quality telemetry to Observability.
+    6. Observability feeds the program functions on [Operations, governance, and adoption](./operations-governance-adoption.md).
+- [ ] T007 [P] [US1] Create `docs/02-target-architecture/context-and-capabilities.md` (audience: enterprise architect, executive sponsor, program lead, AI council). It covers:
+  - business capabilities: assisted work in familiar apps (Microsoft 365 Copilot experience), delegated multi-step work with approval (Copilot Cowork experience), reusable skills, tools, and agents (Extensibility plane), grounding and actions on data (Data and action plane), trust, cost, and lifecycle control (Control plane), and usage, cost, audit, and quality insight (Observability) [S-020], [S-021];
+  - personas, in one sentence linking [section 07 personas](../07-adoption-change/personas-and-scenarios.md) and [section 03 entitlements](../03-licensing-and-cost/entitlements-and-license-planning.md);
+  - the scope boundary: Copilot Studio out of scope; the commercial cloud; a single production tenant; government and sovereign clouds as caveats (link [section 01](../01-vision-and-scope/index.md) for the program scope, without restating it);
+  - the architecture principles table "Principle | Applied by" with the six principles of research R10, each linked to its DR ids after checking that the record's decision text applies the principle (analysis decision 2026-11-26); section 01's guiding principles linked, not restated (FR-015);
+  - the decisions-at-a-glance table "Layer | Decision | Record" with the 19 rows of research R10 (DR-061 with DR-095, and DR-050 with DR-052, share a row). Each row is one sentence linking `../12-appendix/decision-log.md` and naming the latest amendment (for example DR-013 amended by DR-117). Context and options are not restated;
+  - generic diagram `D-02-03` "Capability context" (Mermaid): users and personas → the six business capabilities labeled with their component → enterprise data and approved external systems; the Control plane governs all (dashed); telemetry flows to Observability;
+  - deferred: "Organization-specific capability priorities and principle exceptions (deepen in an organization-specific annex, outside the North Star)".
+- [ ] T008 [US1] Create `docs/02-target-architecture/diagrams/context-and-capabilities.drawio.svg` and embed it as `D-02-04` "Capabilities realized by Microsoft products", with Sources citing DR-135 (depends on T007):
+  - **Boundaries**:
+    - users: `People Community` glyph;
+    - Microsoft 365 service: labeled shapes for Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork;
+    - tenant controls: Microsoft Entra ID icon; Agent 365 icon; labeled shape for Microsoft Purview;
+    - organizational data and systems: `Database` glyph;
+    - insight: `Data Bar Vertical` glyph.
+  - **Numbered steps**:
+    1. Users work with Microsoft 365 Copilot and Copilot Chat in familiar apps.
+    2. Users delegate multi-step tasks to Copilot Cowork, which asks before sensitive actions.
+    3. Both draw on organizational data the user may access, and on approved external systems.
+    4. Microsoft Entra, Microsoft Purview, and Microsoft Agent 365 govern identity, data, and agents.
+    5. Usage, cost, and audit insight feeds the program.
+- [ ] T009 [P] [US1] Create `docs/02-target-architecture/solution-architecture.md` (audience: enterprise architect, platform owner, security and compliance reviewer, cost owner), with a `length-justification` only if the page exceeds 900 words. It covers:
+  - products by boundary, in the table "Boundary | Microsoft products and services | License (03)": the Microsoft 365 service boundary; the tenant; the organization's Azure subscription; and user devices;
+  - the license baseline (FR-008): Microsoft 365 E5 plus Microsoft 365 Copilot, plus Microsoft Agent 365 (stand-alone or in Microsoft 365 E7) for premium agent controls [S-081], [S-069]; Copilot Credits and pay-as-you-go on an Azure subscription [S-062], [S-066]; E3 fallbacks linked to the [control baseline](../05-security-compliance-responsible-ai/control-baseline.md); prices linked to [section 03](../03-licensing-and-cost/purchasing-and-bundles.md);
+  - tenancy and residency: one production tenant with Microsoft 365 Multi-Geo, or the EU Data Boundary where the organization relies on it, linking [tenant and environments](../08-integration-workflows/tenant-and-environments.md); Copilot data residency [S-105]; Cowork in-country storage for listed geographies [S-105], linking [compliance and privacy](../05-security-compliance-responsible-ai/compliance-and-privacy.md);
+  - the quality attributes table "Attribute | What Microsoft provides (source, status) | What the organization designs for | Detail" (FR-021) with the five rows of research R7. Cite [S-534], [S-535], [S-536], [S-537], [S-538], [S-540], the declarative agent instruction limit [S-139] (implementation correction 2026-11-26), the Retrieval API [S-340], the Agent 365 tag limit [S-087], and the Entra agent identity quotas [S-551] (analysis decision 2026-11-26, third pass). State the gaps from research "Gaps" with "not documented by Microsoft (verified 2026-11-26)"; set no targets;
+  - the product naming note (Learn says "Microsoft Copilot" and "Microsoft Copilot Chat"; the SLA says "Microsoft 365 Copilot app"; the glossary names are kept, verified 2026-11-26) [S-020], [S-534];
+  - generic diagram `D-02-07` "Solution layers" (Mermaid): user devices → Microsoft 365 service boundary (experiences, Microsoft Graph, Work IQ) → tenant (Copilot settings, policies, registry) → the organization's Azure subscription (custom integration components, custom-engine agents) → external systems; Microsoft-connected services beside the service boundary;
+  - deferred: "Government and sovereign cloud architecture variants (deepen in 12-appendix)" and "Organization-specific sizing and capacity plans (deepen in an organization-specific annex, outside the North Star)".
+- [ ] T010 [US1] Create `docs/02-target-architecture/diagrams/solution-architecture.drawio.svg` and embed it as `D-02-08` "Solution architecture", the detailed product view, with Sources citing DR-133 (depends on T009):
+  - **Boundaries**:
+    - user devices: `Phone Laptop` glyph; Intune icon;
+    - Microsoft 365 service boundary: labeled shapes for Microsoft 365 Copilot, Copilot Chat, Copilot Cowork, Microsoft Graph, and Work IQ; `Database` glyph for SharePoint, OneDrive, Exchange, and Teams content;
+    - tenant: labeled shape for the Microsoft 365 admin center (Copilot settings, spending policies, release preferences); Microsoft Entra ID icon; Agent 365 icon; labeled shapes for Microsoft Purview and Microsoft Defender XDR;
+    - the organization's Azure subscription: API Management icon; Function Apps or App Services icon (the hosting technology is the organization's choice); Microsoft Foundry icon; Bot Services icon; Monitor icon;
+    - external: `Building Cloud` glyph for SaaS and vendor MCP servers; `Building` glyph for on-premises systems.
+  - **Numbered steps**:
+    1. Users sign in on managed devices through Microsoft Entra ID.
+    2. Microsoft 365 Copilot and Copilot Cowork ground through Microsoft Graph and Work IQ.
+    3. Admins set Copilot settings, spending policies, and release preferences in the admin center.
+    4. Microsoft Purview and Microsoft Defender protect and audit the data and interactions.
+    5. Microsoft Agent 365 governs agents and tools.
+    6. Custom integration components and custom-engine agents run in the organization's Azure subscription behind API Management.
+    7. Integrations reach SaaS, vendor, and on-premises systems.
+- [ ] T011 [US1] Register the sources first cited by the US1 pages in `docs/12-appendix/source-register.md`: run `sources_011.py add` for the new ids cited in T005–T010 (for example S-534 to S-543 and S-551), and `sources_011.py used 02` for every reused id that does not yet list `02` (depends on T005–T010).
+- [ ] T012 [US1] Run `pwsh -File tools/validate-docs.ps1` and fix failures in the US1 files. Links to section 02 pages created by later stories may stay unresolved until T042. Confirm that the catalog has 42–44 rows and that every Detail link resolves (depends on T011).
+
+**Checkpoint**: The catalog, the principles and decisions, and the solution view exist; US1 is testable.
+
+---
+
+## Phase 4: User Story 2 - Trace integrations and dependencies (Priority: P1)
+
+**Goal**: An enterprise architect sees every integration path and every prerequisite for a capability, with the owning section for each.
+
+**Independent Test**: For a Cowork plugin that writes to a line-of-business system through a remote MCP server, a reader lists the components touched, the paths and boundaries crossed, the prerequisites, and the sections to consult, using only section 02 (spec US2, SC-002).
+
+- [ ] T013 [P] [US2] Create `docs/02-target-architecture/integrations.md` (audience: enterprise architect, platform owner, maker/developer, security and compliance reviewer). It covers:
+  - the integration paths table "Path | Direction | Boundary crossed | Component | Status (date) | Detail" with the 11 rows of research R4. Each row has its source ids: [S-043], [S-164], connectors and MCP sources already registered for section 06 and section 08, Agent 365 connected platforms via [S-081], and [S-082]. Third-party systems are named by category;
+  - the reuse-before-build preference order named in one sentence, linking [integration patterns](../08-integration-workflows/integration-patterns.md) (not restated);
+  - third-party agents in Microsoft Agent 365: registry sync from other platforms is read-only; premium insights and Agent Map need Agent 365 or Microsoft 365 E7; observability collection is Frontier preview (verified 2026-11-26) [S-081];
+  - links to the four section 08 [worked examples](../08-integration-workflows/worked-examples.md), the [integration operations](../08-integration-workflows/integration-operations.md) page, and the [reference designs](../08-integration-workflows/reference-designs.md) (FR-024; coverage);
+  - generic diagram `D-02-09` "Integration paths" (Mermaid): the two experiences and the Extensibility plane → Microsoft Graph and Work IQ (inside the service boundary); → synced and federated Copilot connectors; → vendor-hosted MCP servers; → the organization's Azure subscription (API gateway → custom integration components and custom-engine agents) → systems of record; ITSM tool ↔ Message center and service communications; agent platforms → Agent 365 registry; telemetry → measurement data store;
+  - deferred: "Integration decisions per system and connection settings (deepen in an organization-specific annex, outside the North Star)".
+- [ ] T014 [US2] Create `docs/02-target-architecture/diagrams/integrations.drawio.svg` and embed it as `D-02-10` "Integration landscape", with Sources citing DR-133 and DR-085 (depends on T013):
+  - **Boundaries**:
+    - Microsoft 365 service boundary: labeled shapes for Microsoft 365 Copilot, Copilot Cowork, Microsoft Graph, and Work IQ; `Cloud Database` glyph for the Copilot connectors;
+    - tenant: Agent 365 icon (registry, connected platforms);
+    - the organization's Azure subscription: API Management icon; Function Apps icon (custom integration components); Microsoft Foundry and Bot Services icons (custom-engine agents);
+    - external: `Building Cloud` glyph (SaaS and vendor-hosted MCP servers); `Building` glyph (on-premises systems of record); labeled neutral shape for the ITSM tool (the organization's choice); `Organization` glyph for other agent platforms;
+    - measurement: `Data Trending` glyph for the measurement data store (the organization's choice).
+  - **Numbered steps**:
+    1. Copilot and Cowork ground through Microsoft Graph and Work IQ.
+    2. Synced connectors index external content, and federated connectors query it live.
+    3. Cowork and agents call vendor-hosted MCP servers after the vendor review.
+    4. Custom integration components and custom-engine agents run behind the central API gateway in the organization's Azure subscription.
+    5. Writes to systems of record follow "AI prepares, the system approves".
+    6. Message center and service health reach the ITSM tool; self-service requests come back.
+    7. Agents from other platforms sync into the Agent 365 registry.
+    8. Usage, cost, and audit data flow into the measurement data store.
+- [ ] T015 [P] [US2] Create `docs/02-target-architecture/dependencies-and-maturity.md` (audience: enterprise architect, program lead, platform owner, AI council), with a `length-justification` only if the page exceeds 900 words. It covers:
+  - the dependencies table "Building block | Depends on | Type | Detail" grouped as internal, Microsoft, and organizational, with the rows of research R5. Each row links its owning page and names no procedure;
+  - Microsoft dependencies with status and date: license plans (named, linking section 03); feature availability by cloud and region; EU Data Boundary statuses; preview and Frontier status; the release cadence, linking [section 11](../11-continuous-evaluation/index.md); the SLA scope, linking [Solution architecture](./solution-architecture.md);
+  - the building blocks by stage table "Stage | Building blocks introduced or extended | Detail" with the five rows of research R12, linking the section 10 [capability unlock table](../10-roadmap-maturity/capabilities-and-controls.md). Foundation, Controlled pilot, and Production name the building blocks they introduce; Scale and Agentic enterprise name the building blocks and program functions they extend (analysis decision 2026-11-26). No stage criteria restated (FR-012);
+  - generic diagram `D-02-11` "Dependency graph" (Mermaid): identities and license groups → access to Copilot Chat and Microsoft 365 Copilot; license plus spending policy → Cowork; labels and oversharing remediation → broad rollout waves; registry entry and publishing approval → organization-wide extensions; integration record → admin consent; release pipeline → Medium and High extensions in waves; auditing → DSPM for AI and measurement; measurement data foundation → stage gate evidence; agent identity, sponsor, and risk signals → unattended work;
+  - deferred: "Organization-specific dependency tracking and roadmap items (deepen in an organization-specific annex, outside the North Star)".
+- [ ] T016 [US2] Create `docs/02-target-architecture/diagrams/dependencies-and-maturity.drawio.svg` and embed it as `D-02-12` "Building blocks by maturity stage", with Sources citing DR-133 and DR-114 (depends on T015):
+  - **Boundaries**: five stage boxes from left to right (Foundation, Controlled pilot, Production, Scale, Agentic enterprise), each listing the building blocks it introduces (Scale and Agentic enterprise: the building blocks and program functions they extend), with icons where official (Entra ID, Intune, Agent 365, Cost Management, API Management, Microsoft Foundry) and labeled shapes or glyphs otherwise.
+  - **Numbered steps**:
+    1. Foundation opens Copilot Chat with audit on, identity, managed devices, and Copilot settings.
+    2. Controlled pilot opens Microsoft 365 Copilot, agents, Cowork, connectors, and custom integrations for pilot groups, with data protection, oversharing remediation, and lifecycle controls.
+    3. Production opens them by wave, with the release pipeline and the measurement data store.
+    4. Scale extends roadmap and maturity to business-unit stages, and continuous evaluation to automated program tasks.
+    5. Agentic enterprise extends Identity and access, Agent and extension lifecycle and security, and Agent 365 observability for unattended work with agent identity, a sponsor, and risk signals.
+- [ ] T017 [US2] Register the sources first cited by the US2 pages in `docs/12-appendix/source-register.md` with `sources_011.py add` and `sources_011.py used 02` (depends on T013–T016).
+- [ ] T018 [US2] Run `pwsh -File tools/validate-docs.ps1` and fix failures in the US2 files (`integrations.md`, `dependencies-and-maturity.md`, and their diagrams) (depends on T017).
+
+**Checkpoint**: Integrations and dependencies are traceable.
+
+---
+
+## Phase 5: User Story 3 - Review trust boundaries and security flows end to end (Priority: P1)
+
+**Goal**: A security and compliance reviewer sees every boundary a flow crosses and the control families applied there, without the control detail.
+
+**Independent Test**: For the five reference flows, a reviewer names the boundaries crossed and the control families, each with the correct section 05 link, using only section 02 (spec US3, SC-003).
+
+- [ ] T019 [P] [US3] Create `docs/02-target-architecture/data-identity-security-flows.md` (audience: security and compliance reviewer, enterprise architect, platform owner, operations and support), with a `length-justification` (the seven boundaries, the connected services, the five flows, and AI outside the platform belong on one page so a reviewer sees every place data leaves the core boundary). It covers:
+  - the default posture: Zero Trust and least privilege, linking [identity and access](../05-security-compliance-responsible-ai/identity-and-access.md) and the [control baseline](../05-security-compliance-responsible-ai/control-baseline.md);
+  - the trust boundaries table "Boundary | Contains | Control families (05)" with the seven boundaries of research R6. The control families link [identity and access](../05-security-compliance-responsible-ai/identity-and-access.md), [data protection](../05-security-compliance-responsible-ai/data-protection.md), [oversharing remediation](../05-security-compliance-responsible-ai/oversharing-remediation.md), [agent and extension security](../05-security-compliance-responsible-ai/agent-and-extension-security.md), [compliance and privacy](../05-security-compliance-responsible-ai/compliance-and-privacy.md), [threat protection](../05-security-compliance-responsible-ai/threat-protection.md), [incident response](../05-security-compliance-responsible-ai/incident-response.md), and [responsible AI](../05-security-compliance-responsible-ai/responsible-ai.md);
+  - the Microsoft-connected services table "Service | Processor role | EU Data Boundary | Default and control | Detail" with the five rows of research R6: Anthropic [S-231], [S-238]; OpenAI-operated models [S-549]; SpaceXAI [S-550]; web search [S-230]; Cowork browsing [S-115], [S-221]. Defaults and settings are named, not configured: the North Star default is on for OpenAI-operated models, like Anthropic models, and off until evaluated for SpaceXAI models (analysis decision 2026-11-26); state the EU Data Boundary timing and default inconsistencies with their dates; Cowork browsing's processor role is "not documented by Microsoft (verified 2026-11-26)" (analysis decision 2026-11-26, sixth pass);
+  - client surfaces and managed devices (FR-022): where users reach Copilot and Cowork, and that Conditional Access targets the Office 365 app group and must permit the Cowork host app, linking section 05 and the section 08 [identity runbook](../08-integration-workflows/identity-runbook.md) and [network runbook](../08-integration-workflows/network-runbook.md) [S-113], [S-542], [S-543];
+  - the reference flows table "Flow | Boundaries crossed | Controls applied" with the five flows of User Story 3: grounding a Copilot answer [S-022]; a Cowork action with approval [S-021]; a plugin calling a remote MCP server; a custom-engine agent hosted on Azure; telemetry flowing to measurement;
+  - AI outside the platform (FR-023): the table "Entry | Discovered, governed, or blocked by | Status | Detail" with the three rows of research R9 [S-546], [S-547], [S-552], [S-548], [S-544], [S-545], [S-081]; Copilot Studio named only as a scope label;
+  - generic diagram `D-02-13` "Trust boundaries and flows" (Mermaid): nested boundaries (user devices → Microsoft 365 service boundary → tenant), the Microsoft-connected services beside the service boundary, the organization's Azure subscription and external systems outside, and AI outside the platform at the edge, with the five flows as labeled arrows and control families as labels;
+  - deferred: "Organization-specific data flow inventories and data protection impact assessments (deepen in an organization-specific annex, outside the North Star)".
+
+  Microsoft-connected services judgement (research R6): draw the boundary with its three groups; if the D-02-14 render shows crossing lines or unreadable labels, drop the boundary from D-02-14 and the poster, keep the table, and record the change in research R6.
+- [ ] T020 [US3] Create `docs/02-target-architecture/diagrams/data-identity-security-flows.drawio.svg` and embed it as `D-02-14` "Security flows in Microsoft products", with Sources citing DR-133, DR-134, DR-061, and DR-095 (depends on T019):
+  - **Boundaries**:
+    - user devices and client surfaces: `Phone Laptop` glyph; Intune icon; labeled shape for Microsoft Edge;
+    - Microsoft 365 service boundary: labeled shapes for Microsoft 365 Copilot and Copilot Cowork, Microsoft Graph, and Work IQ;
+    - tenant: Microsoft Entra ID icon (Conditional Access); labeled shape for Microsoft Purview (labels, DLP, audit); labeled shape for Microsoft Defender XDR; Agent 365 icon;
+    - Microsoft-connected services: labeled neutral shapes for AI model providers, web search, and Cowork browsing;
+    - the organization's Azure subscription: API Management icon; Microsoft Foundry icon; Key Vaults icon;
+    - external systems: `Building Cloud` glyph;
+    - AI outside the platform: `Globe` glyph (unsanctioned AI apps); `Bot` glyph (local agents and other platforms).
+  - **Numbered steps**:
+    1. A user on a managed device signs in; Conditional Access checks the device and app.
+    2. Copilot grounds only on content the user can access, honoring labels and DLP.
+    3. Cowork asks the user before sensitive actions.
+    4. A plugin calls a remote MCP server outside the boundary, under the vendor review and tool controls.
+    5. A custom-engine agent in the organization's Azure subscription uses its own identity and secrets.
+    6. Optional AI model providers, web search, and Cowork browsing process prompts outside the core boundary where enabled, each under its processor role as Microsoft documents it.
+    7. Defender for Cloud Apps and Edge controls discover or block AI outside the platform.
+    8. Purview audit and Defender signals feed detection and measurement.
+- [ ] T021 [US3] Update section 05 for the two new model providers and their North Star defaults, starting with `docs/05-security-compliance-responsible-ai/compliance-and-privacy.md` (plan decision 2026-11-26; scope: analysis decision 2026-11-26, second pass; FR-001):
+  - add two rows to the data-handling settings table, keeping its columns "Setting | Microsoft default | North Star default, adjustable | Data handling note | Turn-off rule" (analysis decision 2026-11-26):
+    - OpenAI-operated models: "On unless set to No users" [S-549] | "On", like Anthropic models (DR-060) | Microsoft subprocessor inside the EU Data Boundary; Azure OpenAI models operated by Microsoft are unaffected [S-549] | Documented reason, as for Anthropic models, naming the admin role from [S-549];
+    - SpaceXAI models: "Off, opt-in for Copilot Cowork" [S-550] | "Off until evaluated" in [section 11](../11-continuous-evaluation/model-evaluation.md) (DR-123) | Independent processor; DPA, Product Terms, residency commitments, SLA, and Customer Copyright Commitment don't apply [S-550] | Turning it on needs the section 11 evaluation;
+  - update recommendation 4 to keep web search, Anthropic models, OpenAI-operated models, and Cowork browsing on, and SpaceXAI models off until evaluated;
+  - in "Compliance residency and EU Data Boundary", add that OpenAI-operated models are inside the EU Data Boundary and that SpaceXAI models are outside Microsoft's residency commitments [S-549], [S-550];
+  - update D-05-18 (`diagrams/compliance-and-privacy.drawio.svg`): the label "Anthropic models (subprocessor)" and step 7 name the AI model providers (Anthropic and OpenAI-operated models as subprocessors; SpaceXAI models opt-in as an independent processor), and the Legend and Description match. Edit the draw.io value and the rendered SVG text, then re-render to check that the label fits;
+  - add one known-limitations line with the verification date 2026-11-26;
+  - add both sources to the page's References;
+  - add a related-sections link to `../02-target-architecture/data-identity-security-flows.md` if useful;
+  - keep the page within 900 words or justify it;
+  - in `docs/05-security-compliance-responsible-ai/control-baseline.md`, add two rows after "Anthropic models" in the same columns: OpenAI-operated models "On" and SpaceXAI models "Off until evaluated in section 11", each with Microsoft's default and [S-549] or [S-550]; add both sources to References;
+  - in `docs/05-security-compliance-responsible-ai/index.md`, extend the North Star defaults sentence to name OpenAI-operated models (on) and SpaceXAI models (off until evaluated), citing [S-549] and [S-550] in References.
+- [ ] T022 [US3] Register in `docs/12-appendix/source-register.md` the sources first cited by the US3 pages (S-544 to S-548 and S-552; T004 already added S-549 and S-550) with `sources_011.py add`, and `sources_011.py used 02` for reused ids. Refresh the register notes of S-230 (page updated 2026-11-19; URL redirects to `/copilot/plan/manage-public-web-access`; title now includes "and Microsoft Copilot Chat"), S-115 (updated 2026-11-24), S-221 (dated 2026-11-25), and S-317 (updated 2026-11-26) as minimal factual corrections (depends on T019–T021).
+- [ ] T023 [US3] Run `pwsh -File tools/validate-docs.ps1` and fix failures in `data-identity-security-flows.md`, its diagram, and in the three section 05 pages and the diagram edited by T021 (depends on T022).
+
+**Checkpoint**: Boundaries, connected services, flows, and AI outside the platform are reviewable.
+
+---
+
+## Phase 6: User Story 4 - Keep the architecture consistent across sections (Priority: P2)
+
+**Goal**: Names and links are consistent across section 02, sections 03 to 11, the glossary, and the traceability view.
+
+**Independent Test**: Comparing the names in section 02 with the glossary, the traceability view, and the section 03 to 11 overview pages finds no conflicting names, and every section overview links section 02 (spec US4, SC-005).
+
+- [ ] T024 [US4] Update `docs/12-appendix/traceability.md` (FR-017):
+  - update the seven component rows so their Capability, Realizing product, and Sections columns reflect sections 03 to 11. Each Capability cell ends with a link to its catalog anchor, for example `([catalog](../02-target-architecture/logical-architecture.md#logical-architecture-control-plane))`. The Component cell keeps the exact glossary name, the Sections cell only comma-separated section numbers, and the Requirements cell the existing ids, because the validator checks all three (analysis decision 2026-11-26, second pass);
+  - complete the `## Program functions` table that T003 started, in the same columns ("Program function | Capability | Realizing product | Sections | Requirements"), with the six rows of research R11. The adoption program keeps the current row's capability, products, sources, sections, and requirements; the other five name their realizing products, owning sections, and the `specs/001-north-star-docs-foundation/spec.md` requirement ids they support. Each Capability cell ends with a link to `../02-target-architecture/operations-governance-adoption.md` (analysis decisions 2026-11-26, first and second pass);
+  - update the introduction: the first table maps the seven architecture components and the second the six program functions; the building block catalog in section 02 holds the detail, and this view is its index.
+- [ ] T025 [US4] Add `- [Target architecture](../02-target-architecture/index.md)` to the Related sections of `docs/03-licensing-and-cost/index.md`, `docs/04-governance-operating-model/index.md`, `docs/05-security-compliance-responsible-ai/index.md`, `docs/07-adoption-change/index.md`, `docs/09-measurement-kpis/index.md`, and `docs/11-continuous-evaluation/index.md` (FR-001; sections 06, 08, and 10 already have one).
+- [ ] T026 [US4] Check names across `docs/` (FR-019):
+  - search for each of the seven component names and their likely variants (for example "Control Plane", "Data & action plane", "Extensibility layer", "Observability plane");
+  - search the section 02 building block names in the section 03 to 11 overview pages;
+  - correct conflicting component names minimally. Where a section 02 building block name differs from its owning section's term, change the section 02 name to that term in the same task, on every section 02 page, in every section 02 diagram label (re-rendered), and in `catalog-011-draft.json` (analysis decision 2026-11-26, second pass); a combined name built from section terms is allowed. Correct a real conflict between sections 03 to 11 minimally, with a decision record; no follow-ups (analysis decision 2026-11-26);
+  - record any substantive correction in `docs/12-appendix/decision-log.md`;
+  - leave section 01 unchanged; it will be rewritten later.
+- [ ] T027 [US4] Run the coverage check from `quickstart.md` §2 with a short session-local script (`coverage_011.py`):
+  - collect the relative links on the eight section 02 pages (the index may not exist yet, in which case run it again in T042);
+  - resolve them to paths, and compare with the 75 content pages of sections 03 to 11;
+  - add a link on the right view page for any unreached page (FR-020).
+
+**Checkpoint**: Names and cross-links are consistent.
+
+---
+
+## Phase 7: User Story 5 - See how the architecture grows through maturity stages (Priority: P2)
+
+**Goal**: A program lead or the AI council sees the building blocks by stage (on `dependencies-and-maturity.md`, from T015) and the program functions that run the platform, without restated criteria.
+
+**Independent Test**: For each maturity stage, a reader names the building blocks it introduces or extends and reaches the section 10 detail in under 10 minutes; the six program functions show which component each acts on (spec US5, SC-010).
+
+- [ ] T028 [P] [US5] Create `docs/02-target-architecture/operations-governance-adoption.md` (audience: program lead, platform owner, AI council, cost owner, enterprise architect). It covers:
+  - the program functions table "Program function | Section | Roles | Acts on | Detail" with the six rows of research R11. The Detail cell links each function's pages: the four section 03 pages; the eight section 04 pages; the six section 07 pages; the five section 09 pages; the eight section 10 pages; the nine section 11 pages;
+  - a component-to-function view in short sentences: Observability feeds the measurement program and continuous evaluation; the Control plane is governed by the operating model and forums; the experiences are rolled out by the adoption program and the cost management cycle; all components advance through roadmap and maturity;
+  - the section 02 currency rule (FR-017): the building block statuses and quality attributes are re-checked under the [section 11 process and currency](../11-continuous-evaluation/process-and-currency.md); any change that adds, renames, or removes a building block, realizing product, or integration path in sections 03 to 11 updates section 02 in the same change ([contributing guide](../contributing.md));
+  - generic diagram `D-02-15` "Program around the platform" (Mermaid): the six program functions around the seven components, with labeled arrows (for example cost management cycle → spending policies and cost management; continuous evaluation → Copilot settings and release controls);
+  - deferred: "Organization-specific program calendars and RACI (deepen in an organization-specific annex, outside the North Star)".
+- [ ] T029 [US5] Create `docs/02-target-architecture/diagrams/operations-governance-adoption.drawio.svg` and embed it as `D-02-16` "Operations and governance in Microsoft products", with Sources citing DR-133, DR-100, and DR-118 (depends on T028):
+  - **Boundaries**:
+    - program forums: `People Team` glyph (AI council, Copilot center of excellence);
+    - Microsoft 365 tenant: labeled shape for the Microsoft 365 admin center (Copilot settings, Message center, cost management, reports); Agent 365 icon; labeled shape for Microsoft Purview; labeled shape for Viva Insights;
+    - Azure: Cost Management icon;
+    - program records: `Data Trending` glyph for the measurement data store; `Clipboard Task List` glyph for the evaluation record; `Flag` glyph for the roadmap.
+  - **Numbered steps**:
+    1. Cost owners manage spending policies and showback in cost management.
+    2. Forums decide on requests, exceptions, and stage gates.
+    3. The adoption program rolls out waves and gathers feedback.
+    4. Reports, Viva Insights, Purview, and Agent 365 feed the measurement data store.
+    5. Continuous evaluation turns Message center changes into decisions applied in the admin center and Agent 365.
+    6. The roadmap and stage gates advance the platform.
+- [ ] T030 [US5] Update `docs/12-appendix/revalidation-checklist.md` (FR-017, SC-014): add a "Target architecture items" heading before "How to revalidate", with one item each for:
+  - building block statuses: one item that names each preview or Frontier building block and each building block that needs a plan beyond the baseline, and re-checks the catalog's status column for the rest (analysis decision 2026-11-26);
+  - SLA scope [S-534];
+  - documented service limits [S-139], [S-537], [S-538], [S-540], [S-340], [S-087], [S-551];
+  - Microsoft-connected services and their EU Data Boundary dates [S-231], [S-238], [S-549], [S-550], [S-230];
+  - Shadow AI and third-party agent observability status [S-544], [S-081];
+  - unified Copilot app and Cowork surfaces [S-541], [S-539];
+  - official icon availability for products without icons;
+  - the product naming on Learn [S-020].
+- [ ] T031 [US5] Run `pwsh -File tools/validate-docs.ps1` and fix failures in `operations-governance-adoption.md`, its diagram, and `docs/12-appendix/revalidation-checklist.md` (depends on T028–T030).
+
+**Checkpoint**: Program functions and the currency rule exist.
+
+---
+
+## Phase 8: User Story 6 - Present the architecture to stakeholders (Priority: P3)
+
+**Goal**: The overview and its poster work on their own in a steering meeting; illustrations add appeal without replacing the diagrams.
+
+**Independent Test**: A stakeholder who has not read the documentation explains the platform's main parts and flows in three sentences after viewing the poster for five minutes (spec US6, SC-011); every diagram and illustration is legible in grayscale (SC-008, SC-012).
+
+- [ ] T032 [US6] Rewrite `docs/02-target-architecture/index.md` completely as the section overview per `contracts/architecture-page.md`, with the title "Target architecture" (audience: enterprise architect, platform owner, security and compliance reviewer, program lead, executive sponsor). It contains:
+  - a summary: one platform with two experiences on shared planes, under one Control plane and Observability; summarizes sections 03 to 11; Copilot Studio out of scope; the commercial cloud and a single production tenant;
+  - the components at a glance table "Component | What it does | Main Microsoft products | Detail" (seven rows, each linking its catalog anchor on `logical-architecture.md`);
+  - the reading path table "Question | Page" for the seven view pages, with the questions of research R1;
+  - the "Where the detail lives" table "Question | Section" for sections 03 to 11: nine rows, each a short reader question (for example "How is it licensed, and what does it cost?" → 03 Licensing and cost) (analysis decision 2026-11-26, third pass);
+  - the role table "Role | Uses section 02 to";
+  - key recommendations (3–7), each linking a view page;
+  - known limitations: product naming, SLA scope, preview items, sovereign cloud caveats, each with status and date;
+  - generic diagram `D-02-01` "Platform at a glance" (Mermaid), replacing the old D-02-01 "Capability context": users → the two experiences → the Extensibility plane and the Data and action plane → external systems; the Control plane applies to all (dashed); telemetry flows to Observability; the program functions sit around them.
+
+  Remove the old layer sections, recommendations, and diagrams D-02-02 and D-02-03; their content now lives on the view pages. Replace "Deferred: component-level reference designs and sizing (deepen in 02-target-architecture)" with `- Covered in [Reference designs](../08-integration-workflows/reference-designs.md), [Hosting architecture](../08-integration-workflows/hosting-architecture.md), and [Entitlements and license planning](../03-licensing-and-cost/entitlements-and-license-planning.md).` (FR-016). Keep the pointers to tenant and environments and the network runbook. Add "Deferred: Organization-specific architecture decisions and deviations from the North Star (deepen in an organization-specific annex, outside the North Star)".
+- [ ] T033 [US6] Create the poster `docs/02-target-architecture/diagrams/architecture-on-a-page.drawio.svg` and embed it in `index.md` as `D-02-02` "Architecture on a page"; delete `docs/02-target-architecture/diagrams/solution-overview.drawio.svg` (depends on T032; FR-007):
+  - canvas about 1600 × 900;
+  - a grid (analysis decision 2026-11-26): one color band per component as a row, using the T001 `fill` option, with the component name as the band title and light fills that stay distinct in grayscale;
+  - the seven trust boundaries as titled columns, left to right: user devices and client surfaces, Microsoft 365 service boundary, tenant, Microsoft-connected services, the organization's Azure subscription, external and vendor-hosted systems, AI outside the platform;
+  - each main building block, with its official icon or labeled shape and its catalog name, in the cell of its component and boundary;
+  - decide while drawing where the AI outside the platform entries (which aren't building blocks) and building blocks that span boundaries go, and explain the choice in the Description (analysis decision 2026-11-26, second pass);
+  - the main integrations as numbered arrows.
+  - **Numbered steps**:
+    1. Users on managed devices reach the experiences through the client surfaces.
+    2. Microsoft 365 Copilot and Copilot Chat assist in familiar apps; Copilot Cowork runs delegated tasks with approval.
+    3. Extensions from the Extensibility plane add skills, plugins, connectors, and agents.
+    4. The Data and action plane grounds and acts on Microsoft 365 content and approved external systems, including components in the organization's Azure subscription.
+    5. The Control plane applies identity, data protection, lifecycle, threat, and release controls.
+    6. Optional AI model providers, web search, and Cowork browsing process prompts outside the core boundary where enabled, each under its processor role as Microsoft documents it.
+    7. AI outside the platform is discovered, governed, or blocked.
+    8. Observability collects usage, cost, audit, and quality telemetry for the program.
+
+  Render the poster to PNG at full size and in grayscale; review legibility at slide size.
+- [ ] T034 [P] [US6] Create the hero illustration `docs/02-target-architecture/images/platform-hero.svg` (R14): generate an icon-free, text-free background (one platform with two experiences on shared planes, abstract shapes and people) with the image tool, and save the raw PNG in the session folder. Compose the SVG with the background scaled with Pillow to about 1200 pixels wide and embedded as JPEG (at most about 400 KB per SVG), the official Microsoft Entra ID, Agent 365, and Intune icons placed on top unmodified with product names, labeled shapes for Microsoft 365 Copilot and Copilot Cowork, and the label "Illustrative". Embed it in `index.md` under Key considerations, with alt text and the caption (depends on T032).
+- [ ] T035 [P] [US6] Create `docs/02-target-architecture/images/integrations-map.svg` the same way: the background shows the platform reaching business systems, vendors, and the organization's Azure subscription; place the API Management, Microsoft Foundry, and Agent 365 icons on top. Embed it in `integrations.md` under Key considerations.
+- [ ] T036 [P] [US6] Create `docs/02-target-architecture/images/trust-boundaries.svg` the same way: the background shows nested boundaries from the device to external systems; place the Microsoft Entra ID, Intune, and Microsoft Entra Internet Access icons on top, and labeled shapes for Microsoft Purview and Microsoft Defender XDR. Embed it in `data-identity-security-flows.md`.
+- [ ] T037 [P] [US6] Create `docs/02-target-architecture/images/maturity-journey.svg` the same way: the background shows five stages as a path; place stage names as text and the Agent 365 icon at the Agentic enterprise stage. Embed it in `dependencies-and-maturity.md`.
+- [ ] T038 [US6] Review all four illustrations (depends on T034–T037). Render each SVG to PNG in color and in grayscale and confirm:
+  - the "Illustrative" label is legible;
+  - the icons are unmodified, with names;
+  - no text or logos were drawn by the image model;
+  - alt text and caption are present;
+  - each SVG is at most about 400 KB, with no separate exported image committed.
+
+  Record in research R14 any added illustration and its reason.
+
+**Checkpoint**: The overview, poster, and illustrations are presentation-ready.
+
+---
+
+## Phase 9: Cross-Cutting Updates
+
+**Purpose**: README, contributing guide, and registers, and the final consistency sweep.
+
+- [ ] T039 Update `docs/README.md` and `docs/contributing.md` (depends on T032):
+  - README section table: change the section 02 purpose to "Architecture overview: components and building blocks, solution, integrations, dependencies and maturity, security flows, and operations"; the status stays foundation;
+  - README sentence on the product-specific overview diagram: "[D-02-02 Architecture on a page](./02-target-architecture/index.md)", which uses official Microsoft icons where they exist;
+  - contributing topic lookup: replace "Component names and architecture layers" with rows for each section 02 page ("Components and building blocks" → `02 Logical architecture`; "Microsoft products, licensing baseline, and quality attributes" → `02 Solution architecture`; "Integration paths" → `02 Integrations`; "Dependencies and building blocks by stage" → `02 Dependencies and maturity`; "Trust boundaries and security flows" → `02 Data, identity, and security flows`; "Program functions" → `02 Operations, governance, and adoption`; "Architecture principles and decisions" → `02 Context and capabilities`; "Architecture overview" → `02 Target architecture`);
+  - contributing follow-up table: remove the row "02 | Component-level reference designs and sizing | 02-target-architecture", and add rows for the new section 02 deferred topics, matching each page's wording (organization-specific annex, or `12-appendix` for government and sovereign cloud variants);
+  - add the same-change rule under "Ownership and one home per topic" in the contributing guide (analysis decision 2026-11-26): "A change that adds, renames, or removes a building block, realizing product, or integration path in sections 03 to 11 updates the section 02 catalog and diagrams in the same change.";
+  - confirm with a search that every follow-up row matches a `Deferred:` entry in `docs/`, and that no row points to `02-target-architecture` for content section 02 now covers.
+- [ ] T040 Update `docs/12-appendix/diagram-index.md`: replace the rows D-02-01 "Capability context", D-02-02 "Logical architecture", and D-02-03 "Solution overview" with D-02-01 to D-02-16 in id order, with title, tier, section `02`, and source (inline, or the `.drawio.svg` path); confirm that each id appears once (depends on T033).
+- [ ] T041 Search all of `docs/` for statements that conflict with the new section 02, and fix them:
+  - references to `solution-overview.drawio.svg` or the old D-02-01 to D-02-03 titles;
+  - "Component-level reference designs and sizing (deepen in 02-target-architecture)";
+  - descriptions of a component or its licensing that contradict the catalog or DR-117 and DR-132 (for example Agent 365 tool control described as needing Agent 365);
+  - section 02 content restated elsewhere, and content homed in sections 03 to 11 restated in section 02 (SC-004).
+
+  Record substantive corrections in the decision log; keep corrections outside section 02 minimal and factual (FR-001). Leave section 01 unchanged.
+
+---
+
+## Phase 10: Polish & Validation
+
+- [ ] T042 Run `pwsh -File tools/validate-docs.ps1` across all docs and fix the remaining failures and warnings; every link between section 02 pages now resolves. Then confirm that:
+  - pages above 900 words appear only with a justification;
+  - `git ls-files docs/assets` prints nothing;
+  - no page in `docs/` outside `12-appendix/decision-log.md` contains "decided 20", "plan decision", or "analysis decision";
+  - only cited ids from S-534 to S-552 are registered;
+  - the coverage script `coverage_011.py` reports 0 unreached pages (SC-013);
+  - no section 02 page mentions multiple tenants or contains a worked example of its own;
+  - the Design Views in `specs/011-target-architecture/plan.md` link to `docs/02-target-architecture/diagrams/architecture-on-a-page.drawio.svg` (D-02-02), the link resolves, and the traceability view matches the delivered pages and diagram ids. The pull request approves the spec, plan, and docs together, so it isn't opened for approval while this link fails (constitution workflow gate).
+- [ ] T043 Render all section 02 Mermaid diagrams in the integrated browser, and all section 02 `.drawio.svg` files and illustrations to PNG. Check that:
+  - numbered markers match each Steps list and labels don't overlap;
+  - diagrams and illustrations read in grayscale;
+  - legends list only the icons and gaps shown;
+  - only official icons are used, with no Copilot Studio icon and no unofficial logos;
+  - component and building block names match the catalog, and every product shown is named in a catalog product cell (SC-005, SC-008, SC-012).
+- [ ] T044 Spot-check five claims in `docs/02-target-architecture/` against Microsoft Learn, and record the claim, source id, and outcome for the PR description (SC-006):
+  - the SLA covers Microsoft 365 Copilot and has no entry for Copilot Cowork or Microsoft Agent 365 [S-534];
+  - OpenAI-operated models are a Microsoft subprocessor inside the EU Data Boundary [S-549];
+  - SpaceXAI models are an opt-in independent processor for Cowork [S-550];
+  - Agent 365 Shadow AI is public preview and needs Microsoft 365 E5 and Defender for Endpoint [S-544];
+  - declarative agent instructions are limited to 8,000 characters [S-139] (implementation correction 2026-11-26).
+- [ ] T045 Run the reader tests in `specs/011-target-architecture/quickstart.md` (SC-001, SC-002, SC-003, SC-010, SC-011) and the structural and cross-section checks (SC-004 to SC-009, SC-012 to SC-014), and record the results for the PR description.
+- [ ] T046 Commit `docs/` and `specs/011-target-architecture/` with Conventional Commit messages (for example `docs(architecture): add target architecture overview and view pages`, `docs(appendix): register target architecture sources, terms, and decisions`, and `docs(cross-section): link sections to the target architecture`), push the branch, and open a pull request titled `docs(architecture): add target architecture overview`. Using `--body-file`, include:
+  - the constitution compliance check against the five core principles and the workflow gate (the plan's design views and traceability view);
+  - the spot-check results;
+  - the reader test results;
+  - the coverage result.
+
+---
+
+## Dependencies & Execution Order
+
+### Phase Dependencies
+
+- **Setup (Phase 1)**: none.
+- **Foundational (Phase 2)**: depends on Setup; blocks all stories (glossary terms, decision records).
+- **User stories (Phases 3–8)**: depend on Foundational. Pages are separate files and can be written in parallel. The shared files are edited one task at a time: `docs/12-appendix/*`, `docs/02-target-architecture/index.md`, the pages of sections 03 to 11, the README, and the contributing guide.
+- **Cross-cutting (Phase 9)**: depends on all story pages and the poster.
+- **Polish (Phase 10)**: depends on all previous phases.
+
+### User Story Dependencies
+
+- **US1 (P1)**: independent after Foundational. The catalog (T005) sets the building block names every other page uses; the names are pre-set in `catalog-011-draft.json`, so the other stories can draft in parallel.
+- **US2 (P1)**: uses the catalog names; independent otherwise.
+- **US3 (P1)**: uses the catalog names. T021 edits section 05, which is a shared file.
+- **US4 (P2)**: runs after US1 to US3 exist; T027 runs again in T042 once all pages exist.
+- **US5 (P2)**: links the building blocks by stage (T015) and the section 11 currency process; independent otherwise.
+- **US6 (P3)**: runs last. The overview links all view pages, the poster summarizes the catalog, and the illustrations embed in the US2 and US3 pages.
+
+## Parallel Example: After Phase 2
+
+```text
+Task: "Create docs/02-target-architecture/logical-architecture.md ..."            (T005)
+Task: "Create docs/02-target-architecture/context-and-capabilities.md ..."        (T007)
+Task: "Create docs/02-target-architecture/solution-architecture.md ..."           (T009)
+Task: "Create docs/02-target-architecture/integrations.md ..."                    (T013)
+Task: "Create docs/02-target-architecture/dependencies-and-maturity.md ..."       (T015)
+Task: "Create docs/02-target-architecture/data-identity-security-flows.md ..."    (T019)
+Task: "Create docs/02-target-architecture/operations-governance-adoption.md ..."  (T028)
+```
+
+Each diagram task follows its page task. The illustrations T034 to T037 run in parallel after T032. Register tasks run one at a time.
+
+## Implementation Strategy
+
+### MVP (User Story 1)
+
+1. Phases 1 and 2.
+2. Phase 3: the catalog, the principles and decisions, and the solution view.
+3. Validate and review. Links to later section 02 pages stay unresolved until those stories run.
+
+### Incremental Delivery
+
+1. US1, then US2, then US3 (P1: the catalog; integrations and dependencies; boundaries and flows, with the section 05 provider addition).
+2. US4, then US5 (consistency and coverage; program functions and currency).
+3. US6 (overview, poster, and illustrations).
+4. README, contributing guide, registers, consistency sweep, and polish, then the PR.
+
+### Notes
+
+- Never commit icon sets, raw generated images, customer data, tenant identifiers, real dates, or secrets.
+- Commit after each phase with `type(scope): description`.
