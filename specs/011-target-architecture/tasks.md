@@ -187,7 +187,7 @@
 
 **Independent Test**: For 10 sample building blocks, a reader names the component, realizing product, and owning section using only `logical-architecture.md`, `context-and-capabilities.md`, and `solution-architecture.md` (spec US1, SC-001).
 
-- [ ] T005 [P] [US1] Create `docs/02-target-architecture/logical-architecture.md` (audience: enterprise architect, platform owner, security and compliance reviewer, maker/developer), with a `length-justification` (the catalog keeps all 44 building blocks with their products, status, stage, and owning page on one page, so every architecture question starts from one table set). It covers:
+- [X] T005 [P] [US1] Create `docs/02-target-architecture/logical-architecture.md` (audience: enterprise architect, platform owner, security and compliance reviewer, maker/developer), with a `length-justification` (the catalog keeps all 44 building blocks with their products, status, stage, and owning page on one page, so every architecture question starts from one table set). It covers:
   - the component model: the seven components in canonical order, each with a one-sentence purpose matching the glossary and two to four responsibilities;
   - one catalog table per component under `### Logical architecture: <component>`, in the format "Building block | What it is | Microsoft product or capability | Status (date) | Stage | Detail", with the 44 rows of research R3 and `catalog-011-draft.json`:
     - "What it is" is one line that links the glossary term where one exists;
@@ -209,7 +209,7 @@
   - deferred: "Organization-specific building block choices and owners (deepen in an organization-specific annex, outside the North Star)".
 
   If T005 refines a building block name, update `catalog-011-draft.json` in the same task.
-- [ ] T006 [US1] Create `docs/02-target-architecture/diagrams/logical-architecture.drawio.svg` and embed it in `logical-architecture.md` as `D-02-06` "Components and building blocks", with Steps, Legend, Caption, Description, and Sources "North Star design ([decision log](../12-appendix/decision-log.md), DR-133)" plus the icon sources (depends on T005):
+- [X] T006 [US1] Create `docs/02-target-architecture/diagrams/logical-architecture.drawio.svg` and embed it in `logical-architecture.md` as `D-02-06` "Components and building blocks", with Steps, Legend, Caption, Description, and Sources "North Star design ([decision log](../12-appendix/decision-log.md), DR-133)" plus the icon sources (depends on T005):
   - **Boundaries**: one titled box per component, each listing its main building blocks as labeled shapes or icons:
     - Users and personas: `People` glyph;
     - Microsoft 365 Copilot experience: labeled shapes for Microsoft 365 Copilot and Copilot Chat; `Phone Laptop` glyph for client surfaces;
@@ -225,7 +225,7 @@
     4. The Control plane applies identity, data protection, lifecycle, and threat controls to every component.
     5. Every component sends usage, cost, audit, and quality telemetry to Observability.
     6. Observability feeds the program functions on [Operations, governance, and adoption](./operations-governance-adoption.md).
-- [ ] T007 [P] [US1] Create `docs/02-target-architecture/context-and-capabilities.md` (audience: enterprise architect, executive sponsor, program lead, AI council). It covers:
+- [X] T007 [P] [US1] Create `docs/02-target-architecture/context-and-capabilities.md` (audience: enterprise architect, executive sponsor, program lead, AI council). It covers:
   - business capabilities: assisted work in familiar apps (Microsoft 365 Copilot experience), delegated multi-step work with approval (Copilot Cowork experience), reusable skills, tools, and agents (Extensibility plane), grounding and actions on data (Data and action plane), trust, cost, and lifecycle control (Control plane), and usage, cost, audit, and quality insight (Observability) [S-020], [S-021];
   - personas, in one sentence linking [section 07 personas](../07-adoption-change/personas-and-scenarios.md) and [section 03 entitlements](../03-licensing-and-cost/entitlements-and-license-planning.md);
   - the scope boundary: Copilot Studio out of scope; the commercial cloud; a single production tenant; government and sovereign clouds as caveats (link [section 01](../01-vision-and-scope/index.md) for the program scope, without restating it);
@@ -233,7 +233,7 @@
   - the decisions-at-a-glance table "Layer | Decision | Record" with the 19 rows of research R10 (DR-061 with DR-095, and DR-050 with DR-052, share a row). Each row is one sentence linking `../12-appendix/decision-log.md` and naming the latest amendment (for example DR-013 amended by DR-117). Context and options are not restated;
   - generic diagram `D-02-03` "Capability context" (Mermaid): users and personas → the six business capabilities labeled with their component → enterprise data and approved external systems; the Control plane governs all (dashed); telemetry flows to Observability;
   - deferred: "Organization-specific capability priorities and principle exceptions (deepen in an organization-specific annex, outside the North Star)".
-- [ ] T008 [US1] Create `docs/02-target-architecture/diagrams/context-and-capabilities.drawio.svg` and embed it as `D-02-04` "Capabilities realized by Microsoft products", with Sources citing DR-135 (depends on T007):
+- [X] T008 [US1] Create `docs/02-target-architecture/diagrams/context-and-capabilities.drawio.svg` and embed it as `D-02-04` "Capabilities realized by Microsoft products", with Sources citing DR-135 (depends on T007):
   - **Boundaries**:
     - users: `People Community` glyph;
     - Microsoft 365 service: labeled shapes for Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork;
@@ -246,7 +246,7 @@
     3. Both draw on organizational data the user may access, and on approved external systems.
     4. Microsoft Entra, Microsoft Purview, and Microsoft Agent 365 govern identity, data, and agents.
     5. Usage, cost, and audit insight feeds the program.
-- [ ] T009 [P] [US1] Create `docs/02-target-architecture/solution-architecture.md` (audience: enterprise architect, platform owner, security and compliance reviewer, cost owner), with a `length-justification` only if the page exceeds 900 words. It covers:
+- [X] T009 [P] [US1] Create `docs/02-target-architecture/solution-architecture.md` (audience: enterprise architect, platform owner, security and compliance reviewer, cost owner), with a `length-justification` only if the page exceeds 900 words. It covers:
   - products by boundary, in the table "Boundary | Microsoft products and services | License (03)": the Microsoft 365 service boundary; the tenant; the organization's Azure subscription; and user devices;
   - the license baseline (FR-008): Microsoft 365 E5 plus Microsoft 365 Copilot, plus Microsoft Agent 365 (stand-alone or in Microsoft 365 E7) for premium agent controls [S-081], [S-069]; Copilot Credits and pay-as-you-go on an Azure subscription [S-062], [S-066]; E3 fallbacks linked to the [control baseline](../05-security-compliance-responsible-ai/control-baseline.md); prices linked to [section 03](../03-licensing-and-cost/purchasing-and-bundles.md);
   - tenancy and residency: one production tenant with Microsoft 365 Multi-Geo, or the EU Data Boundary where the organization relies on it, linking [tenant and environments](../08-integration-workflows/tenant-and-environments.md); Copilot data residency [S-105]; Cowork in-country storage for listed geographies [S-105], linking [compliance and privacy](../05-security-compliance-responsible-ai/compliance-and-privacy.md);
@@ -254,7 +254,7 @@
   - the product naming note (Learn says "Microsoft Copilot" and "Microsoft Copilot Chat"; the SLA says "Microsoft 365 Copilot app"; the glossary names are kept, verified 2026-11-26) [S-020], [S-534];
   - generic diagram `D-02-07` "Solution layers" (Mermaid): user devices → Microsoft 365 service boundary (experiences, Microsoft Graph, Work IQ) → tenant (Copilot settings, policies, registry) → the organization's Azure subscription (custom integration components, custom-engine agents) → external systems; Microsoft-connected services beside the service boundary;
   - deferred: "Government and sovereign cloud architecture variants (deepen in 12-appendix)" and "Organization-specific sizing and capacity plans (deepen in an organization-specific annex, outside the North Star)".
-- [ ] T010 [US1] Create `docs/02-target-architecture/diagrams/solution-architecture.drawio.svg` and embed it as `D-02-08` "Solution architecture", the detailed product view, with Sources citing DR-133 (depends on T009):
+- [X] T010 [US1] Create `docs/02-target-architecture/diagrams/solution-architecture.drawio.svg` and embed it as `D-02-08` "Solution architecture", the detailed product view, with Sources citing DR-133 (depends on T009):
   - **Boundaries**:
     - user devices: `Phone Laptop` glyph; Intune icon;
     - Microsoft 365 service boundary: labeled shapes for Microsoft 365 Copilot, Copilot Chat, Copilot Cowork, Microsoft Graph, and Work IQ; `Database` glyph for SharePoint, OneDrive, Exchange, and Teams content;
@@ -269,8 +269,8 @@
     5. Microsoft Agent 365 governs agents and tools.
     6. Custom integration components and custom-engine agents run in the organization's Azure subscription behind API Management.
     7. Integrations reach SaaS, vendor, and on-premises systems.
-- [ ] T011 [US1] Register the sources first cited by the US1 pages in `docs/12-appendix/source-register.md`: run `sources_011.py add` for the new ids cited in T005–T010 (for example S-534 to S-543 and S-551), and `sources_011.py used 02` for every reused id that does not yet list `02` (depends on T005–T010).
-- [ ] T012 [US1] Run `pwsh -File tools/validate-docs.ps1` and fix failures in the US1 files. Links to section 02 pages created by later stories may stay unresolved until T042. Confirm that the catalog has 42–44 rows and that every Detail link resolves (depends on T011).
+- [X] T011 [US1] Register the sources first cited by the US1 pages in `docs/12-appendix/source-register.md`: run `sources_011.py add` for the new ids cited in T005–T010 (for example S-534 to S-543 and S-551), and `sources_011.py used 02` for every reused id that does not yet list `02` (depends on T005–T010).
+- [X] T012 [US1] Run `pwsh -File tools/validate-docs.ps1` and fix failures in the US1 files. Links to section 02 pages created by later stories may stay unresolved until T042. Confirm that the catalog has 42–44 rows and that every Detail link resolves (depends on T011).
 
 **Checkpoint**: The catalog, the principles and decisions, and the solution view exist; US1 is testable.
 
