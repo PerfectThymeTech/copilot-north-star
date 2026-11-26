@@ -1,0 +1,237 @@
+# Feature Specification: Vision and Scope
+
+**Feature Branch**: `012-vision-and-scope`
+
+**Created**: 2026-11-26
+
+**Status**: Draft
+
+**Input**: User description: "In this spec I want you to work on the vision and scope (docs/01-vision-and-scope) of implementing Microsoft 365 Copilot and Cowork within the organization, defining the strategic objectives, desired outcomes, and boundaries for the adoption and integration of these platforms. Consider all content in this section to be a placeholder. All content can be overwritten or refined as the vision and scope for Microsoft 365 Copilot and Cowork within the organization becomes clearer. Base the content on the overall target architecture, and the content sections 03 to 11, which provide detailed guidance on implementing each component and integration point within the organization. Consider all other sections to be final. You should focus on aligning the vision and scope with the target architecture and the detailed guidance provided in the subsequent sections and you have to make sure readers are being caught when reviewing this first section, ensuring clarity and engagement for all stakeholders. Use clear headings, concise language, and visual aids where appropriate to make the vision and scope easily understandable and compelling for all readers. Consider the 900 word limit to be aspirational to ensure concise and focused documentation of the governance operating model. If you go beyond this limit, ensure that the additional content adds significant value and clarity to the governance framework being described. Use great visuals and generated images to catch the reader's attention and make complex concepts easier to understand."
+
+## Context
+
+The section folder `docs/01-vision-and-scope` holds one foundation page, "Vision and scope" (status foundation, last reviewed 2026-11-16). It contains:
+
+- a vision paragraph and five pillars (experiences, extensibility, trust, measured value, evidence-gated evolution);
+- an in-scope and out-of-scope list, with Copilot Studio out of scope;
+- "guiding principles" that restate the five constitution principles, which govern how the documentation is written rather than how the program runs;
+- an audiences table for nine of the thirteen canonical roles, a cloud assumption, and a map of the six topics of the original brief;
+- two diagrams: D-01-01 "North Star pillars and scope boundary" (Mermaid) and D-01-02 "North Star scope: in scope and out of scope" (`diagrams/north-star-scope.drawio.svg`);
+- known limitations verified on 2026-11-13.
+
+All of it is a placeholder written before sections 02 to 11 matured, and it MAY be overwritten. Sections 02 to 11 are final and are the basis for this section:
+
+- **02 Target architecture**: one platform with two experiences on shared planes, under one Control plane and Observability; seven components; 44 building blocks; six platform principles that "apply the program's guiding principles" in section 01; seven views; the overview's D-02-17 "North Star enterprise architecture"; the scope boundary (Copilot Studio out, commercial cloud, one production tenant).
+- **03 to 11**: two cost models and the license baseline (03); the hub-and-spoke operating model with the AI council and the Copilot center of excellence, and risk tiers (04); the control baseline with E3 fallbacks (05); extensions built, released, and published at scale (06); personas, waves, and sustained use (07); integration patterns and the single production tenant (08); 16 KPIs in eight dimensions (09); five maturity stages with evidence-gated stage gates (10); and two evaluation loops that keep the platform current (11).
+
+Other pages depend on section 01:
+
+- section 02 links it for the program scope and vision, its guiding principles, and sovereign cloud caveats, and states as a known limitation that section 01 will be rewritten after sections 02 to 12;
+- section 07's adoption strategy says each wave outcome serves "an organizational objective and the digital transformation strategy in Vision and scope";
+- the contributing guide's topic lookup routes "Which products and clouds are covered" to section 01, and its follow-up table holds "01 | Non-commercial cloud guidance | 12-appendix";
+- the documentation home `docs/README.md` carries a short Vision and Scope of its own, a section table row for 01, and the generic overview diagram D-00-01;
+- the diagram index lists D-01-01 and D-01-02.
+
+The researcher's first draft in `docs/reference/` is input only (DR-004).
+
+## Clarifications
+
+### Session 2026-11-26
+
+- Q: Should section 01 stay a single page, or become an overview plus a few pages? → A: A single page that carries everything, with rich visuals; it exceeds 900 words with a recorded justification. It must also highlight the strategic and core design areas.
+
+## User Scenarios & Testing *(mandatory)*
+
+### User Story 1 - Grasp the North Star in minutes (Priority: P1)
+
+An executive sponsor, a business owner, or an AI council member opens section 01 first. Within a few minutes they understand what the program aims for, why now, what it will deliver, where its boundaries are, and how it grows, and they want to keep reading.
+
+**Why this priority**: Section 01 is the entry point for every stakeholder. If it doesn't catch and orient readers, the depth of sections 02 to 11 goes unread.
+
+**Independent Test**: A stakeholder who hasn't read the documentation reads the section 01 page and its vision visual for five minutes, then states the vision, at least three strategic objectives, the strategic and core design areas, and the main scope boundaries.
+
+**Acceptance Scenarios**:
+
+1. **Given** the section 01 page, **When** the reader starts reading, **Then** the vision statement, a short case for change, the strategic objectives at a glance, and the scope boundary appear before any detailed table.
+2. **Given** the vision-on-a-page visual, **When** it's viewed alone, **Then** it shows the vision, the strategic objectives with their desired outcomes, the strategic and core design areas, the guiding principles, the scope boundary, and the five maturity stages.
+3. **Given** the design areas, **When** the reader scans them, **Then** they see the strategic design areas and the core design areas, each with the key question it answers, its headline North Star approach in one line, and a link to its section.
+4. **Given** the hero illustration, **When** the reader sees it, **Then** it conveys the idea of one platform growing into the North Star, is labeled illustrative, and makes no claim beyond the text.
+
+---
+
+### User Story 2 - Know what's in scope and what isn't (Priority: P1)
+
+A platform owner, an enterprise architect, or a security and compliance reviewer checks whether a request, product, account type, or environment is covered by the North Star, and what to do when it isn't.
+
+**Why this priority**: Clear boundaries prevent scope creep, such as designs on Copilot Studio, and set expectations for clouds and tenancy before any planning.
+
+**Independent Test**: Using only section 01, a reader classifies 10 sample requests (for example a Copilot Studio agent, a Cowork skill, a GCC High tenant, a personal Microsoft account, a second production tenant, a third-party agent) as in scope, out of scope, or in scope with a caveat, and names where to go next.
+
+**Acceptance Scenarios**:
+
+1. **Given** the scope and boundaries content, **When** the reader looks up a product or environment, **Then** it's listed as in scope, out of scope, an assumption, or a caveat, with a link to the section that holds the detail.
+2. **Given** a request that falls outside the scope, **When** the reader checks what to do, **Then** they're routed to the exception path in section 04.
+3. **Given** a boundary that section 02 also states, **When** the two are compared, **Then** they agree.
+
+---
+
+### User Story 3 - Connect the program to the organization's goals (Priority: P1)
+
+A business owner or program lead maps the North Star's strategic objectives to their organization's goals and digital transformation strategy, and sees how each objective is delivered and measured.
+
+**Why this priority**: Section 07 makes every adoption wave serve an organizational objective defined here; without objectives that link to delivery and measurement, the program becomes a license rollout.
+
+**Independent Test**: For each strategic objective, a reader names its desired outcome, the section 09 KPI dimensions that evidence it, the sections that deliver it, and the owner role, in under 10 minutes.
+
+**Acceptance Scenarios**:
+
+1. **Given** the strategic objectives, **When** the reader looks at one, **Then** they see its desired outcome, the KPI dimensions that measure it, the delivering sections, and the owner role, with no restated targets or thresholds.
+2. **Given** an organization with its own goals, **When** the reader follows the alignment guidance, **Then** they can relate each organizational goal to one or more strategic objectives without the section prescribing organization-specific content.
+3. **Given** the desired outcomes for each stakeholder group, **When** a stakeholder reads theirs, **Then** it traces to a strategic objective.
+
+---
+
+### User Story 4 - Find my starting point (Priority: P2)
+
+Each of the thirteen canonical roles finds where to start reading and which sections matter most to them.
+
+**Why this priority**: The documentation is large; a role-based reading path turns section 01 into the front door.
+
+**Independent Test**: For each canonical role, a reader reaches the role's first recommended page in under two minutes from section 01.
+
+**Acceptance Scenarios**:
+
+1. **Given** the reading paths, **When** a reader picks their role, **Then** they see two or three starting pages and the question each one answers.
+2. **Given** a topic question rather than a role, **When** the reader looks for it, **Then** section 01 links the existing topic routing instead of repeating it.
+
+---
+
+### User Story 5 - See how the program grows and who steers it (Priority: P2)
+
+A program lead or the AI council sees the journey from Foundation to Agentic enterprise, that each stage is evidence-gated, and who decides.
+
+**Why this priority**: The vision is credible only if the path to it is phased, measured, and owned (constitution Principle V).
+
+**Independent Test**: A reader names the five maturity stages in order, what each one achieves in a phrase, and who decides at a stage gate, and reaches section 10 in one click.
+
+**Acceptance Scenarios**:
+
+1. **Given** the journey content, **When** the reader reads it, **Then** they see the five stages with one line each and a link to section 10, with no restated stage criteria.
+2. **Given** the steering content, **When** the reader checks who runs the program, **Then** they see the AI council, the executive sponsor, and the program functions, linked to sections 04 and 02.
+
+---
+
+### User Story 6 - Trust the vision as Microsoft changes (Priority: P3)
+
+An enterprise architect checks that section 01's principles and claims are traceable and current.
+
+**Why this priority**: A vision that drifts from the architecture or from Microsoft's products loses credibility.
+
+**Independent Test**: Every guiding principle traces to the section 02 platform principles or decision records, and every product or scope claim cites a source with a verification date.
+
+**Acceptance Scenarios**:
+
+1. **Given** a guiding principle, **When** the reader follows it, **Then** they reach the section 02 platform principles or decision records that apply it.
+2. **Given** a product, availability, or naming statement, **When** the reader checks it, **Then** it cites a Microsoft source with status and verification date.
+
+---
+
+### Edge Cases
+
+- A request depends on Copilot Studio: it's out of scope, appears only as a scope label, and is routed to the exception path in section 04.
+- An organization runs in a government or sovereign cloud: the section states the commercial cloud assumption, names the known differences as caveats with status and date, and points to the deferred non-commercial cloud guidance.
+- An organization lacks a license tier the North Star assumes (Microsoft 365 E5, Microsoft Agent 365 or Microsoft 365 E7): the vision still holds; the section names the dependency and links the fallbacks in sections 03 and 05.
+- A user has a personal Microsoft account (for example Cowork for personal accounts): out of scope; the North Star covers work or school accounts.
+- An organization wants several production tenants: the North Star assumes one production tenant; the section links the tenant decision in section 08.
+- A stakeholder asks for numeric targets or a return on investment: section 01 states none and links section 09 targets and value measurement and section 03 unit economics.
+- A section 01 statement conflicts with sections 02 to 11: those sections are final, so section 01 is corrected.
+- Microsoft renames a product: names follow the glossary, with a dated naming note.
+- An organization already has a digital transformation strategy: the objectives are related to it, not a replacement for it.
+- Business units with different priorities: the section links section 10 federation rather than defining business-unit objectives.
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+**Scope, structure, and conventions**
+
+- **FR-001**: The guidance MUST rewrite the section folder `docs/01-vision-and-scope`; all current content is a placeholder and MAY be replaced. The folder name, the page `index.md`, and the title "Vision and scope" stay, so existing links keep working. Page structure (decided 2026-11-26): one page, `index.md`, carries all section 01 content; no subpages are added.
+- **FR-002**: The section 01 page MUST follow the foundation conventions: front matter; the ten required headings in order; a summary of at most 150 words; three to seven concise recommendations; security, governance, and measurement implications; known limitations with status and verification date; at least one deferred entry; related sections; Microsoft Learn references with source ids.
+- **FR-003**: The page SHOULD stay within about 900 words outside diagrams and references; the limit is aspirational. Because one page carries the whole section (decided 2026-11-26), it is expected to exceed the limit, and then records a one-sentence `length-justification` that states the added value; every block stays as short as its purpose allows, using tables and visuals in place of prose.
+- **FR-004**: The section MUST be written to catch and orient readers: the vision statement and a short case for change open the section; clear headings; short paragraphs; tables and visuals in place of long prose; plain language; and terms linked to the glossary instead of explained inline.
+- **FR-005**: The section 01 page MUST carry at least one generic diagram (inline Mermaid) and one product-specific diagram (`.drawio.svg` in the reference style of sections 02 to 11, with official icons, numbered markers, and a Steps list). The product-specific diagram MUST be a vision-on-a-page view that shows the vision, the strategic objectives with their desired outcomes, the strategic and core design areas, the guiding principles, the scope boundary, and the five maturity stages, readable at slide size and in grayscale.
+- **FR-006**: The section MUST include AI-generated illustrations, made with the section 02 method (DR-136): an icon-free, text-free background from the image tool, embedded as a JPEG about 1200 pixels wide in an SVG composition of at most about 400 KB, with official icons placed on top unmodified and product names as text, the label "Illustrative", alt text, and the caption "Illustrative; the diagrams on this page are authoritative". At least a hero illustration at the top of the page; up to two more where they make a concept easier to grasp (for example the journey to the North Star, or the outcomes for each stakeholder group), each with a recorded reason. The raw generated images MUST NOT be committed.
+- **FR-007**: The existing diagrams D-01-01 and D-01-02 MAY be redesigned or replaced, and `diagrams/north-star-scope.drawio.svg` deleted. Diagram ids follow reading order from D-01-01, and every reference (diagram index, README, other pages) MUST be updated.
+
+**Vision content**
+
+- **FR-008**: The section MUST state the vision in one sentence, with a short elaboration, consistent with the README vision and the section 02 summary: Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork as one enterprise platform to adopt, govern, and evolve, not a license rollout.
+- **FR-009**: The section MUST give a short case for change ("why now"), grounded in facts already established in sections 02 to 11 and cited (for example delegated multi-step work with Cowork, agents and extensions at scale, and Microsoft's monthly change cadence), with no market statistics or unverified benefit claims.
+- **FR-010**: The section MUST define about four to six strategic objectives. Each states its desired outcome in plain language and names the section 09 KPI dimensions that evidence it (adoption, business value, quality, security and compliance, reliability, cost, reuse, governance), the sections that deliver it, and its owner role from the glossary. Together the objectives cover all eight KPI dimensions. No numeric targets, thresholds, or prices are stated; those stay in sections 09 and 03.
+- **FR-011**: The section MUST describe the desired outcomes for each main stakeholder group (for example employees, business owners and leaders, IT, security, and compliance, and makers and developers), each traced to one or more strategic objectives.
+- **FR-012**: The section MUST explain how an organization relates its own goals and digital transformation strategy to the strategic objectives, so that section 07's wave outcomes have an objective to serve. It gives the approach and placeholders, not organization-specific goals, which are deferred to an organization-specific annex outside the North Star.
+- **FR-013**: The section MUST state about five to seven program guiding principles: how the program decides and behaves, distinct from the constitution's documentation principles and from the section 02 platform principles. Each guiding principle names the section 02 platform principles or decision records that apply it, and all six section 02 platform principles map to at least one guiding principle. The constitution is linked as the authoring standard, not restated as program principles.
+
+**Design areas**
+
+- **FR-014**: The section MUST highlight the strategic and core design areas of the North Star (decided 2026-11-26): each of sections 02 to 11 as one design area, with the key question it answers, its headline North Star approach in one line (named, not restated, and linked to its section), and the strategic objectives it serves. The design areas are grouped as strategic design areas, which set direction, funding, governance, and pace (by default 03 Licensing and cost, 04 Governance and operating model, 07 Adoption and change management, 09 Measurement and KPIs, 10 Roadmap and maturity), and core design areas, which build, secure, connect, and keep the platform current (by default 02 Target architecture, 05 Security, compliance, and responsible AI, 06 Extensibility, 08 Integration and workflows, 11 Continuous evaluation and improvement). The headline approaches restate no thresholds, procedures, or prices from those sections.
+
+**Scope and boundaries**
+
+- **FR-015**: The section MUST state the scope and boundaries in one place, each item linked to its home section:
+  - **In scope**: Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork for work or school accounts, and the Microsoft products and organization-built parts that extend, ground, control, and observe them (as named in the section 02 catalog);
+  - **Out of scope**: Copilot Studio as a design basis (a scope label only); personal Microsoft accounts, including Cowork for personal accounts; other AI platforms except where the Control plane discovers, governs, or blocks them as AI outside the platform; organization-specific decisions and data;
+  - **Assumptions**: the Microsoft commercial cloud; one production tenant; the license baseline of Microsoft 365 E5 plus Microsoft 365 Copilot, with Microsoft Agent 365 or Microsoft 365 E7 for the Agentic enterprise stage;
+  - **Caveats**: government and sovereign clouds, and organizations without the assumed license tiers, each with the known differences or fallbacks linked.
+- **FR-016**: The scope and boundaries MUST agree with the section 02 scope boundary and decision records (for example DR-003 for Copilot Studio), and a request outside the scope MUST be routed to the exception path in section 04.
+
+**Journey, steering, and orientation**
+
+- **FR-017**: The section MUST summarize the journey through the five section 10 maturity stages (Foundation, Controlled pilot, Production, Scale, Agentic enterprise) with one line each on what the stage achieves, state that the AI council advances stages on evidence at stage gates, and link section 10, without restating stage criteria, evidence, or durations.
+- **FR-018**: The section MUST name who steers the program (the executive sponsor, the AI council, the Copilot center of excellence, and the six program functions) in a few sentences, linking section 04 and the section 02 operations, governance, and adoption page.
+- **FR-019**: The section MUST give role-based reading paths for all thirteen canonical glossary roles, each with two or three starting pages and the question each answers. Topic routing ("where does this topic live") is linked to the section 02 overview and the README, not repeated.
+- **FR-020**: The section MUST link the section 02 overview and its North Star enterprise architecture (D-02-17) as the next step for readers who want the architecture, without redrawing the architecture.
+
+**Accuracy, consistency, and single homes**
+
+- **FR-021**: Section 01 MUST NOT restate content homed in sections 02 to 11 (configuration, thresholds, targets, decision rights, risk tier rules, stage criteria, KPI definitions, prices, procedures). Names of components, building blocks, maturity stages, KPI dimensions, roles, and program functions MUST match the glossary and sections 02 to 11.
+- **FR-022**: All product, availability, licensing, and naming claims MUST be verified against official Microsoft sources on the authoring date, cited with source ids from the source register, and labeled with status and verification date where preview, limited, or changing. No prices, customer data, tenant identifiers, personal data, or secrets are included.
+- **FR-023**: Because sections 02 to 11 are final, changes outside section 01 MUST be limited to what the rewrite requires: the section 02 known limitation about section 01 being rewritten; the README's Vision, Scope, and section 01 row, aligned to section 01; the contributing guide's topic lookup and follow-up table for section 01 topics and deferred entries; and the appendix registers (diagram index, source register, decision log with a record for the section 01 structure and vision, glossary for new terms only, traceability where it lists section 01, and the revalidation checklist for section 01 claims). All inbound links to section 01 MUST keep resolving.
+
+### Key Entities *(include if feature involves data)*
+
+- **Vision statement**: one sentence plus a short elaboration; the north star every other section serves.
+- **Strategic objective**: name, desired outcome, section 09 KPI dimensions that evidence it, delivering sections, owner role.
+- **Desired outcome**: a stakeholder group, the outcome it can expect, and the strategic objectives it traces to.
+- **Guiding principle**: a program-level statement, and the section 02 platform principles or decision records that apply it.
+- **Scope item**: category (in scope, out of scope, assumption, caveat), statement, home section, and status with date where it is a product fact.
+- **Design area**: one of sections 02 to 11, grouped as strategic or core, with its key question, its headline North Star approach, the strategic objectives it serves, and a link to its section.
+- **Reading path**: a canonical role, its two or three starting pages, and the question each answers.
+- **Maturity stage summary**: stage name and one line on what it achieves, linked to section 10.
+- **Illustration**: an illustrative image with alt text and caption, official icons placed on top, and a recorded reason.
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-001**: A stakeholder who hasn't read the documentation, after five minutes with the section 01 page and its vision visual, correctly states the vision, at least three strategic objectives, whether a named design area is strategic or core, and the two main boundaries (Copilot Studio out of scope; commercial cloud assumed).
+- **SC-002**: Using only section 01, a reader classifies at least 9 of 10 sample requests as in scope, out of scope, or in scope with a caveat, and names where to go next, in under 10 minutes.
+- **SC-003**: 100% of strategic objectives name a desired outcome, at least one section 09 KPI dimension, at least one delivering section, and an owner role; all eight KPI dimensions are covered; section 01 states 0 numeric targets, thresholds, or prices.
+- **SC-004**: 100% of the thirteen canonical roles have a reading path, and a reader reaches their first recommended page in under two minutes.
+- **SC-005**: 100% of guiding principles trace to a section 02 platform principle or decision record, and 100% of the six section 02 platform principles map to at least one guiding principle.
+- **SC-006**: 100% of product, availability, licensing, and naming claims in section 01 cite an official source with a verification date; 0 unlabeled preview or changing claims remain.
+- **SC-007**: The section 01 page meets the foundation conventions, carries both diagram tiers, passes the documentation validator with 0 failures and 0 warnings, and records a length justification if it exceeds about 900 words.
+- **SC-008**: Every section 01 diagram and illustration has a title or alt text, legend, caption, and description, stays legible in grayscale, and uses only official, unmodified icons or labeled neutral shapes; 0 icons are drawn by the image model.
+- **SC-009**: The vision statement, the strategic objectives at a glance, and the scope boundary all appear before the first detailed table of the page.
+- **SC-010**: 100% of sections 02 to 11 appear as a design area, each grouped as strategic or core, with its key question, a one-line headline approach, at least one strategic objective it serves, and a working link to its section.
+- **SC-011**: 0 statements in section 01 contradict sections 02 to 11; 0 inbound links to section 01 break; 0 references to section 01 "being rewritten" remain outside dated decision records.
+
+## Assumptions
+
+- Sections 02 to 11 are final. Section 01 is aligned to them; where they disagree, section 01 changes.
+- The North Star stays general: it serves any enterprise adopting Microsoft 365 Copilot and Copilot Cowork, so organization-specific goals, targets, and decisions are placeholders or deferred to an organization-specific annex.
+- The README remains the documentation home with a short vision and scope; section 01 is the single home of the program vision, strategic objectives, desired outcomes, guiding principles, scope boundaries, and role-based reading paths, and the README is aligned to it.
+- Illustrations follow the section 02 method (DR-136): an icon-free generated background, compressed into an editable SVG composition, with the official icon sets kept locally and never committed.
+- Product facts are re-verified on Microsoft Learn on the authoring date, including Cowork availability for work or school accounts, Microsoft Agent 365 availability, the product naming on Learn, and Copilot and Cowork availability in government clouds.
+- The researcher's draft in `docs/reference/` is input only.
+- The items listed as next steps in the user's notes (an inventory of what must be tested live, replacing placeholder shapes with icons across all sections, and engineering projects that use Copilot or Cowork) are later specifications, not part of this one.
