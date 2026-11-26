@@ -6,9 +6,22 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 |---|---|---|---|---|
 | D-01-01 | North Star pillars and scope boundary | generic | 01 | inline |
 | D-01-02 | North Star scope: in scope and out of scope | product-specific | 01 | docs/01-vision-and-scope/diagrams/north-star-scope.drawio.svg |
-| D-02-01 | Capability context | generic | 02 | inline |
-| D-02-02 | Logical architecture | generic | 02 | inline |
-| D-02-03 | Solution overview | product-specific | 02 | docs/02-target-architecture/diagrams/solution-overview.drawio.svg |
+| D-02-01 | Platform at a glance | generic | 02 | inline |
+| D-02-02 | Architecture on a page | product-specific | 02 | docs/02-target-architecture/diagrams/architecture-on-a-page.drawio.svg |
+| D-02-03 | Capability context | generic | 02 | inline |
+| D-02-04 | Capabilities realized by Microsoft products | product-specific | 02 | docs/02-target-architecture/diagrams/context-and-capabilities.drawio.svg |
+| D-02-05 | Logical architecture | generic | 02 | inline |
+| D-02-06 | Components and building blocks | product-specific | 02 | docs/02-target-architecture/diagrams/logical-architecture.drawio.svg |
+| D-02-07 | Solution layers | generic | 02 | inline |
+| D-02-08 | Solution architecture | product-specific | 02 | docs/02-target-architecture/diagrams/solution-architecture.drawio.svg |
+| D-02-09 | Integration paths | generic | 02 | inline |
+| D-02-10 | Integration landscape | product-specific | 02 | docs/02-target-architecture/diagrams/integrations.drawio.svg |
+| D-02-11 | Dependency graph | generic | 02 | inline |
+| D-02-12 | Building blocks by maturity stage | product-specific | 02 | docs/02-target-architecture/diagrams/dependencies-and-maturity.drawio.svg |
+| D-02-13 | Trust boundaries and flows | generic | 02 | inline |
+| D-02-14 | Security flows in Microsoft products | product-specific | 02 | docs/02-target-architecture/diagrams/data-identity-security-flows.drawio.svg |
+| D-02-15 | Program around the platform | generic | 02 | inline |
+| D-02-16 | Operations and governance in Microsoft products | product-specific | 02 | docs/02-target-architecture/diagrams/operations-governance-adoption.drawio.svg |
 | D-03-01 | Licensing and cost operating model | generic | 03 | inline |
 | D-03-02 | Licensing and cost with Microsoft products | product-specific | 03 | docs/03-licensing-and-cost/diagrams/licensing-cost-overview.drawio.svg |
 | D-03-03 | Persona-to-entitlement decision | generic | 03 | inline |

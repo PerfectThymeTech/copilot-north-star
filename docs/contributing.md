@@ -6,12 +6,21 @@ This page explains where content belongs, which conventions apply, and how later
 
 Each topic has exactly one home section. Other sections link to it instead of repeating it. If a topic seems to fit two sections, put the explanation in the one that decides or owns it and link from the other.
 
+A change that adds, renames, or removes a building block, realizing product, or integration path in sections 03 to 11 updates the section 02 catalog and diagrams in the same change.
+
 ### Topic lookup
 
 | Sample topic | Home section |
 |---|---|
 | Which products and clouds are covered | [01 Vision and scope](./01-vision-and-scope/index.md) |
-| Component names and architecture layers | [02 Target architecture](./02-target-architecture/index.md) |
+| Architecture overview | [02 Target architecture](./02-target-architecture/index.md) |
+| Architecture principles and decisions | [02 Context and capabilities](./02-target-architecture/context-and-capabilities.md) |
+| Components and building blocks | [02 Logical architecture](./02-target-architecture/logical-architecture.md) |
+| Microsoft products, licensing baseline, and quality attributes | [02 Solution architecture](./02-target-architecture/solution-architecture.md) |
+| Integration paths | [02 Integrations](./02-target-architecture/integrations.md) |
+| Dependencies and building blocks by stage | [02 Dependencies and maturity](./02-target-architecture/dependencies-and-maturity.md) |
+| Trust boundaries and security flows | [02 Data, identity, and security flows](./02-target-architecture/data-identity-security-flows.md) |
+| Program functions | [02 Operations, governance, and adoption](./02-target-architecture/operations-governance-adoption.md) |
 | Who gets a Microsoft 365 Copilot license | [03 Entitlements and license planning](./03-licensing-and-cost/entitlements-and-license-planning.md) |
 | Purchasing channels, bundles, and Microsoft Agent 365 licensing | [03 Purchasing and bundles](./03-licensing-and-cost/purchasing-and-bundles.md) |
 | License reclamation and reassignment | [03 License lifecycle](./03-licensing-and-cost/license-lifecycle.md) |
@@ -122,7 +131,15 @@ Consolidated from each section's `Deferred detail` entries.
 | Section | Deferred topic | Where it would be added |
 |---|---|---|
 | 01 | Non-commercial cloud guidance | 12-appendix |
-| 02 | Component-level reference designs and sizing | 02-target-architecture |
+| 02 | Organization-specific architecture decisions and deviations from the North Star | organization-specific annex (outside the North Star) |
+| 02 | Organization-specific capability priorities and principle exceptions | organization-specific annex (outside the North Star) |
+| 02 | Organization-specific building block choices and owners | organization-specific annex (outside the North Star) |
+| 02 | Organization-specific sizing and capacity plans | organization-specific annex (outside the North Star) |
+| 02 | Government and sovereign cloud architecture variants | 12-appendix |
+| 02 | Integration decisions per system and connection settings | organization-specific annex (outside the North Star) |
+| 02 | Organization-specific dependency tracking and roadmap items | organization-specific annex (outside the North Star) |
+| 02 | Organization-specific data flow inventories and data protection impact assessments | organization-specific annex (outside the North Star) |
+| 02 | Organization-specific program calendars and RACI | organization-specific annex (outside the North Star) |
 | 03 | Full industry persona catalogs | organization-specific annex (outside the North Star) |
 | 03 | Channel-specific commercial terms for Copilot licenses (discount programs stay out of scope) | 03-licensing-and-cost/purchasing-and-bundles.md |
 | 03 | Government and sovereign cloud purchasing | 03-licensing-and-cost |

@@ -503,15 +503,15 @@
 
 **Purpose**: README, contributing guide, and registers, and the final consistency sweep.
 
-- [ ] T039 Update `docs/README.md` and `docs/contributing.md` (depends on T032):
+- [X] T039 Update `docs/README.md` and `docs/contributing.md` (depends on T032):
   - README section table: change the section 02 purpose to "Architecture overview: components and building blocks, solution, integrations, dependencies and maturity, security flows, and operations"; the status stays foundation;
   - README sentence on the product-specific overview diagram: "[D-02-02 Architecture on a page](./02-target-architecture/index.md)", which uses official Microsoft icons where they exist;
   - contributing topic lookup: replace "Component names and architecture layers" with rows for each section 02 page ("Components and building blocks" → `02 Logical architecture`; "Microsoft products, licensing baseline, and quality attributes" → `02 Solution architecture`; "Integration paths" → `02 Integrations`; "Dependencies and building blocks by stage" → `02 Dependencies and maturity`; "Trust boundaries and security flows" → `02 Data, identity, and security flows`; "Program functions" → `02 Operations, governance, and adoption`; "Architecture principles and decisions" → `02 Context and capabilities`; "Architecture overview" → `02 Target architecture`);
   - contributing follow-up table: remove the row "02 | Component-level reference designs and sizing | 02-target-architecture", and add rows for the new section 02 deferred topics, matching each page's wording (organization-specific annex, or `12-appendix` for government and sovereign cloud variants);
   - add the same-change rule under "Ownership and one home per topic" in the contributing guide (analysis decision 2026-11-26): "A change that adds, renames, or removes a building block, realizing product, or integration path in sections 03 to 11 updates the section 02 catalog and diagrams in the same change.";
   - confirm with a search that every follow-up row matches a `Deferred:` entry in `docs/`, and that no row points to `02-target-architecture` for content section 02 now covers.
-- [ ] T040 Update `docs/12-appendix/diagram-index.md`: replace the rows D-02-01 "Capability context", D-02-02 "Logical architecture", and D-02-03 "Solution overview" with D-02-01 to D-02-16 in id order, with title, tier, section `02`, and source (inline, or the `.drawio.svg` path); confirm that each id appears once (depends on T033).
-- [ ] T041 Search all of `docs/` for statements that conflict with the new section 02, and fix them:
+- [X] T040 Update `docs/12-appendix/diagram-index.md`: replace the rows D-02-01 "Capability context", D-02-02 "Logical architecture", and D-02-03 "Solution overview" with D-02-01 to D-02-16 in id order, with title, tier, section `02`, and source (inline, or the `.drawio.svg` path); confirm that each id appears once (depends on T033).
+- [X] T041 Search all of `docs/` for statements that conflict with the new section 02, and fix them:
   - references to `solution-overview.drawio.svg` or the old D-02-01 to D-02-03 titles;
   - "Component-level reference designs and sizing (deepen in 02-target-architecture)";
   - descriptions of a component or its licensing that contradict the catalog or DR-117 and DR-132 (for example Agent 365 tool control described as needing Agent 365);

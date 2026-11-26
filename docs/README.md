@@ -24,7 +24,7 @@ Read in order for the full picture, or jump to the topic you need. Each section 
 | Section | Purpose | Status |
 |---|---|---|
 | [01 Vision and scope](./01-vision-and-scope/index.md) | What the North Star covers, what it excludes, and where each topic lives | foundation |
-| [02 Target architecture](./02-target-architecture/index.md) | Layered architecture views with consistent component names | foundation |
+| [02 Target architecture](./02-target-architecture/index.md) | Architecture overview: components and building blocks, solution, integrations, dependencies and maturity, security flows, and operations | foundation |
 | [03 Licensing and cost](./03-licensing-and-cost/index.md) | Entitlements, purchasing, license lifecycle, credit budgeting, spending policies, showback, and optimization | foundation |
 | [04 Governance and operating model](./04-governance-operating-model/index.md) | Operating model, decision rights and forums, policy framework, risk tiers, agent lifecycle, approvals and exceptions, and governance monitoring, with Microsoft Agent 365 as a required control-plane component | foundation |
 | [05 Security, compliance, and responsible AI](./05-security-compliance-responsible-ai/index.md) | Control baseline, identity and access, agent and extension security, data protection and oversharing, threat protection and incident response, compliance and privacy, and responsible AI for Copilot and Cowork | foundation |
@@ -80,4 +80,4 @@ flowchart TB
 
 **Sources**: [S-001]
 
-The product-specific overview diagram is [D-02-03 Solution overview](./02-target-architecture/index.md), which uses official Microsoft icons where they exist.
+The product-specific overview diagram is [D-02-02 Architecture on a page](./02-target-architecture/index.md), which uses official Microsoft icons where they exist.
