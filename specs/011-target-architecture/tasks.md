@@ -398,7 +398,7 @@
   - correct conflicting component names minimally. Where a section 02 building block name differs from its owning section's term, change the section 02 name to that term in the same task, on every section 02 page, in every section 02 diagram label (re-rendered), and in `catalog-011-draft.json` (analysis decision 2026-11-26, second pass); a combined name built from section terms is allowed. Correct a real conflict between sections 03 to 11 minimally, with a decision record; no follow-ups (analysis decision 2026-11-26);
   - record any substantive correction in `docs/12-appendix/decision-log.md`;
   - leave section 01 unchanged; it will be rewritten later.
-- [ ] T027 [US4] Run the coverage check from `quickstart.md` §2 with a short session-local script (`coverage_011.py`):
+- [X] T027 [US4] Run the coverage check from `quickstart.md` §2 with a short session-local script (`coverage_011.py`):
   - collect the relative links on the eight section 02 pages (the index may not exist yet, in which case run it again in T042);
   - resolve them to paths, and compare with the 75 content pages of sections 03 to 11;
   - add a link on the right view page for any unreached page (FR-020).
@@ -413,13 +413,13 @@
 
 **Independent Test**: For each maturity stage, a reader names the building blocks it introduces or extends and reaches the section 10 detail in under 10 minutes; the six program functions show which component each acts on (spec US5, SC-010).
 
-- [ ] T028 [P] [US5] Create `docs/02-target-architecture/operations-governance-adoption.md` (audience: program lead, platform owner, AI council, cost owner, enterprise architect). It covers:
+- [X] T028 [P] [US5] Create `docs/02-target-architecture/operations-governance-adoption.md` (audience: program lead, platform owner, AI council, cost owner, enterprise architect). It covers:
   - the program functions table "Program function | Section | Roles | Acts on | Detail" with the six rows of research R11. The Detail cell links each function's pages: the four section 03 pages; the eight section 04 pages; the six section 07 pages; the five section 09 pages; the eight section 10 pages; the nine section 11 pages;
   - a component-to-function view in short sentences: Observability feeds the measurement program and continuous evaluation; the Control plane is governed by the operating model and forums; the experiences are rolled out by the adoption program and the cost management cycle; all components advance through roadmap and maturity;
   - the section 02 currency rule (FR-017): the building block statuses and quality attributes are re-checked under the [section 11 process and currency](../11-continuous-evaluation/process-and-currency.md); any change that adds, renames, or removes a building block, realizing product, or integration path in sections 03 to 11 updates section 02 in the same change ([contributing guide](../contributing.md));
   - generic diagram `D-02-15` "Program around the platform" (Mermaid): the six program functions around the seven components, with labeled arrows (for example cost management cycle → spending policies and cost management; continuous evaluation → Copilot settings and release preferences);
   - deferred: "Organization-specific program calendars and RACI (deepen in an organization-specific annex, outside the North Star)".
-- [ ] T029 [US5] Create `docs/02-target-architecture/diagrams/operations-governance-adoption.drawio.svg` and embed it as `D-02-16` "Operations and governance in Microsoft products", with Sources citing DR-133, DR-100, and DR-118 (depends on T028):
+- [X] T029 [US5] Create `docs/02-target-architecture/diagrams/operations-governance-adoption.drawio.svg` and embed it as `D-02-16` "Operations and governance in Microsoft products", with Sources citing DR-133, DR-100, and DR-118 (depends on T028):
   - **Boundaries**:
     - program forums: `People Team` glyph (AI council, Copilot center of excellence);
     - Microsoft 365 tenant: labeled shape for the Microsoft 365 admin center (Copilot settings, Message center, cost management, reports); Agent 365 icon; labeled shape for Microsoft Purview; labeled shape for Viva Insights;
@@ -432,7 +432,7 @@
     4. Reports, Viva Insights, Purview, and Agent 365 feed the measurement data store.
     5. Continuous evaluation turns Message center changes into decisions applied in the admin center and Agent 365.
     6. The roadmap and stage gates advance the platform.
-- [ ] T030 [US5] Update `docs/12-appendix/revalidation-checklist.md` (FR-017, SC-014): add a "Target architecture items" heading before "How to revalidate", with one item each for:
+- [X] T030 [US5] Update `docs/12-appendix/revalidation-checklist.md` (FR-017, SC-014): add a "Target architecture items" heading before "How to revalidate", with one item each for:
   - building block statuses: one item that names each preview or Frontier building block and each building block that needs a plan beyond the baseline, and re-checks the catalog's status column for the rest (analysis decision 2026-11-26);
   - SLA scope [S-534];
   - documented service limits [S-139], [S-537], [S-538], [S-540], [S-340], [S-087], [S-551];
@@ -441,7 +441,7 @@
   - unified Copilot app and Cowork surfaces [S-541], [S-539];
   - official icon availability for products without icons;
   - the product naming on Learn [S-020].
-- [ ] T031 [US5] Run `pwsh -File tools/validate-docs.ps1` and fix failures in `operations-governance-adoption.md`, its diagram, and `docs/12-appendix/revalidation-checklist.md` (depends on T028–T030).
+- [X] T031 [US5] Run `pwsh -File tools/validate-docs.ps1` and fix failures in `operations-governance-adoption.md`, its diagram, and `docs/12-appendix/revalidation-checklist.md` (depends on T028–T030).
 
 **Checkpoint**: Program functions and the currency rule exist.
 

@@ -195,6 +195,19 @@ Pages to update: [Continuous evaluation and improvement](../11-continuous-evalua
 - [ ] Microsoft Sentinel Microsoft Copilot connector status (no preview label on Microsoft Learn) [S-528].
 - [ ] DLP for Copilot licensing: E5 for restricting Copilot from processing files and emails, DLP for prompts for all users [S-236].
 
+## Target architecture items
+
+Pages to update: [Target architecture](../02-target-architecture/index.md) and its subpages. These items re-check the building block statuses and quality attributes under the [section 11 process and currency](../11-continuous-evaluation/process-and-currency.md).
+
+- [ ] Building block statuses in the [catalog](../02-target-architecture/logical-architecture.md): the preview or Frontier parts of Champions and Frontier subset, Pay-as-you-go billing, Cowork plugins and skills, Extension types, Publishing and catalog, Testing and test packs, Copilot connectors, Custom integration components, Identity and access, Managed devices, Data protection, Threat protection and incident response, Copilot settings and release preferences, Usage reports and Copilot Dashboard, Agent 365 observability, Measurement data foundation, and KPIs and reporting views; the extra plans of Pay-as-you-go billing, Cowork tasks with approval, Custom-engine agents and approved models, Custom integration components, Managed devices, and Threat protection and incident response; and the status column of every other building block.
+- [ ] SLA scope: only Microsoft 365 Copilot has a financially backed SLA, and the SLA still says "Microsoft 365 Copilot app" [S-534].
+- [ ] Documented service limits: declarative agent instructions (8,000 characters), plugin output truncation, Cowork messages, custom skills, and scheduled prompts, connector quotas, Retrieval API requests, Agent 365 tags, and agent identity quotas in Microsoft Entra [S-139], [S-537], [S-538], [S-540], [S-340], [S-087], [S-551].
+- [ ] Microsoft-connected services, their processor roles, and EU Data Boundary dates: Anthropic models (starting December 2026 versus by the end of 2026), OpenAI-operated models, SpaceXAI models for Cowork, and web search grounding, including where Bing processes queries [S-231], [S-238], [S-549], [S-550], [S-230].
+- [ ] Agent 365 Shadow AI status and licensing, and the status of third-party agent observability in Agent 365 [S-544], [S-081].
+- [ ] The unified Copilot app on Windows and the Copilot Cowork surfaces (web, Windows and macOS desktop, iOS, and Android) [S-541], [S-539].
+- [ ] Official icons for products that have none in the published sets: Microsoft 365 Copilot, Copilot Chat, Copilot Cowork, Microsoft Graph, Work IQ, the Microsoft 365 admin center, Microsoft Purview, Microsoft Defender XDR, Viva Insights, and Microsoft Edge [S-002], [S-005], [S-073].
+- [ ] Product naming on Microsoft Learn: "Microsoft Copilot" and "Microsoft Copilot Chat" versus the glossary names [S-020].
+
 ## How to revalidate
 
 1. Open the [source register](./source-register.md) and re-check sources in the order above.
