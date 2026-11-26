@@ -133,6 +133,7 @@ Spending policy scope is an access control. Only Global and Billing administrato
 
 ## Related sections
 
+- [Target architecture](../02-target-architecture/index.md)
 - [Governance and operating model](../04-governance-operating-model/index.md)
 - [Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md)
 - [Measurement and KPIs](../09-measurement-kpis/index.md)

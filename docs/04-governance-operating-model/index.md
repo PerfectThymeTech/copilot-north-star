@@ -132,6 +132,7 @@ Control configuration: [Security, compliance, and responsible AI](../05-security
 
 ## Related sections
 
+- [Target architecture](../02-target-architecture/index.md)
 - [Operating model](./operating-model.md)
 - [Risk tiers](./risk-tiers.md)
 - [Licensing and cost](../03-licensing-and-cost/index.md)

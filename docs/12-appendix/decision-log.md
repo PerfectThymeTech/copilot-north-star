@@ -663,6 +663,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Capability is kept by default; every deviation is recorded with a reason.
 - **Affects**: 05-security-compliance-responsible-ai
 - **Sources**: [S-006], [S-105], [S-115]
+- **Amended by**: DR-134 (2026-11-26)
 
 ## DR-061 – Conditional Access targets the Office 365 app group
 
@@ -1457,3 +1458,58 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Sections 05, 06, and 11 state the same licensing; containment through tool blocking needs no Agent 365 license, while Defender blocking does.
 - **Affects**: 05-security-compliance-responsible-ai, 06-extensibility, 11-continuous-evaluation, 12-appendix
 - **Sources**: [S-081], [S-227]
+
+## DR-133 – Section 02 page set, building block catalog, and component names
+
+- **Status**: accepted
+- **Date**: 2026-11-26
+- **Context**: Section 02 was a single foundation page, written before sections 03 to 11 and verified on 2026-11-13. Sections 03 to 11 are now the single homes of their topics, and readers need one architecture overview that links them. Microsoft Learn now names the product "Microsoft Copilot" (DR-025, DR-028).
+- **Options considered**: Keep one overview page; an overview plus one page per architecture view; rename the components after the Learn naming.
+- **Decision**: An overview plus seven view pages: context and capabilities; logical architecture; solution architecture; integrations; dependencies and maturity; data, identity, and security flows; operations, governance, and adoption. The seven component names stay. A catalog of 44 building blocks, each named with its owning section's terms and linked to one owning page in sections 03 to 11, lives on the logical architecture page, next to six program functions; the traceability view is its index, and every content page of sections 03 to 11 is reachable from section 02. Diagrams show the full end state (the Agentic enterprise stage), and preview and Frontier building blocks are drawn like any other. A single production tenant is assumed, and section 02 has no worked example of its own. Microsoft Agent 365 is shown in its primary component, the Control plane (DR-008), with its secondary roles named. The eighth row "Adoption and enablement" becomes the "Adoption program" program function: it leaves the glossary's architecture components table and the traceability view's component table, which keeps the seven components the validator checks, and a second "Program functions" table lists all six program functions.
+- **Consequences**: Section 02 summarizes and links, and sections 03 to 11 stay the single homes. A change that adds, renames, or removes a building block, realizing product, or integration path in sections 03 to 11 updates section 02 in the same change.
+- **Affects**: 02-target-architecture, 12-appendix
+- **Sources**: [S-001], [S-020]
+
+## DR-134 – OpenAI-operated models and SpaceXAI models in compliance and privacy
+
+- **Status**: accepted
+- **Date**: 2026-11-26
+- **Context**: Microsoft Learn documents two model providers that section 05 doesn't list. OpenAI-operated models are a Microsoft subprocessor, available from 2026-07-09 and on for eligible commercial customers since 2026-07-24 unless set to "No users"; they're inside the EU Data Boundary but excluded from in-country processing commitments [S-549]. SpaceXAI models are an opt-in independent processor for Copilot Cowork, outside the DPA, Product Terms, residency commitments, SLA, and Customer Copyright Commitment [S-550]. DR-060 keeps the optional data-handling settings on; DR-123 keeps new providers off until evaluated.
+- **Options considered**: Leave section 05 unchanged until the next revalidation; add both providers with Microsoft's defaults only; add both with North Star defaults.
+- **Decision**: A minimal factual addition to section 05: the compliance and privacy settings table, recommendation, EU Data Boundary statement, and D-05-18; the control baseline; and the section 05 overview's defaults sentence. North Star defaults, adjustable: OpenAI-operated models on, like Anthropic models (DR-060), and turning them off needs a documented reason approved by the AI council; SpaceXAI models off until evaluated in section 11 (DR-123). Section 02 shows both in the Microsoft-connected services boundary.
+- **Consequences**: Section 05 keeps four optional settings on and one provider off until evaluated; the revalidation checklist tracks both providers.
+- **Affects**: 02-target-architecture, 05-security-compliance-responsible-ai, 12-appendix, D-05-18
+- **Sources**: [S-549], [S-550]
+
+## DR-135 – Architecture principles and decisions at a glance
+
+- **Status**: accepted
+- **Date**: 2026-11-26
+- **Context**: Section 02 needs five to seven platform architecture principles and a short list of the decisions that shape the architecture. Section 01's guiding principles will be rewritten after sections 02 to 12.
+- **Options considered**: Restate section 01's guiding principles; link them only; state platform principles linked to the decisions that apply them.
+- **Decision**: Six platform principles on the context and capabilities page, each linked to the decisions that apply it: one platform, two experiences (DR-008, DR-087); permissions are the boundary (DR-058, DR-062); a Control plane from the first pilot (DR-013, DR-057, DR-117, DR-132); reuse before build, and AI prepares while the system approves (DR-085, DR-087, DR-090); off until evaluated, with evidence before scale (DR-037, DR-114, DR-123); observable by default (DR-100). Next to them, 19 curated decisions grouped by layer. A decision is architecture-shaping when it fixes a component's realizing product, a trust boundary, an integration path, a dependency, or a platform-wide default. Section 01's guiding principles are linked, not restated.
+- **Consequences**: Readers see why the architecture is shaped this way without reading every record; each row links its record and names the latest amendment.
+- **Affects**: 02-target-architecture
+- **Sources**: [S-001]
+
+## DR-136 – AI-generated illustrations
+
+- **Status**: accepted
+- **Date**: 2026-11-26
+- **Context**: Section 02 should be visually appealing, while the constitution requires editable sources and official icons that are never redrawn.
+- **Options considered**: Let the image model draw product icons; commit PNG illustrations only; compose an icon-free generated background with official icons in an editable SVG.
+- **Decision**: About four illustrations (hero, integrations map, trust boundaries, maturity journey) in addition to, never instead of, the diagrams. The image tool generates only an icon-free, text-free background, which is scaled to about 1200 pixels wide and embedded as JPEG in an SVG composition; that SVG is both the editable source and the displayed image, at most about 400 KB. Official icons are placed on top unmodified, with product names; each illustration is labeled "Illustrative", has alt text, and makes no claim beyond the page text and diagrams. The raw generated image stays outside the repository.
+- **Consequences**: Illustrations help recognition without becoming a design authority; adding one needs a recorded reason.
+- **Affects**: 02-target-architecture
+- **Sources**: [S-002], [S-003], [S-005], [S-073]
+
+## DR-137 – North Star enterprise architecture diagram on the overview
+
+- **Status**: accepted
+- **Date**: 2026-11-26
+- **Context**: Section 02 shows the platform in seven views, but no single picture shows how the eleven North Star sections relate to the platform and to the maturity path, the overarching view an enterprise architect presents first.
+- **Options considered**: Replace the poster D-02-02; add the picture to the documentation home; add a second product-specific diagram to the section 02 overview.
+- **Decision**: Add D-02-17 "North Star enterprise architecture" to the section 02 overview, next to the poster. Sections 01 to 06 run down the left and 07 to 11 down the right as numbered cards that name what each section covers; the middle shows the seven components with their main building blocks under the catalog names, with Observability as a column; the five maturity stages and their stage gates run along the bottom. Official icons only, labeled neutral shapes where none exist, and no detail restated from sections 03 to 11. The id is appended so that D-02-01 to D-02-16 stay stable.
+- **Consequences**: The overview carries two product-specific diagrams. The map follows the catalog, the section titles, and the maturity stages, and changes with them under the same-change rule.
+- **Affects**: 02-target-architecture
+- **Sources**: [S-002], [S-003], [S-005], [S-073]

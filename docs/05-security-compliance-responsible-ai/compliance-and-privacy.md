@@ -3,7 +3,7 @@ title: Compliance and privacy
 section: 05-security-compliance-responsible-ai
 status: foundation
 audience: [security and compliance reviewer, platform owner, AI council, enterprise architect]
-last-reviewed: 2026-11-18
+last-reviewed: 2026-11-26
 diagram-style: reference
 length-justification: The obligation, data-handling, and regulatory mapping tables sit on one page so a reviewer can map any obligation to capability, owner, and evidence for Copilot and Cowork without leaving it.
 ---
@@ -12,7 +12,7 @@ length-justification: The obligation, data-handling, and regulatory mapping tabl
 
 ## Summary
 
-Microsoft 365 Copilot and Copilot Cowork interactions are audited automatically, retained through one retention location, and discoverable in eDiscovery. Copilot and Copilot Chat keep the existing Microsoft 365 residency commitments; Cowork stores interaction content in-country only for 15 listed geographies. Web search grounding, Anthropic models, and Cowork browsing change where data is processed; the North Star keeps them on with documented controls. A regulatory mapping links example obligations to capabilities, responsibilities, evidence, and owners. Legal interpretation stays with your organization.
+Microsoft 365 Copilot and Copilot Cowork interactions are audited automatically, retained through one retention location, and discoverable in eDiscovery. Copilot and Copilot Chat keep the existing Microsoft 365 residency commitments; Cowork stores interaction content in-country only for 15 listed geographies. Web search grounding, Anthropic and OpenAI-operated models, and Cowork browsing change where data is processed; the North Star keeps them on with documented controls, and keeps SpaceXAI models off until evaluated. A regulatory mapping links example obligations to capabilities, responsibilities, evidence, and owners. Legal interpretation stays with your organization.
 
 ## Purpose and audience
 
@@ -38,6 +38,7 @@ Retention processing typically takes 1–7 days; items stay in a hold folder for
 - Copilot and Copilot Chat follow the existing Microsoft 365 residency commitments [S-105].
 - Cowork stores prompts and responses at rest in-country only when the tenant's default geography is one of 15 listed geographies; Cowork files and custom skills follow SharePoint and OneDrive residency [S-105].
 - EU traffic stays within the EU Data Boundary, but Anthropic models are excluded [S-232] until they join starting December 2026 [S-238]. Cowork uses Claude models [S-119]; a Cowork-specific EU Data Boundary statement is not documented by Microsoft (verified 2026-11-18).
+- OpenAI-operated models are inside the EU Data Boundary but excluded from in-country processing commitments [S-549]. SpaceXAI models are processed outside Microsoft-managed environments, and Microsoft's residency commitments don't apply [S-550] (verified 2026-11-26).
 
 ### Compliance data-handling settings
 
@@ -47,6 +48,8 @@ Turning a setting off needs a specific documented reason (regulatory, contractua
 |---|---|---|---|---|
 | Web search grounding | On in commercial tenants [S-230] | On, with DLP blocking web search for sensitive prompts [S-101] | Bing gets queries and client IP, not identity; DPA, HIPAA, and EU Data Boundary do not apply to queries [S-230] | Documented reason; a Work mode option disables it for Researcher and Cowork [S-230] |
 | Anthropic models | On in commercial cloud; off in EU, EFTA, and UK [S-231] | On | Microsoft subprocessor; "Anthropic models with Data Retention" is a separate opt-in under Anthropic's terms [S-231] | Documented reason; AI Administrator or Global Administrator changes it; Cowork access stays [S-231], [S-006] |
+| OpenAI-operated models | On unless set to "No users" [S-549] | On | Microsoft subprocessor, inside the EU Data Boundary but excluded from in-country processing commitments; Azure OpenAI models operated by Microsoft are unaffected [S-549] | Documented reason; AI Administrator or Global Administrator changes it [S-549] |
+| SpaceXAI models | Off; opt-in for Copilot Cowork [S-550] | Off until evaluated in [section 11](../11-continuous-evaluation/model-evaluation.md) | Independent processor outside Microsoft-managed environments; Product Terms, DPA, residency commitments, SLA, and Customer Copyright Commitment don't apply [S-550] | Turning it on needs the section 11 evaluation; a Global Administrator enables it [S-550] |
 | Cowork browsing | Off [S-115] | On, under device and browsing policies | Runs in Microsoft Edge on the device; Conditional Access, DLP, and browsing policies apply [S-115] | Documented reason; off stops browser tasks [S-006] |
 
 ### Compliance regulatory mapping
@@ -67,7 +70,7 @@ Compliance Manager premium templates (EU AI Act, ISO/IEC 23894, ISO/IEC 42001, N
 1. Before the pilot, test searching and exporting `CopilotInteraction` audit records.
 2. Create a "Microsoft Copilot experiences" retention policy, plus a cloud attachments label policy for files Cowork references.
 3. Check the default geography against the Cowork residency list and record the result.
-4. Keep web search, Anthropic models, and Cowork browsing on; record every turn-off with its reason and AI council approval.
+4. Keep web search, Anthropic models, OpenAI-operated models, and Cowork browsing on, and SpaceXAI models off until evaluated; record every turn-off with its reason and AI council approval.
 5. Complete the regulatory mapping with your legal and privacy teams.
 
 ## Diagrams
@@ -99,7 +102,7 @@ flowchart LR
 
 **Tier**: product-specific
 
-![Diagram of compliance and privacy: Microsoft 365 Copilot and Copilot Cowork store interaction content in the user's mailbox inside the Microsoft 365 service boundary; Microsoft Purview audits, retains, and makes the content discoverable; residency commitments apply by default geography; Compliance Manager covers Copilot but not Cowork; web search and Anthropic models sit outside the boundary as optional connected services.](./diagrams/compliance-and-privacy.drawio.svg)
+![Diagram of compliance and privacy: Microsoft 365 Copilot and Copilot Cowork store interaction content in the user's mailbox inside the Microsoft 365 service boundary; Microsoft Purview audits, retains, and makes the content discoverable; residency commitments apply by default geography; Compliance Manager covers Copilot but not Cowork; web search and AI model providers sit outside the boundary as optional connected services.](./diagrams/compliance-and-privacy.drawio.svg)
 
 **Steps**:
 
@@ -109,15 +112,15 @@ flowchart LR
 4. eDiscovery makes interactions and Cowork content discoverable for holds and investigations.
 5. Residency commitments apply by the tenant's default geography.
 6. Web search queries leave the boundary to Bing, outside the DPA and EU Data Boundary.
-7. Anthropic models process prompts as a subprocessor, outside the EU Data Boundary until December 2026.
+7. AI model providers process prompts where enabled: Anthropic and OpenAI-operated models as Microsoft subprocessors, with Anthropic outside the EU Data Boundary until December 2026; SpaceXAI models for Cowork only if opted in, as an independent processor.
 
 **Legend**: Boundary boxes show the Microsoft 365 service boundary, Microsoft Purview, data residency, and optional connected services; numbered markers match the Steps list; dashed lines are unnumbered parallel flows; Microsoft 365 generic glyphs [S-002] stand for Microsoft 365 Copilot, Copilot Cowork, the mailbox, and the geography because these have no official icon; Microsoft Purview capabilities, web search, and Anthropic models have no official icon and are shown as labeled neutral shapes.
 
 **Caption**: Shows where interaction content is stored, audited, retained, discoverable, and processed, and which optional services leave the boundary.
 
-**Description**: Inside the Microsoft 365 service boundary, Microsoft 365 Copilot and Copilot Cowork store interaction content in the user's mailbox. Microsoft Purview audits it, retains it, and makes it discoverable in eDiscovery; Compliance Manager covers Copilot and Copilot Chat but not Cowork. Residency commitments apply by default geography. Outside the boundary, web search queries go to Bing and Anthropic models process prompts as a subprocessor under their own data-handling terms.
+**Description**: Inside the Microsoft 365 service boundary, Microsoft 365 Copilot and Copilot Cowork store interaction content in the user's mailbox. Microsoft Purview audits it, retains it, and makes it discoverable in eDiscovery; Compliance Manager covers Copilot and Copilot Chat but not Cowork. Residency commitments apply by default geography. Outside the boundary, web search queries go to Bing and optional AI model providers process prompts: Anthropic and OpenAI-operated models as Microsoft subprocessors, and SpaceXAI models for Cowork only if opted in, as an independent processor under their own data-handling terms.
 
-**Sources**: [S-002], [S-100], [S-103], [S-104], [S-105], [S-230], [S-231].
+**Sources**: [S-002], [S-100], [S-103], [S-104], [S-105], [S-230], [S-231], [S-549], [S-550].
 
 ## Security, governance, and measurement implications
 
@@ -129,6 +132,7 @@ All verified 2026-11-18:
 
 - Cowork in-country storage covers only the 15 listed geographies, and Cowork EU Data Boundary and ISO/IEC 42001 scope are not documented by Microsoft [S-105].
 - Anthropic models join the EU Data Boundary starting December 2026 (announced, not yet in effect) [S-238].
+- OpenAI-operated models aren't available in government or sovereign clouds, and SpaceXAI models are hosted outside Microsoft (verified 2026-11-26) [S-549], [S-550].
 - Microsoft's EU AI Act guidance is on the Microsoft Trust Center; no Microsoft Learn compliance offering page for the EU AI Act, GDPR, or NIST AI RMF was found.
 
 ## Deferred detail
@@ -144,19 +148,12 @@ All verified 2026-11-18:
 - [Responsible AI](./responsible-ai.md)
 - [Data governance oversight](../04-governance-operating-model/data-governance-oversight.md)
 - [Approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md)
+- [Data, identity, and security flows](../02-target-architecture/data-identity-security-flows.md)
 
 ## References
 
-- [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
-- [S-006] Manage Copilot Cowork for your organization: https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance
-- [S-100] Use Microsoft Purview to manage data security & compliance for Microsoft 365 Copilot Cowork: https://learn.microsoft.com/en-us/purview/ai-copilot-cowork
-- [S-101] Microsoft Purview DLP for Microsoft 365 Copilot and Cowork: https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about
-- [S-103] Audit logs for Copilot and AI applications: https://learn.microsoft.com/en-us/purview/audit-copilot
-- [S-104] Learn about retention for Copilot and AI apps: https://learn.microsoft.com/en-us/purview/retention-policies-copilot
-- [S-105] Data Residency for Microsoft 365 Copilot and Copilot Chat: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-service-copilot
-- [S-115] Copilot Cowork local browser tasks: https://learn.microsoft.com/en-us/copilot/cowork/cowork-local-browser
-- [S-119] Application card: Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/responsible-ai/copilot-cowork-application-card
-- [S-229] Learn about auditing solutions in Microsoft Purview: https://learn.microsoft.com/en-us/purview/audit-solutions-overview
+- [S-550] Connect to SpaceXAI models (as an independent processor): https://learn.microsoft.com/en-us/copilot/implement/connect-to-ai-models
+- [S-549] OpenAI as a subprocessor in Microsoft Online Services: https://learn.microsoft.com/en-us/copilot/implement/openai-subprocessor
 - [S-230] Data, privacy, and security for web search in Microsoft Copilot: https://learn.microsoft.com/en-us/microsoft-365/copilot/manage-public-web-access
 - [S-231] Claude models from Anthropic in Microsoft Online Services: https://learn.microsoft.com/en-us/microsoft-365/copilot/connect-to-ai-subprocessor
 - [S-232] Data, privacy, and security for Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy
@@ -164,3 +161,13 @@ All verified 2026-11-18:
 - [S-235] Compliance Manager assessments: https://learn.microsoft.com/en-us/purview/compliance-manager-assessments
 - [S-236] Microsoft Purview service description: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
 - [S-238] Enable Claude models only for Copilot experiences in Microsoft 365 apps: https://learn.microsoft.com/en-us/copilot/implement/copilot-anthropic-apps
+- [S-229] Learn about auditing solutions in Microsoft Purview: https://learn.microsoft.com/en-us/purview/audit-solutions-overview
+- [S-115] Copilot Cowork local browser tasks: https://learn.microsoft.com/en-us/copilot/cowork/cowork-local-browser
+- [S-119] Application card: Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/responsible-ai/copilot-cowork-application-card
+- [S-100] Use Microsoft Purview to manage data security & compliance for Microsoft 365 Copilot Cowork: https://learn.microsoft.com/en-us/purview/ai-copilot-cowork
+- [S-101] Microsoft Purview DLP for Microsoft 365 Copilot and Cowork: https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about
+- [S-103] Audit logs for Copilot and AI applications: https://learn.microsoft.com/en-us/purview/audit-copilot
+- [S-104] Learn about retention for Copilot and AI apps: https://learn.microsoft.com/en-us/purview/retention-policies-copilot
+- [S-105] Data Residency for Microsoft 365 Copilot and Copilot Chat: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-service-copilot
+- [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
+- [S-006] Manage Copilot Cowork for your organization: https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance

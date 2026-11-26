@@ -180,6 +180,7 @@ flowchart LR
 
 ## Related sections
 
+- [Target architecture](../02-target-architecture/index.md)
 - [Licensing and cost](../03-licensing-and-cost/index.md)
 - [Governance and operating model](../04-governance-operating-model/index.md)
 - [Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md)
