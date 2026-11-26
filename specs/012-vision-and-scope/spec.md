@@ -65,6 +65,7 @@ The researcher's first draft in `docs/reference/` is input only (DR-004).
 - Q: How should the ceiling of about 1,600 words be counted: exactly as the docs validator counts, or with some parts left out? → A: Exactly as the validator counts: every word outside "## Diagrams" and "## References", including front matter, tables, captions, and image alt text; the check is the validator's reported word count.
 - Q: In what order should the rest of "Key considerations" follow the case for change and the early poster? → A: Strategic objectives with the goal-mapping chain directly below → guiding principles → stakeholder groups with the "outcomes for people" illustration → scope and boundaries followed by "How to use this North Star" → journey with its illustration, and steering.
 - Q: What should the section 01 hero image show, so it doesn't repeat section 02's platform hero or this page's own "journey to the North Star" illustration? → A: The destination: a guiding North Star above a connected organization where people work alongside Copilot and Cowork, with no platform layers or dome (section 02's hero) and no path or stages (the journey illustration).
+- Q: How should section 01 treat other Microsoft products named "Copilot", such as GitHub Copilot, Microsoft Security Copilot, Copilot in Dynamics 365 and Power Platform, and the consumer Microsoft Copilot app? → A: Name them once as out of scope: the North Star covers Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork on any supported client, and other Copilot-branded products are out of scope; the consumer app falls under personal Microsoft accounts; one such product is added to the scope-check sample requests.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -91,7 +92,7 @@ A platform owner, an enterprise architect, or a security and compliance reviewer
 
 **Why this priority**: Clear boundaries prevent scope creep, such as designs on Copilot Studio, and set expectations for clouds and tenancy before any planning.
 
-**Independent Test**: Using only section 01, a reader classifies 10 sample requests (for example a Copilot Studio agent, a Cowork skill, a GCC High tenant, a personal Microsoft account, a second production tenant, a third-party agent) as in scope, out of scope, or in scope with a caveat, and names where to go next.
+**Independent Test**: Using only section 01, a reader classifies 10 sample requests (for example a Copilot Studio agent, a Cowork skill, a GCC High tenant, a personal Microsoft account, a second production tenant, a third-party agent, GitHub Copilot for developers) as in scope, out of scope, or in scope with a caveat, and names where to go next.
 
 **Acceptance Scenarios**:
 
@@ -168,6 +169,7 @@ An enterprise architect checks that section 01's principles and claims are trace
 - An organization runs in a government or sovereign cloud: the section states the commercial cloud assumption, names the known differences as caveats with status and date, and points to the deferred non-commercial cloud guidance.
 - An organization lacks a license tier the North Star assumes (Microsoft 365 E5, Microsoft Agent 365 or Microsoft 365 E7): the vision still holds; the section names the dependency and links the fallbacks in sections 03 and 05.
 - A user has a personal Microsoft account (for example Cowork for personal accounts): out of scope; the North Star covers work or school accounts.
+- A stakeholder asks whether another Copilot-branded product (for example GitHub Copilot or Microsoft Security Copilot) is covered: it's out of scope, named once in the out-of-scope list; a request to bring it into the program follows the exception path in section 04.
 - An organization wants several production tenants: the North Star assumes one production tenant; the section links the tenant decision in section 08.
 - A stakeholder asks whether the North Star follows Microsoft's guidance: each strategic objective's delivering sections, and section 02's D-02-17, lead to the sections that apply Microsoft's frameworks; section 01 doesn't describe them itself.
 - A stakeholder asks for numeric targets or a return on investment: section 01 states none and links section 09 targets and value measurement and section 03 unit economics.
@@ -214,8 +216,8 @@ An enterprise architect checks that section 01's principles and claims are trace
 **Scope and boundaries**
 
 - **FR-015**: The section MUST state the scope and boundaries in one place, each item linked to its home section:
-  - **In scope**: Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork for work or school accounts, and the Microsoft products and organization-built parts that extend, ground, control, and observe them (as named in the section 02 catalog);
-  - **Out of scope**: Copilot Studio as a design basis (a scope label only); personal Microsoft accounts, including Cowork for personal accounts; other AI platforms except where the Control plane discovers, governs, or blocks them as AI outside the platform; organization-specific decisions and data;
+  - **In scope**: Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork for work or school accounts on any supported client, and the Microsoft products and organization-built parts that extend, ground, control, and observe them (as named in the section 02 catalog);
+  - **Out of scope**: Copilot Studio as a design basis (a scope label only); personal Microsoft accounts, including Cowork for personal accounts and the consumer Microsoft Copilot app; other Copilot-branded products (for example GitHub Copilot, Microsoft Security Copilot, and Copilot in Dynamics 365 and Power Platform), named once (decided 2026-11-26); other AI platforms except where the Control plane discovers, governs, or blocks them as AI outside the platform; organization-specific decisions and data;
   - **Assumptions**: the Microsoft commercial cloud; one production tenant; the license baseline of Microsoft 365 E5 plus Microsoft 365 Copilot, with Microsoft Agent 365 or Microsoft 365 E7 for the Agentic enterprise stage;
   - **Caveats**: government and sovereign clouds, and organizations without the assumed license tiers, each with the known differences or fallbacks linked.
   - **Status of facts**: product facts are verified on Microsoft Learn on the dates in the source register, and preview and limited items are labeled (moved from the README, decided 2026-11-26).
