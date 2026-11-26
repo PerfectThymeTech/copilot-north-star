@@ -282,14 +282,14 @@
 
 **Independent Test**: For a Cowork plugin that writes to a line-of-business system through a remote MCP server, a reader lists the components touched, the paths and boundaries crossed, the prerequisites, and the sections to consult, using only section 02 (spec US2, SC-002).
 
-- [ ] T013 [P] [US2] Create `docs/02-target-architecture/integrations.md` (audience: enterprise architect, platform owner, maker/developer, security and compliance reviewer). It covers:
+- [X] T013 [P] [US2] Create `docs/02-target-architecture/integrations.md` (audience: enterprise architect, platform owner, maker/developer, security and compliance reviewer). It covers:
   - the integration paths table "Path | Direction | Boundary crossed | Component | Status (date) | Detail" with the 11 rows of research R4. Each row has its source ids: [S-043], [S-164], connectors and MCP sources already registered for section 06 and section 08, Agent 365 connected platforms via [S-081], and [S-082]. Third-party systems are named by category;
   - the reuse-before-build preference order named in one sentence, linking [integration patterns](../08-integration-workflows/integration-patterns.md) (not restated);
   - third-party agents in Microsoft Agent 365: registry sync from other platforms is read-only; premium insights and Agent Map need Agent 365 or Microsoft 365 E7; observability collection is Frontier preview (verified 2026-11-26) [S-081];
   - links to the four section 08 [worked examples](../08-integration-workflows/worked-examples.md), the [integration operations](../08-integration-workflows/integration-operations.md) page, and the [reference designs](../08-integration-workflows/reference-designs.md) (FR-024; coverage);
   - generic diagram `D-02-09` "Integration paths" (Mermaid): the two experiences and the Extensibility plane → Microsoft Graph and Work IQ (inside the service boundary); → synced and federated Copilot connectors; → vendor-hosted MCP servers; → the organization's Azure subscription (API gateway → custom integration components and custom-engine agents) → systems of record; ITSM tool ↔ Message center and service communications; agent platforms → Agent 365 registry; telemetry → measurement data store;
   - deferred: "Integration decisions per system and connection settings (deepen in an organization-specific annex, outside the North Star)".
-- [ ] T014 [US2] Create `docs/02-target-architecture/diagrams/integrations.drawio.svg` and embed it as `D-02-10` "Integration landscape", with Sources citing DR-133 and DR-085 (depends on T013):
+- [X] T014 [US2] Create `docs/02-target-architecture/diagrams/integrations.drawio.svg` and embed it as `D-02-10` "Integration landscape", with Sources citing DR-133 and DR-085 (depends on T013):
   - **Boundaries**:
     - Microsoft 365 service boundary: labeled shapes for Microsoft 365 Copilot, Copilot Cowork, Microsoft Graph, and Work IQ; `Cloud Database` glyph for the Copilot connectors;
     - tenant: Agent 365 icon (registry, connected platforms);
@@ -305,13 +305,13 @@
     6. Message center and service health reach the ITSM tool; self-service requests come back.
     7. Agents from other platforms sync into the Agent 365 registry.
     8. Usage, cost, and audit data flow into the measurement data store.
-- [ ] T015 [P] [US2] Create `docs/02-target-architecture/dependencies-and-maturity.md` (audience: enterprise architect, program lead, platform owner, AI council), with a `length-justification` only if the page exceeds 900 words. It covers:
+- [X] T015 [P] [US2] Create `docs/02-target-architecture/dependencies-and-maturity.md` (audience: enterprise architect, program lead, platform owner, AI council), with a `length-justification` only if the page exceeds 900 words. It covers:
   - the dependencies table "Building block | Depends on | Type | Detail" grouped as internal, Microsoft, and organizational, with the rows of research R5. Each row links its owning page and names no procedure;
   - Microsoft dependencies with status and date: license plans (named, linking section 03); feature availability by cloud and region; EU Data Boundary statuses; preview and Frontier status; the release cadence, linking [section 11](../11-continuous-evaluation/index.md); the SLA scope, linking [Solution architecture](./solution-architecture.md);
   - the building blocks by stage table "Stage | Building blocks introduced or extended | Detail" with the five rows of research R12, linking the section 10 [capability unlock table](../10-roadmap-maturity/capabilities-and-controls.md). Foundation, Controlled pilot, and Production name the building blocks they introduce; Scale and Agentic enterprise name the building blocks and program functions they extend (analysis decision 2026-11-26). No stage criteria restated (FR-012);
   - generic diagram `D-02-11` "Dependency graph" (Mermaid): identities and license groups → access to Copilot Chat and Microsoft 365 Copilot; license plus spending policy → Cowork; labels and oversharing remediation → broad rollout waves; registry entry and publishing approval → organization-wide extensions; integration record → admin consent; release pipeline → Medium and High extensions in waves; auditing → DSPM for AI and measurement; measurement data foundation → stage gate evidence; agent identity, sponsor, and risk signals → unattended work;
   - deferred: "Organization-specific dependency tracking and roadmap items (deepen in an organization-specific annex, outside the North Star)".
-- [ ] T016 [US2] Create `docs/02-target-architecture/diagrams/dependencies-and-maturity.drawio.svg` and embed it as `D-02-12` "Building blocks by maturity stage", with Sources citing DR-133 and DR-114 (depends on T015):
+- [X] T016 [US2] Create `docs/02-target-architecture/diagrams/dependencies-and-maturity.drawio.svg` and embed it as `D-02-12` "Building blocks by maturity stage", with Sources citing DR-133 and DR-114 (depends on T015):
   - **Boundaries**: five stage boxes from left to right (Foundation, Controlled pilot, Production, Scale, Agentic enterprise), each listing the building blocks it introduces (Scale and Agentic enterprise: the building blocks and program functions they extend), with icons where official (Entra ID, Intune, Agent 365, Cost Management, API Management, Microsoft Foundry) and labeled shapes or glyphs otherwise.
   - **Numbered steps**:
     1. Foundation opens Copilot Chat with audit on, identity, managed devices, and Copilot settings.
@@ -319,8 +319,8 @@
     3. Production opens them by wave, with the release pipeline and the measurement data store.
     4. Scale extends roadmap and maturity to business-unit stages, and continuous evaluation to automated program tasks.
     5. Agentic enterprise extends Identity and access, Agent and extension lifecycle and security, and Agent 365 observability for unattended work with agent identity, a sponsor, and risk signals.
-- [ ] T017 [US2] Register the sources first cited by the US2 pages in `docs/12-appendix/source-register.md` with `sources_011.py add` and `sources_011.py used 02` (depends on T013–T016).
-- [ ] T018 [US2] Run `pwsh -File tools/validate-docs.ps1` and fix failures in the US2 files (`integrations.md`, `dependencies-and-maturity.md`, and their diagrams) (depends on T017).
+- [X] T017 [US2] Register the sources first cited by the US2 pages in `docs/12-appendix/source-register.md` with `sources_011.py add` and `sources_011.py used 02` (depends on T013–T016).
+- [X] T018 [US2] Run `pwsh -File tools/validate-docs.ps1` and fix failures in the US2 files (`integrations.md`, `dependencies-and-maturity.md`, and their diagrams) (depends on T017).
 
 **Checkpoint**: Integrations and dependencies are traceable.
 
