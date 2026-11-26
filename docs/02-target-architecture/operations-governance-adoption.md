@@ -118,7 +118,7 @@ flowchart LR
 5. Continuous evaluation turns Message center changes into decisions applied in the admin center and Agent 365.
 6. The roadmap and stage gates advance the platform, and the center of excellence plans the next waves.
 
-**Legend**: Boundary boxes are the program forums, the Microsoft 365 tenant, Azure, and the program records; numbered markers sit on the arrows and match the Steps list, and the dashed arrow is a further feed into the measurement data store. Icons: Microsoft Agent 365 from the Power Platform set [S-073]; Cost Management from the Azure set [S-005]; Microsoft 365 generic glyphs [S-002]: People Team for the AI council and the Copilot center of excellence, Data Trending for the measurement data store, Clipboard Task List for the evaluation record, and Flag for the roadmap. The Microsoft 365 admin center, Microsoft Purview, and Viva Insights have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes are the program forums, the Microsoft 365 tenant, Azure, and the program records; numbered markers sit on the arrows and match the Steps list, and the dashed arrow is a further feed into the measurement data store. Icons: Microsoft Agent 365 from the Power Platform set [S-073]; Cost Management from the Azure set [S-005]; Microsoft 365 generic glyphs [S-002]: People Team for the AI council and the Copilot center of excellence, Data Trending for the measurement data store, Clipboard Task List for the evaluation record, and Flag for the roadmap. The Microsoft 365 admin center, Microsoft Purview, and Viva Insights have no official icon and are labeled neutral shapes. Status: every building block is drawn alike; parts shown here that are preview, Frontier, beta, or rolling out: Agent and extension lifecycle and security (tool-level MCP control rolling out, verified 2026-11-19); Agent 365 observability (third-party agent observability Frontier preview, verified 2026-11-26); Copilot settings and release preferences (Frontier preview, unified release preferences rolling out, verified 2026-11-24); Usage reports and Copilot Dashboard (Agents usage report preview, verified 2026-11-23); Measurement data foundation (API beta, export preview, verified 2026-11-24). All statuses and dates are in the [catalog](./logical-architecture.md).
 
 **Caption**: Shows where the program functions act in Microsoft products, to support planning who works in which tool.
 
@@ -134,7 +134,7 @@ flowchart LR
 
 ## Known limitations and status
 
-- Microsoft can't give the exact date a change reaches an organization, so continuous evaluation and roadmap planning carry date uncertainty [S-496].
+- Microsoft can't give the exact date a change reaches an organization, so continuous evaluation and roadmap planning carry date uncertainty (verified 2026-11-26) [S-496].
 - The Agents usage report in the Microsoft 365 admin center is preview (verified 2026-11-23) [S-256].
 - Frontier is preview, and Frontier and Deferred release aren't available in government clouds (verified 2026-11-24) [S-223], [S-224].
 
