@@ -157,6 +157,10 @@ Copilot Studio is out of scope for this North Star; it is not defined here.
 | Major Microsoft change | A Microsoft change that alters a mandatory control of the current stage, where data is processed or stored, the model provider behind Copilot or Cowork, or the autonomy an agent can reach; defined in section 10 and found by the section 11 triage. | [S-001] | major Microsoft change | – |
 | Blocking criterion | An evaluation criterion (risk and data, control coverage, availability, legal and works council) whose fail can't be outweighed by value or cost; a fail leads to decline or defer, or to accept and prepare for a mandatory change. | [S-001] | blocking criterion | knock-out criterion |
 | Pre-emptive options | Deferred release where it covers the service, turning a feature off, or narrowing its scope, applied before a change reaches users when its decision can't be taken in time. | [S-001] | pre-emptive options | – |
+| Building block | A named part of one architecture component, realized by a Microsoft product or capability or by the organization's choice, with one owning page in sections 03 to 11. Section 02 lists all building blocks in its catalog. | [S-001] | building block | module, subcomponent |
+| Program function | One of six program activities that act on the architecture components: the cost management cycle, the operating model and forums, the adoption program, the measurement program, roadmap and maturity, and continuous evaluation. | [S-001] | program function | workstream (for these six) |
+| Microsoft-connected services | Services that process prompts outside the core Microsoft 365 service boundary, each with its processor role as Microsoft documents it (Microsoft subprocessor, independent processor, Microsoft as controller, or not documented) and its EU Data Boundary status: AI model providers, web search grounding, and Cowork browsing. | [S-001] | Microsoft-connected services | – |
+| AI outside the platform | Generative AI apps, local agents, other AI platforms, and third-party agents that the platform doesn't provide, but that the Control plane discovers, governs, or blocks. | [S-001] | AI outside the platform | shadow AI (covers only the unsanctioned part) |
 
 ## Canonical roles
 
@@ -188,7 +192,6 @@ Component names are identical across all layers and diagrams. Each component has
 | Microsoft 365 Copilot experience | Experience | Copilot in Microsoft 365 apps and Copilot Chat. |
 | Copilot Cowork experience | Experience | Cowork tasks run on behalf of users. |
 | Extensibility plane | Extensibility | Skills, plugins, connectors, and agents. |
-| Data and action plane | Data and action | Microsoft Graph, Work IQ, Microsoft 365 content, and approved external systems. |
-| Control plane | Control | Identity, data protection, governance, cost, and lifecycle controls. |
-| Observability | Operations | Usage, cost, audit, quality, and reliability telemetry. |
-| Adoption and enablement | Operations | Training, community, champions, and communications that move users from access to sustained use. |
+| Data and action plane | Data and action | Microsoft Graph, Work IQ, Microsoft 365 content, approved external systems, and custom integration components on Azure. |
+| Control plane | Control | Identity, managed devices, data protection, governance, cost, and lifecycle controls. |
+| Observability | Operations | Usage, cost, audit, quality, and reliability telemetry, and the measurement data foundation. |

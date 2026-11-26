@@ -143,7 +143,7 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T003 Update `docs/12-appendix/glossary.md`, and move one row in `docs/12-appendix/traceability.md` (research R3; FR-008, FR-017). Fill the "Preferred name" and "Deprecated or avoided synonyms" columns for each new term; the source is `[S-001]`:
+- [X] T003 Update `docs/12-appendix/glossary.md`, and move one row in `docs/12-appendix/traceability.md` (research R3; FR-008, FR-017). Fill the "Preferred name" and "Deprecated or avoided synonyms" columns for each new term; the source is `[S-001]`:
   - add `Building block` to "Products and concepts": a named part of one architecture component, realized by a Microsoft product or capability (or the organization's choice), with one owning page in sections 03 to 11; avoid "module" and "subcomponent";
   - add `Program function`: one of six program activities (cost management cycle, operating model and forums, adoption program, measurement program, roadmap and maturity, continuous evaluation) that act on the architecture components; avoid "workstream" for these;
   - add `Microsoft-connected services`: services that process prompts outside the core Microsoft 365 service boundary, each with its processor role as Microsoft documents it (Microsoft subprocessor, independent processor, Microsoft as controller, or not documented) and EU Data Boundary status (AI model providers, web search grounding, Cowork browsing) (analysis decisions 2026-11-26, fifth and sixth pass);
@@ -151,7 +151,7 @@
   - remove the eighth row "Adoption and enablement" from "Architecture components": it is now the adoption program, one of the six program functions in the new "Program function" term (analysis decision 2026-11-26);
   - in the same task, move the traceability row "Adoption and enablement" out of the component table into a new `## Program functions` table after it, renamed "Adoption program" and otherwise unchanged. The validator accepts only glossary components in the first table, so it stays green; T024 completes the table (analysis decision 2026-11-26, second pass);
   - confirm that the seven component rows in "Architecture components" keep their names, and update their descriptions only where sections 03 to 11 changed the scope. For example, Observability now includes the measurement data foundation, and Data and action plane includes custom integration components on Azure.
-- [ ] T004 Add decision records to `docs/12-appendix/decision-log.md` after DR-132, in the existing format (Status accepted; Date 2026-11-26; Context; Options considered; Decision; Consequences; Affects; Sources):
+- [X] T004 Add decision records to `docs/12-appendix/decision-log.md` after DR-132, in the existing format (Status accepted; Date 2026-11-26; Context; Options considered; Decision; Consequences; Affects; Sources):
   - **DR-133** "Section 02 page set, building block catalog, and component names":
     - an overview plus seven view pages;
     - the seven component names kept, despite the Learn renaming to "Microsoft Copilot" (link DR-025, DR-028);
