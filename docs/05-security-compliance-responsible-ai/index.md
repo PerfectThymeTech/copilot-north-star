@@ -135,6 +135,7 @@ Decision rights, risk tiers, exceptions, and the AI incident response role alloc
 
 ## Related sections
 
+- [Target architecture](../02-target-architecture/index.md)
 - [Control baseline](./control-baseline.md)
 - [Governance and operating model](../04-governance-operating-model/index.md)
 - [Licensing and cost](../03-licensing-and-cost/index.md)

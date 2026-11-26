@@ -73,7 +73,7 @@ Collect every relative link from the eight section 02 pages (body and tables). R
 
 | Test | Using | Expected |
 |---|---|---|
-| SC-001 | 10 sample building blocks, for example spending policies, Agent 365 registry (Control plane, section 04), Work IQ, Purview DLP, ITSM integration, measurement data foundation, remote MCP servers, managed devices, Cowork model templates, Copilot settings and release controls | Component, product, and owning section correct for at least 9 of 10 in under 15 minutes |
+| SC-001 | 10 sample building blocks, for example spending policies, Agent 365 registry (Control plane, section 04), Work IQ, Purview DLP, ITSM integration, measurement data foundation, remote MCP servers, managed devices, Cowork model templates, Copilot settings and release preferences | Component, product, and owning section correct for at least 9 of 10 in under 15 minutes |
 | SC-002 | A Cowork plugin writing to a line-of-business system through a remote MCP server | Components, integration paths, boundaries, prerequisites, and sections listed in under 15 minutes |
 | SC-003 | The five reference flows | Boundaries and control families named with the correct section 05 links in under 20 minutes |
 | SC-010 | Each maturity stage | Building blocks named and the section 10 detail reached in under 10 minutes |

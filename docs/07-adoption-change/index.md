@@ -137,6 +137,7 @@ Verified 2026-11-19; commercial cloud is assumed.
 
 ## Related sections
 
+- [Target architecture](../02-target-architecture/index.md)
 - [Vision and scope](../01-vision-and-scope/index.md)
 - [Licensing and cost](../03-licensing-and-cost/index.md)
 - [Governance operating model](../04-governance-operating-model/index.md)
