@@ -149,10 +149,11 @@ flowchart TD
   S["Each criterion scored pass, concern, or fail"] --> B{"Any blocking fail?"}
   B -->|"yes"| BF["Decline or defer, or accept and prepare for a mandatory change"]
   B -->|"no"| N{"Any non-blocking fail?"}
-  N -->|"yes"| W{"Which non-blocking criterion failed?"}
-  W -->|"stage fit"| SP["Scoped pilot under the current stage's controls, or a section 04 exception; never an adoption"]
-  W -->|"cost"| CA["Cost owner approves a section 03 forecast before any adoption"]
-  W -->|"other"| NF["Defer, or adopt with conditions when the gap closes within 90 days"]
+  N -->|"yes"| SF{"Stage fit failed?"}
+  SF -->|"yes"| SP["Scoped pilot under the current stage's controls, or a section 04 exception; never an adoption"]
+  SF -->|"no"| CF{"Cost failed?"}
+  CF -->|"yes"| CA["Cost owner approves a section 03 forecast before any adoption"]
+  CF -->|"no"| NF["Defer, or adopt with conditions when the gap closes within 90 days"]
   CA --> NF
   N -->|"no"| C{"Any concern?"}
   C -->|"yes"| SC{"Scoping control exists?"}
@@ -168,7 +169,7 @@ flowchart TD
 
 **Caption**: Supports turning the criteria scores of one evaluation record into a pilot, early observation, or a skipped pilot, and a recommended decision.
 
-**Description**: Each criterion is scored pass, concern, or fail. Any fail on a blocking criterion leads to decline or defer, or to accept and prepare for a mandatory change. Otherwise, a fail on a non-blocking criterion leads to defer, or to adopt with conditions when the gap closes within 90 days; because not every criterion passed, adopting with conditions still needs a pilot where a scoping control exists, otherwise early observation. A stage fit fail allows only a scoped pilot under the current stage's controls or a section 04 exception, never an adoption; a cost fail needs the cost owner's approval of a section 03 forecast before any adoption, and otherwise follows the non-blocking rule. Any concern requires a pilot where a scoping control exists, otherwise early observation, whether or not a non-blocking criterion failed. When every criterion passes, a change to data access, actions, providers, models, or cost still goes to a pilot or early observation; only a change that alters none of them skips the pilot.
+**Description**: Each criterion is scored pass, concern, or fail. Any fail on a blocking criterion leads to decline or defer, or to accept and prepare for a mandatory change. Otherwise, a fail on a non-blocking criterion leads to defer, or to adopt with conditions when the gap closes within 90 days; because not every criterion passed, adopting with conditions still needs a pilot where a scoping control exists, otherwise early observation. These checks run in order, so they also hold when several non-blocking criteria fail: a stage fit fail allows only a scoped pilot under the current stage's controls or a section 04 exception, never an adoption, whatever else failed; otherwise, a cost fail needs the cost owner's approval of a section 03 forecast before any adoption, and the record then follows the non-blocking rule. Any concern requires a pilot where a scoping control exists, otherwise early observation, whether or not a non-blocking criterion failed. When every criterion passes, a change to data access, actions, providers, models, or cost still goes to a pilot or early observation; only a change that alters none of them skips the pilot.
 
 **Sources**: North Star design ([decision log](../12-appendix/decision-log.md), DR-120); no product facts.
 
