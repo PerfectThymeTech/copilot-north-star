@@ -80,4 +80,4 @@ flowchart TB
 
 **Sources**: [S-001]
 
-The product-specific overview diagram is [D-02-02 Architecture on a page](./02-target-architecture/index.md), which uses official Microsoft icons where they exist.
+The product-specific overview diagram is [D-02-02 Architecture on a page](./02-target-architecture/index.md), which uses official Microsoft icons where they exist. [D-02-17 North Star enterprise architecture](./02-target-architecture/index.md) places the eleven sections around the platform and its five maturity stages.

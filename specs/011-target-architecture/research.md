@@ -324,6 +324,8 @@ The helper is extended locally with a per-group fill color; the extension is not
 
 **Alternatives considered**: keeping the old D-02-03 id for the poster, rejected so that the ids follow reading order.
 
+**Addition (implementation request 2026-11-26)**: the overview also carries D-02-17, "North Star enterprise architecture" (product-specific, `diagrams/enterprise-architecture.drawio.svg`). It places the eleven North Star sections as numbered cards around the seven components and shows the five maturity stages with their stage gates (DR-137). The id is appended out of reading order so that D-02-01 to D-02-16 stay stable in the pages, the diagram index, and the pull request.
+
 ## R14 – AI-generated illustrations (FR-007, SC-012)
 
 **Decision**: Four illustrations, stored in `docs/02-target-architecture/images/` as editable SVG compositions.

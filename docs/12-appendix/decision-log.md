@@ -1502,3 +1502,14 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Illustrations help recognition without becoming a design authority; adding one needs a recorded reason.
 - **Affects**: 02-target-architecture
 - **Sources**: [S-002], [S-003], [S-005], [S-073]
+
+## DR-137 – North Star enterprise architecture diagram on the overview
+
+- **Status**: accepted
+- **Date**: 2026-11-26
+- **Context**: Section 02 shows the platform in seven views, but no single picture shows how the eleven North Star sections relate to the platform and to the maturity path, the overarching view an enterprise architect presents first.
+- **Options considered**: Replace the poster D-02-02; add the picture to the documentation home; add a second product-specific diagram to the section 02 overview.
+- **Decision**: Add D-02-17 "North Star enterprise architecture" to the section 02 overview, next to the poster. Sections 01 to 06 run down the left and 07 to 11 down the right as numbered cards that name what each section covers; the middle shows the seven components with their main building blocks under the catalog names, with Observability as a column; the five maturity stages and their stage gates run along the bottom. Official icons only, labeled neutral shapes where none exist, and no detail restated from sections 03 to 11. The id is appended so that D-02-01 to D-02-16 stay stable.
+- **Consequences**: The overview carries two product-specific diagrams. The map follows the catalog, the section titles, and the maturity stages, and changes with them under the same-change rule.
+- **Affects**: 02-target-architecture
+- **Sources**: [S-002], [S-003], [S-005], [S-073]

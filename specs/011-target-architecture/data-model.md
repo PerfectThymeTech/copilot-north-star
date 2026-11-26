@@ -107,7 +107,7 @@ Section 02 summarizes and links. It defines no configuration, threshold, target,
 | page | One of the eight section 02 pages (R1) |
 | layer | 1 to 5 |
 | question | The reader question it answers, as listed in the overview reading path |
-| diagrams | One generic and one product-specific, with ids D-02-01 to D-02-16 (R13) |
+| diagrams | One generic and one product-specific, with ids D-02-01 to D-02-16 (R13); the overview adds D-02-17 |
 | illustration | Optional; at most one per page (R14) |
 
 ## Architecture principle

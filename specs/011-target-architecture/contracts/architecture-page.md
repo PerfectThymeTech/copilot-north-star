@@ -35,13 +35,13 @@ The overview's title stays "Target architecture". Audiences come from the glossa
 
 - **Headings**: the ten required headings in order: Summary, Purpose and audience, Key considerations, Recommendations, Diagrams, Security, governance, and measurement implications, Known limitations and status, Deferred detail, Related sections, References.
 - **Diagrams**:
-  - Every page has one generic Mermaid diagram and one product-specific `.drawio.svg` in reference style with a `**Steps**:` list.
-  - Ids D-02-01 to D-02-16 follow reading order (research R13) and are unique.
+  - Every page has one generic Mermaid diagram and one product-specific `.drawio.svg` in reference style with a `**Steps**:` list; the overview has a second product-specific diagram, D-02-17.
+  - Ids D-02-01 to D-02-16 follow reading order (research R13) and are unique; D-02-17 is appended (implementation request 2026-11-26).
   - Each Legend lists only the icon sets and icon gaps that diagram shows.
 - **Overview page**: the overview contains:
   - the platform summary;
   - the seven components at a glance (one line each);
-  - the poster D-02-02 as its product-specific diagram;
+  - the poster D-02-02 and the North Star enterprise architecture D-02-17 as its product-specific diagrams;
   - the hero illustration;
   - a reading path table with the question each section 02 page answers;
   - a "Where the detail lives" table ("Question | Section") routing to sections 03 to 11;

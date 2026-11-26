@@ -22,6 +22,7 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-02-14 | Security flows in Microsoft products | product-specific | 02 | docs/02-target-architecture/diagrams/data-identity-security-flows.drawio.svg |
 | D-02-15 | Program around the platform | generic | 02 | inline |
 | D-02-16 | Operations and governance in Microsoft products | product-specific | 02 | docs/02-target-architecture/diagrams/operations-governance-adoption.drawio.svg |
+| D-02-17 | North Star enterprise architecture | product-specific | 02 | docs/02-target-architecture/diagrams/enterprise-architecture.drawio.svg |
 | D-03-01 | Licensing and cost operating model | generic | 03 | inline |
 | D-03-02 | Licensing and cost with Microsoft products | product-specific | 03 | docs/03-licensing-and-cost/diagrams/licensing-cost-overview.drawio.svg |
 | D-03-03 | Persona-to-entitlement decision | generic | 03 | inline |

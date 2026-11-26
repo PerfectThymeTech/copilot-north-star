@@ -18,7 +18,7 @@ pwsh -File tools/validate-docs.ps1
 **Expected**: `PASSED` with 0 failures and 0 warnings.
 
 - No uncited or unknown source ids; every new id from S-534 is cited by at least one page.
-- D-02-01 to D-02-16 are each defined once and listed in the diagram index; `solution-overview.drawio.svg` and its index row are gone.
+- D-02-01 to D-02-17 are each defined once and listed in the diagram index; `solution-overview.drawio.svg` and its index row are gone.
 - Every section 02 page has a "Deferred:" entry matching `(deepen in ...)`; the foundation entry "Component-level reference designs and sizing" no longer exists, and the contributing guide's follow-up table no longer lists it.
 - Any page over 900 words carries a `length-justification`, including the section 05 page and the section overviews edited by this feature.
 

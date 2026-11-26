@@ -20,6 +20,7 @@ Turn section 02 (`docs/02-target-architecture`) into the architecture overview h
   - **data, identity, and security flows**: seven trust boundaries, the Microsoft-connected services, five reference flows, AI outside the platform, client surfaces and devices;
   - **operations, governance, and adoption**: six program functions and the currency rule.
 - Every page carries a generic Mermaid diagram and a product-specific diagram in the reference style, which makes 16 diagrams, D-02-01 to D-02-16. The old D-02-01 to D-02-03 are replaced, and `solution-overview.drawio.svg` is deleted (research R13).
+- The overview also carries D-02-17, "North Star enterprise architecture": the eleven sections as numbered cards around the seven components, with the five maturity stages and their stage gates along the bottom (implementation request 2026-11-26; research R13).
 - The poster uses one color band per component and official icons; labeled neutral shapes are used where no official icon exists, and the bands stay legible in grayscale.
 - Four AI-generated illustrations are added as editable SVG compositions: the image model draws only an icon-free background, and official icons are placed on top unmodified (research R14).
 
@@ -240,6 +241,8 @@ It is a grid: the seven components are color band rows, crossed by the seven tru
 - labeled neutral shapes for Microsoft 365 Copilot, Microsoft Purview, Microsoft Defender XDR, and the Microsoft 365 apps;
 - the main integrations;
 - the seven trust boundaries.
+
+The overview adds a second product-specific view, D-02-17, "North Star enterprise architecture": [enterprise-architecture.drawio.svg](../../docs/02-target-architecture/diagrams/enterprise-architecture.drawio.svg). It places the eleven sections as numbered cards around the seven components (Observability as a column) and shows the five maturity stages with their stage gates along the bottom (implementation request 2026-11-26).
 
 ### Traceability view
 

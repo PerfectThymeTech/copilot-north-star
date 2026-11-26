@@ -12,7 +12,7 @@ length-justification: The overview carries the four routing tables the page cont
 
 ## Summary
 
-The target architecture is one platform with two experiences: the Microsoft 365 Copilot experience and the Copilot Cowork experience. Both run on a shared Extensibility plane and Data and action plane, under one Control plane and one Observability component. This section presents the platform in seven views and summarizes sections 03 to 11, which hold the detail; every building block links its owning page there. It assumes the commercial cloud and a single production tenant, and Copilot Studio is out of scope. Start with the poster below, then follow the reading path.
+The target architecture is one platform with two experiences: the Microsoft 365 Copilot experience and the Copilot Cowork experience. Both run on a shared Extensibility plane and Data and action plane, under one Control plane and one Observability component. This section presents the platform in seven views and summarizes sections 03 to 11, which hold the detail; every building block links its owning page there. It assumes the commercial cloud and a single production tenant, and Copilot Studio is out of scope. Start with the North Star enterprise architecture and the poster below, then follow the reading path.
 
 ## Purpose and audience
 
@@ -70,7 +70,7 @@ This is the architecture home of the North Star. Enterprise architects keep name
 | platform owner | See which products and controls realize each building block, and where they run |
 | security and compliance reviewer | Follow data through the trust boundaries and see which controls apply |
 | program lead | See what arrives at which stage, and which program function runs each part |
-| executive sponsor | Present the platform on one page with the poster |
+| executive sponsor | Present the platform on one page with the poster and the North Star enterprise architecture |
 
 ## Recommendations
 
@@ -149,6 +149,34 @@ flowchart TB
 **Description**: Each row is one of the seven components and each column one of the seven trust boundaries. Users on managed devices reach Copilot Chat, Microsoft 365 Copilot, and Copilot Cowork through the client surfaces, and Cowork runs delegated tasks with approval; extension types add skills, plugins, connectors, and agents, and custom-engine agents run in the organization's Azure subscription. The Data and action plane grounds on Microsoft Graph, Microsoft 365 content, Work IQ, and Copilot connectors, and custom integration components in the Azure subscription act on workflows and systems of record; remote MCP servers are vendor-hosted. In the tenant, the Control plane applies identity, data protection, lifecycle, release, and threat controls, and the lifecycle controls govern publishing and the catalog. Where enabled, AI model providers and Cowork browsing process prompts in Microsoft-connected services. AI outside the platform belongs to no component; it sits in the Control plane row because the Control plane discovers, governs, or blocks it. Building blocks that span boundaries are drawn where their distinctive part runs: models and AI providers and Cowork browsing and files in Microsoft-connected services, and cost management and showback in the Azure subscription; the measurement data foundation, whose store is the organization's choice, is drawn in the tenant. Audit and cost data flow into the measurement data foundation.
 
 **Sources**: [S-002], [S-003], [S-005], [S-073]; North Star design ([decision log](../12-appendix/decision-log.md), DR-133, DR-134)
+
+### D-02-17 – North Star enterprise architecture
+
+**Tier**: product-specific
+
+![North Star enterprise architecture: the eleven sections as numbered cards, 01 to 06 down the left and 07 to 11 down the right; in the middle, the seven components with their main building blocks and official icons, from Users and personas and the two experiences through the Extensibility plane, the Data and action plane, and the Control plane, with Observability as a column; along the bottom, the five maturity stages from Foundation to Agentic enterprise, each ending with a stage gate.](./diagrams/enterprise-architecture.drawio.svg)
+
+**Steps**:
+
+1. Vision and scope sets the outcomes and the scope: Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork, without Copilot Studio.
+2. Target architecture, this section, defines the seven components and their building blocks in the middle.
+3. Licensing and cost gives Users and personas access to both experiences through licenses, Copilot Credits, and spending policies.
+4. Governance and operating model sets the forums, risk tiers, and approvals that the Control plane enforces.
+5. Security, compliance, and responsible AI defines the Control plane's identity, data protection, threat, and audit controls.
+6. Extensibility builds, releases, and publishes the building blocks of the Extensibility plane.
+7. Adoption and change management moves Users and personas from access to sustained use.
+8. Integration and workflows connects the Data and action plane to business systems, vendors, and the ITSM tool.
+9. Measurement and KPIs turns Observability data into KPIs and reviews.
+10. Roadmap and maturity moves the platform through the five maturity stages along the bottom, each ending with a stage gate.
+11. Continuous evaluation and improvement keeps every building block current as Microsoft changes the products.
+
+**Legend**: Numbered cards are the eleven North Star sections; their badges 01 to 11 match the Steps list, read down the left and then down the right. Colored bands in the middle are the seven components, alternating light and darker so they stay distinct in grayscale; labels are the catalog names of the main building blocks. Chevrons along the bottom are the five maturity stages, and the markers after each stage are stage gates. Icons: Microsoft Entra ID [S-003], for entitlements and group-based licensing and for identity and access; Microsoft Agent 365 from the Power Platform set [S-073], for publishing and catalog, agent and extension lifecycle and security, and Agent 365 observability; Microsoft Intune, Microsoft Foundry, Azure API Management, and Cost Management from the Azure set [S-005]; Microsoft 365 generic glyphs [S-002]: Lightbulb, Layer Diagonal, Wallet Credit Card, Organization, Lock Shield, Apps, People Audience, Arrow Sync, Data Pie, Map, and Arrow Clockwise as section markers; People Community for personas and scenarios, Ribbon Star for champions and the Frontier subset, Window Dev Edit for makers and developers, Phone Laptop for client surfaces, Bot for agents in Copilot, Wallet Credit Card for spending policies, Toolbox for Cowork plugins and skills, Apps for extension types, Deploy for the build standard and release pipeline, Lock Shield for the extension threat model and vendor review and for stage gates, Clipboard Task List for testing and test packs, Cloud Database for Copilot connectors, Building Cloud for remote MCP servers, Building for workflows and systems of record, Settings for Copilot settings and release preferences, Data Bar Vertical for usage reports and the Copilot Dashboard, and Data Trending for the measurement data foundation. Copilot Chat, Microsoft 365 Copilot, Copilot Cowork, AI model providers, Microsoft Graph, Work IQ, Microsoft Purview, and Microsoft Defender XDR have no official icon and are labeled neutral shapes, with the product in italics.
+
+**Caption**: Shows the whole North Star on one page, the eleven sections around the platform's seven components and the five maturity stages, to support executive and architecture discussions.
+
+**Description**: Sections 01 to 06 run down the left and sections 07 to 11 down the right, each as a numbered card with its main topics. In the middle, Users and personas reach the Microsoft 365 Copilot experience (Copilot Chat, Microsoft 365 Copilot, client surfaces, agents, and models) and the Copilot Cowork experience (Cowork tasks with approval, spending policies, and Cowork plugins and skills). Both run on the Extensibility plane (extension types, the build standard and release pipeline, publishing and catalog, the threat model and vendor review, testing, and custom-engine agents on Microsoft Foundry) and the Data and action plane (Microsoft Graph, Work IQ, Copilot connectors, remote MCP servers, custom integration components behind Azure API Management, and workflows and systems of record). The Control plane applies identity and access with Microsoft Entra ID, managed devices with Microsoft Intune, data protection with Microsoft Purview, agent and extension lifecycle and security with Microsoft Agent 365, threat protection with Microsoft Defender XDR, and Copilot settings and release preferences. Observability collects telemetry from every component: usage reports and the Copilot Dashboard, cost management, audit and DSPM for AI, Agent 365 observability, and the measurement data foundation. Along the bottom, the platform grows through Foundation, Controlled pilot, Production, Scale, and Agentic enterprise, and each stage ends with a stage gate that decides on evidence.
+
+**Sources**: [S-002], [S-003], [S-005], [S-073]; North Star design ([decision log](../12-appendix/decision-log.md), DR-037, DR-133, DR-137)
 
 ## Security, governance, and measurement implications
 

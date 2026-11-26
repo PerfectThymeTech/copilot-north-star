@@ -552,6 +552,25 @@
 
 ---
 
+## Phase 11: North Star enterprise architecture (implementation request 2026-11-26)
+
+**Purpose**: One overarching enterprise architecture picture that places the eleven North Star sections around the platform and the maturity path, added to the overview at the user's request.
+
+- [X] T047 Record the addition: the spec clarification, the plan, research R13, the page contract, the quickstart, and the data model name D-02-17; add DR-137 "North Star enterprise architecture diagram on the overview" to `docs/12-appendix/decision-log.md`.
+- [X] T048 Extend the session-local `gen_reference.py` with opt-in options (a centered title, free text, numbered badges, chevrons, and an icon size per node), and confirm byte-identical output for every existing section 02 diagram spec.
+- [X] T049 Create `docs/02-target-architecture/diagrams/enterprise-architecture.drawio.svg` (about 1600 × 980) (depends on T048):
+  - sections 01 to 06 down the left and 07 to 11 down the right as cards with a numbered badge, a generic glyph, the section title, and two or three short topics, with no restated detail;
+  - in the middle, the seven components as color bands with their main building blocks under the catalog names, with official icons or labeled neutral shapes; Observability as a column;
+  - along the bottom, the five maturity stages as chevrons with stage gate markers between them.
+
+  Render it in color and grayscale and review legibility at slide size.
+- [X] T050 Embed it in `docs/02-target-architecture/index.md` as `D-02-17` "North Star enterprise architecture" after D-02-02, with Steps (the eleven sections in reading order), Legend, Caption, Description, and Sources citing DR-137; point to it from the Summary; add its row to `docs/12-appendix/diagram-index.md` and a sentence to `docs/README.md` (depends on T049).
+- [X] T051 Run `pwsh -File tools/validate-docs.ps1` (0 failures, 0 warnings); check that the badges match the Steps list, the Legend lists only the icons shown, the names match the catalog and the section titles, and every product shown is in a catalog product cell; commit, push, and update the pull request description (depends on T047 to T050).
+
+**Checkpoint**: The overview carries the North Star enterprise architecture.
+
+---
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies
@@ -561,6 +580,7 @@
 - **User stories (Phases 3–8)**: depend on Foundational. Pages are separate files and can be written in parallel. The shared files are edited one task at a time: `docs/12-appendix/*`, `docs/02-target-architecture/index.md`, the pages of sections 03 to 11, the README, and the contributing guide.
 - **Cross-cutting (Phase 9)**: depends on all story pages and the poster.
 - **Polish (Phase 10)**: depends on all previous phases.
+- **North Star enterprise architecture (Phase 11)**: added after Phase 10 at the user's request; T048 to T051 run in order.
 
 ### User Story Dependencies
 
