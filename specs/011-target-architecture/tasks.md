@@ -544,7 +544,7 @@
   - Agent 365 Shadow AI is public preview and needs Microsoft 365 E5 and Defender for Endpoint [S-544];
   - declarative agent instructions are limited to 8,000 characters [S-139] (implementation correction 2026-11-26).
 - [X] T045 Run the reader tests in `specs/011-target-architecture/quickstart.md` (SC-001, SC-002, SC-003, SC-010, SC-011) and the structural and cross-section checks (SC-004 to SC-009, SC-012 to SC-014), and record the results for the PR description.
-- [ ] T046 Commit `docs/` and `specs/011-target-architecture/` with Conventional Commit messages (for example `docs(architecture): add target architecture overview and view pages`, `docs(appendix): register target architecture sources, terms, and decisions`, and `docs(cross-section): link sections to the target architecture`), push the branch, and open a pull request titled `docs(architecture): add target architecture overview`. Using `--body-file`, include:
+- [X] T046 Commit `docs/` and `specs/011-target-architecture/` with Conventional Commit messages (for example `docs(architecture): add target architecture overview and view pages`, `docs(appendix): register target architecture sources, terms, and decisions`, and `docs(cross-section): link sections to the target architecture`), push the branch, and open a pull request titled `docs(architecture): add target architecture overview`. Using `--body-file`, include:
   - the constitution compliance check against the five core principles and the workflow gate (the plan's design views and traceability view);
   - the spot-check results;
   - the reader test results;
