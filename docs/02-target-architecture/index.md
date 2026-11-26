@@ -2,112 +2,106 @@
 title: Target architecture
 section: 02-target-architecture
 status: foundation
-audience: [enterprise architect, platform owner, security and compliance reviewer, program lead]
-last-reviewed: 2026-11-13
+audience: [enterprise architect, platform owner, security and compliance reviewer, program lead, executive sponsor]
+last-reviewed: 2026-11-26
+diagram-style: reference
+length-justification: The overview carries the four routing tables the page contract requires, for components, reading path, detail by section, and roles, so every reader finds the next page from one place.
 ---
 
 # Target architecture
 
 ## Summary
 
-The target architecture is one platform with two experiences. Users work in the Microsoft 365 Copilot experience and the Copilot Cowork experience, both grounded in organizational data each user is permitted to access. Beneath them sit shared planes for extensibility and for data and action, a Control plane that governs identity, data protection, cost, and agent lifecycle, and Observability that reports usage, cost, and audit. It is presented in five layers, from business context to operations, using the same seven component names throughout. Microsoft Entra, Microsoft Purview, and Microsoft Agent 365 realize most of the Control plane. Commercial cloud is assumed.
+The target architecture is one platform with two experiences: the Microsoft 365 Copilot experience and the Copilot Cowork experience. Both run on a shared Extensibility plane and Data and action plane, under one Control plane and one Observability component. This section presents the platform in seven views and summarizes sections 03 to 11, which hold the detail; every building block links its owning page there. It assumes the commercial cloud and a single production tenant, and Copilot Studio is out of scope. Start with the poster below, then follow the reading path.
 
 ## Purpose and audience
 
-This section is the architecture overview home. Enterprise architects, platform owners, security and compliance reviewers, and program leads use it to see how components fit and to keep names consistent. Other topics are linked, not repeated.
+This is the architecture home of the North Star. Enterprise architects keep names and designs consistent, platform owners and security and compliance reviewers find the products and controls of each part, program leads plan stages, and executive sponsors present the platform on one page. Terms are defined in the [glossary](../12-appendix/glossary.md).
 
 ## Key considerations
 
-The seven components are: Users and personas, Microsoft 365 Copilot experience, Copilot Cowork experience, Extensibility plane, Data and action plane, Control plane, and Observability. Definitions are in the [glossary](../12-appendix/glossary.md); the mapping of each component to its capability, product, sections, and requirements is in the [traceability view](../12-appendix/traceability.md).
+![Illustration of one platform: the Microsoft 365 Copilot and Copilot Cowork experiences rise from shared layered planes under a protective dome, with Microsoft Entra ID and Microsoft Agent 365 above it, people on Microsoft Intune managed devices, and usage flowing to a dashboard.](./images/platform-hero.svg)
 
-### Layer 1: Context and capabilities (D-02-01)
+*Illustrative; the diagrams on this page are authoritative.*
 
-Users request assisted work in familiar apps or delegate multi-step tasks. The Microsoft 365 Copilot experience covers Copilot in Microsoft 365 apps and chat; responses combine large language models, web and organizational grounding, and access scoped by user permissions [S-020]. The Copilot Cowork experience carries out tasks such as scheduling meetings and creating documents, and asks for approval before important actions [S-021].
+### Target architecture: components at a glance
 
-### Layer 2: Logical architecture (D-02-02)
+| Component | What it does | Main Microsoft products | Detail |
+|---|---|---|---|
+| Users and personas | The people who use Copilot and Cowork, by persona and license group | Microsoft Entra ID groups; group-based licensing in the Microsoft 365 admin center [S-068] | [Users and personas](./logical-architecture.md#logical-architecture-users-and-personas) |
+| Microsoft 365 Copilot experience | Assisted work in familiar apps and chat | Microsoft 365 Copilot; Copilot Chat [S-020] | [Microsoft 365 Copilot experience](./logical-architecture.md#logical-architecture-microsoft-365-copilot-experience) |
+| Copilot Cowork experience | Delegated multi-step tasks that ask before sensitive actions | Copilot Cowork; spending policies [S-021], [S-045] | [Copilot Cowork experience](./logical-architecture.md#logical-architecture-copilot-cowork-experience) |
+| Extensibility plane | Skills, plugins, connectors, and agents, built once for both experiences | Microsoft 365 Copilot extensibility [S-042]; Microsoft Foundry for custom-engine agents | [Extensibility plane](./logical-architecture.md#logical-architecture-extensibility-plane) |
+| Data and action plane | Permission-scoped grounding and actions on Microsoft 365 content and approved external systems | Microsoft Graph; Work IQ [S-043]; Copilot connectors; Azure API Management | [Data and action plane](./logical-architecture.md#logical-architecture-data-and-action-plane) |
+| Control plane | Identity, devices, data protection, lifecycle, threat, and release controls for every component | Microsoft Entra; Microsoft Intune; Microsoft Purview; Microsoft Defender XDR; Microsoft Agent 365 [S-040], [S-024] | [Control plane](./logical-architecture.md#logical-architecture-control-plane) |
+| Observability | Usage, cost, audit, and quality telemetry for the program | Copilot reports [S-142]; Copilot Dashboard in Viva Insights; Microsoft Purview Audit; cost management | [Observability](./logical-architecture.md#logical-architecture-observability) |
 
-Both experiences use the Extensibility plane (skills, plugins, connectors, agents) and the Data and action plane. A Microsoft 365 Copilot plugin is a package that can include agents, skills, connectors, and MCP integration [S-042]. The Data and action plane is Microsoft Graph content plus the Work IQ intelligence layer, which gives agents permission-aware access to Microsoft 365 and external data [S-022, S-043]. The Control plane applies to every other component, and Observability receives telemetry from all of them.
+### Target architecture: reading path
 
-### Layer 3: Product-specific solution (D-02-03)
+| Question | Page |
+|---|---|
+| What does the platform do, for whom, and why is it shaped this way? | [Context and capabilities](./context-and-capabilities.md) |
+| Which components and building blocks make up the platform? | [Logical architecture](./logical-architecture.md) |
+| Which Microsoft products realize it, under which licenses, where? | [Solution architecture](./solution-architecture.md) |
+| How does the platform reach other systems? | [Integrations](./integrations.md) |
+| What must exist first, and what arrives at which stage? | [Dependencies and maturity](./dependencies-and-maturity.md) |
+| Where does data go, and which controls apply on the way? | [Data, identity, and security flows](./data-identity-security-flows.md) |
+| Who runs the platform, and how does it stay current? | [Operations, governance, and adoption](./operations-governance-adoption.md) |
 
-The solution view places products on the same components. Microsoft Entra is the identity base [S-040]; Microsoft Purview applies data protection and audit [S-044]; Microsoft Agent 365 provides agent registry, governance, security, and business-value views in the Microsoft 365 admin center [S-024]. Cowork access uses spending policies [S-006, S-045], and admins manage plugins [S-007].
+### Target architecture: where the detail lives
 
-### Layer 4: Data, identity, and security flows
+| Question | Section |
+|---|---|
+| How is it licensed, and what does it cost? | [03 Licensing and cost](../03-licensing-and-cost/index.md) |
+| Who decides, approves, and owns what? | [04 Governance and operating model](../04-governance-operating-model/index.md) |
+| How are data, identities, and agents protected? | [05 Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md) |
+| How are skills, plugins, and agents built and released? | [06 Extensibility](../06-extensibility/index.md) |
+| How do people learn and adopt it? | [07 Adoption and change management](../07-adoption-change/index.md) |
+| How does it connect to other systems and workflows? | [08 Integration and workflows](../08-integration-workflows/index.md) |
+| How is success measured? | [09 Measurement and KPIs](../09-measurement-kpis/index.md) |
+| What arrives when, and how does the program mature? | [10 Roadmap and maturity](../10-roadmap-maturity/index.md) |
+| How does it stay current as Microsoft changes it? | [11 Continuous evaluation and improvement](../11-continuous-evaluation/index.md) |
 
-Flows follow existing Microsoft 365 boundaries; controls are in [Security and compliance](../05-security-compliance-responsible-ai/index.md).
+### Target architecture: roles
 
-- **Grounding**: Copilot surfaces only data the user has at least view permission on [S-022].
-- **Protection**: Copilot honors sensitivity labels and encryption; encrypted content needs both VIEW and EXTRACT rights to be summarized [S-041].
-- **Identity**: Copilot is built on Microsoft 365 identity and access controls and aligns with Zero Trust principles [S-040].
-- **Actions**: Cowork shows each step and pauses for approval before sensitive actions [S-021].
-- **Audit**: Auditing, DLP, retention, and eDiscovery apply to Copilot interactions [S-044].
-
-### Layer 5: Operations, governance, and adoption
-
-Operating the platform means inventorying, owning, and approving agents and watching usage and spend. Agent 365 lists agents with owner, usage, and risk, and cost management shows Copilot Credit use by user, group, agent, and service [S-024]. See [Governance](../04-governance-operating-model/index.md), [Adoption](../07-adoption-change/index.md), and [Measurement](../09-measurement-kpis/index.md).
+| Role | Uses section 02 to |
+|---|---|
+| enterprise architect | Keep component and building block names consistent, and check a new capability against the catalog |
+| platform owner | See which products and controls realize each building block, and where they run |
+| security and compliance reviewer | Follow data through the trust boundaries and see which controls apply |
+| program lead | See what arrives at which stage, and which program function runs each part |
+| executive sponsor | Present the platform on one page with the poster |
 
 ## Recommendations
 
-1. Use the seven component names unchanged in every design artifact; add any new component to the glossary and traceability view first.
-2. Build extensions, data access, controls, and telemetry once on the shared planes for both experiences.
-3. Treat the Control plane as required from the first pilot, realized by Microsoft Entra, Microsoft Purview, and Microsoft Agent 365. Agent 365 is per user, stand-alone or in Microsoft 365 E7; baseline registry features come with Microsoft 365 plans [S-081], [S-069] ([purchasing](../03-licensing-and-cost/purchasing-and-bundles.md)).
-4. Resolve oversharing before widening access; grounding follows existing permissions and adds no boundary of its own [S-022].
-5. Stand up Observability for usage, cost, and audit at the pilot stage so maturity gates have evidence.
+1. Use the seven component names and the catalog's building block names unchanged in every design ([logical architecture](./logical-architecture.md)).
+2. Build extensions, data access, controls, and telemetry once on the shared planes for both experiences ([integrations](./integrations.md)).
+3. Treat the Control plane as required from Foundation, realized by Microsoft Entra, Microsoft Purview, and Microsoft Agent 365. Agent 365 is per user, stand-alone or in Microsoft 365 E7; baseline registry features come with Microsoft 365 plans [S-081] ([solution architecture](./solution-architecture.md); [purchasing](../03-licensing-and-cost/purchasing-and-bundles.md)).
+4. Resolve oversharing before widening access, because grounding follows existing permissions and adds no boundary of its own [S-022] ([data, identity, and security flows](./data-identity-security-flows.md)).
+5. Check a capability's dependencies and stage before planning it ([dependencies and maturity](./dependencies-and-maturity.md)).
+6. Name an owner for each program function before the Controlled pilot stage ([operations, governance, and adoption](./operations-governance-adoption.md)).
 
 ## Diagrams
 
-### D-02-01 – Capability context
+### D-02-01 – Platform at a glance
 
 **Tier**: generic
 
 ```mermaid
 flowchart LR
   U["Users and personas"]
-  subgraph CAP["Business capabilities"]
-    A["Assisted work in familiar apps<br/>Microsoft 365 Copilot experience"]
-    B["Delegated multi-step work<br/>Copilot Cowork experience"]
-    C["Reusable skills, tools, and agents<br/>Extensibility plane"]
-    D["Grounding and actions on data<br/>Data and action plane"]
-    E["Trust, cost, and lifecycle control<br/>Control plane"]
-    F["Usage, cost, and audit insight<br/>Observability"]
+  subgraph PLAT["One platform"]
+    subgraph EXP["Two experiences"]
+      M["Microsoft 365 Copilot experience"]
+      W["Copilot Cowork experience"]
+    end
+    X["Extensibility plane"]
+    D["Data and action plane"]
+    C["Control plane"]
+    O["Observability"]
   end
-  X["Enterprise data and approved external systems"]
-  U --> A
-  U --> B
-  A --> C
-  B --> C
-  C --> D
-  A --> D
-  B --> D
-  D --> X
-  E -.-> CAP
-  CAP --> F
-```
-
-**Legend**: Boxes are business capabilities labeled with the component that realizes them. Solid arrows show use or data flow; the dashed arrow shows governance applied to all capabilities.
-
-**Caption**: Supports the decision on which business capabilities the architecture must provide before any product is chosen.
-
-**Description**: Users and personas use assisted work (Microsoft 365 Copilot experience) and delegated multi-step work (Copilot Cowork experience). Both draw on reusable skills, tools, and agents (Extensibility plane) and on grounding and actions (Data and action plane), which reach enterprise data and approved external systems. The Control plane governs all capabilities, and Observability reports usage, cost, and audit insight from them.
-
-**Sources**: [S-020], [S-021], [S-024]
-
-### D-02-02 – Logical architecture
-
-**Tier**: generic
-
-```mermaid
-flowchart TB
-  U["Users and personas"]
-  subgraph EXP["Experience"]
-    M["Microsoft 365 Copilot experience"]
-    W["Copilot Cowork experience"]
-  end
-  X["Extensibility plane"]
-  D["Data and action plane"]
   S["Approved external systems"]
-  C["Control plane"]
-  O["Observability"]
+  P["Program functions"]
   U --> M
   U --> W
   M --> X
@@ -116,80 +110,96 @@ flowchart TB
   W --> D
   X --> D
   D --> S
-  C -.->|"identity, protection, policy, lifecycle"| EXP
+  C -.->|"controls"| EXP
   C -.-> X
   C -.-> D
-  EXP --> O
-  X --> O
-  D --> O
+  EXP -- "telemetry" --> O
+  X -- "telemetry" --> O
+  D -- "telemetry" --> O
+  O --> P
+  P -.->|"run and govern"| PLAT
 ```
 
-**Legend**: Solid arrows show requests and data flow, dashed arrows show control applied by the Control plane, and the grouped box holds the two experiences.
+**Legend**: Rectangles are the seven components, approved external systems, and the program functions; the outer group is the platform and the inner group holds the two experiences. Solid arrows show use, data flow, or telemetry; dashed arrows show control and governance applied to the components.
 
-**Caption**: Supports the decision to build extensions and data access once on shared planes under a single Control plane.
+**Caption**: Supports explaining the platform in one picture: two experiences on shared planes, under one Control plane and Observability.
 
-**Description**: Users and personas use the Microsoft 365 Copilot experience and the Copilot Cowork experience. Both call the Extensibility plane and the Data and action plane, and the Extensibility plane also calls the Data and action plane, which reaches approved external systems. The Control plane applies identity, protection, policy, and lifecycle controls to the experiences, the Extensibility plane, and the Data and action plane. The experiences, the Extensibility plane, and the Data and action plane send telemetry to Observability.
+**Description**: Users and personas use the Microsoft 365 Copilot experience and the Copilot Cowork experience. Both call the Extensibility plane and the Data and action plane, and the Extensibility plane also calls the Data and action plane, which reaches approved external systems. The Control plane applies controls to the experiences and both planes. The experiences and both planes send telemetry to Observability, which feeds the program functions; the program functions run and govern the platform.
 
-**Sources**: [S-020], [S-021], [S-042], [S-043]
+**Sources**: North Star design ([decision log](../12-appendix/decision-log.md), DR-133); no product facts.
 
-### D-02-03 – Solution overview
+### D-02-02 – Architecture on a page
 
 **Tier**: product-specific
 
-![Solution overview: users and personas use the Microsoft 365 Copilot experience and the Copilot Cowork experience; the Data and action plane (Microsoft Graph, Work IQ) and Extensibility plane (skills, plugins, agents) sit beneath; the Control plane shows Microsoft Entra, Microsoft Agent 365, and Microsoft Purview; Observability reports usage, cost, and audit; the Microsoft 365 admin center hosts administration](./diagrams/solution-overview.drawio.svg)
+![Poster of the architecture as a grid: rows are the seven components and columns the seven trust boundaries, from user devices and client surfaces, through the Microsoft 365 service boundary, the tenant, Microsoft-connected services, and the organization's Azure subscription, to external and vendor-hosted systems and AI outside the platform. Each main building block sits in its cell with its icon or a labeled shape, and eight numbered arrows show the main flows.](./diagrams/architecture-on-a-page.drawio.svg)
 
-**Legend**: Rows group the experiences, shared planes, Control plane products, and administration. Arrows labeled with the interaction show the main flows. Entra uses its official icon. Generic Microsoft 365 glyphs are used where no official product icon exists; the label names the product.
+**Steps**:
 
-**Caption**: Supports the decision on which Microsoft product realizes each architecture component.
+1. Users on managed devices reach the experiences through the client surfaces.
+2. Microsoft 365 Copilot and Copilot Chat assist in familiar apps; Copilot Cowork runs delegated tasks with approval.
+3. Extensions from the Extensibility plane add skills, plugins, connectors, and agents.
+4. The Data and action plane grounds and acts on Microsoft 365 content and approved external systems, including components in the organization's Azure subscription.
+5. The Control plane applies identity, data protection, lifecycle, threat, and release controls.
+6. Optional AI model providers, web search, and Cowork browsing process prompts outside the core boundary where enabled, each under its processor role as Microsoft documents it.
+7. AI outside the platform is discovered, governed, or blocked.
+8. Observability collects usage, cost, audit, and quality telemetry for the program.
 
-**Description**: Users and personas use the Microsoft 365 Copilot experience, which is grounded by the Data and action plane (Microsoft Graph and Work IQ), and the Copilot Cowork experience, which uses skills from the Extensibility plane (skills, plugins, agents). The Extensibility plane uses tools in the Data and action plane and reports telemetry to Observability (usage, cost, audit). In the Control plane, Microsoft Entra supplies identity to the Data and action plane, Microsoft Agent 365 keeps the inventory of the Extensibility plane, and Microsoft Purview supplies audit to Observability. The Microsoft 365 admin center hosts the Microsoft Agent 365 management views.
+**Legend**: Colored bands are the seven components, alternating light and darker so they stay distinct in grayscale; dashed columns are the seven trust boundaries. Labels are the catalog names. Numbered markers sit on the arrows and match the Steps list; dashed arrows apply controls, and arrows without a number continue a step. Every building block is drawn alike; status and the stage that introduces it are in the [catalog](./logical-architecture.md). Icons: Microsoft Entra ID [S-003], for entitlements and group-based licensing and for identity and access; Microsoft Agent 365 from the Power Platform set [S-073], for publishing and catalog and for agent and extension lifecycle and security; Microsoft Intune, Microsoft Foundry, Azure API Management, and Cost Management from the Azure set [S-005]; Microsoft 365 generic glyphs [S-002]: People Community for personas and scenarios, Phone Laptop for client surfaces, Toolbox for Cowork plugins and skills, Wallet Credit Card for spending policies, Apps for extension types, Cloud Database for Copilot connectors, Building for workflows and systems of record, Building Cloud for remote MCP servers, Settings for Copilot settings and release preferences, Globe for AI outside the platform, Data Bar Vertical for usage reports and the Copilot Dashboard, and Data Trending for the measurement data foundation. Copilot Chat, Microsoft 365 Copilot, Copilot Cowork, AI model providers, Cowork browsing, Microsoft Graph, Work IQ, Microsoft Purview, and Microsoft Defender XDR have no official icon and are labeled neutral shapes, with the product in italics where the label is a building block.
 
-**Sources**: [S-003], [S-002], [S-006], [S-024], [S-040], [S-043], [S-044]
+**Caption**: Shows the whole platform on one page, with each main building block in its component and trust boundary, to support steering discussions.
+
+**Description**: Each row is one of the seven components and each column one of the seven trust boundaries. Users on managed devices reach Copilot Chat, Microsoft 365 Copilot, and Copilot Cowork through the client surfaces, and Cowork runs delegated tasks with approval; extension types add skills, plugins, connectors, and agents, and custom-engine agents run in the organization's Azure subscription. The Data and action plane grounds on Microsoft Graph, Microsoft 365 content, Work IQ, and Copilot connectors, and custom integration components in the Azure subscription act on workflows and systems of record; remote MCP servers are vendor-hosted. In the tenant, the Control plane applies identity, data protection, lifecycle, release, and threat controls, and the lifecycle controls govern publishing and the catalog. Where enabled, AI model providers and Cowork browsing process prompts in Microsoft-connected services. AI outside the platform belongs to no component; it sits in the Control plane row because the Control plane discovers, governs, or blocks it. Building blocks that span boundaries are drawn where their distinctive part runs: models and AI providers and Cowork browsing and files in Microsoft-connected services, and cost management and showback in the Azure subscription; the measurement data foundation, whose store is the organization's choice, is drawn in the tenant. Audit and cost data flow into the measurement data foundation.
+
+**Sources**: [S-002], [S-003], [S-005], [S-073]; North Star design ([decision log](../12-appendix/decision-log.md), DR-133, DR-134)
 
 ## Security, governance, and measurement implications
 
-- Security: flows are summarized in layer 4 and owned by [Security and compliance](../05-security-compliance-responsible-ai/index.md).
-- Governance: Control plane decision rights are in [Governance](../04-governance-operating-model/index.md).
-- Measurement: Observability telemetry feeds the KPIs in [Measurement](../09-measurement-kpis/index.md).
+- Security: trust boundaries, control families, and reference flows are on the [data, identity, and security flows](./data-identity-security-flows.md) page; the controls are owned by [section 05](../05-security-compliance-responsible-ai/index.md).
+- Governance: the Control plane enforces what the [operating model and forums](../04-governance-operating-model/index.md) decide; the program functions are on the [operations, governance, and adoption](./operations-governance-adoption.md) page.
+- Measurement: Observability feeds the [measurement program](../09-measurement-kpis/index.md) and the stage gates of [roadmap and maturity](../10-roadmap-maturity/index.md).
 
 ## Known limitations and status
 
-- Learn now calls the app "Microsoft Copilot" and the chat "Microsoft Copilot Chat" [S-020]; component names here follow the glossary (2026-11-13).
-- Microsoft Agent 365 is generally available for the Commercial segment, per user, and works best with Microsoft E5 (verified 2026-11-13) [S-024].
-- Work IQ can be turned on or off, and the Work IQ API is a separate usage-based offering (verified 2026-11-13) [S-020, S-043].
-- Some protected content limits Copilot access: Double Key Encryption content is unavailable, and Teams meeting and chat labels are not recognized (verified 2026-11-13) [S-041].
-- Government and other sovereign clouds are caveats only; see [Vision and scope](../01-vision-and-scope/index.md).
+- Product naming: Learn names the product "Microsoft Copilot" and "Microsoft Copilot Chat", while the SLA says "Microsoft 365 Copilot app"; this North Star keeps the glossary names (inconsistency, verified 2026-11-26) [S-020], [S-534].
+- SLA scope: only Microsoft 365 Copilot has a financially backed SLA, and Cowork is excluded by inference only (verified 2026-11-26) [S-534].
+- Preview items: 17 building blocks have preview or Frontier parts, for example the Agents usage report (preview, verified 2026-11-23) [S-256] and third-party agent observability in Agent 365 (Frontier preview, verified 2026-11-26) [S-443]; the [catalog](./logical-architecture.md) gives each status and date.
+- Sovereign clouds are caveats only: OpenAI-operated models aren't available in government and sovereign clouds (verified 2026-11-26) [S-549], and Frontier and Deferred release aren't available in government clouds (verified 2026-11-24) [S-224]; see [Vision and scope](../01-vision-and-scope/index.md).
 
 ## Deferred detail
 
 - Tenant, environment, and multi-geo topology: [Tenant and environments](../08-integration-workflows/tenant-and-environments.md)
-- Deferred: component-level reference designs and sizing (deepen in 02-target-architecture)
+- Covered in [Reference designs](../08-integration-workflows/reference-designs.md), [Hosting architecture](../08-integration-workflows/hosting-architecture.md), and [Entitlements and license planning](../03-licensing-and-cost/entitlements-and-license-planning.md).
 - Network and endpoint requirements: [Network runbook](../08-integration-workflows/network-runbook.md)
+- Deferred: Organization-specific architecture decisions and deviations from the North Star (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections
 
 - [Vision and scope](../01-vision-and-scope/index.md)
-- [Licensing and cost](../03-licensing-and-cost/index.md)
-- [Governance](../04-governance-operating-model/index.md)
-- [Security and compliance](../05-security-compliance-responsible-ai/index.md)
-- [Extensibility](../06-extensibility/index.md)
 - [Traceability view](../12-appendix/traceability.md)
+- [Glossary](../12-appendix/glossary.md)
+- [Decision log](../12-appendix/decision-log.md)
+- [Diagram index](../12-appendix/diagram-index.md)
 
 ## References
 
+- [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
+- [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
+- [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
 - [S-020] What is Microsoft Copilot?: https://learn.microsoft.com/en-us/copilot/plan/copilot-overview
 - [S-021] Copilot Cowork overview: https://learn.microsoft.com/en-us/copilot/cowork/
 - [S-022] Data, Privacy, and Security for Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy
 - [S-024] Microsoft Agent 365 overview: https://learn.microsoft.com/en-us/microsoft-agent-365/overview
-- [S-069] Compare Copilot in E3, E5, and E7: https://learn.microsoft.com/en-us/copilot/plan/compare-copilot-e3-e5-e7
-- [S-081] Microsoft Agent 365 - Service Descriptions: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
 - [S-040] Security for Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/plan/security-microsoft-copilot
-- [S-041] Data protection and auditing for Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/plan/architecture-data-protection-auditing
 - [S-042] What Is a Microsoft 365 Copilot Plugin?: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugins-overview
 - [S-043] Work IQ overview: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/
-- [S-044] Use Microsoft Purview to manage data security & compliance for Microsoft 365 Copilot & Microsoft 365 Copilot Chat: https://learn.microsoft.com/en-us/purview/ai-m365-copilot
 - [S-045] Determine access controls for Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-access
-- [S-006] Manage Copilot Cowork for your organization: https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance
-- [S-007] Use plugins with Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugins
-- [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
-- [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
+- [S-068] Manage licenses for groups in the Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses
+- [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
+- [S-081] Microsoft Agent 365 - Service Descriptions: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
+- [S-142] Microsoft Copilot reports for IT admins: https://learn.microsoft.com/en-us/copilot/manage/copilot-admin-reports
+- [S-224] Configure new Standard and Deferred release options for Microsoft 365: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/configure-release-options
+- [S-256] Microsoft Copilot Agents Usage Report (Preview) - Microsoft 365 admin: https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new
+- [S-443] Connected platforms in Microsoft Agent 365: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms
+- [S-534] Service Level Agreement for Microsoft Online Services (WW): https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services
+- [S-549] OpenAI as a subprocessor in Microsoft Online Services: https://learn.microsoft.com/en-us/copilot/implement/openai-subprocessor

@@ -20,6 +20,10 @@ The security and compliance reviewer uses this page to see every boundary a flow
 
 ## Key considerations
 
+![Illustration of nested trust boundaries around a user on a device, with data flowing outward through each boundary to external systems, and Microsoft Intune, Microsoft Entra ID, Microsoft Entra Internet Access, Microsoft Purview, and Microsoft Defender XDR along the way.](./images/trust-boundaries.svg)
+
+*Illustrative; the diagrams on this page are authoritative.*
+
 ### Data, identity, and security flows: default posture
 
 Zero Trust and least privilege are the default: every request is verified by identity, device, and app; access is scoped to what the user or agent needs; and Copilot and Cowork return only what the user can reach. Configuration: [identity and access](../05-security-compliance-responsible-ai/identity-and-access.md) and the [security control baseline](../05-security-compliance-responsible-ai/control-baseline.md).

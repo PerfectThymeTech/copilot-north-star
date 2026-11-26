@@ -20,6 +20,10 @@ The program lead and the AI council use this page to sequence the roadmap and to
 
 ## Key considerations
 
+![Illustration of a rising path through the five stages, Foundation, Controlled pilot, Production, Scale, and Agentic enterprise, with Microsoft Agent 365 at the Agentic enterprise stage.](./images/maturity-journey.svg)
+
+*Illustrative; the diagrams on this page are authoritative.*
+
 ### Dependencies and maturity: dependencies
 
 | Building block | Depends on | Type | Detail |

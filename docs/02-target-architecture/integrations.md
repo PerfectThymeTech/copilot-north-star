@@ -20,6 +20,10 @@ The enterprise architect uses this page to see how a new capability reaches the 
 
 ## Key considerations
 
+![Illustration of the platform hub, governed by Microsoft Agent 365, reaching vendor-hosted services, business systems of record, and the organization's Azure subscription with Microsoft Foundry and Azure API Management.](./images/integrations-map.svg)
+
+*Illustrative; the diagrams on this page are authoritative.*
+
 ### Integrations: integration paths
 
 | Path | Direction | Boundary crossed | Component | Status (date) | Detail |
