@@ -48,6 +48,8 @@ This is the architecture home of the North Star. Enterprise architects keep name
 | Where does data go, and which controls apply on the way? | [Data, identity, and security flows](./data-identity-security-flows.md) |
 | Who runs the platform, and how does it stay current? | [Operations, governance, and adoption](./operations-governance-adoption.md) |
 
+For concrete scenarios traced through the architecture, see the section 08 [worked examples](../08-integration-workflows/worked-examples.md).
+
 ### Target architecture: where the detail lives
 
 | Question | Section |

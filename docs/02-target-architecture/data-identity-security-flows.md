@@ -70,13 +70,13 @@ Each control family links its section 05 page in the trust boundaries table.
 
 ### Data, identity, and security flows: AI outside the platform
 
-These entries sit at the edge of the architecture; the Control plane discovers, governs, or blocks them. Copilot Studio is out of scope and appears here only as a scope label.
+These entries sit at the edge of the architecture; the Control plane discovers, governs, or blocks them, through the building blocks named first in each row ([catalog](./logical-architecture.md#logical-architecture-control-plane)). Copilot Studio is out of scope and appears here only as a scope label.
 
 | Entry | Discovered, governed, or blocked by | Status | Detail |
 |---|---|---|---|
-| Unsanctioned AI apps and sites | Defender for Cloud Apps discovery, with blocking on Defender for Endpoint devices [S-546]; Global Secure Access Shadow AI discovery [S-325]; Edge for Business inline DLP [S-547]; Endpoint DLP paste restrictions [S-552]; DSPM for AI for other AI apps [S-548] | GA; Edge clipboard and screen capture protection preview (2026-11-26) | [Threat protection](../05-security-compliance-responsible-ai/threat-protection.md); [Data protection](../05-security-compliance-responsible-ai/data-protection.md) |
-| Local agents and other AI platforms | Agent 365 Shadow AI, which needs Microsoft 365 E5 and Defender for Endpoint [S-544]; Defender for Endpoint local agent discovery [S-545] | Shadow AI preview (Frontier); local agent discovery GA (2026-11-26) | [Threat protection](../05-security-compliance-responsible-ai/threat-protection.md) |
-| Third-party agents | Microsoft Agent 365 connected platforms: read-only registry sync [S-443], [S-081] | Sync GA; observability preview (2026-11-26) | [Agent and extension lifecycle](../04-governance-operating-model/agent-and-extension-lifecycle.md) |
+| Unsanctioned AI apps and sites | Threat protection and incident response, managed devices, and data protection: Defender for Cloud Apps discovery, with blocking on Defender for Endpoint devices [S-546]; Global Secure Access Shadow AI discovery [S-325]; Edge for Business inline DLP [S-547]; Endpoint DLP paste restrictions [S-552]; DSPM for AI for other AI apps [S-548] | GA; Edge clipboard and screen capture protection preview (2026-11-26) | [Threat protection](../05-security-compliance-responsible-ai/threat-protection.md); [Data protection](../05-security-compliance-responsible-ai/data-protection.md) |
+| Local agents and other AI platforms | Agent and extension lifecycle and security, and threat protection and incident response: Agent 365 Shadow AI, which needs Microsoft 365 E5 and Defender for Endpoint [S-544]; Defender for Endpoint local agent discovery [S-545] | Shadow AI preview (Frontier); local agent discovery GA (2026-11-26) | [Threat protection](../05-security-compliance-responsible-ai/threat-protection.md) |
+| Third-party agents | Agent and extension lifecycle and security: Microsoft Agent 365 connected platforms: read-only registry sync [S-443], [S-081] | Sync GA; observability preview (2026-11-26) | [Agent and extension lifecycle](../04-governance-operating-model/agent-and-extension-lifecycle.md) |
 
 ## Recommendations
 

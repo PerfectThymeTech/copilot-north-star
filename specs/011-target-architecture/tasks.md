@@ -624,3 +624,11 @@ Each diagram task follows its page task. The illustrations T034 to T037 run in p
 
 - Never commit icon sets, raw generated images, customer data, tenant identifiers, real dates, or secrets.
 - Commit after each phase with `type(scope): description`.
+
+## Phase 12: Convergence
+
+- [X] T052 Label each Microsoft dependency row in `docs/02-target-architecture/dependencies-and-maturity.md` (license plans; availability and EU Data Boundary status; preview and Frontier status; release cadence; SLA scope) with its status and verification date, keeping its source and section link, per US2/AC3 and SC-006 (partial)
+- [X] T053 Add the section 10 capability unlock table link (`../10-roadmap-maturity/capabilities-and-controls.md`) to the Scale row of the building blocks by stage table in `docs/02-target-architecture/dependencies-and-maturity.md`, keeping the federation and automation catalog links, per FR-012 and US5/AC1 (partial)
+- [X] T054 Add target architecture items to `docs/12-appendix/revalidation-checklist.md` for the quality attributes "Service health and continuity" (Service health and Message center, Microsoft 365 resilience, cross-region load handling, and the undocumented Copilot recovery objectives) [S-535], [S-536], [S-022] and "Resilience of organization-hosted parts" [S-125], [S-364], per SC-014 and FR-017 (partial)
+- [X] T055 Link the section 08 [worked examples](../08-integration-workflows/worked-examples.md) from `docs/02-target-architecture/index.md`, per FR-024 (partial)
+- [X] T056 Name the Control plane building block, by its catalog name, that discovers, governs, or blocks each entry of the "AI outside the platform" table in `docs/02-target-architecture/data-identity-security-flows.md`, per FR-023 (partial)
