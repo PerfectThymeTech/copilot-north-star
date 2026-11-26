@@ -61,9 +61,9 @@ Users reach Copilot and Cowork through the client surfaces in the [catalog](./lo
 | Flow | Boundaries crossed | Controls applied |
 |---|---|---|
 | Grounding a Copilot answer [S-022] | User devices to the Microsoft 365 service boundary; tenant policies apply | Identity and access; data protection (labels, DLP); oversharing remediation; audit |
-| A Cowork action with approval [S-021] | User devices to the service boundary, then to a business system through a connector; the user approves sensitive actions | Identity and access; agent and extension controls (approval); data protection; audit |
-| A plugin calling a remote MCP server | The service boundary to an external vendor | Agent and extension controls (vendor review, tool control, confirmation); data protection; threat protection |
-| A custom-engine agent hosted on Azure | User devices and the service boundary to the organization's Azure subscription, then to systems of record | Identity (on-behalf-of, managed identities, agent identity); agent and extension controls; threat protection; audit |
+| A Cowork action with approval [S-021] | User devices to the service boundary, then to a business system through a connector; the user approves sensitive actions | Identity and access; agent and extension security (approval); data protection; audit |
+| A plugin calling a remote MCP server | The service boundary to an external vendor | Agent and extension security (vendor review, tool control, confirmation); data protection; threat protection |
+| A custom-engine agent hosted on Azure | User devices and the service boundary to the organization's Azure subscription, then to systems of record | Identity and access (on-behalf-of, managed identities, agent identity); agent and extension security; threat protection; audit |
 | Telemetry flowing to measurement | The service boundary and the tenant to the organization's measurement data store | Audit; data protection; [measurement privacy](../09-measurement-kpis/measurement-privacy.md) |
 
 Each control family links its section 05 page in the trust boundaries table.

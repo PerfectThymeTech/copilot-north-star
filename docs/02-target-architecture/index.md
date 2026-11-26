@@ -88,43 +88,40 @@ This is the architecture home of the North Star. Enterprise architects keep name
 **Tier**: generic
 
 ```mermaid
-flowchart LR
+flowchart TB
   U["Users and personas"]
   subgraph PLAT["One platform"]
     subgraph EXP["Two experiences"]
       M["Microsoft 365 Copilot experience"]
       W["Copilot Cowork experience"]
     end
-    X["Extensibility plane"]
-    D["Data and action plane"]
     C["Control plane"]
+    subgraph SP["Shared planes"]
+      X["Extensibility plane"]
+      D["Data and action plane"]
+    end
     O["Observability"]
   end
   S["Approved external systems"]
   P["Program functions"]
-  U --> M
-  U --> W
-  M --> X
-  W --> X
-  M --> D
-  W --> D
+  U --> EXP
+  EXP --> X
+  EXP --> D
   X --> D
   D --> S
   C -.->|"controls"| EXP
-  C -.-> X
-  C -.-> D
+  C -.->|"controls"| SP
   EXP -- "telemetry" --> O
-  X -- "telemetry" --> O
-  D -- "telemetry" --> O
+  SP -- "telemetry" --> O
   O --> P
   P -.->|"run and govern"| PLAT
 ```
 
-**Legend**: Rectangles are the seven components, approved external systems, and the program functions; the outer group is the platform and the inner group holds the two experiences. Solid arrows show use, data flow, or telemetry; dashed arrows show control and governance applied to the components.
+**Legend**: Rectangles are the seven components, approved external systems, and the program functions; the outer group is the platform, and the inner groups hold the two experiences and the two shared planes. Solid arrows show use, data flow, or telemetry; dashed arrows show control and governance applied to the components.
 
 **Caption**: Supports explaining the platform in one picture: two experiences on shared planes, under one Control plane and Observability.
 
-**Description**: Users and personas use the Microsoft 365 Copilot experience and the Copilot Cowork experience. Both call the Extensibility plane and the Data and action plane, and the Extensibility plane also calls the Data and action plane, which reaches approved external systems. The Control plane applies controls to the experiences and both planes. The experiences and both planes send telemetry to Observability, which feeds the program functions; the program functions run and govern the platform.
+**Description**: Users and personas use the two experiences, the Microsoft 365 Copilot experience and the Copilot Cowork experience. The experiences call the shared planes, the Extensibility plane and the Data and action plane; the Extensibility plane also calls the Data and action plane, which reaches approved external systems. The Control plane applies controls to the experiences and the shared planes. The experiences and the shared planes send telemetry to Observability, which feeds the program functions; the program functions run and govern the platform.
 
 **Sources**: North Star design ([decision log](../12-appendix/decision-log.md), DR-133); no product facts.
 

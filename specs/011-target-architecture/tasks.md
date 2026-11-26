@@ -523,7 +523,7 @@
 
 ## Phase 10: Polish & Validation
 
-- [ ] T042 Run `pwsh -File tools/validate-docs.ps1` across all docs and fix the remaining failures and warnings; every link between section 02 pages now resolves. Then confirm that:
+- [X] T042 Run `pwsh -File tools/validate-docs.ps1` across all docs and fix the remaining failures and warnings; every link between section 02 pages now resolves. Then confirm that:
   - pages above 900 words appear only with a justification;
   - `git ls-files docs/assets` prints nothing;
   - no page in `docs/` outside `12-appendix/decision-log.md` contains "decided 20", "plan decision", or "analysis decision";
@@ -531,19 +531,19 @@
   - the coverage script `coverage_011.py` reports 0 unreached pages (SC-013);
   - no section 02 page mentions multiple tenants or contains a worked example of its own;
   - the Design Views in `specs/011-target-architecture/plan.md` link to `docs/02-target-architecture/diagrams/architecture-on-a-page.drawio.svg` (D-02-02), the link resolves, and the traceability view matches the delivered pages and diagram ids. The pull request approves the spec, plan, and docs together, so it isn't opened for approval while this link fails (constitution workflow gate).
-- [ ] T043 Render all section 02 Mermaid diagrams in the integrated browser, and all section 02 `.drawio.svg` files and illustrations to PNG. Check that:
+- [X] T043 Render all section 02 Mermaid diagrams in the integrated browser, and all section 02 `.drawio.svg` files and illustrations to PNG. Check that:
   - numbered markers match each Steps list and labels don't overlap;
   - diagrams and illustrations read in grayscale;
   - legends list only the icons and gaps shown;
   - only official icons are used, with no Copilot Studio icon and no unofficial logos;
   - component and building block names match the catalog, and every product shown is named in a catalog product cell (SC-005, SC-008, SC-012).
-- [ ] T044 Spot-check five claims in `docs/02-target-architecture/` against Microsoft Learn, and record the claim, source id, and outcome for the PR description (SC-006):
+- [X] T044 Spot-check five claims in `docs/02-target-architecture/` against Microsoft Learn, and record the claim, source id, and outcome for the PR description (SC-006):
   - the SLA covers Microsoft 365 Copilot and has no entry for Copilot Cowork or Microsoft Agent 365 [S-534];
   - OpenAI-operated models are a Microsoft subprocessor inside the EU Data Boundary [S-549];
   - SpaceXAI models are an opt-in independent processor for Cowork [S-550];
   - Agent 365 Shadow AI is public preview and needs Microsoft 365 E5 and Defender for Endpoint [S-544];
   - declarative agent instructions are limited to 8,000 characters [S-139] (implementation correction 2026-11-26).
-- [ ] T045 Run the reader tests in `specs/011-target-architecture/quickstart.md` (SC-001, SC-002, SC-003, SC-010, SC-011) and the structural and cross-section checks (SC-004 to SC-009, SC-012 to SC-014), and record the results for the PR description.
+- [X] T045 Run the reader tests in `specs/011-target-architecture/quickstart.md` (SC-001, SC-002, SC-003, SC-010, SC-011) and the structural and cross-section checks (SC-004 to SC-009, SC-012 to SC-014), and record the results for the PR description.
 - [ ] T046 Commit `docs/` and `specs/011-target-architecture/` with Conventional Commit messages (for example `docs(architecture): add target architecture overview and view pages`, `docs(appendix): register target architecture sources, terms, and decisions`, and `docs(cross-section): link sections to the target architecture`), push the branch, and open a pull request titled `docs(architecture): add target architecture overview`. Using `--body-file`, include:
   - the constitution compliance check against the five core principles and the workflow gate (the plan's design views and traceability view);
   - the spot-check results;
