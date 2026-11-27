@@ -16,11 +16,11 @@ length-justification: One page carries the vision, objectives, principles, stake
 
 ## Summary
 
-From assisted work to delegated work: one trusted Copilot and Cowork platform that every employee uses, every leader can measure, and the organization keeps current. This is one enterprise platform to adopt, govern, and evolve, not a license rollout. Five strategic objectives define success: better everyday work for every employee, more work delegated safely to Cowork and agents, trusted and compliant AI on the organization's data, value proven and cost controlled, and capabilities built once, reused, and kept current. Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork are in scope; Copilot Studio is out; the commercial cloud and one production tenant are assumed.
+From assisted work to delegated work: one trusted Copilot and Cowork platform that every employee uses, every leader can measure, and the organization keeps current. This is one enterprise platform to adopt, govern, and evolve, not a license rollout. Five [strategic objectives](../12-appendix/glossary.md) define success: better everyday work for every employee, more work delegated safely to Cowork and agents, trusted and compliant AI on the organization's data, value proven and cost controlled, and capabilities built once, reused, and kept current. Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork are in scope; Copilot Studio is out; the commercial cloud and one production tenant are assumed.
 
 ## Purpose and audience
 
-This page is the North Star's front door for five stakeholder groups: leadership and sponsors; business and finance; program and adoption; architecture, platform, and makers; and security, compliance, and operations.
+This page, the North Star's front door, serves five stakeholder groups: leadership and sponsors; business and finance; program and adoption; architecture, platform, and makers; and security, compliance, and operations. Find your starting pages in the [table below](#who-benefits-and-where-to-start) and terms in the [glossary](../12-appendix/glossary.md).
 
 ## Key considerations
 
@@ -186,7 +186,6 @@ flowchart TB
 - Government clouds (verified 2026-11-26): Copilot runs in GCC, GCC High, and DoD with differing features and later releases [S-023]. Cowork in GCC is labeled Frontier [S-553], although Frontier isn't available in government clouds [S-224]; Cowork isn't documented for GCC High or DoD. OpenAI-operated models and Deferred release aren't available [S-549], [S-224].
 - Microsoft Agent 365 is generally available for the Commercial segment (verified 2026-11-26) [S-024].
 - Learn names the app "Microsoft Copilot" and the chat "Microsoft Copilot Chat"; glossary names are kept (verified 2026-11-26) [S-020].
-
 - The case for change figures are Microsoft-reported survey results (May 2026), not targets [S-554].
 
 ## Deferred detail
