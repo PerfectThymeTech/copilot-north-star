@@ -301,3 +301,4 @@ All facts were verified on Microsoft Learn or the named official source on 2026-
 
 - Cowork is generally available worldwide for work or school accounts [S-021], but its GCC page is titled "Copilot Cowork (Frontier) in GCC" [S-553]. Section 01 states both.
 - Learn names the work app "Microsoft Copilot" [S-020], which is also the consumer app's name, so section 01 writes "the consumer Copilot app" for the consumer app.
+- The Cowork GCC page is titled "Copilot Cowork (Frontier) in GCC" [S-553], while the release options page says Frontier isn't available in government cloud environments [S-224] (implementation finding 2026-11-26). Section 01 states both under Known limitations.

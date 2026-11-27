@@ -79,7 +79,7 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 Confirm the setup and create the session-local helpers in `C:\Users\mabuss\.copilot\session-state\9b36c187-7e54-41d1-ac03-8b19f3b824d5\files\tools\` (not committed):
+- [X] T001 Confirm the setup and create the session-local helpers in `C:\Users\mabuss\.copilot\session-state\9b36c187-7e54-41d1-ac03-8b19f3b824d5\files\tools\` (not committed):
   - the branch is `012-vision-and-scope`, and `git check-ignore -v docs/assets/icons/entra` reports the icons as ignored;
   - every icon in the Icons rule exists;
   - `gen_reference.py` runs on `test-spec.json`;
@@ -98,7 +98,7 @@
     | S-557 | FAQs about AI capabilities in Dynamics 365 | https://learn.microsoft.com/en-us/dynamics365/copilot/faqs-about-ai-dynamics365 | verified | Names "Copilot in Dynamics 365 and Power Platform". Named as out of scope only. |
 
     Before reserving an id, search `docs/12-appendix/source-register.md` for the URL (including redirects). If it is already registered, drop the row and use the existing id. Re-open each URL on the authoring date and update the page date in `notes`.
-- [ ] T002 Commit the spec artifacts in `specs/012-vision-and-scope/` (`spec.md`, `plan.md`, `research.md`, `data-model.md`, `contracts/`, `quickstart.md`, `tasks.md`, `checklists/`) with `docs(spec): add vision and scope tasks`.
+- [X] T002 Commit the spec artifacts in `specs/012-vision-and-scope/` (`spec.md`, `plan.md`, `research.md`, `data-model.md`, `contracts/`, `quickstart.md`, `tasks.md`, `checklists/`) with `docs(spec): add vision and scope tasks`.
 
 ---
 
@@ -106,10 +106,10 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T003 Add two rows to "Products and concepts" in `docs/12-appendix/glossary.md`, in the existing column format (Term | Definition | Source | Preferred name | Deprecated or avoided synonyms), source `[S-001]` (research R13; FR-023):
+- [X] T003 Add two rows to "Products and concepts" in `docs/12-appendix/glossary.md`, in the existing column format (Term | Definition | Source | Preferred name | Deprecated or avoided synonyms), source `[S-001]` (research R13; FR-023):
   - `Strategic objective`: one of the five outcome-based North Star objectives in [Vision and scope](../01-vision-and-scope/index.md), each with a desired outcome, the Microsoft products that realize it, KPI dimensions, delivering sections, and one accountable owner. The organization relates its own organizational objectives to them. Preferred name "strategic objective"; avoid "pillar".
   - `Guiding principle`: one of the six program principles in [Vision and scope](../01-vision-and-scope/index.md) that guide how the program decides and behaves. They are distinct from the section 02 platform principles, which apply them, and from the constitution's documentation principles. Preferred name "guiding principle"; avoided synonym "–".
-- [ ] T004 Add decision records to `docs/12-appendix/decision-log.md` after DR-137, in the existing format (Status accepted; Date 2026-11-26; Context; Options considered; Decision; Consequences; Affects; Sources):
+- [X] T004 Add decision records to `docs/12-appendix/decision-log.md` after DR-137, in the existing format (Status accepted; Date 2026-11-26; Context; Options considered; Decision; Consequences; Affects; Sources):
   - **DR-138** "Section 01 as one vision page with outcome objectives":
     - **Context**: the foundation page was a placeholder written before sections 02 to 11 matured, with five pillars and the constitution principles restated as guiding principles.
     - **Options**: an overview plus subpages; one page with design areas; one page without design areas.
@@ -138,7 +138,7 @@
     - **Sources**: [S-555], [S-556], [S-557], [S-021].
 
   Register S-555, S-556, and S-557 in this task with `sources_012.py add S-555 S-556 S-557` before DR-139 cites them (depends on T001). Section 01 cites them later, in T012.
-- [ ] T005 Replace `docs/01-vision-and-scope/index.md` with the page skeleton of [contracts/vision-page.md](./contracts/vision-page.md) (FR-001):
+- [X] T005 Replace `docs/01-vision-and-scope/index.md` with the page skeleton of [contracts/vision-page.md](./contracts/vision-page.md) (FR-001):
   - front matter exactly as in the contract, with `last-reviewed: 2026-11-26` and a draft `length-justification` (finalized in T032);
   - `# Vision and scope`;
   - the ten required headings in order;
@@ -161,7 +161,7 @@
 
 **Independent Test**: A stakeholder who hasn't read the documentation reads the page and the poster for five minutes, then states the vision, at least three strategic objectives, and the main scope boundaries (spec US1, SC-001).
 
-- [ ] T006 [P] [US1] Create the hero illustration `docs/01-vision-and-scope/images/vision-hero.svg` (research R11; FR-006):
+- [X] T006 [P] [US1] Create the hero illustration `docs/01-vision-and-scope/images/vision-hero.svg` (research R11; FR-006):
   - **Background**: generate it with the image tool from the prompt in [contracts/vision-artifacts.md](./contracts/vision-artifacts.md#illustrations): a bright guiding star above a connected organization at dawn, with people in buildings and open spaces linked by soft light threads; no text, logos, icons, layers, domes, paths, or stages.
   - **Composition**: compose it with `compose_011.py` from a new session spec `specs\ill-vision-hero.json`, with:
     - text pills "Microsoft 365 Copilot" and "Copilot Cowork";
@@ -171,7 +171,7 @@
     - at most about 400 KB, with a JPEG background about 1200 pixels wide;
     - render to PNG in color and grayscale and review: no model-drawn text or logos;
     - the motif must read as the destination, not section 02's platform hero (layers under a dome) and not a path.
-- [ ] T007 [P] [US1] Create the poster `docs/01-vision-and-scope/diagrams/vision-on-a-page.drawio.svg` (D-01-02, about 1600 × 900; FR-005, FR-007), using `gen_reference.py` and a new session spec `specs\01-02-vision-on-a-page.json`, with the layout in [contracts/vision-artifacts.md](./contracts/vision-artifacts.md#d-01-02--vision-on-a-page-product-specific):
+- [X] T007 [P] [US1] Create the poster `docs/01-vision-and-scope/diagrams/vision-on-a-page.drawio.svg` (D-01-02, about 1600 × 900; FR-005, FR-007), using `gen_reference.py` and a new session spec `specs\01-02-vision-on-a-page.json`, with the layout in [contracts/vision-artifacts.md](./contracts/vision-artifacts.md#d-01-02--vision-on-a-page-product-specific):
   1. **Vision band**: the vision sentence word for word (marker 1).
   2. **Objective cards** (marker 2): five cards with name and desired outcome from [data-model.md](./data-model.md#strategic-objectives), with the glyphs `People`, `Bot`, `Lock Shield`, `Data Trending`, and `Arrow Sync`.
   3. **Principle chips** (marker 3): six chips with the principle names, each naming the one to three poster products of [data-model.md](./data-model.md#guiding-principles) (for example Trust first: Microsoft Entra, Microsoft Purview, Microsoft Agent 365, with their official icons where they exist; names checked against the glossary and the section 02 catalog).
@@ -186,7 +186,7 @@
   - render to PNG at 1600 × 900 in color and grayscale; check legibility at slide size and no overlaps.
 
   Then delete `docs/01-vision-and-scope/diagrams/north-star-scope.drawio.svg` with `git rm`.
-- [ ] T008 [US1] Write the opening of `docs/01-vision-and-scope/index.md` (FR-004, FR-008; SC-009):
+- [X] T008 [US1] Write the opening of `docs/01-vision-and-scope/index.md` (FR-004, FR-008; SC-009):
   - **Hero**: under the H1, the hero image `![<alt, 30 words or fewer: a guiding star above a connected organization where people work alongside Microsoft 365 Copilot and Copilot Cowork>](./images/vision-hero.svg)` and the caption line (depends on T006).
   - **`## Summary`** (at most 150 words; budget 130), in this order:
     1. the vision sentence exactly;
@@ -195,7 +195,7 @@
     4. one scope sentence: Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork in scope; Copilot Studio out; the commercial cloud and one production tenant assumed;
     5. optionally, one sentence pointing to the poster below.
   - **`## Purpose and audience`** (budget 40; no table): two or three sentences naming the five stakeholder groups (leadership and sponsors; business and finance; program and adoption; architecture, platform, and makers; security, compliance, and operations), pointing to the table under "Who benefits and where to start", and linking the [glossary](../12-appendix/glossary.md).
-- [ ] T009 [US1] Write `### Case for change` (budget 100) and the early poster image in `docs/01-vision-and-scope/index.md` (FR-009, FR-020; research R3):
+- [X] T009 [US1] Write `### Case for change` (budget 100) and the early poster image in `docs/01-vision-and-scope/index.md` (FR-009, FR-020; research R3):
   - **Facts from sections 02 to 11**, cited or linked:
     - Cowork performs multi-step work and asks for approval before each action [S-021];
     - agents and extensions are built and published at scale ([section 06](../06-extensibility/index.md));
@@ -209,7 +209,7 @@
   - **Early poster image** (budget 40): directly after the block, `![<alt, 30 words or fewer>](./diagrams/vision-on-a-page.drawio.svg)` with a one-line caption pointing to "D-01-02 under Diagrams" and to the [North Star enterprise architecture](../02-target-architecture/index.md) (D-02-17) (depends on T007).
 
   Register S-554 in this task with `sources_012.py add S-554`, and add `01` to the Used in of S-021 and S-497 with `sources_012.py used 01 S-021 S-497` if missing.
-- [ ] T010 [US1] Write the D-01-02 block under `## Diagrams` in `docs/01-vision-and-scope/index.md`, after the place reserved for D-01-01 (FR-005, FR-020; depends on T007):
+- [X] T010 [US1] Write the D-01-02 block under `## Diagrams` in `docs/01-vision-and-scope/index.md`, after the place reserved for D-01-01 (FR-005, FR-020; depends on T007):
   - `### D-01-02 – Vision on a page`, with `**Tier**: product-specific` and `![<alt>](./diagrams/vision-on-a-page.drawio.svg)`;
   - `**Steps**:` five items matching markers 1 to 5; steps 3 and 5 say that the chips name the realizing products and the chevrons the capability each stage unlocks;
   - `**Legend**`: the Microsoft Entra ID icon [S-003], the Microsoft Agent 365 icon from the Power Platform set [S-073], and the generic Microsoft 365 glyphs used (People, Bot, Lock Shield, Data Trending, Arrow Sync, Cloud, Building) [S-002]. It states that Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork have no official icon and are labeled neutral shapes, that products and capabilities named on the principle chips and stage chevrons without an official icon in the listed sets are text labels, and that out-of-scope items carry no icon;
@@ -229,7 +229,7 @@
 
 **Independent Test**: Using only section 01, a reader classifies the 10 sample requests in [quickstart.md](./quickstart.md#5-reader-tests-spec-success-criteria) and names the next step, with at least 9 of 10 correct in under 10 minutes (spec US2, SC-002).
 
-- [ ] T011 [US2] Write `### Scope and boundaries` in `docs/01-vision-and-scope/index.md` (budget 150 for the table; FR-015). Use the table `| Boundary | What it covers |` with the rows In scope, Out of scope, Assumptions, Caveats, and Status of facts, from [data-model.md](./data-model.md#scope-items):
+- [X] T011 [US2] Write `### Scope and boundaries` in `docs/01-vision-and-scope/index.md` (budget 150 for the table; FR-015). Use the table `| Boundary | What it covers |` with the rows In scope, Out of scope, Assumptions, Caveats, and Status of facts, from [data-model.md](./data-model.md#scope-items):
   - **In scope**: Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork for work or school accounts on any supported client, and the Microsoft products and organization-built parts that extend, ground, control, and observe them [S-020], [S-021]. Link the [section 02 catalog](../02-target-architecture/logical-architecture.md).
   - **Out of scope**:
     - Copilot Studio as a design basis (a scope label only; see [section 02](../02-target-architecture/context-and-capabilities.md) and [DR-003](../12-appendix/decision-log.md));
@@ -247,21 +247,21 @@
   - **Status of facts**: product facts are verified on Microsoft Learn on the dates in the [source register](../12-appendix/source-register.md); preview and limited items are labeled.
 
   Run `sources_012.py add S-553`. Run `sources_012.py used 01` for S-023, S-024, S-069, S-224, and S-549 where `01` is missing.
-- [ ] T012 [US2] Write the **How to use this North Star** paragraph right after the scope table in `docs/01-vision-and-scope/index.md` (budget 55; FR-016). It has three or four sentences:
+- [X] T012 [US2] Write the **How to use this North Star** paragraph right after the scope table in `docs/01-vision-and-scope/index.md` (budget 55; FR-016). It has three or four sentences:
   - the scope boundaries above are fixed;
   - defaults labeled adjustable in sections 03 to 11 may be changed;
   - the organization records each deviation as a decision in its organization-specific annex;
   - where a control is involved, the deviation is an exception with owner, rationale, and expiry, using the [exception template](../12-appendix/exception-template.md) through [approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md). Requests outside the scope take the same path.
 
   Confirm the boundaries agree with the section 02 scope boundary (`docs/02-target-architecture/context-and-capabilities.md`) and DR-003.
-- [ ] T013 [US2] Write the scope-related bullets of `## Known limitations and status` in `docs/01-vision-and-scope/index.md` (shared budget 80). This block is the one home of dated product status; the scope table cites source ids only:
+- [X] T013 [US2] Write the scope-related bullets of `## Known limitations and status` in `docs/01-vision-and-scope/index.md` (shared budget 80). This block is the one home of dated product status; the scope table cites source ids only:
   - Cowork for personal accounts is in preview (verified 2026-11-26) [S-021];
   - government clouds: Copilot is available in GCC, GCC High, and DoD, with differing features and later releases [S-023]; Cowork in GCC is a Frontier feature, and Microsoft doesn't document Cowork for GCC High or DoD [S-553]; OpenAI-operated models, Frontier, and Deferred release aren't available there [S-549], [S-224] (verified 2026-11-26);
   - Microsoft Agent 365 is generally available for the Commercial segment (verified 2026-11-24) [S-024];
   - Learn names the work app "Microsoft Copilot" and the chat "Microsoft Copilot Chat"; this North Star keeps the glossary names (verified 2026-11-26) [S-020].
 
   Add each cited source to `## References` in the format `- [S-nnn] <title>: <url>`.
-- [ ] T014 [US2] Remove the bullet "Section 01 will be rewritten after sections 02 to 12; …" from `## Known limitations and status` in `docs/02-target-architecture/context-and-capabilities.md`, keeping the Learn naming bullet; change nothing else on that page (FR-023; SC-011).
+- [X] T014 [US2] Remove the bullet "Section 01 will be rewritten after sections 02 to 12; …" from `## Known limitations and status` in `docs/02-target-architecture/context-and-capabilities.md`, keeping the Learn naming bullet; change nothing else on that page (FR-023; SC-011).
 
 **Checkpoint**: The scope block, the exception path, and the caveats are complete; the US2 test can run.
 
@@ -273,7 +273,7 @@
 
 **Independent Test**: For each strategic objective, a reader names its desired outcome, KPI dimensions, delivering sections, and owner role in under 10 minutes (spec US3, SC-003).
 
-- [ ] T015 [US3] Write `### Strategic objectives` in `docs/01-vision-and-scope/index.md` (budget 235; FR-010):
+- [X] T015 [US3] Write `### Strategic objectives` in `docs/01-vision-and-scope/index.md` (budget 235; FR-010):
   - One intro sentence linking the [strategic objective](../12-appendix/glossary.md) term and the [KPI catalog](../09-measurement-kpis/kpi-catalog.md).
   - The table `| Objective | Desired outcome | Realized by | Evidence (section 09) | Delivered by | Owner |` with the five rows of [data-model.md](./data-model.md#strategic-objectives):
     - **Realized by**: the two or three products of the data model, with names checked against the [glossary](../12-appendix/glossary.md) and the [section 02 catalog](../02-target-architecture/logical-architecture.md) before writing;
@@ -286,12 +286,12 @@
     - "One accountable owner per row, and at most two contributors per row";
     - "No numeric targets, thresholds, or prices";
     - "Every row names two or three realizing Microsoft products or capabilities, with names verified against the glossary and the section 02 catalog (constitution Principle I); desired outcomes stay within about 10 words".
-- [ ] T016 [US3] Write the goal-mapping chain directly below the objectives table in `docs/01-vision-and-scope/index.md` (budget 50; FR-012):
+- [X] T016 [US3] Write the goal-mapping chain directly below the objectives table in `docs/01-vision-and-scope/index.md` (budget 50; FR-012):
   - one sentence saying the organization relates each of its organizational objectives (and its digital transformation strategy) to one or more strategic objectives, so each [wave outcome](../07-adoption-change/adoption-strategy.md) has an objective to serve;
   - the one-row table `| Organizational objective | Strategic objective | KPI dimension | Wave outcome |` with `<organizational objective>`, `1 Better everyday work`, `Adoption, Business value`, and `<wave outcome with baseline>`.
 
   Data-model constraint, verbatim: "The example uses placeholders only. Section 01 states no organization-specific objectives."
-- [ ] T017 [US3] Write the D-01-01 block under `## Diagrams` in `docs/01-vision-and-scope/index.md`, before D-01-02 (FR-005; research R10):
+- [X] T017 [US3] Write the D-01-01 block under `## Diagrams` in `docs/01-vision-and-scope/index.md`, before D-01-02 (FR-005; research R10):
   - `### D-01-01 – From vision to outcomes` and `**Tier**: generic`;
   - a Mermaid `flowchart TB`:
     - `V["Vision: from assisted work to delegated work"]`;
@@ -313,11 +313,11 @@
 
 **Independent Test**: For each canonical role, a reader reaches the role's first starting page in under two minutes from section 01 (spec US4, SC-004).
 
-- [ ] T018 [P] [US4] Create `docs/01-vision-and-scope/images/outcomes-for-people.svg` (research R11):
+- [X] T018 [P] [US4] Create `docs/01-vision-and-scope/images/outcomes-for-people.svg` (research R11):
   - **Background**: five groups of people in a bright open workplace, each in its own zone, with work flowing smoothly between them; no text, logos, or icons.
   - **Overlay**: five group pills (Leadership and sponsors; Business and finance; Program and adoption; Architecture, platform, and makers; Security, compliance, and operations), each with one glyph (`People Team`, `Data Trending`, `Megaphone Loud`, `Shapes Three`, `Lock Shield`), and the "Illustrative" label.
   - **Checks**: at most about 400 KB; render and review in color and grayscale.
-- [ ] T019 [US4] Write `### Who benefits and where to start` in `docs/01-vision-and-scope/index.md` (budget 205 including the illustration; FR-011, FR-019):
+- [X] T019 [US4] Write `### Who benefits and where to start` in `docs/01-vision-and-scope/index.md` (budget 205 including the illustration; FR-011, FR-019):
   - the illustration `![<alt, 30 words or fewer>](./images/outcomes-for-people.svg)` and the caption (depends on T018);
   - the table `| Group | Roles | Desired outcome | Start here |` with the five rows of [data-model.md](./data-model.md#stakeholder-groups). Starting pages are links relative to `docs/01-vision-and-scope/`, each followed by its short question, separated by `;`;
   - one sentence linking topic routing to the [section 02 overview](../02-target-architecture/index.md) and the [documentation home](../README.md) instead of repeating it.
@@ -338,13 +338,13 @@
 
 **Independent Test**: A reader names the five maturity stages in order, what each achieves, and who decides at a stage gate, and reaches section 10 in one click (spec US5).
 
-- [ ] T020 [P] [US5] Create `docs/01-vision-and-scope/images/journey-to-the-north-star.svg` (research R11):
+- [X] T020 [P] [US5] Create `docs/01-vision-and-scope/images/journey-to-the-north-star.svg` (research R11):
   - **Background**: a voyage seen from the shore at dusk: a ship leaves a harbor and passes four lighthouses toward a star on the horizon; no text, logos, or icons.
   - **Overlay**: text labels at the harbor (Foundation) and the four lighthouses (Controlled pilot, Production, Scale, Agentic enterprise); the Microsoft Entra ID icon at Foundation and the Microsoft Agent 365 icon at Agentic enterprise; the "Illustrative" label.
   - **Checks**:
     - the composition must differ from `docs/02-target-architecture/images/maturity-journey.svg` (a rising path from left to right);
     - at most about 400 KB; render and review in color and grayscale.
-- [ ] T021 [US5] Write `### Journey and steering` in `docs/01-vision-and-scope/index.md` (budget 135; FR-017, FR-018):
+- [X] T021 [US5] Write `### Journey and steering` in `docs/01-vision-and-scope/index.md` (budget 135; FR-017, FR-018):
   - **Journey**:
     - the illustration `![<alt, 30 words or fewer>](./images/journey-to-the-north-star.svg)` and the caption (depends on T020);
     - five list items from [data-model.md](./data-model.md#maturity-stage-summary), in the form `**<Stage>**: <what it achieves>`;
@@ -352,7 +352,7 @@
 
     Data-model constraint, verbatim: "No criteria, evidence, durations, or targets appear".
   - **Steering**: one or two sentences naming the executive sponsor, the AI council, the Copilot center of excellence, and the six program functions, linking [Governance and operating model](../04-governance-operating-model/index.md) and [Operations, governance, and adoption](../02-target-architecture/operations-governance-adoption.md).
-- [ ] T022 [US5] Write `## Recommendations` in `docs/01-vision-and-scope/index.md` (budget 100; FR-002): the five ordered first moves of [data-model.md](./data-model.md#first-moves-recommendations), one sentence each with one link to its home:
+- [X] T022 [US5] Write `## Recommendations` in `docs/01-vision-and-scope/index.md` (budget 100; FR-002): the five ordered first moves of [data-model.md](./data-model.md#first-moves-recommendations), one sentence each with one link to its home:
   1. name the executive sponsor and the AI council ([operating model](../04-governance-operating-model/operating-model.md));
   2. map the organizational objectives to the five strategic objectives (this page and [adoption strategy](../07-adoption-change/adoption-strategy.md));
   3. set the Foundation stage scope and its stage gate ([stage criteria](../10-roadmap-maturity/stage-criteria.md));
@@ -371,14 +371,14 @@
 
 **Independent Test**: Every guiding principle traces to a section 02 platform principle or decision record, and every product or scope claim cites a source with a verification date (spec US6, SC-005, SC-006).
 
-- [ ] T023 [US6] Write `### Guiding principles` in `docs/01-vision-and-scope/index.md` (budget 130; FR-013):
+- [X] T023 [US6] Write `### Guiding principles` in `docs/01-vision-and-scope/index.md` (budget 130; FR-013):
   - one intro sentence: these program principles guide how the program decides; the section 02 [platform principles](../02-target-architecture/context-and-capabilities.md) apply them; the [constitution](../../.specify/memory/constitution.md) governs how the documentation is written. Link the [guiding principle](../12-appendix/glossary.md) term;
   - the table `| Principle | What it means | Applied by |` with the six rows of [data-model.md](./data-model.md#guiding-principles). Applied by names the platform principles and DR ids, each linking the [decision log](../12-appendix/decision-log.md).
 
   Data-model constraint, verbatim: "Every principle names at least one platform principle or decision record. All six section 02 platform principles appear in the Applied by column." The "Trust first" row's meaning opens with "Zero Trust and least privilege by default" (constitution Principle IV).
 
   Check that the constitution link resolves from `docs/01-vision-and-scope/`. If the validator rejects links outside `docs/`, name the constitution in text instead.
-- [ ] T024 [US6] Complete the remaining blocks of `docs/01-vision-and-scope/index.md`:
+- [X] T024 [US6] Complete the remaining blocks of `docs/01-vision-and-scope/index.md`:
   - **`## Security, governance, and measurement implications`** (budget 70), three bullets:
     - security (constitution Principle IV): objective 3 and "Trust first" are realized through [Microsoft Entra identity and access](../05-security-compliance-responsible-ai/identity-and-access.md), [Microsoft Purview data protection](../05-security-compliance-responsible-ai/data-protection.md), [oversharing remediation](../05-security-compliance-responsible-ai/oversharing-remediation.md), [responsible AI](../05-security-compliance-responsible-ai/responsible-ai.md), and audit and residency in [compliance and privacy](../05-security-compliance-responsible-ai/compliance-and-privacy.md); name all six;
     - governance: the AI council owns the principles, and deviations follow "How to use this North Star", linking [section 04](../04-governance-operating-model/index.md);
@@ -387,13 +387,13 @@
   - **Related sections**: add [Licensing and cost](../03-licensing-and-cost/index.md), [Adoption and change](../07-adoption-change/index.md), and [Roadmap and maturity](../10-roadmap-maturity/index.md) if they are not yet linked.
   - **`## References`**: every `[S-nnn]` cited on the page, once each, in the format `- [S-nnn] <title>: <url>`, ordered as first cited.
   - Confirm that every product, availability, licensing, and naming claim on the page cites a source, and that preview, Frontier, or changing claims carry status and date (SC-006).
-- [ ] T025 [US6] Add a section `## Vision and scope items` before `## How to revalidate` in `docs/12-appendix/revalidation-checklist.md`, with the intro line "Pages to update: [Vision and scope](../01-vision-and-scope/index.md)." and these unchecked items:
+- [X] T025 [US6] Add a section `## Vision and scope items` before `## How to revalidate` in `docs/12-appendix/revalidation-checklist.md`, with the intro line "Pages to update: [Vision and scope](../01-vision-and-scope/index.md)." and these unchecked items:
   - Cowork availability by account type: work or school GA, personal accounts preview [S-021];
   - Copilot in GCC, GCC High, and DoD, and Cowork in government clouds (GCC Frontier; GCC High and DoD not documented) [S-023], [S-553];
   - the Work Trend Index figures used in the case for change and their date; replace them when a newer edition is published [S-554];
   - the names of the out-of-scope Copilot-branded products [S-555], [S-556], [S-557];
   - Microsoft Agent 365 availability and Microsoft 365 E7 contents for the license assumption [S-024], [S-069].
-- [ ] T026 [US6] Update `docs/12-appendix/source-register.md`:
+- [X] T026 [US6] Update `docs/12-appendix/source-register.md`:
   - S-023: retrieved `2026-11-26`; notes: "Page dated 2026-11-09 (updated 2026-11-10). Copilot is available in GCC, GCC High, and DoD; features can differ and releases lag commercial. Cowork in GCC is documented separately as Frontier [S-553]; GCC High and DoD not documented for Cowork."
   - Recompute the `Used in` column for every source section 01 cited before or cites now (S-002, S-003, S-006, S-020 to S-025, S-069, S-073, S-224, S-497, S-549, S-553 to S-557). Add `01` where the page cites the source; remove `01` where it no longer does. Keep `01–11 (icons)` entries unchanged.
 
@@ -407,22 +407,22 @@
 
 **Purpose**: The README, contributing guide, and remaining registers, and the consistency sweep (FR-023).
 
-- [ ] T027 Update `docs/README.md` (depends on T008 and T011):
+- [X] T027 Update `docs/README.md` (depends on T008 and T011):
   - `## Vision`: replace the paragraph with the vision sentence word for word, followed by `See [Vision and scope](./01-vision-and-scope/index.md).`
   - `## Scope`: replace the bullets with the Summary's scope sentence word for word, followed by the same link. This removes the cloud assumption and status-of-facts bullets, which now live in section 01.
   - Section table: change the section 01 purpose to "Vision, strategic objectives, guiding principles, scope, and where each reader starts". The status stays foundation.
   - Leave the Audiences block, the topic table, and D-00-01 unchanged.
-- [ ] T028 Update `docs/contributing.md`:
+- [X] T028 Update `docs/contributing.md`:
   - topic lookup: keep "Which products and clouds are covered"; add "Program vision, strategic objectives, and guiding principles" and "Where each role starts reading", both pointing to `[01 Vision and scope](./01-vision-and-scope/index.md)`;
   - follow-up table: keep `| 01 | Non-commercial cloud guidance | 12-appendix |`, and add `| 01 | Organization-specific objectives, goal mapping, and deviations | organization-specific annex (outside the North Star) |` after it;
   - confirm that every 01 follow-up row matches a `Deferred:` entry on the page.
-- [ ] T029 Update `docs/12-appendix/diagram-index.md` (FR-007): replace the D-01-01 and D-01-02 rows with `| D-01-01 | From vision to outcomes | generic | 01 | inline |` and `| D-01-02 | Vision on a page | product-specific | 01 | docs/01-vision-and-scope/diagrams/vision-on-a-page.drawio.svg |` (depends on T010 and T017).
-- [ ] T030 Update the Sections column in the first table of `docs/12-appendix/traceability.md`: keep `01` only in rows whose component or realizing product the rewritten page names (research R13). Expected:
+- [X] T029 Update `docs/12-appendix/diagram-index.md` (FR-007): replace the D-01-01 and D-01-02 rows with `| D-01-01 | From vision to outcomes | generic | 01 | inline |` and `| D-01-02 | Vision on a page | product-specific | 01 | docs/01-vision-and-scope/diagrams/vision-on-a-page.drawio.svg |` (depends on T010 and T017).
+- [X] T030 Update the Sections column in the first table of `docs/12-appendix/traceability.md`: keep `01` only in rows whose component or realizing product the rewritten page names (research R13). Expected:
   - keep `01` in Users and personas, Microsoft 365 Copilot experience, Copilot Cowork experience, Extensibility plane (the page names agents and the poster Copilot connectors), Control plane, and Observability;
   - remove it from Data and action plane, unless the final page names one of its products (for example Microsoft Graph or Work IQ).
 
   Change no other column (depends on T024).
-- [ ] T031 Search all of `docs/` for statements that conflict with the new section 01, and fix them:
+- [X] T031 Search all of `docs/` for statements that conflict with the new section 01, and fix them:
   - references to the old D-01-01 or D-01-02 titles, `north-star-scope.drawio.svg`, "five pillars", or section 01 "being rewritten" (outside dated decision records);
   - "design area" on the page or poster;
   - inbound links to `01-vision-and-scope/index.md` that no longer fit their link text: section 02's "guiding principles" and "Program scope and vision", and section 07's "organizational objective … in Vision and scope".
@@ -433,7 +433,7 @@
 
 ## Phase 10: Polish & Validation
 
-- [ ] T032 Run `pwsh -File tools/validate-docs.ps1` across `docs/`, and fix all failures and warnings in `docs/01-vision-and-scope/index.md` and the edited files (0 and 0). Then run a session check script `check_012.py` (not committed) that implements [quickstart.md](./quickstart.md) section 2:
+- [X] T032 Run `pwsh -File tools/validate-docs.ps1` across `docs/`, and fix all failures and warnings in `docs/01-vision-and-scope/index.md` and the edited files (0 and 0). Then run a session check script `check_012.py` (not committed) that implements [quickstart.md](./quickstart.md) section 2:
   - the word count by the validator method: target 1,600, at most 1,700; then finalize the `length-justification` sentence;
   - the Summary is at most 150 words, opens with the exact vision sentence, names the five objectives, and has the scope sentence;
   - the hero comes before `## Summary`; "Purpose and audience" has no table;
@@ -447,7 +447,7 @@
   - no file in `docs/` outside `12-appendix/decision-log.md` contains "decided 20", "plan decision", or "analysis decision";
   - S-553 to S-557 are each registered and cited;
   - the plan's Design Views link to `docs/01-vision-and-scope/diagrams/vision-on-a-page.drawio.svg` resolves.
-- [ ] T033 Render `docs/01-vision-and-scope/diagrams/vision-on-a-page.drawio.svg` (D-01-02) and the three illustrations in `docs/01-vision-and-scope/images/` to PNG (`render_011.py`, color and `--gray`), and D-01-01 in the Mermaid harness. Check, per [quickstart.md](./quickstart.md) section 4:
+- [X] T033 Render `docs/01-vision-and-scope/diagrams/vision-on-a-page.drawio.svg` (D-01-02) and the three illustrations in `docs/01-vision-and-scope/images/` to PNG (`render_011.py`, color and `--gray`), and D-01-01 in the Mermaid harness. Check, per [quickstart.md](./quickstart.md) section 4:
   - markers match the Steps; no overlaps; legible in grayscale;
   - legends list only the icons and gaps shown;
   - only official, unmodified icons, with no Copilot Studio icon;
@@ -455,13 +455,13 @@
   - each SVG is at most about 400 KB;
   - alt text is 30 words or fewer;
   - the three motifs are distinct (SC-008).
-- [ ] T034 Spot-check five claims in `docs/01-vision-and-scope/index.md` against their sources on the authoring date, and record the claim, source id, and outcome for the PR description (SC-006, FR-022):
+- [X] T034 Spot-check five claims in `docs/01-vision-and-scope/index.md` against their sources on the authoring date, and record the claim, source id, and outcome for the PR description (SC-006, FR-022):
   - Cowork for work or school accounts is GA and for personal accounts is in preview [S-021];
   - Cowork in GCC is Frontier and covers GCC only [S-553];
   - Copilot is available in GCC, GCC High, and DoD [S-023];
   - Microsoft Agent 365 is GA for the Commercial segment [S-024];
   - the three Work Trend Index figures and their publication date [S-554].
-- [ ] T035 Run the reader tests and the structural checks in [quickstart.md](./quickstart.md) (SC-001 to SC-011), including the 10 sample requests, and record the results for the PR description.
+- [X] T035 Run the reader tests and the structural checks in [quickstart.md](./quickstart.md) (SC-001 to SC-011), including the 10 sample requests, and record the results for the PR description.
 - [ ] T036 Commit `docs/` and `specs/012-vision-and-scope/` with Conventional Commit messages, for example:
   - `docs(vision): rewrite vision and scope as one page`;
   - `docs(appendix): register vision and scope terms, decisions, and sources`;
