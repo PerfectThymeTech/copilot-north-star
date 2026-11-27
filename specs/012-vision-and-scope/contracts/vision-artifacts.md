@@ -38,7 +38,7 @@ One sentence, then a one-row table: `| Organizational objective | Strategic obje
 `| Boundary | What it covers |`
 
 - Rows: In scope, Out of scope, Assumptions, Caveats, Status of facts.
-- Each row cites its sources and links its home section.
+- Each row cites its sources and links its home section. Caveats are brief; dated product status is under Known limitations only.
 - **How to use this North Star** follows as a bold lead-in paragraph.
 
 ### Journey and steering
@@ -62,10 +62,10 @@ Five numbered first moves, each in one sentence with one link to its home sectio
 - `flowchart TB`.
 - Nodes:
   - `V` vision;
-  - `O1` to `O5` objectives, in a subgraph "Strategic objectives";
+  - `O1` to `O5` objectives, in a subgraph `OBJ["Strategic objectives"]`;
   - `S` "Sections 02 to 11 deliver";
   - `G` "Stakeholder outcomes: five groups".
-- Edges: `V --> O1..O5`; `O1..O5 --> S`; `S --> G`; and `G -.->|"stage gates measure outcomes and steer the next stage"| V` (dashed).
+- Edges: `V --> O1..O5`; `O1..O5 --> S`; `S --> G`; and `G -.->|"stage gates measure outcomes and steer the next stage"| OBJ` (dashed, back to the objectives; the vision stays fixed).
 - No planes, components, or product names.
 - Sources: [S-001].
 

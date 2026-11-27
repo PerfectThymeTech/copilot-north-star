@@ -37,7 +37,7 @@ Audience values come from the glossary's canonical roles. The title, folder, and
    7. `### Journey and steering`: the journey illustration and caption, five stage lines, the stage gate sentence, and the steering sentences.
 6. `## Recommendations`: the five ordered first moves.
 7. `## Diagrams`: D-01-01, then D-01-02.
-8. `## Security, governance, and measurement implications`: three bullets.
+8. `## Security, governance, and measurement implications`: three bullets. The security bullet names Microsoft Entra identity and access, Microsoft Purview data protection, oversharing remediation, responsible AI, audit, and residency, each linked to its section 05 page (constitution Principle IV).
 9. `## Known limitations and status`: dated bullets.
 10. `## Deferred detail`: the DR-055 pointer and two `Deferred:` entries.
 11. `## Related sections`: the section 02 overview (D-02-17), the section overviews needed, the glossary, and the decision log.
@@ -53,6 +53,7 @@ Audience values come from the glossary's canonical roles. The title, folder, and
   - Every product, availability, licensing, and naming claim cites `[S-nnn]`.
   - Preview, Frontier, or changing items carry their status and date.
   - Research figures carry "Microsoft-reported" and "Work Trend Index, May 2026".
+  - Dated product status appears once, under Known limitations; the scope table cites source ids only.
 - **Scope** (FR-015, FR-016): Copilot Studio appears only as a scope label. Other Copilot-branded products are named once. A request outside the scope routes to [approvals and exceptions](../../../docs/04-governance-operating-model/approvals-and-exceptions.md) with the [exception template](../../../docs/12-appendix/exception-template.md).
 - **Placeholders** (FR-012): organization-specific content uses angle-bracket placeholders. No customer data, tenant identifiers, personal data, prices, or secrets.
 - **Diagrams**:
@@ -70,7 +71,7 @@ Audience values come from the glossary's canonical roles. The title, folder, and
 ## Length
 
 - The word count is the validator's count: every word outside `## Diagrams` and `## References`, including front matter, tables, captions, and alt text.
-- Budget per block: [research.md R1](../research.md#r1-page-structure-block-order-and-word-budget). Target 1,600, stop at 1,650 (about 1,600, FR-003).
+- Budget per block: [research.md R1](../research.md#r1-page-structure-block-order-and-word-budget). Target 1,600, at most 1,700 (FR-003).
 - A `length-justification` is required, because the page exceeds 900 words.
 - If a block overruns its budget, trim prose before table rows. Never trim required items (objectives, roles, scope rows, first moves).
 

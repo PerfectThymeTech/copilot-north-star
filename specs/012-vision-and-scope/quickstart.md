@@ -28,7 +28,7 @@ Run a short Python check (session tool, not committed) that reads `docs/01-visio
 
 | Check | Expected |
 |---|---|
-| Word count (validator method: everything outside `## Diagrams` and `## References`) | At most about 1,600 (stop at 1,650) (SC-007) |
+| Word count (validator method: everything outside `## Diagrams` and `## References`) | About 1,600, at most 1,700 (SC-007) |
 | Summary | At most 150 words. The first sentence is the vision sentence of FR-008; the five objective names appear; the scope sentence names Copilot Studio out, the commercial cloud, and one production tenant (SC-009) |
 | Hero | The first image after the H1 is `./images/vision-hero.svg`, before `## Summary` |
 | Purpose and audience | No table (SC-009) |
@@ -48,7 +48,8 @@ Run a short Python check (session tool, not committed) that reads `docs/01-visio
 | Scope | In scope, Out of scope (Copilot Studio as a label; other Copilot-branded products named once; personal accounts), Assumptions, Caveats, Status of facts. "How to use this North Star" names the exception path (FR-015, FR-016) |
 | Journey and steering | Five stages, one line each, no criteria or durations; the AI council at stage gates; the executive sponsor, AI council, Copilot center of excellence, and six program functions named (FR-017, FR-018) |
 | Recommendations | The five first moves in order, each with one link (FR-002) |
-| Sources and status | Every product, availability, licensing, and naming claim cites `[S-nnn]` with a date where preview, Frontier, or changing; at most three figures, each "Microsoft-reported" with "Work Trend Index, May 2026" (SC-006) |
+| Sources and status | Every product, availability, licensing, and naming claim cites `[S-nnn]` with a date where preview, Frontier, or changing; at most three figures, each "Microsoft-reported" with "Work Trend Index, May 2026"; dated product status appears once, under Known limitations, and the monthly change claim cites [S-497] (SC-006) |
+| Implications | The security bullet names Microsoft Entra identity and access, Microsoft Purview data protection, oversharing remediation, responsible AI, audit, and residency, each linked (constitution Principle IV) |
 | Outside section 01 | README Vision, Scope, and section 01 row; section 02 known limitation removed; contributing topic lookup and follow-up rows; glossary (two terms); DR-138 and DR-139; diagram index; source register; revalidation checklist "Vision and scope items"; traceability Sections column (FR-023) |
 | No "rewritten" references | `rg -n "will be rewritten" docs` finds nothing outside the dated decision records (SC-011) |
 | Inbound links | Every link to `01-vision-and-scope/index.md` resolves (the validator checks links) (SC-011) |
@@ -62,7 +63,7 @@ Run a short Python check (session tool, not committed) that reads `docs/01-visio
    - labeled neutral shapes for Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork;
    - no icon for out-of-scope items;
    - no overlaps; legible in grayscale.
-2. Render D-01-01 in the browser. Expected: an SVG with no "Syntax error", and the dashed evidence loop drawn dashed.
+2. Render D-01-01 in the browser. Expected: an SVG with no "Syntax error", and the dashed evidence loop drawn dashed, from the stakeholder outcomes back to the strategic objectives.
 3. View the three illustrations, in color and grayscale. Expected:
    - motifs: destination (hero), path (journey: a ship and lighthouses, not a rising path), people benefiting (outcomes);
    - the "Illustrative" label is visible;

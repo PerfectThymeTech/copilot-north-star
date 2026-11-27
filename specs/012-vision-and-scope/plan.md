@@ -19,7 +19,7 @@ It is aligned with the final sections 02 to 11 and links them instead of restati
 
 ### Page and visuals
 
-- One page, at most about 1,600 words by the validator's count, with a `length-justification` and a word budget per block (research R1).
+- One page, about 1,600 words by the validator's count (at most 1,700), with a `length-justification` and a word budget per block (research R1).
 - **Order**:
   - the hero illustration under the H1;
   - the Summary: vision sentence, elaboration, five objectives, scope;
@@ -41,6 +41,16 @@ Clarification decisions (spec, 2026-11-26; 29 answers): single page; five outcom
 
 Plan-phase decision (asked per research finding; recorded in the spec Clarifications as "plan decision 2026-11-26"):
 - Objective 5 is owned by the **platform owner**, with the enterprise architect and the program lead contributing. This is consistent with section 04's decision rights, section 09's Reuse dimension owner, and section 11's currency owner (research R5).
+
+Analysis decisions (asked one per finding in `/speckit-analyze` on 2026-11-26; recorded in the spec as "analysis decision 2026-11-26"):
+- the security implication names Microsoft Entra identity and access, Microsoft Purview data protection, oversharing remediation, responsible AI, audit, and residency, each linked (constitution Principle IV) (K1);
+- word budget: target 1,600, at most 1,700, with rebalanced block budgets; a minimal draft counted about 1,750 words before deduplication (U1);
+- dated product status appears once, under Known limitations; the scope table cites source ids only (D1);
+- illustrations carry alt text and the "Illustrative" caption, not a legend or description; SC-008 aligned (I1);
+- the targets and return-on-investment edge case is covered by the section 09 and 03 overview links (C1);
+- the monthly change claim cites [S-497] (U2);
+- GitHub Copilot is sourced from GitHub Docs, the official documentation of a Microsoft company (A1);
+- the D-01-01 evidence loop returns to the strategic objectives (I2).
 
 ### Research findings resolved without a new decision
 
@@ -96,7 +106,7 @@ Plan-phase decision (asked per research finding; recorded in the spec Clarificat
 - SC-004: every role's first page reached in under 2 minutes.
 
 **Constraints**:
-- **Length**: about 1,600 words by the validator's count; target 1,600, stop at 1,650; `length-justification`.
+- **Length**: about 1,600 words by the validator's count; target 1,600, at most 1,700; `length-justification`.
 - **Single homes**: section 01 is the single home of the program vision, strategic objectives, desired outcomes, guiding principles, scope boundaries, and role-based reading paths. It restates nothing homed in sections 02 to 11.
 - **Final sections**: sections 02 to 11 are final; edits outside section 01 are limited to FR-023.
 - **Scope**: Copilot Studio only as a scope label; commercial cloud; one production tenant.

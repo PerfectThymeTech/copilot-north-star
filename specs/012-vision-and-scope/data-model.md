@@ -94,8 +94,8 @@ Fields: category, statement, home section, source and status (product facts only
 | Out of scope | Organization-specific decisions and data | Organization-specific annex | – |
 | Assumption | The Microsoft commercial cloud | – | – |
 | Assumption | One production tenant | [08 Tenant and environments](../../docs/08-integration-workflows/tenant-and-environments.md) | – |
-| Assumption | License baseline: Microsoft 365 E5 plus Microsoft 365 Copilot; Microsoft Agent 365 or Microsoft 365 E7 for the Agentic enterprise stage | [02 Solution architecture](../../docs/02-target-architecture/solution-architecture.md) | S-024 (GA, 2026-11-24), S-069 (2026-11-16) |
-| Caveat | Government clouds: Copilot in GCC, GCC High, and DoD with differing features and later releases; Cowork in GCC as Frontier, not documented for GCC High and DoD; no OpenAI-operated models, Frontier, or Deferred release | Deferred to 12-appendix | S-023, S-553, S-549, S-224 (verified 2026-11-26 or as dated) |
+| Assumption | License baseline: Microsoft 365 E5 plus Microsoft 365 Copilot; Microsoft Agent 365 or Microsoft 365 E7 for the Agentic enterprise stage | [02 Solution architecture](../../docs/02-target-architecture/solution-architecture.md) | S-024, S-069 |
+| Caveat | Government clouds: features and availability differ for Copilot and Cowork; see Known limitations | Deferred to 12-appendix | S-023, S-553, S-549, S-224 |
 | Caveat | Organizations without the assumed licenses: the vision holds; E3 fallbacks in section 05 and plans in section 03 | [05 Control baseline](../../docs/05-security-compliance-responsible-ai/control-baseline.md), [03 Purchasing and bundles](../../docs/03-licensing-and-cost/purchasing-and-bundles.md) | – |
 | Status of facts | Product facts are verified on Microsoft Learn on the dates in the source register; preview and limited items are labeled | [Source register](../../docs/12-appendix/source-register.md) | – |
 
@@ -103,6 +103,19 @@ Fields: category, statement, home section, source and status (product facts only
 - The scope agrees with section 02's scope boundary and DR-003.
 - The 10 sample requests in [quickstart.md](./quickstart.md) can be classified from this table and "How to use this North Star".
 - On the page, the rows may be merged per category to stay within the word budget.
+- Caveats are brief and cite source ids; dated product status appears once, under Known limitations (analysis decision 2026-11-26).
+
+## Known limitations
+
+The one home of dated product status on the page.
+
+| Statement | Source |
+|---|---|
+| Cowork for personal accounts is in preview (verified 2026-11-26) | S-021 |
+| Government clouds: Copilot in GCC, GCC High, and DoD with differing features and later releases; Cowork in GCC as Frontier, not documented for GCC High and DoD; no OpenAI-operated models, Frontier, or Deferred release (verified 2026-11-26) | S-023, S-553, S-549, S-224 |
+| Microsoft Agent 365 is generally available for the Commercial segment (verified 2026-11-24) | S-024 |
+| Learn names the work app "Microsoft Copilot" and the chat "Microsoft Copilot Chat"; the glossary names are kept (verified 2026-11-26) | S-020 |
+| The case for change figures are Microsoft-reported survey results from May 2026, not North Star targets | S-554 |
 
 ## Maturity stage summary
 

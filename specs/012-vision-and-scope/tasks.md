@@ -23,7 +23,7 @@
 
   Each story task writes its own block at its fixed position in the skeleton from T005. It never moves another block.
 - **Length.**
-  - The validator's count (every word outside `## Diagrams` and `## References`, including front matter, tables, captions, and alt text) is at most about 1,600: target 1,600, stop at 1,650 (FR-003).
+  - The validator's count (every word outside `## Diagrams` and `## References`, including front matter, tables, captions, and alt text) is about 1,600: target 1,600, at most 1,700 (FR-003).
   - Each block stays within its budget in [research.md R1](./research.md#r1-page-structure-block-order-and-word-budget). Table pipes and link targets count as words, so cells stay short.
   - Alt text is 30 words or fewer.
   - After each story task, run the word count in the session check (T032 script) and trim prose before table rows when a block overruns.
@@ -195,7 +195,7 @@
   - **Facts from sections 02 to 11**, cited or linked:
     - Cowork performs multi-step work and asks for approval before each action [S-021];
     - agents and extensions are built and published at scale ([section 06](../06-extensibility/index.md));
-    - Microsoft changes Copilot every month, and the program evaluates each change ([section 11](../11-continuous-evaluation/index.md)).
+    - Microsoft changes Copilot every month, and the program evaluates each change [S-497] ([section 11](../11-continuous-evaluation/index.md)).
   - **Exactly three figures**, each labeled "Microsoft-reported (Work Trend Index, May 2026)" [S-554]:
     - 66% of AI users say AI lets them spend more time on high-value work;
     - organizational factors account for twice the reported AI impact of individual effort;
@@ -204,7 +204,7 @@
     Frame them as why the program, not tools alone, decides value; never as a target or expected benefit.
   - **Early poster image** (budget 40): directly after the block, `![<alt, 30 words or fewer>](./diagrams/vision-on-a-page.drawio.svg)` with a one-line caption pointing to "D-01-02 under Diagrams" and to the [North Star enterprise architecture](../02-target-architecture/index.md) (D-02-17) (depends on T007).
 
-  Register S-554 in this task with `sources_012.py add S-554`, and add `01` to S-021's Used in if missing.
+  Register S-554 in this task with `sources_012.py add S-554`, and add `01` to the Used in of S-021 and S-497 with `sources_012.py used 01 S-021 S-497` if missing.
 - [ ] T010 [US1] Write the D-01-02 block under `## Diagrams` in `docs/01-vision-and-scope/index.md`, after the place reserved for D-01-01 (depends on T007):
   - `### D-01-02 – Vision on a page`, with `**Tier**: product-specific` and `![<alt>](./diagrams/vision-on-a-page.drawio.svg)`;
   - `**Steps**:` five items matching markers 1 to 5;
@@ -236,9 +236,9 @@
   - **Assumptions**:
     - the Microsoft commercial cloud;
     - one production tenant ([tenant and environments](../08-integration-workflows/tenant-and-environments.md));
-    - the license baseline: Microsoft 365 E5 plus Microsoft 365 Copilot, with Microsoft Agent 365 or Microsoft 365 E7 for the Agentic enterprise stage. Agent 365 is generally available for the Commercial segment (verified 2026-11-24) [S-024]; E7 includes Agent 365 [S-069]. Link [solution architecture](../02-target-architecture/solution-architecture.md).
+    - the license baseline: Microsoft 365 E5 plus Microsoft 365 Copilot, with Microsoft Agent 365 [S-024] or Microsoft 365 E7 [S-069] for the Agentic enterprise stage. Link [solution architecture](../02-target-architecture/solution-architecture.md).
   - **Caveats**:
-    - government clouds: Copilot is available in GCC, GCC High, and DoD, with differing features and later releases [S-023]; Cowork is in GCC as Frontier [S-553] and not documented for GCC High or DoD (verified 2026-11-26); OpenAI-operated models [S-549], Frontier, and Deferred release [S-224] aren't available in government clouds;
+    - government clouds: features and availability differ for Copilot and Cowork; see Known limitations [S-023], [S-553], [S-549], [S-224]. The dated detail lives only under Known limitations (T013);
     - organizations without the assumed licenses: the vision holds; link the E3 fallbacks in the [control baseline](../05-security-compliance-responsible-ai/control-baseline.md) and the plans in [purchasing and bundles](../03-licensing-and-cost/purchasing-and-bundles.md).
   - **Status of facts**: product facts are verified on Microsoft Learn on the dates in the [source register](../12-appendix/source-register.md); preview and limited items are labeled.
 
@@ -250,9 +250,10 @@
   - where a control is involved, the deviation is an exception with owner, rationale, and expiry, using the [exception template](../12-appendix/exception-template.md) through [approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md). Requests outside the scope take the same path.
 
   Confirm the boundaries agree with the section 02 scope boundary (`docs/02-target-architecture/context-and-capabilities.md`) and DR-003.
-- [ ] T013 [US2] Write the scope-related bullets of `## Known limitations and status` in `docs/01-vision-and-scope/index.md` (shared budget 70):
+- [ ] T013 [US2] Write the scope-related bullets of `## Known limitations and status` in `docs/01-vision-and-scope/index.md` (shared budget 80). This block is the one home of dated product status; the scope table cites source ids only:
   - Cowork for personal accounts is in preview (verified 2026-11-26) [S-021];
-  - Cowork in GCC is a Frontier feature, and Microsoft doesn't document Cowork for GCC High or DoD (verified 2026-11-26) [S-553];
+  - government clouds: Copilot is available in GCC, GCC High, and DoD, with differing features and later releases [S-023]; Cowork in GCC is a Frontier feature, and Microsoft doesn't document Cowork for GCC High or DoD [S-553]; OpenAI-operated models, Frontier, and Deferred release aren't available there [S-549], [S-224] (verified 2026-11-26);
+  - Microsoft Agent 365 is generally available for the Commercial segment (verified 2026-11-24) [S-024];
   - Learn names the work app "Microsoft Copilot" and the chat "Microsoft Copilot Chat"; this North Star keeps the glossary names (verified 2026-11-26) [S-020].
 
   Add each cited source to `## References` in the format `- [S-nnn] <title>: <url>`.
@@ -288,13 +289,13 @@
   - `### D-01-01 – From vision to outcomes` and `**Tier**: generic`;
   - a Mermaid `flowchart TB`:
     - `V["Vision: from assisted work to delegated work"]`;
-    - a subgraph "Strategic objectives" with `O1` to `O5` (short names);
+    - a subgraph `OBJ["Strategic objectives"]` with `O1` to `O5` (short names);
     - `S["Sections 02 to 11 deliver"]` and `G["Stakeholder outcomes: five groups"]`;
-    - edges `V --> O1..O5`, `O1..O5 --> S`, `S --> G`, and `G -.->|"stage gates measure outcomes and steer the next stage"| V`;
+    - edges `V --> O1..O5`, `O1..O5 --> S`, `S --> G`, and `G -.->|"stage gates measure outcomes and steer the next stage"| OBJ` (back to the objectives; the vision stays fixed);
     - no planes, components, or product names;
   - Legend, Caption (supports the decision on how the objectives connect the vision to outcomes and evidence), Description, and Sources "North Star design ([decision log](../12-appendix/decision-log.md), DR-138)".
 
-  Render it in the session Mermaid harness (`files\mermaid\`) and confirm the dashed edge is drawn dashed.
+  Render it in the session Mermaid harness (`files\mermaid\`) and confirm the dashed edge is drawn dashed and ends at the objectives subgraph.
 
 **Checkpoint**: Objectives, the chain, and the generic diagram are complete; the US3 test can run.
 
@@ -372,8 +373,8 @@
 
   Check that the constitution link resolves from `docs/01-vision-and-scope/`. If the validator rejects links outside `docs/`, name the constitution in text instead.
 - [ ] T024 [US6] Complete the remaining blocks of `docs/01-vision-and-scope/index.md`:
-  - **`## Security, governance, and measurement implications`** (budget 45), three bullets:
-    - security: objective 3 and "Trust first", linking [section 05](../05-security-compliance-responsible-ai/index.md);
+  - **`## Security, governance, and measurement implications`** (budget 70), three bullets:
+    - security (constitution Principle IV): objective 3 and "Trust first" are realized through [Microsoft Entra identity and access](../05-security-compliance-responsible-ai/identity-and-access.md), [Microsoft Purview data protection](../05-security-compliance-responsible-ai/data-protection.md), [oversharing remediation](../05-security-compliance-responsible-ai/oversharing-remediation.md), [responsible AI](../05-security-compliance-responsible-ai/responsible-ai.md), and audit and residency in [compliance and privacy](../05-security-compliance-responsible-ai/compliance-and-privacy.md); name all six;
     - governance: the AI council owns the principles, and deviations follow "How to use this North Star", linking [section 04](../04-governance-operating-model/index.md);
     - measurement: each objective names its KPI dimensions, linking [section 09](../09-measurement-kpis/index.md).
   - **Known limitations**: add one bullet: the case for change figures are Microsoft-reported survey results from May 2026, not North Star targets [S-554].
@@ -388,7 +389,7 @@
   - Microsoft Agent 365 availability and Microsoft 365 E7 contents for the license assumption [S-024], [S-069].
 - [ ] T026 [US6] Update `docs/12-appendix/source-register.md`:
   - S-023: retrieved `2026-11-26`; notes: "Page dated 2026-11-09 (updated 2026-11-10). Copilot is available in GCC, GCC High, and DoD; features can differ and releases lag commercial. Cowork in GCC is documented separately as Frontier [S-553]; GCC High and DoD not documented for Cowork."
-  - Recompute the `Used in` column for every source section 01 cited before or cites now (S-002, S-003, S-006, S-020 to S-025, S-069, S-073, S-224, S-549, S-553 to S-557). Add `01` where the page cites the source; remove `01` where it no longer does. Keep `01–11 (icons)` entries unchanged.
+  - Recompute the `Used in` column for every source section 01 cited before or cites now (S-002, S-003, S-006, S-020 to S-025, S-069, S-073, S-224, S-497, S-549, S-553 to S-557). Add `01` where the page cites the source; remove `01` where it no longer does. Keep `01–11 (icons)` entries unchanged.
 
   Confirm with the validator that no registered source is uncited.
 
@@ -427,7 +428,7 @@
 ## Phase 10: Polish & Validation
 
 - [ ] T032 Run `pwsh -File tools/validate-docs.ps1` across `docs/`, and fix all failures and warnings in `docs/01-vision-and-scope/index.md` and the edited files (0 and 0). Then run a session check script `check_012.py` (not committed) that implements [quickstart.md](./quickstart.md) section 2:
-  - the word count by the validator method: at most about 1,600, stop at 1,650; then finalize the `length-justification` sentence;
+  - the word count by the validator method: target 1,600, at most 1,700; then finalize the `length-justification` sentence;
   - the Summary is at most 150 words, opens with the exact vision sentence, names the five objectives, and has the scope sentence;
   - the hero comes before `## Summary`; "Purpose and audience" has no table;
   - the Key considerations order;

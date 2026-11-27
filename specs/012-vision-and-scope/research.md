@@ -16,25 +16,25 @@ All facts were verified on Microsoft Learn or the named official source on 2026-
 
   | Block | Budget (validator words) |
   |---|---|
-  | Front matter (with `length-justification`) | 65 |
-  | H1, hero image, and caption | 35 |
+  | Front matter (with `length-justification`) | 55 |
+  | H1, hero image, and caption | 30 |
   | Summary | 130 (hard limit 150) |
-  | Purpose and audience | 45 |
+  | Purpose and audience | 40 |
   | Case for change | 100 |
   | Early poster image and caption | 40 |
-  | Strategic objectives table and intro | 190 |
+  | Strategic objectives table and intro | 215 |
   | Goal-mapping chain | 50 |
-  | Guiding principles table | 110 |
-  | Stakeholder groups table, illustration, and caption | 235 |
-  | Scope and boundaries, with status of facts | 150 |
-  | How to use this North Star | 60 |
-  | Journey, illustration, and steering | 140 |
+  | Guiding principles table | 140 |
+  | Stakeholder groups table, illustration, and caption | 215 |
+  | Scope and boundaries, with status of facts (brief caveats) | 150 |
+  | How to use this North Star | 55 |
+  | Journey, illustration, and steering | 135 |
   | Recommendations (five first moves) | 100 |
-  | Security, governance, and measurement implications | 45 |
-  | Known limitations and status | 70 |
+  | Security, governance, and measurement implications | 70 |
+  | Known limitations and status (the one home of dated status) | 80 |
   | Deferred detail | 40 |
   | Related sections | 20 |
-  | **Total** | **about 1,625**; target 1,600, stop at 1,650 |
+  | **Total** | **about 1,665**; target 1,600, at most 1,700 |
 
 - **Rationale**:
   - Calibration with the validator's count:
@@ -43,6 +43,7 @@ All facts were verified on Microsoft Learn or the named official source on 2026-
     - section 10's overview is 1,445 words.
   - Pipe characters in tables and Markdown link targets count as words, so tables need short cells and links need short text.
   - A budget per block keeps the page within about 1,600 words without trimming late.
+  - A minimal draft of the required content, counted the validator's way, came to about 1,750 words before deduplication. The analysis decision of 2026-11-26 therefore set the stop at 1,700, rebalanced the blocks, and moved dated status to Known limitations only.
 - **Alternatives considered**:
   - Writing first and trimming afterwards was rejected, because the risk of rework is high on a page with nine tables and visuals.
   - Excluding tables from the count was rejected (clarified 2026-11-26).
@@ -61,6 +62,7 @@ All facts were verified on Microsoft Learn or the named official source on 2026-
   | Microsoft Agent 365 is generally available for the Commercial segment, per user (verified 2026-11-24) | GA | S-024 |
   | Microsoft 365 E7 includes E5 capabilities, Microsoft Copilot, Microsoft Entra Suite, and Microsoft Agent 365 (verified 2026-11-16) | verified | S-069 |
   | Learn names the work app "Microsoft Copilot" and the chat "Microsoft Copilot Chat"; the North Star keeps the glossary names (verified 2026-11-26 in section 02) | naming note | S-020 |
+  | Microsoft changes Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork every month, and Message center often announces on launch day (section 11 overview, verified 2026-11-24) | verified | S-497 |
 
   The license baseline (Microsoft 365 E5 plus Microsoft 365 Copilot, with Microsoft Agent 365 or Microsoft 365 E7 for the premium agent controls of the Agentic enterprise stage) is linked to [section 02 solution architecture](../../docs/02-target-architecture/solution-architecture.md), not re-derived. It matches section 10's stage criteria, which need Agent 365 risk signals at the Agentic enterprise stage.
 - **Rationale**:
@@ -99,6 +101,7 @@ All facts were verified on Microsoft Learn or the named official source on 2026-
   - GitHub Copilot has no product page on Learn, so GitHub Docs is the official source.
 - **Alternatives considered**:
   - Naming the products without sources was rejected under FR-022.
+  - A Microsoft Learn page that names GitHub Copilot ("Copilot Completions – Visual Studio") was considered; GitHub Docs was kept as the official documentation of GitHub, a Microsoft company (analysis decision 2026-11-26).
   - Naming "Microsoft Copilot (consumer)" was rejected because it collides with the Learn name of the work app.
 
 ## R5. Strategic objectives: outcomes, KPI dimensions, sections, and owners
@@ -213,12 +216,13 @@ All facts were verified on Microsoft Learn or the named official source on 2026-
 - **Decision**:
   - **Recommendations**: the five ordered first moves of FR-002, each one sentence linking its home section.
   - **Implications**: three bullets:
-    - security: objective 3 and "Trust first", linking section 05;
+    - security: Microsoft Entra identity and access, Microsoft Purview data protection, oversharing remediation, responsible AI, audit, and residency, each linked to its section 05 page (constitution Principle IV; analysis decision 2026-11-26);
     - governance: the AI council owns the principles, and deviations follow "How to use this North Star", linking section 04;
     - measurement: each objective names its KPI dimensions, linking section 09.
-  - **Known limitations**:
+  - **Known limitations** (the one home of dated product status; the scope table cites source ids only):
     - Cowork for personal accounts is in preview (S-021);
-    - Cowork in GCC is Frontier, and Cowork in GCC High and DoD is not documented (S-553);
+    - government clouds: Copilot in GCC, GCC High, and DoD with differing features (S-023); Cowork in GCC is Frontier, and Cowork in GCC High and DoD is not documented (S-553); no OpenAI-operated models, Frontier, or Deferred release (S-549, S-224);
+    - Microsoft Agent 365 is generally available for the Commercial segment (S-024);
     - the research figures are Microsoft-reported survey results from May 2026 (S-554);
     - Learn naming (S-020).
   - **Deferred detail**:
