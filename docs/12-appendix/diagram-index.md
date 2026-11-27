@@ -4,8 +4,8 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 
 | Id | Title | Tier | Section | Source |
 |---|---|---|---|---|
-| D-01-01 | North Star pillars and scope boundary | generic | 01 | inline |
-| D-01-02 | North Star scope: in scope and out of scope | product-specific | 01 | docs/01-vision-and-scope/diagrams/north-star-scope.drawio.svg |
+| D-01-01 | From vision to outcomes | generic | 01 | inline |
+| D-01-02 | Vision on a page | product-specific | 01 | docs/01-vision-and-scope/diagrams/vision-on-a-page.drawio.svg |
 | D-02-01 | Platform at a glance | generic | 02 | inline |
 | D-02-02 | Architecture on a page | product-specific | 02 | docs/02-target-architecture/diagrams/architecture-on-a-page.drawio.svg |
 | D-02-03 | Capability context | generic | 02 | inline |
