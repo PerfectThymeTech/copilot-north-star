@@ -210,6 +210,16 @@ Pages to update: [Target architecture](../02-target-architecture/index.md) and i
 - [ ] Official icons for products that have none in the published sets: Microsoft 365 Copilot, Copilot Chat, Copilot Cowork, Microsoft Graph, Work IQ, the Microsoft 365 admin center, Microsoft Purview, Microsoft Defender XDR, Viva Insights, and Microsoft Edge [S-002], [S-005], [S-073].
 - [ ] Product naming on Microsoft Learn: "Microsoft Copilot" and "Microsoft Copilot Chat" versus the glossary names [S-020].
 
+## Vision and scope items
+
+Pages to update: [Vision and scope](../01-vision-and-scope/index.md).
+
+- [ ] Cowork availability by account type: work or school generally available, personal accounts in preview [S-021].
+- [ ] Copilot in GCC, GCC High, and DoD, and Cowork in government clouds (GCC labeled Frontier although Frontier isn't available in government clouds; GCC High and DoD not documented) [S-023], [S-553], [S-224].
+- [ ] The Work Trend Index figures in the case for change and their date; replace them when a newer edition is published [S-554].
+- [ ] The names of the out-of-scope Copilot-branded products [S-555], [S-556], [S-557].
+- [ ] Microsoft Agent 365 availability and Microsoft 365 E7 contents for the license assumption [S-024], [S-069].
+
 ## How to revalidate
 
 1. Open the [source register](./source-register.md) and re-check sources in the order above.

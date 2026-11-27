@@ -1513,3 +1513,25 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: The overview carries two product-specific diagrams. The map follows the catalog, the section titles, and the maturity stages, and changes with them under the same-change rule.
 - **Affects**: 02-target-architecture
 - **Sources**: [S-002], [S-003], [S-005], [S-073]
+
+## DR-138 – Section 01 as one vision page with outcome objectives
+
+- **Status**: accepted
+- **Date**: 2026-11-26
+- **Context**: The foundation page of section 01 was a placeholder written before sections 02 to 11 matured: five pillars, the constitution principles restated as guiding principles, audiences for nine of the thirteen roles, and a scope diagram that drew platform internals. Sections 02 to 11 are final, and sections 02 and 07 rely on section 01 for the program vision, the guiding principles, and the organizational objectives that wave outcomes serve.
+- **Options considered**: An overview with subpages; one page that also presents the sections as strategic and core design areas; one page without design areas that links the North Star enterprise architecture (D-02-17).
+- **Decision**: One page carries the section. The vision is "From assisted work to delegated work: one trusted Copilot and Cowork platform that every employee uses, every leader can measure, and the organization keeps current." Five outcome-based strategic objectives replace the pillars, each with a desired outcome, two or three realizing Microsoft products, KPI dimensions, delivering sections, and one accountable owner; objective 5 is owned by the platform owner, consistent with section 04's decision rights, section 09's Reuse owner, and section 11's currency owner. Six guiding principles map to the section 02 platform principles, and "Trust first" opens with Zero Trust and least privilege by default. Five stakeholder groups cover the thirteen canonical roles with their starting pages. No design areas appear; readers who want the architecture follow D-02-17. The "Vision on a page" poster (D-01-02) appears after the case for change and in full under Diagrams, and its principle chips and stage chevrons name their realizing products and capabilities; the generic diagram "From vision to outcomes" (D-01-01) shows the evidence loop back to the objectives. Three illustrations have distinct motifs and reasons: the hero shows the destination to catch the reader, the journey shows the path through the five stages in a composition different from section 02's, and the outcomes image shows people benefiting next to the stakeholder table; the hero and journey illustrations carry no product icons or product names, and the journey keeps its stage labels. At most three Microsoft-reported figures from the 2026 Work Trend Index give the case for change and are never targets. Dated product status appears once, under Known limitations. The page targets about 1,600 words, with a stop at 1,700, and the documentation home copies the vision and scope sentences word for word.
+- **Consequences**: Section 01 is the single home of the program vision, strategic objectives, guiding principles, scope, and role-based reading paths. Section 02's known limitation about the rewrite is removed, `north-star-scope.drawio.svg` is deleted, and the diagram index lists the new D-01-01 and D-01-02.
+- **Affects**: 01-vision-and-scope, 02-target-architecture, 12-appendix
+- **Sources**: [S-001]
+
+## DR-139 – Other Copilot-branded products and personal accounts out of scope
+
+- **Status**: accepted
+- **Date**: 2026-11-26
+- **Context**: "Copilot" is a family name, and stakeholders ask whether other Copilot-branded products are covered. Sections 02 to 11 never mention them, and Learn now names the work app "Microsoft Copilot", like the consumer app.
+- **Options considered**: Rely on the general rule that other AI platforms are out of scope; name the products as caveats where they touch Microsoft 365 data; name them once as out of scope.
+- **Decision**: The North Star covers Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork for work or school accounts on any supported client. GitHub Copilot [S-556], Microsoft Security Copilot [S-555], and Copilot in Dynamics 365 and Power Platform [S-557] are out of scope and named once in section 01. Personal Microsoft accounts are out of scope, including Cowork for personal accounts and the consumer Copilot app [S-021]. A request to bring one of them into the program follows the section 04 exception path. This complements DR-003.
+- **Consequences**: Readers can classify these requests from section 01 alone; the names are re-checked with the revalidation checklist.
+- **Affects**: 01-vision-and-scope, 12-appendix
+- **Sources**: [S-555], [S-556], [S-557], [S-021]
