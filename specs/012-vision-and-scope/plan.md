@@ -72,6 +72,9 @@ Fifth analysis pass (2026-11-26; recorded in the spec as "analysis decision 2026
 - the poster legend states that products and capabilities without an official icon are text labels (I2);
 - the tasks cite FR-001, FR-007, FR-020, and FR-022 by id (U1).
 
+Sixth analysis pass (2026-11-26; recorded in the spec as "analysis decision 2026-11-26, sixth pass"):
+- the earlier answer on page length carries an amendment note pointing to the target of about 1,600 with a stop at 1,700 (I1).
+
 ### Research findings resolved without a new decision
 
 - **Government clouds**:

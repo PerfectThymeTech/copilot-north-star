@@ -47,7 +47,7 @@ The researcher's first draft in `docs/reference/` is input only (DR-004).
 - Q: What may the "why now" case for change cite to make it compelling? → A: Facts already established in sections 02 to 11, plus at most two or three figures from Microsoft-published research (for example the Work Trend Index), each registered, labeled "Microsoft-reported" with its date, and never presented as an expected benefit or target.
 - Q: Which guiding principles should the program follow? → A: Six: outcomes before licenses; trust first; people, not deployment; build once, reuse everywhere; evidence before scale; current by design.
 - Q: Which generated illustrations should the page carry besides the hero image? → A: Three new illustrations in total: the hero, "the journey to the North Star" (five stages), and "outcomes for people" (stakeholder groups benefiting).
-- Q: How long may the single section 01 page grow, counting words outside the diagrams and references? → A: Up to about 1,600 words, with the justification recorded.
+- Q: How long may the single section 01 page grow, counting words outside the diagrams and references? → A: Up to about 1,600 words, with the justification recorded. (Amended 2026-11-26: target about 1,600 with a stop at 1,700; see the analysis decision on the word budget.)
 - Q: Where on the page should the hero illustration sit? → A: Directly under the page title, before the Summary, with its caption; the vision statement opens the Summary right below it.
 - Q: How should the ten design areas be laid out on the page? → A: No table: the design areas appear only as cards on the vision poster, plus a one-line list of links on the page. (Amended 2026-11-26: design areas removed from section 01; see the later answer on design areas.)
 - Q: What should the page's generic (vendor-neutral) diagram show? → A: "From vision to outcomes": vision → five strategic objectives → the strategic and core design areas that deliver them → stakeholder outcomes, with the evidence loop (stage gates measure outcomes and steer the next stage) as a dashed return arrow. (Amended 2026-11-26: design areas removed from section 01; see the later answer on design areas.)
@@ -88,6 +88,7 @@ The researcher's first draft in `docs/reference/` is input only (DR-004).
 - Q (analysis decision 2026-11-26, fifth pass): Which traceability rows keep "01", now that the page names agents and the poster names Copilot connectors? → A: Six rows keep it (Users and personas, both experiences, Extensibility plane, Control plane, Observability); only the Data and action plane row drops it.
 - Q (analysis decision 2026-11-26, fifth pass): Does the poster legend state the icon gaps of the products named on the principle chips and stage chevrons? → A: Yes; those without an official icon are text labels, and the legend says so.
 - Q (analysis decision 2026-11-26, fifth pass): Should the tasks cite FR-001, FR-007, FR-020, and FR-022 by id? → A: Yes, in the tasks that already do the work.
+- Q (analysis decision 2026-11-26, sixth pass): Should the earlier answer "Up to about 1,600 words" carry an amendment note pointing to the word budget decision? → A: Yes.
 
 ## User Scenarios & Testing *(mandatory)*
 
