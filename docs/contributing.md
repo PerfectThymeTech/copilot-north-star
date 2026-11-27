@@ -13,6 +13,8 @@ A change that adds, renames, or removes a building block, realizing product, or 
 | Sample topic | Home section |
 |---|---|
 | Which products and clouds are covered | [01 Vision and scope](./01-vision-and-scope/index.md) |
+| Program vision, strategic objectives, and guiding principles | [01 Vision and scope](./01-vision-and-scope/index.md) |
+| Where each role starts reading | [01 Vision and scope](./01-vision-and-scope/index.md) |
 | Architecture overview | [02 Target architecture](./02-target-architecture/index.md) |
 | Architecture principles and decisions | [02 Context and capabilities](./02-target-architecture/context-and-capabilities.md) |
 | Components and building blocks | [02 Logical architecture](./02-target-architecture/logical-architecture.md) |
@@ -131,6 +133,7 @@ Consolidated from each section's `Deferred detail` entries.
 | Section | Deferred topic | Where it would be added |
 |---|---|---|
 | 01 | Non-commercial cloud guidance | 12-appendix |
+| 01 | Organization-specific objectives, goal mapping, and deviations | organization-specific annex (outside the North Star) |
 | 02 | Organization-specific architecture decisions and deviations from the North Star | organization-specific annex (outside the North Star) |
 | 02 | Organization-specific capability priorities and principle exceptions | organization-specific annex (outside the North Star) |
 | 02 | Organization-specific building block choices and owners | organization-specific annex (outside the North Star) |

@@ -4,14 +4,11 @@ A general North Star architecture and adoption plan for Microsoft 365 Copilot an
 
 ## Vision
 
-Treat Copilot and Cowork as an enterprise platform to adopt, govern, and evolve, not as a license rollout. Everyday AI assistance, delegated multi-step work, reusable extensibility, a shared control plane, and evidence-gated growth work together. Progression to the next maturity stage depends on measured security, value, reliability, cost, and ownership.
+From assisted work to delegated work: one trusted Copilot and Cowork platform that every employee uses, every leader can measure, and the organization keeps current. See [Vision and scope](./01-vision-and-scope/index.md).
 
 ## Scope
 
-- **In scope**: Microsoft 365 Copilot and Copilot Cowork, including skills, plugins, connectors, and no-code, declarative, and custom-engine agents.
-- **Out of scope**: Copilot Studio. It is not used as a design basis in this documentation.
-- **Cloud assumption**: Microsoft commercial cloud. Regional and government or sovereign cloud limits are flagged as caveats.
-- **Status of facts**: Product facts are verified against Microsoft Learn on the dates in the [source register](./12-appendix/source-register.md); preview and limited items are labeled.
+Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork are in scope; Copilot Studio is out; the commercial cloud and one production tenant are assumed. See [Vision and scope](./01-vision-and-scope/index.md).
 
 ## Audiences
 
@@ -23,7 +20,7 @@ Read in order for the full picture, or jump to the topic you need. Each section 
 
 | Section | Purpose | Status |
 |---|---|---|
-| [01 Vision and scope](./01-vision-and-scope/index.md) | What the North Star covers, what it excludes, and where each topic lives | foundation |
+| [01 Vision and scope](./01-vision-and-scope/index.md) | Vision, strategic objectives, guiding principles, scope, and where each reader starts | foundation |
 | [02 Target architecture](./02-target-architecture/index.md) | Architecture overview: components and building blocks, solution, integrations, dependencies and maturity, security flows, and operations | foundation |
 | [03 Licensing and cost](./03-licensing-and-cost/index.md) | Entitlements, purchasing, license lifecycle, credit budgeting, spending policies, showback, and optimization | foundation |
 | [04 Governance and operating model](./04-governance-operating-model/index.md) | Operating model, decision rights and forums, policy framework, risk tiers, agent lifecycle, approvals and exceptions, and governance monitoring, with Microsoft Agent 365 as a required control-plane component | foundation |
