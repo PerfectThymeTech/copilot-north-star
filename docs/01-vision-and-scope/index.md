@@ -10,7 +10,7 @@ length-justification: One page carries the vision, objectives, principles, stake
 
 # Vision and scope
 
-![A guiding star above a connected organization working with Microsoft 365 Copilot and Copilot Cowork, built on Microsoft Entra ID and Microsoft Agent 365.](./images/vision-hero.svg)
+![A guiding star above a connected organization where people work together, linked by threads of light.](./images/vision-hero.svg)
 
 *Illustrative; the diagrams on this page are authoritative.*
 
