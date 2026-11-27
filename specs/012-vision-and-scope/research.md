@@ -176,12 +176,12 @@ All facts were verified on Microsoft Learn or the named official source on 2026-
   - **D-01-02 "Vision on a page"** (product-specific, `docs/01-vision-and-scope/diagrams/vision-on-a-page.drawio.svg`, about 1600 × 900, made with the session helper `gen_reference.py`), from top to bottom:
     - the vision band with the vision sentence;
     - five objective cards, each with its desired outcome and a generic Microsoft 365 glyph;
-    - six principle chips;
+    - six principle chips, each naming one to three realizing products (analysis decision 2026-11-26, third pass; constitution Principle I);
     - a scope band with three groups:
       - in scope: labeled neutral shapes for Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork;
       - out of scope: dashed labels for Copilot Studio, other Copilot-branded products, and personal accounts, with no icons;
       - assumptions: commercial cloud with the Cloud glyph, one production tenant with the Building glyph, and the license baseline with the official Microsoft Agent 365 icon (Power Platform set) and the Microsoft Entra ID icon;
-    - five stage chevrons with gates along the bottom.
+    - five stage chevrons with gates along the bottom, each naming the main capability it unlocks from the section 10 overview (same decision).
 
     Numbered markers 1 to 5 (vision, objectives, principles, scope, journey) match the Steps list. The caption links D-02-17. Ids follow the order of the full blocks under `## Diagrams`: D-01-01 then D-01-02. The early poster image in Key considerations reuses the same file.
   - `diagrams/north-star-scope.drawio.svg` is deleted, and the old D-01-01 and D-01-02 rows in the diagram index are replaced.

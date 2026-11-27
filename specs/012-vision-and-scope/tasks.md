@@ -107,7 +107,7 @@
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
 - [ ] T003 Add two rows to "Products and concepts" in `docs/12-appendix/glossary.md`, in the existing column format (Term | Definition | Source | Preferred name | Deprecated or avoided synonyms), source `[S-001]` (research R13; FR-023):
-  - `Strategic objective`: one of the five outcome-based North Star objectives in [Vision and scope](../01-vision-and-scope/index.md), each with a desired outcome, KPI dimensions, delivering sections, and one accountable owner. The organization relates its own organizational objectives to them. Preferred name "strategic objective"; avoid "pillar".
+  - `Strategic objective`: one of the five outcome-based North Star objectives in [Vision and scope](../01-vision-and-scope/index.md), each with a desired outcome, the Microsoft products that realize it, KPI dimensions, delivering sections, and one accountable owner. The organization relates its own organizational objectives to them. Preferred name "strategic objective"; avoid "pillar".
   - `Guiding principle`: one of the six program principles in [Vision and scope](../01-vision-and-scope/index.md) that guide how the program decides and behaves. They are distinct from the section 02 platform principles, which apply them, and from the constitution's documentation principles. Preferred name "guiding principle"; avoided synonym "–".
 - [ ] T004 Add decision records to `docs/12-appendix/decision-log.md` after DR-137, in the existing format (Status accepted; Date 2026-11-26; Context; Options considered; Decision; Consequences; Affects; Sources):
   - **DR-138** "Section 01 as one vision page with outcome objectives":
@@ -123,7 +123,11 @@
       - the "Vision on a page" poster, also shown after the case for change;
       - three illustrations, each with its reason: the hero catches the reader with the destination; the journey shows the path through the five stages, composed differently from section 02's; the outcomes image shows people benefiting next to the stakeholder table;
       - at most three Microsoft-reported figures from the 2026 Work Trend Index, never targets;
-      - the README teasers copied word for word.
+      - the README teasers copied word for word;
+      - each objective names two or three realizing Microsoft products, and the poster's principle chips and stage chevrons name their realizing products and capabilities (constitution Principle I);
+      - the "Trust first" principle opens with Zero Trust and least privilege by default (constitution Principle IV);
+      - dated product status appears once, under Known limitations;
+      - the page targets about 1,600 words, with a stop at 1,700.
     - **Consequences**: section 01 is the single home of the vision, objectives, principles, scope, and reading paths; section 02's known limitation about the rewrite is removed.
     - **Affects**: 01-vision-and-scope, 02-target-architecture, README, contributing, 12-appendix.
     - **Sources**: [S-001].
@@ -170,12 +174,12 @@
 - [ ] T007 [P] [US1] Create the poster `docs/01-vision-and-scope/diagrams/vision-on-a-page.drawio.svg` (D-01-02, about 1600 × 900), using `gen_reference.py` and a new session spec `specs\01-02-vision-on-a-page.json`, with the layout in [contracts/vision-artifacts.md](./contracts/vision-artifacts.md#d-01-02--vision-on-a-page-product-specific):
   1. **Vision band**: the vision sentence word for word (marker 1).
   2. **Objective cards** (marker 2): five cards with name and desired outcome from [data-model.md](./data-model.md#strategic-objectives), with the glyphs `People`, `Bot`, `Lock Shield`, `Data Trending`, and `Arrow Sync`.
-  3. **Principle chips** (marker 3): six chips with the principle names.
+  3. **Principle chips** (marker 3): six chips with the principle names, each naming the one to three poster products of [data-model.md](./data-model.md#guiding-principles) (for example Trust first: Microsoft Entra, Microsoft Purview, Microsoft Agent 365, with their official icons where they exist; names checked against the glossary and the section 02 catalog).
   4. **Scope band** (marker 4):
      - **In scope**: labeled neutral shapes for Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork.
      - **Out of scope**: dashed labels with no icons for Copilot Studio, other Copilot-branded products, and personal Microsoft accounts.
      - **Assumptions**: `Cloud` glyph "Commercial cloud"; `Building` glyph "One production tenant"; Microsoft Entra ID and Microsoft Agent 365 icons with "License baseline: Microsoft 365 E5 + Microsoft 365 Copilot; Agent 365 or E7 for Agentic enterprise".
-  5. **Stage chevrons** (marker 5): Foundation, Controlled pilot, Production, Scale, and Agentic enterprise, with a gate badge between stages.
+  5. **Stage chevrons** (marker 5): Foundation, Controlled pilot, Production, Scale, and Agentic enterprise, with a gate badge between stages; each chevron names the main capability it unlocks from the poster capability column of [data-model.md](./data-model.md#maturity-stage-summary) (the section 10 overview's capabilities column), with no criteria or durations.
 
   Constraints:
   - no design area cards and no platform components (FR-005, FR-014);
@@ -207,7 +211,7 @@
   Register S-554 in this task with `sources_012.py add S-554`, and add `01` to the Used in of S-021 and S-497 with `sources_012.py used 01 S-021 S-497` if missing.
 - [ ] T010 [US1] Write the D-01-02 block under `## Diagrams` in `docs/01-vision-and-scope/index.md`, after the place reserved for D-01-01 (depends on T007):
   - `### D-01-02 – Vision on a page`, with `**Tier**: product-specific` and `![<alt>](./diagrams/vision-on-a-page.drawio.svg)`;
-  - `**Steps**:` five items matching markers 1 to 5;
+  - `**Steps**:` five items matching markers 1 to 5; steps 3 and 5 say that the chips name the realizing products and the chevrons the capability each stage unlocks;
   - `**Legend**`: the Microsoft Entra ID icon [S-003], the Microsoft Agent 365 icon from the Power Platform set [S-073], and the generic Microsoft 365 glyphs used (People, Bot, Lock Shield, Data Trending, Arrow Sync, Cloud, Building) [S-002]. It states that Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork have no official icon and are labeled neutral shapes, and that out-of-scope items carry no icon;
   - `**Caption**`: supports the decision on what the program aims for and where its boundaries are, and links [D-02-17](../02-target-architecture/index.md) for how the platform is built;
   - `**Description**`: one paragraph walking the five rows;

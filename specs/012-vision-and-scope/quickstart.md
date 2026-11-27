@@ -57,7 +57,7 @@ Run a short Python check (session tool, not committed) that reads `docs/01-visio
 ## 4. Diagram and illustration review
 
 1. Render D-01-02 to PNG at 1600 × 900, in color and grayscale. Expected:
-   - the vision band, five objective cards, six principle chips, the scope band, and five stage chevrons with gates;
+   - the vision band, five objective cards, six principle chips each naming its realizing products, the scope band, and five stage chevrons with gates, each naming the capability it unlocks (constitution Principle I);
    - numbered markers 1 to 5 match the Steps;
    - official icons unmodified (Microsoft Entra ID, Microsoft Agent 365, Microsoft 365 glyphs);
    - labeled neutral shapes for Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork;

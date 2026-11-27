@@ -49,18 +49,18 @@ Example row of the goal-mapping chain:
 
 ## Guiding principles
 
-Fields: number, name, one-line statement, applied by (section 02 platform principles and decision records).
+Fields: number, name, one-line statement, applied by (section 02 platform principles and decision records), poster products (one to three realizing Microsoft products, shown on the poster's principle chip; constitution Principle I).
 
-| # | Name | Statement | Applied by |
-|---|---|---|---|
-| 1 | Outcomes before licenses | Every rollout serves a business outcome | Observable by default (DR-100); DR-076 |
-| 2 | Trust first | Zero Trust and least privilege by default; permissions are the boundary, and the Control plane is on from the first pilot | Permissions are the boundary (DR-058, DR-062); A Control plane from the first pilot (DR-013, DR-057, DR-117, DR-132) |
-| 3 | People, not deployment | Adoption is a change program for every role | DR-076, DR-077 |
-| 4 | Build once, reuse everywhere | One platform for both experiences; reuse before build | One platform, two experiences (DR-008, DR-087); Reuse before build (DR-085, DR-087, DR-090) |
-| 5 | Evidence before scale | Stages advance on measured evidence | Off until evaluated (DR-037, DR-114, DR-123); Observable by default (DR-100) |
-| 6 | Current by design | New capabilities stay off until evaluated, then are adopted deliberately | Off until evaluated (DR-037, DR-114, DR-123); DR-118, DR-120, DR-121 |
+| # | Name | Statement | Applied by | Poster products |
+|---|---|---|---|---|
+| 1 | Outcomes before licenses | Every rollout serves a business outcome | Observable by default (DR-100); DR-076 | Copilot Dashboard |
+| 2 | Trust first | Zero Trust and least privilege by default; permissions are the boundary, and the Control plane is on from the first pilot | Permissions are the boundary (DR-058, DR-062); A Control plane from the first pilot (DR-013, DR-057, DR-117, DR-132) | Microsoft Entra, Microsoft Purview, Microsoft Agent 365 |
+| 3 | People, not deployment | Adoption is a change program for every role | DR-076, DR-077 | Viva Engage, Copilot Chat |
+| 4 | Build once, reuse everywhere | One platform for both experiences; reuse before build | One platform, two experiences (DR-008, DR-087); Reuse before build (DR-085, DR-087, DR-090) | Microsoft Agent 365 registry, Copilot connectors |
+| 5 | Evidence before scale | Stages advance on measured evidence | Off until evaluated (DR-037, DR-114, DR-123); Observable by default (DR-100) | usage reports, Copilot Dashboard |
+| 6 | Current by design | New capabilities stay off until evaluated, then are adopted deliberately | Off until evaluated (DR-037, DR-114, DR-123); DR-118, DR-120, DR-121 | Message center, release preferences |
 
-**Validation**: Every principle names at least one platform principle or decision record. All six section 02 platform principles appear in the Applied by column. The decision record ids link to the [decision log](../../docs/12-appendix/decision-log.md).
+**Validation**: Every principle's poster products are glossary names verified against the section 02 catalog, and appear only on the poster. Every principle names at least one platform principle or decision record. All six section 02 platform principles appear in the Applied by column. The decision record ids link to the [decision log](../../docs/12-appendix/decision-log.md).
 
 ## Stakeholder groups
 
@@ -120,15 +120,15 @@ The one home of dated product status on the page.
 
 ## Maturity stage summary
 
-| Stage | What it achieves (one line) |
-|---|---|
-| Foundation | Taxonomy, risk tiers, architecture, operating model, and data readiness agreed |
-| Controlled pilot | Scenarios validated with named pilot groups |
-| Production | Repeatable scenarios run as a supported service |
-| Scale | Business units deliver with reusable components |
-| Agentic enterprise | Bounded multi-step work delegated across systems within autonomy limits |
+| Stage | What it achieves (one line) | Poster capability (section 10) |
+|---|---|---|
+| Foundation | Taxonomy, risk tiers, architecture, operating model, and data readiness agreed | Copilot Chat for all employees |
+| Controlled pilot | Scenarios validated with named pilot groups | Microsoft 365 Copilot, Copilot Cowork, and agents for pilot groups |
+| Production | Repeatable scenarios run as a supported service | Pay-as-you-go agents for all users |
+| Scale | Business units deliver with reusable components | Organization-wide launch |
+| Agentic enterprise | Bounded multi-step work delegated across systems within autonomy limits | Unattended agent work, with Microsoft Agent 365 |
 
-**Validation**: The stage names match section 10. No criteria, evidence, durations, or targets appear. The AI council advancing stages at stage gates links [section 10](../../docs/10-roadmap-maturity/index.md).
+**Validation**: The stage names match section 10. No criteria, evidence, durations, or targets appear. The poster capability comes from the capabilities column of the section 10 overview and appears only on the poster (constitution Principle I). The AI council advancing stages at stage gates links [section 10](../../docs/10-roadmap-maturity/index.md).
 
 ## First moves (Recommendations)
 

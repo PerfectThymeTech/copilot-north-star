@@ -77,12 +77,12 @@ Five numbered first moves, each in one sentence with one link to its home sectio
 - Rows from top to bottom:
   1. Vision band: the vision sentence word for word (marker 1).
   2. Five objective cards: name, desired outcome, and one generic Microsoft 365 glyph (People, Bot, Lock Shield, Data Trending, Arrow Sync) (marker 2).
-  3. Six principle chips (marker 3).
+  3. Six principle chips, each naming one to three realizing Microsoft products from the data model (marker 3; constitution Principle I).
   4. Scope band (marker 4):
      - **In scope**: labeled neutral shapes for Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork.
      - **Out of scope**: dashed labels for Copilot Studio, other Copilot-branded products, and personal accounts.
      - **Assumptions**: Cloud glyph "Commercial cloud"; Building glyph "One production tenant"; Microsoft Entra ID icon and Microsoft Agent 365 icon "License baseline: E5 + Microsoft 365 Copilot; Agent 365 or E7 for Agentic enterprise".
-  5. Five stage chevrons with gate badges: Foundation, Controlled pilot, Production, Scale, Agentic enterprise (marker 5).
+  5. Five stage chevrons with gate badges: Foundation, Controlled pilot, Production, Scale, Agentic enterprise, each naming the main capability it unlocks from the section 10 overview (marker 5; constitution Principle I).
 - **Steps**: five items matching markers 1 to 5.
 - **Legend**: names the icon sets shown and the icon gaps:
   - Microsoft Entra ID [S-003];

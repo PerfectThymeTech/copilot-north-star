@@ -59,6 +59,10 @@ Second analysis pass (2026-11-26; recorded in the spec as "analysis decision 202
 - the scope table drops the undated "(preview)" label (U1);
 - S-497 appears in research R13 and the traceability view (I2).
 
+Third analysis pass (2026-11-26; recorded in the spec as "analysis decision 2026-11-26, third pass"):
+- the poster's principle chips name one to three realizing products, and its stage chevrons name the main capability each stage unlocks from section 10; the page text is unchanged (constitution Principle I) (K1);
+- DR-138 records all analysis decisions, and the glossary definition of strategic objective mentions the realizing products (I1).
+
 ### Research findings resolved without a new decision
 
 - **Government clouds**:
@@ -133,7 +137,7 @@ Evaluated against `.specify/memory/constitution.md` v1.2.0.
 
 | Principle / rule | Plan response | Status |
 |---|---|---|
-| I. Architecture first, implementation-grounded | Each objective names its realizing Microsoft products and its delivering sections, where the configuration lives. The scope names the products in and out, with sources. D-02-17 is linked for the architecture. | Pass |
+| I. Architecture first, implementation-grounded | Each objective names its realizing Microsoft products and its delivering sections, where the configuration lives. On the poster, each guiding principle names its realizing products and each maturity stage the capability it unlocks. The scope names the products in and out, with sources. D-02-17 is linked for the architecture. | Pass |
 | II. Visual-first, two tiers, official icons, editable sources | D-01-01 is generic Mermaid; D-01-02 is a reference-style `.drawio.svg` with official icons and labeled neutral shapes. Three illustrations are editable SVG compositions with official icons on top, labeled illustrative. This plan carries the design views the workflow gate requires ([Design Views](#design-views)). | Pass at approval |
 | III. Layered, consistent views and traceability | Section 01 is the context layer. Names (components, stages, KPI dimensions, roles, program functions) match the glossary and sections 02 to 11. The traceability view below maps requirements to page blocks and visuals; the appendix traceability Sections column is corrected. | Pass |
 | IV. Secure, governed, compliant by design | "Trust first" states Zero Trust and least privilege by default; objective 3 and the security implication name identity and access, data protection, oversharing, responsible AI, audit, and residency, linked to section 05. Out-of-scope requests and deviations route to section 04's exception path with owner, rationale, and expiry. Government cloud caveats are dated. | Pass |
