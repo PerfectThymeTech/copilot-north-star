@@ -264,7 +264,7 @@ All facts were verified on Microsoft Learn or the named official source on 2026-
     - the Work Trend Index figures and their date;
     - the names of other Copilot-branded products;
     - Agent 365 and E7 for the license assumption.
-  - **Traceability**: the Sections column keeps "01" only in rows whose component or realizing product the rewritten page names. These are Users and personas, the Microsoft 365 Copilot experience, the Copilot Cowork experience, the Control plane, and Observability; the Extensibility plane and Data and action plane rows drop "01" unless the final page names them.
+  - **Traceability**: the Sections column keeps "01" only in rows whose component or realizing product the rewritten page names. These are Users and personas, the Microsoft 365 Copilot experience, the Copilot Cowork experience, the Extensibility plane (agents on the page, Copilot connectors on the poster), the Control plane, and Observability; the Data and action plane row drops "01" unless the final page names one of its products (analysis decision 2026-11-26, fifth pass).
 - **Rationale**:
   - FR-023 limits edits outside section 01.
   - The validator fails on registered sources that no page cites, so new sources are registered in the same change as their first citation.

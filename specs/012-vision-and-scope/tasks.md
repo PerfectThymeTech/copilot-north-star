@@ -55,7 +55,7 @@
   The raw PNG stays in the session folder and is never committed.
 - **Tables.** Use the formats in [contracts/vision-artifacts.md](./contracts/vision-artifacts.md) and the rows in [data-model.md](./data-model.md).
 - **Links.** Relative links only, relative to `docs/01-vision-and-scope/`. Verify each target exists before linking. Never delete a link to pass validation.
-- **Verification.**
+- **Verification** (FR-022).
   - Use the facts in [research.md](./research.md) R2 to R4, verified 2026-11-26.
   - Cite every product, availability, licensing, and naming claim with `[S-nnn]`, and label preview, Frontier, or changing items with status and date.
   - Research figures carry "Microsoft-reported" and "Work Trend Index, May 2026", and are never framed as a target or expected benefit (FR-009).
@@ -138,7 +138,7 @@
     - **Sources**: [S-555], [S-556], [S-557], [S-021].
 
   Register S-555, S-556, and S-557 in this task with `sources_012.py add S-555 S-556 S-557` before DR-139 cites them (depends on T001). Section 01 cites them later, in T012.
-- [ ] T005 Replace `docs/01-vision-and-scope/index.md` with the page skeleton of [contracts/vision-page.md](./contracts/vision-page.md):
+- [ ] T005 Replace `docs/01-vision-and-scope/index.md` with the page skeleton of [contracts/vision-page.md](./contracts/vision-page.md) (FR-001):
   - front matter exactly as in the contract, with `last-reviewed: 2026-11-26` and a draft `length-justification` (finalized in T032);
   - `# Vision and scope`;
   - the ten required headings in order;
@@ -171,7 +171,7 @@
     - at most about 400 KB, with a JPEG background about 1200 pixels wide;
     - render to PNG in color and grayscale and review: no model-drawn text or logos;
     - the motif must read as the destination, not section 02's platform hero (layers under a dome) and not a path.
-- [ ] T007 [P] [US1] Create the poster `docs/01-vision-and-scope/diagrams/vision-on-a-page.drawio.svg` (D-01-02, about 1600 × 900), using `gen_reference.py` and a new session spec `specs\01-02-vision-on-a-page.json`, with the layout in [contracts/vision-artifacts.md](./contracts/vision-artifacts.md#d-01-02--vision-on-a-page-product-specific):
+- [ ] T007 [P] [US1] Create the poster `docs/01-vision-and-scope/diagrams/vision-on-a-page.drawio.svg` (D-01-02, about 1600 × 900; FR-005, FR-007), using `gen_reference.py` and a new session spec `specs\01-02-vision-on-a-page.json`, with the layout in [contracts/vision-artifacts.md](./contracts/vision-artifacts.md#d-01-02--vision-on-a-page-product-specific):
   1. **Vision band**: the vision sentence word for word (marker 1).
   2. **Objective cards** (marker 2): five cards with name and desired outcome from [data-model.md](./data-model.md#strategic-objectives), with the glyphs `People`, `Bot`, `Lock Shield`, `Data Trending`, and `Arrow Sync`.
   3. **Principle chips** (marker 3): six chips with the principle names, each naming the one to three poster products of [data-model.md](./data-model.md#guiding-principles) (for example Trust first: Microsoft Entra, Microsoft Purview, Microsoft Agent 365, with their official icons where they exist; names checked against the glossary and the section 02 catalog).
@@ -195,7 +195,7 @@
     4. one scope sentence: Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork in scope; Copilot Studio out; the commercial cloud and one production tenant assumed;
     5. optionally, one sentence pointing to the poster below.
   - **`## Purpose and audience`** (budget 40; no table): two or three sentences naming the five stakeholder groups (leadership and sponsors; business and finance; program and adoption; architecture, platform, and makers; security, compliance, and operations), pointing to the table under "Who benefits and where to start", and linking the [glossary](../12-appendix/glossary.md).
-- [ ] T009 [US1] Write `### Case for change` (budget 100) and the early poster image in `docs/01-vision-and-scope/index.md` (FR-009; research R3):
+- [ ] T009 [US1] Write `### Case for change` (budget 100) and the early poster image in `docs/01-vision-and-scope/index.md` (FR-009, FR-020; research R3):
   - **Facts from sections 02 to 11**, cited or linked:
     - Cowork performs multi-step work and asks for approval before each action [S-021];
     - agents and extensions are built and published at scale ([section 06](../06-extensibility/index.md));
@@ -209,10 +209,10 @@
   - **Early poster image** (budget 40): directly after the block, `![<alt, 30 words or fewer>](./diagrams/vision-on-a-page.drawio.svg)` with a one-line caption pointing to "D-01-02 under Diagrams" and to the [North Star enterprise architecture](../02-target-architecture/index.md) (D-02-17) (depends on T007).
 
   Register S-554 in this task with `sources_012.py add S-554`, and add `01` to the Used in of S-021 and S-497 with `sources_012.py used 01 S-021 S-497` if missing.
-- [ ] T010 [US1] Write the D-01-02 block under `## Diagrams` in `docs/01-vision-and-scope/index.md`, after the place reserved for D-01-01 (depends on T007):
+- [ ] T010 [US1] Write the D-01-02 block under `## Diagrams` in `docs/01-vision-and-scope/index.md`, after the place reserved for D-01-01 (FR-005, FR-020; depends on T007):
   - `### D-01-02 – Vision on a page`, with `**Tier**: product-specific` and `![<alt>](./diagrams/vision-on-a-page.drawio.svg)`;
   - `**Steps**:` five items matching markers 1 to 5; steps 3 and 5 say that the chips name the realizing products and the chevrons the capability each stage unlocks;
-  - `**Legend**`: the Microsoft Entra ID icon [S-003], the Microsoft Agent 365 icon from the Power Platform set [S-073], and the generic Microsoft 365 glyphs used (People, Bot, Lock Shield, Data Trending, Arrow Sync, Cloud, Building) [S-002]. It states that Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork have no official icon and are labeled neutral shapes, and that out-of-scope items carry no icon;
+  - `**Legend**`: the Microsoft Entra ID icon [S-003], the Microsoft Agent 365 icon from the Power Platform set [S-073], and the generic Microsoft 365 glyphs used (People, Bot, Lock Shield, Data Trending, Arrow Sync, Cloud, Building) [S-002]. It states that Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork have no official icon and are labeled neutral shapes, that products and capabilities named on the principle chips and stage chevrons without an official icon in the listed sets are text labels, and that out-of-scope items carry no icon;
   - `**Caption**`: supports the decision on what the program aims for and where its boundaries are, and links [D-02-17](../02-target-architecture/index.md) for how the platform is built;
   - `**Description**`: one paragraph walking the five rows;
   - `**Sources**`: "North Star design ([decision log](../12-appendix/decision-log.md), DR-138, DR-139)", [S-002], [S-003], [S-073].
@@ -416,10 +416,10 @@
   - topic lookup: keep "Which products and clouds are covered"; add "Program vision, strategic objectives, and guiding principles" and "Where each role starts reading", both pointing to `[01 Vision and scope](./01-vision-and-scope/index.md)`;
   - follow-up table: keep `| 01 | Non-commercial cloud guidance | 12-appendix |`, and add `| 01 | Organization-specific objectives, goal mapping, and deviations | organization-specific annex (outside the North Star) |` after it;
   - confirm that every 01 follow-up row matches a `Deferred:` entry on the page.
-- [ ] T029 Update `docs/12-appendix/diagram-index.md`: replace the D-01-01 and D-01-02 rows with `| D-01-01 | From vision to outcomes | generic | 01 | inline |` and `| D-01-02 | Vision on a page | product-specific | 01 | docs/01-vision-and-scope/diagrams/vision-on-a-page.drawio.svg |` (depends on T010 and T017).
+- [ ] T029 Update `docs/12-appendix/diagram-index.md` (FR-007): replace the D-01-01 and D-01-02 rows with `| D-01-01 | From vision to outcomes | generic | 01 | inline |` and `| D-01-02 | Vision on a page | product-specific | 01 | docs/01-vision-and-scope/diagrams/vision-on-a-page.drawio.svg |` (depends on T010 and T017).
 - [ ] T030 Update the Sections column in the first table of `docs/12-appendix/traceability.md`: keep `01` only in rows whose component or realizing product the rewritten page names (research R13). Expected:
-  - keep `01` in Users and personas, Microsoft 365 Copilot experience, Copilot Cowork experience, Control plane, and Observability;
-  - remove it from Extensibility plane and Data and action plane, unless the final page names them.
+  - keep `01` in Users and personas, Microsoft 365 Copilot experience, Copilot Cowork experience, Extensibility plane (the page names agents and the poster Copilot connectors), Control plane, and Observability;
+  - remove it from Data and action plane, unless the final page names one of its products (for example Microsoft Graph or Work IQ).
 
   Change no other column (depends on T024).
 - [ ] T031 Search all of `docs/` for statements that conflict with the new section 01, and fix them:
@@ -455,7 +455,7 @@
   - each SVG is at most about 400 KB;
   - alt text is 30 words or fewer;
   - the three motifs are distinct (SC-008).
-- [ ] T034 Spot-check five claims in `docs/01-vision-and-scope/index.md` against their sources on the authoring date, and record the claim, source id, and outcome for the PR description (SC-006):
+- [ ] T034 Spot-check five claims in `docs/01-vision-and-scope/index.md` against their sources on the authoring date, and record the claim, source id, and outcome for the PR description (SC-006, FR-022):
   - Cowork for work or school accounts is GA and for personal accounts is in preview [S-021];
   - Cowork in GCC is Frontier and covers GCC only [S-553];
   - Copilot is available in GCC, GCC High, and DoD [S-023];

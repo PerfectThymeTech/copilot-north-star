@@ -85,6 +85,9 @@ The researcher's first draft in `docs/reference/` is input only (DR-004).
 - Q (analysis decision 2026-11-26, third pass): Do DR-138 and the glossary definition of strategic objective include the analysis decisions? → A: Yes; DR-138 records the realizing products per objective, Zero Trust and least privilege in "Trust first", the poster's products per principle and stage, dated status only under Known limitations, and the length target of 1,600 with a stop at 1,700; the glossary definition mentions the realizing products.
 - Q (analysis decision 2026-11-26, fourth pass): How does the page reference the scope decision records DR-003 and DR-139, as the constitution requires? → A: The scope table's Out of scope row links DR-003 after Copilot Studio and DR-139 after the other Copilot-branded products and personal accounts, in the decision log; the poster block's Sources also cite DR-139.
 - Q (analysis decision 2026-11-26, fourth pass): Should the plan's design view and the spec's Key Entities describe the poster's realizing products and stage capabilities? → A: Yes, both are updated.
+- Q (analysis decision 2026-11-26, fifth pass): Which traceability rows keep "01", now that the page names agents and the poster names Copilot connectors? → A: Six rows keep it (Users and personas, both experiences, Extensibility plane, Control plane, Observability); only the Data and action plane row drops it.
+- Q (analysis decision 2026-11-26, fifth pass): Does the poster legend state the icon gaps of the products named on the principle chips and stage chevrons? → A: Yes; those without an official icon are text labels, and the legend says so.
+- Q (analysis decision 2026-11-26, fifth pass): Should the tasks cite FR-001, FR-007, FR-020, and FR-022 by id? → A: Yes, in the tasks that already do the work.
 
 ## User Scenarios & Testing *(mandatory)*
 

@@ -67,6 +67,11 @@ Fourth analysis pass (2026-11-26; recorded in the spec as "analysis decision 202
 - the scope table links DR-003 and DR-139, and the poster's Sources cite DR-139 (constitution: decision records referenced from documents and diagrams) (K1);
 - the plan's design view and the spec's Key Entities describe the poster's realizing products and stage capabilities (I1).
 
+Fifth analysis pass (2026-11-26; recorded in the spec as "analysis decision 2026-11-26, fifth pass"):
+- traceability keeps "01" in six component rows and drops it only from Data and action plane (I1);
+- the poster legend states that products and capabilities without an official icon are text labels (I2);
+- the tasks cite FR-001, FR-007, FR-020, and FR-022 by id (U1).
+
 ### Research findings resolved without a new decision
 
 - **Government clouds**:
