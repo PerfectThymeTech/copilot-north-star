@@ -535,3 +535,10 @@ The page blocks (T008 to T017, T019, T021 to T024) run one at a time in `docs/01
 
 - Never commit icon sets, raw generated images, customer data, tenant identifiers, or secrets.
 - Mark tasks done with `mark_012.py <Txxx>` as they complete, and commit after each phase with `type(scope): description`.
+
+## Phase 12: Convergence
+
+- [X] T041 Rewrite `## Purpose and audience` in `docs/01-vision-and-scope/index.md` as two or three sentences of prose (budget 40 words, no table) that name the five stakeholder groups, point to the table under "Who benefits and where to start", and link the [glossary](../12-appendix/glossary.md); keep the validator word count at or below 1,700 by trimming prose elsewhere, never required items, per FR-004, FR-011, and the vision-page contract (partial)
+- [X] T042 Link "strategic objectives" to the [glossary](../12-appendix/glossary.md) at its first use, in the Summary's objectives sentence of `docs/01-vision-and-scope/index.md`, leaving the vision and scope sentences unchanged so the README teasers still match, per FR-004 and the vision-page contract Terms rule (partial)
+- [X] T043 Remove the blank line inside the `## Known limitations and status` list of `docs/01-vision-and-scope/index.md`, so the case-for-change figures bullet joins the list, per FR-002 and the vision-artifacts contract Known limitations format (partial)
+- [X] T044 Finish recording the illustration request: in `specs/012-vision-and-scope/plan.md`, update the Icons bullet ("labeled neutral shapes or text pills") and Constitution Check row II ("Three illustrations … with official icons on top"), and in `research.md` R11's rationale ("they appear as text pills"), so they state that the hero and journey carry no product icons or product names and only the outcomes illustration carries official glyphs, per T037 (partial)

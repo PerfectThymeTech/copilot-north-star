@@ -89,7 +89,7 @@ Implementation request (2026-11-27; recorded in the spec as "implementation requ
   Section 01 states these as caveats with dates (research R2).
 - **Research figures**: three figures from the 2026 Work Trend Index (published 2026-05-05), each labeled "Microsoft-reported" (research R3).
 - **Product names**: Microsoft Security Copilot, GitHub Copilot, and Copilot in Dynamics 365 and Power Platform are cited from official sources. The consumer app is written "the consumer Copilot app", because Learn names the work app "Microsoft Copilot" (research R4).
-- **Icons**: there are no official icons for Microsoft 365 Copilot, Copilot Chat, or Copilot Cowork, so these are labeled neutral shapes or text pills (research R10, R11).
+- **Icons**: there are no official icons for Microsoft 365 Copilot, Copilot Chat, or Copilot Cowork, so the poster shows them as labeled neutral shapes (research R10); the hero and journey illustrations carry no product icons or product names (research R11; implementation request 2026-11-27).
 
 ### Cross-section edits (FR-023)
 
@@ -153,7 +153,7 @@ Evaluated against `.specify/memory/constitution.md` v1.2.0.
 | Principle / rule | Plan response | Status |
 |---|---|---|
 | I. Architecture first, implementation-grounded | Each objective names its realizing Microsoft products and its delivering sections, where the configuration lives. On the poster, each guiding principle names its realizing products and each maturity stage the capability it unlocks. The scope names the products in and out, with sources. D-02-17 is linked for the architecture. | Pass |
-| II. Visual-first, two tiers, official icons, editable sources | D-01-01 is generic Mermaid; D-01-02 is a reference-style `.drawio.svg` with official icons and labeled neutral shapes. Three illustrations are editable SVG compositions with official icons on top, labeled illustrative. This plan carries the design views the workflow gate requires ([Design Views](#design-views)). | Pass at approval |
+| II. Visual-first, two tiers, official icons, editable sources | D-01-01 is generic Mermaid; D-01-02 is a reference-style `.drawio.svg` with official icons and labeled neutral shapes. Three illustrations are editable SVG compositions, labeled illustrative; only the outcomes illustration carries official glyphs, and the hero and journey carry no product icons or product names (implementation request 2026-11-27). This plan carries the design views the workflow gate requires ([Design Views](#design-views)). | Pass at approval |
 | III. Layered, consistent views and traceability | Section 01 is the context layer. Names (components, stages, KPI dimensions, roles, program functions) match the glossary and sections 02 to 11. The traceability view below maps requirements to page blocks and visuals; the appendix traceability Sections column is corrected. | Pass |
 | IV. Secure, governed, compliant by design | "Trust first" states Zero Trust and least privilege by default; objective 3 and the security implication name identity and access, data protection, oversharing, responsible AI, audit, and residency, linked to section 05. Out-of-scope requests and deviations route to section 04's exception path with owner, rationale, and expiry. Government cloud caveats are dated. | Pass |
 | V. Scalable, phased, measurable | Five maturity stages with stage gates (section 10); each objective names its KPI dimensions (section 09) and one owner; no restated targets. | Pass |

@@ -207,7 +207,7 @@ All facts were verified on Microsoft Learn or the named official source on 2026-
 - **Rationale**:
   - The three motifs (destination, path, people) were clarified on 2026-11-26.
   - Official icons go only where a product or generic glyph is meaningful.
-  - There are no official icons for Microsoft 365 Copilot or Cowork, so they appear as text pills.
+  - The hero and journey carry no product icons or product names (implementation request 2026-11-27); only the outcomes illustration carries official generic glyphs.
 - **Alternatives considered**:
   - A mountain trail for the journey was rejected as too close to the section 02 rising path.
   - Reusing section 02's hero was rejected (clarified 2026-11-26).
