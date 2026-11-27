@@ -473,6 +473,19 @@
 
 ---
 
+---
+
+## Phase 11: Illustrations without product icons (implementation request 2026-11-27)
+
+**Purpose**: The hero and journey illustrations show no product icons or product names; the journey keeps its five stage labels.
+
+- [X] T037 Record the request in `specs/012-vision-and-scope/` (spec Clarifications, FR-006, US1/AC4, Key Entities; plan; research R11; both contracts; quickstart) and add one sentence to DR-138's Decision in `docs/12-appendix/decision-log.md`: the hero and journey illustrations carry no product icons or product names, and the journey keeps its stage labels.
+- [X] T038 [P] Recompose `docs/01-vision-and-scope/images/vision-hero.svg` from the same background with `compose_011.py`, removing the Microsoft Entra ID and Microsoft Agent 365 icons, their labels, the "Trusted by design" pill, and the "Microsoft 365 Copilot" and "Copilot Cowork" pills; keep the "Illustrative" label; update the SVG title and description in the session spec `specs\ill-vision-hero.json`.
+- [X] T039 [P] Recompose `docs/01-vision-and-scope/images/journey-to-the-north-star.svg`, removing the Microsoft Entra ID and Microsoft Agent 365 icons and labels and keeping the five stage labels and the "Illustrative" label; update the SVG title and description in `specs\ill-journey-to-the-north-star.json`.
+- [X] T040 Update the hero alt text in `docs/01-vision-and-scope/index.md` so it names no products (30 words or fewer); render both illustrations in color and grayscale; run `pwsh -File tools/validate-docs.ps1` (0 failures, 0 warnings) and the session check `check_012.py`; commit, push, and update the pull request description (depends on T037 to T039).
+
+**Checkpoint**: The hero and journey illustrations carry no product icons or names.
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies

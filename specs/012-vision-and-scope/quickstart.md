@@ -67,7 +67,7 @@ Run a short Python check (session tool, not committed) that reads `docs/01-visio
 3. View the three illustrations, in color and grayscale. Expected:
    - motifs: destination (hero), path (journey: a ship and lighthouses, not a rising path), people benefiting (outcomes);
    - the "Illustrative" label is visible;
-   - icons placed on top unmodified, and product names as text;
+   - no product icons or product names on the hero and journey (the journey keeps its stage labels); the outcomes glyphs are official and unmodified;
    - no text or logos drawn by the model;
    - each SVG is at most about 400 KB;
    - alt text of 30 words or fewer; the caption is present.

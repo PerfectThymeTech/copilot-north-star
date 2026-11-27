@@ -66,7 +66,7 @@ Audience values come from the glossary's canonical roles. The title, folder, and
   - alt text of 30 words or fewer;
   - the caption "Illustrative; the diagrams on this page are authoritative";
   - at most about 400 KB each, with an embedded JPEG background about 1200 pixels wide;
-  - official icons placed on top unmodified, and the label "Illustrative".
+  - any official icons placed on top unmodified (the hero and journey carry no product icons or product names), and the label "Illustrative".
 
 ## Length
 

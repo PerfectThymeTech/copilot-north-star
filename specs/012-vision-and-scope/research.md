@@ -199,8 +199,8 @@ All facts were verified on Microsoft Learn or the named official source on 2026-
 
   | File | Motif | Composition | Placed on top |
   |---|---|---|---|
-  | `vision-hero.svg` | Destination | A bright guiding star above a connected organization at dawn: people in buildings and open spaces, linked by soft light threads; no layers, dome, path, or stages | Label pills "Microsoft 365 Copilot" and "Copilot Cowork"; Microsoft Entra ID and Microsoft Agent 365 icons with the label "Trusted by design" |
-  | `journey-to-the-north-star.svg` | Path | A voyage seen from the shore: a ship leaves a harbor and passes four lighthouses toward a star on the horizon; distinct from the section 02 maturity journey (a rising path from left to right) | Stage text labels at the harbor and the four lighthouses; Microsoft Entra ID at Foundation; Microsoft Agent 365 at Agentic enterprise |
+  | `vision-hero.svg` | Destination | A bright guiding star above a connected organization at dawn: people in buildings and open spaces, linked by soft light threads; no layers, dome, path, or stages | No product icons or product names (implementation request 2026-11-27); "Illustrative" label only |
+  | `journey-to-the-north-star.svg` | Path | A voyage seen from the shore: a ship leaves a harbor and passes four lighthouses toward a star on the horizon; distinct from the section 02 maturity journey (a rising path from left to right) | Stage text labels at the harbor and the four lighthouses; no product icons or product names (implementation request 2026-11-27) |
   | `outcomes-for-people.svg` | People benefiting | Five groups of people in a bright open workplace, each in its own zone, with work flowing smoothly between them | Five group label pills; one generic Microsoft 365 glyph per group (People Team, Data Trending, Megaphone Loud, Shapes Three, Lock Shield) |
 
   The raw generated images stay in the session folder and are not committed. Each illustration's reason is recorded in DR-138.

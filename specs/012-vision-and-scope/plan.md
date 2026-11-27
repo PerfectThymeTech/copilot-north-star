@@ -75,6 +75,9 @@ Fifth analysis pass (2026-11-26; recorded in the spec as "analysis decision 2026
 Sixth analysis pass (2026-11-26; recorded in the spec as "analysis decision 2026-11-26, sixth pass"):
 - the earlier answer on page length carries an amendment note pointing to the target of about 1,600 with a stop at 1,700 (I1).
 
+Implementation request (2026-11-27; recorded in the spec as "implementation request 2026-11-27"):
+- the hero and journey illustrations carry no product icons or product names; the journey keeps its five stage labels; the outcomes illustration keeps its generic glyphs.
+
 ### Research findings resolved without a new decision
 
 - **Government clouds**:

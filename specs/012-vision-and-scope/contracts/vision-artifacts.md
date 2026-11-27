@@ -97,8 +97,8 @@ Five numbered first moves, each in one sentence with one link to its home sectio
 
 | File | Background prompt (icon-free, text-free) | Overlay |
 |---|---|---|
-| `images/vision-hero.svg` | A bright guiding star above a connected organization at dawn: people in modern buildings and open spaces linked by soft light threads; calm, optimistic, wide; no text, logos, icons, layers, domes, paths, or stages | Pills "Microsoft 365 Copilot" and "Copilot Cowork"; Microsoft Entra ID and Microsoft Agent 365 icons in white circles with "Trusted by design"; "Illustrative" label |
-| `images/journey-to-the-north-star.svg` | A voyage seen from the shore at dusk: a ship leaves a harbor and passes four lighthouses toward a star on the horizon; no text, logos, or icons | Text labels at the harbor (Foundation) and the four lighthouses (Controlled pilot, Production, Scale, Agentic enterprise); Microsoft Entra ID at Foundation; Microsoft Agent 365 at Agentic enterprise; "Illustrative" label |
+| `images/vision-hero.svg` | A bright guiding star above a connected organization at dawn: people in modern buildings and open spaces linked by soft light threads; calm, optimistic, wide; no text, logos, icons, layers, domes, paths, or stages | "Illustrative" label only; no product icons or product names |
+| `images/journey-to-the-north-star.svg` | A voyage seen from the shore at dusk: a ship leaves a harbor and passes four lighthouses toward a star on the horizon; no text, logos, or icons | Text labels at the harbor (Foundation) and the four lighthouses (Controlled pilot, Production, Scale, Agentic enterprise); "Illustrative" label; no product icons or product names |
 | `images/outcomes-for-people.svg` | Five groups of people in a bright open workplace, each group in its own zone, with work flowing smoothly between them; no text, logos, or icons | Five group pills, one generic Microsoft 365 glyph per group (People Team, Data Trending, Megaphone Loud, Shapes Three, Lock Shield); "Illustrative" label |
 
 Each SVG is at most about 400 KB, with a JPEG background about 1200 pixels wide. The raw generated images are not committed. The reasons are recorded in DR-138.
