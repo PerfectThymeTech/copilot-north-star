@@ -89,8 +89,8 @@ Fields: category, statement, home section, source and status (product facts only
 |---|---|---|---|
 | In scope | Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork for work or school accounts on any supported client, and the Microsoft products and organization-built parts that extend, ground, control, and observe them | [02 Logical architecture](../../docs/02-target-architecture/logical-architecture.md) | S-020, S-021 (Cowork work or school GA) |
 | Out of scope | Copilot Studio as a design basis (scope label only) | [02 Context and capabilities](../../docs/02-target-architecture/context-and-capabilities.md); DR-003 | – |
-| Out of scope | Personal Microsoft accounts, including Cowork for personal accounts and the consumer Copilot app | – | S-021 |
-| Out of scope | Other Copilot-branded products: GitHub Copilot, Microsoft Security Copilot, Copilot in Dynamics 365 and Power Platform | – | S-555, S-556, S-557 |
+| Out of scope | Personal Microsoft accounts, including Cowork for personal accounts and the consumer Copilot app | DR-139 | S-021 |
+| Out of scope | Other Copilot-branded products: GitHub Copilot, Microsoft Security Copilot, Copilot in Dynamics 365 and Power Platform | DR-139 | S-555, S-556, S-557 |
 | Out of scope | Other AI platforms, except where the Control plane discovers, governs, or blocks them as AI outside the platform | [02 Data, identity, and security flows](../../docs/02-target-architecture/data-identity-security-flows.md) | – |
 | Out of scope | Organization-specific decisions and data | Organization-specific annex | – |
 | Assumption | The Microsoft commercial cloud | – | – |

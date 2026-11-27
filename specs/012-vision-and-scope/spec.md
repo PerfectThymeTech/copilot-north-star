@@ -83,6 +83,8 @@ The researcher's first draft in `docs/reference/` is input only (DR-004).
 - Q (analysis decision 2026-11-26, second pass): Should S-497 appear in research R13's "Used in" list and in the plan's traceability view? → A: Yes, in both.
 - Q (analysis decision 2026-11-26, third pass): How do the guiding principles and the maturity stages name the Microsoft capabilities that realize them, as constitution Principle I requires? → A: On the poster D-01-02: each principle chip names one to three realizing products, and each stage chevron names the main capability it unlocks from section 10; the page text stays as planned.
 - Q (analysis decision 2026-11-26, third pass): Do DR-138 and the glossary definition of strategic objective include the analysis decisions? → A: Yes; DR-138 records the realizing products per objective, Zero Trust and least privilege in "Trust first", the poster's products per principle and stage, dated status only under Known limitations, and the length target of 1,600 with a stop at 1,700; the glossary definition mentions the realizing products.
+- Q (analysis decision 2026-11-26, fourth pass): How does the page reference the scope decision records DR-003 and DR-139, as the constitution requires? → A: The scope table's Out of scope row links DR-003 after Copilot Studio and DR-139 after the other Copilot-branded products and personal accounts, in the decision log; the poster block's Sources also cite DR-139.
+- Q (analysis decision 2026-11-26, fourth pass): Should the plan's design view and the spec's Key Entities describe the poster's realizing products and stage capabilities? → A: Yes, both are updated.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -238,7 +240,7 @@ An enterprise architect checks that section 01's principles and claims are trace
   - **Assumptions**: the Microsoft commercial cloud; one production tenant; the license baseline of Microsoft 365 E5 plus Microsoft 365 Copilot, with Microsoft Agent 365 or Microsoft 365 E7 for the Agentic enterprise stage;
   - **Caveats**: government and sovereign clouds, and organizations without the assumed license tiers, each with the known differences or fallbacks linked. The scope table states each caveat briefly with its source ids; dated product status appears once, under Known limitations (analysis decision 2026-11-26).
   - **Status of facts**: product facts are verified on Microsoft Learn on the dates in the source register, and preview and limited items are labeled (moved from the README, decided 2026-11-26).
-- **FR-016**: The scope and boundaries MUST agree with the section 02 scope boundary and decision records (for example DR-003 for Copilot Studio), and a request outside the scope MUST be routed to the exception path in section 04. The section MUST also give a short "How to use this North Star" block (decided 2026-11-26), of three or four sentences: the scope boundaries are fixed; the defaults labeled adjustable in sections 03 to 11 may be changed; the organization records each deviation as a decision in its organization-specific annex, or, where a control is involved, as an exception with owner, rationale, and expiry using the exception template (`docs/12-appendix/exception-template.md`) through section 04's approvals and exceptions.
+- **FR-016**: The scope and boundaries MUST agree with the section 02 scope boundary and decision records (for example DR-003 for Copilot Studio; the scope table links DR-003 and DR-139 in the decision log (analysis decision 2026-11-26, fourth pass)), and a request outside the scope MUST be routed to the exception path in section 04. The section MUST also give a short "How to use this North Star" block (decided 2026-11-26), of three or four sentences: the scope boundaries are fixed; the defaults labeled adjustable in sections 03 to 11 may be changed; the organization records each deviation as a decision in its organization-specific annex, or, where a control is involved, as an exception with owner, rationale, and expiry using the exception template (`docs/12-appendix/exception-template.md`) through section 04's approvals and exceptions.
 
 **Journey, steering, and orientation**
 
@@ -259,9 +261,9 @@ An enterprise architect checks that section 01's principles and claims are trace
 - **Organizational objective**: the organization's own objective, a placeholder in the North Star, related to one or more strategic objectives through the mapping chain; section 07's wave outcomes serve it.
 - **Strategic objective**: name, desired outcome, realizing Microsoft products, section 09 KPI dimensions that evidence it, delivering sections, one accountable owner role, and up to two contributing roles.
 - **Stakeholder group**: one of five groups, its canonical roles, its desired outcome and the strategic objectives it traces to, and its starting pages.
-- **Guiding principle**: a program-level statement, and the section 02 platform principles or decision records that apply it.
+- **Guiding principle**: a program-level statement, the section 02 platform principles or decision records that apply it, and the realizing products shown on the poster.
 - **Scope item**: category (in scope, out of scope, assumption, caveat), statement, home section, and status with date where it is a product fact.
-- **Maturity stage summary**: stage name and one line on what it achieves, linked to section 10.
+- **Maturity stage summary**: stage name, one line on what it achieves, and the main capability it unlocks, shown on the poster; linked to section 10.
 - **Illustration**: an illustrative image with alt text and caption, official icons placed on top, and a recorded reason.
 
 ## Success Criteria *(mandatory)*

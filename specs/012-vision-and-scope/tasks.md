@@ -215,7 +215,7 @@
   - `**Legend**`: the Microsoft Entra ID icon [S-003], the Microsoft Agent 365 icon from the Power Platform set [S-073], and the generic Microsoft 365 glyphs used (People, Bot, Lock Shield, Data Trending, Arrow Sync, Cloud, Building) [S-002]. It states that Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork have no official icon and are labeled neutral shapes, and that out-of-scope items carry no icon;
   - `**Caption**`: supports the decision on what the program aims for and where its boundaries are, and links [D-02-17](../02-target-architecture/index.md) for how the platform is built;
   - `**Description**`: one paragraph walking the five rows;
-  - `**Sources**`: "North Star design ([decision log](../12-appendix/decision-log.md), DR-138)", [S-002], [S-003], [S-073].
+  - `**Sources**`: "North Star design ([decision log](../12-appendix/decision-log.md), DR-138, DR-139)", [S-002], [S-003], [S-073].
 
   Add `01` to the Used in column of S-073 if missing (S-002 and S-003 already list `01–11 (icons)`).
 
@@ -232,9 +232,9 @@
 - [ ] T011 [US2] Write `### Scope and boundaries` in `docs/01-vision-and-scope/index.md` (budget 150 for the table; FR-015). Use the table `| Boundary | What it covers |` with the rows In scope, Out of scope, Assumptions, Caveats, and Status of facts, from [data-model.md](./data-model.md#scope-items):
   - **In scope**: Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork for work or school accounts on any supported client, and the Microsoft products and organization-built parts that extend, ground, control, and observe them [S-020], [S-021]. Link the [section 02 catalog](../02-target-architecture/logical-architecture.md).
   - **Out of scope**:
-    - Copilot Studio as a design basis (a scope label only; see [section 02](../02-target-architecture/context-and-capabilities.md));
-    - personal Microsoft accounts, including Cowork for personal accounts and the consumer Copilot app [S-021] (the dated preview label stays under Known limitations);
-    - other Copilot-branded products: GitHub Copilot [S-556], Microsoft Security Copilot [S-555], and Copilot in Dynamics 365 and Power Platform [S-557], each named once;
+    - Copilot Studio as a design basis (a scope label only; see [section 02](../02-target-architecture/context-and-capabilities.md) and [DR-003](../12-appendix/decision-log.md));
+    - personal Microsoft accounts, including Cowork for personal accounts and the consumer Copilot app [S-021] (the dated preview label stays under Known limitations) ([DR-139](../12-appendix/decision-log.md));
+    - other Copilot-branded products: GitHub Copilot [S-556], Microsoft Security Copilot [S-555], and Copilot in Dynamics 365 and Power Platform [S-557], each named once ([DR-139](../12-appendix/decision-log.md));
     - other AI platforms, except as [AI outside the platform](../02-target-architecture/data-identity-security-flows.md);
     - organization-specific decisions and data.
   - **Assumptions**:

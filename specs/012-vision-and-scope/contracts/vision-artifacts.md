@@ -40,7 +40,7 @@ One sentence, then a one-row table: `| Organizational objective | Strategic obje
 `| Boundary | What it covers |`
 
 - Rows: In scope, Out of scope, Assumptions, Caveats, Status of facts.
-- Each row cites its sources and links its home section. Caveats are brief; dated product status is under Known limitations only.
+- Each row cites its sources and links its home section. Caveats are brief; dated product status is under Known limitations only. The Out of scope row links DR-003 (Copilot Studio) and DR-139 (other Copilot-branded products and personal accounts) in the decision log.
 - **How to use this North Star** follows as a bold lead-in paragraph.
 
 ### Journey and steering

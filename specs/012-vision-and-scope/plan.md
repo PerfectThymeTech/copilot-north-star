@@ -63,6 +63,10 @@ Third analysis pass (2026-11-26; recorded in the spec as "analysis decision 2026
 - the poster's principle chips name one to three realizing products, and its stage chevrons name the main capability each stage unlocks from section 10; the page text is unchanged (constitution Principle I) (K1);
 - DR-138 records all analysis decisions, and the glossary definition of strategic objective mentions the realizing products (I1).
 
+Fourth analysis pass (2026-11-26; recorded in the spec as "analysis decision 2026-11-26, fourth pass"):
+- the scope table links DR-003 and DR-139, and the poster's Sources cite DR-139 (constitution: decision records referenced from documents and diagrams) (K1);
+- the plan's design view and the spec's Key Entities describe the poster's realizing products and stage capabilities (I1).
+
 ### Research findings resolved without a new decision
 
 - **Government clouds**:
@@ -196,9 +200,9 @@ flowchart TB
 The product-specific view is D-01-02, "Vision on a page": [vision-on-a-page.drawio.svg](../../docs/01-vision-and-scope/diagrams/vision-on-a-page.drawio.svg). The tasks produce it, and the pull request, which approves the spec, plan, and docs together, is held while this link fails. It shows:
 - the vision band;
 - five objective cards with Microsoft 365 glyphs;
-- six principle chips;
+- six principle chips naming their realizing products;
 - a scope band: labeled neutral shapes for Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork; dashed out-of-scope labels; assumptions with the official Microsoft Entra ID and Microsoft Agent 365 icons;
-- the five maturity stages with gates.
+- the five maturity stages with gates, each naming the capability it unlocks.
 
 Its caption links D-02-17, "North Star enterprise architecture" ([enterprise-architecture.drawio.svg](../../docs/02-target-architecture/diagrams/enterprise-architecture.drawio.svg)).
 

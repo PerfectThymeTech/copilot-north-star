@@ -150,7 +150,7 @@ All facts were verified on Microsoft Learn or the named official source on 2026-
   - the [exception template](../../docs/12-appendix/exception-template.md);
   - the organization-specific annex.
 - **Rationale**:
-  - It agrees with the section 02 scope boundary (context and capabilities) and with DR-003.
+  - It agrees with the section 02 scope boundary (context and capabilities) and with DR-003. The Out of scope row links DR-003 and DR-139, so the page references the decisions it applies (analysis decision 2026-11-26, fourth pass).
   - The README's cloud and status-of-facts notes move here (clarified 2026-11-26).
 - **Alternatives considered**: Separate in-scope and out-of-scope lists, as on the current page, were rejected; one table is shorter and testable for SC-002.
 

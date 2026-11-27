@@ -45,7 +45,7 @@ Run a short Python check (session tool, not committed) that reads `docs/01-visio
 | Goal-mapping chain | One row with angle-bracket placeholders, linking sections 09 and 07 (FR-012) |
 | Guiding principles | 6 rows, each with platform principles or DR ids. All six section 02 platform principles appear; "Trust first" states Zero Trust and least privilege by default (SC-005; constitution Principle IV) |
 | Stakeholder groups | 5 rows. All thirteen canonical roles appear exactly once; two or three starting pages each, with questions (SC-004) |
-| Scope | In scope, Out of scope (Copilot Studio as a label; other Copilot-branded products named once; personal accounts), Assumptions, Caveats, Status of facts. "How to use this North Star" names the exception path (FR-015, FR-016) |
+| Scope | In scope, Out of scope (Copilot Studio as a label, linking DR-003; other Copilot-branded products named once and personal accounts, linking DR-139), Assumptions, Caveats, Status of facts. "How to use this North Star" names the exception path (FR-015, FR-016) |
 | Journey and steering | Five stages, one line each, no criteria or durations; the AI council at stage gates; the executive sponsor, AI council, Copilot center of excellence, and six program functions named (FR-017, FR-018) |
 | Recommendations | The five first moves in order, each with one link (FR-002) |
 | Sources and status | Every product, availability, licensing, and naming claim cites `[S-nnn]` with a date where preview, Frontier, or changing; at most three figures, each "Microsoft-reported" with "Work Trend Index, May 2026"; dated product status appears once, under Known limitations, and the monthly change claim cites [S-497] (SC-006) |
