@@ -462,7 +462,7 @@
   - Microsoft Agent 365 is GA for the Commercial segment [S-024];
   - the three Work Trend Index figures and their publication date [S-554].
 - [X] T035 Run the reader tests and the structural checks in [quickstart.md](./quickstart.md) (SC-001 to SC-011), including the 10 sample requests, and record the results for the PR description.
-- [ ] T036 Commit `docs/` and `specs/012-vision-and-scope/` with Conventional Commit messages, for example:
+- [X] T036 Commit `docs/` and `specs/012-vision-and-scope/` with Conventional Commit messages, for example:
   - `docs(vision): rewrite vision and scope as one page`;
   - `docs(appendix): register vision and scope terms, decisions, and sources`;
   - `docs(readme): take vision and scope teasers from section 01`.
