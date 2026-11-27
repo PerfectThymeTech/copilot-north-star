@@ -6,9 +6,11 @@ Formats for the blocks of `docs/01-vision-and-scope/index.md`, its two diagrams 
 
 ### Strategic objectives table
 
-`| Objective | Desired outcome | Evidence (section 09) | Delivered by | Owner |`
+`| Objective | Desired outcome | Realized by | Evidence (section 09) | Delivered by | Owner |`
 
 - **Objective**: number and name, for example "1 Better everyday work for every employee".
+- **Desired outcome**: about 10 words or fewer.
+- **Realized by**: two or three Microsoft products or capabilities, glossary names verified against the section 02 catalog (constitution Principle I).
 - **Evidence**: KPI dimension names, linking the [KPI catalog](../../../docs/09-measurement-kpis/kpi-catalog.md) once in the intro.
 - **Delivered by**: section numbers as short links (`[07](../07-adoption-change/index.md)`).
 - **Owner**: "<accountable> (<contributor>, <contributor>)".

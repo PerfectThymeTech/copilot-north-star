@@ -41,9 +41,9 @@ Run a short Python check (session tool, not committed) that reads `docs/01-visio
 
 | Check | Expected |
 |---|---|
-| Objectives | 5 rows, each with outcome, KPI dimensions, delivering sections, and one owner plus at most two contributors. All eight KPI dimensions are covered. Owners match [data-model.md](./data-model.md#strategic-objectives). No numbers (SC-003) |
+| Objectives | 5 rows, each with outcome (about 10 words or fewer), two or three realizing Microsoft products, KPI dimensions, delivering sections, and one owner plus at most two contributors. All eight KPI dimensions are covered. Owners match [data-model.md](./data-model.md#strategic-objectives). No numbers (SC-003) |
 | Goal-mapping chain | One row with angle-bracket placeholders, linking sections 09 and 07 (FR-012) |
-| Guiding principles | 6 rows, each with platform principles or DR ids. All six section 02 platform principles appear (SC-005) |
+| Guiding principles | 6 rows, each with platform principles or DR ids. All six section 02 platform principles appear; "Trust first" states Zero Trust and least privilege by default (SC-005; constitution Principle IV) |
 | Stakeholder groups | 5 rows. All thirteen canonical roles appear exactly once; two or three starting pages each, with questions (SC-004) |
 | Scope | In scope, Out of scope (Copilot Studio as a label; other Copilot-branded products named once; personal accounts), Assumptions, Caveats, Status of facts. "How to use this North Star" names the exception path (FR-015, FR-016) |
 | Journey and steering | Five stages, one line each, no criteria or durations; the AI council at stage gates; the executive sponsor, AI council, Copilot center of excellence, and six program functions named (FR-017, FR-018) |

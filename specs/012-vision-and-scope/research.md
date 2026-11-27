@@ -22,10 +22,10 @@ All facts were verified on Microsoft Learn or the named official source on 2026-
   | Purpose and audience | 40 |
   | Case for change | 100 |
   | Early poster image and caption | 40 |
-  | Strategic objectives table and intro | 215 |
+  | Strategic objectives table and intro (with "Realized by") | 235 |
   | Goal-mapping chain | 50 |
-  | Guiding principles table | 140 |
-  | Stakeholder groups table, illustration, and caption | 215 |
+  | Guiding principles table | 130 |
+  | Stakeholder groups table, illustration, and caption | 205 |
   | Scope and boundaries, with status of facts (brief caveats) | 150 |
   | How to use this North Star | 55 |
   | Journey, illustration, and steering | 135 |
@@ -116,6 +116,7 @@ All facts were verified on Microsoft Learn or the named official source on 2026-
   | 4 Value proven and cost controlled | business owner | cost owner, program lead | Section 04: business owner A/R for use-case value and funding; section 09: Cost owner is the cost owner, Business value owner is the program lead |
   | 5 Built once, reused, kept current | platform owner | enterprise architect, program lead | Plan decision 2026-11-26: section 04 platform owner A for platform policy and architecture; section 09 Reuse owner; section 11 program lead accountable for currency, enterprise architect checks consistency |
 
+  Each objective also names its realizing products (analysis decision 2026-11-26, second pass; constitution Principle I): 1 Microsoft 365 Copilot, Copilot Chat; 2 Copilot Cowork, agents, Microsoft Agent 365; 3 Microsoft Entra, Microsoft Purview; 4 spending policies, Copilot Dashboard; 5 Microsoft Agent 365 registry, release preferences. Names are checked against the glossary and the section 02 catalog when written.
 - **Rationale**: SC-011 requires no contradiction with sections 04, 09, and 11. Objective 5 changed from the enterprise architect to the platform owner (plan decision 2026-11-26).
 - **Alternatives considered**: Program lead or enterprise architect for objective 5 (both rejected by the user in the plan decision).
 
@@ -132,7 +133,7 @@ All facts were verified on Microsoft Learn or the named official source on 2026-
   | Evidence before scale | Off until evaluated, with evidence before scale (DR-037, DR-114, DR-123); Observable by default (DR-100) |
   | Current by design | Off until evaluated (DR-037, DR-114, DR-123); section 11 page set and evaluation loops (DR-118, DR-120, DR-121) |
 
-  All six section 02 platform principles are mapped at least once.
+  All six section 02 platform principles are mapped at least once. The "Trust first" statement opens with "Zero Trust and least privilege by default" (constitution Principle IV; analysis decision 2026-11-26, second pass).
 - **Rationale**: Section 02 states that its platform principles "apply the program's guiding principles" in section 01, so the mapping closes that link. The DR ids come from the section 02 table and the decision log titles (DR-076, DR-077, DR-100, DR-118 checked on 2026-11-26).
 - **Alternatives considered**: Restating the constitution principles as program principles was rejected (FR-013); the constitution is linked as the authoring standard.
 
@@ -256,7 +257,7 @@ All facts were verified on Microsoft Learn or the named official source on 2026-
   - **Source register**:
     - new rows S-553 to S-557;
     - S-023 re-verified, with its notes updated (Cowork in GCC now documented in S-553);
-    - the "Used in" column corrected for sources that section 01 stops or starts citing (S-002, S-003, S-006, S-020 to S-025, S-069, S-073, S-224, S-549).
+    - the "Used in" column corrected for sources that section 01 stops or starts citing (S-002, S-003, S-006, S-020 to S-025, S-069, S-073, S-224, S-497, S-549).
   - **Revalidation checklist**: a new "Vision and scope items" section covering:
     - Cowork availability by account type and cloud;
     - Copilot in government clouds;

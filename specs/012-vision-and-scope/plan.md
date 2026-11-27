@@ -52,6 +52,13 @@ Analysis decisions (asked one per finding in `/speckit-analyze` on 2026-11-26; r
 - GitHub Copilot is sourced from GitHub Docs, the official documentation of a Microsoft company (A1);
 - the D-01-01 evidence loop returns to the strategic objectives (I2).
 
+Second analysis pass (2026-11-26; recorded in the spec as "analysis decision 2026-11-26, second pass"):
+- each objective names two or three realizing Microsoft products in a "Realized by" column; desired outcomes stay within about 10 words (constitution Principle I) (K1);
+- "Trust first" opens with Zero Trust and least privilege by default (constitution Principle IV) (K2);
+- the task budgets quote research R1: objectives 235, stakeholders 205, principles 130; total about 1,665, at most 1,700 (I1);
+- the scope table drops the undated "(preview)" label (U1);
+- S-497 appears in research R13 and the traceability view (I2).
+
 ### Research findings resolved without a new decision
 
 - **Government clouds**:
@@ -126,10 +133,10 @@ Evaluated against `.specify/memory/constitution.md` v1.2.0.
 
 | Principle / rule | Plan response | Status |
 |---|---|---|
-| I. Architecture first, implementation-grounded | Each objective names its delivering sections, where the realizing products and configuration live. The scope names the products in and out, with sources. D-02-17 is linked for the architecture. | Pass |
+| I. Architecture first, implementation-grounded | Each objective names its realizing Microsoft products and its delivering sections, where the configuration lives. The scope names the products in and out, with sources. D-02-17 is linked for the architecture. | Pass |
 | II. Visual-first, two tiers, official icons, editable sources | D-01-01 is generic Mermaid; D-01-02 is a reference-style `.drawio.svg` with official icons and labeled neutral shapes. Three illustrations are editable SVG compositions with official icons on top, labeled illustrative. This plan carries the design views the workflow gate requires ([Design Views](#design-views)). | Pass at approval |
 | III. Layered, consistent views and traceability | Section 01 is the context layer. Names (components, stages, KPI dimensions, roles, program functions) match the glossary and sections 02 to 11. The traceability view below maps requirements to page blocks and visuals; the appendix traceability Sections column is corrected. | Pass |
-| IV. Secure, governed, compliant by design | Objective 3 and "Trust first" carry the security posture and link section 05. Out-of-scope requests and deviations route to section 04's exception path with owner, rationale, and expiry. Government cloud caveats are dated. | Pass |
+| IV. Secure, governed, compliant by design | "Trust first" states Zero Trust and least privilege by default; objective 3 and the security implication name identity and access, data protection, oversharing, responsible AI, audit, and residency, linked to section 05. Out-of-scope requests and deviations route to section 04's exception path with owner, rationale, and expiry. Government cloud caveats are dated. | Pass |
 | V. Scalable, phased, measurable | Five maturity stages with stage gates (section 10); each objective names its KPI dimensions (section 09) and one owner; no restated targets. | Pass |
 | Source accuracy, naming, decision records | Facts verified on 2026-11-26 ([research.md](./research.md)). The research figures are labeled Microsoft-reported. DR-138 and DR-139 record the section structure and the scope decision. | Pass |
 | Accessibility and confidentiality | Alt text of 30 words or fewer, Steps list, grayscale-legible poster and illustrations; placeholders only. | Pass |
@@ -196,7 +203,7 @@ Its caption links D-02-17, "North Star enterprise architecture" ([enterprise-arc
 | Requirements | Page block | Visuals | Microsoft products or sources |
 |---|---|---|---|
 | FR-001 to FR-004, FR-008 | Front matter, hero, Summary, Purpose and audience | Hero illustration | Microsoft 365 Copilot, Copilot Chat, Copilot Cowork [S-020], [S-021] |
-| FR-009 | Case for change | Early poster image | Copilot Cowork [S-021]; Work Trend Index 2026 [S-554] |
+| FR-009 | Case for change | Early poster image | Copilot Cowork [S-021]; Message center [S-497]; Work Trend Index 2026 [S-554] |
 | FR-010, FR-012 | Strategic objectives, goal-mapping chain | D-01-01, D-01-02 | Section 09 KPI dimensions; section 07 wave outcomes |
 | FR-013 | Guiding principles | D-01-02 | Section 02 platform principles; decision log |
 | FR-011, FR-019 | Who benefits and where to start | Outcomes illustration | Glossary roles |

@@ -190,7 +190,7 @@
     3. one sentence naming the five strategic objectives;
     4. one scope sentence: Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork in scope; Copilot Studio out; the commercial cloud and one production tenant assumed;
     5. optionally, one sentence pointing to the poster below.
-  - **`## Purpose and audience`** (budget 45; no table): two or three sentences naming the five stakeholder groups (leadership and sponsors; business and finance; program and adoption; architecture, platform, and makers; security, compliance, and operations), pointing to the table under "Who benefits and where to start", and linking the [glossary](../12-appendix/glossary.md).
+  - **`## Purpose and audience`** (budget 40; no table): two or three sentences naming the five stakeholder groups (leadership and sponsors; business and finance; program and adoption; architecture, platform, and makers; security, compliance, and operations), pointing to the table under "Who benefits and where to start", and linking the [glossary](../12-appendix/glossary.md).
 - [ ] T009 [US1] Write `### Case for change` (budget 100) and the early poster image in `docs/01-vision-and-scope/index.md` (FR-009; research R3):
   - **Facts from sections 02 to 11**, cited or linked:
     - Cowork performs multi-step work and asks for approval before each action [S-021];
@@ -229,7 +229,7 @@
   - **In scope**: Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork for work or school accounts on any supported client, and the Microsoft products and organization-built parts that extend, ground, control, and observe them [S-020], [S-021]. Link the [section 02 catalog](../02-target-architecture/logical-architecture.md).
   - **Out of scope**:
     - Copilot Studio as a design basis (a scope label only; see [section 02](../02-target-architecture/context-and-capabilities.md));
-    - personal Microsoft accounts, including Cowork for personal accounts (preview) and the consumer Copilot app [S-021];
+    - personal Microsoft accounts, including Cowork for personal accounts and the consumer Copilot app [S-021] (the dated preview label stays under Known limitations);
     - other Copilot-branded products: GitHub Copilot [S-556], Microsoft Security Copilot [S-555], and Copilot in Dynamics 365 and Power Platform [S-557], each named once;
     - other AI platforms, except as [AI outside the platform](../02-target-architecture/data-identity-security-flows.md);
     - organization-specific decisions and data.
@@ -243,7 +243,7 @@
   - **Status of facts**: product facts are verified on Microsoft Learn on the dates in the [source register](../12-appendix/source-register.md); preview and limited items are labeled.
 
   Run `sources_012.py add S-553`. Run `sources_012.py used 01` for S-023, S-024, S-069, S-224, and S-549 where `01` is missing.
-- [ ] T012 [US2] Write the **How to use this North Star** paragraph right after the scope table in `docs/01-vision-and-scope/index.md` (budget 60; FR-016). It has three or four sentences:
+- [ ] T012 [US2] Write the **How to use this North Star** paragraph right after the scope table in `docs/01-vision-and-scope/index.md` (budget 55; FR-016). It has three or four sentences:
   - the scope boundaries above are fixed;
   - defaults labeled adjustable in sections 03 to 11 may be changed;
   - the organization records each deviation as a decision in its organization-specific annex;
@@ -269,9 +269,10 @@
 
 **Independent Test**: For each strategic objective, a reader names its desired outcome, KPI dimensions, delivering sections, and owner role in under 10 minutes (spec US3, SC-003).
 
-- [ ] T015 [US3] Write `### Strategic objectives` in `docs/01-vision-and-scope/index.md` (budget 190; FR-010):
+- [ ] T015 [US3] Write `### Strategic objectives` in `docs/01-vision-and-scope/index.md` (budget 235; FR-010):
   - One intro sentence linking the [strategic objective](../12-appendix/glossary.md) term and the [KPI catalog](../09-measurement-kpis/kpi-catalog.md).
-  - The table `| Objective | Desired outcome | Evidence (section 09) | Delivered by | Owner |` with the five rows of [data-model.md](./data-model.md#strategic-objectives):
+  - The table `| Objective | Desired outcome | Realized by | Evidence (section 09) | Delivered by | Owner |` with the five rows of [data-model.md](./data-model.md#strategic-objectives):
+    - **Realized by**: the two or three products of the data model, with names checked against the [glossary](../12-appendix/glossary.md) and the [section 02 catalog](../02-target-architecture/logical-architecture.md) before writing;
     - **Delivered by**: short section links such as `[07](../07-adoption-change/index.md)`;
     - **Owner**: "<accountable> (<contributor>, <contributor>)", for example "platform owner (enterprise architect, program lead)" for objective 5.
   - Data-model constraints, verbatim:
@@ -279,7 +280,8 @@
     - "All eight KPI dimensions appear: Adoption, Business value, Quality, Security and compliance, Reliability, Cost, Reuse, and Governance";
     - "Delivering sections together cover 02 to 11";
     - "One accountable owner per row, and at most two contributors per row";
-    - "No numeric targets, thresholds, or prices".
+    - "No numeric targets, thresholds, or prices";
+    - "Every row names two or three realizing Microsoft products or capabilities, with names verified against the glossary and the section 02 catalog (constitution Principle I); desired outcomes stay within about 10 words".
 - [ ] T016 [US3] Write the goal-mapping chain directly below the objectives table in `docs/01-vision-and-scope/index.md` (budget 50; FR-012):
   - one sentence saying the organization relates each of its organizational objectives (and its digital transformation strategy) to one or more strategic objectives, so each [wave outcome](../07-adoption-change/adoption-strategy.md) has an objective to serve;
   - the one-row table `| Organizational objective | Strategic objective | KPI dimension | Wave outcome |` with `<organizational objective>`, `1 Better everyday work`, `Adoption, Business value`, and `<wave outcome with baseline>`.
@@ -311,7 +313,7 @@
   - **Background**: five groups of people in a bright open workplace, each in its own zone, with work flowing smoothly between them; no text, logos, or icons.
   - **Overlay**: five group pills (Leadership and sponsors; Business and finance; Program and adoption; Architecture, platform, and makers; Security, compliance, and operations), each with one glyph (`People Team`, `Data Trending`, `Megaphone Loud`, `Shapes Three`, `Lock Shield`), and the "Illustrative" label.
   - **Checks**: at most about 400 KB; render and review in color and grayscale.
-- [ ] T019 [US4] Write `### Who benefits and where to start` in `docs/01-vision-and-scope/index.md` (budget 235 including the illustration; FR-011, FR-019):
+- [ ] T019 [US4] Write `### Who benefits and where to start` in `docs/01-vision-and-scope/index.md` (budget 205 including the illustration; FR-011, FR-019):
   - the illustration `![<alt, 30 words or fewer>](./images/outcomes-for-people.svg)` and the caption (depends on T018);
   - the table `| Group | Roles | Desired outcome | Start here |` with the five rows of [data-model.md](./data-model.md#stakeholder-groups). Starting pages are links relative to `docs/01-vision-and-scope/`, each followed by its short question, separated by `;`;
   - one sentence linking topic routing to the [section 02 overview](../02-target-architecture/index.md) and the [documentation home](../README.md) instead of repeating it.
@@ -338,7 +340,7 @@
   - **Checks**:
     - the composition must differ from `docs/02-target-architecture/images/maturity-journey.svg` (a rising path from left to right);
     - at most about 400 KB; render and review in color and grayscale.
-- [ ] T021 [US5] Write `### Journey and steering` in `docs/01-vision-and-scope/index.md` (budget 140; FR-017, FR-018):
+- [ ] T021 [US5] Write `### Journey and steering` in `docs/01-vision-and-scope/index.md` (budget 135; FR-017, FR-018):
   - **Journey**:
     - the illustration `![<alt, 30 words or fewer>](./images/journey-to-the-north-star.svg)` and the caption (depends on T020);
     - five list items from [data-model.md](./data-model.md#maturity-stage-summary), in the form `**<Stage>**: <what it achieves>`;
@@ -365,11 +367,11 @@
 
 **Independent Test**: Every guiding principle traces to a section 02 platform principle or decision record, and every product or scope claim cites a source with a verification date (spec US6, SC-005, SC-006).
 
-- [ ] T023 [US6] Write `### Guiding principles` in `docs/01-vision-and-scope/index.md` (budget 110; FR-013):
+- [ ] T023 [US6] Write `### Guiding principles` in `docs/01-vision-and-scope/index.md` (budget 130; FR-013):
   - one intro sentence: these program principles guide how the program decides; the section 02 [platform principles](../02-target-architecture/context-and-capabilities.md) apply them; the [constitution](../../.specify/memory/constitution.md) governs how the documentation is written. Link the [guiding principle](../12-appendix/glossary.md) term;
   - the table `| Principle | What it means | Applied by |` with the six rows of [data-model.md](./data-model.md#guiding-principles). Applied by names the platform principles and DR ids, each linking the [decision log](../12-appendix/decision-log.md).
 
-  Data-model constraint, verbatim: "Every principle names at least one platform principle or decision record. All six section 02 platform principles appear in the Applied by column."
+  Data-model constraint, verbatim: "Every principle names at least one platform principle or decision record. All six section 02 platform principles appear in the Applied by column." The "Trust first" row's meaning opens with "Zero Trust and least privilege by default" (constitution Principle IV).
 
   Check that the constitution link resolves from `docs/01-vision-and-scope/`. If the validator rejects links outside `docs/`, name the constitution in text instead.
 - [ ] T024 [US6] Complete the remaining blocks of `docs/01-vision-and-scope/index.md`:

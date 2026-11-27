@@ -16,15 +16,15 @@ The entities below are the content units of `docs/01-vision-and-scope/index.md`.
 
 ## Strategic objectives
 
-Fields: id, name, desired outcome (plain language), KPI dimensions (section 09), delivering sections, accountable owner (one glossary role), contributing roles (up to two).
+Fields: id, name, desired outcome (plain language, about 10 words or fewer), realized by (two or three Microsoft products or capabilities), KPI dimensions (section 09), delivering sections, accountable owner (one glossary role), contributing roles (up to two).
 
-| Id | Name | Desired outcome | KPI dimensions | Delivering sections | Accountable | Contributing |
-|---|---|---|---|---|---|---|
-| O1 | Better everyday work for every employee | People use Copilot daily for real work and spend more time on high-value tasks | Adoption, Business value | 07, 08, 09 | program lead | adoption champion, business owner |
-| O2 | More work delegated safely to Cowork and agents | Multi-step work runs through Cowork and agents within approval and autonomy limits | Quality, Reliability | 06, 08, 10 | platform owner | maker/developer, security and compliance reviewer |
-| O3 | Trusted and compliant AI on the organization's data | Copilot and Cowork use only what people may access, under audited controls | Security and compliance, Governance | 04, 05 | security and compliance reviewer | platform owner, AI council |
-| O4 | Value proven and cost controlled | Each scenario shows measured value against its cost, and spending stays within budget | Business value, Cost | 03, 09 | business owner | cost owner, program lead |
-| O5 | Capabilities built once, reused, and kept current | Extensions and integrations are reused across teams, and new Microsoft capabilities are adopted deliberately | Reuse, Quality | 02, 06, 11 | platform owner | enterprise architect, program lead |
+| Id | Name | Desired outcome | Realized by | KPI dimensions | Delivering sections | Accountable | Contributing |
+|---|---|---|---|---|---|---|---|
+| O1 | Better everyday work for every employee | People use Copilot daily for higher-value work | Microsoft 365 Copilot, Copilot Chat | Adoption, Business value | 07, 08, 09 | program lead | adoption champion, business owner |
+| O2 | More work delegated safely to Cowork and agents | Multi-step work delegated within approval and autonomy limits | Copilot Cowork, agents, Microsoft Agent 365 | Quality, Reliability | 06, 08, 10 | platform owner | maker/developer, security and compliance reviewer |
+| O3 | Trusted and compliant AI on the organization's data | AI uses only what people may access, under audited controls | Microsoft Entra, Microsoft Purview | Security and compliance, Governance | 04, 05 | security and compliance reviewer | platform owner, AI council |
+| O4 | Value proven and cost controlled | Each scenario proves value against cost, within budget | spending policies, Copilot Dashboard | Business value, Cost | 03, 09 | business owner | cost owner, program lead |
+| O5 | Capabilities built once, reused, and kept current | Extensions reused across teams; new capabilities adopted deliberately | Microsoft Agent 365 registry, release preferences | Reuse, Quality | 02, 06, 11 | platform owner | enterprise architect, program lead |
 
 **Validation**:
 - Exactly 5 rows; names are outcomes, not platform capabilities.
@@ -33,6 +33,7 @@ Fields: id, name, desired outcome (plain language), KPI dimensions (section 09),
 - One accountable owner per row, and at most two contributors per row.
 - No numeric targets, thresholds, or prices.
 - Owners are consistent with section 04 decision rights, section 09 dimension owners, and section 11's currency owner (research R5).
+- Every row names two or three realizing Microsoft products or capabilities, with names verified against the glossary and the section 02 catalog (constitution Principle I); desired outcomes stay within about 10 words.
 
 ## Organizational objective
 
@@ -53,7 +54,7 @@ Fields: number, name, one-line statement, applied by (section 02 platform princi
 | # | Name | Statement | Applied by |
 |---|---|---|---|
 | 1 | Outcomes before licenses | Every rollout serves a business outcome | Observable by default (DR-100); DR-076 |
-| 2 | Trust first | Permissions are the boundary, and the Control plane is on from the first pilot | Permissions are the boundary (DR-058, DR-062); A Control plane from the first pilot (DR-013, DR-057, DR-117, DR-132) |
+| 2 | Trust first | Zero Trust and least privilege by default; permissions are the boundary, and the Control plane is on from the first pilot | Permissions are the boundary (DR-058, DR-062); A Control plane from the first pilot (DR-013, DR-057, DR-117, DR-132) |
 | 3 | People, not deployment | Adoption is a change program for every role | DR-076, DR-077 |
 | 4 | Build once, reuse everywhere | One platform for both experiences; reuse before build | One platform, two experiences (DR-008, DR-087); Reuse before build (DR-085, DR-087, DR-090) |
 | 5 | Evidence before scale | Stages advance on measured evidence | Off until evaluated (DR-037, DR-114, DR-123); Observable by default (DR-100) |
@@ -88,7 +89,7 @@ Fields: category, statement, home section, source and status (product facts only
 |---|---|---|---|
 | In scope | Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork for work or school accounts on any supported client, and the Microsoft products and organization-built parts that extend, ground, control, and observe them | [02 Logical architecture](../../docs/02-target-architecture/logical-architecture.md) | S-020, S-021 (Cowork work or school GA) |
 | Out of scope | Copilot Studio as a design basis (scope label only) | [02 Context and capabilities](../../docs/02-target-architecture/context-and-capabilities.md); DR-003 | – |
-| Out of scope | Personal Microsoft accounts, including Cowork for personal accounts and the consumer Copilot app | – | S-021 (Cowork personal preview) |
+| Out of scope | Personal Microsoft accounts, including Cowork for personal accounts and the consumer Copilot app | – | S-021 |
 | Out of scope | Other Copilot-branded products: GitHub Copilot, Microsoft Security Copilot, Copilot in Dynamics 365 and Power Platform | – | S-555, S-556, S-557 |
 | Out of scope | Other AI platforms, except where the Control plane discovers, governs, or blocks them as AI outside the platform | [02 Data, identity, and security flows](../../docs/02-target-architecture/data-identity-security-flows.md) | – |
 | Out of scope | Organization-specific decisions and data | Organization-specific annex | – |
