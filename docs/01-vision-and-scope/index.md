@@ -2,162 +2,221 @@
 title: Vision and scope
 section: 01-vision-and-scope
 status: foundation
-audience: [enterprise architect, program lead, platform owner, business owner, AI council]
-last-reviewed: 2026-11-16
+audience: [executive sponsor, AI council, business owner, program lead, enterprise architect, platform owner, security and compliance reviewer]
+last-reviewed: 2026-11-26
+diagram-style: reference
+length-justification: One page carries the vision, objectives, principles, stakeholders, scope, and journey, so every reader is oriented in one place.
 ---
 
 # Vision and scope
 
+![A guiding star above a connected organization working with Microsoft 365 Copilot and Copilot Cowork, built on Microsoft Entra ID and Microsoft Agent 365.](./images/vision-hero.svg)
+
+*Illustrative; the diagrams on this page are authoritative.*
+
 ## Summary
 
-The North Star treats Microsoft 365 Copilot and Copilot Cowork as an enterprise platform to be adopted, governed, and evolved, not as a license rollout. It combines everyday AI assistance, delegated multi-step work, reusable extensibility, a shared control plane, and a program that measures value before it scales. Copilot Studio is out of scope. The documentation assumes the Microsoft commercial cloud and flags other clouds as caveats. This page defines the vision, scope, principles, audiences, and where each topic is explained.
+From assisted work to delegated work: one trusted Copilot and Cowork platform that every employee uses, every leader can measure, and the organization keeps current. This is one enterprise platform to adopt, govern, and evolve, not a license rollout. Five strategic objectives define success: better everyday work for every employee, more work delegated safely to Cowork and agents, trusted and compliant AI on the organization's data, value proven and cost controlled, and capabilities built once, reused, and kept current. Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork are in scope; Copilot Studio is out; the commercial cloud and one production tenant are assumed.
 
 ## Purpose and audience
 
-This page is the entry point to the design intent. It tells enterprise architects, program leads, platform owners, business owners, and the AI council what the North Star covers, what it excludes, and which section owns each topic.
+This page is the North Star's front door for five stakeholder groups: leadership and sponsors; business and finance; program and adoption; architecture, platform, and makers; and security, compliance, and operations.
 
 ## Key considerations
 
-### Vision
+### Case for change
 
-Adopt Copilot and Cowork as one platform with shared foundations. Users gain assisted work in Microsoft 365 apps and chat [S-020] and delegated multi-step work through Cowork, which asks for approval before important actions [S-021]. Cowork is an agentic system, distinct from an agent [S-006]. Five pillars guide the design: experiences, extensibility, trust, measured value, and evidence-gated evolution (D-01-01).
+Copilot helps people every day, and Copilot Cowork now carries out multi-step work across Microsoft 365, with approval before each action [S-021]. Agents and extensions are built at scale ([section 06](../06-extensibility/index.md)), and Microsoft changes Copilot every month [S-497] ([section 11](../11-continuous-evaluation/index.md)). Microsoft-reported (Work Trend Index, May 2026) [S-554]:
 
-### Scope
+- 66% of AI users say AI lets them spend more time on high-value work.
+- Organizational factors account for twice the reported AI impact of individual effort.
+- Only 19% of AI users are in the "Frontier", where capability and organizational readiness reinforce each other.
 
-- **In scope**: Microsoft 365 Copilot (including Copilot Chat) and Copilot Cowork, plus what they depend on: extensions (skills, plugins, connectors, declarative and custom-engine agents), Microsoft Graph and Work IQ, Microsoft Entra, Microsoft Purview, and Microsoft Agent 365 [S-020, S-022, S-024, S-025].
-- **Out of scope**: Copilot Studio, which is not a design basis anywhere in this documentation.
-- Copilot and Cowork work from organizational data the signed-in user may access [S-022]. Copilot Chat (Basic) mainly uses web data [S-020].
+The program, not the tools alone, creates value.
+
+![Vision on a page: the vision, five objectives with realizing products, six principles, the scope band, and five maturity stages with gates.](./diagrams/vision-on-a-page.drawio.svg)
+
+*Legend and steps: D-01-02 under Diagrams; architecture: [D-02-17](../02-target-architecture/index.md).*
+
+### Strategic objectives
+
+Each [strategic objective](../12-appendix/glossary.md) names its outcome, realizing products, [KPI dimensions](../09-measurement-kpis/kpi-catalog.md), delivering sections, and one owner (contributors in parentheses).
+
+| Objective | Desired outcome | Realized by | Evidence (section 09) | Delivered by | Owner |
+|---|---|---|---|---|---|
+| 1 Better everyday work for every employee | People use Copilot daily for higher-value work | Microsoft 365 Copilot, Copilot Chat | Adoption, Business value | [07](../07-adoption-change/index.md), [08](../08-integration-workflows/index.md), [09](../09-measurement-kpis/index.md) | program lead (adoption champion, business owner) |
+| 2 More work delegated safely to Cowork and agents | Multi-step work delegated within approval and autonomy limits | Copilot Cowork, agents, Microsoft Agent 365 | Quality, Reliability | [06](../06-extensibility/index.md), [08](../08-integration-workflows/index.md), [10](../10-roadmap-maturity/index.md) | platform owner (maker/developer, security and compliance reviewer) |
+| 3 Trusted and compliant AI on the organization's data | AI uses only what people may access, under audited controls | Microsoft Entra, Microsoft Purview | Security and compliance, Governance | [04](../04-governance-operating-model/index.md), [05](../05-security-compliance-responsible-ai/index.md) | security and compliance reviewer (platform owner, AI council) |
+| 4 Value proven and cost controlled | Each scenario proves value against cost, within budget | spending policies, Copilot Dashboard | Business value, Cost | [03](../03-licensing-and-cost/index.md), [09](../09-measurement-kpis/index.md) | business owner (cost owner, program lead) |
+| 5 Capabilities built once, reused, and kept current | Extensions reused across teams; new capabilities adopted deliberately | Microsoft Agent 365 registry, release preferences | Reuse, Quality | [02](../02-target-architecture/index.md), [06](../06-extensibility/index.md), [11](../11-continuous-evaluation/index.md) | platform owner (enterprise architect, program lead) |
+
+Relate each organizational objective, and the digital transformation strategy, to strategic objectives so every [wave outcome](../07-adoption-change/adoption-strategy.md) serves one:
+
+| Organizational objective | Strategic objective | KPI dimension | Wave outcome |
+|---|---|---|---|
+| `<organizational objective>` | 1 Better everyday work | Adoption, Business value | `<wave outcome with baseline>` |
 
 ### Guiding principles
 
-The repository constitution sets five principles that every section follows:
+These [guiding principles](../12-appendix/glossary.md) steer program decisions; the section 02 [platform principles](../02-target-architecture/context-and-capabilities.md) apply them; the [constitution](../../.specify/memory/constitution.md) governs this documentation.
 
-1. **Enterprise architecture first**: each concept names the Microsoft capability that realizes it.
-2. **Visual first**: each topic has a generic and a product-specific diagram.
-3. **Layered, consistent views**: component names stay identical (see [Target architecture](../02-target-architecture/index.md)).
-4. **Secure, governed, and compliant by design**: Zero Trust, least privilege, recorded exceptions.
-5. **Scalable, phased, measurable adoption**: entry and exit criteria, owners, and metrics per stage.
+| Principle | Meaning | Applied by ([decision log](../12-appendix/decision-log.md)) |
+|---|---|---|
+| Outcomes before licenses | Every rollout serves a business outcome | Observable by default |
+| Trust first | Zero Trust and least privilege by default; permissions are the boundary | Permissions are the boundary; A Control plane from the first pilot |
+| People, not deployment | Adoption is a change program for every role | DR-076, DR-077 |
+| Build once, reuse everywhere | One platform for both experiences; reuse before build | One platform, two experiences; Reuse before build |
+| Evidence before scale | Stages advance on measured evidence | Off until evaluated; Observable by default |
+| Current by design | New capabilities stay off until evaluated | Off until evaluated; DR-118 |
 
-### Audiences and roles
+### Who benefits and where to start
 
-Roles use the canonical names in the [glossary](../12-appendix/glossary.md).
+![Five groups of people benefiting at work: leadership, business and finance, program and adoption, architecture and makers, and security and operations.](./images/outcomes-for-people.svg)
 
-| Role | Starts with |
+*Illustrative; the diagrams on this page are authoritative.*
+
+| Group | Roles | Desired outcome | Start here |
+|---|---|---|---|
+| Leadership and sponsors | executive sponsor, AI council | Proven value within the risk appetite (3, 4) | [02](../02-target-architecture/index.md): how it fits; [04](../04-governance-operating-model/operating-model.md): who decides; [10](../10-roadmap-maturity/index.md): when to advance |
+| Business and finance | business owner, cost owner, finance partner | Proven value, controlled spending (4) | [09](../09-measurement-kpis/value-measurement.md): proving value; [03](../03-licensing-and-cost/index.md): cost; [07](../07-adoption-change/adoption-strategy.md): wave outcomes |
+| Program and adoption | program lead, adoption champion, business-unit governance lead | Every employee uses Copilot and Cowork well (1) | [07](../07-adoption-change/index.md): driving adoption; [10](../10-roadmap-maturity/roadmap-planning.md): timing; [10](../10-roadmap-maturity/federation.md): business units |
+| Architecture, platform, and makers | enterprise architect, platform owner, maker/developer | Built once, reused, delegated safely (2, 5) | [02](../02-target-architecture/index.md): architecture; [06](../06-extensibility/index.md): building extensions; [08](../08-integration-workflows/index.md): integration |
+| Security, compliance, and operations | security and compliance reviewer, operations and support | A trusted, compliant, reliable service (2, 3) | [05](../05-security-compliance-responsible-ai/control-baseline.md): pilot controls; [05](../05-security-compliance-responsible-ai/incident-response.md): incidents; [11](../11-continuous-evaluation/index.md): evaluating changes |
+
+Topic routing: [section 02 overview](../02-target-architecture/index.md), [documentation home](../README.md).
+
+### Scope and boundaries
+
+| Boundary | What it covers |
 |---|---|
-| enterprise architect | This page and [Target architecture](../02-target-architecture/index.md) |
-| platform owner | [Governance](../04-governance-operating-model/index.md), [Extensibility](../06-extensibility/index.md) |
-| security and compliance reviewer | [Security and compliance](../05-security-compliance-responsible-ai/index.md) |
-| business owner | [Licensing and cost](../03-licensing-and-cost/index.md), [Measurement](../09-measurement-kpis/index.md) |
-| maker/developer | [Extensibility](../06-extensibility/index.md), [Integration](../08-integration-workflows/index.md) |
-| operations and support | [Measurement](../09-measurement-kpis/index.md), [Adoption](../07-adoption-change/index.md) |
-| adoption champion | [Adoption](../07-adoption-change/index.md) |
-| AI council | [Governance](../04-governance-operating-model/index.md), [Roadmap](../10-roadmap-maturity/index.md) |
-| program lead | [Roadmap](../10-roadmap-maturity/index.md), [Continuous evaluation and improvement](../11-continuous-evaluation/index.md) |
+| In scope | Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork for work or school accounts on any supported client, and the products that extend, ground, control, and observe them ([catalog](../02-target-architecture/logical-architecture.md)) [S-020], [S-021] |
+| Out of scope | Copilot Studio as a design basis ([DR-003](../12-appendix/decision-log.md)); personal Microsoft accounts, including Cowork and the consumer Copilot app [S-021], and other Copilot-branded products: GitHub Copilot [S-556], Microsoft Security Copilot [S-555], and Copilot in Dynamics 365 and Power Platform [S-557] ([DR-139](../12-appendix/decision-log.md)); other AI platforms, except as [AI outside the platform](../02-target-architecture/data-identity-security-flows.md); organization-specific decisions and data |
+| Assumptions | The commercial cloud; one production tenant ([tenant and environments](../08-integration-workflows/tenant-and-environments.md)); Microsoft 365 E5 plus Microsoft 365 Copilot, with Microsoft Agent 365 [S-024] or Microsoft 365 E7 [S-069] for the Agentic enterprise stage ([license baseline](../02-target-architecture/solution-architecture.md)) |
+| Caveats | Government clouds: features and availability differ for Copilot and Cowork; see Known limitations [S-023], [S-553], [S-549], [S-224]. Without the assumed licenses: [E3 fallbacks](../05-security-compliance-responsible-ai/control-baseline.md), [plans](../03-licensing-and-cost/purchasing-and-bundles.md) |
+| Status of facts | Product facts are verified on Microsoft Learn on the dates in the [source register](../12-appendix/source-register.md); preview and limited items are labeled |
 
-### Cloud assumption
+**How to use this North Star**: the boundaries above are fixed; defaults labeled adjustable in sections 03 to 11 may change. Record each deviation as a decision in the organization-specific annex or, where a control is involved, as an exception with owner, rationale, and expiry ([exception template](../12-appendix/exception-template.md), [approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md)). Requests outside the scope take the same path.
 
-The documentation assumes the Microsoft commercial cloud. Copilot is available in the U.S. government clouds (GCC, GCC High, and DoD), but features can differ and release timing typically lags commercial [S-023]. Cowork availability in those and other sovereign clouds is not verified here; check the Microsoft service descriptions before planning.
+### Journey and steering
 
-### Map of requested topics
+![A ship passes four lighthouses toward a star: the five maturity stages from Foundation to Agentic enterprise.](./images/journey-to-the-north-star.svg)
 
-| Topic | Home section |
-|---|---|
-| Extensibility (agents, skills, plugins) | [06 Extensibility](../06-extensibility/index.md) |
-| Adoption across teams | [07 Adoption and change](../07-adoption-change/index.md) |
-| Security and governance | [04 Governance](../04-governance-operating-model/index.md) and [05 Security and compliance](../05-security-compliance-responsible-ai/index.md) |
-| Measurement and KPIs | [09 Measurement](../09-measurement-kpis/index.md) |
-| Roadmap | [10 Roadmap and maturity](../10-roadmap-maturity/index.md) |
-| Continuous evaluation of new features | [11 Continuous evaluation and improvement](../11-continuous-evaluation/index.md) |
+*Illustrative; the diagrams on this page are authoritative.*
+
+- **Foundation**: taxonomy, risk tiers, architecture, operating model, and data ready
+- **Controlled pilot**: scenarios validated with named pilot groups
+- **Production**: repeatable scenarios run as a supported service
+- **Scale**: business units deliver with reusable components
+- **Agentic enterprise**: bounded multi-step work delegated across systems within autonomy limits
+
+The AI council advances each stage at its stage gate on evidence ([section 10](../10-roadmap-maturity/index.md)). The executive sponsor sponsors the program, the AI council steers it, and the Copilot center of excellence runs the platform, with six program functions: the cost management cycle, operating model and forums, adoption program, measurement program, roadmap and maturity, and continuous evaluation ([section 04](../04-governance-operating-model/index.md); [program functions](../02-target-architecture/operations-governance-adoption.md)).
 
 ## Recommendations
 
-1. Adopt this scope statement and the five pillars as the shared frame for every Copilot and Cowork decision.
-2. Plan Copilot and Cowork as one platform with shared extensibility, data, control, and observability foundations. Cowork is billed and enabled differently from Microsoft 365 Copilot; see [Licensing and cost](../03-licensing-and-cost/index.md).
-3. Keep Copilot Studio out of the design basis, and route any request that depends on it to the AI council as an exception.
-4. Give each topic exactly one home section and link to it.
-5. Advance only on evidence: let [Roadmap](../10-roadmap-maturity/index.md) gate progression on measured security, value, reliability, cost, and ownership criteria.
+1. Name the executive sponsor and the AI council ([operating model](../04-governance-operating-model/operating-model.md)).
+2. Map the organizational objectives to the five strategic objectives (this page and [adoption strategy](../07-adoption-change/adoption-strategy.md)).
+3. Set the Foundation stage scope and its stage gate ([stage criteria](../10-roadmap-maturity/stage-criteria.md)).
+4. Fix oversharing before the first wave ([oversharing remediation](../05-security-compliance-responsible-ai/oversharing-remediation.md)).
+5. Turn on measurement from day one ([KPI catalog](../09-measurement-kpis/kpi-catalog.md)).
 
 ## Diagrams
 
-### D-01-01 – North Star pillars and scope boundary
+### D-01-01 – From vision to outcomes
 
 **Tier**: generic
 
 ```mermaid
 flowchart TB
-  subgraph IN["In scope: Microsoft 365 Copilot and Copilot Cowork"]
+  V["Vision: from assisted work to delegated work"]
+  subgraph OBJ["Strategic objectives"]
     direction LR
-    P1["Everyday and agentic AI experiences"]
-    P2["Reusable extensibility"]
-    P3["Secure and governed by design"]
-    P4["Measured adoption and value"]
-    P5["Evidence-gated evolution"]
+    O1["1 Better everyday work"]
+    O2["2 Work delegated safely"]
+    O3["3 Trusted and compliant AI"]
+    O4["4 Value proven, cost controlled"]
+    O5["5 Built once, reused, kept current"]
   end
-  F["Shared foundations: identity, data protection, cost, lifecycle, observability"]
-  OUT["Out of scope: separate low-code agent platform"]
-  IN --> F
-  IN -.- OUT
+  S["Sections 02 to 11 deliver"]
+  G["Stakeholder outcomes: five groups"]
+  V --> O1 & O2 & O3 & O4 & O5
+  O1 & O2 & O3 & O4 & O5 --> S
+  S --> G
+  G -.->|"stage gates measure outcomes and steer the next stage"| OBJ
 ```
 
-**Legend**: Boxes inside the "In scope" group are the five pillars. The bottom box is the shared foundation beneath all pillars. The dashed link to the out-of-scope box marks the scope boundary.
+**Legend**: Boxes are the vision, the five strategic objectives, the sections that deliver them, and the stakeholder outcomes. Solid arrows show how the vision becomes outcomes; the dashed arrow is the evidence loop back to the objectives.
 
-**Caption**: Supports the decision on what the North Star covers and what it deliberately excludes.
+**Caption**: Supports the decision on how the strategic objectives connect the vision to stakeholder outcomes, and how evidence from stage gates steers what comes next.
 
-**Description**: Five pillars sit inside the in-scope group: everyday and agentic AI experiences, reusable extensibility, secure and governed by design, measured adoption and value, and evidence-gated evolution. All rest on shared foundations: identity, data protection, cost, lifecycle, and observability. A separate low-code agent platform (Copilot Studio) is outside the boundary and is connected only by a dashed line.
+**Description**: The vision leads to five strategic objectives: better everyday work, work delegated safely, trusted and compliant AI, value proven with cost controlled, and capabilities built once, reused, and kept current. Sections 02 to 11 deliver the objectives, and their delivery produces outcomes for the five stakeholder groups. At each stage gate, evidence measures those outcomes and steers the next stage, so the loop returns to the objectives while the vision stays fixed.
 
-**Sources**: [S-020], [S-021], [S-025]
+**Sources**: North Star design ([decision log](../12-appendix/decision-log.md), DR-138)
 
-### D-01-02 – North Star scope: in scope and out of scope
+### D-01-02 – Vision on a page
 
 **Tier**: product-specific
 
-![Scope diagram: users and personas use the Microsoft 365 Copilot experience and the Copilot Cowork experience, which rely on the Extensibility plane, Data and action plane, and Observability, governed by a Control plane realized by Microsoft Agent 365, Microsoft Entra, and Microsoft Purview; Copilot Studio is marked out of scope](./diagrams/north-star-scope.drawio.svg)
+![Vision on a page: the vision band; five strategic objective cards with desired outcomes and realizing products; six guiding principle chips with realizing products; the scope band with in scope, out of scope citing DR-003 and DR-139, and assumptions; and five maturity stage chevrons with the capability each unlocks and stage gates.](./diagrams/vision-on-a-page.drawio.svg)
 
-**Legend**: Rows group components: experiences, shared planes, the Control plane products, and the out-of-scope item. Arrows show the main relationships (labels name them). Entra uses its official icon; generic Microsoft 365 glyphs are used where no official product icon exists, and the label names the product. The dashed shape without an icon marks the out-of-scope item.
+**Steps**:
 
-**Caption**: Supports the decision on which Microsoft products and components belong to the North Star and which do not.
+1. The vision states where the program is going.
+2. Five strategic objectives name their desired outcomes and the Microsoft products that realize them.
+3. Six guiding principles steer decisions; each chip names the products that realize it.
+4. The scope band shows what is in scope, out of scope (DR-003, DR-139), and assumed.
+5. Five maturity stages, each ending with a stage gate, name the capability each stage unlocks (section 10).
 
-**Description**: Users and personas use the Microsoft 365 Copilot experience and the Copilot Cowork experience. The Microsoft 365 Copilot experience uses agents from the Extensibility plane; Cowork acts on the Data and action plane. The Extensibility plane calls tools in the Data and action plane, which feeds Observability. The Control plane is realized by Microsoft Agent 365 (inventory of agents, feeding the Extensibility plane), Microsoft Entra (access to the Data and action plane), and Microsoft Purview (audit into Observability). Copilot Studio is shown separately as out of scope.
+**Legend**: Numbered markers match the steps. Colored cards are the five objectives, gray chips the principles, and chevrons the stages; lock badges mark the stage gates. Official icons: Microsoft Entra ID [S-003] and Microsoft Agent 365 from the Power Platform set [S-073]. Generic Microsoft 365 glyphs [S-002]: People, Bot, Lock Shield, Data Trending, and Arrow Sync for the objectives, Cloud and Building for the assumptions, and Lock Shield for the gates. Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork have no official icon and are labeled neutral shapes; products and capabilities named on the principle chips and stage chevrons without an official icon in these sets are text labels; out-of-scope items carry no icon.
 
-**Sources**: [S-003], [S-002], [S-020], [S-021], [S-024]
+**Caption**: Supports the decision on what the program aims for and where its boundaries are; for how the platform is built, see [D-02-17 North Star enterprise architecture](../02-target-architecture/index.md).
+
+**Description**: Along the top, the vision states the destination. Five colored cards give each strategic objective with its desired outcome and the products that realize it, from Microsoft 365 Copilot and Copilot Chat for better everyday work to the Microsoft Agent 365 registry and release preferences for capabilities kept current. Six gray chips give the guiding principles and their realizing products, with the Microsoft Entra ID and Microsoft Agent 365 icons on Trust first and the Microsoft Agent 365 icon on Build once, reuse everywhere. The scope band shows Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork in scope for work or school accounts; Copilot Studio (DR-003), other Copilot-branded products, and personal accounts (DR-139) out of scope; and the commercial cloud, one production tenant, and the license baseline as assumptions. Along the bottom, the five maturity stages each name the capability they unlock, from Copilot Chat for all employees to unattended agent work with Microsoft Agent 365, and each ends with a stage gate.
+
+**Sources**: North Star design ([decision log](../12-appendix/decision-log.md), DR-138, DR-139); [S-002], [S-003], [S-073]
 
 ## Security, governance, and measurement implications
 
-- Security: Copilot honors existing permissions and Microsoft 365 protections [S-022]; see [Security and compliance](../05-security-compliance-responsible-ai/index.md).
-- Governance: operating model, risk tiers, and the Microsoft Agent 365 control plane are in [Governance](../04-governance-operating-model/index.md).
-- Measurement: KPIs and review cadence are in [Measurement](../09-measurement-kpis/index.md).
+- Security: objective 3 and "Trust first" rest on [Microsoft Entra identity and access](../05-security-compliance-responsible-ai/identity-and-access.md), [Microsoft Purview data protection](../05-security-compliance-responsible-ai/data-protection.md), [oversharing remediation](../05-security-compliance-responsible-ai/oversharing-remediation.md), [responsible AI](../05-security-compliance-responsible-ai/responsible-ai.md), and audit and residency in [compliance and privacy](../05-security-compliance-responsible-ai/compliance-and-privacy.md).
+- Governance: the AI council owns the guiding principles; deviations follow "How to use this North Star" ([section 04](../04-governance-operating-model/index.md)).
+- Measurement: each objective names its KPI dimensions ([section 09](../09-measurement-kpis/index.md)).
 
 ## Known limitations and status
 
-- Cowork for work or school accounts is generally available; Cowork for personal accounts is in preview, and the Cowork App skill is a Frontier preview feature (verified 2026-11-13) [S-021]. This North Star addresses work or school accounts.
-- Microsoft Agent 365 is generally available for the Commercial segment, per user; Microsoft recommends Microsoft E5 (verified 2026-11-13) [S-024].
-- Microsoft Learn now names the app "Microsoft Copilot" and the chat "Microsoft Copilot Chat" [S-020]; this documentation keeps the glossary names.
-- Government and other sovereign clouds: Cowork availability is not verified (2026-11-13) [S-023].
+- Cowork for personal accounts is in preview (verified 2026-11-26) [S-021].
+- Government clouds (verified 2026-11-26): Copilot runs in GCC, GCC High, and DoD with differing features and later releases [S-023]. Cowork in GCC is labeled Frontier [S-553], although Frontier isn't available in government clouds [S-224]; Cowork isn't documented for GCC High or DoD. OpenAI-operated models and Deferred release aren't available [S-549], [S-224].
+- Microsoft Agent 365 is generally available for the Commercial segment (verified 2026-11-26) [S-024].
+- Learn names the app "Microsoft Copilot" and the chat "Microsoft Copilot Chat"; glossary names are kept (verified 2026-11-26) [S-020].
+
+- The case for change figures are Microsoft-reported survey results (May 2026), not targets [S-554].
 
 ## Deferred detail
 
 - Scope decision rules and risk appetite: [Policy framework](../04-governance-operating-model/policy-framework.md)
-- Deferred: non-commercial cloud guidance (deepen in 12-appendix)
+- Deferred: Non-commercial cloud guidance (deepen in 12-appendix)
+- Deferred: Organization-specific objectives, goal mapping, and deviations (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections
 
 - [Target architecture](../02-target-architecture/index.md)
-- [Licensing and cost](../03-licensing-and-cost/index.md)
-- [Governance](../04-governance-operating-model/index.md)
-- [Security and compliance](../05-security-compliance-responsible-ai/index.md)
-- [Extensibility](../06-extensibility/index.md)
-- [Adoption and change](../07-adoption-change/index.md)
-- [Roadmap and maturity](../10-roadmap-maturity/index.md)
+- [Governance and operating model](../04-governance-operating-model/index.md)
 - [Glossary](../12-appendix/glossary.md)
+- [Decision log](../12-appendix/decision-log.md)
 
 ## References
 
-- [S-020] What is Microsoft Copilot?: https://learn.microsoft.com/en-us/copilot/plan/copilot-overview
 - [S-021] Copilot Cowork overview: https://learn.microsoft.com/en-us/copilot/cowork/
-- [S-022] Data, Privacy, and Security for Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy
-- [S-023] Understand Microsoft U.S. government cloud environments for Microsoft 365 and Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/plan/gov-overview
+- [S-497] What's new in Message center: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center-updates
+- [S-554] 2026 Work Trend Index Annual Report: Agents, human agency, and the opportunity for every organization: https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization
+- [S-020] What is Microsoft Copilot?: https://learn.microsoft.com/en-us/copilot/plan/copilot-overview
+- [S-556] About GitHub Copilot: https://docs.github.com/en/copilot/get-started/about-github-copilot
+- [S-555] What is Microsoft Security Copilot?: https://learn.microsoft.com/en-us/copilot/security/microsoft-security-copilot
+- [S-557] FAQs about AI capabilities in Dynamics 365: https://learn.microsoft.com/en-us/dynamics365/copilot/faqs-about-ai-dynamics365
 - [S-024] Microsoft Agent 365 overview: https://learn.microsoft.com/en-us/microsoft-agent-365/overview
-- [S-025] Compare declarative and custom engine agents: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview
-- [S-006] Manage Copilot Cowork for your organization: https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance
-- [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
+- [S-069] Compare Copilot in E3, E5, and E7: https://learn.microsoft.com/en-us/copilot/plan/compare-copilot-e3-e5-e7
+- [S-023] Understand Microsoft U.S. government cloud environments for Microsoft 365 and Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/plan/gov-overview
+- [S-553] Copilot Cowork (Frontier) in GCC: https://learn.microsoft.com/en-us/copilot/cowork/cowork-government
+- [S-549] OpenAI as a subprocessor in Microsoft Online Services: https://learn.microsoft.com/en-us/copilot/implement/openai-subprocessor
+- [S-224] Configure new Standard and Deferred release options for Microsoft 365: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/configure-release-options
 - [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
+- [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
+- [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates

@@ -156,7 +156,6 @@ flowchart LR
 ## Known limitations and status
 
 - Learn now names the product "Microsoft Copilot" and "Microsoft Copilot Chat"; this North Star keeps the glossary names (DR-025, DR-028; verified 2026-11-26) [S-020].
-- Section 01 will be rewritten after sections 02 to 12; its guiding principles are linked here, not restated, so this page doesn't depend on their current wording.
 
 ## Deferred detail
 
