@@ -39,6 +39,10 @@ The repository is licensed under the MIT License, and `docs/contributing.md` is 
 - Q: How short is "very short"? → A: At most 200 visible words; the seven components are named without products, which are shown in the embedded diagram and one click away in section 02.
 - Q: What text should the banner carry? → A: The title "Microsoft 365 Copilot and Cowork North Star" and the tagline "From assisted work to delegated work", placed on top as text; the Markdown title stays below the banner.
 - Q: Which architecture visual should the README show? → A: The existing D-02-17 "North Star enterprise architecture", embedded unchanged.
+- Q: Should image alt text count toward the README's 200-word limit? → A: No; only rendered text counts (headings, prose, lists, and captions), and each alt text is capped at 30 words.
+- Q: How should the root README's links and images be checked, now and whenever the README changes? → A: Extend the documentation validator to also check the root README's relative links and images.
+- Q: What should the banner show, given that no official Microsoft 365 Copilot icon is published in Microsoft's architecture icon sets? → A: An abstract, minimal banner (a smooth blue gradient with a single star and fine geometric lines, no scene) with the Copilot logo from Microsoft's brand resources placed prominently, recorded as an exception to constitution Principle II with owner, rationale, and expiry.
+- Q: Should the new trademark and non-endorsement line count toward the README's 200-word limit? → A: No; it's a legal notice, excluded from the count like alt text, and keeps its full wording.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -54,7 +58,7 @@ A first-time visitor, such as an executive sponsor, an enterprise architect, a p
 
 1. **Given** the repository page, **When** it loads, **Then** a banner appears first, followed by the title and a short overview of the project's purpose and vision.
 2. **Given** the overview, **When** the visitor reads it, **Then** it states the purpose, the vision sentence, the five strategic objectives by name, and the scope boundary, each matching section 01.
-3. **Given** the banner, **When** it's viewed in a light theme, a dark theme, or grayscale, **Then** its text stays legible, it shows no product icons or logos, and it makes no claim beyond the README text.
+3. **Given** the banner, **When** it's viewed in a light theme, a dark theme, or grayscale, **Then** its text and the Copilot logo stay legible, it shows no other product icons or logos, and it makes no claim beyond the README text.
 4. **Given** a viewer that doesn't display the banner, **When** the visitor reads the README, **Then** the banner's alt text conveys its title and tagline, and the README still reads completely.
 
 ---
@@ -103,7 +107,7 @@ A maintainer or enterprise architect checks that the README agrees with sections
 **Acceptance Scenarios**:
 
 1. **Given** the README's vision and scope sentences, **When** they're compared with section 01 and the documentation home, **Then** they're identical.
-2. **Given** every link and image in the README, **When** each is followed on GitHub and in a local clone, **Then** each resolves.
+2. **Given** every link and image in the README, **When** each is followed on GitHub and in a local clone, or the documentation validator runs, **Then** each resolves.
 3. **Given** a change to section 01's vision, scope, or objectives, or to a section 02 component name, **When** a contributor makes it, **Then** the contributing guide and the revalidation checklist name the root README as a page to update.
 
 ---
@@ -116,6 +120,8 @@ A maintainer or enterprise architect checks that the README agrees with sections
 - A visitor wants depth: every block links its home in section 01, section 02, or the documentation home; the README restates no detail.
 - A visitor asks whether Copilot Studio is covered: the scope sentence says it's out, and links section 01.
 - Microsoft renames a product: README names follow the glossary, and the revalidation checklist lists the README.
+- Microsoft publishes an official Copilot icon in one of its architecture icon sets, or changes the Copilot logo: the banner switches to the official icon or the current logo, and the exception is closed or renewed.
+- The logo exception reaches its expiry without an official icon: the repository maintainer renews it with a new date or replaces the logo with the title text alone.
 - Section 01's vision or scope sentence changes: the README and the documentation home change in the same pull request.
 - The repository is cloned and previewed locally: relative links and images work outside GitHub.
 
@@ -126,13 +132,13 @@ A maintainer or enterprise architect checks that the README agrees with sections
 **Scope and structure**
 
 - **FR-001**: The feature MUST rewrite the repository's root `README.md`, the landing page shown on the repository home. `docs/README.md` stays the entry point of the documentation and is not restructured; changes outside the root README are limited to FR-017.
-- **FR-002**: The README MUST follow this order: the banner; the title `Microsoft 365 Copilot and Cowork North Star`, matching the documentation home; the overview (purpose and vision); the link to the documentation entry point; the strategic objectives; the scope; the target architecture (a summary that names the seven components, and the visual); and a closing block (where to start, the documentation entry point again, contributing, and license). Headings and wording MAY be refined.
-- **FR-003**: The README MUST be very short: at most 200 visible words (decided 2026-11-28), counting every visible word (headings, prose, lists, alt text, and captions) but not link targets, image paths, or separators. It uses plain language, short sentences, and a visual in place of long prose; terms link to the glossary instead of being explained.
+- **FR-002**: The README MUST follow this order: the banner; the title `Microsoft 365 Copilot and Cowork North Star`, matching the documentation home; the overview (purpose and vision); the link to the documentation entry point; the strategic objectives; the scope; the target architecture (a summary that names the seven components, and the visual); and a closing block (where to start, the documentation entry point again, contributing, license, and the trademark line of FR-018). Headings and wording MAY be refined.
+- **FR-003**: The README MUST be very short: at most 200 visible words (decided 2026-11-28), counting the rendered text (headings, prose, lists, and captions) but not image alt text, the trademark line of FR-018, link targets, image paths, or separators (decided 2026-11-28); each alt text is capped separately at 30 words. It uses plain language, short sentences, and a visual in place of long prose; terms link to the glossary instead of being explained.
 
 **Banner**
 
-- **FR-004**: The README MUST open with a banner made with the section 02 method (DR-136): an AI-generated, icon-free, text-free background from the image tool, embedded as a compressed image in an editable SVG composition of at most about 400 KB, in a wide format of about four times as wide as tall. Its motif is the North Star: a bright guiding star above a wide horizon and a connected organization, distinct in composition from the section 01 hero. The project title "Microsoft 365 Copilot and Cowork North Star" and the tagline "From assisted work to delegated work" are placed on top as text (decided 2026-11-28); the Markdown title stays below the banner. It carries no product icons, logos, or brand marks, and no text or icons drawn by the image model. Its alt text, of 30 words or fewer, gives the title and tagline. The raw generated image MUST NOT be committed.
-- **FR-005**: The banner's text MUST stay legible in GitHub's light and dark themes and in grayscale, at the README's full width and on a narrow screen. The banner conveys no architecture content, so it needs no "Illustrative" label or caption.
+- **FR-004**: The README MUST open with a banner made with the section 02 method (DR-136): an AI-generated, icon-free, text-free background from the image tool, embedded as a compressed image in an editable SVG composition of at most about 400 KB, in a wide format of about four times as wide as tall. Its motif is abstract and minimal (decided 2026-11-28): a smooth blue gradient with a single North Star and fine geometric lines, no scene, distinct from the section 01 hero. On top are the Copilot logo, placed prominently (decided 2026-11-28; FR-018), the project title "Microsoft 365 Copilot and Cowork North Star", and the tagline "From assisted work to delegated work" as text (decided 2026-11-28); the Markdown title stays below the banner. It carries no other product icons, logos, or brand marks, and no text or icons drawn by the image model. Its alt text, of 30 words or fewer, gives the title and tagline and names the logo. The raw generated image MUST NOT be committed.
+- **FR-005**: The banner's text and logo MUST stay legible in GitHub's light and dark themes and in grayscale, at the README's full width and on a narrow screen. The banner conveys no architecture content, so it needs no "Illustrative" label or caption.
 
 **Overview, objectives, and scope**
 
@@ -154,18 +160,29 @@ A maintainer or enterprise architect checks that the README agrees with sections
 
 **Accuracy, consistency, and single homes**
 
-- **FR-015**: The README MUST NOT restate content beyond FR-006 to FR-010. Every statement traces to section 01, section 02, or the documentation home; it adds no product, availability, licensing, or naming claim of its own, no preview or Frontier status, and no prices, customer data, tenant identifiers, personal data, or secrets. Product and component names match the glossary. A short phrase, for example in the diagram caption, states that product facts are verified and cited in the linked sections, and links the source register.
-- **FR-016**: Every relative link and image in the README MUST resolve on GitHub and in a local clone, and this MUST be checked when the README changes, because the documentation validator checks only `docs/`.
+- **FR-015**: The README MUST NOT restate content beyond FR-006 to FR-010 and the trademark line of FR-018. Every statement traces to section 01, section 02, or the documentation home; it adds no product, availability, licensing, or naming claim of its own, no preview or Frontier status, and no prices, customer data, tenant identifiers, personal data, or secrets. Product and component names match the glossary. A short phrase, for example in the diagram caption, states that product facts are verified and cited in the linked sections, and links the source register.
+- **FR-016**: Every relative link and image in the README MUST resolve on GitHub and in a local clone. The documentation validator (`tools/validate-docs.ps1`) MUST be extended to check the root README's relative links and images on every run, failing on any that don't resolve (decided 2026-11-28); today it checks only `docs/`.
 - **FR-017**: Changes outside the root README MUST be limited to:
   - the banner file;
+  - the documentation validator: the root README link and image check of FR-016;
+  - the decision log: one record for the logo exception (FR-018); the source register: one entry for the logo's source;
   - the contributing guide: one rule that the root README and the documentation home repeat section 01's vision and scope sentences word for word and section 02's component names, so a change to them updates both;
-  - the revalidation checklist: the root README added to the pages to update for the vision and scope items and for section 02 component and product names.
+  - the revalidation checklist: the root README added to the pages to update for the vision and scope items and for section 02 component and product names, and one item for the logo exception (FR-018).
 
   `docs/README.md`, sections 01 to 11, and the diagrams stay unchanged.
 
+**Logo exception**
+
+- **FR-018**: Because no Microsoft architecture icon set (Azure, Microsoft 365, Microsoft Entra, Power Platform, Dynamics 365; checked 2026-11-28) contains a Microsoft 365 Copilot icon, the banner MUST use the Copilot logo from an official Microsoft brand or product page, unmodified (not redrawn, recolored, cropped, or distorted), as a recorded exception to constitution Principle II (decided 2026-11-28). The exception MUST be recorded as a decision record in the decision log with:
+  - **Owner**: the repository maintainer;
+  - **Rationale**: Copilot is the product the North Star is about, and the user wants it recognizable at first sight; no official icon exists for documentation use;
+  - **Expiry**: 2027-05-28, or earlier when Microsoft publishes an official Copilot icon in one of its architecture icon sets; renewal is decided at the quarterly compliance review;
+  - **Mitigations**: the logo identifies the product the documentation covers and appears once, only in the banner; the logo's source is registered in the source register; the README states in one short line that Microsoft, Microsoft 365, and Copilot are trademarks of Microsoft and that the project isn't affiliated with or endorsed by Microsoft; the pull request description justifies the deviation; and the revalidation checklist has an item to replace the logo with the official icon once published.
+
 ### Key Entities *(include if feature involves data)*
 
-- **Banner**: a wide decorative title image with a generated background, title and tagline text, and alt text; no product icons.
+- **Banner**: a wide decorative title image with an abstract generated background, the Copilot logo (recorded exception), title and tagline text, and alt text; no other product icons.
+- **Logo exception**: a decision record with owner, rationale, expiry, and mitigations for the Copilot logo, plus its source register entry and revalidation item.
 - **Overview teaser**: the purpose sentence, the vision sentence, the five strategic objective names, and the scope sentence, each traced to section 01 or the documentation home.
 - **Component names**: the seven components' glossary names in the architecture summary; their realizing products are in the embedded D-02-17 and the section 02 component table.
 - **Architecture visual**: a reference to an existing section 02 diagram, with its own alt text and a caption linking the full diagram block.
@@ -179,17 +196,17 @@ A maintainer or enterprise architect checks that the README agrees with sections
 - **SC-002**: A visitor reaches the documentation entry point in one click, from a link that appears before the first second-level heading of the README.
 - **SC-003**: The README has at most 200 visible words, counted as in FR-003, and reads in about one minute.
 - **SC-004**: 7 of 7 components appear with glossary names, and the embedded diagram shows their realizing products; 5 of 5 objective names and the vision and scope sentences are identical to section 01; 0 names differ from the glossary.
-- **SC-005**: 0 broken links or images, on GitHub and in a local clone; every image has alt text of 30 words or fewer.
-- **SC-006**: The banner's text is legible in the light theme, the dark theme, and grayscale; it has 0 product icons or logos and 0 model-drawn text or icons, is at most about 400 KB, and its raw generated image is not committed.
-- **SC-007**: The README makes 0 claims that aren't in sections 01 or 02 or the documentation home, and contains 0 prices, tenant identifiers, or secrets.
+- **SC-005**: 0 broken links or images, on GitHub and in a local clone, and the documentation validator reports a failure when a root README link or image doesn't resolve; every image has alt text of 30 words or fewer.
+- **SC-006**: The banner's text and logo are legible in the light theme, the dark theme, and grayscale; it has exactly 1 product logo (the unmodified Copilot logo, covered by the recorded exception with owner, rationale, and expiry) and 0 other product icons or logos, 0 model-drawn text or icons, is at most about 400 KB, and its raw generated image is not committed.
+- **SC-007**: The README makes 0 claims that aren't in sections 01 or 02 or the documentation home, apart from the trademark line of FR-018, and contains 0 prices, tenant identifiers, or secrets.
 - **SC-008**: After the changes outside the README, the documentation validator still reports 0 failures and 0 warnings.
 
 ## Assumptions
 
 - "The main README" is the repository's root `README.md`; "the entry point of the documentation" is `docs/README.md`, which keeps that role and stays unchanged.
 - The readers are all stakeholders, including non-technical ones; GitHub is the main place the README is read, and a local Markdown preview is the second.
-- The banner follows the section 02 illustration method (DR-136), and the image tool used for earlier illustrations is available; icon sets are never committed. Following the 2026-11-27 decision for the section 01 illustrations, the banner carries no product icons.
-- The README reuses existing diagrams, so the diagram index, the source register, and the decision log don't change; the README's facts come from pages that already cite their sources.
+- The banner follows the section 02 illustration method (DR-136), and the image tool used for earlier illustrations is available; icon sets are never committed. Unlike the section 01 hero and journey (2026-11-27), the banner carries the Copilot logo, under the exception of FR-018.
+- The README reuses existing diagrams, so the diagram index doesn't change; the README's facts come from pages that already cite their sources. The decision log and the source register change only for the logo exception (FR-018).
 - The README is a landing page, not a section page, so the section page structure (front matter, ten headings, references) doesn't apply.
 - Badges, the GitHub repository description, topics, and social preview image are out of scope.
 - The items listed as next steps in the user's notes (an inventory of what must be tested live, replacing placeholder shapes with icons across all sections, and engineering projects that use Copilot or Cowork) are later specifications, not part of this one.
