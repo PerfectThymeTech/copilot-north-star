@@ -6,14 +6,14 @@
 
 ## Summary
 
-Rewrite the repository's root `README.md` as a short, engaging landing page of about 180 counted words (at most 200). Its order:
+Rewrite the repository's root `README.md` as a short, engaging landing page of about 190 counted words (at most 200). Its order:
 - a banner;
 - the title;
 - the purpose and vision;
 - the link to the documentation entry point;
 - the five strategic objectives as short labels;
 - the scope;
-- a two-sentence architecture summary with the North Star enterprise architecture diagram D-02-17;
+- a two-sentence architecture summary with the North Star enterprise architecture diagram D-02-17, whose caption links the generic D-02-01;
 - the links to get started, ending with a trademark line.
 
 `docs/README.md` stays the entry point and is unchanged; the README links it right after the overview and again at the end.
@@ -24,10 +24,10 @@ Rewrite the repository's root `README.md` as a short, engaging landing page of a
   - an abstract generated blue gradient with a single star;
   - the Copilot logo on a white tile;
   - the title in two lines and the tagline "From assisted work to delegated work" (research R3, R4).
-- **Logo**: Microsoft publishes no Microsoft 365 Copilot icon in its architecture icon sets (checked 2026-11-28), so the banner uses the Copilot logo that Microsoft Learn serves (S-558), unmodified. This is a recorded exception to constitution Principle II, DR-140, with:
+- **Logo**: Microsoft publishes no Microsoft 365 Copilot icon in its architecture icon sets (checked 2026-11-28), so the banner uses the Copilot logo that Microsoft Learn serves (S-558), unmodified. This is a logo exception under constitution Principle II, which this feature amends to version 1.3.0 to allow it, recorded in DR-140 with:
   - owner: the repository maintainer;
   - expiry: 2027-11-28, re-checked each quarter;
-  - mitigations: a trademark and non-endorsement line in the README, a justification in the PR, and a revalidation item (research R5, R6, R8).
+  - mitigations: a trademark and non-endorsement line in the README, the amendment and exception documented in the PR, and a revalidation item (research R5, R6, R8, R11).
 
 ### Validator
 
@@ -44,7 +44,7 @@ Clarification decisions (spec, 2026-11-28; ten answers):
 - D-02-17 is the architecture visual;
 - alt text isn't counted;
 - the validator checks the README's links and images;
-- an abstract banner with the Copilot logo as a recorded exception;
+- an abstract banner with the Copilot logo as a recorded logo exception (allowed by constitution version 1.3.0 after the analysis);
 - the trademark line isn't counted;
 - the validator also checks the sync with section 01 and the word cap;
 - the exception expires 2027-11-28 with quarterly re-checks;
@@ -56,9 +56,19 @@ Plan-phase choices without a new decision (research):
 - the objective labels reuse section 01's D-01-01 short forms (R1);
 - DR-140 complements DR-136 instead of amending it (R8).
 
+Analysis decisions (asked one per finding in `/speckit-analyze` on 2026-11-28; recorded in the spec as "analysis decision 2026-11-28" where they change the spec):
+- the constitution is amended to version 1.3.0: Principle II allows a product's official logo, unmodified, as a logo exception when no official icon set has an icon for it, recorded with source, owner, and expiry (K1; research R11);
+- the D-02-17 caption links the generic D-02-01, so the README offers both diagram tiers (K2);
+- banner text must be legible at the README's full width; on narrow screens the Markdown title and the vision sentence repeat it (U1);
+- each phase is committed, so the negative tests restore the README with `git checkout` (I1);
+- the validator collapses whitespace on both sides before the sentence checks (U2);
+- the caption says "product facts are cited in the linked sections, with verification dates in the source register" (I2);
+- T017 adds a claims review for SC-007 (E1).
+
 ### Edits outside the README (FR-017)
 
 - `docs/images/north-star-banner.svg` (new).
+- `.specify/memory/constitution.md`: the logo exception in Principle II, version 1.3.0, with a Sync Impact Report.
 - `tools/validate-docs.ps1`: the "Root README" block and a header line.
 - `docs/contributing.md`: one "Landing page" bullet under Conventions.
 - `docs/12-appendix/decision-log.md`: DR-140.
@@ -110,20 +120,20 @@ No change to `docs/README.md`, sections 01 to 11, diagrams, the diagram index, t
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-Evaluated against `.specify/memory/constitution.md` v1.2.0.
+Evaluated against `.specify/memory/constitution.md` v1.3.0, as amended by this feature (v1.2.0 had no logo exception; analysis K1).
 
 | Principle / rule | Plan response | Status |
 |---|---|---|
 | I. Architecture first, implementation-grounded | The README names the seven components; D-02-17 shows the Microsoft products and official icons that realize each, and the caption links section 02, where the component table lists them. | Pass |
-| II. Visual-first, two tiers, official icons, editable sources | The README shows D-02-17 (product-specific; generic view in the Design Views below) and an editable SVG banner. The Copilot logo isn't from an official icon set: a recorded exception, DR-140, with owner, rationale, and expiry (Complexity Tracking). This plan carries the design views the workflow gate requires. | Pass with recorded exception |
+| II. Visual-first, two tiers, official icons, editable sources | The README embeds D-02-17 (product-specific) and links D-02-01 (generic) in its caption, so both tiers are one click away; the banner is an editable SVG. The Copilot logo is a logo exception under the amended Principle II, recorded in DR-140 with source, owner, and expiry. This plan carries the design views the workflow gate requires. | Pass |
 | III. Layered, consistent views and traceability | The README is the context layer's front door; component, stage, and objective names come from the glossary, section 01, and section 02 unchanged; the traceability view below maps requirements to blocks. | Pass |
 | IV. Secure, governed, compliant by design | The README is a landing page, not a design; it names the Control plane and the trusted-AI objective and links section 01, whose starting pages route security reviewers to section 05. No secrets or identifiers. The exception has owner, rationale, and expiry. | Pass |
 | V. Scalable, phased, measurable | The architecture summary names the five evidence-gated maturity stages; the objectives link to their KPI dimensions in section 01. | Pass |
 | Source accuracy, naming, decision records | No new product claims; the logo source is registered (S-558) and the exception recorded (DR-140); names follow the glossary. | Pass |
 | Accessibility and confidentiality | Alt text of 30 words or fewer for both images; banner legible in grayscale and both themes; full objective names on hover and one click away. | Pass |
-| Conventional Commits and PR compliance check | Applied; the PR justifies the Principle II deviation. | Pass |
+| Conventional Commits, PR compliance check, and amendments | Applied; the PR carries the compliance check, the amendment's rationale, migration impact, and Sync Impact Report, and needs a maintainer's approval before merge. | Pass |
 
-**Post-design re-check (after Phase 1)**: Pass with the recorded exception.
+**Post-design re-check (after Phase 1 and the analysis)**: Pass.
 - The contracts limit the logo to the banner and require the trademark line, the S-558 entry, DR-140, and the revalidation item.
 - The validator checks keep the README in sync with section 01, so it can't drift from the single home of the vision.
 - No NEEDS CLARIFICATION remains.
@@ -171,7 +181,7 @@ flowchart TB
 
 **Tier**: product-specific
 
-The product-specific view is the existing D-02-17 "North Star enterprise architecture" ([enterprise-architecture.drawio.svg](../../docs/02-target-architecture/diagrams/enterprise-architecture.drawio.svg)). The README embeds it unchanged. It shows:
+The product-specific view is the existing D-02-17 "North Star enterprise architecture" ([enterprise-architecture.drawio.svg](../../docs/02-target-architecture/diagrams/enterprise-architecture.drawio.svg)). The README embeds it unchanged and links the generic tier, D-02-01 "Platform at a glance", in its caption. D-02-17 shows:
 - the seven components with their main building blocks and the official icons of Microsoft Entra ID, Microsoft Intune, Microsoft Agent 365, and the other products that have one;
 - the eleven sections around them;
 - the five maturity stages with gates.
@@ -187,11 +197,11 @@ The banner ([readme-artifacts.md](./contracts/readme-artifacts.md#banner-docsima
 | FR-006, FR-012 | Title, overview, entry link | – | Documentation home; section 01 Summary |
 | FR-007 | Strategic objectives | – | Section 01 Summary and D-01-01 |
 | FR-008 | Scope | – | Section 01 Summary |
-| FR-009, FR-010, FR-011 | Target architecture | D-02-17 | Section 02 Summary and component table; source register |
+| FR-009, FR-010, FR-011 | Target architecture | D-02-17 embedded; D-02-01 linked | Section 02 Summary and component table; source register |
 | FR-013, FR-014 | Get started | – | Section 01 starting pages; documentation home; contributing guide; LICENSE |
 | FR-015, FR-018 | Trademark line | – | DR-140 |
 | FR-016 | Validator "Root README" block | – | Section 01 Summary |
-| FR-017 | Contributing guide, decision log, source register, revalidation checklist | – | DR-140, S-558 |
+| FR-017 | Constitution, contributing guide, decision log, source register, revalidation checklist | – | DR-140, S-558; constitution v1.3.0 |
 
 ## Project Structure
 
@@ -216,6 +226,7 @@ specs/013-main-readme/
 
 ```text
 README.md                              # Rewritten landing page
+.specify/memory/constitution.md        # Principle II logo exception (v1.3.0)
 LICENSE                                # Linked, unchanged
 tools/
 └── validate-docs.ps1                  # "Root README" block (six checks)
@@ -234,6 +245,4 @@ docs/
 
 ## Complexity Tracking
 
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|---|---|---|
-| Constitution Principle II: the Copilot logo isn't from an official Microsoft icon set (DR-140) | The user wants Copilot recognizable at first sight, and Microsoft publishes no Microsoft 365 Copilot icon in its architecture icon sets (checked 2026-11-28) | No icon with a large product name, and the labeled Microsoft 365 "Bot" glyph, were offered in clarification and declined; the exception is bounded: owner, expiry 2027-11-28, quarterly re-check, trademark line, and use only in the banner |
+No violations after the version 1.3.0 amendment. Before it, the Copilot logo conflicted with Principle II (analysis K1). The amendment adds a bounded logo exception instead of waiving the rule: it applies only where no official icon set has the product's icon, and needs a decision record with source, owner, and expiry, a quarterly re-check, and replacement once an official icon exists. DR-140 is the first such record. The alternatives, no icon with a large product name and the labeled Microsoft 365 "Bot" glyph, were offered and declined.

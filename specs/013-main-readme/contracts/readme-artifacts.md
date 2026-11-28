@@ -27,12 +27,12 @@ The README alt text (30 words or fewer): "Banner: the Copilot logo with the titl
 
 - **Status**: accepted
 - **Date**: 2026-11-28
-- **Context**: The repository's landing page should make Copilot recognizable at first sight. Constitution Principle II requires icons from official Microsoft icon sets, unmodified. On 2026-11-28 none of the sets has a Microsoft 365 Copilot icon: Azure Public Service Icons V25, the Microsoft 365 architecture icons, Microsoft Entra architecture icons, Power Platform icons (whose only Copilot icon is Copilot Studio's, out of scope), and Dynamics 365 icons.
-- **Options considered**: No icon, with "Microsoft 365 Copilot" set large in the banner; the Microsoft 365 "Bot" glyph, labeled; the Copilot logo that Microsoft Learn serves, as a recorded exception.
-- **Decision**: The README banner shows the Copilot logo from Microsoft Learn [S-558], unmodified and scaled uniformly, once and only in the banner, as an exception to constitution Principle II. The banner otherwise follows the DR-136 method (an icon-free, text-free generated background in an editable SVG), without the "Illustrative" label, because it conveys no architecture content.
+- **Context**: The repository's landing page should make Copilot recognizable at first sight. Constitution Principle II requires icons from official Microsoft icon sets, unmodified, and since version 1.3.0 allows a product's official logo as a recorded logo exception when no set has its icon. On 2026-11-28 none of the sets has a Microsoft 365 Copilot icon: Azure Public Service Icons V25, the Microsoft 365 architecture icons, Microsoft Entra architecture icons, Power Platform icons (whose only Copilot icon is Copilot Studio's, out of scope), and Dynamics 365 icons.
+- **Options considered**: No icon, with "Microsoft 365 Copilot" set large in the banner; the Microsoft 365 "Bot" glyph, labeled; the Copilot logo that Microsoft Learn serves, as a recorded logo exception.
+- **Decision**: The README banner shows the Copilot logo from Microsoft Learn [S-558], unmodified and scaled uniformly, once and only in the banner, as a logo exception under constitution Principle II (version 1.3.0). The banner otherwise follows the DR-136 method (an icon-free, text-free generated background in an editable SVG), without the "Illustrative" label, because it conveys no architecture content.
 - **Owner**: repository maintainer
 - **Expires**: 2027-11-28, or earlier when Microsoft publishes an official Copilot icon in one of its architecture icon sets; each quarterly compliance review re-checks the icon sets, and the owner renews or closes the exception at expiry.
-- **Consequences**: The README ends with a trademark and non-endorsement line; the pull request description justifies the deviation; the revalidation checklist carries the quarterly re-check. No other page uses the logo.
+- **Consequences**: The README ends with a trademark and non-endorsement line; the pull request description documents the logo exception and the constitution amendment; the revalidation checklist carries the quarterly re-check. No other page uses the logo.
 - **Affects**: README (repository root), 12-appendix
 - **Sources**: [S-558], [S-002], [S-003], [S-005], [S-073]
 ```
@@ -46,7 +46,7 @@ The README alt text (30 words or fewer): "Banner: the Copilot logo with the titl
 ## Contributing guide: one bullet in `docs/contributing.md` "Conventions"
 
 ```markdown
-- **Landing page**: the root [README](../README.md) repeats section 01's vision and scope sentences word for word, the five objective names (as link titles) with their D-01-01 short forms, and section 02's component names. A change to any of them updates the README in the same pull request; the validator fails when the README's links or images break, its sentences or objective names drift from section 01, or it exceeds 200 words.
+- **Landing page**: the root [README](../README.md) repeats section 01's vision and scope sentences word for word, the five objective names (as link titles) with their D-01-01 short forms, and section 02's component names; its banner carries the Copilot logo as a logo exception (DR-140). A change to any of them updates the README in the same pull request; the validator fails when the README's links or images break, its sentences or objective names drift from section 01, or it exceeds 200 words.
 ```
 
 ## Revalidation checklist: `docs/12-appendix/revalidation-checklist.md`
@@ -58,6 +58,13 @@ The README alt text (30 words or fewer): "Banner: the Copilot logo with the titl
   ```markdown
   - [ ] Copilot logo exception (DR-140, expires 2027-11-28): check Microsoft's architecture icon sets for an official Copilot icon; replace the README banner logo when one exists; renew or close the exception [S-558], [S-005], [S-073].
   ```
+
+## Constitution amendment: `.specify/memory/constitution.md`
+
+Version 1.2.0 → 1.3.0, as in [research R11](../research.md#r11-constitution-amendment-for-the-logo-analysis-k1):
+- Principle II: one added passage, "**Logo exception**: where no official Microsoft icon set contains an icon for a named Microsoft product, that product's official logo, as served by Microsoft on a Microsoft website, MAY be used unmodified as a logo exception. Each logo exception MUST be recorded in a decision record with its source, owner, and expiry, MUST be re-checked at each quarterly compliance review, and MUST be replaced once an official icon is published."
+- Workflow & Quality Gates: "icons official" becomes "icons official or recorded as logo exceptions".
+- The version line reads `1.3.0`, last amended 2026-11-28, and a Sync Impact Report heads the file.
 
 ## Unchanged
 

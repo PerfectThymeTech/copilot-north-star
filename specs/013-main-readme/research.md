@@ -14,13 +14,13 @@ Phase 0 of [plan.md](./plan.md). Each item resolves an open point of the spec or
   | Entry link | **Start reading the documentation →** | 4 |
   | Strategic objectives | Heading, five short labels with full names as link titles | 21 |
   | Scope | Heading, scope sentence, link "Boundaries and caveats" | 28 |
-  | Target architecture | Heading, two-sentence summary naming the seven components, D-02-17, one caption | 64 |
+  | Target architecture | Heading, two-sentence summary naming the seven components, D-02-17, one caption linking D-02-17's block, D-02-01, and the source register | 74 |
   | Get started | Heading, five links; trademark line excluded | 13 |
-  | **Total** | | **180 (limit 200)** |
+  | **Total** | | **190 (limit 200)** |
 
   The full draft text is in [contracts/readme-page.md](./contracts/readme-page.md); its wording MAY be refined within the budget.
 - **Rationale**:
-  - The draft keeps every required block and leaves 20 words of headroom; the count was computed with the word count algorithm of the validator contract.
+  - The draft keeps every required block and leaves 10 words of headroom; the count was computed with the word count algorithm of the validator contract.
   - The architecture summary reads: "Users and personas reach two experiences, the Microsoft 365 Copilot experience and the Copilot Cowork experience, which run on a shared Extensibility plane and Data and action plane under one Control plane and one Observability component. The platform grows through five evidence-gated maturity stages." It names all seven glossary components and is consistent with the section 02 Summary.
   - The purpose sentence is the documentation home's opening sentence, word for word.
 - **Alternatives considered**:
@@ -34,9 +34,10 @@ Phase 0 of [plan.md](./plan.md). Each item resolves an open point of the spec or
   - scope: `docs/01-vision-and-scope/index.md#scope-and-boundaries`;
   - where each role starts: `docs/01-vision-and-scope/index.md#who-benefits-and-where-to-start`;
   - D-02-17: `docs/02-target-architecture/index.md#d-02-17--north-star-enterprise-architecture` (the en dash is dropped, leaving two hyphens);
+  - D-02-01, the generic tier (analysis K2): `docs/02-target-architecture/index.md#d-02-01--platform-at-a-glance`;
   - all sections: `docs/README.md#sections`;
   - entry point `docs/README.md`, contributing guide `docs/contributing.md`, license `LICENSE`, source register `docs/12-appendix/source-register.md`.
-- **Rationale**: GitHub builds anchors by lowercasing the heading, dropping punctuation other than hyphens and spaces, and turning spaces into hyphens. The validator checks paths but ignores anchors, so the quickstart adds a session check for the five anchors.
+- **Rationale**: GitHub builds anchors by lowercasing the heading, dropping punctuation other than hyphens and spaces, and turning spaces into hyphens. The validator checks paths but ignores anchors, so the quickstart adds a session check for the six anchors.
 - **Alternatives considered**: Absolute GitHub URLs (rejected: they break in a local clone and on forks).
 
 ## R3. Banner file, size, and format (FR-004, FR-005)
@@ -101,8 +102,8 @@ Phase 0 of [plan.md](./plan.md). Each item resolves an open point of the spec or
 - **Decision**: A new block "Root README" in `tools/validate-docs.ps1`, after the "Links, source ids, content safety (all pages)" block, which defines the `$guid` and `$secret` patterns the README reuses, and before "Git hygiene", with six checks; the details are in [contracts/validator-readme-checks.md](./contracts/validator-readme-checks.md):
   1. relative links and images resolve (the existing link regex; `http(s):`, `mailto:`, and `#` targets skipped; anchors after `#` ignored);
   2. no GUID-like identifiers or secret patterns (the existing patterns);
-  3. the vision sentence of the section 01 Summary appears in the README verbatim;
-  4. the scope sentence of the section 01 Summary appears verbatim;
+  3. the vision sentence of the section 01 Summary appears in the README verbatim, after runs of whitespace, including line breaks, are collapsed to one space on both sides (analysis U2);
+  4. the scope sentence of the section 01 Summary appears verbatim, compared the same way;
   5. exactly five link titles, and each, with its first letter lowercased, appears in the section 01 Summary's objectives sentence, in order;
   6. at most 200 counted words.
 
@@ -124,11 +125,11 @@ Phase 0 of [plan.md](./plan.md). Each item resolves an open point of the spec or
   - **DR-140 "Copilot logo in the README banner"**, with the eight required fields plus Owner and Expires:
     - Status: accepted; Date: 2026-11-28;
     - Context: no official Copilot icon in the icon sets of R5; the landing page should make Copilot recognizable at first sight;
-    - Options considered: no icon with a large product name; the Microsoft 365 "Bot" glyph; the Copilot logo as a recorded exception;
-    - Decision: the Copilot logo from S-558, unmodified, once, only in the banner, as an exception to constitution Principle II; the banner otherwise follows the DR-136 method without the "Illustrative" label, because it conveys no architecture content;
+    - Options considered: no icon with a large product name; the Microsoft 365 "Bot" glyph; the Copilot logo as a recorded logo exception;
+    - Decision: the Copilot logo from S-558, unmodified, once, only in the banner, as a logo exception under constitution Principle II (version 1.3.0, R11); the banner otherwise follows the DR-136 method without the "Illustrative" label, because it conveys no architecture content;
     - Owner: repository maintainer;
     - Expires: 2027-11-28, or when Microsoft publishes an official Copilot icon; re-checked at each quarterly compliance review;
-    - Consequences: the README carries the trademark line; the pull request justifies the deviation; the revalidation checklist carries the re-check;
+    - Consequences: the README carries the trademark line; the pull request documents the logo exception and the amendment; the revalidation checklist carries the re-check;
     - Affects: 12-appendix and the root README;
     - Sources: [S-558], [S-002], [S-003], [S-005], [S-073].
   - **S-558** "Copilot logo (Microsoft Learn)":
@@ -164,6 +165,15 @@ Phase 0 of [plan.md](./plan.md). Each item resolves an open point of the spec or
   - a session check `check_013.py` verifies the anchors, the word count, the alt text lengths, the banner size, and that no raw image or icon set is tracked.
 - **Rationale**: `compose_011.py` always adds an "Illustrative" pill and draws text as small pills, which doesn't fit a banner.
 - **Alternatives considered**: Extending `compose_011.py` (rejected: risks changing the existing illustrations).
+
+## R11. Constitution amendment for the logo (analysis K1)
+
+- **Decision**: Amend `.specify/memory/constitution.md` from version 1.2.0 to 1.3.0 (MINOR, materially expanded guidance) in this feature:
+  - Principle II adds a **logo exception**: where no official Microsoft icon set contains an icon for a named Microsoft product, that product's official logo, as served by Microsoft on a Microsoft website, MAY be used unmodified. Each logo exception MUST be recorded in a decision record with its source, owner, and expiry, re-checked at each quarterly compliance review, and replaced once an official icon is published.
+  - Workflow & Quality Gates: reviews confirm icons are "official or recorded as logo exceptions".
+  - A Sync Impact Report heads the file: version change, modified principle and section, no template changes, no migration impact on existing documents, and DR-140 as the first logo exception.
+- **Rationale**: Principle II is non-negotiable, so a decision record alone can't override it; the governance section requires an explicit amendment by pull request with a Sync Impact Report, rationale, migration impact, and a maintainer's approval. The amendment is bounded, so it doesn't weaken the rule for products that have official icons.
+- **Alternatives considered**: Dropping the logo; the Microsoft 365 "Bot" glyph; a deviation justified only in the pull request (rejected: it would leave a non-negotiable principle broken).
 
 ## Gaps and inconsistencies
 

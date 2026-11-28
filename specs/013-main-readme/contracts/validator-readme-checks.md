@@ -18,8 +18,8 @@ A new block, "Root README", in `tools/validate-docs.ps1`, placed after the "Link
 |---|---|---|
 | R-LINK | Every Markdown link or image target in the README, matched by `\]\(([^)\s]+)(?:\s+"[^"]*")?\)` outside code fences, resolves to an existing file relative to the repository root; targets starting with `http:`, `https:`, `mailto:`, or `#` are skipped, and anything after `#` is ignored | `README.md:<line> broken link '<target>'` |
 | R-SAFE | No GUID-like identifier and no secret pattern (the existing `$guid` and `$secret` patterns) | `README.md contains a GUID-like identifier (possible tenant or object id)` / `README.md contains a possible secret` |
-| R-VISION | The README contains the vision sentence verbatim | `README.md vision sentence differs from the section 01 Summary` |
-| R-SCOPE | The README contains the scope sentence verbatim | `README.md scope sentence differs from the section 01 Summary` |
+| R-VISION | The README text, with runs of whitespace (including line breaks) collapsed to one space, contains the vision sentence verbatim | `README.md vision sentence differs from the section 01 Summary` |
+| R-SCOPE | The README text, collapsed the same way, contains the scope sentence verbatim | `README.md scope sentence differs from the section 01 Summary` |
 | R-OBJ | The README has exactly five link titles, matched by `\]\([^)\s]+\s+"([^"]+)"\)`; each title, with its first letter lowercased, occurs in the objectives sentence, and the five occur in the sentence's order | `README.md has <n> objective link titles; expected 5` / `README.md objective '<title>' doesn't match the section 01 Summary` / `README.md objectives are out of order` |
 | R-WORDS | At most 200 counted words (see Word count) | `README.md has <n> words (limit 200)` |
 

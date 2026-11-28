@@ -41,7 +41,7 @@ Phase 1 of [plan.md](./plan.md). The "data" is documentation content: blocks of 
 |---|---|
 | Sentences | Two |
 | Components | All seven glossary names: Users and personas, Microsoft 365 Copilot experience, Copilot Cowork experience, Extensibility plane, Data and action plane, Control plane, Observability |
-| Visual | D-02-17, unchanged, with alt text (30 words or fewer) and a caption linking its block in section 02 and the source register |
+| Visual | D-02-17, unchanged, with alt text (30 words or fewer) and a caption linking its block in section 02, the generic D-02-01, and the source register |
 
 **Validation**: all seven names present (session check); no product names other than those in the component names; no status, prices, or numbers other than "five" stages.
 
@@ -62,12 +62,12 @@ Phase 1 of [plan.md](./plan.md). The "data" is documentation content: blocks of 
 
 | Field | Value |
 |---|---|
-| Principle | Constitution Principle II (official icon sets only) |
+| Principle | Constitution Principle II, logo exception (version 1.3.0) |
 | Owner | Repository maintainer |
 | Rationale | No official Microsoft 365 Copilot icon exists; Copilot should be recognizable at first sight |
 | Expiry | 2027-11-28, or earlier when an official icon is published |
 | Review | Each quarterly compliance review re-checks Microsoft's architecture icon sets |
-| Mitigations | Logo once, only in the banner; source registered (S-558); trademark line; PR justification; revalidation item |
+| Mitigations | Logo once, only in the banner; source registered (S-558); trademark line; exception and amendment documented in the PR; revalidation item |
 
 **State transitions**: active → closed (official icon published; the banner switches to it) or active → renewed (owner sets a new expiry at review) or active → removed (expiry reached without renewal; the banner keeps only the title text).
 

@@ -10,7 +10,7 @@ Applies to the repository's root `README.md`, the landing page on the repository
 4. Entry link to `docs/README.md`, bold, before the first `##` heading (FR-012, SC-002).
 5. `## Strategic objectives`: one line of five short labels (FR-007).
 6. `## Scope`: the scope sentence and one link (FR-008).
-7. `## Target architecture`: two sentences naming the seven components (FR-009, FR-010), D-02-17 (FR-011), one caption line.
+7. `## Target architecture`: two sentences naming the seven components (FR-009, FR-010), D-02-17 (FR-011), one caption line linking D-02-17's block, the generic D-02-01, and the source register.
 8. `## Get started`: links to where each role starts, all sections, the documentation home, contributing, and the license (FR-012 to FR-014), then the trademark line (FR-018).
 
 ## Draft text
@@ -40,7 +40,7 @@ Users and personas reach two experiences, the Microsoft 365 Copilot experience a
 
 ![North Star enterprise architecture: the seven components with their Microsoft products and official icons, the eleven sections around them, and the five maturity stages.](docs/02-target-architecture/diagrams/enterprise-architecture.drawio.svg)
 
-*D-02-17 North Star enterprise architecture: [full diagram, legend, and steps](docs/02-target-architecture/index.md#d-02-17--north-star-enterprise-architecture); product facts are cited in the [source register](docs/12-appendix/source-register.md).*
+*D-02-17 North Star enterprise architecture: [full diagram, legend, and steps](docs/02-target-architecture/index.md#d-02-17--north-star-enterprise-architecture); generic view: [D-02-01](docs/02-target-architecture/index.md#d-02-01--platform-at-a-glance); product facts are cited in the linked sections, with verification dates in the [source register](docs/12-appendix/source-register.md).*
 
 ## Get started
 
@@ -60,6 +60,9 @@ Users and personas reach two experiences, the Microsoft 365 Copilot experience a
 | Scope sentence | Last sentence of the section 01 Summary | *Exact*; checked by the validator (FR-008, FR-016) |
 | Component names | Glossary "Architecture components" | Word for word (FR-010) |
 | Architecture summary | Section 02 Summary | Consistent in meaning (FR-009) |
+| Caption | Section 02 diagram blocks D-02-17 and D-02-01; source register | Names the diagrams as in the diagram index; states only where facts are cited and verified (FR-011, FR-015) |
+| Entry and closing link texts | Target pages' titles and headings | Describe the target; no claims (FR-012 to FR-014) |
+| Trademark line | Research R6 | Word for word (FR-018) |
 
 ## Rules
 
