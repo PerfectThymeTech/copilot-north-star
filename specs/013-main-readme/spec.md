@@ -43,6 +43,8 @@ The repository is licensed under the MIT License, and `docs/contributing.md` is 
 - Q: How should the root README's links and images be checked, now and whenever the README changes? → A: Extend the documentation validator to also check the root README's relative links and images.
 - Q: What should the banner show, given that no official Microsoft 365 Copilot icon is published in Microsoft's architecture icon sets? → A: An abstract, minimal banner (a smooth blue gradient with a single star and fine geometric lines, no scene) with the Copilot logo from Microsoft's brand resources placed prominently, recorded as an exception to constitution Principle II with owner, rationale, and expiry.
 - Q: Should the new trademark and non-endorsement line count toward the README's 200-word limit? → A: No; it's a legal notice, excluded from the count like alt text, and keeps its full wording.
+- Q: Besides broken links, should the extended docs validator also flag when the root README drifts from section 01 or grows past 200 words? → A: Yes; it also checks that the vision sentence, the scope sentence, and the five objective names match section 01 exactly, and that the README stays at or under 200 words as counted in FR-003.
+- Q: When should the Copilot logo exception expire if Microsoft hasn't published an official Copilot icon by then? → A: 2027-11-28 (twelve months), with a re-check of Microsoft's architecture icon sets at each quarterly compliance review.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -108,7 +110,8 @@ A maintainer or enterprise architect checks that the README agrees with sections
 
 1. **Given** the README's vision and scope sentences, **When** they're compared with section 01 and the documentation home, **Then** they're identical.
 2. **Given** every link and image in the README, **When** each is followed on GitHub and in a local clone, or the documentation validator runs, **Then** each resolves.
-3. **Given** a change to section 01's vision, scope, or objectives, or to a section 02 component name, **When** a contributor makes it, **Then** the contributing guide and the revalidation checklist name the root README as a page to update.
+3. **Given** a change to section 01's vision, scope, or objectives, or to a section 02 component name, **When** a contributor makes it, **Then** the documentation validator fails until the root README's vision sentence, scope sentence, and objective names match section 01 again, and the contributing guide and the revalidation checklist name the root README as a page to update.
+4. **Given** an edit that grows the README, **When** the documentation validator runs, **Then** it fails if the README exceeds 200 words as counted in FR-003.
 
 ---
 
@@ -122,7 +125,7 @@ A maintainer or enterprise architect checks that the README agrees with sections
 - Microsoft renames a product: README names follow the glossary, and the revalidation checklist lists the README.
 - Microsoft publishes an official Copilot icon in one of its architecture icon sets, or changes the Copilot logo: the banner switches to the official icon or the current logo, and the exception is closed or renewed.
 - The logo exception reaches its expiry without an official icon: the repository maintainer renews it with a new date or replaces the logo with the title text alone.
-- Section 01's vision or scope sentence changes: the README and the documentation home change in the same pull request.
+- Section 01's vision or scope sentence, or an objective name, changes: the README and the documentation home change in the same pull request, and the documentation validator fails until the README matches.
 - The repository is cloned and previewed locally: relative links and images work outside GitHub.
 
 ## Requirements *(mandatory)*
@@ -161,10 +164,13 @@ A maintainer or enterprise architect checks that the README agrees with sections
 **Accuracy, consistency, and single homes**
 
 - **FR-015**: The README MUST NOT restate content beyond FR-006 to FR-010 and the trademark line of FR-018. Every statement traces to section 01, section 02, or the documentation home; it adds no product, availability, licensing, or naming claim of its own, no preview or Frontier status, and no prices, customer data, tenant identifiers, personal data, or secrets. Product and component names match the glossary. A short phrase, for example in the diagram caption, states that product facts are verified and cited in the linked sections, and links the source register.
-- **FR-016**: Every relative link and image in the README MUST resolve on GitHub and in a local clone. The documentation validator (`tools/validate-docs.ps1`) MUST be extended to check the root README's relative links and images on every run, failing on any that don't resolve (decided 2026-11-28); today it checks only `docs/`.
+- **FR-016**: Every relative link and image in the README MUST resolve on GitHub and in a local clone. The documentation validator (`tools/validate-docs.ps1`) MUST be extended to check, on every run, failing on any mismatch (decided 2026-11-28); today it checks only `docs/`:
+  - that the root README's relative links and images resolve;
+  - that the README's vision sentence, scope sentence, and five objective names are identical to those in the section 01 Summary;
+  - that the README has at most 200 words, counted as in FR-003.
 - **FR-017**: Changes outside the root README MUST be limited to:
   - the banner file;
-  - the documentation validator: the root README link and image check of FR-016;
+  - the documentation validator: the root README checks of FR-016 (links and images, sync with section 01, and the word cap);
   - the decision log: one record for the logo exception (FR-018); the source register: one entry for the logo's source;
   - the contributing guide: one rule that the root README and the documentation home repeat section 01's vision and scope sentences word for word and section 02's component names, so a change to them updates both;
   - the revalidation checklist: the root README added to the pages to update for the vision and scope items and for section 02 component and product names, and one item for the logo exception (FR-018).
@@ -176,8 +182,8 @@ A maintainer or enterprise architect checks that the README agrees with sections
 - **FR-018**: Because no Microsoft architecture icon set (Azure, Microsoft 365, Microsoft Entra, Power Platform, Dynamics 365; checked 2026-11-28) contains a Microsoft 365 Copilot icon, the banner MUST use the Copilot logo from an official Microsoft brand or product page, unmodified (not redrawn, recolored, cropped, or distorted), as a recorded exception to constitution Principle II (decided 2026-11-28). The exception MUST be recorded as a decision record in the decision log with:
   - **Owner**: the repository maintainer;
   - **Rationale**: Copilot is the product the North Star is about, and the user wants it recognizable at first sight; no official icon exists for documentation use;
-  - **Expiry**: 2027-05-28, or earlier when Microsoft publishes an official Copilot icon in one of its architecture icon sets; renewal is decided at the quarterly compliance review;
-  - **Mitigations**: the logo identifies the product the documentation covers and appears once, only in the banner; the logo's source is registered in the source register; the README states in one short line that Microsoft, Microsoft 365, and Copilot are trademarks of Microsoft and that the project isn't affiliated with or endorsed by Microsoft; the pull request description justifies the deviation; and the revalidation checklist has an item to replace the logo with the official icon once published.
+  - **Expiry**: 2027-11-28 (twelve months, decided 2026-11-28), or earlier when Microsoft publishes an official Copilot icon in one of its architecture icon sets; each quarterly compliance review re-checks the icon sets, and renewal at expiry is decided by the repository maintainer;
+  - **Mitigations**: the logo identifies the product the documentation covers and appears once, only in the banner; the logo's source is registered in the source register; the README states in one short line that Microsoft, Microsoft 365, and Copilot are trademarks of Microsoft and that the project isn't affiliated with or endorsed by Microsoft; the pull request description justifies the deviation; and the revalidation checklist has an item, checked at each quarterly compliance review, to replace the logo with the official icon once published.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -200,6 +206,7 @@ A maintainer or enterprise architect checks that the README agrees with sections
 - **SC-006**: The banner's text and logo are legible in the light theme, the dark theme, and grayscale; it has exactly 1 product logo (the unmodified Copilot logo, covered by the recorded exception with owner, rationale, and expiry) and 0 other product icons or logos, 0 model-drawn text or icons, is at most about 400 KB, and its raw generated image is not committed.
 - **SC-007**: The README makes 0 claims that aren't in sections 01 or 02 or the documentation home, apart from the trademark line of FR-018, and contains 0 prices, tenant identifiers, or secrets.
 - **SC-008**: After the changes outside the README, the documentation validator still reports 0 failures and 0 warnings.
+- **SC-009**: The documentation validator reports a failure when a test edit changes one word of the README's vision sentence, scope sentence, or an objective name, or pushes the README past 200 words; it passes again once the edit is reverted.
 
 ## Assumptions
 
