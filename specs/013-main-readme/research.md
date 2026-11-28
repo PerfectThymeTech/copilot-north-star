@@ -98,7 +98,7 @@ Phase 0 of [plan.md](./plan.md). Each item resolves an open point of the spec or
 
 ## R7. Validator extension (FR-016, SC-005, SC-009)
 
-- **Decision**: A new block "Root README" in `tools/validate-docs.ps1`, after "Entry page", with six checks; the details are in [contracts/validator-readme-checks.md](./contracts/validator-readme-checks.md):
+- **Decision**: A new block "Root README" in `tools/validate-docs.ps1`, after the "Links, source ids, content safety (all pages)" block, which defines the `$guid` and `$secret` patterns the README reuses, and before "Git hygiene", with six checks; the details are in [contracts/validator-readme-checks.md](./contracts/validator-readme-checks.md):
   1. relative links and images resolve (the existing link regex; `http(s):`, `mailto:`, and `#` targets skipped; anchors after `#` ignored);
   2. no GUID-like identifiers or secret patterns (the existing patterns);
   3. the vision sentence of the section 01 Summary appears in the README verbatim;

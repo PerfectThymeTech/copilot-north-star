@@ -1,6 +1,6 @@
 # Contract: Validator README Checks
 
-A new block, "Root README", in `tools/validate-docs.ps1`, placed after "Entry page" (FR-016). Every check adds a failure through the existing `Fail` function; none adds a warning. The script header's synopsis adds one line: "and the repository's root README (links, images, sync with section 01, at most 200 words; specs/013-main-readme)".
+A new block, "Root README", in `tools/validate-docs.ps1`, placed after the "Links, source ids, content safety (all pages)" block, which defines the `$guid` and `$secret` patterns, and before "Git hygiene" (FR-016). Every check adds a failure through the existing `Fail` function; none adds a warning. The script header's synopsis adds one line: "and the repository's root README (links, images, sync with section 01, at most 200 words; specs/013-main-readme)".
 
 ## Inputs
 
