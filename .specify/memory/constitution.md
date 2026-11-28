@@ -1,3 +1,17 @@
+<!--
+Sync Impact Report
+- Version change: 1.2.0 → 1.3.0 (MINOR: materially expanded guidance in Principle II)
+- Modified principles: II. Visual-First Communication — adds a bounded logo exception for named
+  Microsoft products that have no icon in any official Microsoft icon set
+- Modified sections: Workflow & Quality Gates — reviews confirm icons are official or recorded as
+  logo exceptions
+- Added sections: none
+- Removed sections: none
+- Templates requiring updates: none (.specify/templates/* contain no icon rules) ✅
+- Migration impact: none on existing documents; existing diagrams keep official icons. The first
+  logo exception is DR-140 (Copilot logo in the README banner, specs/013-main-readme).
+- Follow-up TODOs: none
+-->
 # Copilot North Star Constitution
 
 This repository defines the North Star architecture and adoption plan for Microsoft 365 Copilot
@@ -27,8 +41,12 @@ diagram tiers are required:
 Diagrams MUST be stored as editable text-based sources (for example Mermaid or draw.io XML) next to
 any exported image, and MUST have a title, legend, and a caption stating what decision they
 support. Icons MUST come from official Microsoft icon sets and MUST NOT be redrawn, recolored, or
-distorted. Rationale: visuals align stakeholders quickly; two tiers serve both strategy and
-engineering audiences.
+distorted. **Logo exception**: where no official Microsoft icon set contains an icon for a named
+Microsoft product, that product's official logo, as served by Microsoft on a Microsoft website, MAY
+be used unmodified as a logo exception. Each logo exception MUST be recorded in a decision record
+with its source, owner, and expiry, MUST be re-checked at each quarterly compliance review, and
+MUST be replaced once an official icon is published. Rationale: visuals align stakeholders
+quickly; two tiers serve both strategy and engineering audiences.
 
 ### III. Layered and Consistent Architecture Views
 Designs MUST be presented in consistent layers so readers can traverse from context to detail:
@@ -86,8 +104,8 @@ Rationale: scale and measurability turn a North Star from aspiration into a mana
   commit message convention. This rule applies to every repository, not only this one.
 - Each pull request MUST include a compliance check against the five core principles; deviations
   MUST be justified in the pull request description.
-- Reviews MUST confirm: diagram sources present, icons official, claims cited, security and
-  governance sections complete, and adoption metrics defined.
+- Reviews MUST confirm: diagram sources present, icons official or recorded as logo exceptions,
+  claims cited, security and governance sections complete, and adoption metrics defined.
 - Stale content (older than the latest major Microsoft 365 Copilot or Cowork release it describes)
   MUST be flagged for revalidation.
 
@@ -106,4 +124,4 @@ set. Complexity and deviations MUST be justified in writing. Runtime guidance fo
 contributors lives in `.github/` and `.specify/`; where it conflicts with this constitution, the
 constitution wins.
 
-**Version**: 1.2.0 | **Ratified**: 2026-11-13 | **Last Amended**: 2026-11-13
+**Version**: 1.3.0 | **Ratified**: 2026-11-13 | **Last Amended**: 2026-11-28
