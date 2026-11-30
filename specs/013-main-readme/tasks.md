@@ -37,7 +37,7 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 Confirm the setup and create the session helpers in `C:\Users\mabuss\.copilot\session-state\9b36c187-7e54-41d1-ac03-8b19f3b824d5\files\tools\` (not committed):
+- [X] T001 Confirm the setup and create the session helpers in `C:\Users\mabuss\.copilot\session-state\9b36c187-7e54-41d1-ac03-8b19f3b824d5\files\tools\` (not committed):
   - the branch is `013-main-readme`; Pillow imports (if not, `python -m pip install --index-url https://packagefeedproxy.microsoft.io/pypi/simple pillow`);
   - download `https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg` to `C:\Users\mabuss\.copilot\session-state\9b36c187-7e54-41d1-ac03-8b19f3b824d5\files\logo-013\logo_copilot.svg` and confirm it is the 20 × 20 Copilot logo (2,958 bytes on 2026-11-28; if the size changed, re-render it and note the new size for S-558);
   - create `mark_013.py` from `mark_012.py`, with the path `specs\013-main-readme\tasks.md`;
@@ -51,13 +51,13 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T003 Amend the constitution, then record the logo exception and its source in one task, so the logo is allowed before it's used and the new source is never uncited (FR-017, FR-018):
+- [X] T003 Amend the constitution, then record the logo exception and its source in one task, so the logo is allowed before it's used and the new source is never uncited (FR-017, FR-018):
   - the constitution amendment of [research R11](./research.md#r11-constitution-amendment-for-the-logo-analysis-k1) is already applied and committed (`a816b7c`, Sync Impact Report updated during the second analysis pass): confirm `.specify/memory/constitution.md` reads version `1.3.0` with the **Logo exception** passage in Principle II;
   - append the S-558 row of [readme-artifacts.md](./contracts/readme-artifacts.md#source-register-s-558-in-docs12-appendixsource-registermd) to the table in `docs/12-appendix/source-register.md`, after S-557, with "Used in" `root README (banner)` and the byte size confirmed in T001;
   - append DR-140 "Copilot logo in the README banner" from the same contract to the end of `docs/12-appendix/decision-log.md`, with all eight required fields plus **Owner** ("repository maintainer") and **Expires** ("2027-11-28, or earlier when Microsoft publishes an official Copilot icon in one of its architecture icon sets; each quarterly compliance review re-checks the icon sets, and the owner renews or closes the exception at expiry");
   - DR-136 stays unchanged (research R8);
   - run `pwsh -File tools/validate-docs.ps1`: 0 failures, 0 warnings (DR ids sequential, S-558 cited).
-- [ ] T004 Replace the root `README.md` with the skeleton, in this order (FR-002):
+- [X] T004 Replace the root `README.md` with the skeleton, in this order (FR-002):
   - `# Microsoft 365 Copilot and Cowork North Star`;
   - the entry link `**[Start reading the documentation →](docs/README.md)**`, so the README never loses its link to the entry point (FR-012);
   - the headings `## Strategic objectives`, `## Scope`, `## Target architecture`, and `## Get started`, each empty;

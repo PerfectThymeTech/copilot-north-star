@@ -1,5 +1,13 @@
-# Microsoft Copilot + Cowork - North Star
+# Microsoft 365 Copilot and Cowork North Star
 
-A general North Star architecture and adoption plan for Microsoft 365 Copilot and Copilot Cowork (Copilot Studio is out of scope).
+**[Start reading the documentation →](docs/README.md)**
 
-Start with the [documentation entry point](./docs/README.md).
+## Strategic objectives
+
+## Scope
+
+## Target architecture
+
+## Get started
+
+*Microsoft, Microsoft 365, Copilot, and the Copilot logo are trademarks of the Microsoft group of companies. This project isn't affiliated with or endorsed by Microsoft.*
