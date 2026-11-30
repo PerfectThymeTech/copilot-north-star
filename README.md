@@ -18,4 +18,6 @@ Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork are in scope; Copilot St
 
 ## Get started
 
+[Where each role starts](docs/01-vision-and-scope/index.md#who-benefits-and-where-to-start) · [All sections](docs/README.md#sections) · [Documentation home](docs/README.md) · [Contributing](docs/contributing.md) · [MIT License](LICENSE)
+
 *Microsoft, Microsoft 365, Copilot, and the Copilot logo are trademarks of the Microsoft group of companies. This project isn't affiliated with or endorsed by Microsoft.*

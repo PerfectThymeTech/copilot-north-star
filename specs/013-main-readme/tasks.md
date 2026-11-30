@@ -96,8 +96,8 @@
 
 **Independent Test**: From the rendered README, reach `docs/README.md` in one click from a link before the first `##` heading, and section 01's starting pages by role in one click (SC-002).
 
-- [ ] T010 [US2] Under `## Get started` in `README.md`, before the trademark line, add one line of links separated by ` · `: `[Where each role starts](docs/01-vision-and-scope/index.md#who-benefits-and-where-to-start)` · `[All sections](docs/README.md#sections)` · `[Documentation home](docs/README.md)` · `[Contributing](docs/contributing.md)` · `[MIT License](LICENSE)` (FR-012 to FR-014).
-- [ ] T011 [US2] Confirm in `README.md` that the entry link from T004 sits directly after the overview paragraph and before the first `##` heading, and that every link target in the README exists (run `check_013.py` order and anchor checks) (FR-012, SC-002).
+- [X] T010 [US2] Under `## Get started` in `README.md`, before the trademark line, add one line of links separated by ` · `: `[Where each role starts](docs/01-vision-and-scope/index.md#who-benefits-and-where-to-start)` · `[All sections](docs/README.md#sections)` · `[Documentation home](docs/README.md)` · `[Contributing](docs/contributing.md)` · `[MIT License](LICENSE)` (FR-012 to FR-014).
+- [X] T011 [US2] Confirm in `README.md` that the entry link from T004 sits directly after the overview paragraph and before the first `##` heading, and that every link target in the README exists (run `check_013.py` order and anchor checks) (FR-012, SC-002).
 
 **Checkpoint**: The entry point is one click away at the top and at the end. Commit `docs(readme): add get started links`.
 
