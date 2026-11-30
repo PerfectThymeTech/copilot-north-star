@@ -31,6 +31,11 @@ Every product-specific diagram has a Legend that names its icon sets and its ico
 ### Session 2026-11-30
 
 - Q: Which icon sources may the relaxed rule use? → A: Official Microsoft icon sets first; then a Microsoft product's official logo from a Microsoft website (logo exception); for a product feature, its product's icon or a fitting glyph from Microsoft's own icon libraries; for a named third-party product or vendor, its official logo from the vendor's own brand or press resources, which needs a constitution amendment; and a fitting generic Microsoft glyph for unnamed, organization-chosen, or organization-built parts.
+- Q: Where should the icon register live, the single list that maps each product or feature to its one icon and source? → A: A new appendix page, `docs/12-appendix/icon-register.md`, with one table (product or feature, label variants, icon, source id, kind), linked from the documentation home's appendix list, the contributing guide, and each Legend.
+- Q: Which Microsoft icon library should supply the generic glyphs for features, concepts, and organization-built or unnamed parts? → A: The Microsoft 365 architecture glyphs already used (S-002) first; Fluent UI System Icons, Microsoft's maintained open-source icon library, for concepts that set lacks, recorded as a new icon source.
+- Q: Should each product logo get its own decision record, or should one record cover all new logos in a table? → A: One new decision record for all new logo exceptions, with a table (product or vendor, logo source id, owner) and a shared expiry of 2027-11-30; DR-140 stays the README banner's record.
+- Q: Should the documentation validator fail when a product-specific diagram still contains a placeholder that isn't on the icon register's exception list? → A: Yes; the validator finds labeled neutral shapes in every product-specific diagram and fails for any whose label isn't on the exception list.
+- Q: How should a placeholder that names several products show its icons? → A: One icon per distinct product or vendor named, side by side, up to three; features named in the label add no icons; with more than three, only the main (first-named) product's icon.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -98,7 +103,7 @@ A stakeholder sees the same icons in the illustrations as in the diagrams, where
 
 ### Edge Cases
 
-- One placeholder names several products ("Microsoft 365 Copilot and Copilot Cowork"): it shows the icons of the products named, or the main product's icon, and keeps its label.
+- One placeholder names several products ("Microsoft 365 Copilot and Copilot Cowork", "AI model providers: Anthropic, OpenAI; SpaceXAI"): it shows one icon per distinct product or vendor named, side by side, up to three, and keeps its label. Features named in the label (for example "Microsoft Purview (labels, DLP, audit)") add no icons; with more than three products, it shows only the main (first-named) product's icon.
 - One feature has several label variants ("Audit", "Microsoft Purview audit", "Audit (CopilotInteraction)"): all variants use the same register icon.
 - A feature of a product has no icon of its own (for example sensitivity labels or eDiscovery): it uses the icon the register assigns, under the relaxed rule.
 - A named third-party product or vendor (for example an AI model provider): it shows the vendor's official logo with an attribution; an unnamed, organization-chosen, or organization-built part ("the organization's ITSM tool", a remote MCP server in general): it uses a generic glyph that fits its role and keeps its label.
@@ -120,16 +125,18 @@ A stakeholder sees the same icons in the illustrations as in the diagrams, where
 - **FR-003**: Icons MUST be chosen with a relaxed rule (decided 2026-11-30), in this order of preference:
   1. a Microsoft product's or service's own icon from an official Microsoft icon set;
   2. a Microsoft product's official logo, as served by Microsoft on a Microsoft website, under the constitution's logo exception;
-  3. for a feature of a Microsoft product (for example sensitivity labels, DLP, audit, or eDiscovery in Microsoft Purview), the icon of that product, or a glyph that fits the feature from Microsoft's own icon libraries;
+  3. for a feature of a Microsoft product (for example sensitivity labels, DLP, audit, or eDiscovery in Microsoft Purview), the icon of that product, or a glyph that fits the feature from Microsoft's own icon libraries (see the last paragraph of this requirement);
   4. for a third-party product or vendor that the documentation names (for example an AI model provider), its official logo from the vendor's own brand or press resources, used as the vendor's published usage guidelines allow, under the logo exception extended by FR-014;
   5. for a generic concept, or an unnamed, organization-chosen, or organization-built part (for example "the organization's ITSM tool" or a remote MCP server in general), the glyph that best fits its role from Microsoft's own icon libraries.
 
+  Microsoft's own icon libraries for glyphs are, in this order (decided 2026-11-30): the Microsoft 365 architecture glyphs already used in the diagrams (S-002), then Fluent UI System Icons, Microsoft's maintained open-source icon library, for concepts the first set lacks; Fluent UI System Icons is registered as a new icon source.
+
   Every icon is used unmodified (never redrawn, recolored, cropped, or distorted), keeps its label next to it, and is never drawn by the image model.
-- **FR-004**: The same product or feature MUST use the same icon in every diagram and illustration. One icon register MUST map each product or feature, with its label variants, to exactly one icon and its source.
+- **FR-004**: The same product or feature MUST use the same icon in every diagram and illustration. One icon register MUST map each product or feature, with its label variants, to exactly one icon and its source. The register is a new appendix page, `docs/12-appendix/icon-register.md` (decided 2026-11-30), with one table: product or feature, label variants, icon (shown as a small image), source id from the source register, and kind (official icon set, logo exception, or Microsoft icon library glyph); it also holds the exception list (FR-002) and the third-party trademark attributions (FR-009). It is linked from the documentation home's appendix list, the contributing guide, and each updated Legend.
 
 **Diagrams**
 
-- **FR-005**: Updated diagrams MUST keep their content, ids, numbered markers, Steps lists, and layout; only placeholders change into icons, with small layout adjustments where an icon needs room. Labels stay readable at slide size and in grayscale, with no overlaps.
+- **FR-005**: Updated diagrams MUST keep their content, ids, numbered markers, Steps lists, and layout; only placeholders change into icons, with small layout adjustments where an icon needs room. A placeholder naming several products shows one icon per distinct product or vendor, side by side, up to three (decided 2026-11-30); features in the label add none, and with more than three only the first-named product's icon is shown. Labels stay readable at slide size and in grayscale, with no overlaps.
 - **FR-006**: Each updated diagram's Legend MUST name exactly the icon sources it shows and its remaining gaps; diagram descriptions and known limitations that mention labeled neutral shapes or missing icons MUST be updated to match.
 - **FR-007**: Each diagram MUST stay a single editable `.drawio.svg` with embedded icons that renders on GitHub, and no diagram may exceed about 400 KB.
 
@@ -139,18 +146,18 @@ A stakeholder sees the same icons in the illustrations as in the diagrams, where
 
 **Records and guidance**
 
-- **FR-009**: Each logo used under the logo exception, Microsoft or third-party, MUST be recorded in a decision record with its source, owner, and expiry, and re-checked at each quarterly compliance review; each new icon source MUST be registered in the source register; the revalidation checklist item on products without official icons MUST list what is still shown by logo or generic glyph. Third-party logos MUST carry a trademark attribution naming their owner, in the icon register and in the Legend of each diagram that shows one, and the documentation MUST NOT suggest that the vendor endorses it.
+- **FR-009**: Each logo used under the logo exception, Microsoft or third-party, MUST be recorded with its source, owner, and expiry, and re-checked at each quarterly compliance review. All new logos are recorded in one new decision record with a table (product or vendor, logo source id, owner) and a shared expiry of 2027-11-30 (decided 2026-11-30); DR-140 stays the record of the README banner's Copilot logo, and the diagrams reuse that logo under the new record; each new icon source MUST be registered in the source register; the revalidation checklist item on products without official icons MUST list what is still shown by logo or generic glyph. Third-party logos MUST carry a trademark attribution naming their owner, in the icon register and in the Legend of each diagram that shows one, and the documentation MUST NOT suggest that the vendor endorses it.
 - **FR-010**: Out-of-scope items (Copilot Studio, other Copilot-branded products, personal accounts) MUST keep labels without icons, as section 01 and DR-003 and DR-139 require; the Copilot Studio icon MUST NOT be used anywhere.
 - **FR-011**: The contributing guide's Icons convention MUST describe the relaxed rule of FR-003 and point to the icon register, so later contributors follow it.
-- **FR-012**: A repeatable check MUST count the remaining labeled neutral shapes in all product-specific diagrams and compare them with the exception list, and the documentation validator MUST still report 0 failures and 0 warnings.
-- **FR-013**: Changes MUST be limited to the product-specific diagrams, the affected illustrations, the Legends, descriptions, and known limitations that mention icons, the icon register, the constitution (FR-014), the decision log, the source register, the revalidation checklist, and the contributing guide. Diagram ids, the diagram index, the glossary, and the traceability view stay unchanged.
+- **FR-012**: The documentation validator MUST be extended (decided 2026-11-30) to find the labeled neutral shapes in every product-specific diagram and fail for any whose label isn't on the icon register's exception list, so placeholders can't return unnoticed; after this feature it MUST report 0 failures and 0 warnings.
+- **FR-013**: Changes MUST be limited to the product-specific diagrams, the affected illustrations, the Legends, descriptions, and known limitations that mention icons, the new icon register page and its link in the documentation home's appendix list, the constitution (FR-014), the documentation validator (FR-012), the decision log, the source register, the revalidation checklist, and the contributing guide. Diagram ids, the diagram index, the glossary, and the traceability view stay unchanged.
 - **FR-014**: The constitution MUST be amended (MINOR version, with a Sync Impact Report, rationale, and migration impact, approved by a repository maintainer before merge) so that the logo exception of Principle II also covers third-party products and vendors that the documentation names: their official logo from the vendor's own brand or press resources, unmodified, used as the vendor's published guidelines allow, recorded in a decision record with source, owner, and expiry, re-checked quarterly, and attributed to its owner (decided 2026-11-30).
 
 ### Key Entities *(include if feature involves data)*
 
 - **Placeholder**: a labeled neutral shape in a product-specific diagram; its label, diagram, and position.
-- **Icon register entry**: a product or feature name, its label variants, its icon, the icon's source and kind (official icon set, logo exception, Microsoft icon library glyph), and the diagrams that use it.
-- **Logo exception**: a product logo, from a Microsoft website for Microsoft products or from the vendor's own brand or press resources for third-party products, with source, owner, expiry, quarterly re-check, and for third parties an attribution.
+- **Icon register entry**: a row of `docs/12-appendix/icon-register.md`: a product or feature name, its label variants, its icon, the icon's source id and kind (official icon set, logo exception, Microsoft 365 glyph, or Fluent UI System Icons glyph), and for third-party logos the owner's attribution.
+- **Logo exception**: a product logo, from a Microsoft website for Microsoft products or from the vendor's own brand or press resources for third-party products, with source, owner, expiry, quarterly re-check, and for third parties an attribution; all new logo exceptions share one decision record with a row each and the expiry 2027-11-30.
 - **Exception list entry**: a placeholder kept without an icon, with its reason.
 
 ## Success Criteria *(mandatory)*
@@ -162,7 +169,7 @@ A stakeholder sees the same icons in the illustrations as in the diagrams, where
 - **SC-003**: 100% of icons trace to an allowed source in the icon register; 0 icons are drawn by the image model, recolored, or distorted; 0 Copilot Studio icons appear.
 - **SC-004**: 100% of updated diagrams have a Legend that names exactly the icon sources shown and remaining gaps; 0 descriptions or known limitations still claim an icon is missing where one is now shown.
 - **SC-005**: Shown ten randomly chosen updated items, a stakeholder names the product or feature for at least 9 within one minute.
-- **SC-006**: The documentation validator reports 0 failures and 0 warnings; every diagram stays at or under about 400 KB and legible in grayscale at slide size.
+- **SC-006**: The documentation validator reports 0 failures and 0 warnings, and it fails when a test edit adds an unlisted placeholder to any product-specific diagram; every diagram stays at or under about 400 KB and legible in grayscale at slide size.
 - **SC-007**: The section 01 hero and journey illustrations show 0 product icons; 100% of logos used, Microsoft and third-party, have a decision record with source, owner, and expiry; 100% of third-party logos carry an attribution to their owner.
 
 ## Assumptions
