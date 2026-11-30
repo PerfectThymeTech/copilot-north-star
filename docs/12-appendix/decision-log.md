@@ -1535,3 +1535,16 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Readers can classify these requests from section 01 alone; the names are re-checked with the revalidation checklist.
 - **Affects**: 01-vision-and-scope, 12-appendix
 - **Sources**: [S-555], [S-556], [S-557], [S-021]
+
+## DR-140 – Copilot logo in the README banner
+
+- **Status**: accepted
+- **Date**: 2026-11-28
+- **Context**: The repository's landing page should make Copilot recognizable at first sight. Constitution Principle II requires icons from official Microsoft icon sets, unmodified, and since version 1.3.0 allows a product's official logo as a recorded logo exception when no set has its icon. On 2026-11-28 none of the sets has a Microsoft 365 Copilot icon: Azure Public Service Icons V25, the Microsoft 365 architecture icons, Microsoft Entra architecture icons, Power Platform icons (whose only Copilot icon is Copilot Studio's, out of scope), and Dynamics 365 icons.
+- **Options considered**: No icon, with "Microsoft 365 Copilot" set large in the banner; the Microsoft 365 "Bot" glyph, labeled; the Copilot logo that Microsoft Learn serves, as a recorded logo exception.
+- **Decision**: The README banner shows the Copilot logo from Microsoft Learn [S-558], unmodified and scaled uniformly, once and only in the banner, as a logo exception under constitution Principle II (version 1.3.0). The banner otherwise follows the DR-136 method (an icon-free, text-free generated background in an editable SVG), without the "Illustrative" label, because it conveys no architecture content.
+- **Owner**: repository maintainer
+- **Expires**: 2027-11-28, or earlier when Microsoft publishes an official Copilot icon in one of its architecture icon sets; each quarterly compliance review re-checks the icon sets, and the owner renews or closes the exception at expiry.
+- **Consequences**: The README ends with a trademark and non-endorsement line; the pull request description documents the logo exception and the constitution amendment; the revalidation checklist carries the quarterly re-check. No other page uses the logo.
+- **Affects**: README (repository root), 12-appendix
+- **Sources**: [S-558], [S-002], [S-003], [S-005], [S-073]
