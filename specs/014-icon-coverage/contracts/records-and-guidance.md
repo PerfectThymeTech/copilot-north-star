@@ -76,6 +76,8 @@ Logo table, in the record's Decision:
 | OpenAI | [S-561] | third-party logo | repository maintainer |
 | SpaceXAI | [S-562] | third-party logo | repository maintainer |
 
+**DR-005** ("Official icon sets stay local and are never committed"): its decision says "Where no official icon exists, use a labeled neutral shape and record the gap." After its Sources line, add `- **Amended by**: DR-141 (2026-11-30)`.
+
 **DR-140**: after its Sources line, add `- **Amended by**: DR-142 (2026-11-30)`.
 
 ## Source register rows

@@ -90,7 +90,7 @@ Plan-phase choices without a new spec decision (research):
 - **Constitution**: `.specify/memory/constitution.md`, version 1.4.0.
 - **Validator**: `tools/validate-docs.ps1`, with the icon block, the light-check list, and the synopsis.
 - **Appendix records**:
-  - `docs/12-appendix/decision-log.md`: DR-141, DR-142, and the DR-140 "Amended by" line;
+  - `docs/12-appendix/decision-log.md`: DR-141, DR-142, and "Amended by" lines on DR-005 (by DR-141) and DR-140 (by DR-142);
   - `docs/12-appendix/source-register.md`: S-559 onward;
   - `docs/12-appendix/revalidation-checklist.md`: the icon item.
 - **Contributing guide**: `docs/contributing.md`, the Icons convention.
