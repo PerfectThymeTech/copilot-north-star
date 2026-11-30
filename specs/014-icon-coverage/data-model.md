@@ -65,7 +65,7 @@ The table may have no rows (expected on completion: none of the 308 placeholders
 | Column | Rule |
 |---|---|
 | Product or vendor | As named in the register |
-| Logo source | A source id: S-558 for the Copilot logo, and the new ids for the Exchange, OpenAI, and SpaceXAI logos |
+| Logo source | A source id: S-558 for the Copilot logo, and the new ids for the Exchange and OpenAI logos |
 | Kind | logo exception, family logo, or third-party logo (the register's kinds) |
 | Owner | Repository maintainer |
 
@@ -83,7 +83,7 @@ DR-140 keeps the README banner's Copilot logo; the diagrams use the same file un
 | S-559 | Fluent UI System Icons | 01–11 (icons), 12 (icon register) |
 | S-560 | Exchange logo (Microsoft Learn) | 01–11 (icons), 12 (icon register); only if the register has an Exchange row |
 | S-561 | OpenAI brand guidelines and logos | 01–11 (icons), 12 (icon register) |
-| S-562 | SpaceXAI brand guidelines and logos | 01–11 (icons), 12 (icon register) |
+| S-562 | SpaceX Super Intelligence (SpaceXSI) brand guidelines | 12 (icon register), decision log |
 | S-563 | Anthropic trademark guidelines | 12 (icon register), decision log |
 | S-564 | GitHub logo guidelines | 12 (icon register), decision log |
 | S-565 | Microsoft trademarks | 12 (icon register), decision log |

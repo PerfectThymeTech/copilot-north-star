@@ -38,7 +38,7 @@ Replace the 308 labeled neutral shapes in 82 of the 97 product-specific diagrams
 | Exchange | Its Microsoft Learn logo, if shown |
 | Microsoft Purview, Defender XDR, Graph, Teams, Outlook, SharePoint, OneDrive, Edge, Viva Engage, Viva Insights, the Microsoft 365 admin center | A distinct glyph each, kept on the revalidation checklist; Microsoft Learn has no usable logo for them: SharePoint's is a 228 KB raster, Edge's has a malformed data URI, Office's is retired |
 | OpenAI | Blossom symbol |
-| SpaceXAI | Black symbol |
+| SpaceXAI | The "AI model provider" glyph; the vendor now provides only SpaceX marks under a new name (implementation decision 2026-12-01) |
 | Anthropic | The "AI model provider" glyph; its guidelines require prior approval |
 | GitHub | The "source repository" glyph; its guidelines require prior written permission |
 
@@ -106,6 +106,8 @@ Fourth analysis pass (2026-11-30):
 
 Fifth analysis pass (2026-11-30):
 - E1: research R15 and quickstart scenario 8 cover DR-005's "Amended by: DR-141" line as well as DR-140's.
+
+Implementation decision (2026-12-01): "SpaceXAI" shows the "AI model provider" glyph instead of a logo. Its brand page now redirects to spacexsi.com, whose download provides only SpaceX marks under the name SpaceX Super Intelligence, which don't match the name Microsoft Learn uses.
 
 ### Edits (FR-013)
 
@@ -253,7 +255,7 @@ The product-specific view is the icon sheet, `docs/12-appendix/images/icon-sheet
 - official Microsoft icons (for example Microsoft Entra ID [S-003], Microsoft Intune [S-005], Microsoft Agent 365 [S-073]);
 - the Copilot logo [S-558] for Microsoft 365 Copilot and, as the family logo, for Copilot Chat, Copilot Cowork, Work IQ, and Microsoft Copilot;
 - Microsoft 365 glyphs [S-002] and Fluent UI System Icons [S-559] for features, concept types, and products without a usable icon;
-- the OpenAI and SpaceXAI symbols.
+- the OpenAI symbol.
 
 Its layout is in [icon-register-page.md](./contracts/icon-register-page.md); D-02-17 "North Star enterprise architecture" shows the result in a real diagram after regeneration.
 
@@ -321,7 +323,7 @@ No violations after the version 1.4.0 amendment. Before it, four planned uses wo
 - glyphs for named products that have no official product icon (the tier line requires "official product icons for each named Microsoft service or component");
 - glyphs from Fluent UI System Icons;
 - the Copilot logo standing in for Copilot Chat, Copilot Cowork, and Work IQ;
-- the OpenAI and SpaceXAI logo symbols.
+- the OpenAI logo symbol.
 
 The amendment widens the rule in bounded ways and doesn't waive it:
 - icons stay unmodified and official or recorded;

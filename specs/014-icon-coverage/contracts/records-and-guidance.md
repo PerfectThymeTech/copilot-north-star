@@ -68,10 +68,10 @@
 | Date | 2026-11-30 |
 | Context | Constitution 1.4.0 allows recorded logo exceptions: Microsoft logos, family logos, and third-party logo symbols. Microsoft's trademark guidance says logos and product icons need a license [S-565]; vendors publish their own terms [S-561], [S-562], [S-563], [S-564]. |
 | Options considered | No logos; logos only for Microsoft products; logos wherever the owner's published guidelines allow (chosen) |
-| Decision | The diagrams and illustrations use the logos in the table below, unmodified, symbol only, light-background variant, with the trademark section of the icon register and Legend attributions for third-party logos. Not used: the SharePoint, Office, and Edge files on Microsoft Learn (raster, outdated, or not renderable); the Anthropic and GitHub logos (their guidelines require prior approval). |
+| Decision | The diagrams and illustrations use the logos in the table below, unmodified, symbol only, light-background variant, with the trademark section of the icon register and Legend attributions for third-party logos. Not used: the SharePoint, Office, and Edge files on Microsoft Learn (raster, outdated, or not renderable); the Anthropic and GitHub logos (their guidelines require prior approval); the SpaceXAI symbol (implementation decision 2026-12-01: the vendor's guidelines now provide only SpaceX marks under the name SpaceX Super Intelligence, which don't match the name Microsoft Learn uses). |
 | Owner | repository maintainer |
 | Expires | 2027-11-30, or earlier for a logo when an official icon is published; each quarterly compliance review re-checks the sources and the vendors' guidelines, and the owner renews or closes the exception at expiry |
-| Consequences | Microsoft 365 Copilot, Copilot Chat, Copilot Cowork, Work IQ, and Microsoft Copilot show the Copilot logo; the name "SpaceXAI" follows Microsoft Learn while the vendor's own brand reportedly changed to "SpaceXSI", so the quarterly re-check covers the name |
+| Consequences | Microsoft 365 Copilot, Copilot Chat, Copilot Cowork, Work IQ, and Microsoft Copilot show the Copilot logo; SpaceXAI and Anthropic show the "AI model provider" glyph; the quarterly re-check covers SpaceXAI's brand and naming and switches to a logo once they settle |
 | Affects | 01-vision-and-scope to 11-continuous-evaluation, 12-appendix |
 | Sources | [S-558], [S-560], [S-561], [S-562], [S-563], [S-564], [S-565] |
 
@@ -83,7 +83,6 @@ Logo table, in the record's Decision:
 | Copilot Chat, Copilot Cowork, Work IQ, Microsoft Copilot | [S-558] | family logo | repository maintainer |
 | Exchange Online (only if shown) | [S-560] | logo exception | repository maintainer |
 | OpenAI | [S-561] | third-party logo | repository maintainer |
-| SpaceXAI | [S-562] | third-party logo | repository maintainer |
 
 **DR-005** ("Official icon sets stay local and are never committed"): its decision says "Where no official icon exists, use a labeled neutral shape and record the gap." After its Sources line, add `- **Amended by**: DR-141 (2026-11-30)`.
 
@@ -98,7 +97,7 @@ Each row is a 7-column row in the register's format: id, title, URL, verified da
 | S-559 | Fluent UI System Icons | https://github.com/microsoft/fluentui-system-icons | MIT License, © Microsoft Corporation; npm package `@fluentui/svg-icons` 1.1.347 (2026-11-25), `{name}_{size}_{style}.svg`; color style marked deprecated; used unmodified, color style where published, else filled; files kept locally and never committed |
 | S-560 | Exchange logo (Microsoft Learn) | https://learn.microsoft.com/en-us/media/logos/logo_exchange.svg | 64 × 64 vector, 1,282 bytes (2026-11-30); logo exception DR-142 |
 | S-561 | OpenAI brand guidelines and logos | https://openai.com/brand/ | Blossom symbol `OAI_OpenAI-Blossom_Black.svg` from https://cdn.openai.com/brand/openai-logos.zip; use when directly related to OpenAI services, exactly as provided, acknowledging ownership, no implied endorsement |
-| S-562 | SpaceXAI brand guidelines and logos | https://x.ai/legal/brand-guidelines | Page titled "SpaceXSI Brand Guidelines"; accurate references, logos as provided, no implied endorsement; symbol `spacexai - symbol - black - transparent.svg` from https://data.x.ai/logos/SpaceXAI_Grok_Assets.zip |
+| S-562 | SpaceX Super Intelligence (SpaceXSI) brand guidelines | https://spacexsi.com/legal/brand-guidelines | Redirected from https://x.ai/legal/brand-guidelines (2026-12-01); accurate references, logos "exactly as provided at the download link", no implied endorsement; the download (https://spacexsi.com/images/brand/spacex-logos-svg.zip) provides only SpaceX marks, so no logo is shown for "SpaceXAI", the name Microsoft Learn uses |
 | S-563 | Anthropic trademark guidelines | https://www.anthropic.com/legal | Effective 2024-08-01; marks only as specifically permitted and in materials approved beforehand, so no Anthropic logo is shown |
 | S-564 | GitHub logo guidelines | https://brand.github.com/foundations/logo | Permitted uses listed, but prior written permission required; the standalone Invertocat is for GitHub-owned environments, so no GitHub logo is shown |
 | S-565 | Microsoft trademarks | https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks | Logos and product icons need a license; recommended trademark footnote; basis for DR-142's risk statement |
@@ -107,8 +106,8 @@ Further details per row:
 - **Verified**: 2026-11-30.
 - **Status**: verified.
 - **Used in**:
-  - S-559 to S-562: "01–11 (icons), 12 (icon register)";
-  - S-563 to S-565: "12 (icon register), decision log".
+  - S-559 to S-561: "01–11 (icons), 12 (icon register)";
+  - S-562 to S-565: "12 (icon register), decision log".
 
 If no Exchange row exists, S-560 is dropped and the later ids move down by one, here and in DR-142.
 
@@ -119,7 +118,7 @@ The Target architecture item "Official icons for products that have none in the 
 ```markdown
 - [ ] Icons and logos ([icon register](./icon-register.md)):
   - Microsoft products still shown by logo or glyph: Microsoft 365 Copilot, Copilot Chat, Copilot Cowork, Work IQ, Microsoft Copilot (Copilot logo); Microsoft Purview, Microsoft Defender XDR, Microsoft Graph, Microsoft Teams, Outlook, SharePoint, OneDrive, Microsoft Edge, Viva Engage, Viva Insights, and the Microsoft 365 admin center (glyphs). Re-check the official icon sets and Microsoft Learn logos, and switch to an official icon when one is published.
-  - Re-check the logo exceptions DR-140 (expires 2027-11-28) and DR-142 (expires 2027-11-30), their sources, and the vendors' guidelines; confirm the name SpaceXAI against Microsoft Learn.
+  - Re-check the logo exceptions DR-140 (expires 2027-11-28) and DR-142 (expires 2027-11-30), their sources, and the vendors' guidelines; re-check SpaceXAI's brand and its name in Microsoft Learn, and switch to its logo once they match.
   - Note whether Anthropic or GitHub now allow their logos in documentation.
   - Check that Fluent UI System Icons still publishes the color style used.
 

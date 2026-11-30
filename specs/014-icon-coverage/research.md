@@ -148,7 +148,7 @@ Placement rules:
 | Vendor | Facts (2026-11-30) | Decision |
 |---|---|---|
 | OpenAI | https://openai.com/brand/: use the logo when it relates directly to OpenAI services, exactly as provided, acknowledging OpenAI's ownership, without implying endorsement; the Blossom symbol is available as `OAI_OpenAI-Blossom_Black.svg` in https://cdn.openai.com/brand/openai-logos.zip | Use the Blossom Black symbol; attribution "OpenAI and the OpenAI logo are trademarks of OpenAI" |
-| SpaceXAI | Microsoft Learn names "SpaceXAI models" (S-550). xAI joined SpaceX in February 2026 and was renamed SpaceXAI on 2026-07-06. The brand guidelines page https://x.ai/legal/brand-guidelines (titled "SpaceXSI Brand Guidelines") allows accurate references with logos as provided and no implied endorsement. `spacexai - symbol - black - transparent.svg` is in https://data.x.ai/logos/SpaceXAI_Grok_Assets.zip | Use the black transparent symbol; keep the name "SpaceXAI" as Microsoft Learn uses it; record the naming volatility (reported rename to "SpaceXSI") in the decision record and the quarterly re-check |
+| SpaceXAI | Microsoft Learn names "SpaceXAI models" (S-550). xAI joined SpaceX in February 2026 and was renamed SpaceXAI on 2026-07-06. Rechecked on 2026-12-01: https://x.ai/legal/brand-guidelines redirects to https://spacexsi.com/legal/brand-guidelines ("SpaceX Super Intelligence Brand Guidelines"), whose terms allow accurate references with logos "exactly as provided at the download link". That link (https://spacexsi.com/images/brand/spacex-logos-svg.zip) provides only `spacex-symbol-black.svg` and the SpaceX wordmark; the earlier SpaceXAI symbol (https://data.x.ai/logos/SpaceXAI_Grok_Assets.zip, June 2026) is no longer the provided logo | No logo (implementation decision 2026-12-01): "SpaceXAI" maps to the "AI model provider" concept type's glyph, like Anthropic. Pairing a SpaceX mark with the name "SpaceXAI" could mislead, and the old symbol breaks the "as provided" term. DR-142 records why, and the quarterly re-check switches to a logo once the name settles in Microsoft Learn |
 | Anthropic | The trademark guidelines (effective 2024-08-01) allow use only "as specifically permitted by us and only in materials we approve beforehand"; symbol SVGs exist in the press kit | No logo (spec edge case: guidelines don't allow it). "Anthropic" maps to the "AI model provider" concept type's glyph |
 | GitHub | https://brand.github.com/foundations/logo lists permitted uses, such as showing an integration, but its legal section requires prior written permission, and the standalone Invertocat is for GitHub-owned environments or where the brand is established | No logo. "GitHub repository" maps to the "source repository" concept type's glyph |
 
@@ -270,7 +270,7 @@ Placement rules:
     - S-559 Fluent UI System Icons;
     - S-560 Exchange logo (Microsoft Learn), only if used;
     - S-561 OpenAI brand guidelines and logos;
-    - S-562 SpaceXAI brand guidelines and logos;
+    - S-562 SpaceX Super Intelligence (SpaceXSI) brand guidelines;
     - S-563 Anthropic trademark guidelines;
     - S-564 GitHub logo guidelines;
     - S-565 Microsoft trademark guidance.
@@ -279,7 +279,7 @@ Placement rules:
   - **Revalidation checklist**: the Target architecture icon item is rewritten to list what's still shown by logo or glyph, and to re-check:
     - DR-142's logos;
     - the deprecated Fluent color style;
-    - the SpaceXAI name;
+    - SpaceXAI's brand and naming, and whether a logo can be shown;
     - Anthropic's and GitHub's permission position.
   - **Contributing guide**: the Icons convention describes the relaxed rule and links the register.
   - **Documentation home**: lists the icon register in the appendix row and the appendix pages line.

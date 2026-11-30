@@ -27,7 +27,7 @@
   1. official Microsoft icon set;
   2. the product's Microsoft logo, or its family's (the Copilot logo for Copilot Chat, Copilot Cowork, Work IQ, and Microsoft Copilot);
   3. a feature glyph;
-  4. a third-party logo symbol where the vendor's guidelines allow (OpenAI and SpaceXAI only);
+  4. a third-party logo symbol where the vendor's guidelines allow (OpenAI only; SpaceXAI uses a glyph, implementation decision 2026-12-01);
   5. the concept type's glyph.
 
   Glyphs come from the Microsoft 365 glyphs [S-002] first, then Fluent UI System Icons [S-559]: color style where published, else filled, largest size. Anthropic and GitHub get glyphs, not logos (research R9). Products without a usable icon or logo get one distinct glyph each (research R7).
@@ -45,7 +45,7 @@
   - **multi-name labels**: up to three icons side by side, a shared logo once, and "whatever the label's subject, names after a colon or in brackets add icons only when they are named products or vendors; features, attributes, and concepts there add none".
 - **Unchanged.** Diagram ids, numbered markers, Steps lists, captions, the diagram index, the glossary, the traceability view, the root README, and the README banner.
 - **Size.** Each diagram and illustration is "at most 400 KB".
-- **Icon files.** Icon sets and downloaded logos stay in the ignored `docs/assets/icons/` (`fluent/`, `logos/microsoft-learn/`, `logos/openai/`, `logos/spacexai/`, plus the existing sets) and are never committed. `git status --porcelain docs/assets` must stay empty.
+- **Icon files.** Icon sets and downloaded logos stay in the ignored `docs/assets/icons/` (`fluent/`, `logos/microsoft-learn/`, `logos/openai/`, plus the existing sets) and are never committed. `git status --porcelain docs/assets` must stay empty.
 - **Shared files.** `tools/validate-docs.ps1`, `docs/12-appendix/*.md`, `docs/contributing.md`, `docs/README.md`, and `.specify/memory/constitution.md` are edited by one task at a time.
 - **Records.** Decision-log ids stay sequential: DR-141, then DR-142. A record that changes an older one adds "- **Amended by**: DR-xxx (2026-11-30)" after the older record's Sources line. A new source is registered in the same task as its first citation.
 - **Line endings.** All edited files use CRLF. Preserve them, and normalize mixed endings after editing.
@@ -86,20 +86,20 @@ For section `<NN>` in `docs/<NN-folder>/`:
 
 ## Phase 1: Setup
 
-- [ ] T001 Confirm the setup and the baseline for `<session>\specs\` and `docs/<NN-folder>/diagrams/`:
+- [X] T001 Confirm the setup and the baseline for `<session>\specs\` and `docs/<NN-folder>/diagrams/`:
   - the branch is `014-icon-coverage`, and `resvg_py` and Pillow import;
   - create `<session>\tools\mark_014.py` from `mark_013.py`, with the path `specs\014-icon-coverage\tasks.md`;
   - in `<session>\specs\10-roadmap-planning.json`, change the group label "Section 11 evaluation (placeholder)" to "Section 11 evaluation", matching the committed diagram;
   - then copy `<session>\specs\` to `<session>\specs-pre-014\` as the structure baseline, so the baseline matches the committed diagrams;
   - regenerate all 97 product-specific diagrams from their specs (see "Spec lookup") into a temporary folder, and confirm all 97 are byte-identical to the committed files (research R1). Stop and report if any differs.
-- [ ] T002 [P] Fetch the icon sources into the ignored `docs/assets/icons/` and record their facts in `<session>\sources-014.txt` (research R4–R9):
+- [X] T002 [P] Fetch the icon sources into the ignored `docs/assets/icons/` and record their facts in `<session>\sources-014.txt` (research R4–R9):
   - **Fluent**: in a temporary folder, `npm pack @fluentui/svg-icons@1.1.347 --registry https://packagefeedproxy.microsoft.io/npm/`; extract `package/icons/` to `docs/assets/icons/fluent/`; expect about 21,850 SVGs named `{name}_{size}_{style}.svg`.
   - **Microsoft Learn**: `https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg` and `logo_exchange.svg` to `docs/assets/icons/logos/microsoft-learn/` (already downloaded during planning; re-check sizes: 2,958 and 1,282 bytes).
   - **OpenAI**: `OAI_OpenAI-Blossom_Black.svg` from `https://cdn.openai.com/brand/openai-logos.zip` to `docs/assets/icons/logos/openai/`.
-  - **SpaceXAI**: `spacexai - symbol - black - transparent.svg` from `https://data.x.ai/logos/SpaceXAI_Grok_Assets.zip` to `docs/assets/icons/logos/spacexai/`.
+  - **SpaceXAI**: no logo. The brand page now redirects to spacexsi.com, whose download provides only SpaceX marks, so "SpaceXAI" uses the "AI model provider" glyph (implementation decision 2026-12-01; research R9).
 
   Record each file's byte size, dimensions or viewBox, the download date, the package or zip date, and the brand page's owner name. Confirm `git check-ignore -v` for each folder, and that `git status --porcelain docs/assets` is empty. Don't extract the Anthropic or GitHub logos.
-- [ ] T003 Extend `<session>\tools\gen_reference.py` per [diagram-icons.md](./contracts/diagram-icons.md) (depends on T002):
+- [X] T003 Extend `<session>\tools\gen_reference.py` per [diagram-icons.md](./contracts/diagram-icons.md) (depends on T002):
   - `find_icon` supports `fluent:<file stem>` (exact file in `docs/assets/icons/fluent/`) and `logo:<folder>/<file stem>` (exact file under `docs/assets/icons/logos/`);
   - `icon` may be a list of up to three references (refuse more);
   - **multi-icon nodes** render 48 px icons with 8 px gaps, centered on `x`, in a transparent container cell that carries the caption, and edges attach to the container;
@@ -110,8 +110,8 @@ For section `<NN>` in `docs/<NN-folder>/`:
   - logo files without a viewBox (the Copilot logo) are embedded unchanged and scale in the `<image>` element, as verified on 2026-11-30.
 
   Re-run the T001 regeneration: all 97 must still be byte-identical, because specs without new fields render as before. Then generate `<session>\specs\test-spec.json` variants with a 3-icon node, a chip with 2 icons, a Fluent icon, and a logo icon, and render and view them.
-- [ ] T004 [P] Extend `<session>\tools\compose_011.py` so illustration specs accept `fluent:` and `logo:` icon references with the same rules as T003 (exact files, unmodified, Copilot Studio refused). Re-compose `<session>\specs\ill-platform-hero.json` to a temporary file, and confirm it matches the committed `docs/02-target-architecture/images/platform-hero.svg`.
-- [ ] T005 [P] Create `<session>\tools\check_014.py` implementing [quickstart.md](./quickstart.md) scenarios 1–5, with these options:
+- [X] T004 [P] Extend `<session>\tools\compose_011.py` so illustration specs accept `fluent:` and `logo:` icon references with the same rules as T003 (exact files, unmodified, Copilot Studio refused). Re-compose `<session>\specs\ill-platform-hero.json` to a temporary file, and confirm it matches the committed `docs/02-target-architecture/images/platform-hero.svg`.
+- [X] T005 [P] Create `<session>\tools\check_014.py` implementing [quickstart.md](./quickstart.md) scenarios 1–5, with these options:
 
   | Option | Checks |
   |---|---|
@@ -140,7 +140,7 @@ For section `<NN>` in `docs/<NN-folder>/`:
     - products with official icons: Microsoft Entra ID and its features, Microsoft Intune, Microsoft Agent 365, Microsoft Sentinel, Microsoft Defender for Cloud, Azure services, Microsoft Foundry, and Power Automate, keeping today's icon references where they show the right product;
     - products without a usable icon or logo, one distinct glyph each: Microsoft Purview, Microsoft Defender XDR, Microsoft Graph, Microsoft Teams, Outlook, SharePoint, OneDrive, Microsoft Edge, Viva Engage, Viva Insights, and the Microsoft 365 admin center;
     - features named on their own, one glyph each: for example Purview Audit, DLP, sensitivity labels, eDiscovery, Insider Risk Management, DSPM for AI, retention, Communication Compliance, Message center, the Copilot usage report, the Copilot Dashboard, the Consumption Dashboard, Researcher, Analyst, Adoption Score, and Cost Management.
-  - **Third-party**: OpenAI (`logo:openai/OAI_OpenAI-Blossom_Black`) and SpaceXAI (`logo:spacexai/spacexai - symbol - black - transparent`), kind "third-party logo".
+  - **Third-party**: OpenAI (`logo:openai/OAI_OpenAI-Blossom_Black`), kind "third-party logo". Anthropic and SpaceXAI map to the "AI model provider" concept type.
   - **The five strategic objectives**, with the glyphs D-01-01 uses unless the uniqueness rule needs another.
 
   Each row has its number, name, kind, icon reference, source id, and all variants found in the inventory. A node's name is "the inside name if present, else the caption, with line breaks and repeated spaces collapsed; compared case-insensitively". Allowed kinds:
@@ -226,7 +226,7 @@ Each section task also aligns that section's existing icon nodes to the register
 - [ ] T018 [P] [US1] Apply the icon register to section 08 in `docs/08-integration-workflows/`, per the Section procedure:
   - 14 diagrams: 39 empty placeholders, 116 icon nodes;
   - 11 pages; 14 icon-gap lines;
-  - "AI model providers: Anthropic, OpenAI (subprocessors); SpaceXAI (opt-in)"-style labels show the AI-model-provider glyph for Anthropic, the OpenAI logo, and the SpaceXAI logo, with the owner clause in the Legend;
+  - "AI model providers: Anthropic, OpenAI (subprocessors); SpaceXAI (opt-in)"-style labels show the AI-model-provider glyph once (for Anthropic and SpaceXAI) and the OpenAI logo, with the owner clause in the Legend;
   - commit `docs(integration): replace placeholders with register icons`.
 - [ ] T019 [P] [US1] Apply the icon register to section 09 in `docs/09-measurement-kpis/`, per the Section procedure:
   - 9 diagrams: 44 empty placeholders, 82 icon nodes;
@@ -285,7 +285,7 @@ Each section task also aligns that section's existing icon nodes to the register
 **Independent Test**: Pick ten new icons; each traces to an allowed source in the icon register, and each logo has a DR-142 row (DR-140 for the banner) with source, owner, and expiry. Legends name exactly the sources shown (US3 scenarios 1–3; quickstart scenarios 3, 5, 8).
 
 - [ ] T025 [P] [US3] Replace the Icons bullet in `docs/contributing.md` with the text of [records-and-guidance.md](./contracts/records-and-guidance.md#contributing-guide-icons-convention). It covers the five-step rule, the libraries' order, uniqueness, adding a register row before using a new icon, decision records for logos, placeholders only for exception-list names (validator-enforced), and icon files never committed. Keep the "Landing page" bullet unchanged (FR-011).
-- [ ] T026 [P] [US3] In `docs/12-appendix/revalidation-checklist.md`, replace the Target architecture item "Official icons for products that have none in the published sets: …" with the item in [records-and-guidance.md](./contracts/records-and-guidance.md#revalidation-checklist). It lists the products still shown by the Copilot logo or by glyphs, the DR-140 and DR-142 expiries, the vendor-guideline and SpaceXAI-name re-checks, Anthropic and GitHub, and the Fluent color style (FR-009).
+- [ ] T026 [P] [US3] In `docs/12-appendix/revalidation-checklist.md`, replace the Target architecture item "Official icons for products that have none in the published sets: …" with the item in [records-and-guidance.md](./contracts/records-and-guidance.md#revalidation-checklist). It lists the products still shown by the Copilot logo or by glyphs, the DR-140 and DR-142 expiries, the vendor-guideline and SpaceXAI brand re-checks, Anthropic and GitHub, and the Fluent color style (FR-009).
 - [ ] T027 [US3] Update stale icon-gap statements in the `docs/12-appendix/source-register.md` notes (depends on T009):
   - S-002 ("Diagrams use a generic glyph with a text label and note this in the legend"): say products without an official icon are shown per the icon register;
   - S-004 ("diagrams use a labeled neutral shape and record the gap in the legend"): say Microsoft Purview is shown with its register glyph.

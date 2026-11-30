@@ -9,7 +9,7 @@
 - Icon sets in the ignored `docs/assets/icons/` folder:
   - the existing four sets: azure, entra, m365, powerplatform;
   - `fluent/`, the `icons/` folder of `@fluentui/svg-icons`;
-  - `logos/microsoft-learn/`, `logos/openai/`, `logos/spacexai/`, with the files named in [records-and-guidance.md](./contracts/records-and-guidance.md#source-register-rows).
+  - `logos/microsoft-learn/`, `logos/openai/`, with the files named in [records-and-guidance.md](./contracts/records-and-guidance.md#source-register-rows).
 - The session tools and diagram specs (not committed): `gen_reference.py`, `compose_011.py`, `render_011.py`, the register map, and the specs folder.
 
 Confirm the icon folders stay untracked:
