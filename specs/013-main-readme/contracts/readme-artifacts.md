@@ -40,31 +40,41 @@ The README alt text (30 words or fewer): "Banner: the Copilot logo with the titl
 ## Source register: S-558 in `docs/12-appendix/source-register.md`
 
 ```markdown
-| S-558 | Copilot logo (Microsoft Learn) | https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg | 2026-11-28 | verified | 00 (README banner) | The Copilot logo that Microsoft Learn serves as its product logo: a 20 × 20 SVG with gradient fills (2,958 bytes on 2026-11-28). Used unmodified, scaled uniformly, only in the README banner, under the exception DR-140. Not part of an official architecture icon set; Azure V25, Microsoft 365, Microsoft Entra, Power Platform, and Dynamics 365 icons were checked on 2026-11-28 and have no Microsoft 365 Copilot icon. |
+| S-558 | Copilot logo (Microsoft Learn) | https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg | 2026-11-28 | verified | root README (banner) | The Copilot logo that Microsoft Learn serves as its product logo: a 20 × 20 SVG with gradient fills (2,958 bytes on 2026-11-28). Used unmodified, scaled uniformly, only in the README banner, under the exception DR-140. Not part of an official architecture icon set; Azure V25, Microsoft 365, Microsoft Entra, Power Platform, and Dynamics 365 icons were checked on 2026-11-28 and have no Microsoft 365 Copilot icon. |
 ```
 
-## Contributing guide: one bullet in `docs/contributing.md` "Conventions"
+## Contributing guide: `docs/contributing.md` "Conventions"
 
 ```markdown
-- **Landing page**: the root [README](../README.md) repeats section 01's vision and scope sentences word for word, the five objective names (as link titles) with their D-01-01 short forms, and section 02's component names; its banner carries the Copilot logo as a logo exception (DR-140). A change to any of them updates the README in the same pull request; the validator fails when the README's links or images break, its sentences or objective names drift from section 01, or it exceeds 200 words.
+- **Landing page**: the root [README](../README.md) repeats section 01's vision and scope sentences word for word, the five objective names (as link titles) with their D-01-01 short forms, and section 02's component names; its banner carries the Copilot logo as a logo exception (DR-140). A change to any of them updates the README in the same pull request; the validator fails when the README's links or images break, its sentences or objective names drift from section 01, it stops naming a glossary component, or it exceeds 200 words.
 ```
+
+Add one sentence at the end of the existing **Icons** bullet (second analysis pass, C1):
+
+```markdown
+Where no official icon set has an icon for a named Microsoft product, the constitution's logo exception allows its official logo, unmodified, recorded in a decision record with source, owner, and expiry (for example DR-140).
+```
+
+Then change the constitution's Sync Impact Report line "Runtime guidance requiring updates: docs/contributing.md … ⚠ pending (specs/013-main-readme, task T015)" to "… ✅ updated (specs/013-main-readme)".
 
 ## Revalidation checklist: `docs/12-appendix/revalidation-checklist.md`
 
 - **Target architecture items**, "Pages to update": append "and the root [README](../../README.md) (component names)".
 - **Vision and scope items**, "Pages to update": append "and the root [README](../../README.md)".
-- **Vision and scope items**, one new item:
+- **Target architecture items**, the existing item "Official icons for products that have none in the published sets: …": insert before its source ids (second analysis pass, D1):
 
   ```markdown
-  - [ ] Copilot logo exception (DR-140, expires 2027-11-28): check Microsoft's architecture icon sets for an official Copilot icon; replace the README banner logo when one exists; renew or close the exception [S-558], [S-005], [S-073].
+  ; when an official Microsoft 365 Copilot icon is published, replace the Copilot logo in the README banner and close or renew the logo exception DR-140 (expires 2027-11-28)
   ```
+
+  and add `[S-558]` to its source ids. No separate item is added, because this item and the Licensing and cost item on icon availability already re-check Copilot icons each quarter.
 
 ## Constitution amendment: `.specify/memory/constitution.md`
 
 Version 1.2.0 → 1.3.0, as in [research R11](../research.md#r11-constitution-amendment-for-the-logo-analysis-k1):
 - Principle II: one added passage, "**Logo exception**: where no official Microsoft icon set contains an icon for a named Microsoft product, that product's official logo, as served by Microsoft on a Microsoft website, MAY be used unmodified as a logo exception. Each logo exception MUST be recorded in a decision record with its source, owner, and expiry, MUST be re-checked at each quarterly compliance review, and MUST be replaced once an official icon is published."
 - Workflow & Quality Gates: "icons official" becomes "icons official or recorded as logo exceptions".
-- The version line reads `1.3.0`, last amended 2026-11-28, and a Sync Impact Report heads the file.
+- The version line reads `1.3.0`, last amended 2026-11-28, and a Sync Impact Report heads the file; it lists the contributing guide's Icons convention as runtime guidance to update, pending until T015 adds the sentence above.
 
 ## Unchanged
 

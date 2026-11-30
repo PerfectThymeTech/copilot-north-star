@@ -99,13 +99,14 @@ Phase 0 of [plan.md](./plan.md). Each item resolves an open point of the spec or
 
 ## R7. Validator extension (FR-016, SC-005, SC-009)
 
-- **Decision**: A new block "Root README" in `tools/validate-docs.ps1`, after the "Links, source ids, content safety (all pages)" block, which defines the `$guid` and `$secret` patterns the README reuses, and before "Git hygiene", with six checks; the details are in [contracts/validator-readme-checks.md](./contracts/validator-readme-checks.md):
+- **Decision**: A new block "Root README" in `tools/validate-docs.ps1`, after the "Links, source ids, content safety (all pages)" block, which defines the `$guid` and `$secret` patterns the README reuses, and before "Git hygiene", with seven checks; the details are in [contracts/validator-readme-checks.md](./contracts/validator-readme-checks.md):
   1. relative links and images resolve (the existing link regex; `http(s):`, `mailto:`, and `#` targets skipped; anchors after `#` ignored);
   2. no GUID-like identifiers or secret patterns (the existing patterns);
   3. the vision sentence of the section 01 Summary appears in the README verbatim, after runs of whitespace, including line breaks, are collapsed to one space on both sides (analysis U2);
   4. the scope sentence of the section 01 Summary appears verbatim, compared the same way;
   5. exactly five link titles, and each, with its first letter lowercased, appears in the section 01 Summary's objectives sentence, in order;
-  6. at most 200 counted words.
+  6. at most 200 counted words;
+  7. every component name in the glossary's "Architecture components" table (the existing `$components` list) occurs in the README, exactly as written, after whitespace is collapsed (R-COMP; second analysis pass, E1).
 
   The script header and the contributing rule mention the README checks.
 - **Rationale**:
@@ -134,15 +135,16 @@ Phase 0 of [plan.md](./plan.md). Each item resolves an open point of the spec or
     - Sources: [S-558], [S-002], [S-003], [S-005], [S-073].
   - **S-558** "Copilot logo (Microsoft Learn)":
     - URL as in R5; Retrieved 2026-11-28; Status verified;
-    - Used in "00 (README banner)";
+    - Used in "root README (banner)", because "00" denotes `docs/README.md` in the diagram index (second analysis pass, I2);
     - Notes: the 20 × 20 SVG, unmodified, used under DR-140, with the icon sets checked.
   - **Contributing guide**: one Conventions bullet, "Landing page", stating:
     - which items the root README repeats: the vision and scope sentences, the objective names and their D-01-01 short forms, and the component names;
     - that a change to any of them updates the README in the same pull request;
-    - that the validator checks links, images, the sentences, the names, and the 200-word cap.
+    - that the validator checks links, images, the sentences, the objective and component names, and the 200-word cap.
+  - **Contributing guide, Icons convention**: one added sentence, "Where no official icon set has an icon for a named Microsoft product, the constitution's logo exception allows its official logo, unmodified, recorded in a decision record with source, owner, and expiry (for example DR-140)." (second analysis pass, C1)
   - **Revalidation checklist**:
     - "Pages to update" of the Vision and scope items and of the Target architecture items adds the root README (`../../README.md`);
-    - one new Vision and scope item: "Copilot logo exception (DR-140, expires 2027-11-28): check Microsoft's architecture icon sets for an official Copilot icon; replace the banner logo when one exists; renew or close the exception [S-558], [S-005], [S-073]."
+    - the existing Target architecture item "Official icons for products that have none in the published sets: …" is extended with "; when an official Microsoft 365 Copilot icon is published, replace the Copilot logo in the README banner and close or renew the logo exception DR-140 (expires 2027-11-28) [S-558]"; no separate item, because two items already re-check Copilot icons (second analysis pass, D1).
 - **Rationale**:
   - DR-140 complements DR-136 instead of correcting it: DR-136 covers illustrations next to diagrams, and the banner only reuses its method. So DR-136 gets no "Amended by" line, and FR-017's limit of one decision record holds.
   - DR-140 cites S-558, which satisfies the validator rule that every registered source is cited by a page.
@@ -171,7 +173,7 @@ Phase 0 of [plan.md](./plan.md). Each item resolves an open point of the spec or
 - **Decision**: Amend `.specify/memory/constitution.md` from version 1.2.0 to 1.3.0 (MINOR, materially expanded guidance) in this feature:
   - Principle II adds a **logo exception**: where no official Microsoft icon set contains an icon for a named Microsoft product, that product's official logo, as served by Microsoft on a Microsoft website, MAY be used unmodified. Each logo exception MUST be recorded in a decision record with its source, owner, and expiry, re-checked at each quarterly compliance review, and replaced once an official icon is published.
   - Workflow & Quality Gates: reviews confirm icons are "official or recorded as logo exceptions".
-  - A Sync Impact Report heads the file: version change, modified principle and section, no template changes, no migration impact on existing documents, and DR-140 as the first logo exception.
+  - A Sync Impact Report heads the file: version change, modified principle and section, no template changes, the contributing guide's Icons convention as runtime guidance to update (pending until T015), and DR-140 as the first logo exception.
 - **Rationale**: Principle II is non-negotiable, so a decision record alone can't override it; the governance section requires an explicit amendment by pull request with a Sync Impact Report, rationale, migration impact, and a maintainer's approval. The amendment is bounded, so it doesn't weaken the rule for products that have official icons.
 - **Alternatives considered**: Dropping the logo; the Microsoft 365 "Bot" glyph; a deviation justified only in the pull request (rejected: it would leave a non-negotiable principle broken).
 

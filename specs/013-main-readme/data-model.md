@@ -43,7 +43,7 @@ Phase 1 of [plan.md](./plan.md). The "data" is documentation content: blocks of 
 | Components | All seven glossary names: Users and personas, Microsoft 365 Copilot experience, Copilot Cowork experience, Extensibility plane, Data and action plane, Control plane, Observability |
 | Visual | D-02-17, unchanged, with alt text (30 words or fewer) and a caption linking its block in section 02, the generic D-02-01, and the source register |
 
-**Validation**: all seven names present (session check); no product names other than those in the component names; no status, prices, or numbers other than "five" stages.
+**Validation**: all seven names present (R-COMP and the session check); no product names other than those in the component names; no status, prices, or numbers other than "five" stages.
 
 ## Banner
 
@@ -67,7 +67,7 @@ Phase 1 of [plan.md](./plan.md). The "data" is documentation content: blocks of 
 | Rationale | No official Microsoft 365 Copilot icon exists; Copilot should be recognizable at first sight |
 | Expiry | 2027-11-28, or earlier when an official icon is published |
 | Review | Each quarterly compliance review re-checks Microsoft's architecture icon sets |
-| Mitigations | Logo once, only in the banner; source registered (S-558); trademark line; exception and amendment documented in the PR; revalidation item |
+| Mitigations | Logo once, only in the banner; source registered (S-558); trademark line; exception and amendment documented in the PR; the revalidation checklist's icon item names DR-140 |
 
 **State transitions**: active → closed (official icon published; the banner switches to it) or active → renewed (owner sets a new expiry at review) or active → removed (expiry reached without renewal; the banner keeps only the title text).
 
@@ -75,8 +75,8 @@ Phase 1 of [plan.md](./plan.md). The "data" is documentation content: blocks of 
 
 | Field | Description |
 |---|---|
-| Id | R-LINK, R-SAFE, R-VISION, R-SCOPE, R-OBJ, R-WORDS |
-| Input | The root README and the section 01 Summary |
+| Id | R-LINK, R-SAFE, R-VISION, R-SCOPE, R-OBJ, R-COMP, R-WORDS |
+| Input | The root README, the section 01 Summary, and the glossary's component names |
 | Result | A failure with the message in [validator-readme-checks.md](./contracts/validator-readme-checks.md#checks), or nothing |
 
-**Validation**: each negative test N1 to N5 produces exactly its expected failure, and the validator passes again after the revert (SC-009).
+**Validation**: each negative test N1 to N6 produces exactly its expected failure, and the validator passes again after the revert (SC-009).

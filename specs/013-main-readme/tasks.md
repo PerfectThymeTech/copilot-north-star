@@ -4,7 +4,7 @@
 
 **Prerequisites**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md), [data-model.md](./data-model.md), [contracts/](./contracts/), [quickstart.md](./quickstart.md)
 
-**Tests**: No test-first tasks were requested. Quality is enforced by `tools/validate-docs.ps1` (extended in US4 with the README checks and negative tests N1 to N5), the session check `check_013.py`, the banner review, and the reader test in [quickstart.md](./quickstart.md).
+**Tests**: No test-first tasks were requested. Quality is enforced by `tools/validate-docs.ps1` (extended in US4 with the README checks and negative tests N1 to N6), the session check `check_013.py`, the banner review, and the reader test in [quickstart.md](./quickstart.md).
 
 **Organization**: Tasks are grouped by user story. All commits and the PR title use Conventional Commits (`type(scope): description`).
 
@@ -42,8 +42,8 @@
   - download `https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg` to `C:\Users\mabuss\.copilot\session-state\9b36c187-7e54-41d1-ac03-8b19f3b824d5\files\logo-013\logo_copilot.svg` and confirm it is the 20 × 20 Copilot logo (2,958 bytes on 2026-11-28; if the size changed, re-render it and note the new size for S-558);
   - create `mark_013.py` from `mark_012.py`, with the path `specs\013-main-readme\tasks.md`;
   - create `compose_banner_013.py`: reads a JSON spec (background path, crop band, logo path, tile and logo sizes and position, title lines, tagline, font sizes, title, desc) and writes an SVG with `viewBox="0 0 1536 384"`, a clip path with corner radius 16, `role="img"` and `aria-labelledby` to `title` and `desc`, the cropped background as JPEG (quality about 82, base64), a white rounded-square tile, the logo bytes base64-encoded unmodified in an `image` element, and white text with a subtle shadow in the font stack "Segoe UI, Arial, sans-serif"; it never adds an "Illustrative" label;
-  - create `check_013.py` implementing [quickstart.md](./quickstart.md) section 3: the word count with the algorithm of [validator-readme-checks.md](./contracts/validator-readme-checks.md#word-count); the block order; the purpose sentence; the objective labels against the D-01-01 nodes; the seven component names; the six anchors of research R2 by GitHub slug rules; alt text at most 30 words; the banner size, dimensions, exactly one embedded logo, and no "Illustrative" text; git hygiene; and the DR-140, S-558, contributing, and revalidation entries.
-- [ ] T002 Commit the spec artifacts in `specs/013-main-readme/` (`spec.md`, `plan.md`, `research.md`, `data-model.md`, `contracts/`, `quickstart.md`, `tasks.md`, `checklists/`) with `docs(spec): add main README tasks`.
+  - create `check_013.py` implementing [quickstart.md](./quickstart.md) section 3: the word count with the algorithm of [validator-readme-checks.md](./contracts/validator-readme-checks.md#word-count); the block order; the purpose sentence; the objective labels against the D-01-01 nodes; the seven component names; the six anchors of research R2 by GitHub slug rules; alt text at most 30 words; the banner size, dimensions, exactly one embedded logo, and no "Illustrative" text; git hygiene; and the DR-140, S-558 ("Used in" reads "root README (banner)"), contributing (Landing page bullet and Icons sentence), revalidation (Target architecture icon item names DR-140), and Sync Impact Report entries.
+- [X] T002 Commit the spec artifacts in `specs/013-main-readme/` (`spec.md`, `plan.md`, `research.md`, `data-model.md`, `contracts/`, `quickstart.md`, `tasks.md`, `checklists/`) with `docs(spec): add main README tasks`.
 
 ---
 
@@ -52,8 +52,8 @@
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
 - [ ] T003 Amend the constitution, then record the logo exception and its source in one task, so the logo is allowed before it's used and the new source is never uncited (FR-017, FR-018):
-  - apply the amendment of [readme-artifacts.md](./contracts/readme-artifacts.md#constitution-amendment-specifymemoryconstitutionmd) and [research R11](./research.md#r11-constitution-amendment-for-the-logo-analysis-k1) to `.specify/memory/constitution.md`: the **Logo exception** passage in Principle II, "icons official or recorded as logo exceptions" in Workflow & Quality Gates, the version line `1.3.0` last amended 2026-11-28, and the Sync Impact Report at the top (if not already applied);
-  - append the S-558 row of [readme-artifacts.md](./contracts/readme-artifacts.md#source-register-s-558-in-docs12-appendixsource-registermd) to the table in `docs/12-appendix/source-register.md`, after S-557, with the byte size confirmed in T001;
+  - the constitution amendment of [research R11](./research.md#r11-constitution-amendment-for-the-logo-analysis-k1) is already applied and committed (`a816b7c`, Sync Impact Report updated during the second analysis pass): confirm `.specify/memory/constitution.md` reads version `1.3.0` with the **Logo exception** passage in Principle II;
+  - append the S-558 row of [readme-artifacts.md](./contracts/readme-artifacts.md#source-register-s-558-in-docs12-appendixsource-registermd) to the table in `docs/12-appendix/source-register.md`, after S-557, with "Used in" `root README (banner)` and the byte size confirmed in T001;
   - append DR-140 "Copilot logo in the README banner" from the same contract to the end of `docs/12-appendix/decision-log.md`, with all eight required fields plus **Owner** ("repository maintainer") and **Expires** ("2027-11-28, or earlier when Microsoft publishes an official Copilot icon in one of its architecture icon sets; each quarterly compliance review re-checks the icon sets, and the owner renews or closes the exception at expiry");
   - DR-136 stays unchanged (research R8);
   - run `pwsh -File tools/validate-docs.ps1`: 0 failures, 0 warnings (DR ids sequential, S-558 cited).
@@ -63,7 +63,7 @@
   - the headings `## Strategic objectives`, `## Scope`, `## Target architecture`, and `## Get started`, each empty;
   - the trademark line as the last line, in italics: "*Microsoft, Microsoft 365, Copilot, and the Copilot logo are trademarks of the Microsoft group of companies. This project isn't affiliated with or endorsed by Microsoft.*" (research R6).
 
-**Checkpoint**: The constitution allows the logo exception, the exception is recorded, and the README skeleton links the entry point. Commit `docs(constitution): add logo exception to Principle II (1.3.0)` and `docs(appendix): record Copilot logo exception and source`, then `docs(readme): add landing page skeleton`.
+**Checkpoint**: The constitution allows the logo exception, the exception is recorded, and the README skeleton links the entry point. Commit `docs(appendix): record Copilot logo exception and source`, then `docs(readme): add landing page skeleton` (the constitution amendment is already committed).
 
 ---
 
@@ -120,9 +120,9 @@
 
 ## Phase 6: User Story 4 - Trust that the README stays right (Priority: P3)
 
-**Goal**: The validator fails when the README's links or images break, its sentences or objective names drift from section 01, or it exceeds 200 words; the contributing guide and revalidation checklist name the README.
+**Goal**: The validator fails when the README's links or images break, its sentences or objective names drift from section 01, it stops naming a glossary component, or it exceeds 200 words; the contributing guide and revalidation checklist name the README.
 
-**Independent Test**: Negative tests N1 to N5 each produce exactly their expected failure, and the validator passes again after each revert (SC-009).
+**Independent Test**: Negative tests N1 to N6 each produce exactly their expected failure, and the validator passes again after each revert (SC-009).
 
 - [ ] T013 [P] [US4] Add the "Root README" block to `tools/validate-docs.ps1`, after the "Links, source ids, content safety (all pages)" block and before "Git hygiene", per [validator-readme-checks.md](./contracts/validator-readme-checks.md) (FR-016):
   - inputs: `README.md` at `$Root` (missing: `README.md is missing at the repository root`); the section 01 Summary with links replaced by their text, split into sentences after `.`, `!`, or `?` followed by whitespace; vision = first sentence, objectives = the sentence containing `define success:`, scope = last sentence (missing: `README check: cannot read the <name> sentence from the section 01 Summary`);
@@ -130,16 +130,17 @@
   - R-SAFE: the existing `$guid` and `$secret` patterns; messages `README.md contains a GUID-like identifier (possible tenant or object id)` and `README.md contains a possible secret`;
   - R-VISION and R-SCOPE: collapse runs of whitespace, including line breaks, to one space in the README text, then require the sentences verbatim; messages `README.md vision sentence differs from the section 01 Summary` and `README.md scope sentence differs from the section 01 Summary`;
   - R-OBJ: "exactly five" link titles matched by `\]\([^)\s]+\s+"([^"]+)"\)`; each, first letter lowercased, occurs in the objectives sentence, in order; messages `README.md has <n> objective link titles; expected 5`, `README.md objective '<title>' doesn't match the section 01 Summary`, `README.md objectives are out of order`;
+  - R-COMP: every name in the existing `$components` list (the glossary's "Architecture components" table) occurs in the README text, collapsed as for R-VISION, exactly as written (case-sensitive); message `README.md doesn't name the component '<name>'`;
   - R-WORDS: the word count algorithm (remove code fences and HTML comments; remove images; replace links with their text; drop lines containing `are trademarks of the Microsoft group of companies`; remove HTML tags; count whitespace tokens containing `[\p{L}\p{N}]`); message `README.md has <n> words (limit 200)`;
-  - add to the header synopsis: "and the repository's root README (links, images, sync with section 01, at most 200 words; specs/013-main-readme)".
-- [ ] T014 [US4] Run `pwsh -File tools/validate-docs.ps1` on the completed README: 0 failures, 0 warnings, and the README word count equals `check_013.py`'s. Then run negative tests N1 to N5 of [validator-readme-checks.md](./contracts/validator-readme-checks.md#negative-tests-sc-009) one at a time on `README.md`, confirm exactly the expected failure (R-VISION, R-SCOPE, R-OBJ, R-WORDS, R-LINK), restore with `git checkout -- README.md` (committed at the end of Phase 5), and confirm the validator passes again; record the five results for the PR (depends on T007 to T013).
-- [ ] T015 [P] [US4] Add the "Landing page" bullet from [readme-artifacts.md](./contracts/readme-artifacts.md#contributing-guide-one-bullet-in-docscontributingmd-conventions) at the end of the "Conventions" list in `docs/contributing.md`, word for word (FR-017).
+  - add to the header synopsis: "and the repository's root README (links, images, sync with section 01, glossary component names, at most 200 words; specs/013-main-readme)".
+- [ ] T014 [US4] Run `pwsh -File tools/validate-docs.ps1` on the completed README: 0 failures, 0 warnings, and the README word count equals `check_013.py`'s. Then run negative tests N1 to N6 of [validator-readme-checks.md](./contracts/validator-readme-checks.md#negative-tests-sc-009) one at a time on `README.md`, confirm exactly the expected failure (R-VISION, R-SCOPE, R-OBJ, R-WORDS, R-LINK, R-COMP), restore with `git checkout -- README.md` (committed at the end of Phase 5), and confirm the validator passes again; record the six results for the PR (depends on T007 to T013).
+- [ ] T015 [P] [US4] In `docs/contributing.md`, per [readme-artifacts.md](./contracts/readme-artifacts.md#contributing-guide-docscontributingmd-conventions), word for word (FR-017): add the "Landing page" bullet at the end of the "Conventions" list, and append the logo exception sentence to the existing **Icons** bullet: "Where no official icon set has an icon for a named Microsoft product, the constitution's logo exception allows its official logo, unmodified, recorded in a decision record with source, owner, and expiry (for example DR-140)." Then, in the Sync Impact Report of `.specify/memory/constitution.md`, change "⚠ pending (specs/013-main-readme, task T015)" to "✅ updated (specs/013-main-readme)".
 - [ ] T016 [P] [US4] In `docs/12-appendix/revalidation-checklist.md` (FR-017, FR-018):
   - "Target architecture items", "Pages to update": append "and the root [README](../../README.md) (component names)";
   - "Vision and scope items", "Pages to update": append "and the root [README](../../README.md)";
-  - "Vision and scope items": add the item "- [ ] Copilot logo exception (DR-140, expires 2027-11-28): check Microsoft's architecture icon sets for an official Copilot icon; replace the README banner logo when one exists; renew or close the exception [S-558], [S-005], [S-073]."
+  - "Target architecture items", the existing item "Official icons for products that have none in the published sets: …": insert before its source ids "; when an official Microsoft 365 Copilot icon is published, replace the Copilot logo in the README banner and close or renew the logo exception DR-140 (expires 2027-11-28)", and add `[S-558]` to its source ids; no separate item.
 
-**Checkpoint**: Drift, broken links, and growth past 200 words fail the validator. Commit `feat(validator): check root README links, sync, and length`, `docs(contributing): add landing page rule`, and `docs(appendix): add README revalidation items`.
+**Checkpoint**: Drift, broken links, a missing component name, and growth past 200 words fail the validator. Commit `feat(validator): check root README links, sync, components, and length`, `docs(contributing): add landing page rule and logo exception`, and `docs(appendix): add README revalidation items`.
 
 ---
 
@@ -157,7 +158,7 @@
 ### Phase Dependencies
 
 - **Setup (Phase 1)**: none.
-- **Foundational (Phase 2)**: depends on Setup. It blocks all stories: the constitution amendment, DR-140, and S-558 must exist before the logo is used, and the skeleton fixes the block positions.
+- **Foundational (Phase 2)**: depends on Setup. It blocks all stories: the constitution amendment (already committed), DR-140, and S-558 must exist before the logo is used, and the skeleton fixes the block positions.
 - **User stories (Phases 3–6)**: depend on Foundational. The README tasks (T007 to T012) edit the same file and run one at a time. T005, T013, T015, and T016 touch other files and can run in parallel with them.
 - **Polish (Phase 7)**: depends on all previous phases.
 
@@ -173,7 +174,7 @@
 ```text
 Task: "Generate the banner background with the image tool"                       (T005)
 Task: "Add the Root README block to tools/validate-docs.ps1"                      (T013)
-Task: "Add the Landing page bullet to docs/contributing.md"                        (T015)
+Task: "Add the Landing page bullet and Icons sentence to docs/contributing.md"   (T015)
 Task: "Edit docs/12-appendix/revalidation-checklist.md"                            (T016)
 ```
 

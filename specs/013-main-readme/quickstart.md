@@ -14,11 +14,11 @@ Validation guide for [plan.md](./plan.md). It proves the README, the banner, the
 pwsh -File tools/validate-docs.ps1
 ```
 
-Expected: `PASSED: 0 failures, 0 warning(s)` (SC-008), with the root README checked by R-LINK, R-SAFE, R-VISION, R-SCOPE, R-OBJ, and R-WORDS.
+Expected: `PASSED: 0 failures, 0 warning(s)` (SC-008), with the root README checked by R-LINK, R-SAFE, R-VISION, R-SCOPE, R-OBJ, R-COMP, and R-WORDS.
 
 ## 2. Negative tests (SC-009)
 
-The README is committed at the end of Phase 5, so `git checkout -- README.md` restores the new version. Run N1 to N5 of [validator-readme-checks.md](./contracts/validator-readme-checks.md#negative-tests-sc-009) one at a time: make the edit, run the validator, confirm exactly the expected failure, then restore the file with `git checkout -- README.md` and confirm the validator passes again.
+The README is committed at the end of Phase 5, so `git checkout -- README.md` restores the new version. Run N1 to N6 of [validator-readme-checks.md](./contracts/validator-readme-checks.md#negative-tests-sc-009) one at a time: make the edit, run the validator, confirm exactly the expected failure, then restore the file with `git checkout -- README.md` and confirm the validator passes again.
 
 ## 3. Session check
 
@@ -35,7 +35,7 @@ Run the session check `check_013.py` (not committed). Expected, all PASS:
 | Alt text | Banner and D-02-17 alt text at most 30 words each (SC-005) |
 | Banner | At most about 400 KB; 1536 × 384; one embedded logo; no "Illustrative" text (SC-006) |
 | Git hygiene | No raw generated image, no file under `docs/assets/`, no icon set tracked |
-| Registers | DR-140 has Owner and Expires; S-558 is cited by DR-140; the revalidation item and the contributing bullet exist (FR-017, FR-018) |
+| Registers | DR-140 has Owner and Expires; S-558 is cited by DR-140 and its "Used in" reads "root README (banner)"; the Target architecture icon item names DR-140; the contributing Landing page bullet and Icons sentence exist; the constitution's Sync Impact Report marks the contributing guide updated (FR-017, FR-018) |
 
 ### Claims review (SC-007)
 

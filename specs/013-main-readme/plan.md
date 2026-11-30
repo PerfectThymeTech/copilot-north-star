@@ -27,13 +27,14 @@ Rewrite the repository's root `README.md` as a short, engaging landing page of a
 - **Logo**: Microsoft publishes no Microsoft 365 Copilot icon in its architecture icon sets (checked 2026-11-28), so the banner uses the Copilot logo that Microsoft Learn serves (S-558), unmodified. This is a logo exception under constitution Principle II, which this feature amends to version 1.3.0 to allow it, recorded in DR-140 with:
   - owner: the repository maintainer;
   - expiry: 2027-11-28, re-checked each quarter;
-  - mitigations: a trademark and non-endorsement line in the README, the amendment and exception documented in the PR, and a revalidation item (research R5, R6, R8, R11).
+  - mitigations: a trademark and non-endorsement line in the README, the amendment and exception documented in the PR, and the revalidation checklist's icon item extended for DR-140 (research R5, R6, R8, R11).
 
 ### Validator
 
 `tools/validate-docs.ps1` gains a "Root README" block that fails when (research R7):
 - a link or image breaks;
 - the vision sentence, the scope sentence, or an objective's full name drifts from the section 01 Summary;
+- a glossary component name is missing;
 - the README exceeds 200 counted words.
 
 ### Decisions
@@ -65,15 +66,23 @@ Analysis decisions (asked one per finding in `/speckit-analyze` on 2026-11-28; r
 - the caption says "product facts are cited in the linked sections, with verification dates in the source register" (I2);
 - T017 adds a claims review for SC-007 (E1).
 
+Second analysis pass (2026-11-28; recorded in the spec as "analysis decision 2026-11-28, second pass" where they change the spec):
+- the contributing guide's Icons rule gains one sentence on the logo exception, and the constitution's Sync Impact Report lists the contributing guide as runtime guidance to update (C1);
+- FR-003 drops "terms link to the glossary": the README explains no terms (U1);
+- the existing Target architecture icon item in the revalidation checklist is extended for DR-140 instead of adding a new item (D1);
+- a seventh validator check, R-COMP, requires every glossary component name in the README, with negative test N6 (E1);
+- T002 and the constitution part of T003 are marked done (I1);
+- S-558's "Used in" reads "root README (banner)", because "00" denotes `docs/README.md` in the diagram index (I2).
+
 ### Edits outside the README (FR-017)
 
 - `docs/images/north-star-banner.svg` (new).
-- `.specify/memory/constitution.md`: the logo exception in Principle II, version 1.3.0, with a Sync Impact Report.
+- `.specify/memory/constitution.md`: the logo exception in Principle II, version 1.3.0, with a Sync Impact Report that lists the contributing guide as updated runtime guidance.
 - `tools/validate-docs.ps1`: the "Root README" block and a header line.
-- `docs/contributing.md`: one "Landing page" bullet under Conventions.
+- `docs/contributing.md`: one "Landing page" bullet under Conventions, and one sentence on the logo exception in the Icons convention.
 - `docs/12-appendix/decision-log.md`: DR-140.
 - `docs/12-appendix/source-register.md`: S-558.
-- `docs/12-appendix/revalidation-checklist.md`: the root README in two "Pages to update" lines, and one logo exception item.
+- `docs/12-appendix/revalidation-checklist.md`: the root README in two "Pages to update" lines, and the existing Target architecture item on official icons extended for DR-140.
 
 No change to `docs/README.md`, sections 01 to 11, diagrams, the diagram index, the glossary, or the traceability view.
 
@@ -91,7 +100,7 @@ No change to `docs/README.md`, sections 01 to 11, diagrams, the diagram index, t
 
 **Testing**:
 - `tools/validate-docs.ps1`, extended, with 0 failures and 0 warnings;
-- negative tests N1 to N5 for the new checks;
+- negative tests N1 to N6 for the new checks;
 - the session check, the banner review, and the reader test in [quickstart.md](./quickstart.md).
 
 **Target Platform**: GitHub rendering of the repository home (light and dark themes, wide and narrow windows), and a local Markdown preview
@@ -113,7 +122,7 @@ No change to `docs/README.md`, sections 01 to 11, diagrams, the diagram index, t
 **Scale/Scope**:
 - 1 README rewritten (8 blocks, 2 images, about 15 links).
 - 1 banner created.
-- 1 validator block with 6 checks.
+- 1 validator block with 7 checks.
 - 3 register and guide files edited.
 
 ## Constitution Check
@@ -134,7 +143,7 @@ Evaluated against `.specify/memory/constitution.md` v1.3.0, as amended by this f
 | Conventional Commits, PR compliance check, and amendments | Applied; the PR carries the compliance check, the amendment's rationale, migration impact, and Sync Impact Report, and needs a maintainer's approval before merge. | Pass |
 
 **Post-design re-check (after Phase 1 and the analysis)**: Pass.
-- The contracts limit the logo to the banner and require the trademark line, the S-558 entry, DR-140, and the revalidation item.
+- The contracts limit the logo to the banner and require the trademark line, the S-558 entry, DR-140, and the extended revalidation icon item.
 - The validator checks keep the README in sync with section 01, so it can't drift from the single home of the vision.
 - No NEEDS CLARIFICATION remains.
 
@@ -158,7 +167,7 @@ flowchart TB
   DH["Documentation home (docs/README.md)"]
   S01["Section 01: objectives, scope, starting pages"]
   S02["Section 02: D-02-17 and component table"]
-  V["Validator: links, sync with section 01, at most 200 words"]
+  V["Validator: links, sync with section 01, component names, at most 200 words"]
   B --> O --> E --> OBJ --> S --> A --> G
   E --> DH
   OBJ --> S01
@@ -169,13 +178,14 @@ flowchart TB
   V -.->|"checks"| O
   V -.->|"checks"| OBJ
   V -.->|"checks"| S
+  V -.->|"checks"| A
 ```
 
 **Legend**: Rectangles are the README blocks, in reading order, and the pages they route to. Solid arrows are reading order and links; dashed arrows are validator checks.
 
 **Caption**: Supports the decision on how a 200-word landing page orients every visitor and routes them to the single homes, while the validator keeps it in sync with section 01.
 
-**Description**: The visitor moves from the banner through the overview, the entry link, the objectives, the scope, and the architecture to the closing links. The entry link and the closing links lead to the documentation home; the objectives, scope, and where each role starts lead to section 01; the architecture leads to section 02. The validator checks the vision sentence, the objective names, and the scope sentence against section 01.
+**Description**: The visitor moves from the banner through the overview, the entry link, the objectives, the scope, and the architecture to the closing links. The entry link and the closing links lead to the documentation home; the objectives, scope, and where each role starts lead to section 01; the architecture leads to section 02. The validator checks the vision sentence, the objective names, and the scope sentence against section 01, and the component names against the glossary.
 
 ### Product-specific design view
 
@@ -229,16 +239,16 @@ README.md                              # Rewritten landing page
 .specify/memory/constitution.md        # Principle II logo exception (v1.3.0)
 LICENSE                                # Linked, unchanged
 tools/
-└── validate-docs.ps1                  # "Root README" block (six checks)
+└── validate-docs.ps1                  # "Root README" block (seven checks)
 docs/
 ├── images/
 │   └── north-star-banner.svg          # New banner with the Copilot logo (DR-140)
-├── contributing.md                    # "Landing page" bullet
+├── contributing.md                    # "Landing page" bullet; logo exception in the Icons convention
 ├── 02-target-architecture/diagrams/enterprise-architecture.drawio.svg   # D-02-17, embedded unchanged
 └── 12-appendix/
     ├── decision-log.md                # DR-140
     ├── source-register.md             # S-558
-    └── revalidation-checklist.md      # Root README in Pages to update; logo exception item
+    └── revalidation-checklist.md      # Root README in Pages to update; icon item extended for DR-140
 ```
 
 **Structure Decision**: The root README stays the landing page and `docs/README.md` the entry point. All media stays under `docs/`, in a new `docs/images/` folder, because `docs/assets/` is reserved for untracked icon sets.
