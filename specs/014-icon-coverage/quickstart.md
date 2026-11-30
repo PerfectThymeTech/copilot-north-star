@@ -107,6 +107,7 @@ Then run the negative tests N1 to N6 from [validator-icon-checks.md](./contracts
 - The constitution reads version 1.4.0, with the Principle II text, the reworded product-specific tier line, and the Sync Impact Report from the contract.
 - The decision log:
   - has DR-141 and DR-142 in sequence;
+  - DR-005 carries "Amended by: DR-141 (2026-11-30)";
   - DR-140 carries "Amended by: DR-142 (2026-11-30)".
 - The source register ends with the new rows. The contributing guide's Icons bullet matches the contract.
 - The revalidation item lists the products still shown by logo or glyph.

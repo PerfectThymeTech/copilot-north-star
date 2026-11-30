@@ -264,6 +264,7 @@ Placement rules:
 - **Decision**:
   - **DR-141**: "Icon coverage: relaxed icon rule, icon register, and icon checks". It records the rule, the replacement design, the register, the uniqueness rule, and the validator checks.
   - **DR-142**: "Logo exceptions in diagrams". It holds one table (product or vendor, logo source id, owner), the shared expiry 2027-11-30, the trademark risk and mitigations, and the rejected logos (SharePoint, Edge, Office, Anthropic, GitHub).
+  - **DR-005** gains "Amended by: DR-141 (2026-11-30)", because its rule "Where no official icon exists, use a labeled neutral shape and record the gap" no longer holds.
   - **DR-140** gains "Amended by: DR-142 (2026-11-30)", because its "No other page uses the logo" no longer holds.
   - **Sources**:
     - S-559 Fluent UI System Icons;

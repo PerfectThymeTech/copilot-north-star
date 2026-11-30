@@ -104,6 +104,9 @@ Third analysis pass (2026-11-30):
 Fourth analysis pass (2026-11-30):
 - U1: uniqueness compares a normalized glyph identity, so the same glyph in another size, style, or color counts as the same icon. This applies to validator check I-UNI, T008, the session check, the data model, FR-004, and FR-012.
 
+Fifth analysis pass (2026-11-30):
+- E1: research R15 and quickstart scenario 8 cover DR-005's "Amended by: DR-141" line as well as DR-140's.
+
 ### Edits (FR-013)
 
 - **Diagrams**: the product-specific `.drawio.svg` files that change (expected: nearly all 97).
