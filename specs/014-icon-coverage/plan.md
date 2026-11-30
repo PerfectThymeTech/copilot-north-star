@@ -101,6 +101,9 @@ Third analysis pass (2026-11-30):
 - I3: T001 syncs the stale label before taking the baseline.
 - I4: S-563 to S-565 are "Used in" the icon register and the decision log.
 
+Fourth analysis pass (2026-11-30):
+- U1: uniqueness compares a normalized glyph identity, so the same glyph in another size, style, or color counts as the same icon. This applies to validator check I-UNI, T008, the session check, the data model, FR-004, and FR-012.
+
 ### Edits (FR-013)
 
 - **Diagrams**: the product-specific `.drawio.svg` files that change (expected: nearly all 97).

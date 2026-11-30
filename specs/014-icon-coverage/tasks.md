@@ -116,7 +116,7 @@ For section `<NN>` in `docs/<NN-folder>/`:
   | Option | Checks |
   |---|---|
   | `--placeholders` | Placeholder cells per diagram against `<session>\exceptions-014.json` |
-  | `--consistency` | Names with different icon fingerprints; register rows whose variants differ; icon files used by two rows except family logos |
+  | `--consistency` | Names with different icon fingerprints; register rows whose variants differ; glyph identities (per [validator-icon-checks.md](./contracts/validator-icon-checks.md#glyph-identity)) used by two rows except family logos |
   | `--forbidden` | The bytes of `docs/assets/icons/powerplatform/CopilotStudio_scalable.svg` in any `.drawio.svg` or image |
   | `--structure` | Node ids, edges, markers, and captions against `<session>\specs-pre-014\` |
   | `--size` | Every file at most 400 KB |
@@ -159,7 +159,7 @@ For section `<NN>` in `docs/<NN-folder>/`:
   6. Create `<session>\tools\apply_register_014.py`, which rewrites a section's specs from the map (the `icon` field, string or list) without touching any other field.
   7. Verify, and stop if any fails:
      - every name maps;
-     - "no two rows name the same icon file, unless every row sharing it except at most one has the kind family logo";
+     - "no two rows use the same glyph identity, unless every row sharing it except at most one has the kind family logo", with identities normalized as [validator-icon-checks.md](./contracts/validator-icon-checks.md#glyph-identity) defines, so the same glyph in another size, style, or color counts as the same icon;
      - every icon file exists;
      - no Copilot Studio file is used.
   8. Render a draft icon sheet to `<session>\render\` and view it for duplicates and wrong icons.
@@ -264,7 +264,7 @@ Each section task also aligns that section's existing icon nodes to the register
 - [ ] T023 [US2] Add the validator's icon block, part 2, to `tools/validate-docs.ps1` (depends on T022):
   - **I-CON**: one name, or one multi-icon node's or chip's set of names, with different fingerprint tuples across diagrams;
   - **I-VAR**: the listed variants of one register row showing different icons;
-  - **I-UNI**: one icon file in two or more rows when more than one of them isn't a "family logo" row.
+  - **I-UNI**: one glyph identity (the icon file name normalized per the contract's "Glyph identity" rule) in two or more rows when more than one of them isn't a "family logo" row.
 
   Use the message patterns in the contract. Run the validator (0 failures, 0 warnings), then negative tests N2, N3, and N4, each restored; append the outputs to `<session>\neg-tests-014.txt`. Commit `feat(validator): add icon consistency and uniqueness checks`.
 - [ ] T024 [US2] Audit consistency across sections and the register variants in `docs/12-appendix/icon-register.md` (depends on T023):

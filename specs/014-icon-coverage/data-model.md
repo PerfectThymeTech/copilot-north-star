@@ -46,7 +46,7 @@ A placeholder may remain only if its name is on the exception list.
 
 Rules:
 - Each row has exactly one icon (SC-002).
-- No two rows name the same icon file, unless every row sharing it except at most one has the kind "family logo". The Copilot logo is shared by Microsoft 365 Copilot (logo exception) and its family-logo rows (FR-004, FR-012).
+- No two rows use the same glyph identity, unless every row sharing it except at most one has the kind "family logo". The glyph identity is the icon file name normalized as [validator-icon-checks.md](./contracts/validator-icon-checks.md#glyph-identity) defines, so the same glyph in another size, style, or color counts as the same icon. The Copilot logo is shared by Microsoft 365 Copilot (logo exception) and its family-logo rows (FR-004, FR-012).
 - Every name in every product-specific diagram maps to one row: as a listed variant, or by the type of a concept type.
 - Every third-party logo row has an attribution in the page's trademark section.
 

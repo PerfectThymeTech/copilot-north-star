@@ -40,7 +40,7 @@ python <session>/tools/check_014.py --consistency
 Expected:
 - 0 names with more than one icon (28 on 2026-11-30);
 - 0 register rows whose variants show different icons;
-- 0 icon files used by two rows, except family logos.
+- 0 glyphs used by two rows, comparing glyph identities that ignore size, style, and color variants, except family logos.
 
 Then a manual check: pick five products that appear in several sections (for example Microsoft 365 Copilot, Copilot Cowork, Microsoft Purview, Microsoft Entra ID, and Microsoft Agent 365) and open their diagrams; each shows the same icon everywhere.
 

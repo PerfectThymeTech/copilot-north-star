@@ -34,6 +34,20 @@
    - the icons are the fingerprints of its image cells in document order.
 5. Nodes with an empty name are skipped by I-CON and I-VAR.
 
+### Glyph identity
+
+I-UNI compares icon file names after normalizing each to a glyph identity (analysis decision 2026-11-30, fourth pass):
+1. Take the file name without its extension, in lowercase.
+2. Remove a trailing parenthetical, such as " (1)" or " (product family)".
+3. Remove an Entra variant suffix: " color icon", " bw icon", or " filled bw icon".
+4. Replace spaces and hyphens with underscores.
+5. Remove a Fluent suffix `_<size>_<style>`, where size is 10, 12, 16, 20, 24, 28, 32, or 48 and style is regular, filled, color, or light.
+6. Remove a Microsoft 365 color-variant suffix: `_dark`, `_gray`, or `_light`, optionally preceded by `_blue` or `_teams`.
+
+For example:
+- "People Team.svg" (any color folder) and `people_team_48_color.svg` are both `people_team`;
+- "Microsoft Entra ID color icon.svg" and "Microsoft Entra ID BW icon.svg" are both `microsoft_entra_id`.
+
 ## Checks
 
 | Id | Fails when | Message (pattern) |
@@ -42,7 +56,7 @@
 | I-PH | A placeholder's name is not on the exception list | `<diagram> has a placeholder '<name>' that is not on the icon register's exception list` |
 | I-CON | One name maps to two or more different fingerprint tuples across product-specific diagrams | `'<name>' shows different icons in <diagram A> and <diagram B>` |
 | I-VAR | Within one register row, the single-icon nodes named by its listed variants have two or more different fingerprints | `icon-register.md row <n> '<row name>': variants show different icons (<variant A> in <diagram A>, <variant B> in <diagram B>)` |
-| I-UNI | An icon file name appears in two or more rows, and more than one of those rows has a kind other than `family logo` | `icon-register.md: icon file '<file>' is used by rows <n>, <m>` |
+| I-UNI | A glyph identity appears in two or more rows, and more than one of those rows has a kind other than `family logo` | `icon-register.md: glyph '<identity>' is used by rows <n> ('<file n>'), <m> ('<file m>')` |
 
 Allowed kinds:
 - official icon set;
@@ -67,7 +81,7 @@ Each test edits a scratch copy in the working tree, runs the validator, checks t
 | N1 | In one regenerated diagram, change one icon node's style back to the placeholder style (`dashed=1;fillColor=#ffffff;strokeColor=#605e5c;verticalLabelPosition=bottom`, no `image=`) | I-PH names the diagram and the placeholder |
 | N2 | In one diagram, replace the base64 of a named product's icon (for example Microsoft Entra ID) with another icon's base64 | I-CON names the product and two diagrams |
 | N3 | In one diagram, give a node named by a listed variant (for example "Audit (CopilotInteraction)") another glyph's base64, where no other node has that exact name | I-VAR names the row and both variants |
-| N4 | In the register, set a non-family-logo row's icon file to another non-family-logo row's file | I-UNI names the file and both rows |
+| N4 | In the register, set a non-family-logo row's icon file to another size or style of another non-family-logo row's glyph (for example `people_team_24_regular.svg` where a row uses "People Team.svg") | I-UNI names the glyph identity and both rows |
 | N5 | In the register, delete the `## Register` heading | I-REG reports the missing table |
 | N6 | Add a placeholder's name to the exceptions table with an empty reason | I-REG reports the empty reason |
 

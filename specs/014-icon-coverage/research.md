@@ -238,7 +238,7 @@ Placement rules:
 | I-PH | A placeholder cell (`dashed=1`, `fillColor=#ffffff`, `strokeColor=#605e5c`, `verticalLabelPosition=bottom`) has a name not on the exception list |
 | I-CON | One name shows different icon fingerprints (SHA-256 of the embedded base64, as an ordered tuple for multi-icon nodes) across diagrams |
 | I-VAR | The variants listed in one register row show different fingerprints |
-| I-UNI | Two register rows name the same icon file and the family-logo exemption doesn't apply |
+| I-UNI | Two register rows share a glyph identity (the icon file name with size, style, and color variants normalized away) and the family-logo exemption doesn't apply |
 
   The register page is also added to the light appendix checks.
 - **Rationale**:
