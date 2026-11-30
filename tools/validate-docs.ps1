@@ -6,7 +6,8 @@
   specs/002-licensing-cost-management/contracts/ (every page in a section folder,
   reference-style diagram Steps lists), and
   specs/003-governance-operating-model/contracts/ (optional 'length-justification' front matter
-  for pages above 900 words).
+  for pages above 900 words), and the repository's root README (links, images, sync with
+  section 01, glossary component names, at most 200 words; specs/013-main-readme).
 .DESCRIPTION
   Failures make the script exit with code 1. Warnings are reported but do not fail the run.
   Requires PowerShell 7+. No external dependencies.
@@ -402,6 +403,76 @@ foreach ($svg in (Get-ChildItem $docs -Recurse -Filter *.drawio.svg -File | Wher
   $stripped = $t -replace 'base64,[A-Za-z0-9+/=]+', 'base64,'
   $stripped = $stripped -replace 'image=data:image/svg\+xml,[A-Za-z0-9+/=]+', 'image=data:'
   if ($stripped -match $guid) { Fail "$(Rel $svg.FullName) contains a GUID-like identifier" }
+}
+
+# ---------- Root README (landing page; specs/013-main-readme) ----------
+$rootReadme = Read-Text (Join-Path $Root 'README.md')
+if (-not $rootReadme) { Fail 'README.md is missing at the repository root' }
+else {
+  # R-LINK: relative links and images resolve from the repository root
+  $inFence = $false
+  $ln = 0
+  foreach ($line in ($rootReadme -split "`r?`n")) {
+    $ln++
+    if ($line -match '^```') { $inFence = -not $inFence; continue }
+    if ($inFence) { continue }
+    foreach ($m in [regex]::Matches($line, '\]\(([^)\s]+)(?:\s+"[^"]*")?\)')) {
+      $target = $m.Groups[1].Value
+      if ($target -match '^(https?:|mailto:|#)') { continue }
+      $path = ($target -split '#')[0]
+      if (-not $path) { continue }
+      if (-not (Test-Path -LiteralPath (Join-Path $Root $path))) { Fail "README.md:$ln broken link '$target'" }
+    }
+  }
+
+  # R-SAFE
+  if ($rootReadme -match $guid) { Fail 'README.md contains a GUID-like identifier (possible tenant or object id)' }
+  if ($rootReadme -match $secret) { Fail 'README.md contains a possible secret' }
+
+  # Sentences of the section 01 Summary, with links replaced by their text and whitespace collapsed
+  $s01 = Read-Text (Join-Path $docs '01-vision-and-scope/index.md')
+  $summary = ''
+  if ($s01) { $summary = [regex]::Match($s01, '(?ms)^## Summary\s*$(.*?)(?=^## )').Groups[1].Value }
+  $summary = (($summary -replace '\[([^\]]*)\]\([^)]*\)', '$1') -replace '\s+', ' ').Trim()
+  $sentences = @(if ($summary) { [regex]::Split($summary, '(?<=[.!?])\s+') | Where-Object { $_ } })
+  $vision = if ($sentences.Count -gt 0) { $sentences[0] } else { $null }
+  $objectives = $sentences | Where-Object { $_ -match 'define success:' } | Select-Object -First 1
+  $scope = if ($sentences.Count -gt 1) { $sentences[-1] } else { $null }
+  $flat = $rootReadme -replace '\s+', ' '
+
+  # R-VISION, R-SCOPE
+  if (-not $vision) { Fail 'README check: cannot read the vision sentence from the section 01 Summary' }
+  elseif (-not $flat.Contains($vision)) { Fail 'README.md vision sentence differs from the section 01 Summary' }
+  if (-not $scope) { Fail 'README check: cannot read the scope sentence from the section 01 Summary' }
+  elseif (-not $flat.Contains($scope)) { Fail 'README.md scope sentence differs from the section 01 Summary' }
+
+  # R-OBJ: five link titles carry the objective names of the section 01 Summary, in order
+  if (-not $objectives) { Fail 'README check: cannot read the objectives sentence from the section 01 Summary' }
+  else {
+    $titles = @([regex]::Matches($rootReadme, '\]\([^)\s]+\s+"([^"]+)"\)') | ForEach-Object { $_.Groups[1].Value })
+    if ($titles.Count -ne 5) { Fail "README.md has $($titles.Count) objective link titles; expected 5" }
+    $last = -1
+    foreach ($title in $titles) {
+      $name = $title.Substring(0, 1).ToLowerInvariant() + $title.Substring(1)
+      $pos = $objectives.IndexOf($name, [System.StringComparison]::Ordinal)
+      if ($pos -lt 0) { Fail "README.md objective '$title' doesn't match the section 01 Summary" }
+      elseif ($pos -lt $last) { Fail 'README.md objectives are out of order' }
+      else { $last = $pos }
+    }
+  }
+
+  # R-COMP: every glossary component is named
+  foreach ($c in $components) {
+    if (-not $flat.Contains($c)) { Fail "README.md doesn't name the component '$c'" }
+  }
+
+  # R-WORDS: rendered text only (no alt text, trademark line, link targets or titles, separators)
+  $w = $rootReadme -replace '(?s)```.*?```', '' -replace '(?s)<!--.*?-->', ''
+  $w = $w -replace '!\[[^\]]*\]\([^)]*\)', '' -replace '\[([^\]]*)\]\([^)]*\)', '$1'
+  $w = (($w -split "`r?`n") | Where-Object { $_ -notmatch 'are trademarks of the Microsoft group of companies' }) -join "`n"
+  $w = $w -replace '<[^>]+>', ''
+  $words = @($w -split '\s+' | Where-Object { $_ -match '[\p{L}\p{N}]' }).Count
+  if ($words -gt 200) { Fail "README.md has $words words (limit 200)" }
 }
 
 # ---------- Git hygiene ----------
