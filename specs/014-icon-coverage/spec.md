@@ -1,0 +1,176 @@
+# Feature Specification: Icon Coverage
+
+**Feature Branch**: `014-icon-coverage`
+
+**Created**: 2026-11-30
+
+**Status**: Draft
+
+**Input**: User description: "So many images just have placeholders instead of Icons. Find the appropriate icons for each component and replace the placeholders to improve visual clarity and consistency across all sections. Use a relaxed rule to find the right icons. At the end of this spec, there should be an icon for all services and features except for rare exceptions. Update all diagrams and also re-generate images if required."
+
+## Context
+
+The documentation carries two kinds of visuals:
+
+- **Diagrams**: every section has a generic diagram (inline Mermaid, vendor-neutral by constitution Principle II) and product-specific diagrams. There are 97 product-specific diagrams (`.drawio.svg`) in sections 01 to 11.
+- **Illustrations**: eight AI-generated illustrations composed with the section 02 method (DR-136): three in section 01, four in section 02, and the README banner.
+
+Today's icon rule (constitution Principle II, contributing guide "Icons"): use official icons from Microsoft icon sets, unmodified; where none exists, use a generic glyph or a labeled neutral shape and say so in the legend. Since constitution version 1.3.0, a product's official logo, as served by Microsoft on a Microsoft website, may be used as a recorded logo exception when no icon set has an icon for it; DR-140 (the Copilot logo in the README banner) is the only one so far.
+
+An inventory on 2026-11-30 found:
+
+- **308 labeled neutral shapes** (white dashed boxes with a product or feature name) in **82 of the 97** product-specific diagrams, next to 877 icons. By section: 01: 3; 02: 60; 03: 2; 04: 7; 05: 30; 06: 28; 07: 43; 08: 39; 09: 44; 10: 28; 11: 24.
+- **230 distinct labels**. The most frequent: Copilot Cowork (13), Microsoft 365 Copilot (10), Microsoft Purview (9), Copilot Chat (8), Work IQ (6), Microsoft Defender XDR (5), Microsoft Graph (4), Message center (3), Microsoft Purview audit (3), and vendor-hosted MCP servers (3). Others are product features (sensitivity labels, DLP, audit, eDiscovery, Insider Risk Management, Copilot usage reports, the Copilot Dashboard), other Microsoft products (Microsoft Edge, Viva Engage, Viva Insights, the Microsoft 365 admin center), organization-built or third-party parts (an ITSM tool, remote MCP servers, AI model providers), and process items (exceptions, alerts, unapproved AI apps).
+- The local official icon sets have no icon for, among others, Microsoft 365 Copilot, Copilot Chat, Copilot Cowork, Microsoft Purview, Microsoft Graph, Work IQ, Viva, Microsoft Edge, Outlook, SharePoint, OneDrive, or the Microsoft 365 admin center. The revalidation checklist tracks this gap.
+- Illustrations: the section 02 platform hero and trust boundaries illustrations each carry two labeled shapes; the section 01 hero and journey illustrations carry no product icons or names by decision (2026-11-27); the README banner carries the Copilot logo (DR-140).
+
+Every product-specific diagram has a Legend that names its icon sets and its icon gaps, and some descriptions and known limitations mention labeled neutral shapes.
+
+## Clarifications
+
+### Session 2026-11-30
+
+- Q: Which icon sources may the relaxed rule use? → A: Official Microsoft icon sets first; then a Microsoft product's official logo from a Microsoft website (logo exception); for a product feature, its product's icon or a fitting glyph from Microsoft's own icon libraries; for a named third-party product or vendor, its official logo from the vendor's own brand or press resources, which needs a constitution amendment; and a fitting generic Microsoft glyph for unnamed, organization-chosen, or organization-built parts.
+
+## User Scenarios & Testing *(mandatory)*
+
+### User Story 1 - Recognize every product at a glance (Priority: P1)
+
+An executive sponsor, an enterprise architect, or a platform owner looks at any product-specific diagram and recognizes each Microsoft service and feature from its icon, without reading every label.
+
+**Why this priority**: Placeholders make a third of the product-specific diagrams look unfinished and slow down recognition, which is the point of the product-specific tier.
+
+**Independent Test**: Open the product-specific diagrams of one section that had placeholders; every Microsoft service and feature shows an icon next to its name, and no placeholder remains except a listed exception.
+
+**Acceptance Scenarios**:
+
+1. **Given** a product-specific diagram that showed a labeled neutral shape for a Microsoft service or feature, **When** the reader opens it, **Then** that item shows an icon next to its unchanged label at the same position.
+2. **Given** all 97 product-specific diagrams, **When** they are checked, **Then** no labeled neutral shape remains except the items on the exception list, each with its reason.
+3. **Given** an updated diagram, **When** it's viewed at slide size and in grayscale, **Then** every icon and label stays legible and nothing overlaps.
+
+---
+
+### User Story 2 - See the same icon for the same thing everywhere (Priority: P1)
+
+A reader moving across sections sees the same icon for the same product or feature every time, so icons become a reliable visual language.
+
+**Why this priority**: The placeholders use 230 different labels, often for the same thing ("Audit", "Microsoft Purview audit", "Audit (CopilotInteraction)"); without one mapping, new icons would be inconsistent across sections.
+
+**Independent Test**: Pick five products or features that appear in several sections; each shows the same icon in every diagram.
+
+**Acceptance Scenarios**:
+
+1. **Given** one product or feature shown in several diagrams, **When** the reader compares them, **Then** it has the same icon everywhere.
+2. **Given** the icon register, **When** a contributor looks up a product or feature, **Then** they find exactly one icon, its source, and the label variants it covers.
+
+---
+
+### User Story 3 - Trust that every icon is legitimate (Priority: P2)
+
+A reviewer checks that every icon comes from an allowed source, is unmodified, and is recorded, so the relaxed rule doesn't weaken the constitution.
+
+**Why this priority**: A relaxed rule widens the sources; without traceability, a model-drawn or wrong icon could slip in.
+
+**Independent Test**: Pick ten new icons; each traces to an allowed source in the icon register, and each product logo used under the logo exception has a decision record with source, owner, and expiry.
+
+**Acceptance Scenarios**:
+
+1. **Given** any icon in a diagram or illustration, **When** the reviewer traces it, **Then** it comes from an allowed source in the icon register and is unmodified.
+2. **Given** a diagram's Legend, **When** it's compared with the icons shown, **Then** it names exactly the icon sources shown and any remaining gaps.
+3. **Given** a product shown with its official logo, **When** the reviewer checks it, **Then** a decision record holds its source, owner, and expiry, and the revalidation checklist re-checks it quarterly.
+
+---
+
+### User Story 4 - Illustrations match the diagrams (Priority: P3)
+
+A stakeholder sees the same icons in the illustrations as in the diagrams, where the illustrations show products at all.
+
+**Why this priority**: Illustrations are secondary to diagrams, but labeled shapes in them look inconsistent once the diagrams have icons.
+
+**Independent Test**: Open the section 02 illustrations; the labeled shapes for products have become the register's icons, and the section 01 hero and journey still show no product icons.
+
+**Acceptance Scenarios**:
+
+1. **Given** a section 02 illustration that showed a labeled shape for a product, **When** it's recomposed, **Then** the shape becomes that product's register icon with its label, and the illustration stays within its size limit and legible.
+2. **Given** the section 01 hero and journey illustrations, **When** this feature is complete, **Then** they still show no product icons or product names.
+
+---
+
+### Edge Cases
+
+- One placeholder names several products ("Microsoft 365 Copilot and Copilot Cowork"): it shows the icons of the products named, or the main product's icon, and keeps its label.
+- One feature has several label variants ("Audit", "Microsoft Purview audit", "Audit (CopilotInteraction)"): all variants use the same register icon.
+- A feature of a product has no icon of its own (for example sensitivity labels or eDiscovery): it uses the icon the register assigns, under the relaxed rule.
+- A named third-party product or vendor (for example an AI model provider): it shows the vendor's official logo with an attribution; an unnamed, organization-chosen, or organization-built part ("the organization's ITSM tool", a remote MCP server in general): it uses a generic glyph that fits its role and keeps its label.
+- A vendor's published brand guidelines don't allow its logo in third-party documentation, or no official logo file is published: the item uses a generic glyph and keeps its label.
+- An item is out of scope (Copilot Studio, other Copilot-branded products, personal accounts): it keeps a label without an icon, as section 01 and DR-139 require; the Copilot Studio icon is never used.
+- A placeholder has an empty label: it's checked and either given the right label and icon or removed, without changing the diagram's meaning.
+- Microsoft later publishes an official icon for a product shown with its logo or a generic glyph: the revalidation checklist flags it, and the register and diagrams switch to it.
+- A new icon has a strong color on a colored group fill: it stays recognizable in color and in grayscale; the icon itself is never recolored.
+- A diagram grows larger after icons are embedded: it stays within a reasonable size for GitHub rendering.
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+**Scope**
+
+- **FR-001**: The feature MUST update every product-specific diagram in sections 01 to 11 that contains labeled neutral shapes for services, features, or other components (82 of the 97 on 2026-11-30), and the illustrations whose labeled shapes stand for products. The generic (Mermaid) diagrams stay vendor-neutral, without icons, as constitution Principle II requires.
+- **FR-002**: Each labeled neutral shape for a service, feature, or component MUST be replaced by an icon next to the unchanged label, at the same position, so that at least 95% of the 308 placeholders become icons. Every remaining placeholder MUST be on an exception list with its reason; allowed reasons are out-of-scope items (FR-010) and items with no fitting icon under the rule of FR-003.
+- **FR-003**: Icons MUST be chosen with a relaxed rule (decided 2026-11-30), in this order of preference:
+  1. a Microsoft product's or service's own icon from an official Microsoft icon set;
+  2. a Microsoft product's official logo, as served by Microsoft on a Microsoft website, under the constitution's logo exception;
+  3. for a feature of a Microsoft product (for example sensitivity labels, DLP, audit, or eDiscovery in Microsoft Purview), the icon of that product, or a glyph that fits the feature from Microsoft's own icon libraries;
+  4. for a third-party product or vendor that the documentation names (for example an AI model provider), its official logo from the vendor's own brand or press resources, used as the vendor's published usage guidelines allow, under the logo exception extended by FR-014;
+  5. for a generic concept, or an unnamed, organization-chosen, or organization-built part (for example "the organization's ITSM tool" or a remote MCP server in general), the glyph that best fits its role from Microsoft's own icon libraries.
+
+  Every icon is used unmodified (never redrawn, recolored, cropped, or distorted), keeps its label next to it, and is never drawn by the image model.
+- **FR-004**: The same product or feature MUST use the same icon in every diagram and illustration. One icon register MUST map each product or feature, with its label variants, to exactly one icon and its source.
+
+**Diagrams**
+
+- **FR-005**: Updated diagrams MUST keep their content, ids, numbered markers, Steps lists, and layout; only placeholders change into icons, with small layout adjustments where an icon needs room. Labels stay readable at slide size and in grayscale, with no overlaps.
+- **FR-006**: Each updated diagram's Legend MUST name exactly the icon sources it shows and its remaining gaps; diagram descriptions and known limitations that mention labeled neutral shapes or missing icons MUST be updated to match.
+- **FR-007**: Each diagram MUST stay a single editable `.drawio.svg` with embedded icons that renders on GitHub, and no diagram may exceed about 400 KB.
+
+**Illustrations**
+
+- **FR-008**: The section 02 illustrations whose labeled shapes stand for products MUST be recomposed with the register's icons, using the same backgrounds where possible; a background is regenerated only if the new icons don't fit. The section 01 hero and journey illustrations stay without product icons or names (decided 2026-11-27); the section 01 outcomes illustration and the README banner stay as they are unless an icon they show changes in the register.
+
+**Records and guidance**
+
+- **FR-009**: Each logo used under the logo exception, Microsoft or third-party, MUST be recorded in a decision record with its source, owner, and expiry, and re-checked at each quarterly compliance review; each new icon source MUST be registered in the source register; the revalidation checklist item on products without official icons MUST list what is still shown by logo or generic glyph. Third-party logos MUST carry a trademark attribution naming their owner, in the icon register and in the Legend of each diagram that shows one, and the documentation MUST NOT suggest that the vendor endorses it.
+- **FR-010**: Out-of-scope items (Copilot Studio, other Copilot-branded products, personal accounts) MUST keep labels without icons, as section 01 and DR-003 and DR-139 require; the Copilot Studio icon MUST NOT be used anywhere.
+- **FR-011**: The contributing guide's Icons convention MUST describe the relaxed rule of FR-003 and point to the icon register, so later contributors follow it.
+- **FR-012**: A repeatable check MUST count the remaining labeled neutral shapes in all product-specific diagrams and compare them with the exception list, and the documentation validator MUST still report 0 failures and 0 warnings.
+- **FR-013**: Changes MUST be limited to the product-specific diagrams, the affected illustrations, the Legends, descriptions, and known limitations that mention icons, the icon register, the constitution (FR-014), the decision log, the source register, the revalidation checklist, and the contributing guide. Diagram ids, the diagram index, the glossary, and the traceability view stay unchanged.
+- **FR-014**: The constitution MUST be amended (MINOR version, with a Sync Impact Report, rationale, and migration impact, approved by a repository maintainer before merge) so that the logo exception of Principle II also covers third-party products and vendors that the documentation names: their official logo from the vendor's own brand or press resources, unmodified, used as the vendor's published guidelines allow, recorded in a decision record with source, owner, and expiry, re-checked quarterly, and attributed to its owner (decided 2026-11-30).
+
+### Key Entities *(include if feature involves data)*
+
+- **Placeholder**: a labeled neutral shape in a product-specific diagram; its label, diagram, and position.
+- **Icon register entry**: a product or feature name, its label variants, its icon, the icon's source and kind (official icon set, logo exception, Microsoft icon library glyph), and the diagrams that use it.
+- **Logo exception**: a product logo, from a Microsoft website for Microsoft products or from the vendor's own brand or press resources for third-party products, with source, owner, expiry, quarterly re-check, and for third parties an attribution.
+- **Exception list entry**: a placeholder kept without an icon, with its reason.
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-001**: At least 95% of the 308 placeholders found on 2026-11-30 show an icon; 100% of the remaining ones are on the exception list with a reason.
+- **SC-002**: 0 diagrams show two different icons for the same product or feature; 100% of register entries map to exactly one icon.
+- **SC-003**: 100% of icons trace to an allowed source in the icon register; 0 icons are drawn by the image model, recolored, or distorted; 0 Copilot Studio icons appear.
+- **SC-004**: 100% of updated diagrams have a Legend that names exactly the icon sources shown and remaining gaps; 0 descriptions or known limitations still claim an icon is missing where one is now shown.
+- **SC-005**: Shown ten randomly chosen updated items, a stakeholder names the product or feature for at least 9 within one minute.
+- **SC-006**: The documentation validator reports 0 failures and 0 warnings; every diagram stays at or under about 400 KB and legible in grayscale at slide size.
+- **SC-007**: The section 01 hero and journey illustrations show 0 product icons; 100% of logos used, Microsoft and third-party, have a decision record with source, owner, and expiry; 100% of third-party logos carry an attribution to their owner.
+
+## Assumptions
+
+- "Placeholders" means the labeled neutral shapes in product-specific diagrams and the labeled shapes in illustrations; generic Mermaid diagrams are vendor-neutral by constitution Principle II and keep no icons.
+- "All services and features" means every Microsoft service, product, and product feature shown, plus organization-built and third-party parts, which get a generic glyph; "rare exceptions" are out-of-scope items and items with no fitting icon, together at most 5% of the placeholders.
+- Icon sets and downloaded logos stay in the ignored `docs/assets/icons/` folder and are never committed; only the icons a diagram uses are embedded.
+- The logo exception of constitution version 1.3.0 covers named Microsoft products only; this feature extends it to named third-party products and vendors (FR-014).
+- The session-local generators and diagram specs used to build the diagrams are available, so diagrams can be regenerated rather than redrawn; where a spec is missing, the diagram is edited in place.
+- Diagram content (components, building blocks, flows, steps) is final; this feature changes only how items are shown.
+- The other next steps in the user's notes (what must be tested live, and engineering projects using Copilot or Cowork) are later specifications.
