@@ -9,7 +9,7 @@ Sync Impact Report
 - Removed sections: none
 - Templates requiring updates: none (.specify/templates/* contain no icon rules) ✅
 - Runtime guidance requiring updates: docs/contributing.md "Icons" convention, which must name
-  the logo exception ⚠ pending (specs/013-main-readme, task T015)
+  the logo exception ✅ updated (specs/013-main-readme)
 - Migration impact: existing diagrams keep official icons; the contributing guide's Icons
   convention gains one sentence on the logo exception. The first logo exception is DR-140 (Copilot
   logo in the README banner, specs/013-main-readme).
