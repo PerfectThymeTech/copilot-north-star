@@ -16,6 +16,12 @@ Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork are in scope; Copilot St
 
 ## Target architecture
 
+Users and personas reach two experiences, the Microsoft 365 Copilot experience and the Copilot Cowork experience, which run on a shared Extensibility plane and Data and action plane under one Control plane and one Observability component. The platform grows through five evidence-gated maturity stages.
+
+![North Star enterprise architecture: the seven components with their Microsoft products and official icons, the eleven sections around them, and the five maturity stages.](docs/02-target-architecture/diagrams/enterprise-architecture.drawio.svg)
+
+*D-02-17 North Star enterprise architecture: [full diagram, legend, and steps](docs/02-target-architecture/index.md#d-02-17--north-star-enterprise-architecture); generic view: [D-02-01](docs/02-target-architecture/index.md#d-02-01--platform-at-a-glance); product facts are cited in the linked sections, with verification dates in the [source register](docs/12-appendix/source-register.md).*
+
 ## Get started
 
 [Where each role starts](docs/01-vision-and-scope/index.md#who-benefits-and-where-to-start) · [All sections](docs/README.md#sections) · [Documentation home](docs/README.md) · [Contributing](docs/contributing.md) · [MIT License](LICENSE)

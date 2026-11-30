@@ -109,7 +109,7 @@
 
 **Independent Test**: After reading the architecture block, a reader names the seven components and reaches the D-02-17 block in section 02 in one click (US3).
 
-- [ ] T012 [US3] Under `## Target architecture` in `README.md`, add (FR-009 to FR-011):
+- [X] T012 [US3] Under `## Target architecture` in `README.md`, add (FR-009 to FR-011):
   - the two-sentence summary: "Users and personas reach two experiences, the Microsoft 365 Copilot experience and the Copilot Cowork experience, which run on a shared Extensibility plane and Data and action plane under one Control plane and one Observability component. The platform grows through five evidence-gated maturity stages." (all seven glossary component names);
   - the image `![North Star enterprise architecture: the seven components with their Microsoft products and official icons, the eleven sections around them, and the five maturity stages.](docs/02-target-architecture/diagrams/enterprise-architecture.drawio.svg)`, with the diagram file unchanged;
   - the caption line `*D-02-17 North Star enterprise architecture: [full diagram, legend, and steps](docs/02-target-architecture/index.md#d-02-17--north-star-enterprise-architecture); generic view: [D-02-01](docs/02-target-architecture/index.md#d-02-01--platform-at-a-glance); product facts are cited in the linked sections, with verification dates in the [source register](docs/12-appendix/source-register.md).*`, so both diagram tiers are one click away (constitution Principle II)
