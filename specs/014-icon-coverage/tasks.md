@@ -42,7 +42,7 @@
   - **empty placeholder**: becomes an icon node, with 48 px icons centered where the box was and the caption unchanged beneath;
   - **box with an inside name**: becomes an icon chip: the same box with a solid border, 32 px icons at the left, the name to their right, the caption beneath;
   - **existing icon nodes**: keep their 48 px icon size;
-  - **multi-name labels**: up to three icons side by side, a shared logo once, and features in brackets or after a colon of a product-subject label add none.
+  - **multi-name labels**: up to three icons side by side, a shared logo once, and "whatever the label's subject, names after a colon or in brackets add icons only when they are named products or vendors; features, attributes, and concepts there add none".
 - **Unchanged.** Diagram ids, numbered markers, Steps lists, captions, the diagram index, the glossary, the traceability view, the root README, and the README banner.
 - **Size.** Each diagram and illustration is "at most 400 KB".
 - **Icon files.** Icon sets and downloaded logos stay in the ignored `docs/assets/icons/` (`fluent/`, `logos/microsoft-learn/`, `logos/openai/`, `logos/spacexai/`, plus the existing sets) and are never committed. `git status --porcelain docs/assets` must stay empty.
@@ -153,7 +153,7 @@ For section `<NN>` in `docs/<NN-folder>/`:
 - [ ] T008 Complete the register map `<session>\register-014.json` and the spec rewriter `<session>\tools\apply_register_014.py` (depends on T007):
   1. Add the concept-type rows of [data-model.md](./data-model.md#concept-type-initial-list-refined-while-building-the-register), one glyph each, with up to six example names, splitting a type where one glyph would merge two things a diagram shows side by side.
   2. Assign every one of the 847 names to a named row or a concept type, including Anthropic ("AI model provider") and "GitHub repository" ("source repository").
-  3. Record multi-name splits per FR-005 (one icon per distinct product, vendor, or feature, up to three; a shared logo once; features in brackets or after a colon of a product-subject label add none).
+  3. Record multi-name splits per FR-005 (one icon per distinct product, vendor, or feature, up to three; a shared logo once; whatever the label's subject, names after a colon or in brackets add icons only when they are named products or vendors).
   4. Add `row` hints for the 29 caption-less icon nodes.
   5. Write `<session>\exceptions-014.json`, expected empty.
   6. Create `<session>\tools\apply_register_014.py`, which rewrites a section's specs from the map (the `icon` field, string or list) without touching any other field.
@@ -164,7 +164,7 @@ For section `<NN>` in `docs/<NN-folder>/`:
      - no Copilot Studio file is used.
   8. Render a draft icon sheet to `<session>\render\` and view it for duplicates and wrong icons.
 - [ ] T009 Amend the constitution in `.specify/memory/constitution.md` and add the records and sources in `docs/12-appendix/` in one task, so logos and Fluent glyphs are allowed and every new source is cited before any diagram uses them. Use [records-and-guidance.md](./contracts/records-and-guidance.md) (depends on T007, which decides whether the Exchange row and S-560 exist):
-  - `.specify/memory/constitution.md`: the Principle II text, the Workflow & Quality Gates wording, the version line `1.4.0 | Last Amended: 2026-11-30`, and the Sync Impact Report replacing the 1.3.0 report;
+  - `.specify/memory/constitution.md`: the Principle II text, the reworded product-specific tier line ("… where one exists, and otherwise the logo or glyph the icon register assigns"), the Workflow & Quality Gates wording, the version line `1.4.0 | Last Amended: 2026-11-30`, and the Sync Impact Report replacing the 1.3.0 report;
   - `docs/12-appendix/source-register.md`: append S-559 onward after S-558, using the facts recorded in T002. If no Exchange row exists, drop S-560 and renumber the rest without gaps, here and in DR-142;
   - `docs/12-appendix/decision-log.md`:
     - append DR-141 and DR-142 with all eight required fields (DR-142 also has **Owner** "repository maintainer" and **Expires** "2027-11-30, …");
@@ -337,10 +337,11 @@ Each section task also aligns that section's existing icon nodes to the register
   - `pwsh -NoProfile -File tools/validate-docs.ps1` (0 failures, 0 warnings);
   - `check_014.py` with all options;
   - every diagram, the icon sheet, and each illustration at most 400 KB;
-  - `git status --porcelain docs/assets` empty, and no icon file tracked.
+  - `git status --porcelain docs/assets` empty, and no icon file tracked;
+  - `git diff --name-only main...HEAD` lists only files inside FR-013's allowed paths or `specs/014-icon-coverage/`, and none of `docs/12-appendix/glossary.md`, `docs/12-appendix/diagram-index.md`, `docs/12-appendix/traceability.md`, `README.md`, or `docs/images/north-star-banner.svg`.
 
   Record the results in `<session>\final-checks-014.txt`.
-- [ ] T034 Run the reader test (SC-005, quickstart scenario 9): show a stakeholder ten randomly chosen updated items that stand for products or features, from different sections, each as a cropped render with the caption hidden. At least 9 must be named within one minute. Record the result in `<session>\reader-test-014.txt`.
+- [ ] T034 Run the reader test (SC-005, quickstart scenario 9): in two parts. (1) Show a stakeholder ten randomly chosen updated items that carry an official icon or logo, from different sections, each as a cropped render with the caption hidden; at least 9 must be named. (2) Name ten randomly chosen glyph-shown items and show their diagrams with captions visible; the stakeholder must locate at least 9 within one minute. Record the result in `<session>\reader-test-014.txt`.
 - [ ] T035 Push `014-icon-coverage` and open the pull request, with its body in `<session>\pr-014-body.md`, titled `docs(diagrams): replace placeholders with icons and add icon register`. The body carries:
   - the summary and counts (308 placeholders, 28 inconsistent names before; 0 after);
   - the compliance check against the five principles;

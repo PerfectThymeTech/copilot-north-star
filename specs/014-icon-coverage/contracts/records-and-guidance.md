@@ -16,16 +16,25 @@
 
 > Icons MUST come from official Microsoft icon sources and MUST NOT be redrawn, recolored, cropped, or distorted. Official Microsoft icon sources are Microsoft's published architecture icon sets and its maintained icon libraries, the Microsoft 365 architecture glyphs and Fluent UI System Icons. **Logo exception**: where no official Microsoft icon set contains an icon for a named Microsoft product, that product's official logo, as served by Microsoft on a Microsoft website, MAY be used unmodified; where the product has no icon or logo of its own, its product family's official logo MAY stand in for it, with the product's name beside it. A named third-party product or vendor MAY be shown with its official logo symbol, without wordmark, from the vendor's own brand or press resources, where the vendor's published guidelines allow such use, with an attribution to its owner and without implying endorsement. Each logo exception MUST be recorded in a decision record with its source, owner, and expiry, MUST be re-checked at each quarterly compliance review, and MUST be replaced once an official icon is published.
 
+**Principle II, product-specific tier** (analysis decision 2026-11-30): "- **Product-specific designs**: physical and solution views that use official product icons for each named Microsoft service or component." becomes:
+
+```markdown
+- **Product-specific designs**: physical and solution views that use official product icons for
+  each named Microsoft service or component where one exists, and otherwise the logo or glyph the
+  icon register assigns.
+```
+
 **Workflow & Quality Gates**: "icons official or recorded as logo exceptions" becomes "icons from official Microsoft icon sources or recorded as logo exceptions".
 
 **Version line**: `**Version**: 1.4.0 | **Ratified**: 2026-11-13 | **Last Amended**: 2026-11-30`
 
 **Sync Impact Report**: replaces the 1.3.0 report.
 - Version change: 1.3.0 → 1.4.0 (MINOR: materially expanded guidance in Principle II).
-- Modified principles: II. Visual-First Communication. Three additions:
+- Modified principles: II. Visual-First Communication. Four changes:
   - Microsoft's maintained icon libraries are official icon sources;
   - the logo exception adds family logos;
-  - the logo exception adds third-party logo symbols where vendor guidelines allow.
+  - the logo exception adds third-party logo symbols where vendor guidelines allow;
+  - the product-specific tier uses official product icons where they exist, and otherwise the icon register's logo or glyph.
 - Modified sections: Workflow & Quality Gates. The review rule's icon wording changes.
 - Added sections: none. Removed sections: none.
 - Templates requiring updates: none ✅
@@ -70,9 +79,9 @@ Logo table, in the record's Decision:
 
 | Product or vendor | Logo source | Kind | Owner |
 |---|---|---|---|
-| Microsoft 365 Copilot | [S-558] | Microsoft logo | repository maintainer |
+| Microsoft 365 Copilot | [S-558] | logo exception | repository maintainer |
 | Copilot Chat, Copilot Cowork, Work IQ, Microsoft Copilot | [S-558] | family logo | repository maintainer |
-| Exchange Online (only if shown) | [S-560] | Microsoft logo | repository maintainer |
+| Exchange Online (only if shown) | [S-560] | logo exception | repository maintainer |
 | OpenAI | [S-561] | third-party logo | repository maintainer |
 | SpaceXAI | [S-562] | third-party logo | repository maintainer |
 

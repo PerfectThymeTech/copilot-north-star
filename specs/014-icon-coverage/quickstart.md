@@ -86,6 +86,13 @@ pwsh -NoProfile -File tools/validate-docs.ps1
 
 Expected: 0 failures and 0 warnings.
 
+Then list the changed files with `git diff --name-only main...HEAD`. Every file must be inside FR-013's allowed paths or `specs/014-icon-coverage/`, and these must be absent:
+- `docs/12-appendix/glossary.md`;
+- `docs/12-appendix/diagram-index.md`;
+- `docs/12-appendix/traceability.md`;
+- `README.md`;
+- `docs/images/north-star-banner.svg`.
+
 Then run the negative tests N1 to N6 from [validator-icon-checks.md](./contracts/validator-icon-checks.md#negative-tests). Each must fail with the listed message. Restore each with `git checkout -- <file>`, and rerun to confirm a clean result.
 
 ## Scenario 7: Illustrations (FR-008, SC-007, US4)
@@ -97,7 +104,7 @@ Then run the negative tests N1 to N6 from [validator-icon-checks.md](./contracts
 
 ## Scenario 8: Records (FR-009, FR-011, FR-014)
 
-- The constitution reads version 1.4.0, with the Principle II text and Sync Impact Report from the contract.
+- The constitution reads version 1.4.0, with the Principle II text, the reworded product-specific tier line, and the Sync Impact Report from the contract.
 - The decision log:
   - has DR-141 and DR-142 in sequence;
   - DR-140 carries "Amended by: DR-142 (2026-11-30)".
@@ -107,6 +114,9 @@ Then run the negative tests N1 to N6 from [validator-icon-checks.md](./contracts
 
 ## Scenario 9: Reader test (SC-005)
 
-Show a stakeholder ten randomly chosen updated items that stand for products or features (not concept types), from different sections, each as a cropped render with the caption hidden. Record how many they name correctly within one minute; at least 9 must be right.
+Run both parts (SC-005, analysis decision 2026-11-30):
+
+1. **Recognition**: show a stakeholder ten randomly chosen updated items that carry an official icon or logo, from different sections, each as a cropped render with the caption hidden. At least 9 must be named correctly.
+2. **Finding**: name ten randomly chosen glyph-shown items, such as Microsoft Purview, a feature, or a concept type, and show their diagrams with captions visible. The stakeholder must locate at least 9 within one minute.
 
 Record the result in the session file `reader-test-014.txt`.

@@ -122,7 +122,7 @@ Placement rules:
 
 - **Decision**:
   - Products affected: Microsoft Purview, Microsoft Defender XDR, Microsoft Graph, Microsoft Teams, Outlook, SharePoint, OneDrive, Microsoft Edge, Viva Engage, Viva Insights, and the Microsoft 365 admin center.
-  - Each gets its own register row with a distinctive, fitting glyph (kind "Microsoft icon library glyph"): Microsoft 365 glyphs (S-002) first, then Fluent (S-559).
+  - Each gets its own register row with a distinctive, fitting glyph (kind "Microsoft 365 glyph" or "Fluent UI System Icons glyph"; FR-003 step 2, analysis decision 2026-11-30): Microsoft 365 glyphs (S-002) first, then Fluent (S-559).
   - Each stays on the revalidation checklist's list of products shown by glyph (FR-009).
   - Existing icon nodes that show Azure icons of other products are aligned too, for example "Microsoft Defender for Cloud" where the label means Defender XDR.
 - **Rationale**:
@@ -288,13 +288,14 @@ Placement rules:
 
 ## R16. Constitution 1.4.0
 
-- **Decision**: A MINOR amendment of Principle II covering three things (FR-014):
+- **Decision**: A MINOR amendment of Principle II covering four things (FR-014):
   - **(a)** Microsoft's maintained icon libraries, the Microsoft 365 architecture glyphs and Fluent UI System Icons, count as official Microsoft icon sources.
   - **(b)** A product family's official logo may stand in for a named Microsoft product that has no icon or logo of its own.
-  - **(c)** Named third-party products and vendors may show their official logo symbol where their published guidelines allow it, recorded, re-checked, and attributed.
+  - **(c)** The product-specific tier uses official product icons for each named Microsoft service or component where one exists, and otherwise the logo or glyph the icon register assigns (analysis decision 2026-11-30).
+  - **(d)** Named third-party products and vendors may show their official logo symbol where their published guidelines allow it, recorded, re-checked, and attributed.
 
   It also adds a Sync Impact Report, updates the review rule's wording on icons, and sets the version line to `1.4.0 | Last Amended: 2026-11-30`. The text is in [records-and-guidance.md](./contracts/records-and-guidance.md#constitution-140).
-- **Rationale**: Without the amendment, family logos, Fluent glyphs, and vendor logos would conflict with Principle II's wording.
+- **Rationale**: Without the amendment, family logos, Fluent glyphs, vendor logos, and glyphs for named products without an official icon would conflict with Principle II's wording.
 - **Alternatives considered**: Treating them as covered by version 1.3.0. Rejected in clarification.
 
 ## R17. Illustrations

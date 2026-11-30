@@ -77,6 +77,19 @@ Plan-phase choices without a new spec decision (research):
 - Validator checks parse the embedded draw.io XML (R13).
 - The icon sheet is an editable `.drawio.svg` without a diagram id (R12).
 
+Analysis decisions (asked one per finding in `/speckit-analyze` on 2026-11-30; recorded in the spec as "analysis decision 2026-11-30"):
+- K1: constitution 1.4.0 also rewords the product-specific tier line: official product icons where they exist, otherwise the register's logo or glyph.
+- U1: FR-003 step 2 gives a named Microsoft product without an icon, own logo, or usable family logo its own distinct glyph, tracked on the revalidation checklist.
+- A1: SC-005 becomes a two-part test:
+  - recognition of items with official icons or logos, captions hidden;
+  - finding glyph-shown items, captions visible.
+- I1: six register kinds everywhere: official icon set, logo exception, family logo, third-party logo, Microsoft 365 glyph, Fluent UI System Icons glyph.
+- C1: proceed with the Copilot and Exchange logos under DR-142, which records Microsoft's trademark guidance and the mitigations.
+- U2: names after a colon or in brackets add icons only when they are named products or vendors, whatever the label's subject.
+- A2: 400 KB is a hard limit for diagrams, illustrations, and the icon sheet.
+- I2: third-party attributions live in the register's trademark section and the Legends, naming the owner as the vendor's brand or legal page states it.
+- E1: T033 checks the changed files against FR-013.
+
 ### Edits (FR-013)
 
 - **Diagrams**: the product-specific `.drawio.svg` files that change (expected: nearly all 97).
@@ -125,7 +138,9 @@ No change to diagram ids, the diagram index, the glossary, the traceability view
 
 **Project Type**: Documentation set
 
-**Performance Goals**: The validator run grows by less than 10 seconds (97 XML parses, about 1,200 hashes). Reader goal from the spec: SC-005, at least 9 of 10 items named within one minute.
+**Performance Goals**: The validator run grows by less than 10 seconds (97 XML parses, about 1,200 hashes). Reader goal from the spec, SC-005, has two parts:
+- at least 9 of 10 items with official icons or logos named with captions hidden;
+- at least 9 of 10 glyph-shown items located within one minute.
 
 **Constraints**:
 - **Icons**: unmodified, symbol-only logos, labels beside icons, no image-model drawing, no Copilot Studio icon.
@@ -155,7 +170,7 @@ Evaluated against `.specify/memory/constitution.md` v1.3.0, as amended by this f
 | Principle / rule | Plan response | Status |
 |---|---|---|
 | I. Architecture first, implementation-grounded | Diagram content stays final; icons make the products realizing each component recognizable, and the register names each product's real icon or logo source. | Pass |
-| II. Visual-first, two tiers, official icons, editable sources | Every product-specific diagram stays an editable `.drawio.svg` with title, Legend, and caption; generic Mermaid diagrams stay vendor-neutral. Icons come from official Microsoft icon sources, unmodified. Logos are recorded exceptions (DR-140, DR-142) allowed by the amended Principle II (1.4.0: icon libraries, family logos, third-party symbols). Legends name the exact sources. | Pass (with the 1.4.0 amendment) |
+| II. Visual-first, two tiers, official icons, editable sources | Every product-specific diagram stays an editable `.drawio.svg` with title, Legend, and caption; generic Mermaid diagrams stay vendor-neutral. Icons come from official Microsoft icon sources, unmodified; official product icons are used wherever they exist, and otherwise the register's logo or glyph, as the reworded tier line in 1.4.0 allows (analysis K1). Logos are recorded exceptions (DR-140, DR-142) allowed by the amended Principle II (1.4.0: icon libraries, family logos, third-party symbols). Legends name the exact sources. | Pass (with the 1.4.0 amendment) |
 | III. Layered, consistent views and traceability | One icon per product, feature, or concept across all layers (register, validator I-CON, I-VAR, I-UNI); the traceability view below maps requirements to artifacts; diagram ids and the traceability page stay unchanged. | Pass |
 | IV. Secure, governed, compliant by design | Trademark and licensing risk is recorded in DR-142 with owner, expiry, quarterly re-check, and mitigations; vendor guidelines are followed, with Anthropic and GitHub excluded. No secrets or identifiers. | Pass |
 | V. Scalable, phased, measurable | Measurable outcomes SC-001 to SC-007; work in phases by section with renders and commits; the validator keeps the result from regressing. | Pass |
@@ -285,7 +300,8 @@ docs/
 
 ## Complexity Tracking
 
-No violations after the version 1.4.0 amendment. Before it, three planned uses would conflict with Principle II's wording (FR-014):
+No violations after the version 1.4.0 amendment. Before it, four planned uses would conflict with Principle II's wording (FR-014):
+- glyphs for named products that have no official product icon (the tier line requires "official product icons for each named Microsoft service or component");
 - glyphs from Fluent UI System Icons;
 - the Copilot logo standing in for Copilot Chat, Copilot Cowork, and Work IQ;
 - the OpenAI and SpaceXAI logo symbols.

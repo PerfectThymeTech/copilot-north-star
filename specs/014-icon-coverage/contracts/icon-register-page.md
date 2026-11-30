@@ -51,9 +51,9 @@ If it's empty, it's preceded by "No placeholders remain on <date>."
 
 ## Trademarks section (draft)
 
-> Microsoft, Copilot, and Exchange are trademarks of the Microsoft group of companies. OpenAI and the OpenAI logo are trademarks of OpenAI. SpaceXAI and its logo are trademarks of their owner. Logos are shown unmodified to identify the products and services the documentation describes; their use doesn't imply endorsement by, or affiliation with, their owners. Logo exceptions are recorded in DR-140 and DR-142. Fluent UI System Icons © Microsoft Corporation, used under the MIT License [S-559].
+> Microsoft, Copilot, and Exchange are trademarks of the Microsoft group of companies. OpenAI and the OpenAI logo are trademarks of OpenAI. SpaceXAI and its logo are trademarks of <owner exactly as SpaceXAI's brand or legal page states it, recorded in T002>. Logos are shown unmodified to identify the products and services the documentation describes; their use doesn't imply endorsement by, or affiliation with, their owners. Logo exceptions are recorded in DR-140 and DR-142. Fluent UI System Icons © Microsoft Corporation, used under the MIT License [S-559].
 
-The owner names are confirmed against each vendor's brand page at implementation, and the Exchange name is dropped if no Exchange row exists.
+Each third-party attribution names the owner exactly as the vendor's brand or legal page states it, recorded at download (T002); attributions live here and in each Legend that shows the logo, not in table rows (analysis decision 2026-11-30). The Exchange name is dropped if no Exchange row exists.
 
 ## Links to the page
 

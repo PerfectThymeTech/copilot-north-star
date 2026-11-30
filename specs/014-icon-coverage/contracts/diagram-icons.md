@@ -36,7 +36,7 @@ The generator refuses:
 
 **General rules**:
 - **Icons**: embedded as base64 SVG, unmodified, and scaled uniformly. A logo without a viewBox (the Copilot logo) is given its intrinsic viewBox only in the `<image>` element's container, never by editing the file's bytes.
-- **Order**: icons in multi-icon nodes and chips follow the order of names in the label. A shared logo appears once, at the position of its first product. Features in brackets or after a colon of a product-subject label add no icons.
+- **Order**: icons in multi-icon nodes and chips follow the order of names in the label. A shared logo appears once, at the position of its first product. Whatever the label's subject, names after a colon or in brackets add icons only when they are named products or vendors; features, attributes, and concepts there add none (analysis decision 2026-11-30).
 
 ## Mapping a node to icons
 
@@ -80,7 +80,7 @@ Rules:
 
 All recomposed illustrations meet three conditions:
 - they use their existing background and keep the "Illustrative" pill;
-- they stay at or below about 400 KB;
+- they are at most 400 KB;
 - they stay legible in grayscale.
 
 ## Checks per diagram (session check, before commit)

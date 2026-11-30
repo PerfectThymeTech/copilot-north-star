@@ -66,7 +66,7 @@ The table may have no rows (expected on completion: none of the 308 placeholders
 |---|---|
 | Product or vendor | As named in the register |
 | Logo source | A source id: S-558 for the Copilot logo, and the new ids for the Exchange, OpenAI, and SpaceXAI logos |
-| Kind | Microsoft logo, family logo, or third-party logo |
+| Kind | logo exception, family logo, or third-party logo (the register's kinds) |
 | Owner | Repository maintainer |
 
 Shared fields:
