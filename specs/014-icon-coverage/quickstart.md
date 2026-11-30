@@ -76,7 +76,7 @@ Expected for every regenerated diagram:
 Select-String -Path (Get-ChildItem docs -Recurse -Filter *.md).FullName -Pattern 'neutral shape|labeled shape|no official icon|icon gap'
 ```
 
-Expected: matches only in the icon register's exception section (if any) and in the contributing guide's placeholder rule. Every changed diagram's Legend links the icon register and names exactly the sources shown.
+Expected: matches only in the icon register's exceptions section, the contributing guide's placeholder rule, and `docs/12-appendix/decision-log.md` (historical decision records and DR-141's context, which are never rewritten). Every changed diagram's Legend links the icon register and names exactly the sources shown.
 
 ## Scenario 6: Validator (FR-012, SC-006)
 

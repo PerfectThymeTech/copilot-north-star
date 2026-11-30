@@ -84,9 +84,9 @@ DR-140 keeps the README banner's Copilot logo; the diagrams use the same file un
 | S-560 | Exchange logo (Microsoft Learn) | 01–11 (icons), 12 (icon register); only if the register has an Exchange row |
 | S-561 | OpenAI brand guidelines and logos | 01–11 (icons), 12 (icon register) |
 | S-562 | SpaceXAI brand guidelines and logos | 01–11 (icons), 12 (icon register) |
-| S-563 | Anthropic trademark guidelines | 12 (icon register) |
-| S-564 | GitHub logo guidelines | 12 (icon register) |
-| S-565 | Microsoft trademarks | 12 (icon register) |
+| S-563 | Anthropic trademark guidelines | 12 (icon register), decision log |
+| S-564 | GitHub logo guidelines | 12 (icon register), decision log |
+| S-565 | Microsoft trademarks | 12 (icon register), decision log |
 
 Ids stay sequential; if S-560 isn't needed, the later ids move down by one.
 

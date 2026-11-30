@@ -89,8 +89,8 @@ For section `<NN>` in `docs/<NN-folder>/`:
 - [ ] T001 Confirm the setup and the baseline for `<session>\specs\` and `docs/<NN-folder>/diagrams/`:
   - the branch is `014-icon-coverage`, and `resvg_py` and Pillow import;
   - create `<session>\tools\mark_014.py` from `mark_013.py`, with the path `specs\014-icon-coverage\tasks.md`;
-  - copy `<session>\specs\` to `<session>\specs-pre-014\` as the structure baseline;
   - in `<session>\specs\10-roadmap-planning.json`, change the group label "Section 11 evaluation (placeholder)" to "Section 11 evaluation", matching the committed diagram;
+  - then copy `<session>\specs\` to `<session>\specs-pre-014\` as the structure baseline, so the baseline matches the committed diagrams;
   - regenerate all 97 product-specific diagrams from their specs (see "Spec lookup") into a temporary folder, and confirm all 97 are byte-identical to the committed files (research R1). Stop and report if any differs.
 - [ ] T002 [P] Fetch the icon sources into the ignored `docs/assets/icons/` and record their facts in `<session>\sources-014.txt` (research R4–R9):
   - **Fluent**: in a temporary folder, `npm pack @fluentui/svg-icons@1.1.347 --registry https://packagefeedproxy.microsoft.io/npm/`; extract `package/icons/` to `docs/assets/icons/fluent/`; expect about 21,850 SVGs named `{name}_{size}_{style}.svg`.
@@ -120,7 +120,7 @@ For section `<NN>` in `docs/<NN-folder>/`:
   | `--forbidden` | The bytes of `docs/assets/icons/powerplatform/CopilotStudio_scalable.svg` in any `.drawio.svg` or image |
   | `--structure` | Node ids, edges, markers, and captions against `<session>\specs-pre-014\` |
   | `--size` | Every file at most 400 KB |
-  | `--legends` | Icon-gap phrases in Markdown, and each changed diagram's Legend linking the register and naming exactly the source ids of the icons it embeds |
+  | `--legends` | Icon-gap phrases in Markdown, outside the allowed matches (the icon register's exceptions section, the contributing guide's placeholder rule, and `docs/12-appendix/decision-log.md` (historical decision records and DR-141's context, which are never rewritten)), and each changed diagram's Legend linking the register and naming exactly the source ids of the icons it embeds |
   | `--section NN` | Limits a run to one section |
 
   It reads the embedded draw.io XML as [validator-icon-checks.md](./contracts/validator-icon-checks.md#reading-the-inputs) describes.
@@ -312,13 +312,13 @@ Each section task also aligns that section's existing icon nodes to the register
 - The section 02 platform hero and trust boundaries show register icons in place of their labeled shapes, keep their backgrounds and the "Illustrative" pill, and stay legible in grayscale.
 - The section 01 hero and journey show no product icons or names (US4 scenarios 1–2; quickstart scenario 7).
 
-- [ ] T029 [P] [US4] Recompose `docs/02-target-architecture/images/platform-hero.svg` with `compose_011.py` from `<session>\specs\ill-platform-hero.json` (depends on T004, T010):
+- [ ] T029 [P] [US4] Recompose `docs/02-target-architecture/images/platform-hero.svg` with `compose_011.py` from `<session>\specs\ill-platform-hero.json` (depends on T004, T010, and T012, which edits the same page `docs/02-target-architecture/index.md`):
   - replace the labeled shapes "Microsoft 365 Copilot" and "Copilot Cowork" with `logo:microsoft-learn/logo_copilot` and their labels;
   - keep the background, the other icons, and the "Illustrative" pill;
   - at most 400 KB; render in color and grayscale and view;
   - update the page's alt text or Legend only if it mentions labeled shapes.
-- [ ] T030 [P] [US4] Recompose `docs/02-target-architecture/images/trust-boundaries.svg` from `<session>\specs\ill-trust-boundaries.json` the same way, replacing the labeled shapes "Microsoft Purview", "Microsoft Defender XDR", and "External systems" with their register glyphs (depends on T004, T010).
-- [ ] T031 [US4] Check the other illustrations in `docs/01-vision-and-scope/images/` and `docs/02-target-architecture/images/` against the register (depends on T029, T030):
+- [ ] T030 [P] [US4] Recompose `docs/02-target-architecture/images/trust-boundaries.svg` from `<session>\specs\ill-trust-boundaries.json` the same way, replacing the labeled shapes "Microsoft Purview", "Microsoft Defender XDR", and "External systems" with their register glyphs (depends on T004, T010, and T012, which edits the same page `docs/02-target-architecture/data-identity-security-flows.md`).
+- [ ] T031 [US4] Check the other illustrations in `docs/01-vision-and-scope/images/` and `docs/02-target-architecture/images/` against the register (depends on T011, T012, T029, and T030, because T011 also edits `docs/01-vision-and-scope/index.md`):
   - `docs/02-target-architecture/images/integrations-map.svg`, `docs/02-target-architecture/images/maturity-journey.svg`, and `docs/01-vision-and-scope/images/outcomes-for-people.svg`: if any icon they show differs from its register row's icon, recompose on the same background (FR-008);
   - `docs/01-vision-and-scope/images/vision-hero.svg` and `docs/01-vision-and-scope/images/journey-to-the-north-star.svg` show no product icons or names;
   - `docs/images/north-star-banner.svg` is unchanged.
@@ -331,7 +331,7 @@ Each section task also aligns that section's existing icon nodes to the register
 
 ## Phase 7: Polish & Validation
 
-- [ ] T032 Run quickstart scenario 5 across `docs/`. Search for "neutral shape", "labeled shape", "no official icon", "icon gap", and "generic glyph", plus each diagram's SVG `<desc>`. Fix any remaining statement that claims a missing icon where one is now shown. Allowed matches: the icon register's exceptions section, the contributing guide's placeholder rule, and the historical decision records (SC-004).
+- [ ] T032 Run quickstart scenario 5 across `docs/`. Search for "neutral shape", "labeled shape", "no official icon", "icon gap", and "generic glyph", plus each diagram's SVG `<desc>`. Fix any remaining statement that claims a missing icon where one is now shown. Allowed matches: the icon register's exceptions section, the contributing guide's placeholder rule, and `docs/12-appendix/decision-log.md` (historical decision records and DR-141's context, which are never rewritten) (SC-004).
 - [ ] T033 Run the full validation of `docs/` with `tools/validate-docs.ps1` and the session checks:
   - quickstart scenarios 1–8;
   - `pwsh -NoProfile -File tools/validate-docs.ps1` (0 failures, 0 warnings);
@@ -366,7 +366,7 @@ Each section task also aligns that section's existing icon nodes to the register
   - US1's section tasks T011–T021 touch different files and can run in parallel; T022 needs all of them.
   - US2 needs US1, because the consistency checks pass only once every section uses the register.
   - US3's T025 and T026 can start after Foundational; T027 and T028 come after US2.
-  - US4 needs only Foundational and T004.
+  - US4 needs Foundational, T004, and the section 01 and 02 tasks (T011, T012), which edit the same pages; it still runs in parallel with sections 03–11.
 - **Polish (Phase 7)**: depends on all previous phases.
 
 ### User Story Dependencies
@@ -374,7 +374,7 @@ Each section task also aligns that section's existing icon nodes to the register
 - **US1 (P1)**: independent after Foundational; T022 needs T011–T021.
 - **US2 (P1)**: needs US1 (T022) for the validator scaffold and the regenerated diagrams.
 - **US3 (P2)**: T025 and T026 are independent; T027 needs T009; T028 needs T024–T027.
-- **US4 (P3)**: independent after Foundational and T004; T031 needs T029 and T030.
+- **US4 (P3)**: after Foundational, T004, and T012 (T029, T030); T031 also needs T011, T029, and T030.
 
 ## Parallel Example: After Phase 2
 
@@ -383,7 +383,7 @@ Task: "Apply the icon register to section 02"            (T012)
 Task: "Apply the icon register to section 05"            (T015)
 Task: "Apply the icon register to section 08"            (T018)
 Task: "Replace the Icons bullet in docs/contributing.md" (T025)
-Task: "Recompose the section 02 platform hero"           (T029)
+Task: "Apply the icon register to section 09"            (T019)
 ```
 
 The validator tasks T022 and T023 run one at a time in `tools/validate-docs.ps1`, and the appendix tasks one at a time in `docs/12-appendix/`.

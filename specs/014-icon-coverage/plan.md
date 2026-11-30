@@ -95,6 +95,12 @@ Second analysis pass (2026-11-30; recorded in the spec as "analysis decision 202
 - K1: the icon sheet carries a title, and the page gives it a legend and a DR-141 decision caption, meeting Principle II's diagram rule.
 - A1: the reader test's two samples are defined by register kind.
 
+Third analysis pass (2026-11-30):
+- I1: one allowed-matches list for the final scan, including the decision log's historical records.
+- I2: the illustration tasks wait for the section 01 and 02 diagram tasks that edit the same pages.
+- I3: T001 syncs the stale label before taking the baseline.
+- I4: S-563 to S-565 are "Used in" the icon register and the decision log.
+
 ### Edits (FR-013)
 
 - **Diagrams**: the product-specific `.drawio.svg` files that change (expected: nearly all 97).
