@@ -55,7 +55,7 @@
 | Date | 2026-11-30 |
 | Context | On 2026-11-30, 308 labeled neutral shapes stood in 82 of the 97 product-specific diagrams, and 28 labels showed more than one icon across diagrams. Official icon sets have no icon for most Microsoft 365 products shown [S-002], [S-005], [S-073]. |
 | Options considered | Keep placeholders where no official icon exists; official icons and logos only, with placeholders elsewhere; a relaxed rule with an icon register (chosen) |
-| Decision | Icons follow the relaxed rule in five steps: official icon, the product's or its family's logo, feature glyph, third-party logo where allowed, and concept glyph. The glyph libraries are the Microsoft 365 glyphs [S-002], then Fluent UI System Icons [S-559]. One icon register maps every product, feature, and concept to one icon, and every row has its own icon except family logos. Empty placeholders become icon nodes, and placeholders with a product name inside become icon chips. Existing icons are aligned. The validator fails on unlisted placeholders, on one name with different icons, on register variants with different icons, and on two rows sharing an icon file. |
+| Decision | Icons follow the relaxed rule in five steps: official icon; the product's or its family's logo, or, for a named Microsoft product with no icon and no usable logo, its own distinct glyph, kept on the revalidation checklist; feature glyph; third-party logo where allowed; and concept glyph. The glyph libraries are the Microsoft 365 glyphs [S-002], then Fluent UI System Icons [S-559]. One icon register maps every product, feature, and concept to one icon, and every row has its own icon except family logos. Empty placeholders become icon nodes, and placeholders with a product name inside become icon chips. Existing icons are aligned. The validator fails on unlisted placeholders, on one name with different icons, on register variants with different icons, and on two rows sharing an icon file. |
 | Consequences | 97 diagrams regenerated; Legends link the register; products without an icon or usable logo (Microsoft Purview, Defender XDR, Graph, Teams, Outlook, SharePoint, OneDrive, Edge, Viva, the Microsoft 365 admin center) show a distinct glyph and stay on the revalidation checklist; contributors add rows to the register for new items |
 | Affects | 01-vision-and-scope to 11-continuous-evaluation, 12-appendix |
 | Sources | [S-002], [S-003], [S-005], [S-073], [S-559] |
@@ -133,7 +133,7 @@ The current Icons bullet is replaced with:
 ```markdown
 - **Icons**: every product, feature, and concept in a product-specific diagram shows the one icon the [icon register](./12-appendix/icon-register.md) assigns, unmodified (no cropping, flipping, rotating, recoloring, or distortion), with its label beside it. Icons are chosen in this order:
   1. the product's icon from an official Microsoft icon set;
-  2. the product's official Microsoft logo, or its product family's, as a logo exception;
+  2. the product's official Microsoft logo, or its product family's, as a logo exception; a named Microsoft product with no icon and no usable logo shows its own distinct glyph and stays on the revalidation checklist;
   3. for a feature, a fitting glyph;
   4. for a named third-party product or vendor, its logo symbol where its guidelines allow;
   5. otherwise, the glyph of the item's concept type.

@@ -90,6 +90,11 @@ Analysis decisions (asked one per finding in `/speckit-analyze` on 2026-11-30; r
 - I2: third-party attributions live in the register's trademark section and the Legends, naming the owner as the vendor's brand or legal page states it.
 - E1: T033 checks the changed files against FR-013.
 
+Second analysis pass (2026-11-30; recorded in the spec as "analysis decision 2026-11-30, second pass"):
+- I1: the contributing guide draft and DR-141 state the distinct-glyph rule for named Microsoft products without an icon or usable logo.
+- K1: the icon sheet carries a title, and the page gives it a legend and a DR-141 decision caption, meeting Principle II's diagram rule.
+- A1: the reader test's two samples are defined by register kind.
+
 ### Edits (FR-013)
 
 - **Diagrams**: the product-specific `.drawio.svg` files that change (expected: nearly all 97).
@@ -139,8 +144,8 @@ No change to diagram ids, the diagram index, the glossary, the traceability view
 **Project Type**: Documentation set
 
 **Performance Goals**: The validator run grows by less than 10 seconds (97 XML parses, about 1,200 hashes). Reader goal from the spec, SC-005, has two parts:
-- at least 9 of 10 items with official icons or logos named with captions hidden;
-- at least 9 of 10 glyph-shown items located within one minute.
+- at least 9 of 10 items of kind official icon set, logo exception, family logo, or third-party logo named with captions hidden;
+- at least 9 of 10 items of kind Microsoft 365 glyph or Fluent UI System Icons glyph located within one minute.
 
 **Constraints**:
 - **Icons**: unmodified, symbol-only logos, labels beside icons, no image-model drawing, no Copilot Studio icon.

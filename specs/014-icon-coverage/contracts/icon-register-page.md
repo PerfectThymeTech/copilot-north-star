@@ -9,7 +9,11 @@
 3. **How icons are chosen**: the relaxed rule as a numbered list of five steps (FR-003), each one line, plus two short rules:
    - **form**: icons are unmodified, a logo is shown as its symbol only, and labels stay next to icons;
    - **uniqueness**: one icon per row, and family logos are the only shared icons.
-4. **Icon sheet**: `![Icon sheet: every register icon with its row number and name](./images/icon-sheet.drawio.svg)`, followed by one sentence saying the sheet's numbers match the table and the sheet is editable in draw.io.
+4. **Icon sheet**: `![Icon sheet: every register icon with its row number and name](./images/icon-sheet.drawio.svg)`. The sheet carries a title inside the image, "Icon register: one icon per product, feature, or concept". The page follows the image with:
+   - a **Legend**: numbers match the table's "No." column; small kind markers set apart official icons, logos, family logos, third-party logos, and glyphs; the sheet is editable in draw.io;
+   - a **Caption**: "Supports the decision that every product, feature, and concept shows one icon, and every icon means one thing (DR-141)."
+
+   Principle II's title, legend, and caption rule is met even though the sheet has no diagram id (analysis decision 2026-11-30, second pass).
 5. `## Register`: the table below.
 6. `## Exceptions`: the exception table, or one sentence plus an empty table if there are none.
 7. `## Trademarks`:

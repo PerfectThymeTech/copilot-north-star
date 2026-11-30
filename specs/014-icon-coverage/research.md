@@ -219,6 +219,7 @@ Placement rules:
   - **Layout**: a grid of rows, each with its number, its icon at 32 px, and its name; logos and third-party logos marked by kind.
   - **Format**: an editable `.drawio.svg`, so later contributors can add a row in draw.io without the session tools.
   - **Diagram id**: none, so it's not in the diagram index (FR-004, FR-013).
+  - **Title, legend, and caption**: a title inside the sheet; a legend and a DR-141 decision caption on the page, as Principle II requires of diagrams (analysis decision 2026-11-30, second pass).
   - **Size**: estimated at about 300 KB for 150 icons (the average embedded icon is 1.9 KB of base64).
 - **Rationale**: It follows the convention that icons appear only embedded in an image, and it stays editable, like the diagrams.
 - **Alternatives considered**: A plain `.svg`. It would be regenerable only with session tools.

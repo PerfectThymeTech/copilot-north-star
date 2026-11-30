@@ -172,9 +172,9 @@ For section `<NN>` in `docs/<NN-folder>/`:
     - add "- **Amended by**: DR-142 (2026-11-30)" after DR-140's Sources line;
   - run `pwsh -NoProfile -File tools/validate-docs.ps1`: 0 failures, 0 warnings (DR ids sequential, every new source cited by DR-141 or DR-142).
 - [ ] T010 Create the icon register page `docs/12-appendix/icon-register.md` and its icon sheet `docs/12-appendix/images/icon-sheet.drawio.svg`, and link them from `docs/README.md` (depends on T008, T009):
-  - generate `docs/12-appendix/images/icon-sheet.drawio.svg` from the map: an editable draw.io grid of every row's number, its icon at 32 px, and its name; no diagram id; at most 400 KB;
+  - generate `docs/12-appendix/images/icon-sheet.drawio.svg` from the map: an editable draw.io grid of every row's number, its icon at 32 px, and its name, under the title "Icon register: one icon per product, feature, or concept"; no diagram id; at most 400 KB;
   - write `docs/12-appendix/icon-register.md` in the order and with the tables of [icon-register-page.md](./contracts/icon-register-page.md):
-    - title, purpose, the five-step rule, and the icon sheet image with alt text;
+    - title, purpose, the five-step rule, the icon sheet image with alt text, and the sheet's **Legend** and **Caption** from the contract ("Supports the decision that every product, feature, and concept shows one icon, and every icon means one thing (DR-141).");
     - `## Register`, with the columns No., Product, feature, or concept type, Label variants, Icon file, Source, Kind. "No." is a "sequential integer from 1, matching the icon sheet". For concept types, label variants are "up to six example names, prefixed 'e.g.'";
     - `## Exceptions`: "No placeholders remain on 2026-11-30." plus the empty table, unless T008 found exceptions;
     - `## Trademarks`, with the owner names recorded in T002;
@@ -341,7 +341,7 @@ Each section task also aligns that section's existing icon nodes to the register
   - `git diff --name-only main...HEAD` lists only files inside FR-013's allowed paths or `specs/014-icon-coverage/`, and none of `docs/12-appendix/glossary.md`, `docs/12-appendix/diagram-index.md`, `docs/12-appendix/traceability.md`, `README.md`, or `docs/images/north-star-banner.svg`.
 
   Record the results in `<session>\final-checks-014.txt`.
-- [ ] T034 Run the reader test (SC-005, quickstart scenario 9): in two parts. (1) Show a stakeholder ten randomly chosen updated items that carry an official icon or logo, from different sections, each as a cropped render with the caption hidden; at least 9 must be named. (2) Name ten randomly chosen glyph-shown items and show their diagrams with captions visible; the stakeholder must locate at least 9 within one minute. Record the result in `<session>\reader-test-014.txt`.
+- [ ] T034 Run the reader test (SC-005, quickstart scenario 9): in two parts. (1) Show a stakeholder ten randomly chosen updated items (kind official icon set, logo exception, family logo, or third-party logo), from different sections, each as a cropped render with the caption hidden; at least 9 must be named. (2) Name ten randomly chosen items (kind Microsoft 365 glyph or Fluent UI System Icons glyph) and show their diagrams with captions visible; the stakeholder must locate at least 9 within one minute. Record the result in `<session>\reader-test-014.txt`.
 - [ ] T035 Push `014-icon-coverage` and open the pull request, with its body in `<session>\pr-014-body.md`, titled `docs(diagrams): replace placeholders with icons and add icon register`. The body carries:
   - the summary and counts (308 placeholders, 28 inconsistent names before; 0 after);
   - the compliance check against the five principles;

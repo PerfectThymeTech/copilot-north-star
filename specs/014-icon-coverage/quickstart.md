@@ -116,7 +116,7 @@ Then run the negative tests N1 to N6 from [validator-icon-checks.md](./contracts
 
 Run both parts (SC-005, analysis decision 2026-11-30):
 
-1. **Recognition**: show a stakeholder ten randomly chosen updated items that carry an official icon or logo, from different sections, each as a cropped render with the caption hidden. At least 9 must be named correctly.
-2. **Finding**: name ten randomly chosen glyph-shown items, such as Microsoft Purview, a feature, or a concept type, and show their diagrams with captions visible. The stakeholder must locate at least 9 within one minute.
+1. **Recognition**: show a stakeholder ten randomly chosen updated items whose register kind is official icon set, logo exception, family logo, or third-party logo, from different sections, each as a cropped render with the caption hidden. At least 9 must be named correctly.
+2. **Finding**: name ten randomly chosen items whose register kind is Microsoft 365 glyph or Fluent UI System Icons glyph, such as Microsoft Purview, a feature, or a concept type, and show their diagrams with captions visible. The stakeholder must locate at least 9 within one minute.
 
 Record the result in the session file `reader-test-014.txt`.
