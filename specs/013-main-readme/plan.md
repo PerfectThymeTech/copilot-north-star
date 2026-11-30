@@ -74,6 +74,8 @@ Second analysis pass (2026-11-28; recorded in the spec as "analysis decision 202
 - T002 and the constitution part of T003 are marked done (I1);
 - S-558's "Used in" reads "root README (banner)", because "00" denotes `docs/README.md` in the diagram index (I2).
 
+Third analysis pass (2026-11-30): the logo fallback that edited its markup is removed; the planned embedding was verified in the integrated browser and `render_011.py`, and any future fallback scales the unchanged `image` element with `transform` (I1).
+
 ### Edits outside the README (FR-017)
 
 - `docs/images/north-star-banner.svg` (new).

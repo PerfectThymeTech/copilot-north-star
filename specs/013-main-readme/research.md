@@ -76,7 +76,7 @@ Phase 0 of [plan.md](./plan.md). Each item resolves an open point of the spec or
   - a 20 × 20 SVG with gradient fills and no `viewBox`;
   - registered as S-558.
 
-  Embed its bytes unmodified as a base64 data URI in an SVG `image` element, scaled uniformly to about 140 pixels. If a renderer doesn't scale an SVG without a `viewBox`, wrap the unmodified markup in a nested `svg` element with `viewBox="0 0 20 20"` and prefix its gradient ids. That changes no path, color, or proportion.
+  Embed its bytes unmodified as a base64 data URI in an SVG `image` element, scaled uniformly to about 140 pixels. This was verified on 2026-11-30: the logo, which has no `viewBox`, scales to 140 pixels in both the integrated browser and `render_011.py`. The logo's bytes are never edited; if a renderer ever fails to scale it, wrap the unchanged `image` element (20 × 20) in a group scaled with `transform` instead (third analysis pass, I1).
 - **Rationale**:
   - **Icon sets checked on 2026-11-28; none has a Microsoft 365 Copilot icon**:
     - Azure Public Service Icons V25 (November 2026);
