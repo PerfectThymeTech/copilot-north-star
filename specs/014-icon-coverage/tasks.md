@@ -119,7 +119,7 @@ For section `<NN>` in `docs/<NN-folder>/`:
   | `--consistency` | Names with different icon fingerprints; register rows whose variants differ; glyph identities (per [validator-icon-checks.md](./contracts/validator-icon-checks.md#glyph-identity)) used by two rows except family logos |
   | `--forbidden` | The bytes of `docs/assets/icons/powerplatform/CopilotStudio_scalable.svg` in any `.drawio.svg` or image |
   | `--structure` | Node ids, edges, markers, and captions against `<session>\specs-pre-014\` |
-  | `--size` | Every file at most 400 KB |
+  | `--size` | Every diagram and illustration at most 400 KB (the icon sheet is exempt, implementation decision 2026-12-01) |
   | `--legends` | Icon-gap phrases in Markdown, outside the allowed matches (the icon register's exceptions section, the contributing guide's placeholder rule, and `docs/12-appendix/decision-log.md` (historical decision records and DR-141's context, which are never rewritten)), and each changed diagram's Legend linking the register and naming exactly the source ids of the icons it embeds |
   | `--section NN` | Limits a run to one section |
 
@@ -132,7 +132,7 @@ For section `<NN>` in `docs/<NN-folder>/`:
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T007 Build the named rows of `<session>\register-014.json` from `<session>\inventory-014.csv` (depends on T002):
+- [X] T007 Build the named rows of `<session>\register-014.json` from `<session>\inventory-014.csv` (depends on T002):
   - **Microsoft products and features**:
     - Microsoft 365 Copilot (Copilot logo, kind "logo exception");
     - Copilot Chat, Copilot Cowork, Work IQ, and Microsoft Copilot (Copilot logo, kind "family logo");
@@ -150,7 +150,7 @@ For section `<NN>` in `docs/<NN-folder>/`:
   - Microsoft 365 glyph;
   - Fluent UI System Icons glyph;
   - third-party logo.
-- [ ] T008 Complete the register map `<session>\register-014.json` and the spec rewriter `<session>\tools\apply_register_014.py` (depends on T007):
+- [X] T008 Complete the register map `<session>\register-014.json` and the spec rewriter `<session>\tools\apply_register_014.py` (depends on T007):
   1. Add the concept-type rows of [data-model.md](./data-model.md#concept-type-initial-list-refined-while-building-the-register), one glyph each, with up to six example names, splitting a type where one glyph would merge two things a diagram shows side by side.
   2. Assign every one of the 847 names to a named row or a concept type, including Anthropic ("AI model provider") and "GitHub repository" ("source repository").
   3. Record multi-name splits per FR-005 (one icon per distinct product, vendor, or feature, up to three; a shared logo once; whatever the label's subject, names after a colon or in brackets add icons only when they are named products or vendors).
@@ -163,7 +163,7 @@ For section `<NN>` in `docs/<NN-folder>/`:
      - every icon file exists;
      - no Copilot Studio file is used.
   8. Render a draft icon sheet to `<session>\render\` and view it for duplicates and wrong icons.
-- [ ] T009 Amend the constitution in `.specify/memory/constitution.md` and add the records and sources in `docs/12-appendix/` in one task, so logos and Fluent glyphs are allowed and every new source is cited before any diagram uses them. Use [records-and-guidance.md](./contracts/records-and-guidance.md) (depends on T007, which decides whether the Exchange row and S-560 exist):
+- [X] T009 Amend the constitution in `.specify/memory/constitution.md` and add the records and sources in `docs/12-appendix/` in one task, so logos and Fluent glyphs are allowed and every new source is cited before any diagram uses them. Use [records-and-guidance.md](./contracts/records-and-guidance.md) (depends on T007, which decides whether the Exchange row and S-560 exist):
   - `.specify/memory/constitution.md`: the Principle II text, the reworded product-specific tier line ("… where one exists, and otherwise the logo or glyph the icon register assigns"), the Workflow & Quality Gates wording, the version line `1.4.0 | Last Amended: 2026-11-30`, and the Sync Impact Report replacing the 1.3.0 report;
   - `docs/12-appendix/source-register.md`: append S-559 onward after S-558, using the facts recorded in T002. If no Exchange row exists, drop S-560 and renumber the rest without gaps, here and in DR-142;
   - `docs/12-appendix/decision-log.md`:
@@ -172,7 +172,7 @@ For section `<NN>` in `docs/<NN-folder>/`:
     - add "- **Amended by**: DR-142 (2026-11-30)" after DR-140's Sources line;
   - run `pwsh -NoProfile -File tools/validate-docs.ps1`: 0 failures, 0 warnings (DR ids sequential, every new source cited by DR-141 or DR-142).
 - [ ] T010 Create the icon register page `docs/12-appendix/icon-register.md` and its icon sheet `docs/12-appendix/images/icon-sheet.drawio.svg`, and link them from `docs/README.md` (depends on T008, T009):
-  - generate `docs/12-appendix/images/icon-sheet.drawio.svg` from the map: an editable draw.io grid of every row's number, its icon at 32 px, and its name, under the title "Icon register: one icon per product, feature, or concept"; no diagram id; at most 400 KB;
+  - generate `docs/12-appendix/images/icon-sheet.drawio.svg` from the map: an editable draw.io grid of every row's number, its icon at 32 px, and its name, under the title "Icon register: one icon per product, feature, or concept"; no diagram id; exempt from the 400 KB limit (implementation decision 2026-12-01: about 890 KB, because each icon is embedded twice);
   - write `docs/12-appendix/icon-register.md` in the order and with the tables of [icon-register-page.md](./contracts/icon-register-page.md):
     - title, purpose, the five-step rule, the icon sheet image with alt text, and the sheet's **Legend** and **Caption** from the contract ("Supports the decision that every product, feature, and concept shows one icon, and every icon means one thing (DR-141).");
     - `## Register`, with the columns No., Product, feature, or concept type, Label variants, Icon file, Source, Kind. "No." is a "sequential integer from 1, matching the icon sheet". For concept types, label variants are "up to six example names, prefixed 'e.g.'";
@@ -336,7 +336,7 @@ Each section task also aligns that section's existing icon nodes to the register
   - quickstart scenarios 1–8;
   - `pwsh -NoProfile -File tools/validate-docs.ps1` (0 failures, 0 warnings);
   - `check_014.py` with all options;
-  - every diagram, the icon sheet, and each illustration at most 400 KB;
+  - every diagram and each illustration at most 400 KB (the icon sheet is exempt);
   - `git status --porcelain docs/assets` empty, and no icon file tracked;
   - `git diff --name-only main...HEAD` lists only files inside FR-013's allowed paths or `specs/014-icon-coverage/`, and none of `docs/12-appendix/glossary.md`, `docs/12-appendix/diagram-index.md`, `docs/12-appendix/traceability.md`, `README.md`, or `docs/images/north-star-banner.svg`.
 

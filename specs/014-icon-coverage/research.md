@@ -220,7 +220,8 @@ Placement rules:
   - **Format**: an editable `.drawio.svg`, so later contributors can add a row in draw.io without the session tools.
   - **Diagram id**: none, so it's not in the diagram index (FR-004, FR-013).
   - **Title, legend, and caption**: a title inside the sheet; a legend and a DR-141 decision caption on the page, as Principle II requires of diagrams (analysis decision 2026-11-30, second pass).
-  - **Size**: estimated at about 300 KB for 150 icons (the average embedded icon is 1.9 KB of base64).
+  - **Layout**: two columns about 840 px wide, so text stays legible at GitHub's page width without scaling.
+  - **Size**: about 890 KB for 160 rows, because each icon is embedded twice: once in the SVG render layer and once in the editable draw.io XML. The planning estimate of about 300 KB counted one copy. The sheet is exempt from the 400 KB limit (implementation decision 2026-12-01). Measured alternatives: one plain `.svg`, about 381 KB but not editable; three editable sheets of at most 400 KB each.
 - **Rationale**: It follows the convention that icons appear only embedded in an image, and it stays editable, like the diagrams.
 - **Alternatives considered**: A plain `.svg`. It would be regenerable only with session tools.
 

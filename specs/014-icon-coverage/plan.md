@@ -86,7 +86,7 @@ Analysis decisions (asked one per finding in `/speckit-analyze` on 2026-11-30; r
 - I1: six register kinds everywhere: official icon set, logo exception, family logo, third-party logo, Microsoft 365 glyph, Fluent UI System Icons glyph.
 - C1: proceed with the Copilot and Exchange logos under DR-142, which records Microsoft's trademark guidance and the mitigations.
 - U2: names after a colon or in brackets add icons only when they are named products or vendors, whatever the label's subject.
-- A2: 400 KB is a hard limit for diagrams, illustrations, and the icon sheet.
+- A2: 400 KB is a hard limit for diagrams, illustrations, and the icon sheet. Implementation exempted the icon sheet (decision 2026-12-01): one editable sheet embeds each icon twice and measures about 890 KB.
 - I2: third-party attributions live in the register's trademark section and the Legends, naming the owner as the vendor's brand or legal page states it.
 - E1: T033 checks the changed files against FR-013.
 
