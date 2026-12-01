@@ -342,7 +342,7 @@ Each section task also aligns that section's existing icon nodes to the register
 
   Record the results in `<session>\final-checks-014.txt`.
 - [X] T034 Run the reader test (SC-005, quickstart scenario 9): in two parts. (1) Show a stakeholder ten randomly chosen updated items (kind official icon set, logo exception, family logo, or third-party logo), from different sections, each as a cropped render with the caption hidden; at least 9 must be named. (2) Name ten randomly chosen items (kind Microsoft 365 glyph or Fluent UI System Icons glyph) and show their diagrams with captions visible; the stakeholder must locate at least 9 within one minute. Record the result in `<session>\reader-test-014.txt`. Result 2026-12-01: part 1 scored 7 of 10 (not met; the misses are official icons that step 1 requires) and part 2 scored 10 of 10 (met); recorded as an open item in the pull request (user decision A).
-- [ ] T035 Push `014-icon-coverage` and open the pull request, with its body in `<session>\pr-014-body.md`, titled `docs(diagrams): replace placeholders with icons and add icon register`. The body carries:
+- [X] T035 Push `014-icon-coverage` and open the pull request, with its body in `<session>\pr-014-body.md`, titled `docs(diagrams): replace placeholders with icons and add icon register`. The body carries:
   - the summary and counts (308 placeholders, 28 inconsistent names before; 0 after);
   - the compliance check against the five principles;
   - the constitution amendment's rationale, migration impact, and Sync Impact Report, needing a maintainer's approval before merge;
