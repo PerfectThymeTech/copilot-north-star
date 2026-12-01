@@ -117,13 +117,13 @@ flowchart TD
 8. The decision sets availability by audience: Just me, specific users or groups, or the entire organization [S-090]; dashed lines show Low and Medium decisions doing the same.
 9. The agent registry lists the approved asset with its owner for recertification.
 
-**Legend**: Boundary boxes show the stages; numbered markers match the Steps list; dashed lines are unnumbered parallel flows; official Microsoft Agent 365 icon from the Power Platform set [S-073]; Microsoft 365 generic glyphs [S-002] for people, requests, criteria, tiers, and availability; the Microsoft 365 admin center has no official icon and is shown as a labeled boundary box.
+**Legend**: Boundary boxes show the stages; numbered markers match the Steps list; dashed lines are unnumbered parallel flows. Icons ([icon register](../12-appendix/icon-register.md)): Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows how a request moves from intake to tier, approver, and availability scope.
 
 **Description**: In request intake, a requester submits a request and the scope rules apply. In classification, the five criteria set the risk tier. In approval, the business-unit governance lead approves Low, the platform owner approves Medium, and High goes to the security and compliance reviewer and then to the AI council. In the Microsoft 365 admin center, the decision sets availability by audience, and the agent registry in Microsoft Agent 365 lists the asset with its owner.
 
-**Sources**: [S-002], [S-073], [S-082], [S-090].
+**Sources**: [S-002], [S-073], [S-082], [S-090], [S-559].
 
 ## Security, governance, and measurement implications
 
@@ -157,3 +157,4 @@ Control configuration per tier: [Security, compliance, and responsible AI](../05
 - [S-084] Manage plugins, skills, and MCP servers in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
 - [S-090] Agents admin guide for Microsoft 365: https://learn.microsoft.com/en-us/microsoft-365/copilot/agent-essentials/m365-agents-admin-guide
 - [S-097] Ecosystem partner agents available in Agent 365: https://learn.microsoft.com/en-us/microsoft-agent-365/third-party-agents
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

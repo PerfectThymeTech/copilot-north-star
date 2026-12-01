@@ -109,13 +109,13 @@ flowchart LR
 3. Approved agents from the Microsoft Agent 365 registry are pinned or installed by audience.
 4. Each persona gets the training path that matches its entitlement.
 
-**Legend**: Boundary boxes show personas, training, entitlements, hosts, scenario sources, and approved agents; numbered markers match the Steps list, and the business maker's unnumbered connector joins step 1; dashed connectors (unnumbered) show which host each entitlement unlocks; official Microsoft Agent 365 icon from the Power Platform set [S-073]; Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork have no official icon and use generic Microsoft 365 glyphs [S-002], which also show personas and the training path; entitlements, the Scenario Library, Prompt Gallery, and Researcher and Analyst have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes show personas, training, entitlements, hosts, scenario sources, and approved agents; numbered markers match the Steps list, and the business maker's unnumbered connector joins step 1; dashed connectors (unnumbered) show which host each entitlement unlocks. Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows how a persona's entitlement decides its hosts, scenarios, promoted agents, and training path.
 
 **Description**: Licensed personas (section 03) and business makers (section 06) are mapped to the Copilot Chat, Premium, or Premium plus Cowork entitlement, which unlock Copilot Chat, Microsoft 365 Copilot, and Copilot Cowork. Scenarios per host come from the Scenario Library and Prompt Gallery. Approved agents in the Microsoft Agent 365 registry are pinned or installed by audience next to the pre-pinned Researcher and Analyst. A training path by entitlement completes the enablement.
 
-**Sources**: [S-002], [S-073], [S-006], [S-081], [S-150], [S-280], [S-286].
+**Sources**: [S-002], [S-005], [S-073], [S-558], [S-559], [S-006], [S-081], [S-150], [S-280], [S-286].
 
 ## Security, governance, and measurement implications
 
@@ -159,3 +159,6 @@ Verified 2026-11-19.
 - [S-280] Understand Prompt Gallery in Copilot: https://learn.microsoft.com/en-us/copilot/manage/copilot-prompt-gallery
 - [S-286] Agent installation in Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/manage/copilot-agent-install
 - [S-289] Microsoft Copilot Cowork – Microsoft Adoption: https://adoption.microsoft.com/en-us/copilot/cowork/ai-leader/
+- [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

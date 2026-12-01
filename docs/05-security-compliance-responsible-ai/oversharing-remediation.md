@@ -119,13 +119,13 @@ flowchart LR
 5. Record exception: each temporary control is recorded in the exception register with an expiry; the dashed line shows the reviewer reading it.
 6. Close wave: the reviewer applies the closure criterion and records the wave decision.
 
-**Legend**: Boundary boxes show products, site owners, and governance records; numbered markers match the Steps list; the dashed line is an unnumbered supporting flow. Microsoft 365 generic glyphs [S-002] for SharePoint Advanced Management features, site owners, the reviewer, and records, because SharePoint Advanced Management has no official icon. Microsoft Purview has no official icon and is a dashed neutral shape.
+**Legend**: Boundary boxes show products, site owners, and governance records; numbered markers match the Steps list; the dashed line is an unnumbered supporting flow. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows who acts on each oversharing finding and where the wave decision is recorded.
 
 **Description**: The DSPM data risk assessment and the data access governance reports go to the security and compliance reviewer. Site access review is delegated to site owners, who fix their sites or, where needed, have restricted content discovery applied. Each temporary control is recorded in the exception register, and the reviewer records the wave decision after applying the closure criterion.
 
-**Sources**: [S-002], [S-092], [S-106].
+**Sources**: [S-002], [S-092], [S-106], [S-559].
 
 ## Security, governance, and measurement implications
 
@@ -156,3 +156,4 @@ Sites remediated per the closure criterion feed SEC-L in [Measurement](../09-mea
 - [S-102] Copilot controls security and governance: https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-controls/copilot-controls-security-governance
 - [S-106] Prevent oversharing with data risk assessments from Microsoft Purview Data Security Posture Management: https://learn.microsoft.com/en-us/purview/data-security-posture-management-oversharing
 - [S-112] Learn about Microsoft Purview Data Security Posture Management: https://learn.microsoft.com/en-us/purview/data-security-posture-management-learn-about
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

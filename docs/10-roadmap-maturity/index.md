@@ -144,13 +144,13 @@ flowchart LR
 7. The platforms produce group-level evidence for the pack.
 8. The pack returns to the AI council for the gate decision.
 
-**Legend**: Boxes are boundaries. Numbered markers follow the steps; step 5 has a marker on each source. Solid lines carry the steps; unnumbered lines branch from a numbered step: admin center settings reach all three experiences (step 4), and evidence from Microsoft Entra ID Governance and Microsoft Purview joins the step 7 line. Icons: Microsoft Entra ID and Microsoft Entra ID Governance from the Entra set [S-003], and Microsoft Agent 365 from the Power Platform set [S-073]; Flag (the roadmap), People Team (the AI council), Clipboard Task List (the evidence pack), and People Audience (users) are generic Microsoft 365 glyphs [S-002]. Microsoft 365 Copilot, Copilot Chat, Copilot Cowork, the Microsoft 365 admin center, and Microsoft Purview have no official icon in these sets and are labeled neutral shapes. The roadmap tool and the evidence pack store are the organization's choice.
+**Legend**: Boxes are boundaries. Numbered markers follow the steps; step 5 has a marker on each source. Solid lines carry the steps; unnumbered lines branch from a numbered step: admin center settings reach all three experiences (step 4), and evidence from Microsoft Entra ID Governance and Microsoft Purview joins the step 7 line. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558]. The roadmap tool and the evidence pack store are the organization's choice.
 
 **Caption**: Supports deciding which Microsoft control planes the roadmap changes before each gate and where the gate evidence comes from.
 
 **Description**: The roadmap program holds the roadmap, the AI council with the executive sponsor, and the evidence pack. The AI council sets the target stage and decides each gate (step 1), and the roadmap sequences the workstreams toward the next gate (step 2). In the Microsoft 365 tenant, Microsoft Entra ID groups scope the pilot groups and waves (step 3). Microsoft 365 admin center settings unlock capabilities by stage: agent access, Cowork through spending policies that select it, and release preferences, including Frontier, for Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork (step 4). Microsoft Purview controls, such as audit and data loss prevention, and Microsoft Entra controls, such as Conditional Access in Microsoft Entra ID and access reviews in Microsoft Entra ID Governance, become mandatory by stage (step 5). Microsoft Agent 365 registers agents and blocks them when needed (step 6). Microsoft Entra ID Governance, Microsoft Purview, and Microsoft Agent 365 produce group-level evidence, such as access review results, audit search results, and the registry export (step 7). The evidence pack returns to the AI council for the gate decision (step 8).
 
-**Sources**: [S-087], [S-063], [S-045], [S-224], [S-223], [S-103], [S-101], [S-490], [S-202], [S-489], [S-488], [S-082], [S-086], [S-002], [S-003], [S-073]
+**Sources**: [S-087], [S-063], [S-045], [S-224], [S-223], [S-103], [S-101], [S-490], [S-202], [S-489], [S-488], [S-082], [S-086], [S-002], [S-003], [S-073], [S-558], [S-559]
 
 ## Security, governance, and measurement implications
 
@@ -210,3 +210,5 @@ flowchart LR
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
 - [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
 - [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

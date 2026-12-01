@@ -108,13 +108,13 @@ flowchart LR
 7. Microsoft Defender XDR detects threats and feeds incident response and the governance review [S-117].
 8. Compliance evidence goes to the AI council for the responsible AI and governance review.
 
-**Legend**: Boundary boxes show control areas; numbered markers match the Steps list. Official icons: Conditional Access and Intune from the Azure set [S-005], Microsoft Agent 365 from the Power Platform set [S-073]; Microsoft 365 generic glyphs [S-002] for users, Microsoft 365 Copilot, Copilot Cowork, and the AI council. Microsoft Purview and Microsoft Defender XDR have no official icon and are shown as labeled neutral shapes [S-004].
+**Legend**: Boundary boxes show control areas; numbered markers match the Steps list. Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows which Microsoft product enforces each control area and where evidence returns to governance.
 
 **Description**: In identity and devices, users sign in through Conditional Access, which uses Intune device compliance. Allowed users reach Microsoft 365 Copilot and Copilot Cowork. Microsoft Purview labels, DLP, and DSPM protect content. Cowork uses agents and extensions governed in the Microsoft Agent 365 registry. Purview audit, retention, and eDiscovery record interactions and send compliance evidence to the AI council. Microsoft Defender XDR detects threats and feeds the same review.
 
-**Sources**: [S-002], [S-004], [S-005], [S-073], [S-082], [S-084], [S-100], [S-101], [S-103], [S-108], [S-112], [S-113], [S-114], [S-117].
+**Sources**: [S-002], [S-004], [S-005], [S-073], [S-082], [S-084], [S-100], [S-101], [S-103], [S-108], [S-112], [S-113], [S-114], [S-117], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 
@@ -165,3 +165,5 @@ Decision rights, risk tiers, exceptions, and the AI incident response role alloc
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
 - [S-004] Microsoft Purview referential architecture diagrams (Microsoft Community Hub): https://techcommunity.microsoft.com/blog/microsoft-purview-blog/microsoft-purview-referential-architecture-diagrams/4510925
 - [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

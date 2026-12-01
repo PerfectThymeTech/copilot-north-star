@@ -120,13 +120,13 @@ flowchart LR
 5. The approved extension is published to the registries.
 6. Reuse is counted in the governance record.
 
-**Legend**: Boundary boxes show personas and scopes; numbered markers match the Steps list; dashed connectors are unnumbered; official Microsoft Agent 365 icon from the Power Platform set [S-073]; Agent Builder, Work IQ Dev Tools, and Microsoft 365 Agents Toolkit have no official icon and are labeled neutral shapes; MCP servers, custom-engine agents, and Viva Engage have no official icon and use generic Microsoft 365 glyphs [S-002], which also show people, templates, the review, and the governance record.
+**Legend**: Boundary boxes show personas and scopes; numbered markers match the Steps list; dashed connectors are unnumbered. Icons ([icon register](../12-appendix/icon-register.md)): Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows how makers move from catalog search to template, build, review, publication, and counted reuse.
 
 **Description**: A business maker searches the Microsoft Agent 365 registries, picks a platform team template, and builds in Agent Builder or with skill files. Pro developers build with Work IQ Dev Tools or Agents Toolkit and connect to shared MCP servers. Both submit to the review by tier. The approved extension is published to the registries, and the governance record counts its reuse. A maker community supports all makers.
 
-**Sources**: [S-002], [S-073], [S-129], [S-140], [S-265].
+**Sources**: [S-002], [S-073], [S-129], [S-140], [S-265], [S-559].
 
 ## Security, governance, and measurement implications
 
@@ -172,3 +172,4 @@ Verified 2026-11-19.
 - [S-265] Share and manage agents built in Agent Builder: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents
 - [S-267] MCP and API plugins for declarative agents: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-plugins
 - [S-270] Set Up Your Development Environment for a Microsoft 365 Copilot Plugin: https://learn.microsoft.com/en-us/plugins/prerequisites
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

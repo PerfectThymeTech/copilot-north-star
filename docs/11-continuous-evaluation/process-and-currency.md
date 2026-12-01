@@ -141,13 +141,13 @@ flowchart LR
 7. Divergences are recorded in the decision log.
 8. Every page is reviewed at least yearly; the enterprise architect checks consistency.
 
-**Legend**: Boundary boxes show Microsoft, the program, and the North Star documentation; numbered markers match the Steps list; marker 5 sits on a connector that branches to the section pages, the source register, and the revalidation checklist; the unnumbered arrow from Microsoft is change intake ([Change intake](./change-intake.md)). Microsoft 365 generic glyphs [S-002]: Globe for Microsoft Learn and release information (Message center and the Microsoft Copilot Roadmap have no official icon), Clipboard Task List for evaluation records (store: the organization's choice), Data Bar Vertical for process measures, Database for the section 09 KPI store (the consolidated measurement data store; technology the organization's choice), Calendar Month for the monthly program review, People Team for the quarterly steering review and AI council, Document Multiple for section pages, Document Bullet List for the source register, Checkmark Circle for the revalidation checklist, and Notebook for the decision log.
+**Legend**: Boundary boxes show Microsoft, the program, and the North Star documentation; numbered markers match the Steps list; marker 5 sits on a connector that branches to the section pages, the source register, and the revalidation checklist; the unnumbered arrow from Microsoft is change intake ([Change intake](./change-intake.md)). Icons ([icon register](../12-appendix/icon-register.md)): Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows where the process measures come from and go, who acts on them, and how a changed Microsoft fact reaches the North Star pages and registers.
 
 **Description**: Microsoft Learn and release information, such as Message center and the Microsoft Copilot Roadmap, feed change items into the evaluation records in the program box. The records give the counts for triage time, decisions before users, and backlog age as process measures; the GOV-O and QUA-L measures go to the section 09 KPI store. The monthly program review checks the targets and sets priorities, and priority 1 or 2 items at risk go to an extra AI council review. A decision that changes a Microsoft fact updates the section pages, the source register, and the revalidation checklist within 10 business days. The checklist's "Before each review" items are re-checked every 2 weeks, and the full checklist runs quarterly against Microsoft Learn before the steering review; divergences go to the decision log. Every page is reviewed against Microsoft Learn at least yearly, and the enterprise architect checks consistency.
 
-**Sources**: [S-002], [S-222], [S-487]; North Star design ([decision log](../12-appendix/decision-log.md), DR-128, DR-131)
+**Sources**: [S-002], [S-559], [S-222], [S-487]; North Star design ([decision log](../12-appendix/decision-log.md), DR-128, DR-131)
 
 ## Security, governance, and measurement implications
 
@@ -187,3 +187,4 @@ flowchart LR
 - [S-496] Message center FAQ: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center-faq
 - [S-497] What's new in Message center: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center-updates
 - [S-499] Modern release options FAQ: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/release-options-faq
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

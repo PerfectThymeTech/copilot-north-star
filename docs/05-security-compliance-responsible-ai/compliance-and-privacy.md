@@ -114,13 +114,13 @@ flowchart LR
 6. Web search queries leave the boundary to Bing, outside the DPA and EU Data Boundary.
 7. AI model providers process prompts where enabled: Anthropic and OpenAI-operated models as Microsoft subprocessors, with Anthropic outside the EU Data Boundary until December 2026; SpaceXAI models for Cowork only if opted in, as an independent processor.
 
-**Legend**: Boundary boxes show the Microsoft 365 service boundary, Microsoft Purview, data residency, and optional connected services; numbered markers match the Steps list; dashed lines are unnumbered parallel flows; Microsoft 365 generic glyphs [S-002] stand for Microsoft 365 Copilot, Copilot Cowork, the mailbox, and the geography because these have no official icon; Microsoft Purview capabilities, web search, and Anthropic models have no official icon and are shown as labeled neutral shapes.
+**Legend**: Boundary boxes show the Microsoft 365 service boundary, Microsoft Purview, data residency, and optional connected services; numbered markers match the Steps list; dashed lines are unnumbered parallel flows. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558], OpenAI [S-561]. The OpenAI logo is a trademark of OpenAI.
 
 **Caption**: Shows where interaction content is stored, audited, retained, discoverable, and processed, and which optional services leave the boundary.
 
 **Description**: Inside the Microsoft 365 service boundary, Microsoft 365 Copilot and Copilot Cowork store interaction content in the user's mailbox. Microsoft Purview audits it, retains it, and makes it discoverable in eDiscovery; Compliance Manager covers Copilot and Copilot Chat but not Cowork. Residency commitments apply by default geography. Outside the boundary, web search queries go to Bing and optional AI model providers process prompts: Anthropic and OpenAI-operated models as Microsoft subprocessors, and SpaceXAI models for Cowork only if opted in, as an independent processor under their own data-handling terms.
 
-**Sources**: [S-002], [S-100], [S-103], [S-104], [S-105], [S-230], [S-231], [S-549], [S-550].
+**Sources**: [S-002], [S-100], [S-103], [S-104], [S-105], [S-230], [S-231], [S-549], [S-550], [S-558], [S-559], [S-561].
 
 ## Security, governance, and measurement implications
 
@@ -171,3 +171,6 @@ All verified 2026-11-18:
 - [S-105] Data Residency for Microsoft 365 Copilot and Copilot Chat: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-service-copilot
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
 - [S-006] Manage Copilot Cowork for your organization: https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
+- [S-561] OpenAI brand guidelines and logos: https://openai.com/brand/

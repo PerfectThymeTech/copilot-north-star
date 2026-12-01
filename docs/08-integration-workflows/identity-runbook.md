@@ -126,13 +126,13 @@ flowchart LR
 4. An agent identity is blocked by Conditional Access unless it is approved.
 5. A custom integration component on Azure Container Apps uses its managed identity (dashed) and exchanges the user's token with Microsoft Entra ID on behalf of the user.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; dashed connectors are unnumbered supporting flows. Official Microsoft Entra ID icon [S-003]; official Azure icons for Global Secure Access, Conditional Access, Container Apps, and Managed Identities [S-005], with Azure hosting shown as the organization's choice. Microsoft 365 Copilot, Copilot Cowork, the personal account, the user, and the agent use generic Microsoft 365 glyphs [S-002] because they have no official icon; the tenant restrictions v2 policy and the corporate proxy are labeled neutral shapes.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; dashed connectors are unnumbered supporting flows. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows where each identity check acts and which identity agents and custom integration components use.
 
 **Description**: In users and agents, a personal or foreign-tenant account, a user on a compliant device, and an agent sign in. Global Secure Access or a corporate proxy, the organization's choice, signals tenant restrictions, and the tenant restrictions v2 policy in Microsoft Entra ID blocks the personal account. Conditional Access checks the user and permits the Cowork host app and Microsoft 365 Copilot in the Microsoft 365 service boundary. Conditional Access blocks the agent identity unless it is approved. In the organization's Azure subscription, a custom integration component on Container Apps uses a managed identity and exchanges tokens with Microsoft Entra ID on behalf of the user.
 
-**Sources**: [S-002], [S-003], [S-005], [S-113], [S-312], [S-319], [S-322], [S-357], [S-359], [S-389].
+**Sources**: [S-002], [S-003], [S-005], [S-113], [S-312], [S-319], [S-322], [S-357], [S-359], [S-389], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 
@@ -180,3 +180,5 @@ Each policy implements a control from the [Control baseline](../05-security-comp
 - [S-359] Microsoft identity platform and OAuth 2.0 On-Behalf-Of flow: https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow
 - [S-374] Manage agent identities in your organization: https://learn.microsoft.com/en-us/entra/agent-id/manage-agent-identities-admin
 - [S-389] Global Secure Access and Universal Tenant Restrictions: https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-universal-tenant-restrictions
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

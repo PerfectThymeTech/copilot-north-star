@@ -196,13 +196,13 @@ flowchart TD
 7. Section 10 gets the capability unlock proposal, roadmap items, and targeted re-checks for major changes.
 8. An emergency switch-off by the platform owner or operations and support is confirmed or reversed within 5 business days.
 
-**Legend**: Boundary boxes show the deciding forums, the Microsoft 365 tenant, and the program; numbered markers match the Steps list. Marker 1 sits on the connector shared by the three decision makers; the dashed arrow is the emergency switch-off reported to the deciding forum; the unnumbered arrows add the support knowledge base entry to step 6 and the North Star page update to the follow-through. Official Microsoft Agent 365 icon from the Power Platform set [S-073] and Microsoft Entra ID icon [S-003]. Microsoft 365 generic glyphs [S-002]: Person for the platform owner, People Team for the two forums, Clipboard Task List for the decision record, Megaphone Loud for the announcement, Notebook for the knowledge base, Flag for section 10, Document Multiple for North Star pages, and Headset for operations and support. The Microsoft 365 admin center and Microsoft Purview have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes show the deciding forums, the Microsoft 365 tenant, and the program; numbered markers match the Steps list. Marker 1 sits on the connector shared by the three decision makers; the dashed arrow is the emergency switch-off reported to the deciding forum; the unnumbered arrows add the support knowledge base entry to step 6 and the North Star page update to the follow-through. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which Microsoft control and which program artifact apply each part of a decision, and how an emergency switch-off returns to the deciding forum.
 
 **Description**: The decision maker for the risk tier (the platform owner for Low, the design authority and publishing board for Medium, the AI council for High or a major Microsoft change) records one of the seven options. The platform owner changes Copilot settings, spending policies and model templates, and release preferences in the Microsoft 365 admin center, and makes agents and tools available or blocks them in Microsoft Agent 365. Microsoft Purview DLP and audit policies are updated for the adopted feature, and Microsoft Entra ID groups widen the audience from the pilot group to the waves for a generally available feature, while a Frontier or preview feature stays with the Frontier subset until general availability; Conditional Access targets include any new app. The program lead sends the section 07 announcement for adoptions, accept-and-prepare changes, declines, and deferrals, with a support knowledge base entry, and hands the capability unlock proposal, roadmap items, and targeted re-checks to section 10; the affected North Star pages are updated. An emergency switch-off by the platform owner or operations and support is confirmed or reversed by the deciding forum within 5 business days.
 
-**Sources**: [S-002], [S-003], [S-073], [S-486], [S-063], [S-224], [S-087], [S-255], [S-101], [S-103], [S-113], [S-312]; North Star design ([decision log](../12-appendix/decision-log.md), DR-122, DR-123)
+**Sources**: [S-002], [S-003], [S-073], [S-559], [S-486], [S-063], [S-224], [S-087], [S-255], [S-101], [S-103], [S-113], [S-312]; North Star design ([decision log](../12-appendix/decision-log.md), DR-122, DR-123)
 
 ## Security, governance, and measurement implications
 
@@ -260,3 +260,4 @@ flowchart TD
 - [S-496] Message center FAQ: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center-faq
 - [S-499] Modern release options FAQ: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/release-options-faq
 - [S-502] Modern Lifecycle Policy: https://learn.microsoft.com/en-us/lifecycle/policies/modern
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

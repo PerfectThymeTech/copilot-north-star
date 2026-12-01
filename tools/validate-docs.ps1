@@ -7,7 +7,8 @@
   reference-style diagram Steps lists), and
   specs/003-governance-operating-model/contracts/ (optional 'length-justification' front matter
   for pages above 900 words), and the repository's root README (links, images, sync with
-  section 01, glossary component names, at most 200 words; specs/013-main-readme).
+  section 01, glossary component names, at most 200 words; specs/013-main-readme), and
+  the icon register and icon checks (specs/014-icon-coverage).
 .DESCRIPTION
   Failures make the script exit with code 1. Warnings are reported but do not fail the run.
   Requires PowerShell 7+. No external dependencies.
@@ -107,6 +108,7 @@ $requiredHeadings = @(
 
 $diagramDefs = @{}     # id -> file
 $headingSeen = @{}     # duplicate ### heading detection
+$productSvgs = [System.Collections.Generic.List[string]]::new()  # product-specific diagram files (icon checks)
 
 # ---------- Section pages 01-11 (index.md and every other page in the section folder) ----------
 $sectionPages = foreach ($sec in (Get-ChildItem -Path $docs -Directory | Where-Object { $_.Name -match '^(0[1-9]|1[01])-' } | Sort-Object Name)) {
@@ -225,6 +227,7 @@ foreach ($sp in $sectionPages) {
         $svgPath = Join-Path (Split-Path $page) $im.Groups[2].Value
         if (-not (Test-Path $svgPath)) { Fail "$rel $id references a missing file $($im.Groups[2].Value)" }
         else {
+          $productSvgs.Add((Resolve-Path -LiteralPath $svgPath).Path)
           $svg = Get-Content -Raw -LiteralPath $svgPath
           if ($svg -notmatch 'content="&lt;mxfile') { Fail "$(Rel $svgPath) has no draw.io content metadata" }
           elseif ($svg -notmatch '&lt;mxGraphModel') { Fail "$(Rel $svgPath) draw.io XML must be stored uncompressed" }
@@ -262,7 +265,8 @@ else {
 
 # ---------- Light checks: contributing and appendix pages ----------
 foreach ($p in 'contributing.md', '12-appendix/glossary.md', '12-appendix/decision-log.md', '12-appendix/source-register.md',
-  '12-appendix/diagram-index.md', '12-appendix/traceability.md', '12-appendix/exception-template.md', '12-appendix/revalidation-checklist.md') {
+  '12-appendix/diagram-index.md', '12-appendix/traceability.md', '12-appendix/exception-template.md', '12-appendix/revalidation-checklist.md',
+  '12-appendix/icon-register.md') {
   $full = Join-Path $docs $p
   $t = Read-Text $full
   if (-not $t) { Fail "docs/$p is missing" }
@@ -368,6 +372,137 @@ if ($tr -and $components.Count -gt 0) {
 # ---------- Exception template ----------
 $ex = Read-Text (Join-Path $appendix 'exception-template.md')
 if ($ex) { foreach ($f in 'Owner', 'Rationale', 'Expires') { if ($ex -notmatch "\*\*$f\*\*") { Fail "exception-template.md is missing the $f field" } } }
+
+# ---------- Icons (specs/014-icon-coverage) ----------
+# Reads the icon register's tables and the embedded draw.io XML of every product-specific diagram.
+function Get-IconName([string]$v) {
+  if (-not $v) { return '' }
+  $s = [System.Net.WebUtility]::HtmlDecode($v)
+  $s = [regex]::Replace($s, '(?i)<br\s*/?>', ' ')
+  $s = [regex]::Replace($s, '<[^>]+>', '')
+  return ([regex]::Replace($s, '\s+', ' ')).Trim()
+}
+function Get-IconFingerprint([string]$style) {
+  $m = [regex]::Match($style, 'image=data:image/svg\+xml,([A-Za-z0-9+/=]+)')
+  if (-not $m.Success) { return $null }
+  return [Convert]::ToHexString([System.Security.Cryptography.SHA256]::HashData([System.Text.Encoding]::ASCII.GetBytes($m.Groups[1].Value))).Substring(0, 16)
+}
+function Get-CellGeometry($c) {
+  $g = $c.SelectSingleNode('mxGeometry')
+  if (-not $g) { return '' }
+  return ('{0},{1},{2},{3}' -f $g.GetAttribute('x'), $g.GetAttribute('y'), $g.GetAttribute('width'), $g.GetAttribute('height'))
+}
+function Get-DiagramIconNodes([string]$path) {
+  $raw = Get-Content -Raw -LiteralPath $path
+  $m = [regex]::Match($raw, 'content="([^"]*)"')
+  if (-not $m.Success) { return @() }
+  [xml]$x = [System.Net.WebUtility]::HtmlDecode($m.Groups[1].Value)
+  $cells = @($x.SelectNodes('//mxCell'))
+  $kids = @{}
+  $innerByGeom = @{}
+  foreach ($c in $cells) {
+    $p = $c.GetAttribute('parent')
+    if (-not $kids.ContainsKey($p)) { $kids[$p] = [System.Collections.Generic.List[object]]::new() }
+    $kids[$p].Add($c)
+    $st = $c.GetAttribute('style')
+    if ($p -eq '1' -and $st.StartsWith('text;') -and $st.Contains('fontStyle=2')) { $innerByGeom[(Get-CellGeometry $c)] = Get-IconName $c.GetAttribute('value') }
+  }
+  $nodes = [System.Collections.Generic.List[object]]::new()
+  foreach ($c in $cells) {
+    if ($c.GetAttribute('vertex') -ne '1' -or $c.GetAttribute('parent') -ne '1') { continue }
+    $st = $c.GetAttribute('style')
+    $own = Get-IconFingerprint $st
+    $children = if ($kids.ContainsKey($c.GetAttribute('id'))) { $kids[$c.GetAttribute('id')] } else { @() }
+    $childFps = @($children | ForEach-Object { Get-IconFingerprint $_.GetAttribute('style') } | Where-Object { $_ })
+    $placeholder = $st.Contains('dashed=1') -and $st.Contains('fillColor=#ffffff') -and $st.Contains('strokeColor=#605e5c') -and $st.Contains('verticalLabelPosition=bottom')
+    if (-not ($own -or $childFps.Count -or $placeholder)) { continue }
+    $inner = @($children | Where-Object { $_.GetAttribute('style').Contains('fontStyle=2') } | ForEach-Object { Get-IconName $_.GetAttribute('value') }) | Select-Object -First 1
+    if ($placeholder -and -not $inner) { $g = Get-CellGeometry $c; if ($innerByGeom.ContainsKey($g)) { $inner = $innerByGeom[$g] } }
+    $name = if ($inner) { $inner } else { Get-IconName $c.GetAttribute('value') }
+    $fps = @(if ($own) { $own } else { $childFps })
+    $nodes.Add(@{ Name = $name; Key = $name.ToLowerInvariant(); Fps = ($fps -join ','); Count = $fps.Count; Placeholder = $placeholder; Diagram = (Rel $path) })
+  }
+  return $nodes
+}
+
+$iconKinds = 'official icon set', 'logo exception', 'family logo', 'Microsoft 365 glyph', 'Fluent UI System Icons glyph', 'third-party logo'
+$iconRegister = Read-Text (Join-Path $appendix 'icon-register.md')
+$iconRows = @()
+$iconExceptions = @{}
+if (-not $iconRegister) { Fail 'icon-register.md: the page is missing' }
+else {
+  # I-REG: register table and exception list
+  $iconRows = @(Get-TableRows $iconRegister 'Register')
+  if ($iconRegister -notmatch '(?m)^## Register\s*$' -or $iconRows.Count -eq 0) { Fail 'icon-register.md: no ## Register table'; $iconRows = @() }
+  $expected = 1
+  foreach ($r in $iconRows) {
+    if ($r.Count -lt 6) { Fail "icon-register.md: row '$($r -join ' | ')' has fewer than 6 cells"; continue }
+    if (@($r[0..5] | Where-Object { -not $_ }).Count) { Fail "icon-register.md: row $($r[0]) has an empty cell" }
+    if ($r[0] -ne "$expected") { Fail "icon-register.md: row number $($r[0]) is not sequential (expected $expected)" }
+    $expected++
+    $sid = [regex]::Match($r[4], 'S-\d{3,}').Value
+    if (-not $sid -or -not $sourceIds.ContainsKey($sid)) { Fail "icon-register.md: row $($r[0]) cites unknown source '$($r[4])'" }
+    if ($r[5] -notin $iconKinds) { Fail "icon-register.md: row $($r[0]) has kind '$($r[5])' outside the allowed list" }
+  }
+  foreach ($r in @(Get-TableRows $iconRegister 'Exceptions')) {
+    if ($r.Count -lt 3 -or -not $r[2]) { Fail "icon-register.md: exception '$($r[0])' has an empty reason" }
+    if ($r[0]) { $iconExceptions[(Get-IconName $r[0]).ToLowerInvariant()] = $true }
+  }
+}
+$iconNodes = [System.Collections.Generic.List[object]]::new()
+foreach ($svgPath in ($productSvgs | Select-Object -Unique)) { foreach ($n in (Get-DiagramIconNodes $svgPath)) { $iconNodes.Add($n) } }
+# I-PH: placeholders only for names on the exception list
+foreach ($n in $iconNodes) {
+  if ($n.Placeholder -and -not $iconExceptions.ContainsKey($n.Key)) { Fail "$($n.Diagram) has a placeholder '$($n.Name)' that is not on the icon register's exception list" }
+}
+# I-CON: one name shows one set of icons in every product-specific diagram
+$byName = @{}
+foreach ($n in $iconNodes) {
+  if ($n.Placeholder -or -not $n.Key) { continue }
+  if (-not $byName.ContainsKey($n.Key)) { $byName[$n.Key] = [ordered]@{} }
+  if (-not $byName[$n.Key].Contains($n.Fps)) { $byName[$n.Key][$n.Fps] = $n }
+}
+foreach ($k in $byName.Keys) {
+  $seen = @($byName[$k].Values)
+  if ($seen.Count -gt 1) { Fail "'$($seen[0].Name)' shows different icons in $($seen[0].Diagram) and $($seen[1].Diagram)" }
+}
+# I-VAR: the listed variants of one register row show one icon
+$singleByName = @{}
+foreach ($n in $iconNodes) { if (-not $n.Placeholder -and $n.Count -eq 1 -and -not $singleByName.ContainsKey($n.Key)) { $singleByName[$n.Key] = [System.Collections.Generic.List[object]]::new() }; if (-not $n.Placeholder -and $n.Count -eq 1) { $singleByName[$n.Key].Add($n) } }
+foreach ($r in $iconRows) {
+  if ($r.Count -lt 6) { continue }
+  $cell = $r[2] -replace '^\s*e\.g\.\s*', ''
+  $found = [ordered]@{}
+  foreach ($v in ($cell -split '(?<!\\);')) {
+    $key = (Get-IconName ($v -replace '\\;', ';')).ToLowerInvariant()
+    if (-not $key -or -not $singleByName.ContainsKey($key)) { continue }
+    foreach ($n in $singleByName[$key]) { if (-not $found.Contains($n.Fps)) { $found[$n.Fps] = $n } }
+  }
+  $seen = @($found.Values)
+  if ($seen.Count -gt 1) { Fail "icon-register.md row $($r[0]) '$($r[1])': variants show different icons ($($seen[0].Name) in $($seen[0].Diagram), $($seen[1].Name) in $($seen[1].Diagram))" }
+}
+# I-UNI: one glyph per register row; only family logos share an icon
+function Get-GlyphIdentity([string]$file) {
+  $s = [System.IO.Path]::GetFileNameWithoutExtension($file).ToLowerInvariant()
+  $s = $s -replace '\s*\([^)]*\)$', ''
+  $s = $s -replace '( filled)?( bw| color) icon$', ''
+  $s = $s -replace '[ \-]+', '_'
+  $s = $s -replace '_(10|12|16|20|24|28|32|48)_(regular|filled|color|light)$', ''
+  return ($s -replace '(_blue|_teams)?_(dark|gray|light)$', '')
+}
+$byGlyph = [ordered]@{}
+foreach ($r in $iconRows) {
+  if ($r.Count -lt 6 -or -not $r[3]) { continue }
+  $g = Get-GlyphIdentity $r[3]
+  if (-not $byGlyph.Contains($g)) { $byGlyph[$g] = [System.Collections.Generic.List[object]]::new() }
+  $byGlyph[$g].Add($r)
+}
+foreach ($g in $byGlyph.Keys) {
+  $rs = @($byGlyph[$g])
+  if ($rs.Count -gt 1 -and @($rs | Where-Object { $_[5] -ne 'family logo' }).Count -gt 1) {
+    Fail "icon-register.md: glyph '$g' is used by rows $(($rs | ForEach-Object { "$($_[0]) ('$($_[3])')" }) -join ', ')"
+  }
+}
 
 # ---------- Links, source ids, content safety (all pages) ----------
 $guid = '\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b'

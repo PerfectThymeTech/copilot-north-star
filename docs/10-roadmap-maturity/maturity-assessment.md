@@ -161,13 +161,13 @@ flowchart TD
 7. The program lead records the status per criterion and turns gaps into roadmap items.
 8. The AI council receives the result and decides the placement.
 
-**Legend**: Boundary boxes show the Microsoft products and the program; numbered markers match the Steps list; the unnumbered connector continues step 7. Official icons: Microsoft Entra ID [S-003] and Microsoft Agent 365 from the Power Platform set [S-073]. Generic Microsoft 365 glyphs [S-002]: Data Bar Vertical (readiness report), Settings (admin center settings), Lock Shield (DSPM data risk assessment), Document Bullet List (audit), People (program lead), Clipboard Task List (assessment record), Flag (roadmap items), and People Team (AI council). The Microsoft 365 admin center and Microsoft Purview have no official icon and are labeled boundary boxes; the assessment record's tool is the organization's choice.
+**Legend**: Boundary boxes show the Microsoft products and the program; numbered markers match the Steps list; the unnumbered connector continues step 7. Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]. The assessment record's tool is the organization's choice.
 
 **Caption**: Shows which Microsoft source evidences which assessment finding, and how the findings become a placement proposal and roadmap items.
 
 **Description**: In the Microsoft 365 admin center, the Copilot readiness report shows eligible users and suggested pilot candidates for Microsoft 365 Copilot only (step 1). In Microsoft Purview, the DSPM data risk assessment shows oversharing on the most used sites (step 2), and audit status confirms that Copilot and Cowork interactions are recorded (step 3). Microsoft Entra ID shows Conditional Access policies in report-only or enforced state (step 4). The Microsoft Agent 365 registry export lists live agents and their owners (step 5). Admin center settings show agent access, spending policies, and Cowork access (step 6). All six feed the program lead, who records the status per criterion in the assessment record and turns gaps into roadmap items (step 7). The AI council receives the result and decides the placement (step 8).
 
-**Sources**: [S-002], [S-003], [S-073], [S-157], [S-106], [S-103], [S-490], [S-082], [S-087], [S-045].
+**Sources**: [S-002], [S-005], [S-073], [S-559], [S-157], [S-106], [S-103], [S-490], [S-082], [S-087], [S-045].
 
 ## Security, governance, and measurement implications
 
@@ -201,7 +201,6 @@ flowchart TD
 ## References
 
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
-- [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
 - [S-045] Determine access controls for Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-access
 - [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
 - [S-081] Microsoft Agent 365 - Service Descriptions: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
@@ -215,3 +214,5 @@ flowchart TD
 - [S-484] Introduction to the Agentic AI adoption maturity model: https://learn.microsoft.com/en-us/agents/adoption-maturity-model/
 - [S-490] Conditional Access report-only mode and policy insights: https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only
 - [S-495] How to use the agentic AI adoption maturity model: https://learn.microsoft.com/en-us/agents/adoption-maturity-model/maturity-model-how-to-use
+- [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

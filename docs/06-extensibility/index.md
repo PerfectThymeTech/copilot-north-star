@@ -111,13 +111,13 @@ flowchart LR
 6. Users run it in Microsoft 365 Copilot, Copilot Chat, or Copilot Cowork, which call Copilot connectors and remote MCP servers.
 7. Usage and audit signals feed operations and recertification.
 
-**Legend**: Microsoft 365 generic glyphs for the request, maker, platform team, and Copilot hosts (no official product icon); Azure icons for Azure DevOps (as one source control option) and Azure Container Apps (one hosting option), both the organization's choice; Power Platform icon for Microsoft Agent 365. Dashed neutral shapes: Microsoft 365 admin center, the pipeline with Work IQ Dev Tools, and Copilot connectors and remote MCP servers (no official icon). Dashed arrows are supporting relationships.
+**Legend**: Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558]. Dashed arrows are supporting relationships.
 
 **Caption**: Supports locating each Microsoft control point in the extension lifecycle.
 
 **Description**: A maker or pro developer turns a request into an extension in source control. The platform team provides templates and a shared pipeline. The pipeline validates, packages, and tests the extension; after approval it is published in the Microsoft 365 admin center, and the Microsoft Agent 365 registries record it. Users run it in Microsoft 365 Copilot, Copilot Chat, or Copilot Cowork, which call Copilot connectors and remote MCP servers that the organization hosts, for example on Azure Container Apps. Usage and audit signals flow back to operations and recertification.
 
-**Sources**: [S-002], [S-005], [S-073], [S-024], [S-084], [S-129]
+**Sources**: [S-002], [S-005], [S-073], [S-558], [S-559], [S-024], [S-084], [S-129]
 
 ## Security, governance, and measurement implications
 
@@ -173,3 +173,5 @@ Verified 2026-11-19.
 - [S-164] Federated connectors overview: https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/federated-connectors-overview
 - [S-254] Understand Agents in Microsoft Copilot: https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-agent-store
 - [S-267] MCP and API plugins for declarative agents: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-plugins
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

@@ -1,18 +1,24 @@
 <!--
 Sync Impact Report
-- Version change: 1.2.0 → 1.3.0 (MINOR: materially expanded guidance in Principle II)
-- Modified principles: II. Visual-First Communication — adds a bounded logo exception for named
-  Microsoft products that have no icon in any official Microsoft icon set
-- Modified sections: Workflow & Quality Gates — reviews confirm icons are official or recorded as
-  logo exceptions
+- Version change: 1.3.0 → 1.4.0 (MINOR: materially expanded guidance in Principle II)
+- Modified principles: II. Visual-First Communication. Four changes:
+  - Microsoft's maintained icon libraries are official icon sources;
+  - the logo exception adds family logos;
+  - the logo exception adds third-party logo symbols where vendor guidelines allow;
+  - the product-specific tier uses official product icons where they exist, and otherwise the
+    icon register's logo or glyph.
+- Modified sections: Workflow & Quality Gates. The review rule's icon wording changes.
 - Added sections: none
 - Removed sections: none
-- Templates requiring updates: none (.specify/templates/* contain no icon rules) ✅
-- Runtime guidance requiring updates: docs/contributing.md "Icons" convention, which must name
-  the logo exception ✅ updated (specs/013-main-readme)
-- Migration impact: existing diagrams keep official icons; the contributing guide's Icons
-  convention gains one sentence on the logo exception. The first logo exception is DR-140 (Copilot
-  logo in the README banner, specs/013-main-readme).
+- Templates requiring updates: none ✅
+- Runtime guidance requiring updates: docs/contributing.md "Icons" convention, rewritten for the
+  relaxed rule and the icon register ✅ updated (specs/014-icon-coverage)
+- Migration impact:
+  - all product-specific diagrams follow the icon register;
+  - placeholders become icons;
+  - existing icons are aligned;
+  - logo exceptions are recorded in DR-142;
+  - the validator enforces the register (specs/014-icon-coverage).
 - Follow-up TODOs: none
 -->
 # Copilot North Star Constitution
@@ -39,16 +45,23 @@ diagram tiers are required:
 - **Generic (vendor-neutral) designs**: logical and conceptual views using neutral shapes and
   labels, suitable for any audience.
 - **Product-specific designs**: physical and solution views that use official product icons for
-  each named Microsoft service or component.
+  each named Microsoft service or component where one exists, and otherwise the logo or glyph the
+  icon register assigns.
 
 Diagrams MUST be stored as editable text-based sources (for example Mermaid or draw.io XML) next to
 any exported image, and MUST have a title, legend, and a caption stating what decision they
-support. Icons MUST come from official Microsoft icon sets and MUST NOT be redrawn, recolored, or
-distorted. **Logo exception**: where no official Microsoft icon set contains an icon for a named
+support. Icons MUST come from official Microsoft icon sources and MUST NOT be redrawn, recolored,
+cropped, or distorted. Official Microsoft icon sources are Microsoft's published architecture icon
+sets and its maintained icon libraries, the Microsoft 365 architecture glyphs and Fluent UI System
+Icons. **Logo exception**: where no official Microsoft icon set contains an icon for a named
 Microsoft product, that product's official logo, as served by Microsoft on a Microsoft website, MAY
-be used unmodified as a logo exception. Each logo exception MUST be recorded in a decision record
-with its source, owner, and expiry, MUST be re-checked at each quarterly compliance review, and
-MUST be replaced once an official icon is published. Rationale: visuals align stakeholders
+be used unmodified; where the product has no icon or logo of its own, its product family's official
+logo MAY stand in for it, with the product's name beside it. A named third-party product or vendor
+MAY be shown with its official logo symbol, without wordmark, from the vendor's own brand or press
+resources, where the vendor's published guidelines allow such use, with an attribution to its owner
+and without implying endorsement. Each logo exception MUST be recorded in a decision record with its
+source, owner, and expiry, MUST be re-checked at each quarterly compliance review, and MUST be
+replaced once an official icon is published. Rationale: visuals align stakeholders
 quickly; two tiers serve both strategy and engineering audiences.
 
 ### III. Layered and Consistent Architecture Views
@@ -107,8 +120,9 @@ Rationale: scale and measurability turn a North Star from aspiration into a mana
   commit message convention. This rule applies to every repository, not only this one.
 - Each pull request MUST include a compliance check against the five core principles; deviations
   MUST be justified in the pull request description.
-- Reviews MUST confirm: diagram sources present, icons official or recorded as logo exceptions,
-  claims cited, security and governance sections complete, and adoption metrics defined.
+- Reviews MUST confirm: diagram sources present, icons from official Microsoft icon sources or
+  recorded as logo exceptions, claims cited, security and governance sections complete, and
+  adoption metrics defined.
 - Stale content (older than the latest major Microsoft 365 Copilot or Cowork release it describes)
   MUST be flagged for revalidation.
 
@@ -127,4 +141,4 @@ set. Complexity and deviations MUST be justified in writing. Runtime guidance fo
 contributors lives in `.github/` and `.specify/`; where it conflicts with this constitution, the
 constitution wins.
 
-**Version**: 1.3.0 | **Ratified**: 2026-11-13 | **Last Amended**: 2026-11-28
+**Version**: 1.4.0 | **Ratified**: 2026-11-13 | **Last Amended**: 2026-11-30

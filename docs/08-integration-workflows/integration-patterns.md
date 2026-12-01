@@ -149,13 +149,13 @@ flowchart TD
 5. After the user confirms, the agent action writes to the line-of-business system through the custom integration component.
 6. An organization app calls the Work IQ API or Copilot Retrieval API with the user's delegated identity from Microsoft Entra ID (dashed); a non-Microsoft AI tool uses the same path only after a vendor review (dashed).
 
-**Legend**: Boundary boxes show trust scopes; numbered markers match the Steps list; dashed connectors are unnumbered supporting flows. Official Microsoft Entra ID icon [S-003]; official Azure API Management and Container Apps icons [S-005], shown as the organization's choice, not a Microsoft requirement. Generic Microsoft 365 glyphs [S-002] show Microsoft 365 Copilot, Copilot Cowork, and the Microsoft Graph index (no official icon), the apps, and the line-of-business systems; Work IQ and the vendor-hosted MCP server have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes show trust scopes; numbered markers match the Steps list; dashed connectors are unnumbered supporting flows. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows where each pattern processes data, which identity it uses, and where calls leave the Microsoft 365 service boundary.
 
 **Description**: The Microsoft 365 service boundary holds Microsoft 365 Copilot, Copilot Cowork, the Microsoft Graph index, Work IQ with the Copilot Retrieval API, and Microsoft Entra ID. A synced connector indexes one line-of-business system; a federated connector reads another live as the user. Cowork calls a vendor-hosted MCP server directly in the vendor services box. Copilot calls a custom integration component in the organization's Azure subscription through the central API gateway, and after the user confirms, the component writes to the system. In the other apps box, an organization app and, after a vendor review, a non-Microsoft AI tool call the Work IQ API or Retrieval API with delegated identity.
 
-**Sources**: [S-002], [S-003], [S-005], [S-125], [S-163], [S-164], [S-257], [S-334], [S-340], [S-350]
+**Sources**: [S-002], [S-003], [S-005], [S-125], [S-163], [S-164], [S-257], [S-334], [S-340], [S-350], [S-558], [S-559]
 
 ## Security, governance, and measurement implications
 
@@ -216,3 +216,5 @@ flowchart TD
 - [S-346] Connect to other agents from a declarative agent: https://learn.microsoft.com/en-us/plugins/declarative-agent-connected-agent
 - [S-347] Set up Work IQ in ChatGPT: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/chatgpt-plugin
 - [S-350] Overview of MCP servers in Azure API Management: https://learn.microsoft.com/en-us/azure/api-management/mcp-server-overview
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

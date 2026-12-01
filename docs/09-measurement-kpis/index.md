@@ -124,13 +124,13 @@ flowchart LR
 7. The scorecard, and from Production the store, feeds the reviews.
 8. The AI council decides the stage gate.
 
-**Legend**: Boxes are boundaries; the Microsoft 365 admin center and Viva Insights are dashed boxes inside the tenant. Numbered markers follow the steps; a step with two sources has a marker on each. Solid lines carry readings to the KPI scorecard; dashed lines show activity recorded in the reports and integration telemetry from Application Insights (unnumbered). Icons: Application Insights and Azure Cost Management from the Azure set [S-005], Microsoft Entra ID from the Entra set [S-003], and Microsoft Agent 365 from the Power Platform set [S-073]; People Audience, Database, Data Bar Vertical, Calendar Month, and Checkmark Circle are generic Microsoft 365 glyphs [S-002]. Microsoft 365 Copilot, Copilot Chat, Copilot Cowork, the admin center reports and cost management, the Copilot Dashboard, the Consumption Dashboard, Viva Pulse, and Microsoft Purview have no official icon in these sets and are labeled neutral shapes.
+**Legend**: Boxes are boundaries; the Microsoft 365 admin center and Viva Insights are dashed boxes inside the tenant. Numbered markers follow the steps; a step with two sources has a marker on each. Solid lines carry readings to the KPI scorecard; dashed lines show activity recorded in the reports and integration telemetry from Application Insights (unnumbered). Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Supports deciding which sources to enable and combine before the pilot, and shows how their readings reach the reviews and the stage gate.
 
 **Description**: People use Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork, and their activity is recorded in the admin center reports. Usage and adoption come from the Copilot usage report, the Copilot Chat and Agents usage reports, and the Microsoft Copilot Dashboard in Viva Insights (step 1). Cowork totals come from the Cowork usage report and Cowork groups from the Consumption Dashboard (step 2). Cost comes from admin center cost management and from Azure Cost Management in the organization's Azure subscription (step 3). Inventory and agent activity come from Microsoft Agent 365 (step 4). Control signals come from Microsoft Purview and Microsoft Entra ID (step 5). Business outcomes come from business systems and survey results from Viva Pulse (step 6). Application Insights adds integration telemetry. All readings flow into the KPI scorecard, which from Production is the group-level store; the scorecard feeds the operational, program, and steering reviews (step 7), and the AI council decides the stage gate (step 8).
 
-**Sources**: [S-182], [S-158], [S-256], [S-180], [S-065], [S-141], [S-184], [S-143], [S-382], [S-112], [S-465], [S-440], [S-369], [S-002], [S-003], [S-005], [S-073]
+**Sources**: [S-182], [S-158], [S-256], [S-180], [S-065], [S-141], [S-184], [S-143], [S-382], [S-112], [S-465], [S-440], [S-369], [S-002], [S-003], [S-005], [S-073], [S-558], [S-559]
 
 ## Security, governance, and measurement implications
 
@@ -196,3 +196,5 @@ flowchart LR
 - [S-466] Working with Microsoft 365 usage reports in Microsoft Graph (beta): https://learn.microsoft.com/en-us/graph/api/resources/report?view=graph-rest-beta
 - [S-402] Microsoft Adoption Score Report Overview: https://learn.microsoft.com/en-us/microsoft-365/admin/adoption/adoption-score
 - [S-457] Create auditLogQuery (Microsoft Graph): https://learn.microsoft.com/en-us/graph/api/security-auditcoreroot-post-auditlogqueries
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

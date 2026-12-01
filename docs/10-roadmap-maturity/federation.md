@@ -142,13 +142,13 @@ flowchart LR
 7. Microsoft Purview audit records every Copilot and Cowork interaction of the regulated unit.
 8. The governance lead adds the audit sample to the unit's evidence pack; each step unlocks only at the unit's own stage, never above the organization's.
 
-**Legend**: Boundary boxes show the regulated business unit, the Microsoft 365 tenant, other business units, the organization's Azure subscription, and business systems; numbered markers match the Steps list; dashed connectors are unnumbered supporting flows, and unnumbered solid connectors belong to steps 1 and 3. Official Microsoft Agent 365 icon from the Power Platform set [S-073] and official Microsoft Entra ID icon [S-003]. Official Azure API Management and Container Apps icons [S-005], shown as the organization's choice, not a Microsoft requirement. Generic Microsoft 365 glyphs [S-002] show the business units (Building, Building Multiple), the governance lead (People), the reconciliation agent (Bot), and the business systems (Database). Microsoft 365 Copilot, Copilot Cowork, Copilot connectors, Cowork connectors, and Microsoft Purview have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes show the regulated business unit, the Microsoft 365 tenant, other business units, the organization's Azure subscription, and business systems; numbered markers match the Steps list; dashed connectors are unnumbered supporting flows, and unnumbered solid connectors belong to steps 1 and 3. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows which integration a regulated business unit may add at each of its own stages, and which Microsoft control or evidence goes with it.
 
 **Description**: The regulated business unit sits on the left with its governance lead. In the Microsoft 365 tenant, its named pilot groups use Microsoft 365 Copilot with read-only Copilot connectors that read the case management system, after the governance lead has the source permissions reviewed. From Production, Copilot Cowork uses Cowork connectors to call Azure API Management and MCP servers on Azure Container Apps in the organization's Azure subscription, which write drafts to the case management system; Microsoft Entra ID gives High-tier agents identities with sponsors, shown in Microsoft Agent 365. At Scale, more business units reuse the shared hosting platform. At Agentic enterprise, Agent 365 risk signals watch an unattended reconciliation agent on the core banking ledger. Microsoft Purview audits the interactions, and the audit evidence returns to the governance lead for the unit's own gates.
 
-**Sources**: [S-002], [S-003], [S-005], [S-073], [S-082], [S-103], [S-116], [S-164], [S-350], [S-353]
+**Sources**: [S-002], [S-003], [S-005], [S-073], [S-082], [S-103], [S-116], [S-164], [S-350], [S-353], [S-558], [S-559]
 
 ## Security, governance, and measurement implications
 
@@ -198,3 +198,5 @@ flowchart LR
 - [S-257] Confirmation prompts for MCP and API plugins for Microsoft 365 Copilot: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugin-confirmation-prompts
 - [S-350] Overview of MCP servers in Azure API Management: https://learn.microsoft.com/en-us/azure/api-management/mcp-server-overview
 - [S-353] Host MCP servers on Azure Container Apps: https://learn.microsoft.com/en-us/azure/container-apps/mcp-overview
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

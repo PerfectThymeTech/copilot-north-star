@@ -190,13 +190,13 @@ flowchart TD
 7. Security findings go to the restricted part, labeled Highly Confidential, behind an Entra group.
 8. The scoring rule gives pilot, early observation, or skip, and a recommended decision for the forum.
 
-**Legend**: Boundary boxes show Microsoft contracts and documentation, the Microsoft 365 tenant with the Microsoft 365 admin center, and the program; numbered markers match the Steps list, marker 2 appears on three connectors, and the unnumbered arrow continues step 8. Official Microsoft Agent 365 icon from the Power Platform set [S-073] and Microsoft Entra ID icon [S-003]. Microsoft 365 generic glyphs [S-002]: Document Key for the Data Protection Addendum, Document Bullet List for the conformance reports, Data Bar Vertical for spending policies and cost management, Settings for settings and feature status, People for the assessors, Clipboard Task List and Lock Shield for the shared and restricted parts of the evaluation record (store: the organization's choice), Task List Square for the scoring rule, and People Team for the deciding forum. Microsoft Purview and the Microsoft 365 admin center have no official icon: Purview is a labeled neutral shape, and the admin center is a labeled boundary box.
+**Legend**: Boundary boxes show Microsoft contracts and documentation, the Microsoft 365 tenant with the Microsoft 365 admin center, and the program; numbered markers match the Steps list, marker 2 appears on three connectors, and the unnumbered arrow continues step 8. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows where each criterion's evidence comes from in Microsoft contracts, documentation, and admin controls, and how scores reach the shared and restricted parts of the record and the deciding forum.
 
 **Description**: From Microsoft contracts and documentation, the Data Protection Addendum, the subprocessor list, and the AI models page give risk and data evidence, and the Accessibility Conformance Reports give accessibility evidence. In the Microsoft 365 tenant, Microsoft Purview shows audit record types and DLP support, Microsoft Agent 365 its agent and tools registries, and Microsoft Entra ID whether the feature's app is inside the Conditional Access target, together the control coverage evidence. In the Microsoft 365 admin center, spending policies and cost management give cost evidence for the section 03 forecast, and the settings and feature status give availability and reversibility evidence. The assessors score each criterion pass, concern, or fail with evidence in the shared part of the evaluation record; security findings go to a restricted part labeled Highly Confidential behind a Microsoft Entra group. The scoring rule gives pilot, early observation, or skip, and a recommended decision for the deciding forum.
 
-**Sources**: [S-002], [S-003], [S-073], [S-503], [S-504], [S-520], [S-103], [S-101], [S-082], [S-255], [S-113], [S-312], [S-063], [S-486]; North Star design ([decision log](../12-appendix/decision-log.md), DR-120)
+**Sources**: [S-002], [S-003], [S-073], [S-559], [S-503], [S-504], [S-520], [S-103], [S-101], [S-082], [S-255], [S-113], [S-312], [S-063], [S-486]; North Star design ([decision log](../12-appendix/decision-log.md), DR-120)
 
 ## Security, governance, and measurement implications
 
@@ -248,3 +248,4 @@ flowchart TD
 - [S-503] Microsoft Products and Services Data Protection Addendum: https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
 - [S-504] Understanding AI functionality and models in Microsoft Online Services: https://learn.microsoft.com/en-us/copilot/plan/ai-models-overview
 - [S-520] Microsoft Accessibility Conformance Reports: https://www.microsoft.com/en-us/accessibility/conformance-reports
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

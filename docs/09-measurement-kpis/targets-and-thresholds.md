@@ -171,13 +171,13 @@ flowchart LR
 5. Microsoft Copilot Dashboard benchmarks appear as context only (50 or more licenses).
 6. Status goes to the review; a control KPI in act holds the gate.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; unnumbered connectors are part of step 1; the dashed connector means context only. Official icons: Microsoft Entra ID from the Microsoft Entra set [S-003], Microsoft Agent 365 from the Power Platform set [S-073], and Azure Monitor from the Azure set [S-005]. Generic Microsoft 365 glyphs [S-002]: Clipboard Task List for the North Star thresholds, People for the business owner, Data Bar Vertical for the KPI scorecard, and People Team for the AI council. Microsoft Purview, admin center cost management, and the Microsoft Copilot Dashboard have no official icon and are labeled neutral shapes; the status rule is a labeled neutral shape for a North Star rule.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; unnumbered connectors are part of step 1; the dashed connector means context only. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows where control readings come from and how thresholds, baseline-relative targets, and benchmarks combine into one status per measure for the review and the stage gate.
 
 **Description**: In the Microsoft 365 tenant, Microsoft Purview (SEC), Microsoft Entra ID (SEC), Microsoft Agent 365 (GOV), and admin center cost management (COS) supply control readings; Azure Monitor (REL) supplies them from the organization's Azure subscription. The status rule compares each reading with the North Star threshold for its stage and, for SEC, REL, and GOV, its risk tier, and the KPI scorecard (tool is the organization's choice) records on track, watch, act, or no data. Business owners set baseline-relative targets at stage entry. Microsoft Copilot Dashboard benchmarks reach the scorecard as context only. The scorecard status goes to the AI council review, where a control KPI in act holds the gate. Licenses differ per source; for example, the Conditional Access insights workbook needs Microsoft Entra ID P1 and a Log Analytics workspace [S-465] ([Data sources](./data-sources.md)).
 
-**Sources**: [S-002], [S-003], [S-005], [S-065], [S-073], [S-082], [S-112], [S-141], [S-395], [S-465]
+**Sources**: [S-002], [S-003], [S-005], [S-065], [S-073], [S-082], [S-112], [S-141], [S-395], [S-465], [S-559]
 
 ## Security, governance, and measurement implications
 
@@ -223,3 +223,4 @@ Verified 2026-11-23.
 - [S-460] How to measure the business impact of AI, not just usage (Microsoft Adoption): https://adoption.microsoft.com/en-us/copilot/measure-business-impact/
 - [S-461] Build your AI strategy in four decisions (Microsoft Adoption): https://adoption.microsoft.com/en-us/copilot/build-your-ai-strategy/
 - [S-465] Conditional Access insights and reporting workbook: https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-insights-reporting
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

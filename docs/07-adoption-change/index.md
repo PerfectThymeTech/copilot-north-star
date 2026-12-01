@@ -104,13 +104,13 @@ flowchart LR
 5. The group-level review leads to re-enablement offers for low-usage groups, or to license review and reclamation under section 03.
 6. Review results feed the plan for the next wave.
 
-**Legend**: Microsoft 365 generic glyphs for the program lead, sponsor and business owners, champions, user groups, Copilot Academy (Hat Graduation), the Copilot hosts, and the adoption review (Data Trending); Copilot Academy, Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork have no official icon. Dashed neutral shapes: Viva Engage Copilot adoption community, Microsoft Copilot Dashboard, and Microsoft 365 admin center reports (no official icon). Dashed arrows are supporting relationships.
+**Legend**: Icons ([icon register](../12-appendix/icon-register.md)): Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558]. Dashed arrows are supporting relationships.
 
 **Caption**: Supports locating the Microsoft capabilities that carry enablement out to users and usage signals back to the program.
 
 **Description**: The executive sponsor and business owners set outcomes, and the program lead plans the waves. Champions run the Viva Engage Copilot adoption community, which needs no Viva Suite or Copilot license [S-140]. Copilot Academy in Viva Learning is enabled by default for all Microsoft 365 users and carries the Copilot Chat light track [S-279]. Champions launch and support Premium and Cowork wave users. Usage in Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork reaches the Microsoft Copilot Dashboard, which needs no Viva Insights or Copilot license to view and shows adoption insights once the tenant has at least one Copilot license [S-141], and the Microsoft 365 admin center reports [S-159]. The group-level adoption review triggers re-enablement or license review and feeds the next wave.
 
-**Sources**: [S-002], [S-140], [S-141], [S-159], [S-279]
+**Sources**: [S-002], [S-140], [S-141], [S-159], [S-279], [S-558], [S-559]
 
 ## Security, governance, and measurement implications
 
@@ -168,3 +168,5 @@ Verified 2026-11-19; commercial cloud is assumed.
 - [S-279] Microsoft Copilot Academy: https://learn.microsoft.com/en-us/viva/learning/academy-copilot
 - [S-288] Microsoft Copilot for AI Leaders – Microsoft Adoption: https://adoption.microsoft.com/en-us/copilot/leaders/
 - [S-307] Supported Microsoft 365 environments for Viva Insights features: https://learn.microsoft.com/en-us/viva/insights/advanced/setup-maint/supported-environments
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

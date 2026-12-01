@@ -106,13 +106,13 @@ flowchart LR
 6. High-tier and business-critical components fail over to region B in the same geography.
 7. Copilot Cowork calls a vendor-hosted MCP server directly, not through the gateway.
 
-**Legend**: Boundary boxes are trust boundaries: the Microsoft 365 service boundary, the organization's Azure subscription with region A (solid) and region B (dashed, same geography), on-premises, and vendor services. Numbered markers match the Steps list; unnumbered dashed connectors are supporting flows, the dashed connector 6 is the standby failover path, and unnumbered solid connectors continue step 4. Official Microsoft Entra ID icon [S-003]. Official Azure icons [S-005] for Bot Services, API Management Services, Container Apps Environments, Function Apps, Managed Identities, Key Vaults, Private Endpoints, Application Insights, Log Analytics Workspaces, and ExpressRoute Circuits (standing for site-to-site VPN or ExpressRoute); all are the organization's choice except Azure Bot Service on the Agents SDK path. Microsoft 365 Copilot and Copilot Cowork have no official icon and use generic Microsoft 365 glyphs, as does the line-of-business system (Database glyph) [S-002]; the vendor-hosted MCP server has no official icon and is a labeled neutral shape.
+**Legend**: Boundary boxes are trust boundaries: the Microsoft 365 service boundary, the organization's Azure subscription with region A (solid) and region B (dashed, same geography), on-premises, and vendor services. Numbered markers match the Steps list; unnumbered dashed connectors are supporting flows, the dashed connector 6 is the standby failover path, and unnumbered solid connectors continue step 4. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558]. The Azure services are the organization's choice, except Azure Bot Service on the Agents SDK path.
 
 **Caption**: Supports a hosting design that separates Microsoft requirements from the organization's choices and shows where the gateway, private connectivity, logging, and the second region sit.
 
 **Description**: Microsoft 365 Copilot and Copilot Cowork sit inside the Microsoft 365 service boundary with Microsoft Entra ID. Cowork calls Azure API Management in region A of the organization's Azure subscription; for a custom-engine agent, Copilot reaches Azure Bot Service, which calls the gateway. The gateway validates the token and forwards to Azure Container Apps, with Azure Functions as the option for lightweight tools. The compute uses a managed identity for Azure Key Vault, reaches Azure back ends through private endpoints and the on-premises line-of-business system over site-to-site VPN or ExpressRoute, and the gateway logs metadata to Application Insights and Log Analytics. Region B in the same geography holds a second gateway and Container Apps for failover. Cowork calls a vendor-hosted MCP server directly.
 
-**Sources**: [S-002], [S-003], [S-005], [S-125], [S-343], [S-350], [S-357], [S-358], [S-360], [S-362], [S-363], [S-364], [S-369], [S-393]
+**Sources**: [S-002], [S-003], [S-005], [S-125], [S-343], [S-350], [S-357], [S-358], [S-360], [S-362], [S-363], [S-364], [S-369], [S-393], [S-558], [S-559]
 
 ## Security, governance, and measurement implications
 
@@ -185,3 +185,5 @@ Hosting designs are evidence for the section 04 [tier review](../04-governance-o
 - [S-370] Use tags to organize your Azure resources: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources
 - [S-393] Prepare an agent for production: https://learn.microsoft.com/en-us/microsoft-365/agents-sdk/production-ready-agent/production-ready-agent
 - [S-401] Self-hosted remote MCP server on Azure Functions (public preview): https://learn.microsoft.com/en-us/azure/azure-functions/self-hosted-mcp-servers
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

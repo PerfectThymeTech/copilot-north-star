@@ -170,13 +170,13 @@ flowchart LR
 7. Agent 365 exports the registry; the Package Management API lists agents and tools.
 8. Purview reports give control counts; audit exports go to the restricted load step.
 
-**Legend**: Solid boundary boxes show scopes and dashed boxes show product areas in the tenant; numbered markers match the Steps list; unnumbered connectors continue a step or show the load step and Purview report counts reaching the scorecard. Official Azure icons [S-005] for Azure Cost Management, Cost Export, Log Analytics Workspaces, and Entra Identity Roles and Administrators; the official Microsoft Entra ID icon [S-003]; the official Microsoft Agent 365 icon from the Power Platform set [S-073]; the generic Microsoft 365 glyph Data Bar Vertical [S-002] for the KPI scorecard and the store. The Microsoft 365 admin center, Microsoft Graph, Viva Insights (Copilot Dashboard, templates, Consumption Dashboard, Viva Pulse), Microsoft Purview, and the restricted load step have no official icon in these sets and are labeled neutral shapes.
+**Legend**: Solid boundary boxes show scopes and dashed boxes show product areas in the tenant; numbered markers match the Steps list; unnumbered connectors continue a step or show the load step and Purview report counts reaching the scorecard. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows which Microsoft product supplies each source, which role reads it, and whether its export reaches the scorecard directly or through the restricted load step.
 
 **Description**: Microsoft Entra ID assigns least-privilege report roles. In the Microsoft 365 tenant, admin center usage reports and Adoption Score export CSV, the Microsoft Graph reports API returns usage summary and trend, cost management exports and the Copilot Cost Management API (beta) returns daily records, and Microsoft Agent 365 exports the registry; these reach the KPI scorecard and, from Production, the store. Viva Insights queries, the Consumption Dashboard export, and Purview audit exports go to the restricted load step, which loads group-level results; Purview report counts go to the scorecard directly. In the organization's Azure subscription, Azure Cost Management runs scheduled exports for pay-as-you-go. The Conditional Access insights workbook uses a Log Analytics workspace.
 
-**Sources**: [S-002], [S-003], [S-005], [S-073], [S-065], [S-082], [S-103], [S-141], [S-159], [S-184], [S-405], [S-427], [S-429], [S-435], [S-440], [S-445], [S-465]
+**Sources**: [S-002], [S-003], [S-005], [S-073], [S-558], [S-559], [S-065], [S-082], [S-103], [S-141], [S-159], [S-184], [S-405], [S-427], [S-429], [S-435], [S-440], [S-445], [S-465]
 
 ## Security, governance, and measurement implications
 
@@ -289,3 +289,5 @@ Only user-detail roles expose per-user data; grant them under the section 07 def
 - [S-481] Manage data retention in a Log Analytics workspace: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-retention-configure
 - [S-482] Log data ingestion time in Azure Monitor: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-ingestion-time
 - [S-483] Roles, permissions, and security in Azure Monitor: https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/roles-permissions-security
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

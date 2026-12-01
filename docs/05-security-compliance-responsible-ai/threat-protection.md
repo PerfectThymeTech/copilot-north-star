@@ -116,13 +116,13 @@ flowchart LR
 5. Alerts are correlated into incidents in Defender XDR, together with Defender for Office 365 and Defender for Cloud Apps alerts (dashed); Microsoft Sentinel is optional (dashed).
 6. An analyst in operations and support investigates the incident.
 
-**Legend**: Boundary boxes show the products; numbered markers match the Steps list; dashed lines are unnumbered parallel or optional flows. Official Microsoft Sentinel icon from the Azure set [S-005]; Microsoft 365 generic glyphs [S-002] for mail, document, web page, classifiers, and the analyst. Microsoft 365 Copilot, Copilot Cowork, Microsoft Purview, and Microsoft Defender XDR, Defender for Office 365, and Defender for Cloud Apps have no official icon and are shown as labeled neutral shapes.
+**Legend**: Boundary boxes show the products; numbered markers match the Steps list; dashed lines are unnumbered parallel or optional flows. Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows which product detects each stage of an AI attack and where alerts converge for investigation.
 
 **Description**: Content sources are mail, shared documents, and web pages. Microsoft 365 Copilot and Cowork apply built-in classifiers and DLP. Microsoft Purview records interactions in audit, Insider Risk Management detects risky AI use, and Communication Compliance reviews interactions. Microsoft Defender correlates Purview, Defender for Office 365, and Defender for Cloud Apps alerts into Defender XDR incidents, optionally forwarded to Microsoft Sentinel, billed separately. An analyst in operations and support investigates.
 
-**Sources**: [S-002], [S-005], [S-044], [S-103], [S-117], [S-225], [S-226], [S-237], [S-248], [S-249].
+**Sources**: [S-002], [S-005], [S-044], [S-103], [S-117], [S-225], [S-226], [S-237], [S-248], [S-249], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 
@@ -174,3 +174,5 @@ Detections feed [incident response](./incident-response.md); decision rights are
 - [S-237] Prompt injection protection in Microsoft Defender for Office 365: https://learn.microsoft.com/en-us/defender-office-365/step-by-step-guides/prompt-injection-protection-defender-for-office-365
 - [S-248] Plan costs and understand Microsoft Sentinel pricing and billing: https://learn.microsoft.com/en-us/azure/sentinel/billing
 - [S-249] Incidents and alerts in the Microsoft Defender portal: https://learn.microsoft.com/en-us/defender-xdr/incidents-overview
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

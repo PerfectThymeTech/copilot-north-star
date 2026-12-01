@@ -126,13 +126,13 @@ flowchart LR
 8. The AI council records an approved deviation from policy in the exception register.
 9. At expiry, an unrenewed exception lapses and the control applies again in the admin center.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; the dashed line is an unnumbered parallel flow; the official Power Platform icon for Microsoft Agent 365 marks agent requests [S-073]; Microsoft 365 generic glyphs [S-002] for people, requests, approvers, and publication; the Microsoft 365 admin center has no official icon and is a labeled boundary box; the exception register is a governance system, shown as a labeled neutral shape.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; the dashed line is an unnumbered parallel flow. Icons ([icon register](../12-appendix/icon-register.md)): Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows where requests enter, who approves them by tier, where the decision is enforced, and how exceptions expire.
 
 **Description**: In the requesters and makers box, a maker submits an agent and a user requests plugin access in the Microsoft 365 admin center. Agent requests go to the approver for their tier: the business-unit governance lead for Low, the platform owner for Medium, and the AI council for High after the security review; plugin access requests go to the platform owner. The decision returns to the admin center, where an administrator publishes to the approved audience, rejects, or blocks. The AI council records approved deviations in the exception register; when an exception expires without renewal, the control applies again in the admin center.
 
-**Sources**: [S-002], [S-073], [S-083], [S-084], [S-086].
+**Sources**: [S-002], [S-073], [S-083], [S-084], [S-086], [S-559].
 
 ## Security, governance, and measurement implications
 
@@ -169,3 +169,4 @@ Approval records and the exception register feed the governance KPIs in [Measure
 - [S-090] Agents admin guide for Microsoft 365: https://learn.microsoft.com/en-us/microsoft-365/copilot/agent-essentials/m365-agents-admin-guide
 - [S-095] Microsoft Entra built-in roles: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference
 - [S-126] Manage plugins for Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-manage-plugins
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

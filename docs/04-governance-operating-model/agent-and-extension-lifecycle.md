@@ -127,13 +127,13 @@ flowchart LR
 6. The platform owner reassigns the owner or blocks the agent.
 7. An agent that stays unowned, unused, or risky is retired by deletion.
 
-**Legend**: Boundary boxes show scopes and admin center pages; numbered markers match the Steps list; dashed lines are unnumbered parallel flows; official Power Platform (Microsoft Agent 365) [S-073] and Microsoft Entra [S-003] icons; Microsoft 365 generic glyphs [S-002] for people, requests, catalogs, cards, actions, and spending policies; the Microsoft 365 admin center has no official icon and is shown as a labeled boundary.
+**Legend**: Boundary boxes show scopes and admin center pages; numbered markers match the Steps list; dashed lines are unnumbered parallel flows. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows which admin center page and approver act at each lifecycle step, including the ownerless path.
 
 **Description**: A maker raises a request in Agents > Tools. After approval, the asset appears in the agent registry or the plugin catalog and is published to Microsoft Entra ID groups; Cowork access comes from spending policy scope under Copilot > Cost management. The registry cards show agents without owners when an owner account is removed. Agent actions assign a new owner, block, or delete the agent.
 
-**Sources**: [S-002], [S-003], [S-073], [S-045], [S-082], [S-084], [S-086], [S-090].
+**Sources**: [S-002], [S-003], [S-073], [S-558], [S-559], [S-045], [S-082], [S-084], [S-086], [S-090].
 
 ## Security, governance, and measurement implications
 
@@ -183,3 +183,5 @@ Separation of duties follows [Approvals and exceptions](./approvals-and-exceptio
 - [S-097] Ecosystem partner agents available in Agent 365: https://learn.microsoft.com/en-us/microsoft-agent-365/third-party-agents
 - [S-126] Manage plugins for Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-manage-plugins
 - [S-202] What are access reviews? (Microsoft Entra ID Governance): https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg

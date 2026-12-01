@@ -104,13 +104,13 @@ flowchart LR
 5. The Conditional Access Administrator manages the Conditional Access policies.
 6. The AI Administrator manages Copilot settings, agents, and AI providers.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; dashed connectors are unnumbered signals; official Microsoft Entra ID icon [S-003]; official Azure icons for Conditional Access, Microsoft Entra ID Protection, Intune, and Entra roles and administrators [S-005]; Microsoft 365 Copilot, Copilot Cowork, and Microsoft Edge have no official icon and use generic Microsoft 365 glyphs [S-002], as does the user.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; dashed connectors are unnumbered signals. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows where access to Copilot and Cowork is decided and which least-privileged roles manage it.
 
 **Description**: In users and devices, a user signs in to Microsoft Entra ID. Intune reports device compliance to Microsoft Entra ID, and Microsoft Entra ID Protection supplies risk to Conditional Access, which grants access to Microsoft 365 Copilot and Copilot Cowork in Microsoft 365. Cowork runs browser tasks in Microsoft Edge on the user's device, under the same policies. In administrators, the Conditional Access Administrator manages Conditional Access, and the AI Administrator manages Copilot.
 
-**Sources**: [S-002], [S-003], [S-005], [S-006], [S-089], [S-095], [S-113], [S-114].
+**Sources**: [S-002], [S-003], [S-005], [S-006], [S-089], [S-095], [S-113], [S-114], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 
@@ -159,3 +159,5 @@ These are identity-layer controls in the [Control baseline](./control-baseline.m
 - [S-230] Data, privacy, and security for web search in Microsoft Copilot: https://learn.microsoft.com/en-us/microsoft-365/copilot/manage-public-web-access
 - [S-231] Claude models from Anthropic in Microsoft Online Services: https://learn.microsoft.com/en-us/microsoft-365/copilot/connect-to-ai-subprocessor
 - [S-244] Secure autonomous agents with Conditional Access: https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-autonomous-agents
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

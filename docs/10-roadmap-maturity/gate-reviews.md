@@ -155,13 +155,13 @@ flowchart TD
 7. After an advance, Microsoft Entra groups and admin center settings widen per the capability unlock table.
 8. Changes to the model go to the section 12 decision log.
 
-**Legend**: Boundary boxes show the program, the AI council with its records, and the Microsoft 365 tenant; numbered markers match the Steps list; the unnumbered arrows show the executive sponsor's acceptance within the decision and Microsoft Entra groups scoping the admin center settings. Official Microsoft Entra icon for Microsoft Entra ID [S-003]. Microsoft 365 generic glyphs [S-002]: People for the program lead, the security and compliance reviewer, and the executive sponsor; Calendar Month for the monthly program review; Clipboard Task List for the evidence pack; People Team for the AI council; Document Bullet List for the decision record; Lock Shield for the section 04 exception. Icon gaps: the Microsoft 365 admin center has no official icon and is a labeled neutral shape; the evidence pack store (the organization's choice) is a labeled dashed box; the section 12 decision log is a labeled neutral shape.
+**Legend**: Boundary boxes show the program, the AI council with its records, and the Microsoft 365 tenant, and the evidence pack store (the organization's choice) is a labeled dashed box; numbered markers match the Steps list; the unnumbered arrows show the executive sponsor's acceptance within the decision and Microsoft Entra groups scoping the admin center settings. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows who prepares, rates, decides, and records a stage gate, and which Microsoft 365 settings change after an advance.
 
 **Description**: In the program box, the program lead, or the business-unit governance lead for a unit, assembles the evidence pack in the evidence pack store, which is the organization's choice, and the monthly program review prepares the gate. In the AI council box, the security and compliance reviewer rates the residual risk, and the AI council decides at the quarterly steering review or an extra review, with the executive sponsor accepting the residual risk. The decision record keeps the result, conditions, and not-applicable confirmations; it links a time-limited section 04 exception when a held gate is released before recovery, and model changes go to the section 12 decision log. In the Microsoft 365 tenant box, after an advance, Microsoft Entra ID pilot and wave groups widen per the capability unlock table; these groups scope the Microsoft 365 admin center settings for agent access [S-087], spending policies that grant Cowork access [S-063], [S-045], and release preferences [S-224].
 
-**Sources**: [S-002], [S-003], [S-045], [S-063], [S-087], [S-224]
+**Sources**: [S-002], [S-003], [S-045], [S-063], [S-087], [S-224], [S-559]
 
 ## Security, governance, and measurement implications
 
@@ -203,3 +203,4 @@ All verified 2026-11-24.
 - [S-094] Define roles, responsibilities, and decision rights: https://learn.microsoft.com/en-us/agents/center-of-excellence/roles-responsibilities
 - [S-224] Configure new Standard and Deferred release options for Microsoft 365: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/configure-release-options
 - [S-284] Pilot, decide, and operate a Copilot Cowork workflow: https://learn.microsoft.com/en-us/copilot/cowork/guidance/pilot-decide-operate
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

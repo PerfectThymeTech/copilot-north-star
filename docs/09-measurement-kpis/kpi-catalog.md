@@ -202,13 +202,13 @@ flowchart LR
 7. Availability and errors from Application Insights, through Azure Monitor, feed REL.
 8. Tests, sampled reviews, and business outcomes from owner-supplied records feed QUA and VAL.
 
-**Legend**: Boundary boxes show where each source lives; numbered markers match the Steps list, and a number on two connectors marks two parts of one step; connectors join shared lines into the scorecard. Official icons: Azure [S-005] for Application Insights and Azure Monitor; Microsoft Entra [S-003] for Microsoft Entra ID (the Conditional Access insights workbook); Power Platform [S-073] for Microsoft Agent 365. Generic Microsoft 365 glyphs [S-002] for the KPI scorecard (Data Bar Vertical) and owner-supplied records (Clipboard Task List). The Microsoft 365 admin center, Microsoft Viva Insights, and Microsoft Purview have no official icon: they are labeled boundary boxes, and their reports are labeled neutral shapes.
+**Legend**: Boundary boxes show where each source lives; numbered markers match the Steps list, and a number on two connectors marks two parts of one step; connectors join shared lines into the scorecard. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which Microsoft source counts for each dimension, so every measure is read from its source of record.
 
 **Description**: In the Microsoft 365 admin center, the Copilot usage report gives tenant totals and license use, the Cowork usage report gives Cowork totals, cost management gives credits and cost, and the Agents usage report (preview) gives agent use. In Microsoft Viva Insights, the Copilot Dashboard gives adoption by group, role, and wave, and the Consumption Dashboard gives Cowork by group. Microsoft Agent 365 adds inventory, ownership, and agent activity. Microsoft Purview reports give posture and policy matches, and the Conditional Access insights workbook in Microsoft Entra ID gives coverage. In the organization's Azure subscription, Application Insights telemetry reaches Azure Monitor, which gives availability and errors. Owner-supplied records give tests, sampled reviews, and business outcomes. All feed the KPI scorecard in the center, which lists the eight dimensions.
 
-**Sources**: [S-002], [S-003], [S-005], [S-073], [S-065], [S-112], [S-141], [S-180], [S-182], [S-184], [S-256], [S-369], [S-382], [S-465]
+**Sources**: [S-002], [S-003], [S-005], [S-073], [S-559], [S-065], [S-112], [S-141], [S-180], [S-182], [S-184], [S-256], [S-369], [S-382], [S-465]
 
 ## Security, governance, and measurement implications
 
@@ -278,3 +278,4 @@ flowchart LR
 - [S-450] Use communication compliance reports and audits: https://learn.microsoft.com/en-us/purview/communication-compliance-reports-audits
 - [S-452] Configure policy indicators in Insider Risk Management: https://learn.microsoft.com/en-us/purview/insider-risk-management-settings-policy-indicators
 - [S-465] Conditional Access insights and reporting workbook: https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-insights-reporting
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

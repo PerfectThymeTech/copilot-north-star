@@ -103,13 +103,13 @@ flowchart LR
 7. The cost management dashboard shows consumption by policy, user, group, agent, service, and funding source for showback [S-062], [S-065].
 8. Azure Cost Management shows pay-as-you-go costs and budgets to the finance partner [S-066], [S-076].
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; official icons from the Microsoft Entra, Azure, and Microsoft 365 (generic glyphs) sets [S-002], [S-003], [S-005]; products without an official icon (Copilot Cowork, the Microsoft 365 admin center features) use a generic Microsoft 365 glyph labeled with the product name.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Supports the decision on which Microsoft control governs each cost path and who receives each report.
 
 **Description**: Inside the Microsoft 365 tenant, Microsoft Entra ID groups assign Microsoft 365 Copilot licenses and scope a spending policy for Copilot Credits in the Microsoft 365 admin center. The policy grants access to Copilot Cowork and other credit services. An Azure subscription funds pay-as-you-go consumption after prepaid credits, and a separate pay-as-you-go billing policy bills Copilot Chat agents to the same subscription. The Copilot usage report and the cost management dashboard feed the cost owner; Azure Cost Management feeds the finance partner.
 
-**Sources**: [S-002], [S-003], [S-005], [S-020], [S-045], [S-062], [S-063], [S-064], [S-065], [S-066], [S-068], [S-076], [S-182].
+**Sources**: [S-002], [S-003], [S-005], [S-020], [S-045], [S-062], [S-063], [S-064], [S-065], [S-066], [S-068], [S-076], [S-182], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 
@@ -159,3 +159,5 @@ Spending policy scope is an access control. Only Global and Billing administrato
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
 - [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
 - [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

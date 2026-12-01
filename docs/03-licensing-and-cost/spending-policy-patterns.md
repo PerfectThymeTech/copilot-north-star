@@ -125,13 +125,13 @@ flowchart TD
 7. The request is routed to the cost owner for approval.
 8. An administrator applies the decision by adjusting limits or policy membership.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; the dashed line is an unnumbered parallel flow; the official Microsoft Entra ID icon marks security groups [S-003]; generic Microsoft 365 glyphs [S-002] for spending policies, alerts, credit requests, and the cost owner; Copilot Cowork has no official icon and is a dashed neutral shape.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; the dashed line is an unnumbered parallel flow. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows how scope, service selection, limits, alerts, and credit requests connect, and who approves.
 
 **Description**: In Microsoft Entra ID, a pilot and a broad security group scope matching spending policies in Microsoft 365 admin center cost management. Both policies select Copilot Cowork, which grants access. The pilot policy's limits raise alerts to the cost owner. A user at the limit raises a credit request, the cost owner decides, and an administrator adjusts the broad or pilot policy.
 
-**Sources**: [S-002], [S-003], [S-045], [S-063], [S-064], [S-065].
+**Sources**: [S-002], [S-003], [S-045], [S-063], [S-064], [S-065], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 
@@ -166,3 +166,5 @@ Policy changes follow separation of duties in [Approvals and exceptions](../04-g
 - [S-064] Set up usage-based billing for Copilot Credits: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-copilot-credits-setup
 - [S-065] Monitor Copilot Credit spending: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-copilot-credits-monitor-spending
 - [S-075] User subscription licenses and usage-based billing: https://learn.microsoft.com/en-us/copilot/plan/user-subscription-license-usage-based-billing
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

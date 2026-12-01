@@ -132,13 +132,13 @@ flowchart TD
 7. A custom-engine agent uses a model from the approved model list, deployed in Foundry.
 8. A retirement notice starts the replacement evaluation; the replacement is evaluated and the agent re-tested at least 30 days before retirement, or within 10 business days of a shorter notice; the enterprise architect updates the list quarterly.
 
-**Legend**: Boundary boxes show Microsoft contracts, the Microsoft 365 tenant with the Microsoft 365 admin center, the organization's Azure subscription, and the program; numbered markers match the Steps list, and marker 7 appears on two connectors; unnumbered arrows continue the step before them. Official Microsoft Entra ID icon [S-003]; official Azure icons for Foundry Models and Azure OpenAI [S-005]. Microsoft 365 generic glyphs [S-002]: Document Key for the subprocessor notice, Settings for the AI providers setting, Document Multiple for model templates, Task List Square for test packs, People Team for the AI council, Document Bullet List for the approved model list, Person for the enterprise architect, and Bot for the custom-engine agent. The Microsoft 365 admin center and Copilot Cowork have no official icon: the admin center is a labeled boundary box, and the Cowork model selector is a labeled neutral shape.
+**Legend**: Boundary boxes show Microsoft contracts, the Microsoft 365 tenant with the Microsoft 365 admin center, the organization's Azure subscription, and the program; numbered markers match the Steps list, and marker 7 appears on two connectors; unnumbered arrows continue the step before them. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005]; Microsoft 365 glyphs [S-002]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows which Microsoft control keeps a new model or provider limited until evaluated, and where custom-engine agent models are selected, deployed, and replaced.
 
 **Description**: A Data Protection Addendum subprocessor notice gives 30 days before a new provider is used. In the Microsoft 365 admin center, the AI providers setting keeps the new provider off, scoped to a pilot group in Microsoft Entra ID. A new Cowork model is added only to the pilot spending policy's model template, which offers it in the Copilot Cowork model selector to pilot users. Affected agents are re-tested with their test packs, and the AI council decides a new provider as a major Microsoft change; after the evaluation passes, the production model templates are updated. In the organization's Azure subscription, a custom-engine agent uses a model from the approved model list, deployed in Foundry Models or Azure OpenAI. A retirement notice reaches the enterprise architect, who starts the replacement evaluation and updates the approved model list.
 
-**Sources**: [S-002], [S-003], [S-005], [S-503], [S-231], [S-063], [S-317], [S-516], [S-517]; North Star design ([decision log](../12-appendix/decision-log.md), DR-125)
+**Sources**: [S-002], [S-003], [S-005], [S-558], [S-503], [S-231], [S-063], [S-317], [S-516], [S-517]; North Star design ([decision log](../12-appendix/decision-log.md), DR-125)
 
 ## Security, governance, and measurement implications
 
@@ -188,3 +188,4 @@ flowchart TD
 - [S-517] Deployment types for Microsoft Foundry Models: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
 - [S-518] Model leaderboards in Microsoft Foundry (preview): https://learn.microsoft.com/en-us/azure/foundry/concepts/model-benchmarks
 - [S-519] Model versions in Microsoft Foundry Models: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/model-versions
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg

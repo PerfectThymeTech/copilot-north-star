@@ -122,13 +122,13 @@ flowchart LR
 5. Agents and tools are recorded in the Agent 365 registry, and activity is audited in Microsoft Purview; integration records link to both.
 6. Message center posts, requests, and incidents flow into the ITSM tool for operations.
 
-**Legend**: Boxes are boundaries; icons are products with names beneath. Numbered markers follow the steps; dashed lines are supporting flows (sign-in, forwarding, private connectivity, connector agent access, and the direct vendor call). Icons: Azure API Management and Azure Container Apps from the Azure set [S-005], Microsoft Entra ID from the Entra set [S-003], and Microsoft Agent 365 from the Power Platform set [S-073]. Microsoft 365 Copilot, Copilot Chat, Copilot Cowork, Microsoft Graph and Work IQ, Microsoft Purview, Message center, the connector agent, the on-premises system, and the ITSM tool have no official icon in these sets and use generic Microsoft 365 glyphs [S-002]; the vendor-hosted MCP server is a labeled neutral shape.
+**Legend**: Boxes are boundaries. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558]. Numbered markers follow the steps; dashed lines are supporting flows (sign-in, forwarding, private connectivity, connector agent access, and the direct vendor call).
 
 **Caption**: Supports placing each integration in the right boundary and path, and shows the records and operations that surround it.
 
 **Description**: People sign in with Microsoft Entra ID and use Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork in the Microsoft 365 service boundary. Copilot grounds answers in Microsoft Graph and Work IQ (step 1). Copilot connectors index content into Microsoft Graph; on-premises content reaches it through the Microsoft Graph connector agent (step 2). Cowork calls custom MCP servers through the central API gateway in the organization's Azure subscription, which forwards to the shared hosting platform and over private connectivity to an on-premises system of record; vendor-hosted MCP servers are called directly (step 3). Cowork asks the user to approve actions (step 4). The Agent 365 registry records agents and tools, and Microsoft Purview audits activity (step 5). Message center posts reach the ITSM tool, where requests and incidents are also handled (step 6).
 
-**Sources**: [S-020], [S-021], [S-043], [S-163], [S-328], [S-350], [S-082], [S-371], [S-002], [S-003], [S-005], [S-073]
+**Sources**: [S-020], [S-021], [S-043], [S-163], [S-328], [S-350], [S-082], [S-371], [S-002], [S-003], [S-005], [S-073], [S-558], [S-559]
 
 ## Security, governance, and measurement implications
 
@@ -194,3 +194,5 @@ flowchart LR
 - [S-334] Work IQ API overview: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/api-overview
 - [S-338] Work IQ general availability: https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability
 - [S-340] Microsoft 365 Copilot Retrieval API overview: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/retrieval/overview
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

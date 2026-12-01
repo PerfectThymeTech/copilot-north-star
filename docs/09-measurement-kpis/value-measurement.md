@@ -170,13 +170,13 @@ flowchart LR
 7. The value-to-cost calculation uses the finance partner's rate, beside the section 03 unit economics.
 8. The checked result goes to the quarterly steering review.
 
-**Legend**: Boundary boxes show scopes; the dashed inner box groups the adoption waves; numbered markers match the Steps list; solid unnumbered connectors are supporting flows; the dashed connector carries context only, never counted as value. Generic Microsoft 365 glyphs [S-002] show the system of record (Database), the time and quality study (Clock), the value study record (Clipboard Task List), the value report (Document Bullet List), the finance partner (People), section 03 unit economics (Data Trending), the waves (People Audience), and the steering review (People Team). Business systems have no official icon and use the Database glyph. Viva Pulse, the Microsoft Copilot Dashboard, and Viva Insights advanced analysis have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes show scopes; the dashed inner box groups the adoption waves; numbered markers match the Steps list; solid unnumbered connectors are supporting flows; the dashed connector carries context only, never counted as value. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which evidence counts toward a value result, which is directional, and which is context only before the steering review decides.
 
 **Description**: In business systems, the system of record supplies the baseline and, with the same method, the outcome to the value study record; a time and quality study adds task time and quality in weeks 9 to 12. The system of record also uploads outcomes to Viva Insights advanced analysis, whose business impact report adds a directional result to the record. In the Microsoft 365 tenant, Viva Pulse runs the Copilot impact survey; its results feed the value report and the Microsoft Copilot Dashboard. In the program, the value study record passes its labeled result to the value report, and the finance partner adds the cost rate for the optional value-to-cost calculation, using section 03 unit economics. The value report goes to the quarterly steering review; Copilot assisted hours reach it only as context. In the adoption waves, the comparison wave goes live after the earlier wave's outcome window.
 
-**Sources**: [S-002], [S-141], [S-143], [S-416], [S-422], [S-460].
+**Sources**: [S-002], [S-141], [S-143], [S-416], [S-422], [S-460], [S-559].
 
 ## Security, governance, and measurement implications
 
@@ -226,3 +226,4 @@ Verified 2026-11-23.
 - [S-460] How to measure the business impact of AI, not just usage (Microsoft Adoption): https://adoption.microsoft.com/en-us/copilot/measure-business-impact/
 - [S-461] Build your AI strategy in four decisions (Microsoft Adoption): https://adoption.microsoft.com/en-us/copilot/build-your-ai-strategy/
 - [S-462] Microsoft Scenario Library (Microsoft Adoption): https://adoption.microsoft.com/en-us/scenario-library/
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

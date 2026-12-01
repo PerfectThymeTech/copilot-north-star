@@ -120,13 +120,13 @@ flowchart LR
 7. Per-user data is used only for the license review and investigations.
 8. Employees get a quarterly organization-level summary.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; unnumbered connectors are supporting flows (concealment changes audited in Purview, Viva Pulse results feeding Viva Insights, the load step writing to the store, Purview audit for investigations, Entra ID Governance reviewing Entra groups). Official Microsoft Entra icons [S-003] for Microsoft Entra ID and Microsoft Entra ID Governance. Generic Microsoft 365 glyphs [S-002] for the measurement notice (Document Bullet List), employees (People Audience), the restricted load step (Lock Shield), the consolidated measurement data store (Database), and the per-user uses (Document Lock); the load step and the store have no official icon. The Microsoft 365 admin center, Viva Insights, Viva Pulse, and Microsoft Purview have no official icon and are labeled neutral shapes. The measurement environment is the organization's choice.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; unnumbered connectors are supporting flows (concealment changes audited in Purview, Viva Pulse results feeding Viva Insights, the load step writing to the store, Purview audit for investigations, Entra ID Governance reviewing Entra groups). Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]. The measurement environment is the organization's choice.
 
 **Caption**: Shows which control protects employees at each step, from the notice to the quarterly summary, and the only places per-user data may go.
 
 **Description**: Employees get the measurement notice before collection. In the Microsoft 365 tenant, admin center reports conceal names, and Microsoft Purview audits changes to concealment; Viva Insights applies the minimum group size without an identification policy, and Viva Pulse keeps responses confidential and feeds Viva Insights. Row-level extracts (Viva Insights queries shown; audit and Cowork extracts take the same path) are aggregated and deleted in the restricted load step ([rule](./measurement-data-foundation.md)), which writes group-level data to the store. Access to the Confidential store is granted by Microsoft Entra ID group, logged, and reviewed quarterly with Microsoft Entra ID Governance. Per-user data from the admin center and Purview goes only to the section 03 license review and section 05 investigations. Employees get a quarterly organization-level summary.
 
-**Sources**: [S-002], [S-003], [S-154], [S-159], [S-202], [S-430], [S-433], [S-434]
+**Sources**: [S-002], [S-003], [S-154], [S-159], [S-202], [S-430], [S-433], [S-434], [S-559]
 
 ## Security, governance, and measurement implications
 
@@ -170,3 +170,4 @@ Verified 2026-11-23: identification for dashboard exports is private preview [S-
 - [S-434] Viva Pulse privacy and data protection: https://learn.microsoft.com/en-us/viva/pulse/get-started/privacy-and-data-protection
 - [S-451] Get started with communication compliance: https://learn.microsoft.com/en-us/purview/communication-compliance-configure
 - [S-459] Personal insights in Viva Insights: privacy guide for admins: https://learn.microsoft.com/en-us/viva/insights/personal/overview/privacy-guide-admins
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

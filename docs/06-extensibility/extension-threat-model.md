@@ -129,13 +129,13 @@ flowchart LR
 5. Confirmation for write tools and Microsoft Purview DLP stop the call, and audit records it.
 6. Admins block the plugin or MCP server in Agents > Tools; the Microsoft Agent 365 tools registry reflects it (dashed).
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; dashed connectors are unnumbered. Official Microsoft Agent 365 icon from the Power Platform set [S-073]; mail, document, and web use generic Microsoft 365 glyphs [S-002]. Microsoft 365 Copilot, Copilot Cowork, skills, MCP tools, external services, Microsoft Purview, and the Microsoft 365 admin center have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; dashed connectors are unnumbered. Icons ([icon register](../12-appendix/icon-register.md)): Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows where each threat enters an extension call and which control stops or contains it.
 
 **Description**: Content sources on the left feed Microsoft 365 Copilot and Copilot Cowork. The extension box holds a skill and an MCP tool; external services hold organization-hosted and vendor-hosted services. Injection and a tampered skill reach Copilot, which calls an over-permissioned tool that tries to send data to the vendor. In the controls band, confirmation and Purview DLP stop it with audit, and admins block the plugin or MCP server in Agents > Tools.
 
-**Sources**: [S-002], [S-073], [S-084], [S-101], [S-103], [S-125], [S-252], [S-257].
+**Sources**: [S-002], [S-073], [S-084], [S-101], [S-103], [S-125], [S-252], [S-257], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 
@@ -177,3 +177,5 @@ Threat model results and the vendor review are approval evidence ([Approvals and
 - [S-253] Responsible AI Validation Checks for Declarative Agents: https://learn.microsoft.com/en-us/plugins/responsible-ai-validation
 - [S-257] Confirmation prompts for MCP and API plugins for Microsoft 365 Copilot: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugin-confirmation-prompts
 - [S-266] Guidelines to Validate Agents - Teams: https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/appsource/prepare/review-copilot-validation-guidelines
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

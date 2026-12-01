@@ -183,13 +183,13 @@ flowchart TD
 7. Results are checked: security categories 100%, quality at or above baseline; a summary is kept.
 8. Failures go to the item owner; a security failure narrows or blocks the item through Agent 365.
 
-**Legend**: Boundary boxes show the organization's Azure subscription, developer tooling, the Microsoft 365 tenant, and the program, with a nested restricted location; numbered markers match the Steps list; marker 3 covers the branches to both evaluation tools, whose unnumbered arrows continue to Microsoft 365 Copilot; dashed connectors show test identities. Official Microsoft Agent 365 icon from the Power Platform set [S-073], Microsoft Entra ID icon [S-003], and Microsoft Foundry (AI Foundry) icon from the Azure set [S-005]. Microsoft 365 generic glyphs [S-002]: Deploy for the release pipeline, Task List Square for the test pack library, Lock Shield for the red-team sets, and Data Bar Vertical for the results summary. Microsoft 365 Copilot, Copilot Cowork, the Microsoft 365 Copilot Evaluations CLI, Work IQ Dev Tools, and the AI Red Teaming Agent have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes show the organization's Azure subscription, developer tooling, the Microsoft 365 tenant, and the program, with a nested restricted location; numbered markers match the Steps list; marker 3 covers the branches to both evaluation tools, whose unnumbered arrows continue to Microsoft 365 Copilot; dashed connectors show test identities. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows which Microsoft tool re-tests each item type, where the runs and test identities sit, and how results and failures flow back.
 
 **Description**: In the Microsoft 365 tenant, the Microsoft Agent 365 registry finds the items affected by a Microsoft change, an own change, or a production signal and starts a run in the release pipeline, which takes the test packs from the program's test pack library. For declarative agents and API and MCP plugins in Microsoft 365 Copilot, the pipeline runs the Microsoft 365 Copilot Evaluations CLI v2 (preview, the default, with v1 as fallback) and Work IQ Dev Tools. For custom-engine agents it runs Microsoft Foundry evaluators in the organization's Azure subscription: continuous and scheduled evaluation for Foundry agents, and scheduled trace evaluation for external agents registered in Foundry. The red-team sets, kept in a restricted location, run with the AI Red Teaming Agent or the reviewer's manual run. Copilot Cowork skills and connectors run scripted test sets. Microsoft Entra ID holds the test identities used by the runs. Results go to a results summary; failures go to the item owner, and a security failure narrows or blocks the item through Microsoft Agent 365.
 
-**Sources**: [S-002], [S-003], [S-005], [S-073], [S-082], [S-134], [S-509], [S-510], [S-511], [S-513]; North Star design ([decision log](../12-appendix/decision-log.md), DR-124, DR-129)
+**Sources**: [S-002], [S-003], [S-005], [S-073], [S-558], [S-082], [S-134], [S-509], [S-510], [S-511], [S-513]; North Star design ([decision log](../12-appendix/decision-log.md), DR-124, DR-129)
 
 ## Security, governance, and measurement implications
 
@@ -246,3 +246,4 @@ flowchart TD
 - [S-513] AI Red Teaming Agent: https://learn.microsoft.com/en-us/azure/foundry/concepts/ai-red-teaming-agent
 - [S-514] Planning red teaming for large language models and their applications: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/red-teaming
 - [S-515] Prompt Shields: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg

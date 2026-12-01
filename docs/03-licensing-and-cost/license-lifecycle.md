@@ -104,7 +104,7 @@ flowchart LR
 4. At 60 days without activity and with no justification, the platform owner removes the user from the licensing group in Microsoft Entra ID; the license returns to the pool.
 5. The platform owner adds a waiting user to the licensing group, and the license is reassigned.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; the dashed connector is group-based license assignment; official icons: Microsoft Entra ID [S-003] and the Azure Entra Identity Licenses icon for Microsoft 365 Copilot licenses (no official Microsoft 365 Copilot icon exists) [S-005]; generic Microsoft 365 glyphs [S-002] for the Copilot usage report (no official Microsoft 365 admin center icon exists), the licensing group, the review list, and roles.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; the dashed connector is group-based license assignment. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005]; Microsoft 365 glyphs [S-002].
 
 **Caption**: Shows where the inactivity signal comes from, who decides, and that reclamation and reassignment are licensing group changes.
 

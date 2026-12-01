@@ -56,6 +56,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: The repository stays small; diagrams are self-contained.
 - **Affects**: all diagrams
 - **Sources**: [S-002], [S-003], [S-004], [S-005]
+- **Amended by**: DR-141 (2026-11-30)
 
 ## DR-006 – Concise recommendations with inline notes
 
@@ -376,6 +377,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: The glossary should add Copilot Dashboard and Copilot Credits. Readers must not confuse the admin center dashboard with Azure Cost Management.
 - **Affects**: 03, 09, glossary
 - **Sources**: [S-141], [S-184], [S-100], [S-065]
+- **Amended by**: DR-141 (2026-11-30)
 
 ## DR-035 – Cowork Value tab is a Frontier preview and assisted hours are directional
 
@@ -487,6 +489,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: The set is kept locally in the ignored `docs/assets/icons/` folder and never committed; icons are embedded in the diagrams that use them.
 - **Affects**: 03-licensing-and-cost, 12-appendix
 - **Sources**: [S-073], [S-002]
+- **Amended by**: DR-141 (2026-11-30)
 
 ## DR-045 – Unit-based cost models without prices
 
@@ -1502,6 +1505,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Illustrations help recognition without becoming a design authority; adding one needs a recorded reason.
 - **Affects**: 02-target-architecture
 - **Sources**: [S-002], [S-003], [S-005], [S-073]
+- **Amended by**: DR-142 (2026-11-30)
 
 ## DR-137 – North Star enterprise architecture diagram on the overview
 
@@ -1513,6 +1517,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: The overview carries two product-specific diagrams. The map follows the catalog, the section titles, and the maturity stages, and changes with them under the same-change rule.
 - **Affects**: 02-target-architecture
 - **Sources**: [S-002], [S-003], [S-005], [S-073]
+- **Amended by**: DR-141 (2026-11-30)
 
 ## DR-138 – Section 01 as one vision page with outcome objectives
 
@@ -1548,3 +1553,36 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: The README ends with a trademark and non-endorsement line; the pull request description documents the logo exception and the constitution amendment; the revalidation checklist carries the quarterly re-check. No other page uses the logo.
 - **Affects**: README (repository root), 12-appendix
 - **Sources**: [S-558], [S-002], [S-003], [S-005], [S-073]
+- **Amended by**: DR-142 (2026-11-30)
+
+## DR-141 – Icon coverage: relaxed icon rule, icon register, and icon checks
+
+- **Status**: accepted
+- **Date**: 2026-11-30
+- **Context**: On 2026-11-30, 308 labeled neutral shapes stood in 82 of the 97 product-specific diagrams, and 28 labels showed more than one icon across diagrams. Official icon sets have no icon for most Microsoft 365 products shown [S-002], [S-005], [S-073].
+- **Options considered**: Keep placeholders where no official icon exists; official icons and logos only, with placeholders elsewhere; a relaxed rule with an icon register.
+- **Decision**: Icons follow the relaxed rule in five steps: official icon; the product's or its family's logo, or, for a named Microsoft product with no icon and no usable logo, its own distinct glyph, kept on the revalidation checklist; feature glyph; third-party logo where allowed; and concept glyph. The glyph libraries are the Microsoft 365 glyphs [S-002], then Fluent UI System Icons [S-559]. One icon register maps every product, feature, and concept to one icon, and every row has its own icon except family logos. Empty placeholders become icon nodes, and placeholders with a product name inside become icon chips. Existing icons are aligned. The validator fails on unlisted placeholders, on one name with different icons, on register variants with different icons, and on two rows sharing an icon file.
+- **Consequences**: 97 diagrams regenerated; Legends link the register; Microsoft Purview, Microsoft Defender XDR, Microsoft Defender for Cloud Apps, Microsoft Defender for Office 365, Microsoft Graph, Microsoft Teams, Outlook, SharePoint, OneDrive, Microsoft Edge, Viva Engage, Viva Insights, Viva Pulse, Viva Learning, and the Microsoft 365 admin center show a distinct glyph and stay on the revalidation checklist; contributors add rows to the register for new items. The register's icon sheet is one editable draw.io file that embeds each icon twice, so it is exempt from the 400 KB diagram limit (about 890 KB).
+- **Affects**: 01-vision-and-scope to 11-continuous-evaluation, 12-appendix
+- **Sources**: [S-002], [S-003], [S-005], [S-073], [S-559]
+
+## DR-142 – Logo exceptions in diagrams
+
+- **Status**: accepted
+- **Date**: 2026-11-30
+- **Context**: Constitution 1.4.0 allows recorded logo exceptions: Microsoft logos, family logos, and third-party logo symbols. Microsoft's trademark guidance says logos and product icons need a license [S-565]; vendors publish their own terms [S-561], [S-562], [S-563], [S-564].
+- **Options considered**: No logos; logos only for Microsoft products; logos wherever the owner's published guidelines allow.
+- **Decision**: The diagrams and illustrations use the logos in the table below, unmodified, symbol only, light-background variant, with the trademark section of the icon register and Legend attributions for third-party logos. Not used: the SharePoint, Office, and Edge files on Microsoft Learn (raster, outdated, or not renderable); the Anthropic and GitHub logos (their guidelines require prior approval) [S-563], [S-564]; the SpaceXAI symbol (implementation decision 2026-12-01: the vendor's guidelines now provide only SpaceX marks under the name SpaceX Super Intelligence, which don't match the name Microsoft Learn uses) [S-562]. Mitigations for Microsoft's license requirement for its logos and product icons [S-565]: each logo is a recorded exception in the table below; the icon register's trademark section carries Microsoft's trademark footnote and the third-party attributions; the logos imply no endorsement by, or affiliation with, their owners; and each quarterly compliance review re-checks the sources and the vendors' guidelines.
+
+  | Product or vendor | Logo source | Kind | Owner |
+  |---|---|---|---|
+  | Microsoft 365 Copilot | [S-558] | logo exception | repository maintainer |
+  | Copilot Chat, Copilot Cowork, Work IQ | [S-558] | family logo | repository maintainer |
+  | Exchange Online | [S-560] | logo exception | repository maintainer |
+  | OpenAI | [S-561] | third-party logo | repository maintainer |
+
+- **Owner**: repository maintainer
+- **Expires**: 2027-11-30, or earlier for a logo when an official icon is published; each quarterly compliance review re-checks the sources and the vendors' guidelines, and the owner renews or closes the exception at expiry.
+- **Consequences**: Microsoft 365 Copilot, Copilot Chat, Copilot Cowork, and Work IQ show the Copilot logo; Exchange Online shows the Exchange logo; OpenAI shows its Blossom symbol with an attribution; SpaceXAI and Anthropic show the "AI model provider" glyph and GitHub the "source repository" glyph. The quarterly re-check covers SpaceXAI's brand and naming and switches to a logo once they settle.
+- **Affects**: 01-vision-and-scope to 11-continuous-evaluation, 12-appendix
+- **Sources**: [S-558], [S-560], [S-561], [S-562], [S-563], [S-564], [S-565]

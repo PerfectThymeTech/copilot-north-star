@@ -126,13 +126,13 @@ flowchart TD
 6. Communication Compliance monitors interactions; the dashed lines show user feedback as a parallel signal.
 7. Findings go to the quarterly governance review.
 
-**Legend**: Boundary boxes show makers and business owners, reviewers and forums, Copilot Cowork, and monitoring; numbered markers match the Steps list; dashed lines are unnumbered parallel flows; Microsoft 365 generic glyphs [S-002] stand for roles, forums, the assessment, the approval, feedback, and Copilot Cowork, which has no official icon; Communication Compliance in Microsoft Purview has no official icon and is shown as a labeled neutral shape.
+**Legend**: Boundary boxes show makers and business owners, reviewers and forums, Copilot Cowork, and monitoring; numbered markers match the Steps list; dashed lines are unnumbered parallel flows. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows how assessment, review, decision, approval prompts, and monitoring connect for a High-tier Cowork scenario.
 
 **Description**: In the makers and business owners box, the maker or business owner completes the impact assessment. In the reviewers and forums box, the security and compliance reviewer reviews High-tier assessments, the platform owner reviews Medium ones, and the AI council decides. In Copilot Cowork, the approved scenario runs and the user approves sensitive actions. In monitoring, Communication Compliance and user feedback produce signals, and findings go to the quarterly governance review.
 
-**Sources**: [S-002], [S-100], [S-110], [S-119], [S-226].
+**Sources**: [S-002], [S-100], [S-110], [S-119], [S-226], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 
@@ -169,3 +169,5 @@ All verified 2026-11-18:
 - [S-119] Application card: Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/responsible-ai/copilot-cowork-application-card
 - [S-226] Communication compliance for Microsoft 365 Copilot: https://learn.microsoft.com/en-us/purview/communication-compliance-copilot
 - [S-236] Microsoft Purview service description: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

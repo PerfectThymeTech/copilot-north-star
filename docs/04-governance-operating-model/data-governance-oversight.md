@@ -110,13 +110,13 @@ flowchart LR
 6. Remediation is assigned to site owners through site access review.
 7. Site owners remediate, and the result appears in the next data access governance report.
 
-**Legend**: Boundary boxes show products and the forum scope; numbered markers match the Steps list; dashed lines are unnumbered parallel flows; official Azure Identity Governance icon [S-005] for access reviews; Microsoft 365 generic glyphs [S-002] for forums, the decision record, reports, and site owners; Microsoft Purview capabilities have no official icon and are dashed neutral shapes; SharePoint Advanced Management has no official icon and uses a generic glyph.
+**Legend**: Boundary boxes show products and the forum scope; numbered markers match the Steps list; dashed lines are unnumbered parallel flows. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which evidence each forum reviews and who acts on the decision.
 
 **Description**: Purview DSPM and SharePoint Advanced Management reports feed the business-unit governance review. Audit, Insider Risk Management, and Entra ID Governance access reviews feed the quarterly governance review. Decisions are recorded with the security and compliance reviewer accountable, site owners remediate through site access review, and the next report verifies the result.
 
-**Sources**: [S-002], [S-005], [S-092], [S-100], [S-103], [S-106], [S-202].
+**Sources**: [S-002], [S-003], [S-092], [S-100], [S-103], [S-106], [S-202], [S-559].
 
 ## Security, governance, and measurement implications
 
@@ -145,7 +145,6 @@ Configuration of DSPM, labels, DLP, insider risk, and SharePoint controls belong
 ## References
 
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
-- [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
 - [S-044] Use Microsoft Purview to manage data security & compliance for Microsoft 365 Copilot & Microsoft 365 Copilot Chat: https://learn.microsoft.com/en-us/purview/ai-m365-copilot
 - [S-081] Microsoft Agent 365 - Service Descriptions: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
 - [S-092] SharePoint Advanced Management features in Microsoft Copilot licenses: https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-features-copilot-license
@@ -154,3 +153,5 @@ Configuration of DSPM, labels, DLP, insider risk, and SharePoint controls belong
 - [S-103] Audit logs for Copilot and AI applications: https://learn.microsoft.com/en-us/purview/audit-copilot
 - [S-106] Prevent oversharing with data risk assessments from Microsoft Purview Data Security Posture Management: https://learn.microsoft.com/en-us/purview/data-security-posture-management-oversharing
 - [S-202] What are access reviews? (Microsoft Entra ID Governance): https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview
+- [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

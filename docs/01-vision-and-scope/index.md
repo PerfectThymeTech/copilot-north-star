@@ -166,13 +166,13 @@ flowchart TB
 4. The scope band shows what is in scope, out of scope (DR-003, DR-139), and assumed.
 5. Five maturity stages, each ending with a stage gate, name the capability each stage unlocks (section 10).
 
-**Legend**: Numbered markers match the steps. Colored cards are the five objectives, gray chips the principles, and chevrons the stages; lock badges mark the stage gates. Official icons: Microsoft Entra ID [S-003] and Microsoft Agent 365 from the Power Platform set [S-073]. Generic Microsoft 365 glyphs [S-002]: People, Bot, Lock Shield, Data Trending, and Arrow Sync for the objectives, Cloud and Building for the assumptions, and Lock Shield for the gates. Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork have no official icon and are labeled neutral shapes; products and capabilities named on the principle chips and stage chevrons without an official icon in these sets are text labels; out-of-scope items carry no icon.
+**Legend**: Numbered markers match the steps. Colored cards are the five objectives, gray chips the principles, and chevrons the stages; lock badges mark the stage gates. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Supports the decision on what the program aims for and where its boundaries are; for how the platform is built, see [D-02-17 North Star enterprise architecture](../02-target-architecture/index.md).
 
 **Description**: Along the top, the vision states the destination. Five colored cards give each strategic objective with its desired outcome and the products that realize it, from Microsoft 365 Copilot and Copilot Chat for better everyday work to the Microsoft Agent 365 registry and release preferences for capabilities kept current. Six gray chips give the guiding principles and their realizing products, with the Microsoft Entra ID and Microsoft Agent 365 icons on Trust first and the Microsoft Agent 365 icon on Build once, reuse everywhere. The scope band shows Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork in scope for work or school accounts; Copilot Studio (DR-003), other Copilot-branded products, and personal accounts (DR-139) out of scope; and the commercial cloud, one production tenant, and the license baseline as assumptions. Along the bottom, the five maturity stages each name the capability they unlock, from Copilot Chat for all employees to unattended agent work with Microsoft Agent 365, and each ends with a stage gate.
 
-**Sources**: North Star design ([decision log](../12-appendix/decision-log.md), DR-138, DR-139); [S-002], [S-003], [S-073]
+**Sources**: North Star design ([decision log](../12-appendix/decision-log.md), DR-138, DR-139); [S-002], [S-003], [S-073], [S-558], [S-559]
 
 ## Security, governance, and measurement implications
 
@@ -219,3 +219,5 @@ flowchart TB
 - [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
 - [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

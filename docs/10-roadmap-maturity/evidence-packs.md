@@ -200,13 +200,13 @@ flowchart LR
 7. Cost management and the KPI scorecard give the cost report and the KPI extract.
 8. Only group-level summaries enter the pack, which goes to the AI council and is kept 3 years.
 
-**Legend**: Boundary boxes show the Microsoft 365 tenant, measurement, and the program; numbered markers match the Steps list, and the number 7 on two connectors marks two parts of one step; the unnumbered connector from DLP adds policy mode and alert counts; connectors join a shared line into the summary step. Official icons: Microsoft Agent 365 from the Power Platform set [S-073]; Microsoft Entra ID and Microsoft Entra ID Governance from the Microsoft Entra set [S-003]. Microsoft 365 generic glyphs [S-002]: Data Bar Vertical for the KPI scorecard or store, Lock Shield for the group-level summary, Clipboard Task List for the evidence pack, People Team for the AI council. Microsoft Purview, SharePoint Advanced Management, the Microsoft 365 admin center, and the evidence pack store (the organization's choice) have no official icon and use titled boxes and dashed neutral shapes.
+**Legend**: Boundary boxes show the Microsoft 365 tenant, measurement, and the program; numbered markers match the Steps list, and the number 7 on two connectors marks two parts of one step; the unnumbered connector from DLP adds policy mode and alert counts; connectors join a shared line into the summary step. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which Microsoft report produces each platform item of an evidence pack, and where per-user data stops.
 
 **Description**: In the Microsoft 365 tenant, the Microsoft Agent 365 registry export gives agents, owners, and status. In Microsoft Purview, an audit search gives the criteria, date, and total count of the audit sample, the DSPM data risk assessment export gives oversharing counts for the top sites, and the DLP policy adds its mode and alert counts. SharePoint Advanced Management permission reports and site access reviews show remediation progress. Microsoft Entra ID sign-in logs show Conditional Access results in report-only or enforced, and Microsoft Entra ID Governance access review history gives completion counts. Admin center cost management gives the cost report, and the KPI scorecard or store gives the KPI extract. All of these pass a group-level summary step, so only counts and summaries enter the evidence pack in the evidence pack store; the pack goes to the AI council and is kept 3 years.
 
-**Sources**: [S-002], [S-003], [S-073], [S-082], [S-488], [S-106], [S-092], [S-490], [S-489], [S-437].
+**Sources**: [S-002], [S-003], [S-073], [S-559], [S-082], [S-488], [S-106], [S-092], [S-490], [S-489], [S-437].
 
 ## Security, governance, and measurement implications
 
@@ -260,3 +260,4 @@ flowchart LR
 - [S-489] Create and manage downloadable access review history report: https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-downloadable-review-history
 - [S-490] Conditional Access report-only mode and policy insights: https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only
 - [S-491] What's new in Microsoft Purview: https://learn.microsoft.com/en-us/purview/whats-new
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

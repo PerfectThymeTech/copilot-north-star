@@ -110,13 +110,13 @@ flowchart LR
 5. The executive sponsor recognizes champions each quarter.
 6. In the monthly activity review, the program lead flags inactive champions to the business-unit governance lead, who replaces them.
 
-**Legend**: Boundary boxes show the program, the business unit, the community, and the Microsoft 365 admin center; numbered markers match the Steps list; Microsoft 365 generic glyphs [S-002] show people, teams, the champion track, and recognition; the Viva Engage Copilot adoption community, the champion forum, the maker community, and Frontier enrollment in the Microsoft 365 admin center have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes show the program, the business unit, the community, and the Microsoft 365 admin center; numbered markers match the Steps list. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows who selects, trains, recognizes, and replaces champions, and where champions and the Frontier subset work.
 
 **Description**: In the business unit, the business-unit governance lead selects champions, who serve teams and sites. The program's champion track onboards them. Champions are active in the Viva Engage Copilot adoption community, with the champion forum and the maker community in the same community. Frontier enrollment in the Microsoft 365 admin center gives the Frontier subset early features. Sponsor recognition reaches champions each quarter, and the program lead flags inactive champions to the business-unit governance lead for replacement.
 
-**Sources**: [S-002], [S-140], [S-223].
+**Sources**: [S-002], [S-140], [S-223], [S-559].
 
 ## Security, governance, and measurement implications
 
@@ -161,3 +161,4 @@ Verified 2026-11-19.
 - [S-153] Microsoft Champions Community – Microsoft Adoption: https://adoption.microsoft.com/en-us/champions-community/
 - [S-223] Get started with the Microsoft Frontier Program: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/get-started-frontier
 - [S-290] Champion Program Best Practices - Service Adoption Specialist: https://learn.microsoft.com/en-us/office365/customlearning/champ_education
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

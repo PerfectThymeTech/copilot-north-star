@@ -110,13 +110,13 @@ flowchart LR
 6. The billing policy charges its linked Azure subscription.
 7. Azure Cost Management shows the costs, budgets, and notifications.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; official Azure icons for the Azure subscription, Reservations, and Cost Management [S-005]; generic Microsoft 365 glyphs [S-002] for the Copilot Credit services (Copilot Cowork has no official icon), spending policy, capacity pack, and pay-as-you-go billing policy; Copilot Chat agents are a dashed neutral shape. The Reservations icon is a visual cue for P3.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list. Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows the credit consumption order and that Copilot Chat pay-as-you-go is a separate path to budget and track.
 
 **Description**: Inside the Microsoft 365 admin center, cost management holds the Copilot Credit services, the spending policy, the prepaid capacity pack, and P3. The policy draws on the capacity pack, then P3, then pay-as-you-go through the Azure subscription. In the admin center's pay-as-you-go billing area, Copilot Chat agents are billed through a billing policy to the Azure subscription. Azure Cost Management shows the costs with budgets and notifications.
 
-**Sources**: [S-002], [S-005], [S-062], [S-064], [S-066], [S-074], [S-076].
+**Sources**: [S-002], [S-005], [S-062], [S-064], [S-066], [S-074], [S-076], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 
@@ -155,3 +155,5 @@ The finance partner and cost owner approve funding and limits per the [spending 
 - [S-075] User subscription licenses and usage-based billing: https://learn.microsoft.com/en-us/copilot/plan/user-subscription-license-usage-based-billing
 - [S-076] Create and manage budgets (Azure Cost Management): https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets
 - [S-077] What is Microsoft Copilot Managed Runtime (preview): https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

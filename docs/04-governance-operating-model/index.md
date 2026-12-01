@@ -107,13 +107,13 @@ flowchart LR
 6. Microsoft Purview produces DSPM and audit evidence for the evidence pack and decision log [S-100].
 7. The AI council reviews the evidence each quarter and updates policy.
 
-**Legend**: Boundary boxes show governance bodies, Microsoft 365 admin center, Microsoft Entra ID, Microsoft Purview, and governance records; numbered markers match the Steps list; dashed lines are unnumbered related flows. Official icons: Microsoft Agent 365 from the Power Platform set [S-073], Microsoft Entra ID [S-003], and Azure Identity Governance [S-005]; Microsoft 365 generic glyphs [S-002] for bodies, settings, and records. The Microsoft 365 admin center and Microsoft Purview have no official icon; Purview is a labeled neutral shape [S-004].
+**Legend**: Boundary boxes show governance bodies, Microsoft 365 admin center, Microsoft Entra ID, Microsoft Purview, and governance records; numbered markers match the Steps list; dashed lines are unnumbered related flows. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which Microsoft control enforces each governance decision and where its evidence returns.
 
 **Description**: In the governance bodies box, the AI council directs the Copilot center of excellence and business-unit governance escalates to it. In the Microsoft 365 admin center, the center of excellence publishes through the Microsoft Agent 365 agent registry and Agents > Tools, and configures Copilot settings and Cost management. In Microsoft Entra ID, it assigns roles and groups; Entra ID Governance access reviews feed the governance records. Microsoft Purview evidence also flows into the evidence pack and decision log, which returns to the AI council for the quarterly review.
 
-**Sources**: [S-002], [S-003], [S-004], [S-005], [S-006], [S-073], [S-082], [S-084], [S-100], [S-202].
+**Sources**: [S-002], [S-003], [S-004], [S-006], [S-073], [S-082], [S-084], [S-100], [S-202], [S-559].
 
 ## Security, governance, and measurement implications
 
@@ -153,6 +153,6 @@ Control configuration: [Security, compliance, and responsible AI](../05-security
 - [S-202] What are access reviews? (Microsoft Entra ID Governance): https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
 - [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
-- [S-004] Microsoft Purview referential architecture diagrams (icon gap): https://techcommunity.microsoft.com/blog/microsoft-purview-blog/microsoft-purview-referential-architecture-diagrams/4510925
-- [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
+- [S-004] Microsoft Purview referential architecture diagrams (Microsoft Community Hub): https://techcommunity.microsoft.com/blog/microsoft-purview-blog/microsoft-purview-referential-architecture-diagrams/4510925
 - [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

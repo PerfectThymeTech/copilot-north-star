@@ -143,13 +143,13 @@ flowchart LR
 5. Standard waves follow; each may start after the previous launch.
 6. Once the pilot and at least one standard wave have closed and the kit is stable, the organization-wide launch enables all remaining Premium and Cowork users.
 
-**Legend**: Boundary boxes show adoption resources, the program, the Microsoft 365 admin center, and adoption waves; numbered markers match the Steps list; dashed connectors are unnumbered (sponsorship, guidance from the Microsoft Adoption site, and the Cowork group added to the spending policy); generic Microsoft 365 glyphs [S-002] show the executive sponsor, business owners, and program lead; the Copilot Success Kit, the Microsoft Adoption hub, the Microsoft 365 admin center features, and the waves have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes show adoption resources, the program, the Microsoft 365 admin center, and adoption waves; numbered markers match the Steps list; dashed connectors are unnumbered (sponsorship, guidance from the Microsoft Adoption site, and the Cowork group added to the spending policy). Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows how the program moves from outcomes and readiness to licenses by group, a pilot wave, standard waves, and the organization-wide launch.
 
 **Description**: In the program, the executive sponsor and business owners set wave outcomes, and the program lead records them using the Copilot Success Kit from the Microsoft Adoption hub. In the Microsoft 365 admin center, the program lead checks the Copilot readiness report; eligible users get licenses through group-based licensing, and the Cowork users' group is added to the spending policy for Cowork. The pilot wave (6–8 weeks) runs first, standard waves (8 weeks each) follow, and the organization-wide launch is the final wave.
 
-**Sources**: [S-002], [S-006], [S-068], [S-149], [S-150], [S-157].
+**Sources**: [S-002], [S-003], [S-006], [S-068], [S-149], [S-150], [S-157], [S-559].
 
 ## Security, governance, and measurement implications
 
@@ -195,3 +195,5 @@ Verified 2026-11-19.
 - [S-151] User Enablement Guide for Microsoft 365 Copilot (Copilot Success Kit): https://adoption.microsoft.com/files/copilot/3_UserEnablementGuide_Microsoft365Copilot.pptx
 - [S-157] Microsoft Copilot Readiness Report: https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-readiness
 - [S-288] Microsoft Copilot for AI Leaders – Microsoft Adoption: https://adoption.microsoft.com/en-us/copilot/leaders/
+- [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

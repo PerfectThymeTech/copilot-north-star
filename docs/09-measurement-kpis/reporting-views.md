@@ -119,13 +119,13 @@ flowchart LR
 6. The per-user license review stays in the admin center.
 7. Access to every view is reviewed quarterly.
 
-**Legend**: Boundary boxes show scopes; the dashed inner box groups the six views; numbered markers match the Steps list; unnumbered connectors continue the preceding step. Official Microsoft Entra icons [S-003] for Microsoft Entra ID and Microsoft Entra ID Governance. Generic Microsoft 365 glyphs [S-002]: Database for the consolidated measurement data store and Chart Multiple for the reporting tool (neither has an official icon), Data Bar Vertical for the six views, and People Team and People Audience for the audiences. The Microsoft Copilot Dashboard, the Microsoft 365 admin center, and the integration telemetry and support records have no official icon in these sets and are labeled neutral shapes.
+**Legend**: Boundary boxes show scopes; the dashed inner box groups the six views; numbered markers match the Steps list; unnumbered connectors continue the preceding step. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows how views reach their audiences only through Microsoft Entra groups, and which data stays outside the views.
 
 **Description**: In the organization's measurement environment, the consolidated measurement data store feeds the reporting tool, the organization's choice, which serves six views labeled Confidential. Each view is shared with one Microsoft Entra ID security group, which gives the audiences of the six views access. The business owner value view is filtered to the owner's scope. In the Microsoft 365 tenant, the Microsoft Copilot Dashboard adds benchmarks as context to the executive and steering view where 50 or more Copilot or Viva Insights licenses are assigned, and leaders can delegate dashboard access. The operations view adds integration telemetry and support records. The per-user license review stays in the Microsoft 365 admin center with the license review roles. Microsoft Entra ID Governance reviews access to every view quarterly.
 
-**Sources**: [S-002], [S-003], [S-141], [S-202], [S-412]
+**Sources**: [S-002], [S-003], [S-141], [S-202], [S-412], [S-559]
 
 ## Security, governance, and measurement implications
 
@@ -178,3 +178,4 @@ All verified 2026-11-23.
 - [S-428] Create a custom consumption query (Viva Insights): https://learn.microsoft.com/en-us/viva/insights/advanced/analyst/ai-cost-query
 - [S-435] Copilot usage reports overview (Copilot Cost Management API): https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/usage-reports-overview
 - [S-437] View Copilot Credit consumption in the Microsoft 365 admin center and on your Azure bill: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-compare-dashboard-views
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

@@ -178,13 +178,13 @@ flowchart LR
 7. Agentic enterprise: Agent 365 risk signals and a tested block for unattended agents.
 8. Release preferences keep Frontier for the Frontier subset and Standard by default.
 
-**Legend**: The boundary boxes are the five stage columns in order, plus a left column for the control planes and release audiences. The product rows are aligned across the stage columns, and the numbered markers match the Steps list. Official icons: Microsoft Entra ID and Microsoft Entra ID Governance [S-003], and Microsoft Agent 365 from the Power Platform set [S-073]. Microsoft 365 generic glyphs [S-002]: People Audience for the user groups and People Team for the Frontier subset. Microsoft Purview and the Microsoft 365 admin center have no official icon and are labeled neutral shapes. Copilot Chat, Microsoft 365 Copilot, and Copilot Cowork have no official icon and are named in the user group labels.
+**Legend**: The boundary boxes are the five stage columns in order, plus a left column for the control planes and release audiences. The product rows are aligned across the stage columns, and the numbered markers match the Steps list. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows which Microsoft control plane opens each capability for which audience at each stage.
 
 **Description**: The left column holds the release audiences and the Microsoft control planes: the Microsoft 365 admin center, Microsoft Entra ID, Microsoft Purview, and Microsoft Agent 365. Each of the five stage columns has a user group at the top. At Foundation, Purview audit and the reviewed Copilot settings open Copilot Chat to all employees, and the admin center keeps agent access to the platform test group, with Conditional Access in report-only and a DSPM assessment. In the Controlled pilot, the admin center opens agents, Cowork through a spending policy, and pay-as-you-go agents to named pilot groups; Entra enforces Conditional Access for them, and Purview DLP is on. At Production, the admin center widens access to the waves, with Conditional Access for all users, audit retention verified, and owners complete. At Scale, Microsoft Entra ID Governance runs access reviews of license and spending policy groups for the business units, and Agent Builder sharing widens. At Agentic enterprise, Agent 365 risk signals and a tested block cover the users of unattended agents. Throughout, the admin center's release preferences keep Frontier for the Frontier subset and Standard release for everyone else.
 
-**Sources**: [S-002], [S-003], [S-073], [S-045], [S-082], [S-087], [S-101], [S-103], [S-106], [S-202], [S-223], [S-454], [S-490].
+**Sources**: [S-002], [S-003], [S-073], [S-558], [S-559], [S-045], [S-082], [S-087], [S-101], [S-103], [S-106], [S-202], [S-223], [S-454], [S-490].
 
 ## Security, governance, and measurement implications
 
@@ -271,3 +271,5 @@ flowchart LR
 - [S-491] What's new in Microsoft Purview: https://learn.microsoft.com/en-us/purview/whats-new
 - [S-492] Configure pay-as-you-go billing for Copilot in the Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-365/commerce/services/pay-as-you-go-setup-copilot
 - [S-493] Pin Microsoft Copilot Chat in the Microsoft 365 apps: https://learn.microsoft.com/en-us/copilot/implement/pin-copilot-chat-navbar
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg

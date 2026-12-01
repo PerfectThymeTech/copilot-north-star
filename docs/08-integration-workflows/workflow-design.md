@@ -148,13 +148,13 @@ flowchart LR
 5. The approver approves in the system of record.
 6. Audit records are written to Purview and the system history.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; dashed connectors are audit records. Azure icon [S-005]: API Management. Generic Microsoft 365 glyphs [S-002]: Person (user and approver), Mail, Database (ERP system), Clipboard Task List (approval queue), and Document (record history). Copilot Cowork, the Cowork approval dialog, and Microsoft Purview have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; dashed connectors are audit records. Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows which approval Cowork asks for and which approval stays in the system of record, so consequential changes keep segregation of duties.
 
 **Description**: In the User box, a user delegates a task to Copilot Cowork in the Microsoft 365 service boundary. Cowork reads ERP data through a custom integration component behind Azure API Management in the organization's Azure subscription, with no approval. The user approves an update email in the Cowork approval dialog. Cowork then creates a draft vendor record through the same component; the draft waits in the approval queue of the system of record until an approver approves it. Cowork activity is audited in Microsoft Purview, and the ERP keeps its own record history.
 
-**Sources**: [S-002], [S-005], [S-006], [S-103], [S-125]
+**Sources**: [S-002], [S-005], [S-006], [S-103], [S-125], [S-558], [S-559]
 
 ## Security, governance, and measurement implications
 
@@ -205,3 +205,5 @@ flowchart LR
 - [S-284] Pilot, decide, and operate a Copilot Cowork workflow: https://learn.microsoft.com/en-us/copilot/cowork/guidance/pilot-decide-operate
 - [S-317] Choose a model for Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-models
 - [S-332] Copilot connectors API limits: https://learn.microsoft.com/en-us/graph/connecting-external-content-api-limits
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
