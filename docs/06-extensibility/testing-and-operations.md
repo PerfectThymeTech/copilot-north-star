@@ -125,7 +125,7 @@ flowchart LR
 5. The review detects a recertification trigger.
 6. Recertification runs at the cadence and with the approver set in section 04.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; dashed connectors are unnumbered inputs; official Microsoft Agent 365 icon from the Power Platform set [S-073] and Azure Application Insights icon [S-005], shown as the organization's choice, not a Microsoft requirement; Microsoft 365 Copilot, the Microsoft 365 admin center reports, and Microsoft Purview audit have no official icon and are shown as a generic glyph or labeled neutral shapes; generic Microsoft 365 glyphs [S-002] show people, the review, the trigger, and recertification.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; dashed connectors are unnumbered inputs. Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows where tests run, which Microsoft sources supply post-release signals, and where recertification is decided.
 
@@ -180,3 +180,5 @@ Verified 2026-11-19.
 - [S-268] Monitor, update, and retire your plugin or agent: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/improve-plugin
 - [S-278] Agent overview in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-365-overview
 - [S-270] Set Up Your Development Environment for a Microsoft 365 Copilot Plugin: https://learn.microsoft.com/en-us/plugins/prerequisites
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

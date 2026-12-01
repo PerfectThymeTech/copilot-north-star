@@ -135,7 +135,7 @@ flowchart LR
 6. Items shared with specific people, including "Shared by creator" agents, are reviewed monthly (dashed: findings lead to a block).
 7. Retirement blocks, uninstalls, or deletes the package after 30 days' notice to users.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; dashed connectors are unnumbered. Official Microsoft Agent 365 icon from the Power Platform set [S-073]; generic Microsoft 365 glyphs [S-002] show people, Requests, availability, review, block, settings, and the Plugins page. The Microsoft 365 admin center and Microsoft 365 Copilot have no official icon and appear as a labeled boundary box and a generic glyph; the governance record is a labeled neutral shape.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; dashed connectors are unnumbered. Icons ([icon register](../12-appendix/icon-register.md)): Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which admin center control and catalog record act at each step from submission to retirement.
 
@@ -187,3 +187,4 @@ Approvals follow [Approvals and exceptions](../04-governance-operating-model/app
 - [S-259] Govern access, tools, and connections for plugins and agents: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/manage
 - [S-265] Share and manage agents built in Agent Builder: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents
 - [S-268] Monitor, update, and retire your plugin or agent: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/improve-plugin
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

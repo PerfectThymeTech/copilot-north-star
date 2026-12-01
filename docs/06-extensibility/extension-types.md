@@ -129,7 +129,7 @@ flowchart TD
 5. Only when Microsoft-run types can't meet the need, a custom-engine agent on organization hosting appears in Microsoft 365 Copilot.
 6. Extensions published to the organization are registered in the Microsoft Agent 365 registries (dashed: the custom-engine agent too).
 
-**Legend**: Boundary boxes show who runs each part; numbered markers match the Steps list; dashed connectors are unnumbered. Official icons: Microsoft Agent 365 from the Power Platform set [S-073] and Azure App Service from the Azure set [S-005], shown only as the organization's choice of hosting. Microsoft 365 Copilot, Copilot Chat, Copilot Cowork, the requester, and the decision path have no official icon and use generic Microsoft 365 glyphs [S-002]. Skills, plugins, no-code and declarative agents, the custom-engine agent, and the remote MCP server have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes show who runs each part; numbered markers match the Steps list; dashed connectors are unnumbered. Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows which extension types Microsoft runs, which parts the organization runs, and where all of them are registered.
 
@@ -197,3 +197,5 @@ Verified 2026-11-19.
 - [S-267] MCP and API plugins for declarative agents: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-plugins
 - [S-269] Plan Licensing and Cost for Microsoft 365 Copilot Extensibility: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/cost-considerations
 - [S-270] Set Up Your Development Environment for a Microsoft 365 Copilot Plugin: https://learn.microsoft.com/en-us/plugins/prerequisites
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

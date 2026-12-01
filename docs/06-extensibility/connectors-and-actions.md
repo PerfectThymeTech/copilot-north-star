@@ -124,7 +124,7 @@ flowchart TD
 4. Before a data-modifying tool runs, Cowork asks the user to confirm.
 5. A call to a vendor-hosted MCP server sends data outside the Microsoft 365 service boundary, under the vendor's terms.
 
-**Legend**: Boundary boxes show scopes; the Microsoft 365 service boundary holds Copilot, the index, and Microsoft Entra; numbered markers match the Steps list; dashed connectors are unnumbered supporting flows. Official Microsoft Entra ID icon [S-003]; official Azure API Management and Key Vault icons [S-005], shown as the organization's choice, not a Microsoft requirement. Microsoft 365 Copilot, Copilot Cowork, the Microsoft Graph index, the user, and the line-of-business system use generic Microsoft 365 glyphs [S-002]; remote MCP servers have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes show scopes; the Microsoft 365 service boundary holds Copilot, the index, and Microsoft Entra; numbered markers match the Steps list; dashed connectors are unnumbered supporting flows. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows where each connection pattern processes data, which identity it uses, and where data leaves the boundary.
 
@@ -183,3 +183,5 @@ Pattern, hosting, and authentication choices are approval evidence ([Approvals a
 - [S-267] MCP and API plugins for declarative agents: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-plugins
 - [S-274] Deploy connectors in the Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/deployment-overview
 - [S-275] Microsoft 365 Copilot connectors FAQ: https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/frequently-asked-questions
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

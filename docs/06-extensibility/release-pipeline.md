@@ -125,7 +125,7 @@ flowchart LR
 6. The entry appears in the Agent 365 registries.
 7. On a failed rollout, the previous release is redeployed from source control and its availability settings are verified.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; the dashed connector is unnumbered. Official Microsoft Agent 365 icon from the Power Platform set [S-073] and Azure DevOps icon [S-005], shown as the organization's choice. Generic Microsoft 365 glyphs [S-002] show people, the candidate package, the approval gate, and the previous release. GitHub, Work IQ Dev Tools, and the Microsoft 365 admin center have no official icon and are labeled neutral shapes; Copilot Cowork is named in the test users label.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; the dashed connector is unnumbered. Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows where each release stage runs, where approval by tier happens, and how a release is rolled back.
 
@@ -177,3 +177,4 @@ Approval records feed [Approvals and exceptions](../04-governance-operating-mode
 - [S-264] CI/CD templates - Teams: https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/use-cicd-template
 - [S-268] Monitor, update, and retire your plugin or agent: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/improve-plugin
 - [S-270] Set Up Your Development Environment for a Microsoft 365 Copilot Plugin: https://learn.microsoft.com/en-us/plugins/prerequisites
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

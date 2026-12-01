@@ -215,7 +215,7 @@ Each section task also aligns that section's existing icon nodes to the register
   - 10 diagrams: 30 empty placeholders, 71 icon nodes;
   - 10 pages; 10 icon-gap lines;
   - commit `docs(security): replace placeholders with register icons`.
-- [ ] T016 [P] [US1] Apply the icon register to section 06 in `docs/06-extensibility/`, per the Section procedure:
+- [X] T016 [P] [US1] Apply the icon register to section 06 in `docs/06-extensibility/`, per the Section procedure:
   - 9 diagrams: 28 empty placeholders, 67 icon nodes;
   - 9 pages; 9 icon-gap lines;
   - commit `docs(extensibility): replace placeholders with register icons`.

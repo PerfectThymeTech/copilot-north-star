@@ -139,7 +139,7 @@ flowchart LR
 4. The maker sets `version` and the pinned `manifestVersion` in `manifest.json`.
 5. The package is validated locally with `wiqd plugin validate --mode source`.
 
-**Legend**: Boundary boxes show scopes; the dashed inner box groups vault options; numbered markers match the Steps list; the dashed connector is unnumbered. Official Azure Key Vault icon [S-005], shown as the organization's choice. Generic Microsoft 365 glyphs [S-002] show the maker, skills, icons, connector declarations, manifest, local check, and plugin vault. Work IQ Dev Tools, Microsoft 365 Agents Toolkit, and the remote MCP server have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes show scopes; the dashed inner box groups vault options; numbered markers match the Steps list; the dashed connector is unnumbered. Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows what a maker puts in a plugin package and what stays outside it.
 
@@ -192,3 +192,4 @@ The authoring rules are build evidence for the [risk tier](../04-governance-oper
 - [S-261] Microsoft 365 Agents Toolkit - Teams: https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/overview-agents-toolkit
 - [S-267] MCP and API plugins for declarative agents: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-plugins
 - [S-270] Set Up Your Development Environment for a Microsoft 365 Copilot Plugin: https://learn.microsoft.com/en-us/plugins/prerequisites
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
