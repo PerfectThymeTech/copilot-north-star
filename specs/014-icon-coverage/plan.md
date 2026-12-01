@@ -164,7 +164,7 @@ No change to diagram ids, the diagram index, the glossary, the traceability view
 **Constraints**:
 - **Icons**: unmodified, symbol-only logos, labels beside icons, no image-model drawing, no Copilot Studio icon.
 - **Uniqueness**: one icon per register row, with family logos the only shared icons.
-- **Layout**: diagram ids, numbered markers, Steps lists, captions, and positions unchanged.
+- **Layout**: diagram ids, numbered markers, Steps lists, captions, and positions unchanged, except the two section 02 layout adjustments and the chip widening recorded in FR-005 (implementation decision 2026-12-01).
 - **Size**: each diagram at most 400 KB.
 - **Legends**: exact sources shown, linking the register.
 - **Trademarks**: attributions, with no implied endorsement.

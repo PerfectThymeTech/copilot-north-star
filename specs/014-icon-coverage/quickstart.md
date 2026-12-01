@@ -65,6 +65,8 @@ python <session>/tools/render_011.py <diagrams…>          # color, at native s
 python <session>/tools/render_011.py <diagrams…> --gray   # grayscale
 ```
 
+D-02-02 is 1,700 px wide after its layout adjustment (implementation decision 2026-12-01); render it at native size too.
+
 Expected for every regenerated diagram:
 - at most 400 KB;
 - no overlaps, readable captions, and arrows meeting their nodes, in color and grayscale;
