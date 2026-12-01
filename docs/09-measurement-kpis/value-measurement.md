@@ -170,7 +170,7 @@ flowchart LR
 7. The value-to-cost calculation uses the finance partner's rate, beside the section 03 unit economics.
 8. The checked result goes to the quarterly steering review.
 
-**Legend**: Boundary boxes show scopes; the dashed inner box groups the adoption waves; numbered markers match the Steps list; solid unnumbered connectors are supporting flows; the dashed connector carries context only, never counted as value. Generic Microsoft 365 glyphs [S-002] show the system of record (Database), the time and quality study (Clock), the value study record (Clipboard Task List), the value report (Document Bullet List), the finance partner (People), section 03 unit economics (Data Trending), the waves (People Audience), and the steering review (People Team). Business systems have no official icon and use the Database glyph. Viva Pulse, the Microsoft Copilot Dashboard, and Viva Insights advanced analysis have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes show scopes; the dashed inner box groups the adoption waves; numbered markers match the Steps list; solid unnumbered connectors are supporting flows; the dashed connector carries context only, never counted as value. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which evidence counts toward a value result, which is directional, and which is context only before the steering review decides.
 
@@ -226,3 +226,4 @@ Verified 2026-11-23.
 - [S-460] How to measure the business impact of AI, not just usage (Microsoft Adoption): https://adoption.microsoft.com/en-us/copilot/measure-business-impact/
 - [S-461] Build your AI strategy in four decisions (Microsoft Adoption): https://adoption.microsoft.com/en-us/copilot/build-your-ai-strategy/
 - [S-462] Microsoft Scenario Library (Microsoft Adoption): https://adoption.microsoft.com/en-us/scenario-library/
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

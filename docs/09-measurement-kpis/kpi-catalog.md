@@ -202,7 +202,7 @@ flowchart LR
 7. Availability and errors from Application Insights, through Azure Monitor, feed REL.
 8. Tests, sampled reviews, and business outcomes from owner-supplied records feed QUA and VAL.
 
-**Legend**: Boundary boxes show where each source lives; numbered markers match the Steps list, and a number on two connectors marks two parts of one step; connectors join shared lines into the scorecard. Official icons: Azure [S-005] for Application Insights and Azure Monitor; Microsoft Entra [S-003] for Microsoft Entra ID (the Conditional Access insights workbook); Power Platform [S-073] for Microsoft Agent 365. Generic Microsoft 365 glyphs [S-002] for the KPI scorecard (Data Bar Vertical) and owner-supplied records (Clipboard Task List). The Microsoft 365 admin center, Microsoft Viva Insights, and Microsoft Purview have no official icon: they are labeled boundary boxes, and their reports are labeled neutral shapes.
+**Legend**: Boundary boxes show where each source lives; numbered markers match the Steps list, and a number on two connectors marks two parts of one step; connectors join shared lines into the scorecard. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which Microsoft source counts for each dimension, so every measure is read from its source of record.
 
@@ -278,3 +278,4 @@ flowchart LR
 - [S-450] Use communication compliance reports and audits: https://learn.microsoft.com/en-us/purview/communication-compliance-reports-audits
 - [S-452] Configure policy indicators in Insider Risk Management: https://learn.microsoft.com/en-us/purview/insider-risk-management-settings-policy-indicators
 - [S-465] Conditional Access insights and reporting workbook: https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-insights-reporting
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

@@ -209,7 +209,7 @@ flowchart LR
 7. Owner-supplied records and the scorecard history are loaded.
 8. The store feeds the reports and the unit economics workbook; store and views are labeled Confidential, and access is by Entra group, logged, and reviewed quarterly.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; unnumbered solid connectors continue the preceding step or show the other direct loads, and dashed connectors show identity and access relations. Official Azure icons [S-005] for Azure Cost Management, Cost Export, Application Insights, Log Analytics Workspaces, Managed Identities, and Storage Accounts (the restricted landing area, Azure shown as an example); official Microsoft Entra icons [S-003] for Microsoft Entra ID and Microsoft Entra ID Governance; the official Microsoft Agent 365 icon from the Power Platform set [S-073]; generic Microsoft 365 glyphs [S-002] for the restricted load step (Lock Shield), the consolidated measurement data store (Database), the reporting tool (Chart Multiple), the unit economics workbook (Data Trending), and owner-supplied records (Clipboard Task List). Icon gaps: the Microsoft 365 admin center is a labeled boundary box; its Cowork usage report, Copilot usage report, and cost management, as well as Viva Insights and Microsoft Purview, are labeled neutral shapes; the restricted load step and the store use generic glyphs, and the drop zone is named in the landing area label.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; unnumbered solid connectors continue the preceding step or show the other direct loads, and dashed connectors show identity and access relations. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which data loads directly and which passes the restricted load step, so the platform owner can build the Production data flow with no per-user data in the store.
 
@@ -295,3 +295,4 @@ All verified 2026-11-23.
 - [S-467] Access query results and modify existing queries (Viva Insights): https://learn.microsoft.com/en-us/viva/insights/advanced/analyst/query-results
 - [S-478] Information protection in Fabric: https://learn.microsoft.com/en-us/fabric/governance/information-protection
 - [S-479] Learn about sensitivity labels in Microsoft Purview Data Map (preview): https://learn.microsoft.com/en-us/purview/data-map-sensitivity-labels
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

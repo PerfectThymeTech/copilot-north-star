@@ -170,7 +170,7 @@ flowchart LR
 7. Agent 365 exports the registry; the Package Management API lists agents and tools.
 8. Purview reports give control counts; audit exports go to the restricted load step.
 
-**Legend**: Solid boundary boxes show scopes and dashed boxes show product areas in the tenant; numbered markers match the Steps list; unnumbered connectors continue a step or show the load step and Purview report counts reaching the scorecard. Official Azure icons [S-005] for Azure Cost Management, Cost Export, Log Analytics Workspaces, and Entra Identity Roles and Administrators; the official Microsoft Entra ID icon [S-003]; the official Microsoft Agent 365 icon from the Power Platform set [S-073]; the generic Microsoft 365 glyph Data Bar Vertical [S-002] for the KPI scorecard and the store. The Microsoft 365 admin center, Microsoft Graph, Viva Insights (Copilot Dashboard, templates, Consumption Dashboard, Viva Pulse), Microsoft Purview, and the restricted load step have no official icon in these sets and are labeled neutral shapes.
+**Legend**: Solid boundary boxes show scopes and dashed boxes show product areas in the tenant; numbered markers match the Steps list; unnumbered connectors continue a step or show the load step and Purview report counts reaching the scorecard. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows which Microsoft product supplies each source, which role reads it, and whether its export reaches the scorecard directly or through the restricted load step.
 
@@ -289,3 +289,5 @@ Only user-detail roles expose per-user data; grant them under the section 07 def
 - [S-481] Manage data retention in a Log Analytics workspace: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-retention-configure
 - [S-482] Log data ingestion time in Azure Monitor: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-ingestion-time
 - [S-483] Roles, permissions, and security in Azure Monitor: https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/roles-permissions-security
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

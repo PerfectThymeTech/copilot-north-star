@@ -124,7 +124,7 @@ flowchart LR
 7. The scorecard, and from Production the store, feeds the reviews.
 8. The AI council decides the stage gate.
 
-**Legend**: Boxes are boundaries; the Microsoft 365 admin center and Viva Insights are dashed boxes inside the tenant. Numbered markers follow the steps; a step with two sources has a marker on each. Solid lines carry readings to the KPI scorecard; dashed lines show activity recorded in the reports and integration telemetry from Application Insights (unnumbered). Icons: Application Insights and Azure Cost Management from the Azure set [S-005], Microsoft Entra ID from the Entra set [S-003], and Microsoft Agent 365 from the Power Platform set [S-073]; People Audience, Database, Data Bar Vertical, Calendar Month, and Checkmark Circle are generic Microsoft 365 glyphs [S-002]. Microsoft 365 Copilot, Copilot Chat, Copilot Cowork, the admin center reports and cost management, the Copilot Dashboard, the Consumption Dashboard, Viva Pulse, and Microsoft Purview have no official icon in these sets and are labeled neutral shapes.
+**Legend**: Boxes are boundaries; the Microsoft 365 admin center and Viva Insights are dashed boxes inside the tenant. Numbered markers follow the steps; a step with two sources has a marker on each. Solid lines carry readings to the KPI scorecard; dashed lines show activity recorded in the reports and integration telemetry from Application Insights (unnumbered). Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Supports deciding which sources to enable and combine before the pilot, and shows how their readings reach the reviews and the stage gate.
 
@@ -196,3 +196,5 @@ flowchart LR
 - [S-466] Working with Microsoft 365 usage reports in Microsoft Graph (beta): https://learn.microsoft.com/en-us/graph/api/resources/report?view=graph-rest-beta
 - [S-402] Microsoft Adoption Score Report Overview: https://learn.microsoft.com/en-us/microsoft-365/admin/adoption/adoption-score
 - [S-457] Create auditLogQuery (Microsoft Graph): https://learn.microsoft.com/en-us/graph/api/security-auditcoreroot-post-auditlogqueries
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

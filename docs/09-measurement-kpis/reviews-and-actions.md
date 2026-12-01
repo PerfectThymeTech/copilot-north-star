@@ -137,7 +137,7 @@ flowchart LR
 7. A time-limited section 04 exception with an expiry, recorded in the exception register, can release it.
 8. Actions are re-measured at the next review.
 
-**Legend**: Boundary boxes show measurement, reviews, section 04 forums, action pages, and records; numbered markers match the Steps list; unnumbered arrows are review inputs, and the dashed arrow links the operational review to the forum where it is held. Microsoft 365 generic glyphs [S-002]: Database for the consolidated measurement data store and Data Bar Vertical for the KPI scorecard (no official icon; the store technology and the scorecard tool are the organization's choice), Chart Multiple for the KPI extract, Calendar Month for reviews, People Team for forums, Clipboard Task List for action pages, and Document Bullet List for the decision log and exception register.
+**Legend**: Boundary boxes show measurement, reviews, section 04 forums, action pages, and records; numbered markers match the Steps list; unnumbered arrows are review inputs, and the dashed arrow links the operational review to the forum where it is held. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft 365 glyphs [S-002].
 
 **Caption**: Shows who produces the KPI evidence for a stage gate, which forum decides, and where holds, releases, and corrective actions are recorded.
 
