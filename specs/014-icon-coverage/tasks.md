@@ -261,7 +261,7 @@ Each section task also aligns that section's existing icon nodes to the register
 
 **Independent Test**: Pick five products or features that appear in several sections (for example Microsoft 365 Copilot, Copilot Cowork, Microsoft Purview, Microsoft Entra ID, Microsoft Agent 365); each shows the same icon everywhere. `check_014.py --consistency` reports 0 names with more than one icon (28 on 2026-11-30) (US2 scenarios 1–2; quickstart scenario 2).
 
-- [ ] T023 [US2] Add the validator's icon block, part 2, to `tools/validate-docs.ps1` (depends on T022):
+- [X] T023 [US2] Add the validator's icon block, part 2, to `tools/validate-docs.ps1` (depends on T022):
   - **I-CON**: one name, or one multi-icon node's or chip's set of names, with different fingerprint tuples across diagrams;
   - **I-VAR**: the listed variants of one register row showing different icons;
   - **I-UNI**: one glyph identity (the icon file name normalized per the contract's "Glyph identity" rule) in two or more rows when more than one of them isn't a "family logo" row.

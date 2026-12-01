@@ -455,6 +455,54 @@ foreach ($svgPath in ($productSvgs | Select-Object -Unique)) { foreach ($n in (G
 foreach ($n in $iconNodes) {
   if ($n.Placeholder -and -not $iconExceptions.ContainsKey($n.Key)) { Fail "$($n.Diagram) has a placeholder '$($n.Name)' that is not on the icon register's exception list" }
 }
+# I-CON: one name shows one set of icons in every product-specific diagram
+$byName = @{}
+foreach ($n in $iconNodes) {
+  if ($n.Placeholder -or -not $n.Key) { continue }
+  if (-not $byName.ContainsKey($n.Key)) { $byName[$n.Key] = [ordered]@{} }
+  if (-not $byName[$n.Key].Contains($n.Fps)) { $byName[$n.Key][$n.Fps] = $n }
+}
+foreach ($k in $byName.Keys) {
+  $seen = @($byName[$k].Values)
+  if ($seen.Count -gt 1) { Fail "'$($seen[0].Name)' shows different icons in $($seen[0].Diagram) and $($seen[1].Diagram)" }
+}
+# I-VAR: the listed variants of one register row show one icon
+$singleByName = @{}
+foreach ($n in $iconNodes) { if (-not $n.Placeholder -and $n.Count -eq 1 -and -not $singleByName.ContainsKey($n.Key)) { $singleByName[$n.Key] = [System.Collections.Generic.List[object]]::new() }; if (-not $n.Placeholder -and $n.Count -eq 1) { $singleByName[$n.Key].Add($n) } }
+foreach ($r in $iconRows) {
+  if ($r.Count -lt 6) { continue }
+  $cell = $r[2] -replace '^\s*e\.g\.\s*', ''
+  $found = [ordered]@{}
+  foreach ($v in ($cell -split '(?<!\\);')) {
+    $key = (Get-IconName ($v -replace '\\;', ';')).ToLowerInvariant()
+    if (-not $key -or -not $singleByName.ContainsKey($key)) { continue }
+    foreach ($n in $singleByName[$key]) { if (-not $found.Contains($n.Fps)) { $found[$n.Fps] = $n } }
+  }
+  $seen = @($found.Values)
+  if ($seen.Count -gt 1) { Fail "icon-register.md row $($r[0]) '$($r[1])': variants show different icons ($($seen[0].Name) in $($seen[0].Diagram), $($seen[1].Name) in $($seen[1].Diagram))" }
+}
+# I-UNI: one glyph per register row; only family logos share an icon
+function Get-GlyphIdentity([string]$file) {
+  $s = [System.IO.Path]::GetFileNameWithoutExtension($file).ToLowerInvariant()
+  $s = $s -replace '\s*\([^)]*\)$', ''
+  $s = $s -replace '( filled)?( bw| color) icon$', ''
+  $s = $s -replace '[ \-]+', '_'
+  $s = $s -replace '_(10|12|16|20|24|28|32|48)_(regular|filled|color|light)$', ''
+  return ($s -replace '(_blue|_teams)?_(dark|gray|light)$', '')
+}
+$byGlyph = [ordered]@{}
+foreach ($r in $iconRows) {
+  if ($r.Count -lt 6 -or -not $r[3]) { continue }
+  $g = Get-GlyphIdentity $r[3]
+  if (-not $byGlyph.Contains($g)) { $byGlyph[$g] = [System.Collections.Generic.List[object]]::new() }
+  $byGlyph[$g].Add($r)
+}
+foreach ($g in $byGlyph.Keys) {
+  $rs = @($byGlyph[$g])
+  if ($rs.Count -gt 1 -and @($rs | Where-Object { $_[5] -ne 'family logo' }).Count -gt 1) {
+    Fail "icon-register.md: glyph '$g' is used by rows $(($rs | ForEach-Object { "$($_[0]) ('$($_[3])')" }) -join ', ')"
+  }
+}
 
 # ---------- Links, source ids, content safety (all pages) ----------
 $guid = '\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b'
