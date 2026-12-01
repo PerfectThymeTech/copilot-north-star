@@ -145,7 +145,7 @@ flowchart TD
 7. Deferred release delays the change for the services it covers.
 8. The result returns to the evaluation record; rollback narrows the group or turns the setting off.
 
-**Legend**: Boundary boxes show the program, the Microsoft 365 tenant with the Microsoft 365 admin center and Microsoft Entra ID, and the users; numbered markers match the Steps list, and markers 2, 3, and 5 each appear on two connectors. The dashed arrow is early observation; the unnumbered arrow records the pilot dates on the pilot calendar. Official Microsoft Entra ID icon [S-003]. Microsoft 365 generic glyphs [S-002]: Clipboard Task List for the evaluation record, Calendar Month for the pilot calendar, Headset for support, Settings for Copilot settings and agent settings, Document Multiple for spending policies and model templates, Clock for release preferences, People Audience for the Frontier subset, People for the pilot group, and People Community for waves and all other users. The Microsoft 365 admin center has no official icon and is a labeled boundary box.
+**Legend**: Boundary boxes show the program, the Microsoft 365 tenant with the Microsoft 365 admin center and Microsoft Entra ID, and the users; numbered markers match the Steps list, and markers 2, 3, and 5 each appear on two connectors. The dashed arrow is early observation; the unnumbered arrow records the pilot dates on the pilot calendar. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which Microsoft control scopes or delays each kind of change, which audience it reaches, and where the pilot or early observation result goes.
 
@@ -204,3 +204,4 @@ flowchart TD
 - [S-499] Modern release options FAQ: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/release-options-faq
 - [S-500] Plan for retirement of Targeted release: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/targeted-release-retirement
 - [S-533] Preview Agent 365 features through the Frontier program: https://learn.microsoft.com/en-us/microsoft-agent-365/frontier
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

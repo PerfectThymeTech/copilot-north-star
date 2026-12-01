@@ -196,7 +196,7 @@ flowchart TD
 7. Section 10 gets the capability unlock proposal, roadmap items, and targeted re-checks for major changes.
 8. An emergency switch-off by the platform owner or operations and support is confirmed or reversed within 5 business days.
 
-**Legend**: Boundary boxes show the deciding forums, the Microsoft 365 tenant, and the program; numbered markers match the Steps list. Marker 1 sits on the connector shared by the three decision makers; the dashed arrow is the emergency switch-off reported to the deciding forum; the unnumbered arrows add the support knowledge base entry to step 6 and the North Star page update to the follow-through. Official Microsoft Agent 365 icon from the Power Platform set [S-073] and Microsoft Entra ID icon [S-003]. Microsoft 365 generic glyphs [S-002]: Person for the platform owner, People Team for the two forums, Clipboard Task List for the decision record, Megaphone Loud for the announcement, Notebook for the knowledge base, Flag for section 10, Document Multiple for North Star pages, and Headset for operations and support. The Microsoft 365 admin center and Microsoft Purview have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes show the deciding forums, the Microsoft 365 tenant, and the program; numbered markers match the Steps list. Marker 1 sits on the connector shared by the three decision makers; the dashed arrow is the emergency switch-off reported to the deciding forum; the unnumbered arrows add the support knowledge base entry to step 6 and the North Star page update to the follow-through. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which Microsoft control and which program artifact apply each part of a decision, and how an emergency switch-off returns to the deciding forum.
 
@@ -260,3 +260,4 @@ flowchart TD
 - [S-496] Message center FAQ: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center-faq
 - [S-499] Modern release options FAQ: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/release-options-faq
 - [S-502] Modern Lifecycle Policy: https://learn.microsoft.com/en-us/lifecycle/policies/modern
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

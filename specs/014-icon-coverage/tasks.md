@@ -237,7 +237,7 @@ Each section task also aligns that section's existing icon nodes to the register
   - 9 pages; 9 icon-gap lines;
   - includes `roadmap-planning`, whose spec label was synced in T001;
   - commit `docs(roadmap): replace placeholders with register icons`.
-- [ ] T021 [P] [US1] Apply the icon register to section 11 in `docs/11-continuous-evaluation/`, per the Section procedure:
+- [X] T021 [P] [US1] Apply the icon register to section 11 in `docs/11-continuous-evaluation/`, per the Section procedure:
   - 10 diagrams: 24 empty placeholders, 103 icon nodes;
   - 10 pages; 10 icon-gap lines;
   - commit `docs(evaluation): replace placeholders with register icons`.

@@ -110,7 +110,7 @@ flowchart LR
 7. The Sentinel Copilot connector brings Copilot activity into the SIEM.
 8. Operations and support act on the section 05 severity and playbook; the security and compliance reviewer reviews the categories.
 
-**Legend**: Boundary boxes show the Microsoft 365 tenant, with Microsoft Purview as a nested box, the program, and the organization's Azure subscription; numbered markers match the Steps list; markers 4, 5, and 8 each appear on two connectors, and the dashed arrow continues step 5 for suspected misuse. Official icons: Microsoft Agent 365 from the Power Platform set [S-073]; Microsoft Entra ID [S-003]; Microsoft Defender for Cloud, Microsoft Sentinel, and Cost Management from the Azure set [S-005]. Microsoft 365 generic glyphs [S-002]: Person for the security and compliance reviewer and the cost owner, Shield Error for the section 05 playbooks, Headset for operations and support. Microsoft Purview, Microsoft Defender XDR, and the Microsoft 365 admin center have no official icon and are shown as labeled neutral shapes.
+**Legend**: Boundary boxes show the Microsoft 365 tenant, with Microsoft Purview as a nested box, the program, and the organization's Azure subscription; numbered markers match the Steps list; markers 4, 5, and 8 each appear on two connectors, and the dashed arrow continues step 5 for suspected misuse. Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which Microsoft product feeds each detection rule category and how signals reach operations and support or the cost owner.
 
@@ -171,3 +171,4 @@ flowchart LR
 - [S-529] Identify anomalies and unexpected changes in cost: https://learn.microsoft.com/en-us/azure/cost-management-billing/understand/analyze-unexpected-charges
 - [S-530] AI threat protection in Microsoft Defender for Cloud: https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-threat-protection
 - [S-531] Data Security Posture Management for AI (classic): https://learn.microsoft.com/en-us/purview/dspm-for-ai
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

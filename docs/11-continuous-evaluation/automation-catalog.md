@@ -110,7 +110,7 @@ flowchart LR
 7. The store produces the KPI extract (Production) and assembles evidence packs (Scale).
 8. Showback loads cost data from the beta Copilot Cost Management API, with the admin center export as the fallback, until generally available APIs exist; every task keeps its manual procedure.
 
-**Legend**: Boundary boxes show the Microsoft 365 tenant, the organization's Azure subscription, and the program; numbered markers match the Steps list; unnumbered solid connectors continue a step (Graph to the licensing groups, Agent 365 package data, Azure Cost Management exports); dashed connectors show the managed identities the automation tool runs as and the manual fallback. Official icons: Microsoft Entra ID Governance [S-003]; Microsoft Agent 365 from the Power Platform set [S-073]; Managed Identities and Cost Management from the Azure set [S-005]. Microsoft 365 generic glyphs [S-002]: Mail for license review notices, People for licensing groups, Database for the consolidated measurement data store, Clipboard Task List for the re-enablement record, KPI extract, and evidence pack, and Document Bullet List for the manual procedure. Microsoft Graph, the Microsoft 365 admin center, the automation tool, and the ITSM tool have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes show the Microsoft 365 tenant, the organization's Azure subscription, and the program; numbered markers match the Steps list; unnumbered solid connectors continue a step (Graph to the licensing groups, Agent 365 package data, Azure Cost Management exports); dashed connectors show the managed identities the automation tool runs as and the manual fallback. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which Microsoft API or export each automated task uses, where beta and preview APIs sit, and that every task keeps a manual fallback.
 
@@ -178,3 +178,4 @@ flowchart LR
 - [S-523] RBAC for Applications in Exchange Online: https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac
 - [S-524] user: sendMail: https://learn.microsoft.com/en-us/graph/api/user-sendmail?view=graph-rest-1.0
 - [S-532] Send chatMessage in a channel or a chat: https://learn.microsoft.com/en-us/graph/api/chatmessage-post?view=graph-rest-1.0
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

@@ -190,7 +190,7 @@ flowchart TD
 7. Security findings go to the restricted part, labeled Highly Confidential, behind an Entra group.
 8. The scoring rule gives pilot, early observation, or skip, and a recommended decision for the forum.
 
-**Legend**: Boundary boxes show Microsoft contracts and documentation, the Microsoft 365 tenant with the Microsoft 365 admin center, and the program; numbered markers match the Steps list, marker 2 appears on three connectors, and the unnumbered arrow continues step 8. Official Microsoft Agent 365 icon from the Power Platform set [S-073] and Microsoft Entra ID icon [S-003]. Microsoft 365 generic glyphs [S-002]: Document Key for the Data Protection Addendum, Document Bullet List for the conformance reports, Data Bar Vertical for spending policies and cost management, Settings for settings and feature status, People for the assessors, Clipboard Task List and Lock Shield for the shared and restricted parts of the evaluation record (store: the organization's choice), Task List Square for the scoring rule, and People Team for the deciding forum. Microsoft Purview and the Microsoft 365 admin center have no official icon: Purview is a labeled neutral shape, and the admin center is a labeled boundary box.
+**Legend**: Boundary boxes show Microsoft contracts and documentation, the Microsoft 365 tenant with the Microsoft 365 admin center, and the program; numbered markers match the Steps list, marker 2 appears on three connectors, and the unnumbered arrow continues step 8. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows where each criterion's evidence comes from in Microsoft contracts, documentation, and admin controls, and how scores reach the shared and restricted parts of the record and the deciding forum.
 
@@ -248,3 +248,4 @@ flowchart TD
 - [S-503] Microsoft Products and Services Data Protection Addendum: https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
 - [S-504] Understanding AI functionality and models in Microsoft Online Services: https://learn.microsoft.com/en-us/copilot/plan/ai-models-overview
 - [S-520] Microsoft Accessibility Conformance Reports: https://www.microsoft.com/en-us/accessibility/conformance-reports
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

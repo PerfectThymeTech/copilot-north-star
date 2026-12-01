@@ -133,7 +133,7 @@ flowchart TD
 7. The change item joins the one evaluation record of its feature.
 8. The outcome is no action, record only, or evaluate.
 
-**Legend**: Boundary boxes show Microsoft release information, the Microsoft 365 tenant, vendors, and the organization; numbered markers match the Steps list, and markers 3 and 4 each appear on two connectors; unnumbered arrows show ITSM records reaching the platform owner and the cost owner's logged items reaching triage. Official Microsoft Agent 365 icon from the Power Platform set [S-073]. Microsoft 365 generic glyphs [S-002]: Heart Pulse for service health, Document Key for service descriptions and licensing terms, Document Bullet List for release notes and what's-new pages, Mail for vendor notices, Headset for operations and support, Person for the cost owner and the platform owner, Task List Square for triage, Clipboard Task List for the evaluation record, and Flag for the outcome. The Microsoft Copilot Roadmap, Message center, and the ITSM tool have no official icon and are labeled neutral shapes; the ITSM tool is the organization's choice.
+**Legend**: Boundary boxes show Microsoft release information, the Microsoft 365 tenant, vendors, and the organization; numbered markers match the Steps list, and markers 3 and 4 each appear on two connectors; unnumbered arrows show ITSM records reaching the platform owner and the cost owner's logged items reaching triage. Icons ([icon register](../12-appendix/icon-register.md)): Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]. The ITSM tool is the organization's choice.
 
 **Caption**: Shows which Microsoft source each change item comes from, who checks it and how often, and where triage attaches it to the evaluation record.
 
@@ -200,3 +200,4 @@ flowchart TD
 - [S-506] What's new in Microsoft Agent 365 (Microsoft Community Hub): https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753
 - [S-507] How to check Microsoft 365 service health: https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health
 - [S-525] Microsoft 365 message center connector (preview): https://learn.microsoft.com/en-us/connectors/m365messagecenter/
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

@@ -141,7 +141,7 @@ flowchart LR
 7. Divergences are recorded in the decision log.
 8. Every page is reviewed at least yearly; the enterprise architect checks consistency.
 
-**Legend**: Boundary boxes show Microsoft, the program, and the North Star documentation; numbered markers match the Steps list; marker 5 sits on a connector that branches to the section pages, the source register, and the revalidation checklist; the unnumbered arrow from Microsoft is change intake ([Change intake](./change-intake.md)). Microsoft 365 generic glyphs [S-002]: Globe for Microsoft Learn and release information (Message center and the Microsoft Copilot Roadmap have no official icon), Clipboard Task List for evaluation records (store: the organization's choice), Data Bar Vertical for process measures, Database for the section 09 KPI store (the consolidated measurement data store; technology the organization's choice), Calendar Month for the monthly program review, People Team for the quarterly steering review and AI council, Document Multiple for section pages, Document Bullet List for the source register, Checkmark Circle for the revalidation checklist, and Notebook for the decision log.
+**Legend**: Boundary boxes show Microsoft, the program, and the North Star documentation; numbered markers match the Steps list; marker 5 sits on a connector that branches to the section pages, the source register, and the revalidation checklist; the unnumbered arrow from Microsoft is change intake ([Change intake](./change-intake.md)). Icons ([icon register](../12-appendix/icon-register.md)): Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows where the process measures come from and go, who acts on them, and how a changed Microsoft fact reaches the North Star pages and registers.
 
@@ -187,3 +187,4 @@ flowchart LR
 - [S-496] Message center FAQ: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center-faq
 - [S-497] What's new in Message center: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center-updates
 - [S-499] Modern release options FAQ: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/release-options-faq
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
