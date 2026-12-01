@@ -123,7 +123,7 @@ flowchart LR
 5. The quarterly governance review escalates policy decisions to the AI council.
 6. The AI council decision updates the policy catalog.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; the official Power Platform icon for Microsoft Agent 365 marks the agent registry [S-073]; the official Azure Identity Governance icon marks access reviews [S-005]; Microsoft 365 generic glyphs [S-002] for Message center, the review, the AI council, and the policy catalog; the Microsoft 365 admin center has no official icon and is a labeled boundary box; Microsoft Purview has no official icon, so Audit is a labeled neutral shape.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which Microsoft capability produces each governance signal and where decisions on it are made.
 
@@ -170,3 +170,5 @@ KPI definitions live in the [KPI catalog](../09-measurement-kpis/kpi-catalog.md)
 - [S-106] Prevent oversharing with data risk assessments from Microsoft Purview Data Security Posture Management: https://learn.microsoft.com/en-us/purview/data-security-posture-management-oversharing
 - [S-202] What are access reviews? (Microsoft Entra ID Governance): https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview
 - [S-222] Prepare for Microsoft 365 updates with Message center: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center
+- [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

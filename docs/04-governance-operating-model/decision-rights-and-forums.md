@@ -120,7 +120,7 @@ flowchart LR
 8. The operations review uses the AI Reader role.
 9. AI Reader gives read-only access to the registry for monitoring [S-089].
 
-**Legend**: Boundary boxes show forums, Microsoft Entra ID roles, and the Microsoft 365 admin center; numbered markers match the Steps list; official Azure Entra identity roles icon [S-005] and Microsoft Agent 365 (Power Platform set) icon [S-073]; Microsoft 365 generic glyphs [S-002] for forums, cost management, and Copilot settings; the Microsoft 365 admin center has no official icon and is shown as a labeled box.
+**Legend**: Boundary boxes show forums, Microsoft Entra ID roles, and the Microsoft 365 admin center; numbered markers match the Steps list. Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which forum decides, which administrative role applies the decision, and where it is recorded.
 
@@ -160,3 +160,4 @@ AI Administrator cannot configure Conditional Access or access package policies 
 - [S-086] Governance and Lifecycle actions for agents available in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-actions
 - [S-089] Agent management roles and permissions in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-roles-perms
 - [S-095] Microsoft Entra built-in roles: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

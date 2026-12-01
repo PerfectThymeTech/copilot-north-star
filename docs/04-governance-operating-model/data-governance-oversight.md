@@ -110,7 +110,7 @@ flowchart LR
 6. Remediation is assigned to site owners through site access review.
 7. Site owners remediate, and the result appears in the next data access governance report.
 
-**Legend**: Boundary boxes show products and the forum scope; numbered markers match the Steps list; dashed lines are unnumbered parallel flows; official Azure Identity Governance icon [S-005] for access reviews; Microsoft 365 generic glyphs [S-002] for forums, the decision record, reports, and site owners; Microsoft Purview capabilities have no official icon and are dashed neutral shapes; SharePoint Advanced Management has no official icon and uses a generic glyph.
+**Legend**: Boundary boxes show products and the forum scope; numbered markers match the Steps list; dashed lines are unnumbered parallel flows. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which evidence each forum reviews and who acts on the decision.
 
@@ -154,3 +154,5 @@ Configuration of DSPM, labels, DLP, insider risk, and SharePoint controls belong
 - [S-103] Audit logs for Copilot and AI applications: https://learn.microsoft.com/en-us/purview/audit-copilot
 - [S-106] Prevent oversharing with data risk assessments from Microsoft Purview Data Security Posture Management: https://learn.microsoft.com/en-us/purview/data-security-posture-management-oversharing
 - [S-202] What are access reviews? (Microsoft Entra ID Governance): https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview
+- [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

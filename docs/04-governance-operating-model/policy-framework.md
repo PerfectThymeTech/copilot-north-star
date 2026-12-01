@@ -125,7 +125,7 @@ flowchart LR
 6. Microsoft Entra ID groups scope who receives each capability (layer 2).
 7. The agent registry in Microsoft Agent 365 feeds ownership and lifecycle findings back into the enterprise AI policy (layer 4).
 
-**Legend**: Boundary boxes show policy scopes; numbered markers match the Steps list; official Microsoft Entra ID icon [S-003] and Microsoft Agent 365 icon from the Power Platform set [S-073]; Microsoft 365 generic glyphs [S-002] for the AI council, policy, settings, and cost management; Microsoft Purview has no official icon and is a labeled dashed neutral shape.
+**Legend**: Boundary boxes show policy scopes; numbered markers match the Steps list. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which Microsoft capability enforces each policy layer, so every policy area has an enforcement point.
 
@@ -173,3 +173,4 @@ Control configuration for data, identity, and responsible AI: [Security, complia
 - [S-092] SharePoint Advanced Management features in Microsoft Copilot licenses: https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-features-copilot-license
 - [S-100] Use Microsoft Purview to manage data security & compliance for Microsoft 365 Copilot Cowork: https://learn.microsoft.com/en-us/purview/ai-copilot-cowork
 - [S-222] Prepare for Microsoft 365 updates with Message center: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

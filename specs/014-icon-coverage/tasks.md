@@ -207,7 +207,7 @@ Each section task also aligns that section's existing icon nodes to the register
   - 8 diagrams: 2 empty placeholders, 65 icon nodes;
   - 8 pages; 5 icon-gap lines;
   - commit `docs(licensing): replace placeholders with register icons`.
-- [ ] T014 [P] [US1] Apply the icon register to section 04 in `docs/04-governance-operating-model/`, per the Section procedure:
+- [X] T014 [P] [US1] Apply the icon register to section 04 in `docs/04-governance-operating-model/`, per the Section procedure:
   - 9 diagrams: 7 empty placeholders, 75 icon nodes;
   - 9 pages; 10 icon-gap lines;
   - commit `docs(governance): replace placeholders with register icons`.

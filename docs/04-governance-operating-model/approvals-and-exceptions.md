@@ -126,7 +126,7 @@ flowchart LR
 8. The AI council records an approved deviation from policy in the exception register.
 9. At expiry, an unrenewed exception lapses and the control applies again in the admin center.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; the dashed line is an unnumbered parallel flow; the official Power Platform icon for Microsoft Agent 365 marks agent requests [S-073]; Microsoft 365 generic glyphs [S-002] for people, requests, approvers, and publication; the Microsoft 365 admin center has no official icon and is a labeled boundary box; the exception register is a governance system, shown as a labeled neutral shape.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; the dashed line is an unnumbered parallel flow. Icons ([icon register](../12-appendix/icon-register.md)): Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows where requests enter, who approves them by tier, where the decision is enforced, and how exceptions expire.
 
@@ -169,3 +169,4 @@ Approval records and the exception register feed the governance KPIs in [Measure
 - [S-090] Agents admin guide for Microsoft 365: https://learn.microsoft.com/en-us/microsoft-365/copilot/agent-essentials/m365-agents-admin-guide
 - [S-095] Microsoft Entra built-in roles: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference
 - [S-126] Manage plugins for Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-manage-plugins
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

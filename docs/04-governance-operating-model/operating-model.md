@@ -106,7 +106,7 @@ flowchart LR
 5. A business-unit governance lead approves a Low-tier request; the approved audience is a Microsoft Entra group used to assign the agent to specific users or groups [S-090].
 6. Another business-unit governance lead escalates a High-tier request to the AI council.
 
-**Legend**: Boundary boxes show bodies and the Microsoft 365 tenant; numbered markers match the Steps list; official Microsoft Entra ID [S-003] and Microsoft Agent 365 (Power Platform set) [S-073] icons; Microsoft 365 generic glyphs [S-002] for the bodies and roles; the Microsoft 365 admin center has no official icon and its controls are shown with a generic settings glyph.
+**Legend**: Boundary boxes show bodies and the Microsoft 365 tenant; numbered markers match the Steps list. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which body acts on which Microsoft control and where business units escalate.
 
@@ -145,3 +145,4 @@ Role assignments in Microsoft Entra ID enforce the split between bodies; AI Admi
 - [S-090] Agents admin guide for Microsoft 365: https://learn.microsoft.com/en-us/microsoft-365/copilot/agent-essentials/m365-agents-admin-guide
 - [S-094] Define roles, responsibilities, and decision rights: https://learn.microsoft.com/en-us/agents/center-of-excellence/roles-responsibilities
 - [S-095] Microsoft Entra built-in roles: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
