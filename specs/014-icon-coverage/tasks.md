@@ -312,13 +312,13 @@ Each section task also aligns that section's existing icon nodes to the register
 - The section 02 platform hero and trust boundaries show register icons in place of their labeled shapes, keep their backgrounds and the "Illustrative" pill, and stay legible in grayscale.
 - The section 01 hero and journey show no product icons or names (US4 scenarios 1–2; quickstart scenario 7).
 
-- [ ] T029 [P] [US4] Recompose `docs/02-target-architecture/images/platform-hero.svg` with `compose_011.py` from `<session>\specs\ill-platform-hero.json` (depends on T004, T010, and T012, which edits the same page `docs/02-target-architecture/index.md`):
+- [X] T029 [P] [US4] Recompose `docs/02-target-architecture/images/platform-hero.svg` with `compose_011.py` from `<session>\specs\ill-platform-hero.json` (depends on T004, T010, and T012, which edits the same page `docs/02-target-architecture/index.md`):
   - replace the labeled shapes "Microsoft 365 Copilot" and "Copilot Cowork" with `logo:microsoft-learn/logo_copilot` and their labels;
   - keep the background, the other icons, and the "Illustrative" pill;
   - at most 400 KB; render in color and grayscale and view;
   - update the page's alt text or Legend only if it mentions labeled shapes.
-- [ ] T030 [P] [US4] Recompose `docs/02-target-architecture/images/trust-boundaries.svg` from `<session>\specs\ill-trust-boundaries.json` the same way, replacing the labeled shapes "Microsoft Purview", "Microsoft Defender XDR", and "External systems" with their register glyphs (depends on T004, T010, and T012, which edits the same page `docs/02-target-architecture/data-identity-security-flows.md`).
-- [ ] T031 [US4] Check the other illustrations in `docs/01-vision-and-scope/images/` and `docs/02-target-architecture/images/` against the register (depends on T011, T012, T029, and T030, because T011 also edits `docs/01-vision-and-scope/index.md`):
+- [X] T030 [P] [US4] Recompose `docs/02-target-architecture/images/trust-boundaries.svg` from `<session>\specs\ill-trust-boundaries.json` the same way, replacing the labeled shapes "Microsoft Purview", "Microsoft Defender XDR", and "External systems" with their register glyphs (depends on T004, T010, and T012, which edits the same page `docs/02-target-architecture/data-identity-security-flows.md`).
+- [X] T031 [US4] Check the other illustrations in `docs/01-vision-and-scope/images/` and `docs/02-target-architecture/images/` against the register (depends on T011, T012, T029, and T030, because T011 also edits `docs/01-vision-and-scope/index.md`):
   - `docs/02-target-architecture/images/integrations-map.svg`, `docs/02-target-architecture/images/maturity-journey.svg`, and `docs/01-vision-and-scope/images/outcomes-for-people.svg`: if any icon they show differs from its register row's icon, recompose on the same background (FR-008);
   - `docs/01-vision-and-scope/images/vision-hero.svg` and `docs/01-vision-and-scope/images/journey-to-the-north-star.svg` show no product icons or names;
   - `docs/images/north-star-banner.svg` is unchanged.
