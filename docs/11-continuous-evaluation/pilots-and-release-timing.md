@@ -145,7 +145,7 @@ flowchart TD
 7. Deferred release delays the change for the services it covers.
 8. The result returns to the evaluation record; rollback narrows the group or turns the setting off.
 
-**Legend**: Boundary boxes show the program, the Microsoft 365 tenant with the Microsoft 365 admin center and Microsoft Entra ID, and the users; numbered markers match the Steps list, and markers 2, 3, and 5 each appear on two connectors. The dashed arrow is early observation; the unnumbered arrow records the pilot dates on the pilot calendar. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
+**Legend**: Boundary boxes show the program, the Microsoft 365 tenant with the Microsoft 365 admin center and Microsoft Entra ID, and the users; numbered markers match the Steps list, and markers 2, 3, and 5 each appear on two connectors. The dashed arrow is early observation; the unnumbered arrow records the pilot dates on the pilot calendar. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows which Microsoft control scopes or delays each kind of change, which audience it reaches, and where the pilot or early observation result goes.
 
@@ -205,3 +205,4 @@ flowchart TD
 - [S-500] Plan for retirement of Targeted release: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/targeted-release-retirement
 - [S-533] Preview Agent 365 features through the Frontier program: https://learn.microsoft.com/en-us/microsoft-agent-365/frontier
 - [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg

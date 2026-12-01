@@ -36,7 +36,7 @@ The generator refuses:
 
 **General rules**:
 - **Icons**: embedded as base64 SVG, unmodified, and scaled uniformly. A logo without a viewBox (the Copilot logo) is given its intrinsic viewBox only in the `<image>` element's container, never by editing the file's bytes.
-- **Order**: icons in multi-icon nodes and chips follow the order of names in the label. A shared logo appears once, at the position of its first product. Whatever the label's subject, names after a colon or in brackets add icons only when they are named products or vendors; features, attributes, and concepts there add none (analysis decision 2026-11-30).
+- **Order**: icons in multi-icon nodes and chips follow the order of names in the label. A shared logo appears once, at the position of its first product. Whatever the label's subject, names after a colon or in brackets add icons only when they are named products or vendors; features, attributes, and concepts there add none (analysis decision 2026-11-30). A product named inside such a phrase still adds its icon ("Message center (Graph API)", "Restricted part (Highly Confidential, Entra group)", "Spending policy (Cowork access)"), but the name of a setting or location ("Retention (Microsoft Copilot experiences)") and a scope or exclusion statement ("Compliance Manager (Copilot only; not Cowork)") add none (implementation decision 2026-12-01).
 
 ## Mapping a node to icons
 

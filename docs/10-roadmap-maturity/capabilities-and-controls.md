@@ -178,7 +178,7 @@ flowchart LR
 7. Agentic enterprise: Agent 365 risk signals and a tested block for unattended agents.
 8. Release preferences keep Frontier for the Frontier subset and Standard by default.
 
-**Legend**: The boundary boxes are the five stage columns in order, plus a left column for the control planes and release audiences. The product rows are aligned across the stage columns, and the numbered markers match the Steps list. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
+**Legend**: The boundary boxes are the five stage columns in order, plus a left column for the control planes and release audiences. The product rows are aligned across the stage columns, and the numbered markers match the Steps list. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows which Microsoft control plane opens each capability for which audience at each stage.
 
@@ -272,3 +272,4 @@ flowchart LR
 - [S-492] Configure pay-as-you-go billing for Copilot in the Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-365/commerce/services/pay-as-you-go-setup-copilot
 - [S-493] Pin Microsoft Copilot Chat in the Microsoft 365 apps: https://learn.microsoft.com/en-us/copilot/implement/pin-copilot-chat-navbar
 - [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
