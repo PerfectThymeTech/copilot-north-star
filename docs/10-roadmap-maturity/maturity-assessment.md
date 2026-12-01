@@ -161,7 +161,7 @@ flowchart TD
 7. The program lead records the status per criterion and turns gaps into roadmap items.
 8. The AI council receives the result and decides the placement.
 
-**Legend**: Boundary boxes show the Microsoft products and the program; numbered markers match the Steps list; the unnumbered connector continues step 7. Official icons: Microsoft Entra ID [S-003] and Microsoft Agent 365 from the Power Platform set [S-073]. Generic Microsoft 365 glyphs [S-002]: Data Bar Vertical (readiness report), Settings (admin center settings), Lock Shield (DSPM data risk assessment), Document Bullet List (audit), People (program lead), Clipboard Task List (assessment record), Flag (roadmap items), and People Team (AI council). The Microsoft 365 admin center and Microsoft Purview have no official icon and are labeled boundary boxes; the assessment record's tool is the organization's choice.
+**Legend**: Boundary boxes show the Microsoft products and the program; numbered markers match the Steps list; the unnumbered connector continues step 7. Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]. The assessment record's tool is the organization's choice.
 
 **Caption**: Shows which Microsoft source evidences which assessment finding, and how the findings become a placement proposal and roadmap items.
 
@@ -215,3 +215,5 @@ flowchart TD
 - [S-484] Introduction to the Agentic AI adoption maturity model: https://learn.microsoft.com/en-us/agents/adoption-maturity-model/
 - [S-490] Conditional Access report-only mode and policy insights: https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only
 - [S-495] How to use the agentic AI adoption maturity model: https://learn.microsoft.com/en-us/agents/adoption-maturity-model/maturity-model-how-to-use
+- [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

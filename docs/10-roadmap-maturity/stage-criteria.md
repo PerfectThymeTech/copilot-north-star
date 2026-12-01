@@ -196,7 +196,7 @@ flowchart LR
 7. Measurement evidence comes from the KPI scorecard or store (section 09).
 8. Each clause links its producing page, and the gate checks the clauses of the stage it closes.
 
-**Legend**: Boundary boxes show the Microsoft services, the organization's Azure subscription, program records, and section 10; numbered markers match the Steps list, and steps 2 and 6 have two sources each; the dashed arrow is the agent access test, and the other unnumbered arrow is a KPI input. Official Microsoft Agent 365 icon from the Power Platform set [S-073], Microsoft Entra ID icon [S-003], and Azure Monitor icon [S-005]. Generic Microsoft 365 glyphs [S-002]: People Team for AI council records, Arrow Sync for catalog and release pipeline records, Calendar Month for wave-close summaries, Document Bullet List for integration records, Data Bar Vertical for the KPI scorecard or store (the tool is the organization's choice), Clipboard Task List for the stage criteria, and Checkmark Circle for the stage gate. The Microsoft 365 admin center and Microsoft Purview have no official icon: the admin center is a labeled boundary box with labeled neutral shapes, and Purview audit and DSPM are labeled neutral shapes.
+**Legend**: Boundary boxes show the Microsoft services, the organization's Azure subscription, program records, and section 10; numbered markers match the Steps list, and steps 2 and 6 have two sources each; the dashed arrow is the agent access test, and the other unnumbered arrow is a KPI input. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows where the evidence for each dimension's clause comes from, so workstream owners know which Microsoft service or program record to produce before a gate.
 
@@ -248,3 +248,4 @@ flowchart LR
 - [S-480] Metrics in Azure Monitor: https://learn.microsoft.com/en-us/azure/azure-monitor/metrics/data-platform-metrics
 - [S-484] Introduction to the Agentic AI adoption maturity model: https://learn.microsoft.com/en-us/agents/adoption-maturity-model/
 - [S-490] Conditional Access report-only mode and policy insights: https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

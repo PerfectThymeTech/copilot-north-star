@@ -155,7 +155,7 @@ flowchart LR
 7. The AI council approves the roadmap at the quarterly steering review.
 8. Employees get the quarterly summary of the committed horizon.
 
-**Legend**: Boundary boxes show Microsoft sources, the section 11 evaluation, the Microsoft 365 admin center, Microsoft Entra ID, and the program; numbered markers match the Steps list; the unnumbered arrow is the release notes input, and the dashed arrow shows the groups that scope the release audiences. Microsoft Entra icon [S-003]: Microsoft Entra ID. Microsoft 365 generic glyphs [S-002]: Globe for the Microsoft Copilot Roadmap and Document Bullet List for the release notes (no official icon), Flag for the roadmap (tool: the organization's choice), People for the program lead, Calendar Month for the monthly program review, People Team for the AI council, and Mail for the employees' quarterly summary. Labeled neutral shapes (no official icon): Message center, the release preferences of the Microsoft 365 admin center, and the section 11 feature evaluation.
+**Legend**: Boundary boxes show Microsoft sources, the section 11 evaluation, the Microsoft 365 admin center, Microsoft Entra ID, and the program; numbered markers match the Steps list; the unnumbered arrow is the release notes input, and the dashed arrow shows the groups that scope the release audiences. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows how a known Microsoft change reaches the roadmap before release, who approves the change, and how its rollout is timed and communicated.
 
@@ -204,3 +204,4 @@ flowchart LR
 - [S-487] Microsoft Copilot Roadmap: https://www.microsoft.com/en-us/microsoft-365/roadmap
 - [S-494] Microsoft Copilot for IT admins – Microsoft Adoption: https://adoption.microsoft.com/en-us/copilot/it-admins/
 - [S-497] What's new in Message center: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center-updates
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

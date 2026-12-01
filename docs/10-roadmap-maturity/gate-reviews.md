@@ -155,7 +155,7 @@ flowchart TD
 7. After an advance, Microsoft Entra groups and admin center settings widen per the capability unlock table.
 8. Changes to the model go to the section 12 decision log.
 
-**Legend**: Boundary boxes show the program, the AI council with its records, and the Microsoft 365 tenant; numbered markers match the Steps list; the unnumbered arrows show the executive sponsor's acceptance within the decision and Microsoft Entra groups scoping the admin center settings. Official Microsoft Entra icon for Microsoft Entra ID [S-003]. Microsoft 365 generic glyphs [S-002]: People for the program lead, the security and compliance reviewer, and the executive sponsor; Calendar Month for the monthly program review; Clipboard Task List for the evidence pack; People Team for the AI council; Document Bullet List for the decision record; Lock Shield for the section 04 exception. Icon gaps: the Microsoft 365 admin center has no official icon and is a labeled neutral shape; the evidence pack store (the organization's choice) is a labeled dashed box; the section 12 decision log is a labeled neutral shape.
+**Legend**: Boundary boxes show the program, the AI council with its records, and the Microsoft 365 tenant; numbered markers match the Steps list; the unnumbered arrows show the executive sponsor's acceptance within the decision and Microsoft Entra groups scoping the admin center settings. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows who prepares, rates, decides, and records a stage gate, and which Microsoft 365 settings change after an advance.
 
@@ -203,3 +203,4 @@ All verified 2026-11-24.
 - [S-094] Define roles, responsibilities, and decision rights: https://learn.microsoft.com/en-us/agents/center-of-excellence/roles-responsibilities
 - [S-224] Configure new Standard and Deferred release options for Microsoft 365: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/configure-release-options
 - [S-284] Pilot, decide, and operate a Copilot Cowork workflow: https://learn.microsoft.com/en-us/copilot/cowork/guidance/pilot-decide-operate
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

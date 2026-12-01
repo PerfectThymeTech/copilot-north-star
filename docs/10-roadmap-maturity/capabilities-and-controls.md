@@ -178,7 +178,7 @@ flowchart LR
 7. Agentic enterprise: Agent 365 risk signals and a tested block for unattended agents.
 8. Release preferences keep Frontier for the Frontier subset and Standard by default.
 
-**Legend**: The boundary boxes are the five stage columns in order, plus a left column for the control planes and release audiences. The product rows are aligned across the stage columns, and the numbered markers match the Steps list. Official icons: Microsoft Entra ID and Microsoft Entra ID Governance [S-003], and Microsoft Agent 365 from the Power Platform set [S-073]. Microsoft 365 generic glyphs [S-002]: People Audience for the user groups and People Team for the Frontier subset. Microsoft Purview and the Microsoft 365 admin center have no official icon and are labeled neutral shapes. Copilot Chat, Microsoft 365 Copilot, and Copilot Cowork have no official icon and are named in the user group labels.
+**Legend**: The boundary boxes are the five stage columns in order, plus a left column for the control planes and release audiences. The product rows are aligned across the stage columns, and the numbered markers match the Steps list. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which Microsoft control plane opens each capability for which audience at each stage.
 
@@ -271,3 +271,4 @@ flowchart LR
 - [S-491] What's new in Microsoft Purview: https://learn.microsoft.com/en-us/purview/whats-new
 - [S-492] Configure pay-as-you-go billing for Copilot in the Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-365/commerce/services/pay-as-you-go-setup-copilot
 - [S-493] Pin Microsoft Copilot Chat in the Microsoft 365 apps: https://learn.microsoft.com/en-us/copilot/implement/pin-copilot-chat-navbar
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

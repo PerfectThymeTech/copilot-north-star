@@ -232,7 +232,7 @@ Each section task also aligns that section's existing icon nodes to the register
   - 9 diagrams: 44 empty placeholders, 82 icon nodes;
   - 9 pages; 9 icon-gap lines;
   - commit `docs(measurement): replace placeholders with register icons`.
-- [ ] T020 [P] [US1] Apply the icon register to section 10 in `docs/10-roadmap-maturity/`, per the Section procedure:
+- [X] T020 [P] [US1] Apply the icon register to section 10 in `docs/10-roadmap-maturity/`, per the Section procedure:
   - 9 diagrams: 28 empty placeholders, 82 icon nodes;
   - 9 pages; 9 icon-gap lines;
   - includes `roadmap-planning`, whose spec label was synced in T001;

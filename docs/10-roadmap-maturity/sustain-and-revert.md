@@ -142,7 +142,7 @@ flowchart TD
 7. Employees are informed through the section 07 channels.
 8. The targeted re-check evidences the failed criteria, and the AI council decides the return.
 
-**Legend**: Boundary boxes show Microsoft Agent 365, operations and support, the Microsoft 365 admin center, Microsoft Entra ID, Microsoft Purview, and the program; numbered markers match the Steps list, and markers 4 and 6 each appear on two connectors; the unnumbered arrow continues step 8. Official Microsoft Agent 365 icon from the Power Platform set [S-073] and Microsoft Entra ID icon [S-003]. Microsoft 365 generic glyphs [S-002]: Person for the responder, Dismiss Circle for the agent block, Settings for User access and per-agent availability, Wallet Credit Card for spending policies, Payment for the pay-as-you-go billing policy, People for wave groups, People Team for the AI council, Mail for communication, Arrow Sync for the targeted re-check, and Checkmark Circle for the path back. The Microsoft 365 admin center and Microsoft Purview have no official icon: the admin center is a labeled boundary box, and Purview audit is a labeled neutral shape.
+**Legend**: Boundary boxes show Microsoft Agent 365, operations and support, the Microsoft 365 admin center, Microsoft Entra ID, Microsoft Purview, and the program; numbered markers match the Steps list, and markers 4 and 6 each appear on two connectors; the unnumbered arrow continues step 8. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which Microsoft control withdraws or narrows each capability in a revert, and where the investigation, decision, communication, and return happen.
 
@@ -195,3 +195,4 @@ flowchart TD
 - [S-382] Agent details in Microsoft Agent 365: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-details
 - [S-454] Manage audit log retention policies: https://learn.microsoft.com/en-us/purview/audit-log-retention-policies
 - [S-492] Configure pay-as-you-go billing for Copilot in the Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-365/commerce/services/pay-as-you-go-setup-copilot
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
