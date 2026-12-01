@@ -14,7 +14,7 @@
 **Register**:
 - `Get-TableRows $iconRegister 'Register'` gives the rows: No., name, variants, icon file, source, and kind.
 - `Get-TableRows $iconRegister 'Exceptions'` gives the exception names.
-- Variants are split on `;`. For concept types, the leading `e.g.` is removed.
+- Variants are split on `;` not preceded by a backslash; `\;` inside a variant stands for a literal semicolon, which GitHub renders as `;` (implementation decision 2026-12-01: 14 diagram labels contain a semicolon). For concept types, the leading `e.g.` is removed.
 - Names are normalized: HTML entities decoded, `<br>` and line breaks turned into spaces, repeated spaces collapsed, trimmed, and compared case-insensitively.
 
 **Diagrams**: for each path in `$productSvgs`:

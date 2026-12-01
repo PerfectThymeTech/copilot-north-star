@@ -171,7 +171,7 @@ For section `<NN>` in `docs/<NN-folder>/`:
     - add "- **Amended by**: DR-141 (2026-11-30)" after DR-005's Sources line;
     - add "- **Amended by**: DR-142 (2026-11-30)" after DR-140's Sources line;
   - run `pwsh -NoProfile -File tools/validate-docs.ps1`: 0 failures, 0 warnings (DR ids sequential, every new source cited by DR-141 or DR-142).
-- [ ] T010 Create the icon register page `docs/12-appendix/icon-register.md` and its icon sheet `docs/12-appendix/images/icon-sheet.drawio.svg`, and link them from `docs/README.md` (depends on T008, T009):
+- [X] T010 Create the icon register page `docs/12-appendix/icon-register.md` and its icon sheet `docs/12-appendix/images/icon-sheet.drawio.svg`, and link them from `docs/README.md` (depends on T008, T009):
   - generate `docs/12-appendix/images/icon-sheet.drawio.svg` from the map: an editable draw.io grid of every row's number, its icon at 32 px, and its name, under the title "Icon register: one icon per product, feature, or concept"; no diagram id; exempt from the 400 KB limit (implementation decision 2026-12-01: about 890 KB, because each icon is embedded twice);
   - write `docs/12-appendix/icon-register.md` in the order and with the tables of [icon-register-page.md](./contracts/icon-register-page.md):
     - title, purpose, the five-step rule, the icon sheet image with alt text, and the sheet's **Legend** and **Caption** from the contract ("Supports the decision that every product, feature, and concept shows one icon, and every icon means one thing (DR-141).");
