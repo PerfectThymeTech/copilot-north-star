@@ -194,8 +194,8 @@ For section `<NN>` in `docs/<NN-folder>/`:
 
 Each section task also aligns that section's existing icon nodes to the register, because the register map assigns every node at once (FR-004, FR-005). This avoids a second regeneration and Legend pass; US2 then verifies and enforces consistency across sections. Every section task depends on T003, T005, T008, and T010, and follows the [Section procedure](#section-procedure-used-by-t011t021).
 
-- [ ] T011 [P] [US1] Apply the icon register to section 01 in `docs/01-vision-and-scope/`, per the Section procedure:
-  - 1 diagram (D-01-01 `vision-on-a-page`): 0 empty placeholders, 3 with an inside name (chips), 17 icon nodes, some of them caption-less objective and gate badges that use their `row` hints;
+- [X] T011 [P] [US1] Apply the icon register to section 01 in `docs/01-vision-and-scope/`, per the Section procedure:
+  - 1 diagram (D-01-02 `vision-on-a-page`): 0 empty placeholders, 3 with an inside name (chips), 17 icon nodes, some of them caption-less objective and gate badges that use their `row` hints;
   - 1 page; 1 icon-gap line;
   - commit `docs(vision): replace placeholders with register icons`.
 - [ ] T012 [P] [US1] Apply the icon register to section 02 in `docs/02-target-architecture/`, per the Section procedure:
