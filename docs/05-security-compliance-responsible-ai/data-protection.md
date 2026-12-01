@@ -133,7 +133,7 @@ flowchart LR
 3. Content Cowork creates in SharePoint or OneDrive inherits the highest-priority label.
 4. Inline DLP in Microsoft Edge for Business blocks sensitive text and files sent to an unapproved AI app.
 
-**Legend**: Boundary boxes show products; numbered markers match the Steps list; dashed lines are unnumbered supporting flows (DLP on labeled email, Intune managing Edge, DSPM discovering AI app use). Official Azure Intune icon [S-005]. Microsoft 365 generic glyphs [S-002] for the user, Microsoft 365 Copilot, Copilot Cowork, Microsoft Edge, files, and email, because these have no official icon. Microsoft Purview capabilities and the non-Microsoft AI app have no official icon and are dashed neutral shapes.
+**Legend**: Boundary boxes show products; numbered markers match the Steps list; dashed lines are unnumbered supporting flows (DLP on labeled email, Intune managing Edge, DSPM discovering AI app use). Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558], Exchange [S-560].
 
 **Caption**: Shows where each data protection control acts on Copilot, Cowork, and unapproved AI apps.
 
@@ -180,3 +180,6 @@ Label coverage feeds SEC-L and DLP matches feed SEC-O in [Measurement](../09-mea
 - [S-120] Manage generative AI apps: https://learn.microsoft.com/en-us/copilot/manage/manage-generative-ai-apps
 - [S-233] Block sharing with unmanaged AI apps in Microsoft Edge for Business: https://learn.microsoft.com/en-us/purview/dlp-create-policy-block-to-ai-via-edge
 - [S-236] Microsoft Purview service description: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
+- [S-560] Exchange logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_exchange.svg

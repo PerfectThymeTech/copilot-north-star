@@ -106,7 +106,7 @@ flowchart TD
 5. At run time, MCP calls leave the Microsoft 365 service boundary under the vendor's terms.
 6. On a finding, admins block the plugin, MCP server, or tool, and the extension stops working.
 
-**Legend**: Boundary boxes show scopes; the outer middle box is the Microsoft 365 service boundary; numbered markers match the Steps list; dashed connectors are unnumbered; official Microsoft Agent 365 icon from the Power Platform set [S-073] and Microsoft Entra ID icon [S-003]; the Microsoft 365 admin center, Copilot, and Cowork have no official icon and are shown as labeled boundary boxes; generic Microsoft 365 glyphs [S-002] show people, Agents > Tools, checks, and the plugin or agent in use; the remote MCP server is a labeled neutral shape.
+**Legend**: Boundary boxes show scopes; the outer middle box is the Microsoft 365 service boundary; numbered markers match the Steps list; dashed connectors are unnumbered. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows where extension checks, identities, publishing, and blocking happen, and where data leaves the boundary.
 
@@ -156,3 +156,4 @@ Check results feed [Approvals and exceptions](../04-governance-operating-model/a
 - [S-244] Secure autonomous agents with Conditional Access: https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-autonomous-agents
 - [S-245] Entra Agent ID lifecycle policies: https://learn.microsoft.com/en-us/entra/id-governance/agent-lifecycle-policies
 - [S-246] Overview of agent identities in Microsoft Entra: https://learn.microsoft.com/en-us/entra/agent-id/agent-identities
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

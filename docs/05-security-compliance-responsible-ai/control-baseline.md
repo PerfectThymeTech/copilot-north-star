@@ -116,7 +116,7 @@ flowchart LR
 5. Microsoft Defender XDR detects threats such as jailbreak attempts [S-117].
 6. Microsoft Purview audit, retention, and eDiscovery record the interactions [S-103].
 
-**Legend**: Boundary boxes show the layers; numbered markers match the Steps list; the dashed line is an unnumbered risk signal. Official Azure icons for Conditional Access, Microsoft Entra ID Protection, and Microsoft Intune [S-005]; official Microsoft Agent 365 icon from the Power Platform set [S-073]; Microsoft 365 generic glyphs [S-002] for the user, settings, and tools. Microsoft 365 Copilot, Copilot Cowork, Microsoft Purview, and Microsoft Defender XDR have no official icon and are shown as labeled neutral shapes; the Microsoft 365 admin center is a labeled boundary box.
+**Legend**: Boundary boxes show the layers; numbered markers match the Steps list; the dashed line is an unnumbered risk signal. Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558]. The Microsoft 365 admin center is a labeled boundary box.
 
 **Caption**: Shows which Microsoft product enforces each layer of the baseline for Copilot and Cowork.
 
@@ -180,3 +180,5 @@ Baseline status is Foundation stage evidence in the [roadmap](../10-roadmap-matu
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
 - [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
 - [S-006] Manage Copilot Cowork for your organization: https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

@@ -124,7 +124,7 @@ flowchart LR
 6. The incident is investigated with Purview audit, activity explorer, and eDiscovery.
 7. Lessons learned go to the quarterly governance review.
 
-**Legend**: Boundary boxes show detection, triage, containment, investigation, and governance; numbered markers match the Steps list; dashed lines are unnumbered alternative flows. Official Microsoft Agent 365 icon from the Power Platform set [S-073] and Microsoft Entra ID icon [S-003]; Microsoft 365 generic glyphs [S-002] for the responder, incident record, tools, spending policies, and the review. The Microsoft 365 admin center is a labeled boundary box; Microsoft Defender and Microsoft Purview have no official icon and are shown as labeled neutral shapes.
+**Legend**: Boundary boxes show detection, triage, containment, investigation, and governance; numbered markers match the Steps list; dashed lines are unnumbered alternative flows. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]. The Microsoft 365 admin center is a labeled boundary box.
 
 **Caption**: Shows where each documented containment action is applied and how evidence and lessons flow afterward.
 
@@ -176,3 +176,4 @@ Responsibilities are in the "AI incident response" row of [decision rights and f
 - [S-236] Microsoft Purview service description: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
 - [S-247] Manage agent instances in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-agent-instances
 - [S-115] Copilot Cowork local browser tasks: https://learn.microsoft.com/en-us/copilot/cowork/cowork-local-browser
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
