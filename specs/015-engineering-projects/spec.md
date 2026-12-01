@@ -69,6 +69,11 @@ Constitution Principle I names Microsoft 365, Entra, Purview, Azure, and Power P
 - Q: Where does the single engineering projects page live? → A: In the appendix, for now: `docs/12-appendix/engineering-projects.md`. The placement is interim and recorded in the decision record; moving the page into a section later is a new decision.
 - Q: How does the page treat GitHub Copilot? → A: The page doesn't name it at all. DR-139 keeps it out of scope, and the page proposes no code-writing tool.
 - Q: How are content-only gaps (templates, runbooks, agendas) handled? → A: They don't become projects. They are listed in one table of content work that Copilot or Cowork can draft, with the drafting capability and the role that reviews it.
+- Q: How many engineering projects should the portfolio hold, meaning how big is one project? → A: About 15 to 25 projects, one per coherent, fundable build outcome that one workstream owns; gaps closed by the same build outcome are grouped into one project.
+- Q: Is the portfolio a recommended default every organization works through, or a catalog each organization picks from? → A: A North Star default, adjustable: an organization takes on the projects whose gaps its maturity assessment finds; the section 10 stage criteria stay unchanged, and gates advance on evidence, not on finished projects.
+- Q: Should the page also list Microsoft product gaps (things Microsoft doesn't document or provide), or keep them only in the gap inventory? → A: The page lists only the product gaps that block or limit a project, in one short table with the affected project, the interim workaround or manual procedure, and a link to section 11 change intake; all others stay in the gap inventory.
+- Q: Where the North Star leaves a tool to the organization's choice, should the page name specific Microsoft services for combined projects? → A: Yes, as cited optional examples marked "the organization's choice", as section 08 does for Azure Logic Apps and Power Automate; the firm North Star defaults (for example Microsoft Graph, Microsoft Entra ID, Microsoft Purview, Microsoft Agent 365) stay as they are.
+- Q: How should the effort sizes be defined? → A: As a relative T-shirt size, S, M, L, or XL, with no further definition; the organization interprets the sizes.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -142,7 +147,7 @@ A platform owner sees which gaps are usually closed by automation an enterprise 
 
 ### User Story 4 - Sequence the projects on the roadmap (Priority: P2)
 
-The program lead turns the portfolio into section 10 roadmap items. Projects are grouped by the stage whose gate needs them and ordered by their dependencies, so prerequisites in other workstreams start in time.
+The program lead turns the projects that match the gaps found by the organization's maturity assessment into section 10 roadmap items. Projects are grouped by the stage whose gate needs them and ordered by their dependencies, so prerequisites in other workstreams start in time.
 
 **Why this priority**: Constitution Principle V requires phased delivery with owners, dependencies, and success metrics. Sequencing lets the portfolio be acted on.
 
@@ -160,7 +165,7 @@ The program lead turns the portfolio into section 10 roadmap items. Projects are
 Executives and architects see the portfolio in two diagrams:
 
 - a generic view of projects by stage and workstream, with the applicability class marked;
-- a product-specific view that shows the Microsoft products each project combines with Copilot and Cowork, using the icons from the icon register.
+- a product-specific view that shows the Microsoft products each project combines with Copilot and Cowork, using the icons from the icon register. Products named only as optional examples are marked as the organization's choice in the Legend.
 
 **Why this priority**: Constitution Principle II requires both diagram tiers. The text tables remain the source of truth.
 
@@ -175,7 +180,7 @@ Executives and architects see the portfolio in two diagrams:
 
 ### Edge Cases
 
-- **A Microsoft product limitation causes the gap.** Examples: no API, a beta-only API, or an undocumented limit. This isn't an engineering project unless a workaround exists. It is recorded as "can't be used", with an interim manual procedure or workaround, and is tracked through section 11 change intake.
+- **A Microsoft product limitation causes the gap.** Examples: no API, a beta-only API, or an undocumented limit. It isn't a project on its own. If it blocks or limits a project, it goes in the Microsoft product gaps table (FR-021). Otherwise it stays in the gap inventory only.
 - **One gap needs several projects, or one project closes several gaps.** The mapping is many to many, and each pairing is listed once on the project.
 - **An automation catalog task already covers the gap.** No new project is created. Building the shared platform the catalog automations run on can still be a project; it links the catalog rows and doesn't restate them.
 - **The proposed capability needs a license or billing the persona lacks.** For example, Cowork needs usage-based billing and a spending policy. The project states the prerequisite.
@@ -184,13 +189,13 @@ Executives and architects see the portfolio in two diagrams:
 - **The gap exists only for non-commercial clouds or the organization-specific annex.** It is excluded, with one statement saying so.
 - **Closing the gap is content work rather than engineering**, for example templates, runbooks, or agendas. It doesn't become a project. It goes in the content work table with the Copilot or Cowork drafting capability and the role that reviews the draft (FR-020).
 - **The project would need an out-of-scope product.** The product isn't proposed, and an alternative is given. The page doesn't name GitHub Copilot (FR-009).
-- **The organization already has a tool of the needed kind**, for example ITSM or a data platform. The tool is named generically as "the organization's choice", consistent with the North Star.
+- **The organization already has a tool of the needed kind**, for example ITSM or a data platform. Where the North Star leaves the tool open, the page names a Microsoft service only as a cited optional example marked "the organization's choice" (FR-006), so the existing tool remains a valid choice.
 
 ## Requirements *(mandatory)*
 
 ### Functional Requirements
 
-- **FR-001**: The feature MUST deliver one documentation page, `docs/12-appendix/engineering-projects.md`, that is the single home of the engineering project portfolio. The appendix placement is interim; moving the page into a section later is a new decision. Other pages link to it and don't restate its entries.
+- **FR-001**: The feature MUST deliver one documentation page, `docs/12-appendix/engineering-projects.md`, that is the single home of the engineering project portfolio. The appendix placement is interim; moving the page into a section later is a new decision. Other pages link to it and don't restate its entries. The portfolio is labeled "North Star default, adjustable": an organization takes on the projects whose gaps its maturity assessment finds. The section 10 stage criteria don't change, and a gate advances on evidence, not on finished projects.
 - **FR-002**: The page MUST derive its projects from the documented gaps of sections 01 to 11:
   - the section 10 exit criteria that need engineering to be met at the scale of their stage;
   - Deferred detail entries;
@@ -206,7 +211,7 @@ Executives and architects see the portfolio in two diagrams:
   - automation catalog task;
   - Microsoft product gap;
   - excluded, with a reason.
-- **FR-003**: Each project MUST record:
+- **FR-003**: The portfolio MUST hold 15 to 25 projects. Each project is one coherent, fundable build outcome that one workstream owns, and gaps closed by the same build outcome are grouped into one project rather than split. Each project MUST record:
   - a stable id (EP-01, EP-02, and so on) and a name;
   - the gaps it closes, each linked to the page that documents it;
   - its outcome;
@@ -214,7 +219,7 @@ Executives and architects see the portfolio in two diagrams:
   - an owner role from the glossary;
   - the stage and gate criterion it serves;
   - its dependencies, on other projects or on North Star prerequisites;
-  - its relative effort: small, medium, or large;
+  - its relative effort as a T-shirt size: S, M, L, or XL, relative only and not defined further, so the organization interprets the sizes;
   - a success measure linked to a section 09 KPI or a section 10 exit criterion;
   - its Copilot and Cowork applicability.
 - **FR-004**: Each project MUST carry exactly one of three applicability classes:
@@ -233,6 +238,8 @@ Executives and architects see the portfolio in two diagrams:
 - **FR-006**: For the "combined" class, the page MUST name the other tools or processes and split the responsibilities:
   - what the other tool does, for example trigger, schedule, data movement, system of record, approval, or deterministic action;
   - what Copilot or Cowork does, for example summarize, draft, reason, assemble, or review.
+
+  Where the North Star leaves a tool to the organization's choice, the page MAY name a Microsoft service only as a cited optional example marked "the organization's choice", as section 08 does. Firm North Star defaults, such as Microsoft Graph, Microsoft Entra ID, Microsoft Purview, and Microsoft Agent 365, are named as defaults. The page MUST NOT turn an organization's choice into a firm default.
 - **FR-007**: For the "not applicable" class, the page MUST state the reason, for example:
   - no documented Copilot or Cowork capability;
   - the work needs unattended or deterministic execution;
@@ -279,15 +286,23 @@ Executives and architects see the portfolio in two diagrams:
   - the role that reviews and owns the result.
 
   Organization-specific annex items stay excluded.
+- **FR-021**: The page MUST list, in one short Microsoft product gaps table, only the product gaps that block or limit a project, for example a missing API, a beta-only API, or an undocumented limit. Each row gives:
+  - the gap, with its source and verification date;
+  - the affected project or projects;
+  - the interim workaround or manual procedure;
+  - a link to section 11 change intake, which re-checks the gap when Microsoft changes the product.
+
+  All other product gaps stay in the gap inventory only.
 
 ### Key Entities *(include if feature involves data)*
 
-- **Engineering project**: a unit of build work that closes one or more documented gaps. It has an id, a name, gaps, an outcome, a workstream, an owner role, a stage and gate criterion, dependencies, relative effort, a success measure, and an applicability class.
+- **Engineering project**: one coherent, fundable build outcome, owned by one workstream, that closes one or more documented gaps. It has an id, a name, gaps, an outcome, a workstream, an owner role, a stage and gate criterion, dependencies, relative effort, a success measure, and an applicability class.
 - **Gap**: a documented shortfall in sections 01 to 11, with a source type (exit criterion, Deferred detail, known limitation, manual procedure, organization's choice, or Microsoft not documented), the page that documents it, and one disposition (FR-002).
 - **Applicability class**: how Copilot or Cowork applies to a project. It is one of "with human review", "combined", or "not applicable", with its capability, prerequisite, review point, and sources, or its reason and alternative.
-- **Combined tool or process**: a Microsoft service, a choice left to the organization, or a process that a "combined" project relies on, with the part of the work it does.
+- **Combined tool or process**: a firm North Star default, a Microsoft service named as an optional example of the organization's choice, or a process that a "combined" project relies on, with the part of the work it does.
 - **Acknowledged item**: a gap usually closed by automation an enterprise already runs, with its usual mechanism, its related page, and an optional Copilot or Cowork enhancement.
 - **Content work item**: a content-only gap, such as a template, runbook, or agenda, with the Copilot or Cowork capability that can draft it and the role that reviews it.
+- **Microsoft product gap**: a gap caused by something Microsoft doesn't document or provide. It is shown on the page only when it blocks or limits a project, with the affected projects, the interim workaround, and the change intake link.
 - **Gap inventory**: the feature artifact that lists every candidate gap with its disposition. It shows completeness and is not published in `docs/`.
 
 ## Success Criteria *(mandatory)*
@@ -296,7 +311,7 @@ Executives and architects see the portfolio in two diagrams:
 
 - **SC-001**: 100% of projects link at least one documented gap, and 100% of candidate gaps in the gap inventory have a recorded disposition.
 - **SC-002**: 100% of the section 10 exit criteria that need engineering at scale map to a project or an acknowledged item.
-- **SC-003**: 100% of projects have every field FR-003 requires, and no project states a price.
+- **SC-003**: The portfolio holds 15 to 25 projects, 100% of projects have every field FR-003 requires, and no project states a price.
 - **SC-004**: 100% of Copilot and Cowork capability claims cite official Microsoft documentation verified during this feature, and 100% of preview claims carry a label, a date, and a fallback.
 - **SC-005**: 100% of "not applicable" projects give a reason and at least one alternative.
 - **SC-006**: The page proposes no out-of-scope product as a tool and names GitHub Copilot zero times.
@@ -306,6 +321,7 @@ Executives and architects see the portfolio in two diagrams:
 - **SC-010**: Every project sits at exactly one stage, and the dependency graph has no cycles.
 - **SC-011**: The validator reports 0 failures and 0 warnings, and both diagrams remain legible in grayscale.
 - **SC-012**: 100% of content work items name a drafting capability with a source and a reviewing role, and none of them also appears as a project.
+- **SC-013**: 100% of rows in the Microsoft product gaps table name at least one affected project, a workaround or manual procedure, a source with its verification date, and the change intake link, and no product gap appears that affects no project.
 
 ## Assumptions
 
@@ -314,8 +330,8 @@ Executives and architects see the portfolio in two diagrams:
 - Applicability is judged for running or assisting the process a project delivers. Which tool writes a project's code is the engineering team's choice, and the page names none.
 - Non-commercial clouds and organization-specific annex items are out of scope, as elsewhere in the North Star.
 - The page assumes an enterprise already runs the usual automation: identity lifecycle, group-based licensing, ITSM routing, security log ingestion, release pipelines, and endpoint management. The page states this assumption.
-- Effort is relative only (small, medium, large). Horizons and dates are left to the organization's roadmap.
-- Where the North Star leaves a component to the organization's choice, the page names it generically, for example "the organization's ITSM".
+- Effort is a relative T-shirt size (S, M, L, XL) that the organization interprets. Horizons and dates are left to the organization's roadmap.
+- Where the North Star leaves a component to the organization's choice, the page refers to it generically, for example "the organization's ITSM", and adds a Microsoft service only as a cited optional example (FR-006).
 - Capabilities are verified on Microsoft Learn during this feature and re-checked through the revalidation checklist.
 - Pages other than the new one change only where they add links or update the shared records (decision log, source register, glossary, icon register, diagram index, revalidation checklist). The validator changes only as FR-014 and FR-016 require.
 - The page is expected to exceed 900 words and will carry a length justification.
