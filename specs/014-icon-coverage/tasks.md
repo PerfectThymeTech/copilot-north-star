@@ -198,7 +198,7 @@ Each section task also aligns that section's existing icon nodes to the register
   - 1 diagram (D-01-02 `vision-on-a-page`): 0 empty placeholders, 3 with an inside name (chips), 17 icon nodes, some of them caption-less objective and gate badges that use their `row` hints;
   - 1 page; 1 icon-gap line;
   - commit `docs(vision): replace placeholders with register icons`.
-- [ ] T012 [P] [US1] Apply the icon register to section 02 in `docs/02-target-architecture/`, per the Section procedure:
+- [X] T012 [P] [US1] Apply the icon register to section 02 in `docs/02-target-architecture/`, per the Section procedure:
   - 9 diagrams: 44 empty placeholders, 16 with an inside name (chips), 141 icon nodes;
   - 8 pages; 10 icon-gap lines;
   - D-02-17 `enterprise-architecture` is embedded in the root README, so also check its render there;
@@ -226,7 +226,7 @@ Each section task also aligns that section's existing icon nodes to the register
 - [ ] T018 [P] [US1] Apply the icon register to section 08 in `docs/08-integration-workflows/`, per the Section procedure:
   - 14 diagrams: 39 empty placeholders, 116 icon nodes;
   - 11 pages; 14 icon-gap lines;
-  - "AI model providers: Anthropic, OpenAI (subprocessors); SpaceXAI (opt-in)"-style labels show the AI-model-provider glyph once (for Anthropic and SpaceXAI) and the OpenAI logo, with the owner clause in the Legend;
+  - "AI model providers: Anthropic, OpenAI (subprocessors); SpaceXAI (opt-in)"-style labels show the AI-model-provider glyph once (for Anthropic and SpaceXAI) and the OpenAI logo, with the owner clause in the Legend (implementation note 2026-12-01: the only such label is in D-05-18, section 05, handled in T015);
   - commit `docs(integration): replace placeholders with register icons`.
 - [ ] T019 [P] [US1] Apply the icon register to section 09 in `docs/09-measurement-kpis/`, per the Section procedure:
   - 9 diagrams: 44 empty placeholders, 82 icon nodes;
