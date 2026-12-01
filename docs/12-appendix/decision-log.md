@@ -377,6 +377,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: The glossary should add Copilot Dashboard and Copilot Credits. Readers must not confuse the admin center dashboard with Azure Cost Management.
 - **Affects**: 03, 09, glossary
 - **Sources**: [S-141], [S-184], [S-100], [S-065]
+- **Amended by**: DR-141 (2026-11-30)
 
 ## DR-035 – Cowork Value tab is a Frontier preview and assisted hours are directional
 
@@ -488,6 +489,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: The set is kept locally in the ignored `docs/assets/icons/` folder and never committed; icons are embedded in the diagrams that use them.
 - **Affects**: 03-licensing-and-cost, 12-appendix
 - **Sources**: [S-073], [S-002]
+- **Amended by**: DR-141 (2026-11-30)
 
 ## DR-045 – Unit-based cost models without prices
 
@@ -1503,6 +1505,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Illustrations help recognition without becoming a design authority; adding one needs a recorded reason.
 - **Affects**: 02-target-architecture
 - **Sources**: [S-002], [S-003], [S-005], [S-073]
+- **Amended by**: DR-142 (2026-11-30)
 
 ## DR-137 – North Star enterprise architecture diagram on the overview
 
@@ -1514,6 +1517,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: The overview carries two product-specific diagrams. The map follows the catalog, the section titles, and the maturity stages, and changes with them under the same-change rule.
 - **Affects**: 02-target-architecture
 - **Sources**: [S-002], [S-003], [S-005], [S-073]
+- **Amended by**: DR-141 (2026-11-30)
 
 ## DR-138 – Section 01 as one vision page with outcome objectives
 
