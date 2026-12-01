@@ -155,7 +155,7 @@ flowchart TD
 7. After an advance, Microsoft Entra groups and admin center settings widen per the capability unlock table.
 8. Changes to the model go to the section 12 decision log.
 
-**Legend**: Boundary boxes show the program, the AI council with its records, and the Microsoft 365 tenant, and the dashed box is the evidence pack store (the organization's choice); numbered markers match the Steps list; the unnumbered arrows show the executive sponsor's acceptance within the decision and Microsoft Entra groups scoping the admin center settings. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
+**Legend**: Boundary boxes show the program, the AI council with its records, and the Microsoft 365 tenant, and the evidence pack store (the organization's choice) is a labeled dashed box; numbered markers match the Steps list; the unnumbered arrows show the executive sponsor's acceptance within the decision and Microsoft Entra groups scoping the admin center settings. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows who prepares, rates, decides, and records a stage gate, and which Microsoft 365 settings change after an advance.
 
