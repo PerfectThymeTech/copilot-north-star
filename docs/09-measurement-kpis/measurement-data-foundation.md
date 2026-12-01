@@ -209,7 +209,7 @@ flowchart LR
 7. Owner-supplied records and the scorecard history are loaded.
 8. The store feeds the reports and the unit economics workbook; store and views are labeled Confidential, and access is by Entra group, logged, and reviewed quarterly.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; unnumbered solid connectors continue the preceding step or show the other direct loads, and dashed connectors show identity and access relations. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; unnumbered solid connectors continue the preceding step or show the other direct loads, and dashed connectors show identity and access relations. The drop zone is named in the landing area label. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which data loads directly and which passes the restricted load step, so the platform owner can build the Production data flow with no per-user data in the store.
 
