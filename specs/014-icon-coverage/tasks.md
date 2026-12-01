@@ -267,7 +267,7 @@ Each section task also aligns that section's existing icon nodes to the register
   - **I-UNI**: one glyph identity (the icon file name normalized per the contract's "Glyph identity" rule) in two or more rows when more than one of them isn't a "family logo" row.
 
   Use the message patterns in the contract. Run the validator (0 failures, 0 warnings), then negative tests N2, N3, and N4, each restored; append the outputs to `<session>\neg-tests-014.txt`. Commit `feat(validator): add icon consistency and uniqueness checks`.
-- [ ] T024 [US2] Audit consistency across sections and the register variants in `docs/12-appendix/icon-register.md` (depends on T023):
+- [X] T024 [US2] Audit consistency across sections and the register variants in `docs/12-appendix/icon-register.md` (depends on T023):
   - run `check_014.py --consistency` (expect 0 findings);
   - open the diagrams of the five products in the Independent Test and confirm the same icon;
   - confirm every row's variant list in `docs/12-appendix/icon-register.md` matches the names now in the diagrams, with no stale or missing variants. If the map changed during US1, regenerate the register page and icon sheet from the map, and re-run the validator.
@@ -284,14 +284,14 @@ Each section task also aligns that section's existing icon nodes to the register
 
 **Independent Test**: Pick ten new icons; each traces to an allowed source in the icon register, and each logo has a DR-142 row (DR-140 for the banner) with source, owner, and expiry. Legends name exactly the sources shown (US3 scenarios 1–3; quickstart scenarios 3, 5, 8).
 
-- [ ] T025 [P] [US3] Replace the Icons bullet in `docs/contributing.md` with the text of [records-and-guidance.md](./contracts/records-and-guidance.md#contributing-guide-icons-convention). It covers the five-step rule, the libraries' order, uniqueness, adding a register row before using a new icon, decision records for logos, placeholders only for exception-list names (validator-enforced), and icon files never committed. Keep the "Landing page" bullet unchanged (FR-011).
-- [ ] T026 [P] [US3] In `docs/12-appendix/revalidation-checklist.md`, replace the Target architecture item "Official icons for products that have none in the published sets: …" with the item in [records-and-guidance.md](./contracts/records-and-guidance.md#revalidation-checklist). It lists the products still shown by the Copilot logo or by glyphs, the DR-140 and DR-142 expiries, the vendor-guideline and SpaceXAI brand re-checks, Anthropic and GitHub, and the Fluent color style (FR-009).
-- [ ] T027 [US3] Update stale icon-gap statements in the `docs/12-appendix/source-register.md` notes (depends on T009):
+- [X] T025 [P] [US3] Replace the Icons bullet in `docs/contributing.md` with the text of [records-and-guidance.md](./contracts/records-and-guidance.md#contributing-guide-icons-convention). It covers the five-step rule, the libraries' order, uniqueness, adding a register row before using a new icon, decision records for logos, placeholders only for exception-list names (validator-enforced), and icon files never committed. Keep the "Landing page" bullet unchanged (FR-011).
+- [X] T026 [P] [US3] In `docs/12-appendix/revalidation-checklist.md`, replace the Target architecture item "Official icons for products that have none in the published sets: …" with the item in [records-and-guidance.md](./contracts/records-and-guidance.md#revalidation-checklist). It lists the products still shown by the Copilot logo or by glyphs, the DR-140 and DR-142 expiries, the vendor-guideline and SpaceXAI brand re-checks, Anthropic and GitHub, and the Fluent color style (FR-009).
+- [X] T027 [US3] Update stale icon-gap statements in the `docs/12-appendix/source-register.md` notes (depends on T009):
   - S-002 ("Diagrams use a generic glyph with a text label and note this in the legend"): say products without an official icon are shown per the icon register;
   - S-004 ("diagrams use a labeled neutral shape and record the gap in the legend"): say Microsoft Purview is shown with its register glyph.
 
   Leave decision records unchanged except the "Amended by" lines added in T009.
-- [ ] T028 [US3] Review legitimacy and record it in `<session>\legitimacy-014.txt` (depends on T024–T027):
+- [X] T028 [US3] Review legitimacy and record it in `<session>\legitimacy-014.txt` (depends on T024–T027):
   - trace ten randomly chosen new icons to their register rows and sources;
   - match every logo shown to a DR-142 row (or DR-140);
   - confirm the trademark section's owner names against the vendors' brand pages;

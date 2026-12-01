@@ -12,7 +12,7 @@ Re-verify the items under 'Before each review' before each design authority revi
 - [ ] Microsoft Agent 365 availability and licensing: confirm status, availability, and licensing, and update the labels in the governance section.
 - [ ] Preview-to-GA transitions: change any `preview` or `limited` status that has moved, and update the verification date.
 - [ ] Regional and cloud limitations: confirm limitations for government and sovereign clouds remain accurately flagged as caveats (commercial cloud is assumed).
-- [ ] Icon sets: confirm the download locations, terms, and any new icons for products that previously had none; update the gap notes in the source register.
+- [ ] Icon sets: confirm the download locations, terms, and any new icons for products that previously had none; update the [icon register](./icon-register.md) and the source register notes.
 
 ## Licensing and cost items
 
@@ -207,7 +207,13 @@ Pages to update: [Target architecture](../02-target-architecture/index.md) and i
 - [ ] Microsoft-connected services, their processor roles, and EU Data Boundary dates: Anthropic models (starting December 2026 versus by the end of 2026), OpenAI-operated models, SpaceXAI models for Cowork, and web search grounding, including where Bing processes queries [S-231], [S-238], [S-549], [S-550], [S-230].
 - [ ] Agent 365 Shadow AI status and licensing, and the status of third-party agent observability in Agent 365 [S-544], [S-081].
 - [ ] The unified Copilot app on Windows and the Copilot Cowork surfaces (web, Windows and macOS desktop, iOS, and Android) [S-541], [S-539].
-- [ ] Official icons for products that have none in the published sets: Microsoft 365 Copilot, Copilot Chat, Copilot Cowork, Microsoft Graph, Work IQ, the Microsoft 365 admin center, Microsoft Purview, Microsoft Defender XDR, Viva Insights, and Microsoft Edge; when an official Microsoft 365 Copilot icon is published, replace the Copilot logo in the README banner and close or renew the logo exception DR-140 (expires 2027-11-28) [S-002], [S-005], [S-073], [S-558].
+- [ ] Icons and logos ([icon register](./icon-register.md)):
+  - Microsoft products still shown by logo or glyph: Microsoft 365 Copilot, Copilot Chat, Copilot Cowork, and Work IQ (Copilot logo); Microsoft Purview, Microsoft Defender XDR, Microsoft Defender for Cloud Apps, Microsoft Defender for Office 365, Microsoft Graph, Microsoft Teams, Outlook, SharePoint, OneDrive, Microsoft Edge, Viva Engage, Viva Insights, Viva Pulse, Viva Learning, and the Microsoft 365 admin center (glyphs). Re-check the official icon sets and Microsoft Learn logos, and switch to an official icon when one is published; for Microsoft 365 Copilot, also replace the Copilot logo in the README banner.
+  - Re-check the logo exceptions DR-140 (expires 2027-11-28) and DR-142 (expires 2027-11-30), their sources, and the vendors' guidelines; re-check SpaceXAI's brand and its name in Microsoft Learn, and switch to its logo once they match.
+  - Note whether Anthropic or GitHub now allow their logos in documentation.
+  - Check that Fluent UI System Icons still publishes the color style used.
+
+  Sources: [S-002], [S-005], [S-073], [S-558], [S-559], [S-561], [S-562], [S-563], [S-564].
 - [ ] Product naming on Microsoft Learn: "Microsoft Copilot" and "Microsoft Copilot Chat" versus the glossary names [S-020].
 
 ## Vision and scope items
