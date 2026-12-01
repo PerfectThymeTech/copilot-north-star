@@ -241,7 +241,7 @@ Each section task also aligns that section's existing icon nodes to the register
   - 10 diagrams: 24 empty placeholders, 103 icon nodes;
   - 10 pages; 10 icon-gap lines;
   - commit `docs(evaluation): replace placeholders with register icons`.
-- [ ] T022 [US1] Add the validator's icon block, part 1, to `tools/validate-docs.ps1` per [validator-icon-checks.md](./contracts/validator-icon-checks.md) (depends on T011–T021):
+- [X] T022 [US1] Add the validator's icon block, part 1, to `tools/validate-docs.ps1` per [validator-icon-checks.md](./contracts/validator-icon-checks.md) (depends on T011–T021):
   - add `12-appendix/icon-register.md` to the light appendix checks;
   - collect `$productSvgs` in the section-page loop;
   - add the block `# ---------- Icons (specs/014-icon-coverage) ----------` after "Exception template". It reads the register's `Register` and `Exceptions` tables with `Get-TableRows`, parses each product-specific diagram's embedded draw.io XML into node records, and implements:
