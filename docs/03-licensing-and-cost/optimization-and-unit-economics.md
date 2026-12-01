@@ -114,7 +114,7 @@ flowchart LR
 5. Azure Cost Management adds the extension's external hosting, API, and connector costs.
 6. The unit cost review retires low-value or duplicate agents in the Microsoft Agent 365 inventory.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; official icons: Microsoft Entra ID [S-003], Azure Cost Analysis [S-005], and Microsoft Agent 365 from the Power Platform set [S-073]; generic Microsoft 365 glyphs [S-002] for Microsoft 365 Copilot licenses, the Copilot usage report, Copilot Credits cost management, and the spending policy (no official icons exist for Microsoft 365 Copilot or the Microsoft 365 admin center). The unit cost review is a North Star process outside product boundaries.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]. The unit cost review is a North Star process outside product boundaries.
 
 **Caption**: Shows which Microsoft signal triggers each lever and where the cost owner acts.
 
@@ -165,3 +165,4 @@ Removing users from a license group or spending policy changes access; only remo
 - [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
 - [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
 - [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

@@ -203,7 +203,7 @@ Each section task also aligns that section's existing icon nodes to the register
   - 8 pages; 10 icon-gap lines;
   - D-02-17 `enterprise-architecture` is embedded in the root README, so also check its render there;
   - commit `docs(architecture): replace placeholders with register icons`.
-- [ ] T013 [P] [US1] Apply the icon register to section 03 in `docs/03-licensing-and-cost/`, per the Section procedure:
+- [X] T013 [P] [US1] Apply the icon register to section 03 in `docs/03-licensing-and-cost/`, per the Section procedure:
   - 8 diagrams: 2 empty placeholders, 65 icon nodes;
   - 8 pages; 5 icon-gap lines;
   - commit `docs(licensing): replace placeholders with register icons`.

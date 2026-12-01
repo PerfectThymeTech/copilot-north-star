@@ -107,7 +107,7 @@ flowchart TD
 6. Assign Microsoft 365 Copilot licenses to Microsoft Entra security groups (no nested groups).
 7. Group members, the licensed personas, receive the license.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; the dashed line is the prerequisite dependency; official icons: Microsoft Entra ID [S-003], the Azure Entra Identity Licenses icon for Microsoft 365 Copilot licenses (no official Microsoft 365 Copilot icon exists) [S-005], and Microsoft Agent 365 from the Power Platform set [S-073]; generic Microsoft 365 glyphs [S-002] for the Product Terms, license purchase, prerequisite licenses, and licensed personas.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; the dashed line is the prerequisite dependency. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002].
 
 **Caption**: Shows the path from commercial validation to group-based assignment, so license quantities and owners are set per wave.
 

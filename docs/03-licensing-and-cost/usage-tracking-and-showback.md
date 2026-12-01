@@ -123,7 +123,7 @@ flowchart LR
 5. Cost analysis provides the pay-as-you-go costs to the showback report.
 6. The showback report goes to the monthly cost review, attended by the cost owner and finance partner.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; dashed connectors link the monthly review to its attendees and are unnumbered; official Azure Cost Management and Cost Analysis icons [S-005]; generic Microsoft 365 glyphs [S-002] for the Copilot usage report, cost management dashboard, and pay-as-you-go billing policy (no official Microsoft 365 admin center icon exists), the showback report, the monthly review, and roles.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; dashed connectors link the monthly review to its attendees and are unnumbered. Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which Microsoft reports feed showback, and that Copilot Chat pay-as-you-go is tracked in the Azure subscription, separate from Copilot Credits.
 
@@ -165,3 +165,4 @@ User-level consumption and activity are personal data; share them in aggregate b
 - [S-184] How to use the Consumption Dashboard in Insights: https://learn.microsoft.com/en-us/viva/insights/org-team-insights/ai-cost-dashboard
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
 - [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
