@@ -223,7 +223,7 @@ Each section task also aligns that section's existing icon nodes to the register
   - 9 diagrams: 43 empty placeholders, 58 icon nodes;
   - 9 pages; 9 icon-gap lines;
   - commit `docs(adoption): replace placeholders with register icons`.
-- [ ] T018 [P] [US1] Apply the icon register to section 08 in `docs/08-integration-workflows/`, per the Section procedure:
+- [X] T018 [P] [US1] Apply the icon register to section 08 in `docs/08-integration-workflows/`, per the Section procedure:
   - 14 diagrams: 39 empty placeholders, 116 icon nodes;
   - 11 pages; 14 icon-gap lines;
   - "AI model providers: Anthropic, OpenAI (subprocessors); SpaceXAI (opt-in)"-style labels show the AI-model-provider glyph once (for Anthropic and SpaceXAI) and the OpenAI logo, with the owner clause in the Legend (implementation note 2026-12-01: the only such label is in D-05-18, section 05, handled in T015);

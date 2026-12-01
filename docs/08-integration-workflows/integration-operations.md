@@ -133,7 +133,7 @@ flowchart LR
 5. At the tier cadence, the owners recertify and update the record.
 6. The owners block or retire the integration through the registry.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; unnumbered connectors continue the preceding step. Official Azure icons [S-005] for Azure API Management, Application Insights, and Azure Monitor; the official Microsoft Agent 365 icon from the Power Platform set [S-073]; generic Microsoft 365 glyphs [S-002] for the integration record (Clipboard Task List) and the owners (People). The Microsoft 365 admin center, Microsoft Purview, and the ITSM tool have no official icon: the admin center is a labeled boundary box, and Purview audit and DLP and the ITSM ticket are labeled neutral shapes.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; unnumbered connectors continue the preceding step. Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which product supplies each record, signal, and control, from creating the integration record to blocking or retiring the integration.
 
@@ -196,3 +196,4 @@ All verified 2026-11-20.
 - [S-381] Audit log activities: https://learn.microsoft.com/en-us/purview/audit-log-activities
 - [S-382] Agent details in Microsoft Agent 365: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-details
 - [S-395] Monitor Azure API Management: https://learn.microsoft.com/en-us/azure/api-management/monitor-api-management
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

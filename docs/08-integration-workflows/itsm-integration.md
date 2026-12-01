@@ -134,7 +134,7 @@ flowchart LR
 6. The containment identity revokes sessions and removes the user from the Cowork group; it disables the agent identity through the beta API.
 7. The incident owner blocks the agent or MCP server in the admin center or through the beta Package Management API.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; dashed connectors are unnumbered supporting flows. Official icons: Azure Logic Apps, Managed Identities, and Microsoft Sentinel [S-005]; Microsoft Entra ID [S-003]; Microsoft Agent 365 and Power Automate [S-073]. The ITSM tool uses the generic Microsoft 365 Headset and Clipboard Task List glyphs [S-002]. Message center, Cost Management, Copilot and Cowork, Microsoft Purview, Microsoft Graph, and the feature evaluation record have no official icon and are labeled neutral shapes. The ITSM tool, Azure Logic Apps, and Power Automate are the organization's choice.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; dashed connectors are unnumbered supporting flows. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558]. The ITSM tool, Azure Logic Apps, and Power Automate are the organization's choice.
 
 **Caption**: Shows which automation path and identity each ITSM flow uses, and which containment steps are generally available or beta.
 
@@ -200,3 +200,5 @@ flowchart LR
 - [S-384] Administrative units in Microsoft Entra ID: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/administrative-units
 - [S-397] Assign Microsoft Entra roles: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/manage-roles-portal
 - [S-398] Authenticate workflow connections to protected Azure resources by using managed identities in Azure Logic Apps: https://learn.microsoft.com/en-us/azure/logic-apps/authenticate-with-managed-identity
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

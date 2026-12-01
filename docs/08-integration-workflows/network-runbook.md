@@ -119,7 +119,7 @@ flowchart LR
 4. An unapproved AI app is blocked by the Global Secure Access Artificial Intelligence category or, after Defender for Cloud Apps unsanctions it, by Network Protection on the device (dashed).
 5. Microsoft's static egress reaches the organization's central API gateway, which may allow-list it but still validates tokens.
 
-**Legend**: Boundary boxes show the on-premises corporate network with the user device, the Microsoft 365 service boundary, the organization's Azure subscription, the internet (vendor services), Microsoft Defender, and the optional Global Secure Access. Numbered markers match the Steps list; dashed connectors are blocking or policy paths; unnumbered connectors are the user's path through the proxy and the device's path to Global Secure Access. Generic Microsoft 365 glyphs [S-002] show the laptop (Laptop) and the unapproved AI app (Globe). The Microsoft Entra icon [S-003] shows Microsoft Entra Internet Access; the Azure icon [S-005] shows API Management (the organization's choice of gateway). Microsoft Edge, the proxy, the firewall, Microsoft 365 Copilot, Copilot Cowork, the web service, and Microsoft Defender for Cloud Apps have no official icon in these sets and are labeled neutral shapes.
+**Legend**: Boundary boxes show the on-premises corporate network with the user device, the Microsoft 365 service boundary, the organization's Azure subscription, the internet (vendor services), Microsoft Defender, and the optional Global Secure Access. Numbered markers match the Steps list; dashed connectors are blocking or policy paths; unnumbered connectors are the user's path through the proxy and the device's path to Global Secure Access. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows which paths bypass inspection, where endpoint lists come from, how unapproved AI apps are blocked, and where Microsoft's egress enters the organization.
 
@@ -177,3 +177,5 @@ flowchart LR
 - [S-328] Microsoft Graph connector agent: https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/connector-agent
 - [S-333] Static IP addresses for MCP and federated connectors: https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/federated-connectors-network-requirements
 - [S-387] What is Global Secure Access?: https://learn.microsoft.com/en-us/entra/global-secure-access/overview-what-is-global-secure-access
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

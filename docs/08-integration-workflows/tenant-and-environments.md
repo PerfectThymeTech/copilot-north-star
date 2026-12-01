@@ -126,7 +126,7 @@ flowchart LR
 5. Copilot calls custom integration components deployed in an Azure region of the same geography.
 6. Before users are placed in a satellite geography (Multi-Geo), the security and compliance reviewer completes the EU Data Boundary check and records any acceptance.
 
-**Legend**: Boundary boxes show the development area, the dedicated test tenant, the production Microsoft 365 tenant with its test audience and geographies, and the Azure subscription with one region per geography. Numbered markers match the Steps list; the dashed connector is optional; unnumbered connectors show users reaching Copilot and Cowork and repeat steps 4 and 5 in the satellite geography. Generic Microsoft 365 glyphs [S-002] show the developer (Person), the personal deployment (Laptop), users and test users (People), the dedicated test tenant (Building Cloud), and OneDrive and SharePoint (Document). The Azure icon [S-005] shows Container Apps (the organization's choice of compute). Microsoft 365 Copilot and Copilot Cowork have no official icon and share a labeled neutral shape.
+**Legend**: Boundary boxes show the development area, the dedicated test tenant, the production Microsoft 365 tenant with its test audience and geographies, and the Azure subscription with one region per geography. Numbered markers match the Steps list; the dashed connector is optional; unnumbered connectors show users reaching Copilot and Cowork and repeat steps 4 and 5 in the satellite geography. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows where a change is tested and where user data and custom integration components live in a Multi-Geo tenant.
 
@@ -176,3 +176,5 @@ flowchart LR
 - [S-318] Microsoft 365 Multi-Geo: Overview and requirements: https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-multi-geo
 - [S-326] Microsoft 365 Developer Program FAQ: https://learn.microsoft.com/en-us/office/developer-program/microsoft-365-developer-program-faq
 - [S-327] Purchase Copilot licenses from your Microsoft 365 Developer Program sandbox: https://learn.microsoft.com/en-us/office/developer-program/purchase-copilot-licenses
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

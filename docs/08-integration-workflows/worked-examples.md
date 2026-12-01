@@ -133,7 +133,7 @@ flowchart LR
 4. Agent use is billed through the pay-as-you-go billing policy to the Azure subscription.
 5. Cost and usage feed the KPI scorecard (ADO-L, VAL-O, QUA-O, COS-O).
 
-**Legend**: Boundary boxes show the field site, the Microsoft 365 service boundary, on-premises, the organization's Azure subscription, and the program; numbered markers match the Steps list; the dashed connector (unnumbered) is the crawl of the source. Official Azure Cost Management icon [S-005]. Copilot Chat, the approved agent, the Microsoft Graph index, and the connector agent have no official icon and use generic Microsoft 365 glyphs (Chat, Bot, Search, Desktop Tower) [S-002], as do the technician, mobile device, and maintenance system; the KPI scorecard is a labeled neutral shape.
+**Legend**: Boundary boxes show the field site, the Microsoft 365 service boundary, on-premises, the organization's Azure subscription, and the program; numbered markers match the Steps list; the dashed connector (unnumbered) is the crawl of the source. Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows how a Copilot Chat user reaches on-premises data through an approved agent without a Premium license, and where the cost lands.
 
@@ -155,7 +155,7 @@ flowchart LR
 4. The approver signs off in the evidence repository, the system of record.
 5. Purview audits the connector and Cowork activity.
 
-**Legend**: Boundary boxes show the compliance team, the Microsoft 365 service boundary, and the evidence repository; numbered markers match the Steps list. Copilot Cowork, the federated Copilot connector, and Microsoft Purview have no official icon and are labeled neutral shapes; generic Microsoft 365 glyphs [S-002] show people, the evidence pack, and the repository.
+**Legend**: Boundary boxes show the compliance team, the Microsoft 365 service boundary, and the evidence repository; numbered markers match the Steps list. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows where the user approves in Cowork and where the system of record approves, so the High-tier workflow keeps its existing sign-off.
 
@@ -177,7 +177,7 @@ flowchart LR
 4. The bid manager approves in Cowork.
 5. The submission is created as a draft in the tender portal; the bid manager submits it there.
 
-**Legend**: Boundary boxes show the organization, the Microsoft 365 service boundary, and vendor services; numbered markers match the Steps list; the dashed connector (unnumbered) is the platform owner's approval. Official Microsoft Agent 365 icon from the Power Platform set [S-073]. Copilot Cowork, the MCP server, and the tender portal have no official icon and are labeled neutral shapes; generic Microsoft 365 glyphs [S-002] show people and the SharePoint bid pack.
+**Legend**: Boundary boxes show the organization, the Microsoft 365 service boundary, and vendor services; numbered markers match the Steps list; the dashed connector (unnumbered) is the platform owner's approval. Icons ([icon register](../12-appendix/icon-register.md)): Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows that a vendor-hosted MCP server is connected directly after approval and that the portal submission stays a draft until the bid manager submits it.
 
@@ -197,7 +197,7 @@ flowchart LR
 2. Copilot drafts the briefing from mail, meetings, and CRM content in Microsoft Graph.
 3. Alternative path: the CRM-hosted assistant calls the Work IQ API with the user's delegated identity.
 
-**Legend**: Boundary boxes show sales, the Microsoft 365 service boundary, and vendor services; numbered markers match the Steps list; dashed connectors (unnumbered) show the account manager using the CRM assistant and Work IQ reading Microsoft Graph. Microsoft 365 Copilot, the CRM connector, and the Work IQ API have no official icon and are labeled neutral shapes; generic Microsoft 365 glyphs [S-002] show the account manager, Microsoft Graph (Search), the CRM (Database), and the CRM-hosted assistant (Apps).
+**Legend**: Boundary boxes show sales, the Microsoft 365 service boundary, and vendor services; numbered markers match the Steps list; dashed connectors (unnumbered) show the account manager using the CRM assistant and Work IQ reading Microsoft Graph. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows the primary connector path and the reverse-direction variant, so the reader can see which one needs a vendor review.
 
@@ -262,3 +262,5 @@ Verified 2026-11-20.
 - [S-336] Work IQ MCP overview: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview
 - [S-337] Work IQ API permissions: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/permissions
 - [S-338] Work IQ general availability: https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

@@ -122,7 +122,7 @@ flowchart LR
 5. Agents and tools are recorded in the Agent 365 registry, and activity is audited in Microsoft Purview; integration records link to both.
 6. Message center posts, requests, and incidents flow into the ITSM tool for operations.
 
-**Legend**: Boxes are boundaries; icons are products with names beneath. Numbered markers follow the steps; dashed lines are supporting flows (sign-in, forwarding, private connectivity, connector agent access, and the direct vendor call). Icons: Azure API Management and Azure Container Apps from the Azure set [S-005], Microsoft Entra ID from the Entra set [S-003], and Microsoft Agent 365 from the Power Platform set [S-073]. Microsoft 365 Copilot, Copilot Chat, Copilot Cowork, Microsoft Graph and Work IQ, Microsoft Purview, Message center, the connector agent, the on-premises system, and the ITSM tool have no official icon in these sets and use generic Microsoft 365 glyphs [S-002]; the vendor-hosted MCP server is a labeled neutral shape.
+**Legend**: Boxes are boundaries. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558]. Numbered markers follow the steps; dashed lines are supporting flows (sign-in, forwarding, private connectivity, connector agent access, and the direct vendor call).
 
 **Caption**: Supports placing each integration in the right boundary and path, and shows the records and operations that surround it.
 
@@ -194,3 +194,5 @@ flowchart LR
 - [S-334] Work IQ API overview: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/api-overview
 - [S-338] Work IQ general availability: https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability
 - [S-340] Microsoft 365 Copilot Retrieval API overview: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/retrieval/overview
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

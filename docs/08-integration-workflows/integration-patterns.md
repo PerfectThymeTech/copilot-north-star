@@ -149,7 +149,7 @@ flowchart TD
 5. After the user confirms, the agent action writes to the line-of-business system through the custom integration component.
 6. An organization app calls the Work IQ API or Copilot Retrieval API with the user's delegated identity from Microsoft Entra ID (dashed); a non-Microsoft AI tool uses the same path only after a vendor review (dashed).
 
-**Legend**: Boundary boxes show trust scopes; numbered markers match the Steps list; dashed connectors are unnumbered supporting flows. Official Microsoft Entra ID icon [S-003]; official Azure API Management and Container Apps icons [S-005], shown as the organization's choice, not a Microsoft requirement. Generic Microsoft 365 glyphs [S-002] show Microsoft 365 Copilot, Copilot Cowork, and the Microsoft Graph index (no official icon), the apps, and the line-of-business systems; Work IQ and the vendor-hosted MCP server have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes show trust scopes; numbered markers match the Steps list; dashed connectors are unnumbered supporting flows. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows where each pattern processes data, which identity it uses, and where calls leave the Microsoft 365 service boundary.
 
@@ -216,3 +216,5 @@ flowchart TD
 - [S-346] Connect to other agents from a declarative agent: https://learn.microsoft.com/en-us/plugins/declarative-agent-connected-agent
 - [S-347] Set up Work IQ in ChatGPT: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/chatgpt-plugin
 - [S-350] Overview of MCP servers in Azure API Management: https://learn.microsoft.com/en-us/azure/api-management/mcp-server-overview
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

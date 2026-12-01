@@ -101,7 +101,7 @@ flowchart LR
 4. The Microsoft Graph connector agent on a Windows host indexes an on-premises file share over outbound 443 (dashed: it reads the share).
 5. A write to the ERP is created as a draft, and an ERP approver approves it in the ERP.
 
-**Legend**: Boundary boxes show trust scopes; numbered markers match the Steps list; dashed connectors are unnumbered supporting flows. Official Azure API Management, Container Apps, Key Vault, and Virtual Network Gateway icons [S-005], shown as the organization's choice, not a Microsoft requirement. Generic Microsoft 365 glyphs [S-002] show Microsoft 365 Copilot, Copilot Cowork, and the Microsoft Graph index (no official icon), the ERP system, the file share, the connector agent host, and the approver; the vendor SaaS systems and the vendor MCP server have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes show trust scopes; numbered markers match the Steps list; dashed connectors are unnumbered supporting flows. Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows the three connection options side by side and how on-premises systems are indexed and reached without direct internet exposure.
 
@@ -145,3 +145,5 @@ flowchart LR
 - [S-329] Copilot connectors gallery: https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/connectors-gallery
 - [S-350] Overview of MCP servers in Azure API Management: https://learn.microsoft.com/en-us/azure/api-management/mcp-server-overview
 - [S-362] About Azure VPN Gateway: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
