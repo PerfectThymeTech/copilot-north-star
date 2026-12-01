@@ -208,7 +208,7 @@ flowchart LR
 
 **Description**: In the Microsoft 365 admin center, the Copilot usage report gives tenant totals and license use, the Cowork usage report gives Cowork totals, cost management gives credits and cost, and the Agents usage report (preview) gives agent use. In Microsoft Viva Insights, the Copilot Dashboard gives adoption by group, role, and wave, and the Consumption Dashboard gives Cowork by group. Microsoft Agent 365 adds inventory, ownership, and agent activity. Microsoft Purview reports give posture and policy matches, and the Conditional Access insights workbook in Microsoft Entra ID gives coverage. In the organization's Azure subscription, Application Insights telemetry reaches Azure Monitor, which gives availability and errors. Owner-supplied records give tests, sampled reviews, and business outcomes. All feed the KPI scorecard in the center, which lists the eight dimensions.
 
-**Sources**: [S-002], [S-003], [S-005], [S-073], [S-065], [S-112], [S-141], [S-180], [S-182], [S-184], [S-256], [S-369], [S-382], [S-465]
+**Sources**: [S-002], [S-003], [S-005], [S-073], [S-559], [S-065], [S-112], [S-141], [S-180], [S-182], [S-184], [S-256], [S-369], [S-382], [S-465]
 
 ## Security, governance, and measurement implications
 

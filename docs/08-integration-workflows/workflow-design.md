@@ -154,7 +154,7 @@ flowchart LR
 
 **Description**: In the User box, a user delegates a task to Copilot Cowork in the Microsoft 365 service boundary. Cowork reads ERP data through a custom integration component behind Azure API Management in the organization's Azure subscription, with no approval. The user approves an update email in the Cowork approval dialog. Cowork then creates a draft vendor record through the same component; the draft waits in the approval queue of the system of record until an approver approves it. Cowork activity is audited in Microsoft Purview, and the ERP keeps its own record history.
 
-**Sources**: [S-002], [S-005], [S-006], [S-103], [S-125]
+**Sources**: [S-002], [S-005], [S-006], [S-103], [S-125], [S-558], [S-559]
 
 ## Security, governance, and measurement implications
 

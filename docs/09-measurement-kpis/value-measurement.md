@@ -176,7 +176,7 @@ flowchart LR
 
 **Description**: In business systems, the system of record supplies the baseline and, with the same method, the outcome to the value study record; a time and quality study adds task time and quality in weeks 9 to 12. The system of record also uploads outcomes to Viva Insights advanced analysis, whose business impact report adds a directional result to the record. In the Microsoft 365 tenant, Viva Pulse runs the Copilot impact survey; its results feed the value report and the Microsoft Copilot Dashboard. In the program, the value study record passes its labeled result to the value report, and the finance partner adds the cost rate for the optional value-to-cost calculation, using section 03 unit economics. The value report goes to the quarterly steering review; Copilot assisted hours reach it only as context. In the adoption waves, the comparison wave goes live after the earlier wave's outcome window.
 
-**Sources**: [S-002], [S-141], [S-143], [S-416], [S-422], [S-460].
+**Sources**: [S-002], [S-141], [S-143], [S-416], [S-422], [S-460], [S-559].
 
 ## Security, governance, and measurement implications
 

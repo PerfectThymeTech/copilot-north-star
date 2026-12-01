@@ -141,7 +141,7 @@ flowchart LR
 
 **Description**: On the left, a maker submits an extension, and other makers share items with specific people. In the Microsoft 365 admin center, Agents > Tools holds Requests, availability, the monthly review, and the block, uninstall, or delete actions; Agents > Settings sets publisher access and Agent Builder sharing (dashed to shared items). The catalog holds the Microsoft Agent 365 registries and the governance record. Users find the extension on the Plugins page and receive the retirement notice.
 
-**Sources**: [S-002], [S-073], [S-082], [S-084], [S-126], [S-128], [S-254], [S-255]
+**Sources**: [S-002], [S-073], [S-082], [S-084], [S-126], [S-128], [S-254], [S-255], [S-559]
 
 ## Security, governance, and measurement implications
 

@@ -184,7 +184,7 @@ flowchart LR
 
 **Description**: The left column holds the release audiences and the Microsoft control planes: the Microsoft 365 admin center, Microsoft Entra ID, Microsoft Purview, and Microsoft Agent 365. Each of the five stage columns has a user group at the top. At Foundation, Purview audit and the reviewed Copilot settings open Copilot Chat to all employees, and the admin center keeps agent access to the platform test group, with Conditional Access in report-only and a DSPM assessment. In the Controlled pilot, the admin center opens agents, Cowork through a spending policy, and pay-as-you-go agents to named pilot groups; Entra enforces Conditional Access for them, and Purview DLP is on. At Production, the admin center widens access to the waves, with Conditional Access for all users, audit retention verified, and owners complete. At Scale, Microsoft Entra ID Governance runs access reviews of license and spending policy groups for the business units, and Agent Builder sharing widens. At Agentic enterprise, Agent 365 risk signals and a tested block cover the users of unattended agents. Throughout, the admin center's release preferences keep Frontier for the Frontier subset and Standard release for everyone else.
 
-**Sources**: [S-002], [S-003], [S-073], [S-045], [S-082], [S-087], [S-101], [S-103], [S-106], [S-202], [S-223], [S-454], [S-490].
+**Sources**: [S-002], [S-003], [S-073], [S-558], [S-559], [S-045], [S-082], [S-087], [S-101], [S-103], [S-106], [S-202], [S-223], [S-454], [S-490].
 
 ## Security, governance, and measurement implications
 

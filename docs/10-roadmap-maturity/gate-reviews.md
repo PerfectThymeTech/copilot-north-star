@@ -161,7 +161,7 @@ flowchart TD
 
 **Description**: In the program box, the program lead, or the business-unit governance lead for a unit, assembles the evidence pack in the evidence pack store, which is the organization's choice, and the monthly program review prepares the gate. In the AI council box, the security and compliance reviewer rates the residual risk, and the AI council decides at the quarterly steering review or an extra review, with the executive sponsor accepting the residual risk. The decision record keeps the result, conditions, and not-applicable confirmations; it links a time-limited section 04 exception when a held gate is released before recovery, and model changes go to the section 12 decision log. In the Microsoft 365 tenant box, after an advance, Microsoft Entra ID pilot and wave groups widen per the capability unlock table; these groups scope the Microsoft 365 admin center settings for agent access [S-087], spending policies that grant Cowork access [S-063], [S-045], and release preferences [S-224].
 
-**Sources**: [S-002], [S-003], [S-045], [S-063], [S-087], [S-224]
+**Sources**: [S-002], [S-003], [S-045], [S-063], [S-087], [S-224], [S-559]
 
 ## Security, governance, and measurement implications
 

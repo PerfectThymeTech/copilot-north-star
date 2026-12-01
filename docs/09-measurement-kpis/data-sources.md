@@ -176,7 +176,7 @@ flowchart LR
 
 **Description**: Microsoft Entra ID assigns least-privilege report roles. In the Microsoft 365 tenant, admin center usage reports and Adoption Score export CSV, the Microsoft Graph reports API returns usage summary and trend, cost management exports and the Copilot Cost Management API (beta) returns daily records, and Microsoft Agent 365 exports the registry; these reach the KPI scorecard and, from Production, the store. Viva Insights queries, the Consumption Dashboard export, and Purview audit exports go to the restricted load step, which loads group-level results; Purview report counts go to the scorecard directly. In the organization's Azure subscription, Azure Cost Management runs scheduled exports for pay-as-you-go. The Conditional Access insights workbook uses a Log Analytics workspace.
 
-**Sources**: [S-002], [S-003], [S-005], [S-073], [S-065], [S-082], [S-103], [S-141], [S-159], [S-184], [S-405], [S-427], [S-429], [S-435], [S-440], [S-445], [S-465]
+**Sources**: [S-002], [S-003], [S-005], [S-073], [S-558], [S-559], [S-065], [S-082], [S-103], [S-141], [S-159], [S-184], [S-405], [S-427], [S-429], [S-435], [S-440], [S-445], [S-465]
 
 ## Security, governance, and measurement implications
 

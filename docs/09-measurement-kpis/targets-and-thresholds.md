@@ -177,7 +177,7 @@ flowchart LR
 
 **Description**: In the Microsoft 365 tenant, Microsoft Purview (SEC), Microsoft Entra ID (SEC), Microsoft Agent 365 (GOV), and admin center cost management (COS) supply control readings; Azure Monitor (REL) supplies them from the organization's Azure subscription. The status rule compares each reading with the North Star threshold for its stage and, for SEC, REL, and GOV, its risk tier, and the KPI scorecard (tool is the organization's choice) records on track, watch, act, or no data. Business owners set baseline-relative targets at stage entry. Microsoft Copilot Dashboard benchmarks reach the scorecard as context only. The scorecard status goes to the AI council review, where a control KPI in act holds the gate. Licenses differ per source; for example, the Conditional Access insights workbook needs Microsoft Entra ID P1 and a Log Analytics workspace [S-465] ([Data sources](./data-sources.md)).
 
-**Sources**: [S-002], [S-003], [S-005], [S-065], [S-073], [S-082], [S-112], [S-141], [S-395], [S-465]
+**Sources**: [S-002], [S-003], [S-005], [S-065], [S-073], [S-082], [S-112], [S-141], [S-395], [S-465], [S-559]
 
 ## Security, governance, and measurement implications
 

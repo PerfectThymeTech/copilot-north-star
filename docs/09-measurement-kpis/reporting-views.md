@@ -125,7 +125,7 @@ flowchart LR
 
 **Description**: In the organization's measurement environment, the consolidated measurement data store feeds the reporting tool, the organization's choice, which serves six views labeled Confidential. Each view is shared with one Microsoft Entra ID security group, which gives the audiences of the six views access. The business owner value view is filtered to the owner's scope. In the Microsoft 365 tenant, the Microsoft Copilot Dashboard adds benchmarks as context to the executive and steering view where 50 or more Copilot or Viva Insights licenses are assigned, and leaders can delegate dashboard access. The operations view adds integration telemetry and support records. The per-user license review stays in the Microsoft 365 admin center with the license review roles. Microsoft Entra ID Governance reviews access to every view quarterly.
 
-**Sources**: [S-002], [S-003], [S-141], [S-202], [S-412]
+**Sources**: [S-002], [S-003], [S-141], [S-202], [S-412], [S-559]
 
 ## Security, governance, and measurement implications
 

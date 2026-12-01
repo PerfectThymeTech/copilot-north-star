@@ -139,7 +139,7 @@ flowchart LR
 
 **Description**: A user reaches Microsoft 365 Copilot and Copilot Cowork. Purview DLP checks the prompt; sensitivity labels and usage rights limit grounding in SharePoint and OneDrive files, and DLP also covers labeled email. Files Cowork creates inherit labels. On an Intune-managed Windows device, Edge for Business blocks sensitive data to an unapproved AI app, and Purview DSPM reports that app use.
 
-**Sources**: [S-002], [S-005], [S-044], [S-100], [S-101], [S-111], [S-120], [S-233].
+**Sources**: [S-002], [S-005], [S-044], [S-100], [S-101], [S-111], [S-120], [S-233], [S-558], [S-559], [S-560].
 
 ## Security, governance, and measurement implications
 

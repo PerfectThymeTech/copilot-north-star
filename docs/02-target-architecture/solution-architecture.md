@@ -128,7 +128,7 @@ flowchart LR
 
 **Description**: Users on managed devices with Microsoft Intune sign in through Microsoft Entra ID and reach Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork in the Microsoft 365 service boundary, which ground through Microsoft Graph, Microsoft 365 content, and Work IQ. In the tenant, admins set Copilot settings, spending policies, and release preferences in the Microsoft 365 admin center; Microsoft Purview and Microsoft Defender XDR protect and audit the data and interactions; Microsoft Agent 365 governs agents and tools. Custom integration components and custom-engine agents run in the organization's Azure subscription behind Azure API Management, with Microsoft Foundry, Azure Bot Service, and Azure Monitor. Integrations reach SaaS, vendor MCP servers, and on-premises systems.
 
-**Sources**: [S-002], [S-003], [S-005], [S-073]; North Star design ([decision log](../12-appendix/decision-log.md), DR-133)
+**Sources**: [S-002], [S-003], [S-005], [S-073], [S-558], [S-559]; North Star design ([decision log](../12-appendix/decision-log.md), DR-133)
 
 ## Security, governance, and measurement implications
 

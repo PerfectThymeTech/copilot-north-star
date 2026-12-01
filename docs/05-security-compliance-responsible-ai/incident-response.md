@@ -130,7 +130,7 @@ flowchart LR
 
 **Description**: In detection, Microsoft Defender and Microsoft Purview raise alerts. In triage, the responder records severity and targets. In the Microsoft 365 admin center, the responder blocks the agent in the agent registry or the plugin, MCP server, or tool in Agents > Tools, and removes the user from Cowork spending policies in Cost management. In Microsoft Entra ID, sign-in sessions are revoked. Investigation uses Purview audit, activity explorer, and eDiscovery, and governance receives lessons learned in the quarterly review.
 
-**Sources**: [S-002], [S-003], [S-073], [S-084], [S-086], [S-006], [S-228], [S-103], [S-100].
+**Sources**: [S-002], [S-003], [S-073], [S-559], [S-084], [S-086], [S-006], [S-228], [S-103], [S-100].
 
 ## Security, governance, and measurement implications
 

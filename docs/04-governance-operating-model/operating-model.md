@@ -112,7 +112,7 @@ flowchart LR
 
 **Description**: The AI council sets policy and risk tiers for the Copilot center of excellence. The center of excellence manages agents in Microsoft Agent 365, configures Microsoft 365 admin center controls, and assigns roles and groups in Microsoft Entra ID. One business-unit governance lead approves a Low-tier request through an Entra group that scopes the agent's audience; another escalates a High-tier request to the AI council.
 
-**Sources**: [S-002], [S-003], [S-073], [S-082], [S-084], [S-090], [S-095].
+**Sources**: [S-002], [S-003], [S-073], [S-082], [S-084], [S-090], [S-095], [S-559].
 
 ## Security, governance, and measurement implications
 

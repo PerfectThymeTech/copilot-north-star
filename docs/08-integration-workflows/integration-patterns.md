@@ -155,7 +155,7 @@ flowchart TD
 
 **Description**: The Microsoft 365 service boundary holds Microsoft 365 Copilot, Copilot Cowork, the Microsoft Graph index, Work IQ with the Copilot Retrieval API, and Microsoft Entra ID. A synced connector indexes one line-of-business system; a federated connector reads another live as the user. Cowork calls a vendor-hosted MCP server directly in the vendor services box. Copilot calls a custom integration component in the organization's Azure subscription through the central API gateway, and after the user confirms, the component writes to the system. In the other apps box, an organization app and, after a vendor review, a non-Microsoft AI tool call the Work IQ API or Retrieval API with delegated identity.
 
-**Sources**: [S-002], [S-003], [S-005], [S-125], [S-163], [S-164], [S-257], [S-334], [S-340], [S-350]
+**Sources**: [S-002], [S-003], [S-005], [S-125], [S-163], [S-164], [S-257], [S-334], [S-340], [S-350], [S-558], [S-559]
 
 ## Security, governance, and measurement implications
 

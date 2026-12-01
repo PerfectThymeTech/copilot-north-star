@@ -136,7 +136,7 @@ flowchart LR
 
 **Description**: In the leaders box, the executive sponsor and AI council announce the wave through a leadership announcement and consult the works council where required; the business owner briefs people managers, who answer concerns in Teams. The program lead sends launch messages as organizational messages and invitations by email. All channels reach the employees in the wave. Employees give feedback in the Viva Engage community; the program lead collects it and reports progress to the executive sponsor and AI council.
 
-**Sources**: [S-002], [S-140], [S-146], [S-155].
+**Sources**: [S-002], [S-140], [S-146], [S-155], [S-559].
 
 ## Security, governance, and measurement implications
 

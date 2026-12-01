@@ -128,7 +128,7 @@ flowchart LR
 
 **Description**: People sign in with Microsoft Entra ID and use Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork in the Microsoft 365 service boundary. Copilot grounds answers in Microsoft Graph and Work IQ (step 1). Copilot connectors index content into Microsoft Graph; on-premises content reaches it through the Microsoft Graph connector agent (step 2). Cowork calls custom MCP servers through the central API gateway in the organization's Azure subscription, which forwards to the shared hosting platform and over private connectivity to an on-premises system of record; vendor-hosted MCP servers are called directly (step 3). Cowork asks the user to approve actions (step 4). The Agent 365 registry records agents and tools, and Microsoft Purview audits activity (step 5). Message center posts reach the ITSM tool, where requests and incidents are also handled (step 6).
 
-**Sources**: [S-020], [S-021], [S-043], [S-163], [S-328], [S-350], [S-082], [S-371], [S-002], [S-003], [S-005], [S-073]
+**Sources**: [S-020], [S-021], [S-043], [S-163], [S-328], [S-350], [S-082], [S-371], [S-002], [S-003], [S-005], [S-073], [S-558], [S-559]
 
 ## Security, governance, and measurement implications
 

@@ -125,7 +125,7 @@ flowchart LR
 
 **Description**: The DSPM data risk assessment and the data access governance reports go to the security and compliance reviewer. Site access review is delegated to site owners, who fix their sites or, where needed, have restricted content discovery applied. Each temporary control is recorded in the exception register, and the reviewer records the wave decision after applying the closure criterion.
 
-**Sources**: [S-002], [S-092], [S-106].
+**Sources**: [S-002], [S-092], [S-106], [S-559].
 
 ## Security, governance, and measurement implications
 

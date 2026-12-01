@@ -112,7 +112,7 @@ flowchart LR
 
 **Description**: Microsoft 365 Copilot and Copilot Cowork sit inside the Microsoft 365 service boundary with Microsoft Entra ID. Cowork calls Azure API Management in region A of the organization's Azure subscription; for a custom-engine agent, Copilot reaches Azure Bot Service, which calls the gateway. The gateway validates the token and forwards to Azure Container Apps, with Azure Functions as the option for lightweight tools. The compute uses a managed identity for Azure Key Vault, reaches Azure back ends through private endpoints and the on-premises line-of-business system over site-to-site VPN or ExpressRoute, and the gateway logs metadata to Application Insights and Log Analytics. Region B in the same geography holds a second gateway and Container Apps for failover. Cowork calls a vendor-hosted MCP server directly.
 
-**Sources**: [S-002], [S-003], [S-005], [S-125], [S-343], [S-350], [S-357], [S-358], [S-360], [S-362], [S-363], [S-364], [S-369], [S-393]
+**Sources**: [S-002], [S-003], [S-005], [S-125], [S-343], [S-350], [S-357], [S-358], [S-360], [S-362], [S-363], [S-364], [S-369], [S-393], [S-558], [S-559]
 
 ## Security, governance, and measurement implications
 

@@ -167,7 +167,7 @@ flowchart TD
 
 **Description**: In the Microsoft 365 admin center, the Copilot readiness report shows eligible users and suggested pilot candidates for Microsoft 365 Copilot only (step 1). In Microsoft Purview, the DSPM data risk assessment shows oversharing on the most used sites (step 2), and audit status confirms that Copilot and Cowork interactions are recorded (step 3). Microsoft Entra ID shows Conditional Access policies in report-only or enforced state (step 4). The Microsoft Agent 365 registry export lists live agents and their owners (step 5). Admin center settings show agent access, spending policies, and Cowork access (step 6). All six feed the program lead, who records the status per criterion in the assessment record and turns gaps into roadmap items (step 7). The AI council receives the result and decides the placement (step 8).
 
-**Sources**: [S-002], [S-003], [S-073], [S-157], [S-106], [S-103], [S-490], [S-082], [S-087], [S-045].
+**Sources**: [S-002], [S-005], [S-073], [S-559], [S-157], [S-106], [S-103], [S-490], [S-082], [S-087], [S-045].
 
 ## Security, governance, and measurement implications
 
@@ -201,7 +201,6 @@ flowchart TD
 ## References
 
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
-- [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
 - [S-045] Determine access controls for Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-access
 - [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
 - [S-081] Microsoft Agent 365 - Service Descriptions: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365

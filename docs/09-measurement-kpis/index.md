@@ -130,7 +130,7 @@ flowchart LR
 
 **Description**: People use Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork, and their activity is recorded in the admin center reports. Usage and adoption come from the Copilot usage report, the Copilot Chat and Agents usage reports, and the Microsoft Copilot Dashboard in Viva Insights (step 1). Cowork totals come from the Cowork usage report and Cowork groups from the Consumption Dashboard (step 2). Cost comes from admin center cost management and from Azure Cost Management in the organization's Azure subscription (step 3). Inventory and agent activity come from Microsoft Agent 365 (step 4). Control signals come from Microsoft Purview and Microsoft Entra ID (step 5). Business outcomes come from business systems and survey results from Viva Pulse (step 6). Application Insights adds integration telemetry. All readings flow into the KPI scorecard, which from Production is the group-level store; the scorecard feeds the operational, program, and steering reviews (step 7), and the AI council decides the stage gate (step 8).
 
-**Sources**: [S-182], [S-158], [S-256], [S-180], [S-065], [S-141], [S-184], [S-143], [S-382], [S-112], [S-465], [S-440], [S-369], [S-002], [S-003], [S-005], [S-073]
+**Sources**: [S-182], [S-158], [S-256], [S-180], [S-065], [S-141], [S-184], [S-143], [S-382], [S-112], [S-465], [S-440], [S-369], [S-002], [S-003], [S-005], [S-073], [S-558], [S-559]
 
 ## Security, governance, and measurement implications
 

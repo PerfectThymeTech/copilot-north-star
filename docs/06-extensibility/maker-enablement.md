@@ -126,7 +126,7 @@ flowchart LR
 
 **Description**: A business maker searches the Microsoft Agent 365 registries, picks a platform team template, and builds in Agent Builder or with skill files. Pro developers build with Work IQ Dev Tools or Agents Toolkit and connect to shared MCP servers. Both submit to the review by tier. The approved extension is published to the registries, and the governance record counts its reuse. A maker community supports all makers.
 
-**Sources**: [S-002], [S-073], [S-129], [S-140], [S-265].
+**Sources**: [S-002], [S-073], [S-129], [S-140], [S-265], [S-559].
 
 ## Security, governance, and measurement implications
 

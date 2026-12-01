@@ -139,7 +139,7 @@ flowchart TD
 
 **Description**: Microsoft release information holds the Microsoft Copilot Roadmap with its RSS feed and release communications MCP server, Message center with its Graph service announcements API, release notes and what's-new pages, service health, and service descriptions and licensing terms. The Microsoft 365 tenant holds the Microsoft Agent 365 registry, and vendors send notices. The platform owner opens change items from Roadmap entries at the weekly review; Message center posts arrive daily as ITSM records and reach the platform owner; release notes and what's-new pages are checked weekly; the cost owner checks service descriptions and licensing terms monthly and logs licensing or pricing change items for triage; vendor notices and registry publisher or version changes become change items; service health incidents go to operations and support. The platform owner triages within 5 business days, the change item joins the one evaluation record of its feature, and the outcome is no action, record only, or evaluate.
 
-**Sources**: [S-002], [S-073], [S-487], [S-498], [S-222], [S-371], [S-220], [S-221], [S-507], [S-070], [S-081], [S-061], [S-082], [S-382]; North Star design ([decision log](../12-appendix/decision-log.md), DR-119)
+**Sources**: [S-002], [S-073], [S-559], [S-487], [S-498], [S-222], [S-371], [S-220], [S-221], [S-507], [S-070], [S-081], [S-061], [S-082], [S-382]; North Star design ([decision log](../12-appendix/decision-log.md), DR-119)
 
 ## Security, governance, and measurement implications
 

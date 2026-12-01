@@ -161,7 +161,7 @@ flowchart LR
 
 **Description**: In the Microsoft box, Message center announces changes at least 30 days ahead when admins must act, and the Microsoft Copilot Roadmap shows features in development, rolling out, or launched; both feed the section 11 feature evaluation, as do the Microsoft 365 Copilot release notes. The evaluation flags major changes, and the program lead adds the planned items to the roadmap horizons. Release preferences in the Microsoft 365 admin center time the rollout: Frontier (preview, verified 2026-11-24) for the Frontier subset, Standard release by default, and Deferred release where the organization needs time; Microsoft Entra ID groups scope the Frontier subset and the pilot groups. The monthly program review prepares the roadmap changes, the AI council approves the roadmap at the quarterly steering review, and employees get a quarterly summary of the committed horizon.
 
-**Sources**: [S-222], [S-487], [S-220], [S-223], [S-224], [S-002], [S-003]
+**Sources**: [S-222], [S-487], [S-220], [S-223], [S-224], [S-002], [S-003], [S-559]
 
 ## Security, governance, and measurement implications
 

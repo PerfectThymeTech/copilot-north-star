@@ -135,7 +135,7 @@ flowchart LR
 
 **Description**: Content sources on the left feed Microsoft 365 Copilot and Copilot Cowork. The extension box holds a skill and an MCP tool; external services hold organization-hosted and vendor-hosted services. Injection and a tampered skill reach Copilot, which calls an over-permissioned tool that tries to send data to the vendor. In the controls band, confirmation and Purview DLP stop it with audit, and admins block the plugin or MCP server in Agents > Tools.
 
-**Sources**: [S-002], [S-073], [S-084], [S-101], [S-103], [S-125], [S-252], [S-257].
+**Sources**: [S-002], [S-073], [S-084], [S-101], [S-103], [S-125], [S-252], [S-257], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 

@@ -148,7 +148,7 @@ flowchart LR
 
 **Description**: The regulated business unit sits on the left with its governance lead. In the Microsoft 365 tenant, its named pilot groups use Microsoft 365 Copilot with read-only Copilot connectors that read the case management system, after the governance lead has the source permissions reviewed. From Production, Copilot Cowork uses Cowork connectors to call Azure API Management and MCP servers on Azure Container Apps in the organization's Azure subscription, which write drafts to the case management system; Microsoft Entra ID gives High-tier agents identities with sponsors, shown in Microsoft Agent 365. At Scale, more business units reuse the shared hosting platform. At Agentic enterprise, Agent 365 risk signals watch an unattended reconciliation agent on the core banking ledger. Microsoft Purview audits the interactions, and the audit evidence returns to the governance lead for the unit's own gates.
 
-**Sources**: [S-002], [S-003], [S-005], [S-073], [S-082], [S-103], [S-116], [S-164], [S-350], [S-353]
+**Sources**: [S-002], [S-003], [S-005], [S-073], [S-082], [S-103], [S-116], [S-164], [S-350], [S-353], [S-558], [S-559]
 
 ## Security, governance, and measurement implications
 

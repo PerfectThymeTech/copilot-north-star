@@ -122,7 +122,7 @@ flowchart LR
 
 **Description**: In Microsoft Entra ID, Conditional Access checks the user's sign-in and uses risk from Microsoft Entra ID Protection. Conditional Access then checks device compliance in Microsoft Intune before the user reaches Microsoft 365 Copilot and Copilot Cowork. Microsoft Purview sensitivity labels and DLP protect data. In the Microsoft 365 admin center, Agents > Tools governs plugins and MCP servers, next to the agent registry, Copilot settings, and Cost management. Microsoft Defender XDR detects threats, and Microsoft Purview audit, retention, and eDiscovery record interactions.
 
-**Sources**: [S-002], [S-005], [S-073], [S-084], [S-101], [S-103], [S-114], [S-117].
+**Sources**: [S-002], [S-005], [S-073], [S-084], [S-101], [S-103], [S-114], [S-117], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 

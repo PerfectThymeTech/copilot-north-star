@@ -109,7 +109,7 @@ flowchart LR
 
 **Description**: Inside the Microsoft 365 tenant, Microsoft Entra ID groups assign Microsoft 365 Copilot licenses and scope a spending policy for Copilot Credits in the Microsoft 365 admin center. The policy grants access to Copilot Cowork and other credit services. An Azure subscription funds pay-as-you-go consumption after prepaid credits, and a separate pay-as-you-go billing policy bills Copilot Chat agents to the same subscription. The Copilot usage report and the cost management dashboard feed the cost owner; Azure Cost Management feeds the finance partner.
 
-**Sources**: [S-002], [S-003], [S-005], [S-020], [S-045], [S-062], [S-063], [S-064], [S-065], [S-066], [S-068], [S-076], [S-182].
+**Sources**: [S-002], [S-003], [S-005], [S-020], [S-045], [S-062], [S-063], [S-064], [S-065], [S-066], [S-068], [S-076], [S-182], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 

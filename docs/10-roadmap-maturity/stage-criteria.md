@@ -202,7 +202,7 @@ flowchart LR
 
 **Description**: Sources sit above and below the section 10 box. Below it, in the Microsoft 365 admin center, cost management and spending policies give the cost evidence (step 1), agent settings give the agent access test for the Foundation security clause (dashed), and usage reports feed the KPI scorecard. In program records, AI council records give governance evidence together with the Microsoft Agent 365 registry with owners above (step 2); catalog and release pipeline records give extensibility evidence (step 4); wave-close summaries and champion records give adoption evidence (step 5); integration records give integration evidence together with Azure Monitor in the organization's Azure subscription above (step 6); and the KPI scorecard or store gives measurement evidence (step 7). Above, Microsoft Entra ID Conditional Access, Microsoft Purview audit, and Data Security Posture Management (DSPM) give the security evidence (step 3). All evidence reaches the stage criteria, where each clause links its producing page, and the stage gate checks the clauses of the stage it closes (step 8).
 
-**Sources**: [S-002], [S-003], [S-005], [S-073], [S-063], [S-087], [S-142], [S-082], [S-490], [S-103], [S-112], [S-480]
+**Sources**: [S-002], [S-003], [S-005], [S-073], [S-559], [S-063], [S-087], [S-142], [S-082], [S-490], [S-103], [S-112], [S-480]
 
 ## Security, governance, and measurement implications
 

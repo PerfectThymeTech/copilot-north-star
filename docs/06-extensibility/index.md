@@ -117,7 +117,7 @@ flowchart LR
 
 **Description**: A maker or pro developer turns a request into an extension in source control. The platform team provides templates and a shared pipeline. The pipeline validates, packages, and tests the extension; after approval it is published in the Microsoft 365 admin center, and the Microsoft Agent 365 registries record it. Users run it in Microsoft 365 Copilot, Copilot Chat, or Copilot Cowork, which call Copilot connectors and remote MCP servers that the organization hosts, for example on Azure Container Apps. Usage and audit signals flow back to operations and recertification.
 
-**Sources**: [S-002], [S-005], [S-073], [S-024], [S-084], [S-129]
+**Sources**: [S-002], [S-005], [S-073], [S-558], [S-559], [S-024], [S-084], [S-129]
 
 ## Security, governance, and measurement implications
 

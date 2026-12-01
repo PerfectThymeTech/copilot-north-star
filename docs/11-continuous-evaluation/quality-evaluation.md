@@ -189,7 +189,7 @@ flowchart TD
 
 **Description**: In the Microsoft 365 tenant, the Microsoft Agent 365 registry finds the items affected by a Microsoft change, an own change, or a production signal and starts a run in the release pipeline, which takes the test packs from the program's test pack library. For declarative agents and API and MCP plugins in Microsoft 365 Copilot, the pipeline runs the Microsoft 365 Copilot Evaluations CLI v2 (preview, the default, with v1 as fallback) and Work IQ Dev Tools. For custom-engine agents it runs Microsoft Foundry evaluators in the organization's Azure subscription: continuous and scheduled evaluation for Foundry agents, and scheduled trace evaluation for external agents registered in Foundry. The red-team sets, kept in a restricted location, run with the AI Red Teaming Agent or the reviewer's manual run. Copilot Cowork skills and connectors run scripted test sets. Microsoft Entra ID holds the test identities used by the runs. Results go to a results summary; failures go to the item owner, and a security failure narrows or blocks the item through Microsoft Agent 365.
 
-**Sources**: [S-002], [S-003], [S-005], [S-073], [S-082], [S-134], [S-509], [S-510], [S-511], [S-513]; North Star design ([decision log](../12-appendix/decision-log.md), DR-124, DR-129)
+**Sources**: [S-002], [S-003], [S-005], [S-073], [S-558], [S-082], [S-134], [S-509], [S-510], [S-511], [S-513]; North Star design ([decision log](../12-appendix/decision-log.md), DR-124, DR-129)
 
 ## Security, governance, and measurement implications
 

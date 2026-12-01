@@ -135,7 +135,7 @@ flowchart TD
 
 **Description**: In request intake, a requester's request goes through the decision path. The smallest suitable type is a skill, plugin, or no-code or declarative agent, which Microsoft runs on Copilot's orchestrator and models in Copilot Chat, Copilot Cowork, or Microsoft 365 Copilot. Agent actions and plugin connectors call a remote MCP server in the organization-run box, which also holds the custom-engine agent and optional Azure App Service hosting; the custom-engine agent appears in Microsoft 365 Copilot. Extensions published to the organization, including custom-engine agents, are registered in the agent and tools registries of Microsoft Agent 365.
 
-**Sources**: [S-002], [S-005], [S-073], [S-025], [S-123], [S-125], [S-254], [S-255], [S-263]
+**Sources**: [S-002], [S-005], [S-073], [S-558], [S-559], [S-025], [S-123], [S-125], [S-254], [S-255], [S-263]
 
 ## Security, governance, and measurement implications
 

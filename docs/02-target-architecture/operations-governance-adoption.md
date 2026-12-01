@@ -124,7 +124,7 @@ flowchart LR
 
 **Description**: Cost owners manage spending policies and showback in the cost management of the Microsoft 365 admin center and in Azure Cost Management. The program forums, the AI council and the Copilot center of excellence, decide on requests, exceptions, and stage gates. The adoption program rolls out waves, gathers feedback, and follows adoption in the Copilot Dashboard in Viva Insights. Copilot reports in the admin center, the Copilot Dashboard in Viva Insights, Microsoft Purview audit, and Microsoft Agent 365 feed the measurement data store. Continuous evaluation reads Message center changes, records them in the evaluation record, and applies decisions in Copilot settings and Microsoft Agent 365. The roadmap and stage gates advance the platform, and the center of excellence plans the next waves.
 
-**Sources**: [S-024], [S-062], [S-076], [S-103], [S-141], [S-142], [S-222], [S-486], [S-002], [S-005], [S-073]; North Star design ([decision log](../12-appendix/decision-log.md), DR-133, DR-100, DR-118)
+**Sources**: [S-024], [S-062], [S-076], [S-103], [S-141], [S-142], [S-222], [S-486], [S-002], [S-005], [S-073], [S-559]; North Star design ([decision log](../12-appendix/decision-log.md), DR-133, DR-100, DR-118)
 
 ## Security, governance, and measurement implications
 

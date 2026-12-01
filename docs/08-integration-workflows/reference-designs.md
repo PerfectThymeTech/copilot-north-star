@@ -107,7 +107,7 @@ flowchart LR
 
 **Description**: The Microsoft 365 service boundary holds Microsoft 365 Copilot, Copilot Cowork, and the Microsoft Graph index. In the vendor SaaS box, a Microsoft-built connector indexes the document management system, and Cowork calls the vendor's CRM MCP server directly. In the organization's Azure subscription, Azure API Management fronts a custom integration component on Azure Container Apps, which uses Azure Key Vault and Azure VPN Gateway. On premises, the ERP system receives drafts that an ERP approver approves, and the connector agent indexes a file share.
 
-**Sources**: [S-002], [S-005], [S-125], [S-328], [S-329], [S-350], [S-362]
+**Sources**: [S-002], [S-005], [S-125], [S-328], [S-329], [S-350], [S-362], [S-558], [S-559]
 
 ## Security, governance, and measurement implications
 

@@ -132,7 +132,7 @@ flowchart TD
 
 **Description**: In the makers and business owners box, the maker or business owner completes the impact assessment. In the reviewers and forums box, the security and compliance reviewer reviews High-tier assessments, the platform owner reviews Medium ones, and the AI council decides. In Copilot Cowork, the approved scenario runs and the user approves sensitive actions. In monitoring, Communication Compliance and user feedback produce signals, and findings go to the quarterly governance review.
 
-**Sources**: [S-002], [S-100], [S-110], [S-119], [S-226].
+**Sources**: [S-002], [S-100], [S-110], [S-119], [S-226], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 

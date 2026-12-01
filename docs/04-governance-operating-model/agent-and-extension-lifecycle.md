@@ -133,7 +133,7 @@ flowchart LR
 
 **Description**: A maker raises a request in Agents > Tools. After approval, the asset appears in the agent registry or the plugin catalog and is published to Microsoft Entra ID groups; Cowork access comes from spending policy scope under Copilot > Cost management. The registry cards show agents without owners when an owner account is removed. Agent actions assign a new owner, block, or delete the agent.
 
-**Sources**: [S-002], [S-003], [S-073], [S-045], [S-082], [S-084], [S-086], [S-090].
+**Sources**: [S-002], [S-003], [S-073], [S-558], [S-559], [S-045], [S-082], [S-084], [S-086], [S-090].
 
 ## Security, governance, and measurement implications
 

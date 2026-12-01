@@ -131,7 +131,7 @@ flowchart LR
 
 **Description**: In the test tenant or developer mode, a maker or developer tests the extension by tier in Microsoft 365 Copilot and releases it to the Microsoft Agent 365 Agent registry. In production, the Microsoft 365 admin center supplies the Agents usage report and Cost Management, Microsoft Purview supplies audit records, and Application Insights optionally monitors an organization-hosted MCP server. All feed the monthly operations review run by the owner with operations and support. When the review detects a trigger, recertification follows section 04.
 
-**Sources**: [S-002], [S-005], [S-065], [S-073], [S-082], [S-103], [S-256], [S-270].
+**Sources**: [S-002], [S-005], [S-065], [S-073], [S-082], [S-103], [S-256], [S-270], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 

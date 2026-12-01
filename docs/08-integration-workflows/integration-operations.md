@@ -139,7 +139,7 @@ flowchart LR
 
 **Description**: In the Microsoft 365 admin center, the integration record links to the Microsoft Agent 365 agent and tools registries. In the organization's Azure subscription, Azure API Management sends telemetry to Application Insights, and Azure Monitor alerts open a ticket in the ITSM tool, which reaches the owners (business owner, platform owner, operations and support). Microsoft Purview audit and DLP evidence is linked to the record. The owners recertify at the tier cadence by updating the record, and block or retire the integration through the registry.
 
-**Sources**: [S-002], [S-005], [S-073], [S-084], [S-103], [S-255], [S-369], [S-395]
+**Sources**: [S-002], [S-005], [S-073], [S-084], [S-103], [S-255], [S-369], [S-395], [S-559]
 
 ## Security, governance, and measurement implications
 

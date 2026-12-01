@@ -151,7 +151,7 @@ flowchart TD
 
 **Description**: In the program, the evaluation record holds the triage result, including whether a scoping control exists in the Microsoft 365 admin center. In Microsoft Entra ID, pilot groups hold the Frontier subset alone for a Frontier or preview change, or the Frontier subset plus the affected users for a generally available change. Copilot settings (Frontier enrollment and the AI providers setting) and agent user access and availability are scoped to those groups, and spending policies with customized model templates scope Cowork access and models. Feedback from the Frontier subset or the pilot group reaches support during the pilot, whose dates the pilot calendar holds. Where no scoping control exists, early observation watches waves and all other users as Microsoft rolls the change out, and release preferences delay the change for Deferred release groups in the services they cover. The pilot or early observation result returns to the evaluation record, and rollback narrows the group or turns the setting off.
 
-**Sources**: [S-002], [S-003], [S-223], [S-087], [S-231], [S-486], [S-063], [S-045], [S-224], [S-499], [S-220]; North Star design ([decision log](../12-appendix/decision-log.md), DR-121)
+**Sources**: [S-002], [S-003], [S-558], [S-559], [S-223], [S-087], [S-231], [S-486], [S-063], [S-045], [S-224], [S-499], [S-220]; North Star design ([decision log](../12-appendix/decision-log.md), DR-121)
 
 ## Security, governance, and measurement implications
 

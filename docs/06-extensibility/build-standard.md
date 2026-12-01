@@ -145,7 +145,7 @@ flowchart LR
 
 **Description**: On the left, a maker on a workstation authors skills, uses Work IQ Dev Tools to declare connectors and set the version, and runs a local source check; Microsoft 365 Agents Toolkit is the alternative for existing projects. In the middle, the plugin package holds the skills, the icons, the agentConnectors entry, and the manifest. On the right, outside the package, credentials sit in the Microsoft plugin vault or Azure Key Vault and are referenced by id, and the remote MCP server runs separately.
 
-**Sources**: [S-002], [S-005], [S-125], [S-129], [S-137], [S-250].
+**Sources**: [S-002], [S-005], [S-125], [S-129], [S-137], [S-250], [S-559].
 
 ## Security, governance, and measurement implications
 

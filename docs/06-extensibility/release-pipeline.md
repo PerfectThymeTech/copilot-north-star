@@ -131,7 +131,7 @@ flowchart LR
 
 **Description**: On the left, a maker works in a GitHub repository or Azure DevOps, which also keeps the previous release. In the pipeline, Work IQ Dev Tools validates pull requests, a trusted job builds the candidate package, and a release approval gate collects the evidence. The candidate is tested by test users in Copilot Cowork in a test tenant or audience. In production, the Microsoft 365 admin center approves the package by tier and publishes it to the approved audience, and Microsoft Agent 365 lists it in its registries. A failed rollout is recovered by redeploying the previous release.
 
-**Sources**: [S-002], [S-005], [S-073], [S-082], [S-084], [S-134], [S-255], [S-268].
+**Sources**: [S-002], [S-005], [S-073], [S-082], [S-084], [S-134], [S-255], [S-268], [S-559].
 
 ## Security, governance, and measurement implications
 

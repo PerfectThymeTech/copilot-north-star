@@ -125,7 +125,7 @@ flowchart LR
 
 **Description**: In the on-premises corporate network, Microsoft Edge on the user's laptop sends Copilot and Cowork traffic through the proxy and firewall, without TLS inspection, to Microsoft 365 Copilot and Copilot Cowork in the Microsoft 365 service boundary. The IP address and URL web service refreshes the proxy and firewall lists. The laptop's traffic through Global Secure Access to an unapproved AI app on the internet is blocked by Microsoft Entra Internet Access, and Microsoft Defender for Cloud Apps passes unsanctioned apps to Network Protection on the laptop. Copilot's static egress reaches the central API gateway (Azure API Management) in the organization's Azure subscription.
 
-**Sources**: [S-002], [S-003], [S-005], [S-160], [S-312], [S-313], [S-323], [S-324], [S-333]
+**Sources**: [S-002], [S-003], [S-005], [S-160], [S-312], [S-313], [S-323], [S-324], [S-333], [S-558], [S-559]
 
 ## Security, governance, and measurement implications
 

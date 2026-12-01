@@ -130,7 +130,7 @@ flowchart TD
 
 **Description**: Inside the Microsoft 365 service boundary sit Microsoft 365 Copilot, Copilot Cowork, the Microsoft Graph index, and Microsoft Entra ID. A synced connector indexes the line-of-business system; a federated connector reads it live as the user. Cowork calls an organization-hosted MCP server through API Management with the user's Entra sign-in, asks the user before write tools run, and any call to a vendor-hosted MCP server leaves the boundary.
 
-**Sources**: [S-002], [S-003], [S-005], [S-125], [S-137], [S-163], [S-164], [S-257], [S-274].
+**Sources**: [S-002], [S-003], [S-005], [S-125], [S-137], [S-163], [S-164], [S-257], [S-274], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 

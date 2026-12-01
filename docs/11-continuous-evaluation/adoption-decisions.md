@@ -202,7 +202,7 @@ flowchart TD
 
 **Description**: The decision maker for the risk tier (the platform owner for Low, the design authority and publishing board for Medium, the AI council for High or a major Microsoft change) records one of the seven options. The platform owner changes Copilot settings, spending policies and model templates, and release preferences in the Microsoft 365 admin center, and makes agents and tools available or blocks them in Microsoft Agent 365. Microsoft Purview DLP and audit policies are updated for the adopted feature, and Microsoft Entra ID groups widen the audience from the pilot group to the waves for a generally available feature, while a Frontier or preview feature stays with the Frontier subset until general availability; Conditional Access targets include any new app. The program lead sends the section 07 announcement for adoptions, accept-and-prepare changes, declines, and deferrals, with a support knowledge base entry, and hands the capability unlock proposal, roadmap items, and targeted re-checks to section 10; the affected North Star pages are updated. An emergency switch-off by the platform owner or operations and support is confirmed or reversed by the deciding forum within 5 business days.
 
-**Sources**: [S-002], [S-003], [S-073], [S-486], [S-063], [S-224], [S-087], [S-255], [S-101], [S-103], [S-113], [S-312]; North Star design ([decision log](../12-appendix/decision-log.md), DR-122, DR-123)
+**Sources**: [S-002], [S-003], [S-073], [S-559], [S-486], [S-063], [S-224], [S-087], [S-255], [S-101], [S-103], [S-113], [S-312]; North Star design ([decision log](../12-appendix/decision-log.md), DR-122, DR-123)
 
 ## Security, governance, and measurement implications
 

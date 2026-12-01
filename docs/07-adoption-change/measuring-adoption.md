@@ -142,7 +142,7 @@ flowchart LR
 
 **Description**: In the Microsoft 365 tenant, Viva Pulse results feed the Microsoft Copilot Dashboard, which applies the minimum group size before results reach the program lead and business owners. Admin center reports and Adoption Score pass through report name concealment. The review drives reinforcement for all groups and hands low-usage groups to champions, who make the re-enablement offer. The license review follows section 03, and results feed the adoption KPIs. Identifiable last-activity data reaches the license review only after privacy approval.
 
-**Sources**: [S-002], [S-141], [S-143], [S-154], [S-159], [S-161], [S-291].
+**Sources**: [S-002], [S-141], [S-143], [S-154], [S-159], [S-161], [S-291], [S-559].
 
 ## Security, governance, and measurement implications
 

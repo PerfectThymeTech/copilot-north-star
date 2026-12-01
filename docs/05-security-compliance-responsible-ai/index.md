@@ -114,7 +114,7 @@ flowchart LR
 
 **Description**: In identity and devices, users sign in through Conditional Access, which uses Intune device compliance. Allowed users reach Microsoft 365 Copilot and Copilot Cowork. Microsoft Purview labels, DLP, and DSPM protect content. Cowork uses agents and extensions governed in the Microsoft Agent 365 registry. Purview audit, retention, and eDiscovery record interactions and send compliance evidence to the AI council. Microsoft Defender XDR detects threats and feeds the same review.
 
-**Sources**: [S-002], [S-004], [S-005], [S-073], [S-082], [S-084], [S-100], [S-101], [S-103], [S-108], [S-112], [S-113], [S-114], [S-117].
+**Sources**: [S-002], [S-004], [S-005], [S-073], [S-082], [S-084], [S-100], [S-101], [S-103], [S-108], [S-112], [S-113], [S-114], [S-117], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 

@@ -132,7 +132,7 @@ flowchart LR
 
 **Description**: In users and agents, a personal or foreign-tenant account, a user on a compliant device, and an agent sign in. Global Secure Access or a corporate proxy, the organization's choice, signals tenant restrictions, and the tenant restrictions v2 policy in Microsoft Entra ID blocks the personal account. Conditional Access checks the user and permits the Cowork host app and Microsoft 365 Copilot in the Microsoft 365 service boundary. Conditional Access blocks the agent identity unless it is approved. In the organization's Azure subscription, a custom integration component on Container Apps uses a managed identity and exchanges tokens with Microsoft Entra ID on behalf of the user.
 
-**Sources**: [S-002], [S-003], [S-005], [S-113], [S-312], [S-319], [S-322], [S-357], [S-359], [S-389].
+**Sources**: [S-002], [S-003], [S-005], [S-113], [S-312], [S-319], [S-322], [S-357], [S-359], [S-389], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 

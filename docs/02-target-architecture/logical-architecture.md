@@ -204,7 +204,7 @@ flowchart LR
 
 **Description**: Each of the seven components is a box with its main building blocks. Users and personas reach the Microsoft 365 Copilot experience (Microsoft 365 Copilot, Copilot Chat, client surfaces) and the Copilot Cowork experience (Copilot Cowork, spending policies). The experiences use the Extensibility plane (skills and plugins, agents, release pipeline) and ground and act through the Data and action plane (Microsoft Graph, Work IQ, Copilot connectors, Azure API Management, Microsoft Foundry). The Control plane (Microsoft Entra ID, Microsoft Agent 365, Microsoft Intune, Microsoft Purview, Microsoft Defender XDR) applies identity, data protection, lifecycle, and threat controls to every component. Every component sends usage, cost, audit, and quality telemetry to Observability (reports, Cost Management, the measurement data foundation), which feeds the program functions.
 
-**Sources**: [S-002], [S-003], [S-005], [S-073]; North Star design ([decision log](../12-appendix/decision-log.md), DR-133)
+**Sources**: [S-002], [S-003], [S-005], [S-073], [S-558], [S-559]; North Star design ([decision log](../12-appendix/decision-log.md), DR-133)
 
 ## Security, governance, and measurement implications
 

@@ -129,7 +129,7 @@ flowchart LR
 
 **Description**: In the Microsoft 365 admin center, the Copilot usage report and the cost management dashboard feed a showback report owned by finance and cost owners. The pay-as-you-go billing policy bills to an Azure subscription, where Azure Cost Management and Cost analysis provide those costs to the same showback report. The showback report goes to the monthly cost review attended by the cost owner and finance partner.
 
-**Sources**: [S-002], [S-005], [S-062], [S-065], [S-066], [S-182].
+**Sources**: [S-002], [S-005], [S-062], [S-065], [S-066], [S-182], [S-559].
 
 ## Security, governance, and measurement implications
 

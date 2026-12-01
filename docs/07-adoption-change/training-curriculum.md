@@ -125,7 +125,7 @@ flowchart LR
 
 **Description**: All employees take Copilot Chat basics in Copilot Academy. Premium and Cowork users onboard with Microsoft Learn paths and, if they need Cowork, complete the Cowork module; only then are they added to the Microsoft Entra security group that the Cowork spending policy in the Microsoft 365 admin center scopes. Managers, champions, and makers take the manager briefing and the champion and maker tracks. In-app onboarding is a Frontier preview resource.
 
-**Sources**: [S-002], [S-003], [S-006], [S-148], [S-279], [S-281].
+**Sources**: [S-002], [S-003], [S-006], [S-148], [S-279], [S-281], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 

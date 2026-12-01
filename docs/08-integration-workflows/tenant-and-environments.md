@@ -132,7 +132,7 @@ flowchart LR
 
 **Description**: In Development, a maker or developer tests a change in a personal deployment. The candidate moves to the scoped test audience inside the production Microsoft 365 tenant, or, only when justified, to a dedicated test tenant. In the production tenant, users in the primary geography and in a satellite geography use Microsoft 365 Copilot and Copilot Cowork, which store user data in OneDrive and SharePoint in the user's geography. Copilot and Cowork in each geography call custom integration components on Container Apps in an Azure region of the same geography. A connector from the primary to the satellite geography marks the EU Data Boundary check before Multi-Geo.
 
-**Sources**: [S-002], [S-005], [S-105], [S-314], [S-318]
+**Sources**: [S-002], [S-105], [S-314], [S-318], [S-558], [S-559]
 
 ## Security, governance, and measurement implications
 
@@ -163,7 +163,6 @@ flowchart LR
 ## References
 
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
-- [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
 - [S-006] Manage Copilot Cowork for your organization: https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance
 - [S-105] Data Residency for Microsoft 365 Copilot and Copilot Chat: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-service-copilot
 - [S-232] Data, privacy, and security for Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy

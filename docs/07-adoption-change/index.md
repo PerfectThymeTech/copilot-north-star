@@ -110,7 +110,7 @@ flowchart LR
 
 **Description**: The executive sponsor and business owners set outcomes, and the program lead plans the waves. Champions run the Viva Engage Copilot adoption community, which needs no Viva Suite or Copilot license [S-140]. Copilot Academy in Viva Learning is enabled by default for all Microsoft 365 users and carries the Copilot Chat light track [S-279]. Champions launch and support Premium and Cowork wave users. Usage in Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork reaches the Microsoft Copilot Dashboard, which needs no Viva Insights or Copilot license to view and shows adoption insights once the tenant has at least one Copilot license [S-141], and the Microsoft 365 admin center reports [S-159]. The group-level adoption review triggers re-enablement or license review and feeds the next wave.
 
-**Sources**: [S-002], [S-140], [S-141], [S-159], [S-279]
+**Sources**: [S-002], [S-140], [S-141], [S-159], [S-279], [S-558], [S-559]
 
 ## Security, governance, and measurement implications
 

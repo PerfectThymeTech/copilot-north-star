@@ -113,7 +113,7 @@ flowchart LR
 
 **Description**: In the governance bodies box, the AI council directs the Copilot center of excellence and business-unit governance escalates to it. In the Microsoft 365 admin center, the center of excellence publishes through the Microsoft Agent 365 agent registry and Agents > Tools, and configures Copilot settings and Cost management. In Microsoft Entra ID, it assigns roles and groups; Entra ID Governance access reviews feed the governance records. Microsoft Purview evidence also flows into the evidence pack and decision log, which returns to the AI council for the quarterly review.
 
-**Sources**: [S-002], [S-003], [S-004], [S-005], [S-006], [S-073], [S-082], [S-084], [S-100], [S-202].
+**Sources**: [S-002], [S-003], [S-004], [S-006], [S-073], [S-082], [S-084], [S-100], [S-202], [S-559].
 
 ## Security, governance, and measurement implications
 
@@ -154,6 +154,5 @@ Control configuration: [Security, compliance, and responsible AI](../05-security
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
 - [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
 - [S-004] Microsoft Purview referential architecture diagrams (Microsoft Community Hub): https://techcommunity.microsoft.com/blog/microsoft-purview-blog/microsoft-purview-referential-architecture-diagrams/4510925
-- [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
 - [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
 - [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

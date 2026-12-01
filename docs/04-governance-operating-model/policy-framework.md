@@ -131,7 +131,7 @@ flowchart LR
 
 **Description**: In the enterprise AI policy box, the AI council approves the enterprise AI policy. In the Microsoft 365 admin center, the policy is enforced through Copilot settings (models, Cowork browsing), Agents and Tools settings (publisher category, audience, MCP approval), and Cost management (spending policies). In the data policy box, Microsoft Purview applies labels, DLP, and audit, and Microsoft Entra ID groups scope availability. The agent registry in Microsoft Agent 365 returns ownership and lifecycle findings to the enterprise AI policy.
 
-**Sources**: [S-002], [S-003], [S-006], [S-044], [S-063], [S-073], [S-082], [S-084].
+**Sources**: [S-002], [S-003], [S-006], [S-044], [S-063], [S-073], [S-082], [S-084], [S-559].
 
 ## Security, governance, and measurement implications
 

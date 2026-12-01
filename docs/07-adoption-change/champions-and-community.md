@@ -116,7 +116,7 @@ flowchart LR
 
 **Description**: In the business unit, the business-unit governance lead selects champions, who serve teams and sites. The program's champion track onboards them. Champions are active in the Viva Engage Copilot adoption community, with the champion forum and the maker community in the same community. Frontier enrollment in the Microsoft 365 admin center gives the Frontier subset early features. Sponsor recognition reaches champions each quarter, and the program lead flags inactive champions to the business-unit governance lead for replacement.
 
-**Sources**: [S-002], [S-140], [S-223].
+**Sources**: [S-002], [S-140], [S-223], [S-559].
 
 ## Security, governance, and measurement implications
 

@@ -148,7 +148,7 @@ flowchart TD
 
 **Description**: A risk signal from the Microsoft Agent 365 registry, or an incident report, reaches operations and support. In the Microsoft 365 admin center they block the agent, and in Microsoft Entra ID they disable its agent identity and revoke its credentials, because blocking doesn't revoke connected-service permissions or credentials. Where Cowork or metered agents are affected, they narrow the spending policies that include Cowork and the pay-as-you-go billing policy. Microsoft Purview audit supports the section 05 investigation and informs the AI council, which decides hold, scoped revert, or organization revert within 10 business days and applies it by narrowing User access or per-agent availability and pausing wave groups. Employees are informed through the section 07 channels. A targeted re-check evidences the failed criteria, and the AI council decides the return on the path back.
 
-**Sources**: [S-002], [S-003], [S-073], [S-086], [S-374], [S-087], [S-382], [S-045], [S-492], [S-082], [S-103]
+**Sources**: [S-002], [S-003], [S-073], [S-559], [S-086], [S-374], [S-087], [S-382], [S-045], [S-492], [S-082], [S-103]
 
 ## Security, governance, and measurement implications
 

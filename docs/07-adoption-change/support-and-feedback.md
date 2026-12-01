@@ -133,7 +133,7 @@ flowchart LR
 
 **Description**: In the Users box, a user raises a question, issue, or feedback. In Support tiers, it passes from self-help (Copilot Academy, knowledge base, community) to the adoption champion, the service desk (operations and support), and the platform team (the platform owner's team). The service desk sends data exposure to incident response, and the platform team triages quality items to the governance backlog or extension backlog in the Destinations box. In-product feedback goes to Microsoft under Cloud Policy settings. A loop from the platform team back to self-help shows recurring items changing training and the knowledge base.
 
-**Sources**: [S-002], [S-140], [S-162], [S-279]
+**Sources**: [S-002], [S-140], [S-162], [S-279], [S-559]
 
 ## Security, governance, and measurement implications
 

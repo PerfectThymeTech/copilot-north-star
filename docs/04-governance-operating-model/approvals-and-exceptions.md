@@ -132,7 +132,7 @@ flowchart LR
 
 **Description**: In the requesters and makers box, a maker submits an agent and a user requests plugin access in the Microsoft 365 admin center. Agent requests go to the approver for their tier: the business-unit governance lead for Low, the platform owner for Medium, and the AI council for High after the security review; plugin access requests go to the platform owner. The decision returns to the admin center, where an administrator publishes to the approved audience, rejects, or blocks. The AI council records approved deviations in the exception register; when an exception expires without renewal, the control applies again in the admin center.
 
-**Sources**: [S-002], [S-073], [S-083], [S-084], [S-086].
+**Sources**: [S-002], [S-073], [S-083], [S-084], [S-086], [S-559].
 
 ## Security, governance, and measurement implications
 

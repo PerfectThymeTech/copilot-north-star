@@ -206,7 +206,7 @@ flowchart LR
 
 **Description**: In the Microsoft 365 tenant, the Microsoft Agent 365 registry export gives agents, owners, and status. In Microsoft Purview, an audit search gives the criteria, date, and total count of the audit sample, the DSPM data risk assessment export gives oversharing counts for the top sites, and the DLP policy adds its mode and alert counts. SharePoint Advanced Management permission reports and site access reviews show remediation progress. Microsoft Entra ID sign-in logs show Conditional Access results in report-only or enforced, and Microsoft Entra ID Governance access review history gives completion counts. Admin center cost management gives the cost report, and the KPI scorecard or store gives the KPI extract. All of these pass a group-level summary step, so only counts and summaries enter the evidence pack in the evidence pack store; the pack goes to the AI council and is kept 3 years.
 
-**Sources**: [S-002], [S-003], [S-073], [S-082], [S-488], [S-106], [S-092], [S-490], [S-489], [S-437].
+**Sources**: [S-002], [S-003], [S-073], [S-559], [S-082], [S-488], [S-106], [S-092], [S-490], [S-489], [S-437].
 
 ## Security, governance, and measurement implications
 

@@ -126,7 +126,7 @@ flowchart LR
 
 **Description**: Business-unit review escalates to the design authority and publishing board, which escalates High-tier requests and exceptions to the AI council. A Global Administrator applies council decisions that need tenant-wide privileges in cost management. An AI Administrator applies board decisions in the Agent 365 registry and Copilot settings. The operations review uses the AI Reader role to read the registry.
 
-**Sources**: [S-002], [S-005], [S-006], [S-064], [S-073], [S-082], [S-089], [S-095].
+**Sources**: [S-002], [S-005], [S-006], [S-064], [S-073], [S-082], [S-089], [S-095], [S-559].
 
 ## Security, governance, and measurement implications
 

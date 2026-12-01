@@ -120,7 +120,7 @@ flowchart LR
 
 **Description**: Three boundaries: Microsoft 365 admin center (licenses, Copilot usage report, Copilot Credits cost management, spending policy, Microsoft Agent 365 inventory), Microsoft Entra ID (license group), and Azure (Cost Management for external extension costs). The usage report and the licenses page lead to reclamation and assignment through the license group. Cost management leads to spending policy right-sizing and feeds the unit cost review, which also receives Azure costs and retires agents in the Agent 365 inventory.
 
-**Sources**: [S-002], [S-003], [S-005], [S-073], [S-182], [S-068], [S-065], [S-063], [S-062], [S-082], [S-079].
+**Sources**: [S-002], [S-003], [S-005], [S-073], [S-559], [S-182], [S-068], [S-065], [S-063], [S-062], [S-082], [S-079].
 
 ## Security, governance, and measurement implications
 

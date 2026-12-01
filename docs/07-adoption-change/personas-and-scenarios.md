@@ -115,7 +115,7 @@ flowchart LR
 
 **Description**: Licensed personas (section 03) and business makers (section 06) are mapped to the Copilot Chat, Premium, or Premium plus Cowork entitlement, which unlock Copilot Chat, Microsoft 365 Copilot, and Copilot Cowork. Scenarios per host come from the Scenario Library and Prompt Gallery. Approved agents in the Microsoft Agent 365 registry are pinned or installed by audience next to the pre-pinned Researcher and Analyst. A training path by entitlement completes the enablement.
 
-**Sources**: [S-002], [S-073], [S-006], [S-081], [S-150], [S-280], [S-286].
+**Sources**: [S-002], [S-005], [S-073], [S-558], [S-559], [S-006], [S-081], [S-150], [S-280], [S-286].
 
 ## Security, governance, and measurement implications
 

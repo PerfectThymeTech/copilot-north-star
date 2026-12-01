@@ -123,7 +123,7 @@ flowchart TD
 
 **Description**: In request intake, a requester submits a request and the scope rules apply. In classification, the five criteria set the risk tier. In approval, the business-unit governance lead approves Low, the platform owner approves Medium, and High goes to the security and compliance reviewer and then to the AI council. In the Microsoft 365 admin center, the decision sets availability by audience, and the agent registry in Microsoft Agent 365 lists the asset with its owner.
 
-**Sources**: [S-002], [S-073], [S-082], [S-090].
+**Sources**: [S-002], [S-073], [S-082], [S-090], [S-559].
 
 ## Security, governance, and measurement implications
 

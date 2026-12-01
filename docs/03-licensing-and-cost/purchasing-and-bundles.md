@@ -118,7 +118,7 @@ flowchart TD
 
 **Description**: In the commercial agreement, the channel buys Microsoft 365 E7, the Microsoft 365 Copilot (Premium) add-on, or Microsoft Agent 365 into Billing and licenses in the Microsoft 365 admin center, and an Azure subscription funds the Copilot Credit Pre-purchase Plan. In the Microsoft 365 tenant, E7 and add-on licenses reach licensed users, and P3 credits fund spending policies.
 
-**Sources**: [S-002], [S-003], [S-005], [S-073], [S-061], [S-064], [S-069], [S-074], [S-081].
+**Sources**: [S-002], [S-005], [S-073], [S-559], [S-061], [S-064], [S-069], [S-074], [S-081].
 
 ## Security, governance, and measurement implications
 
@@ -155,7 +155,6 @@ E7 or Agent 365 unlocks advanced agent governance [S-081] ([Governance](../04-go
 - [S-074] Copilot Credit Pre-purchase Plan (P3): https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/copilot-credit-p3
 - [S-081] Microsoft Agent 365 - Service Descriptions: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
 - [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
-- [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
 - [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
 - [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
 - [S-318] Microsoft 365 Multi-Geo: Overview and requirements: https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-multi-geo

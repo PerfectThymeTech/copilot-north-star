@@ -110,7 +110,7 @@ flowchart LR
 
 **Description**: In users and devices, a user signs in to Microsoft Entra ID. Intune reports device compliance to Microsoft Entra ID, and Microsoft Entra ID Protection supplies risk to Conditional Access, which grants access to Microsoft 365 Copilot and Copilot Cowork in Microsoft 365. Cowork runs browser tasks in Microsoft Edge on the user's device, under the same policies. In administrators, the Conditional Access Administrator manages Conditional Access, and the AI Administrator manages Copilot.
 
-**Sources**: [S-002], [S-003], [S-005], [S-006], [S-089], [S-095], [S-113], [S-114].
+**Sources**: [S-002], [S-003], [S-005], [S-006], [S-089], [S-095], [S-113], [S-114], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 

@@ -182,7 +182,7 @@ flowchart LR
 
 **Description**: The program lead authors wave messages, the cost owner signs off the 30-day and 60-day notices, and adoption champions prepare adopted-feature scenarios. Wave messages go through Viva Engage, Microsoft Teams, and organizational messages in the Microsoft 365 admin center. The 30-day notice goes as a custom organizational message; the 60-day notice and adopted-feature announcements go by email. All channels reach users; email also reaches people managers.
 
-**Sources**: [S-002], [S-140], [S-146], [S-147], [S-291].
+**Sources**: [S-002], [S-140], [S-146], [S-147], [S-291], [S-559].
 
 ## Security, governance, and measurement implications
 

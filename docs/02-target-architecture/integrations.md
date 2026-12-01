@@ -132,7 +132,7 @@ flowchart LR
 
 **Description**: In the Microsoft 365 service boundary, Microsoft 365 Copilot and Copilot Cowork ground through Microsoft Graph and Work IQ. Copilot connectors index or query SaaS and vendor systems. Cowork and agents call vendor-hosted MCP servers after the vendor review. In the organization's Azure subscription, custom integration components and custom-engine agents, with Microsoft Foundry and Azure Bot Service, run behind Azure API Management, and writes to on-premises systems of record follow "AI prepares, the system approves". In the tenant, Message center and service health reach the ITSM tool, which returns self-service requests, and agents from other platforms sync into Microsoft Agent 365. Usage, cost, and audit data flow into the measurement data store.
 
-**Sources**: [S-002], [S-005], [S-073]; North Star design ([decision log](../12-appendix/decision-log.md), DR-085, DR-133)
+**Sources**: [S-002], [S-005], [S-073], [S-558], [S-559]; North Star design ([decision log](../12-appendix/decision-log.md), DR-085, DR-133)
 
 ## Security, governance, and measurement implications
 

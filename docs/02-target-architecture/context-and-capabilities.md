@@ -145,7 +145,7 @@ flowchart LR
 
 **Description**: In the users box, users work with Microsoft 365 Copilot and Copilot Chat in familiar apps and delegate multi-step tasks to Copilot Cowork, which asks before sensitive actions; both sit in the Microsoft 365 service box. Both draw on organizational data the user may access and on approved external systems. In the tenant controls box, Microsoft Entra ID, Microsoft Purview, and Microsoft Agent 365 govern identity, data, and agents. Usage, cost, and audit insight feeds the program.
 
-**Sources**: [S-002], [S-003], [S-073]; North Star design ([decision log](../12-appendix/decision-log.md), DR-135)
+**Sources**: [S-002], [S-003], [S-073], [S-558], [S-559]; North Star design ([decision log](../12-appendix/decision-log.md), DR-135)
 
 ## Security, governance, and measurement implications
 

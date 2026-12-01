@@ -126,7 +126,7 @@ flowchart LR
 
 **Description**: Employees get the measurement notice before collection. In the Microsoft 365 tenant, admin center reports conceal names, and Microsoft Purview audits changes to concealment; Viva Insights applies the minimum group size without an identification policy, and Viva Pulse keeps responses confidential and feeds Viva Insights. Row-level extracts (Viva Insights queries shown; audit and Cowork extracts take the same path) are aggregated and deleted in the restricted load step ([rule](./measurement-data-foundation.md)), which writes group-level data to the store. Access to the Confidential store is granted by Microsoft Entra ID group, logged, and reviewed quarterly with Microsoft Entra ID Governance. Per-user data from the admin center and Purview goes only to the section 03 license review and section 05 investigations. Employees get a quarterly organization-level summary.
 
-**Sources**: [S-002], [S-003], [S-154], [S-159], [S-202], [S-430], [S-433], [S-434]
+**Sources**: [S-002], [S-003], [S-154], [S-159], [S-202], [S-430], [S-433], [S-434], [S-559]
 
 ## Security, governance, and measurement implications
 

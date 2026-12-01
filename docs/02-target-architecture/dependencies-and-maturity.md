@@ -118,7 +118,7 @@ flowchart LR
 
 **Description**: In Foundation, Microsoft Entra ID gives identity for Copilot Chat, with Microsoft Intune for managed devices, Copilot settings, and Microsoft Purview Audit on. Controlled pilot opens Microsoft 365 Copilot, Copilot Cowork with spending policies, connectors and MCP servers, custom integration components behind Azure API Management, and Cost Management for pilot groups. Production opens them by wave and for all users, and adds the release pipeline, custom-engine agents on Microsoft Foundry, workflows and systems of record, and the measurement data foundation. Scale extends roadmap and maturity to business-unit stages and continuous evaluation to automated program tasks. Agentic enterprise adds unattended work with agent identity, a sponsor, and Microsoft Agent 365 risk signals.
 
-**Sources**: [S-002], [S-003], [S-005], [S-073]; North Star design ([decision log](../12-appendix/decision-log.md), DR-114, DR-133)
+**Sources**: [S-002], [S-003], [S-005], [S-073], [S-558], [S-559]; North Star design ([decision log](../12-appendix/decision-log.md), DR-114, DR-133)
 
 ## Security, governance, and measurement implications
 

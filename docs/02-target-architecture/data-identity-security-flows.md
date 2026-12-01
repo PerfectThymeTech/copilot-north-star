@@ -154,7 +154,7 @@ flowchart LR
 
 **Description**: A user on a managed device with Microsoft Intune and Microsoft Edge signs in, and Microsoft Entra ID Conditional Access checks the device and app. In the Microsoft 365 service boundary, Microsoft 365 Copilot grounds through Microsoft Graph and Work IQ only on content the user can access, honoring Microsoft Purview labels and DLP; Copilot Cowork asks the user before sensitive actions. A plugin calls a remote MCP server in external systems under the vendor review and tool controls. A custom-engine agent in the organization's Azure subscription, behind Azure API Management with Microsoft Foundry and Azure Key Vault, uses its own identity and secrets. Where enabled, optional AI model providers, web search, and Cowork browsing process prompts in the Microsoft-connected services box, each under its processor role as Microsoft documents it. Defender for Cloud Apps and Edge controls discover or block unsanctioned AI apps, local agents, and other platforms. Purview audit and Defender signals feed detection and measurement, and Microsoft Agent 365 holds the agent registry in the tenant.
 
-**Sources**: [S-002], [S-003], [S-005], [S-073]; North Star design ([decision log](../12-appendix/decision-log.md), DR-061, DR-095, DR-133, DR-134)
+**Sources**: [S-002], [S-003], [S-005], [S-073], [S-558], [S-559]; North Star design ([decision log](../12-appendix/decision-log.md), DR-061, DR-095, DR-133, DR-134)
 
 ## Security, governance, and measurement implications
 

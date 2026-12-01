@@ -122,7 +122,7 @@ flowchart LR
 
 **Description**: Content sources are mail, shared documents, and web pages. Microsoft 365 Copilot and Cowork apply built-in classifiers and DLP. Microsoft Purview records interactions in audit, Insider Risk Management detects risky AI use, and Communication Compliance reviews interactions. Microsoft Defender correlates Purview, Defender for Office 365, and Defender for Cloud Apps alerts into Defender XDR incidents, optionally forwarded to Microsoft Sentinel, billed separately. An analyst in operations and support investigates.
 
-**Sources**: [S-002], [S-005], [S-044], [S-103], [S-117], [S-225], [S-226], [S-237], [S-248], [S-249].
+**Sources**: [S-002], [S-005], [S-044], [S-103], [S-117], [S-225], [S-226], [S-237], [S-248], [S-249], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 

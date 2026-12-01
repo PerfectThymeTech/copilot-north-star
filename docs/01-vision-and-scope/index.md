@@ -172,7 +172,7 @@ flowchart TB
 
 **Description**: Along the top, the vision states the destination. Five colored cards give each strategic objective with its desired outcome and the products that realize it, from Microsoft 365 Copilot and Copilot Chat for better everyday work to the Microsoft Agent 365 registry and release preferences for capabilities kept current. Six gray chips give the guiding principles and their realizing products, with the Microsoft Entra ID and Microsoft Agent 365 icons on Trust first and the Microsoft Agent 365 icon on Build once, reuse everywhere. The scope band shows Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork in scope for work or school accounts; Copilot Studio (DR-003), other Copilot-branded products, and personal accounts (DR-139) out of scope; and the commercial cloud, one production tenant, and the license baseline as assumptions. Along the bottom, the five maturity stages each name the capability they unlock, from Copilot Chat for all employees to unattended agent work with Microsoft Agent 365, and each ends with a stage gate.
 
-**Sources**: North Star design ([decision log](../12-appendix/decision-log.md), DR-138, DR-139); [S-002], [S-003], [S-073]
+**Sources**: North Star design ([decision log](../12-appendix/decision-log.md), DR-138, DR-139); [S-002], [S-003], [S-073], [S-558], [S-559]
 
 ## Security, governance, and measurement implications
 

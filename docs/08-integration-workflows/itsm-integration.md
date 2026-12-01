@@ -140,7 +140,7 @@ flowchart LR
 
 **Description**: In Microsoft 365, Message center, Cost Management in the admin center, Copilot and Cowork, and Microsoft Agent 365 sit beside Microsoft Entra ID. An Azure Logic Apps intake workflow reads Message center posts through Microsoft Graph and writes ITSM records, which the platform owner triages to section 11. Approved access and license requests, optionally approved through Power Automate, run a workflow whose managed identity changes group membership in Microsoft Entra ID through Microsoft Graph. Cost Management redirects credit requests to the ITSM tool for the cost owner. In detection and response, a Microsoft Purview alert reaches a Microsoft Sentinel playbook; its separate containment identity revokes sessions, removes Cowork group membership, and disables the agent identity (beta) through Microsoft Graph. The incident owner in the service desk blocks the agent or MCP server in Microsoft Agent 365.
 
-**Sources**: [S-002], [S-003], [S-005], [S-073], [S-065], [S-371], [S-375], [S-376], [S-377], [S-378], [S-379], [S-383]
+**Sources**: [S-002], [S-003], [S-005], [S-073], [S-558], [S-559], [S-065], [S-371], [S-375], [S-376], [S-377], [S-378], [S-379], [S-383]
 
 ## Security, governance, and measurement implications
 

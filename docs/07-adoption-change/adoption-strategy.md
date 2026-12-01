@@ -149,7 +149,7 @@ flowchart LR
 
 **Description**: In the program, the executive sponsor and business owners set wave outcomes, and the program lead records them using the Copilot Success Kit from the Microsoft Adoption hub. In the Microsoft 365 admin center, the program lead checks the Copilot readiness report; eligible users get licenses through group-based licensing, and the Cowork users' group is added to the spending policy for Cowork. The pilot wave (6–8 weeks) runs first, standard waves (8 weeks each) follow, and the organization-wide launch is the final wave.
 
-**Sources**: [S-002], [S-006], [S-068], [S-149], [S-150], [S-157].
+**Sources**: [S-002], [S-003], [S-006], [S-068], [S-149], [S-150], [S-157], [S-559].
 
 ## Security, governance, and measurement implications
 

@@ -131,7 +131,7 @@ flowchart TD
 
 **Description**: In Microsoft Entra ID, a pilot and a broad security group scope matching spending policies in Microsoft 365 admin center cost management. Both policies select Copilot Cowork, which grants access. The pilot policy's limits raise alerts to the cost owner. A user at the limit raises a credit request, the cost owner decides, and an administrator adjusts the broad or pilot policy.
 
-**Sources**: [S-002], [S-003], [S-045], [S-063], [S-064], [S-065].
+**Sources**: [S-002], [S-003], [S-045], [S-063], [S-064], [S-065], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 

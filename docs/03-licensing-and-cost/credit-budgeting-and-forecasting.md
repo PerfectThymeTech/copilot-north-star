@@ -116,7 +116,7 @@ flowchart LR
 
 **Description**: Inside the Microsoft 365 admin center, cost management holds the Copilot Credit services, the spending policy, the prepaid capacity pack, and P3. The policy draws on the capacity pack, then P3, then pay-as-you-go through the Azure subscription. In the admin center's pay-as-you-go billing area, Copilot Chat agents are billed through a billing policy to the Azure subscription. Azure Cost Management shows the costs with budgets and notifications.
 
-**Sources**: [S-002], [S-005], [S-062], [S-064], [S-066], [S-074], [S-076].
+**Sources**: [S-002], [S-005], [S-062], [S-064], [S-066], [S-074], [S-076], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 

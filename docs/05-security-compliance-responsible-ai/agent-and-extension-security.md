@@ -112,7 +112,7 @@ flowchart TD
 
 **Description**: On the left, a maker submits an extension, and users in scope use it. Inside the Microsoft 365 service boundary, the Microsoft 365 admin center holds Agents > Tools, the security checks by tier, and the agent registry; Microsoft Entra ID holds the agent identity and sponsor; and the plugin or agent runs in Copilot or Cowork. Its MCP calls go to a remote MCP server outside the boundary, under the vendor's terms. On a finding, admins block it from the registry.
 
-**Sources**: [S-002], [S-003], [S-073], [S-082], [S-084], [S-116].
+**Sources**: [S-002], [S-003], [S-073], [S-082], [S-084], [S-116], [S-559].
 
 ## Security, governance, and measurement implications
 

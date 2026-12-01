@@ -139,7 +139,7 @@ flowchart LR
 
 **Description**: On-premises, the connector agent crawls the maintenance system and indexes work orders with their permissions into the Microsoft Graph index inside the Microsoft 365 service boundary. The facilities technician asks the approved agent in Copilot Chat from a mobile device; the agent grounds on the index and answers within the technician's permissions. Agent use is billed through the pay-as-you-go billing policy to the organization's Azure subscription, and cost and usage data feed the KPI scorecard.
 
-**Sources**: [S-002], [S-005], [S-020], [S-066], [S-328], [S-330].
+**Sources**: [S-002], [S-005], [S-020], [S-066], [S-328], [S-330], [S-558], [S-559].
 
 ### D-08-23 – Compliance evidence: Copilot Cowork with a federated connector
 
@@ -161,7 +161,7 @@ flowchart LR
 
 **Description**: Inside the Microsoft 365 service boundary, Copilot Cowork uses a federated Copilot connector to read the evidence repository live with the compliance officer's identity and drafts the evidence pack. The compliance officer approves sharing the pack; the approver then signs off in the repository, which stays the system of record. Microsoft Purview audits the connector and Cowork activity.
 
-**Sources**: [S-002], [S-006], [S-100], [S-164].
+**Sources**: [S-002], [S-006], [S-100], [S-164], [S-558], [S-559].
 
 ### D-08-24 – Bid management: Copilot Cowork with a vendor-hosted MCP server
 
@@ -183,7 +183,7 @@ flowchart LR
 
 **Description**: The platform owner approves the tender portal's vendor-hosted MCP server after the vendor review, and it appears in the Microsoft Agent 365 Tools registry. Copilot Cowork collects tender documents through the server and drafts the bid pack in SharePoint. After the bid manager approves, the server creates the submission as a draft in the tender portal, where the bid manager submits it.
 
-**Sources**: [S-002], [S-073], [S-084], [S-125], [S-255].
+**Sources**: [S-002], [S-073], [S-084], [S-125], [S-255], [S-558], [S-559].
 
 ### D-08-25 – Customer briefing: CRM connector and the Work IQ API variant
 
@@ -203,7 +203,7 @@ flowchart LR
 
 **Description**: The sales account manager asks Microsoft 365 Copilot for a briefing. A Microsoft-built CRM connector brings the account into Microsoft Graph, and Copilot drafts the briefing from mail, meetings, and CRM content. Alternatively, the account manager works in the CRM, whose assistant, a non-Microsoft AI tool, calls the Work IQ API with the user's delegated identity to read the same Microsoft 365 context.
 
-**Sources**: [S-002], [S-043], [S-163], [S-330], [S-334].
+**Sources**: [S-002], [S-043], [S-163], [S-330], [S-334], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 
