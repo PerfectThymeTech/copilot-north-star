@@ -130,7 +130,7 @@ flowchart LR
 6. Feedback from employees in the Viva Engage community is collected by the program lead.
 7. The program lead reports progress to the executive sponsor and the AI council.
 
-**Legend**: Boundary boxes show leaders, the program, channels, and employees and representatives; numbered markers match the Steps list; unnumbered solid connectors show delivery to employees; dashed connectors are supporting flows; generic Microsoft 365 glyphs [S-002] show people (Presenter, Person, People Team, People Audience) and channels (Megaphone Loud, Mail, and Chat for Microsoft Teams); Viva Engage, organizational messages, and the works council have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes show leaders, the program, channels, and employees and representatives; numbered markers match the Steps list; unnumbered solid connectors show delivery to employees; dashed connectors are supporting flows. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows who announces, consults, briefs, sends, answers, collects, and reports in a wave, and through which channels.
 
@@ -174,3 +174,4 @@ flowchart LR
 - [S-146] Welcome users, create organizational messages, and enable feedback for Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/adopt/enable-users
 - [S-155] Advanced analysis privacy: https://learn.microsoft.com/en-us/viva/insights/advanced/privacy/privacy
 - [S-291] Organizational messages in Microsoft 365: https://learn.microsoft.com/en-us/microsoft-365/admin/misc/organizational-messages-microsoft-365
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

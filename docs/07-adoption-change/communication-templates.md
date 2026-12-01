@@ -176,7 +176,7 @@ flowchart LR
 5. The 60-day reclamation notice goes by email to the user and manager, only when identifiable reports are approved.
 6. The adopted-feature announcement goes by email to the users who get the feature and is posted in Viva Engage.
 
-**Legend**: Boundary boxes show authors, templates, delivery, and recipients, with the Microsoft 365 admin center nested in delivery; numbered markers match the Steps list; dashed connectors show authorship; unnumbered solid connectors show delivery to recipients; generic Microsoft 365 glyphs [S-002] show people (Person, People Community, People Audience, People Team) and channels (Mail, and Chat for Microsoft Teams); the templates, Viva Engage, and organizational messages have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes show authors, templates, delivery, and recipients, with the Microsoft 365 admin center nested in delivery; numbered markers match the Steps list; dashed connectors show authorship; unnumbered solid connectors show delivery to recipients. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which channel carries each template, who authors and signs it off, and who receives it.
 
@@ -221,3 +221,4 @@ Verified 2026-11-19.
 - [S-147] Drive adoption with Microsoft Copilot Usage report Organizational Messaging: https://learn.microsoft.com/en-us/copilot/adopt/track-copilot-adoption
 - [S-150] Copilot Success Kit – Microsoft Adoption: https://adoption.microsoft.com/en-us/copilot/success-kit/
 - [S-291] Organizational messages in Microsoft 365: https://learn.microsoft.com/en-us/microsoft-365/admin/misc/organizational-messages-microsoft-365
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

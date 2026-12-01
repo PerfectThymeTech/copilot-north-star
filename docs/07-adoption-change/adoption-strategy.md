@@ -143,7 +143,7 @@ flowchart LR
 5. Standard waves follow; each may start after the previous launch.
 6. Once the pilot and at least one standard wave have closed and the kit is stable, the organization-wide launch enables all remaining Premium and Cowork users.
 
-**Legend**: Boundary boxes show adoption resources, the program, the Microsoft 365 admin center, and adoption waves; numbered markers match the Steps list; dashed connectors are unnumbered (sponsorship, guidance from the Microsoft Adoption site, and the Cowork group added to the spending policy); generic Microsoft 365 glyphs [S-002] show the executive sponsor, business owners, and program lead; the Copilot Success Kit, the Microsoft Adoption hub, the Microsoft 365 admin center features, and the waves have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes show adoption resources, the program, the Microsoft 365 admin center, and adoption waves; numbered markers match the Steps list; dashed connectors are unnumbered (sponsorship, guidance from the Microsoft Adoption site, and the Cowork group added to the spending policy). Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows how the program moves from outcomes and readiness to licenses by group, a pilot wave, standard waves, and the organization-wide launch.
 
@@ -195,3 +195,5 @@ Verified 2026-11-19.
 - [S-151] User Enablement Guide for Microsoft 365 Copilot (Copilot Success Kit): https://adoption.microsoft.com/files/copilot/3_UserEnablementGuide_Microsoft365Copilot.pptx
 - [S-157] Microsoft Copilot Readiness Report: https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-readiness
 - [S-288] Microsoft Copilot for AI Leaders – Microsoft Adoption: https://adoption.microsoft.com/en-us/copilot/leaders/
+- [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

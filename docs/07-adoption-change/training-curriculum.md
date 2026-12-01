@@ -119,7 +119,7 @@ flowchart LR
 5. Managers are briefed before the wave launch.
 6. Champions and makers take their tracks.
 
-**Legend**: Boundary boxes show learners, Microsoft learning, organization content, and access; numbered markers match the Steps list; the dashed connector (unnumbered) shows that the spending policy scopes the group; official Microsoft Entra ID icon [S-003]; generic Microsoft 365 glyphs [S-002] for learners and Microsoft Learn paths; Copilot Academy (Viva Learning), in-app onboarding, the Microsoft 365 admin center spending policy, and organization content have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes show learners, Microsoft learning, organization content, and access; numbered markers match the Steps list; the dashed connector (unnumbered) shows that the spending policy scopes the group. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which training each audience takes and where the Cowork gate sits before access.
 
@@ -177,3 +177,4 @@ Verified 2026-11-19.
 - [S-284] Pilot, decide, and operate a Copilot Cowork workflow: https://learn.microsoft.com/en-us/copilot/cowork/guidance/pilot-decide-operate
 - [S-285] Understand your Copilot Credit usage across usage-based billing features: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-copilot-credits-cost
 - [S-289] Microsoft Copilot Cowork – Microsoft Adoption: https://adoption.microsoft.com/en-us/copilot/cowork/ai-leader/
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

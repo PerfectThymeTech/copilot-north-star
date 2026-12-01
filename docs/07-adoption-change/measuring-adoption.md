@@ -136,7 +136,7 @@ flowchart LR
 5. The license review follows section 03.
 6. Results feed the adoption KPIs in section 09.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; solid unnumbered connectors are supporting flows; the dashed connector means identifiable last-activity data reaches the license review only after privacy approval. Generic Microsoft 365 glyphs [S-002] show the Microsoft Copilot Dashboard (Data Trending; no official icon exists), people, reinforcement, the re-enablement offer, the license review, and KPIs. Viva Pulse, the Microsoft 365 admin center reports and Adoption Score, the minimum group size, and report name concealment have no official icon and are labeled neutral shapes.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; solid unnumbered connectors are supporting flows; the dashed connector means identifiable last-activity data reaches the license review only after privacy approval. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows where adoption signals come from, where privacy controls apply, and how a review leads to reinforcement, re-enablement, and the license review.
 
@@ -191,3 +191,4 @@ Verified 2026-11-19.
 - [S-256] Microsoft Copilot Agents Usage Report (Preview) - Microsoft 365 admin: https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new
 - [S-287] Copilot Analytics introduction: https://learn.microsoft.com/en-us/viva/insights/copilot-analytics-introduction
 - [S-291] Organizational messages in Microsoft 365: https://learn.microsoft.com/en-us/microsoft-365/admin/misc/organizational-messages-microsoft-365
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

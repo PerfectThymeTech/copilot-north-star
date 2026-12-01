@@ -127,7 +127,7 @@ flowchart LR
 5. The user sends in-product feedback to Microsoft without content samples, under the Cloud Policy settings in section 05.
 6. Recurring items change training and the knowledge base in self-help.
 
-**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; dashed connectors are unnumbered triage outcomes. Generic Microsoft 365 glyphs [S-002] show the user, the question, self-help, the champion, the service desk (Headset), and the platform team. Copilot Academy, Viva Engage, and the Cloud Policy service have no official icon: self-help uses a generic glyph and in-product feedback is a labeled neutral shape; the three destinations are labeled neutral shapes for North Star processes.
+**Legend**: Boundary boxes show scopes; numbered markers match the Steps list; dashed connectors are unnumbered triage outcomes. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows which tier answers within which target and where quality, risk, and product feedback go next.
 
@@ -176,3 +176,4 @@ flowchart LR
 - [S-162] Manage Microsoft feedback for your organization: https://learn.microsoft.com/en-us/privacy/microsoft-365/feedback/feedback-manage
 - [S-279] Microsoft Copilot Academy: https://learn.microsoft.com/en-us/viva/learning/academy-copilot
 - [S-285] Understand your Copilot Credit usage across usage-based billing features: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-copilot-credits-cost
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
