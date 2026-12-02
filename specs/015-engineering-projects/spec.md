@@ -92,6 +92,11 @@ Constitution Principle I names Microsoft 365, Entra, Purview, Azure, and Power P
 - Q: How should the 15 to 25 project entries be laid out on the single page? → A: A portfolio summary table first (id, name, workstream, stage, effort, class), then one heading per project, grouped by stage, with a short field table and a numbered list of work steps; about 150 to 250 words per project.
 - Q: After this feature ships, how will the page's owner learn that a section page has added or closed a gap? → A: The gap inventory stays a dated snapshot. `docs/contributing.md` gains a rule: a pull request that adds, changes, or removes a Deferred detail entry, a known limitation, or a manual procedure states whether it affects the engineering projects page, and updates the page if it does.
 - Q: When a later update closes, merges, or drops a project, what happens to its id? → A: Ids are never reused or renumbered. The project leaves the summary table and entries and goes into a short "Retired projects" table with its id, date, reason, and the id it merged into, if any; new projects take the next free number.
+- Q: From the Scale stage, when a business unit's assessment finds a gap that a project closes, does the unit build its own copy, or does the organization build it once? → A: The organization builds it once as a shared capability; the unit's gap maps to the same project id, which the owning workstream extends for that unit (for example by onboarding its data or groups) instead of the unit building a copy.
+- Q: Should the three applicability classes keep their names or be renamed so each says who does the work? → A: Renamed to "Copilot or Cowork" (Copilot or Cowork plus people), "Combined" (Copilot or Cowork plus other tools), and "Automation only" (other tools, no Copilot or Cowork), formerly "with human review", "combined", and "not applicable"; review stays required for every Copilot or Cowork step in every class.
+- Q: Should the page have exactly the two required diagrams, or more? → A: Three: D-12-01, a generic portfolio map of projects on a stage-by-workstream grid with class marks and no dependency arrows; D-12-02, a separate generic dependency diagram; and D-12-03, a product-specific diagram with one lane per workstream, each project a box with the icons of the Microsoft products it combines with Copilot and Cowork.
+- Q: For the eight tasks already in the section 11 automation catalog, should the page propose Copilot or Cowork enhancements on top of the existing automation? → A: Yes, in one short table: each task linked to the catalog and its home page, with an optional Copilot or Cowork enhancement, its source, and its reviewing role, or "none"; triggers, APIs, and manual procedures stay in the catalog.
+- Q: Does the 15 to 25 project range still apply after later updates retire, merge, or add projects? → A: The range is dropped, at first publication and afterwards; the number of projects follows from the one-build-outcome-per-project rule alone.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -112,7 +117,7 @@ An enterprise architect or platform owner opens one page and sees every engineer
    - its relative effort and success measure;
    - its main work steps and its overall applicability class.
 2. **Given** a section 10 exit criterion clause that needs engineering under the FR-002 test, **When** a reader searches the page, **Then** they find the project that produces its evidence, or an acknowledged item that covers it.
-3. **Given** a task in the section 11 automation catalog, **When** a reader looks for it on the page, **Then** the page links the catalog and the task's home page rather than restating the task.
+3. **Given** a task in the section 11 automation catalog, **When** a reader looks for it on the page, **Then** the page links the catalog and the task's home page rather than restating the task, and shows an optional Copilot or Cowork enhancement for it, or "none".
 
 ---
 
@@ -120,9 +125,9 @@ An enterprise architect or platform owner opens one page and sees every engineer
 
 A program lead or platform owner reads, for each project, one of three answers:
 
-- Copilot or Cowork can do the work with human review.
-- Copilot or Cowork does part of the work, combined with other tools or processes.
-- Copilot or Cowork can't be used. The project relies fully on automation with other tools, and the page says why Copilot or Cowork isn't used.
+- **Copilot or Cowork**: Copilot or Cowork does the work, with people reviewing and deciding.
+- **Combined**: Copilot or Cowork does part of the work, together with other tools or processes.
+- **Automation only**: Copilot or Cowork isn't used. The project relies fully on automation with other tools, and the page says why Copilot or Cowork isn't used.
 
 **Why this priority**: This is the second half of the request. Readers need a verified answer before they commit effort to automation.
 
@@ -130,16 +135,16 @@ A program lead or platform owner reads, for each project, one of three answers:
 
 **Acceptance Scenarios**:
 
-1. **Given** a project where Copilot or Cowork does the work with human review, **When** the reader reads it, **Then** the page names:
+1. **Given** a project in the "Copilot or Cowork" class, **When** the reader reads it, **Then** the page names:
    - the in-scope capability, for example Copilot Chat, a Microsoft agent, an Agent Builder agent, a declarative agent, or a Cowork task with a skill, plugin, or connector;
    - what the capability does in the process;
    - the license or billing it needs;
    - the human review point and the accountable role;
    - an official Microsoft source with its verification date.
-2. **Given** a project where Copilot or Cowork is combined with other tools, **When** the reader reads it, **Then** the page names the other tools or processes and splits the work:
+2. **Given** a project in the "Combined" class, **When** the reader reads it, **Then** the page names the other tools or processes and splits the work:
    - the other tool provides, for example, the trigger, schedule, data movement, system of record, or deterministic action;
    - Copilot or Cowork does, for example, the summarizing, drafting, assembly, or review.
-3. **Given** a project where Copilot or Cowork can't be used, **When** the reader reads it, **Then** the page states the reason and at least one alternative approach that names the capability realizing it.
+3. **Given** a project in the "Automation only" class, **When** the reader reads it, **Then** the page states the reason and at least one alternative approach that names the capability realizing it.
 4. **Given** a Copilot or Cowork capability that Microsoft documents only as preview, **When** the page proposes it, **Then** it is labeled preview with the verification date and has a fallback that isn't preview.
 5. **Given** a Copilot or Cowork capability that Microsoft has announced but not yet released, **When** a work step proposes it, **Then** the step labels it "planned" with the announcement source, the date checked, and a released fallback, and the project's class shows "(planned)" if it depends on that step.
 
@@ -176,25 +181,27 @@ The program lead turns the projects that match the gaps found by the organizatio
 **Acceptance Scenarios**:
 
 1. **Given** the portfolio, **When** the program lead reads it, **Then** each project is placed at exactly one stage, and the dependencies between projects have no cycles.
-2. **Given** a project with a dependency on a project in another workstream, **When** the program lead plans the stage, **Then** the dependency is visible both in the project entry and in the portfolio diagram.
+2. **Given** a project with a dependency on a project in another workstream, **When** the program lead plans the stage, **Then** the dependency is visible both in the project entry and in the dependency diagram (D-12-02).
 
 ---
 
 ### User Story 5 - See the portfolio at a glance (Priority: P3)
 
-Executives and architects see the portfolio in two diagrams:
+Executives and architects see the portfolio in three diagrams:
 
-- a generic view of projects by stage and workstream, with the applicability class marked;
-- a product-specific view that shows the Microsoft products each project combines with Copilot and Cowork, using the icons from the icon register. Products named only as optional examples are marked as the organization's choice in the Legend.
+- a generic portfolio map of projects on a stage-by-workstream grid, with the applicability class marked and no dependency arrows (D-12-01);
+- a generic dependency diagram of the projects and the dependencies between them (D-12-02);
+- a product-specific view, with one lane per workstream, that shows the Microsoft products each project combines with Copilot and Cowork, using the icons from the icon register, each project a box with its product icons (D-12-03). Products named only as optional examples are marked as the organization's choice in the Legend.
 
 **Why this priority**: Constitution Principle II requires both diagram tiers. The text tables remain the source of truth.
 
-**Independent Test**: Both diagrams pass the validator's diagram and icon checks, read well in grayscale, and show the same project ids as the tables.
+**Independent Test**: All three diagrams pass the validator's diagram and icon checks, read well in grayscale, and show the same project ids as the tables.
 
 **Acceptance Scenarios**:
 
-1. **Given** the generic diagram, **When** a reader views it, **Then** every project id appears once, at its stage and in its workstream, with its applicability class.
-2. **Given** the product-specific diagram, **When** a reader views it, **Then** every named Microsoft product carries the icon its register row assigns.
+1. **Given** the portfolio map, **When** a reader views it, **Then** every project id appears once, at its stage and in its workstream, with its applicability class.
+2. **Given** the dependency diagram, **When** a reader views it, **Then** every dependency between projects listed in the project entries appears as one arrow, and no other arrow appears.
+3. **Given** the product-specific diagram, **When** a reader views it, **Then** every project id appears once, in its workstream lane, and every named Microsoft product carries the icon its register row assigns.
 
 ---
 
@@ -202,8 +209,9 @@ Executives and architects see the portfolio in two diagrams:
 
 - **A Microsoft product limitation causes the gap.** Examples: no API, a beta-only API, or an undocumented limit. It isn't a project on its own. If it blocks or limits a project, it goes in the Microsoft product gaps table (FR-021). Otherwise it stays in the gap inventory only.
 - **One gap needs several projects, or one project closes several gaps.** The mapping is many to many, and each pairing is listed once on the project.
-- **An automation catalog task already covers the gap.** No new project is created. Building the shared platform the catalog automations run on can still be a project; it links the catalog rows and doesn't restate them.
+- **An automation catalog task already covers the gap.** No new project is created. Building the shared platform the catalog automations run on can still be a project; it links the catalog rows and doesn't restate them. Any Copilot or Cowork addition to a catalog task goes in the catalog enhancements table (FR-012).
 - **The proposed capability needs a license or billing the persona lacks.** For example, Cowork needs usage-based billing and a spending policy. The project states the prerequisite. A program role's Cowork use runs under the spending policy that already covers that person; no program policy is added, because Microsoft applies one policy per user and service, so program use can't be billed apart from the person's other Cowork use (FR-005).
+- **A business unit finds a gap that an existing project closes.** From Scale, a unit holds its own stage and runs its own assessment. Its gap maps to the same project id, and the owning workstream extends the shared project for the unit instead of the unit building a copy (FR-001).
 - **A project is no longer needed**, for example because Microsoft ships a capability that closes its gaps, or it merges into another project. It leaves the summary table and entries and goes into the Retired projects table with its id, date, reason, and the id it merged into; its id is never reused, so roadmap items that copied it stay valid (FR-013).
 - **An announced capability slips, changes, or is withdrawn.** The step's released fallback applies. Section 11 change intake records the change, and the step, the project's class, and its "(planned)" mark are updated.
 - **The work would need admin roles or tenant-wide permissions.** Copilot or Cowork isn't proposed for it. A human admin or an automation with its own managed identity takes the action; Copilot or Cowork may prepare drafts.
@@ -221,7 +229,7 @@ Executives and architects see the portfolio in two diagrams:
 
 ### Functional Requirements
 
-- **FR-001**: The feature MUST deliver one documentation page, `docs/12-appendix/engineering-projects.md`, that is the single home of the engineering project portfolio. The appendix placement is interim; moving the page into a section later is a new decision. Other pages link to it and don't restate its entries. The portfolio is labeled "North Star default, adjustable": an organization takes on the projects whose gaps its maturity assessment finds. The section 10 stage criteria don't change, and a gate advances on evidence, not on finished projects.
+- **FR-001**: The feature MUST deliver one documentation page, `docs/12-appendix/engineering-projects.md`, that is the single home of the engineering project portfolio. The appendix placement is interim; moving the page into a section later is a new decision. Other pages link to it and don't restate its entries. The portfolio is labeled "North Star default, adjustable": an organization takes on the projects whose gaps its maturity assessment finds. The section 10 stage criteria don't change, and a gate advances on evidence, not on finished projects. Each project is built once for the organization as a shared capability. When a business unit that holds its own stage, from Scale, finds a gap a project closes, the gap maps to the same project id, and the owning workstream extends the project for that unit, for example by onboarding its data or groups; the page MUST NOT propose a per-unit copy of a project.
 - **FR-002**: The page MUST derive its projects from the documented gaps of sections 01 to 11:
   - the section 10 exit criterion clauses that need engineering to be met at the scale of their stage. The test is applied per clause, not per row: a clause needs engineering when its evidence needs something built or integrated, such as a data store or pipeline, an automation, an integration, an extension, a report, or a test setup, beyond admin settings, policies, and documents. The gap inventory records the judgment for each clause of the five stages;
   - Deferred detail entries;
@@ -237,7 +245,7 @@ Executives and architects see the portfolio in two diagrams:
   - automation catalog task;
   - Microsoft product gap;
   - excluded, with a reason.
-- **FR-003**: The portfolio MUST hold 15 to 25 projects. Each project is one coherent, fundable build outcome that one workstream owns, and gaps closed by the same build outcome are grouped into one project rather than split. Each project MUST record:
+- **FR-003**: The number of projects isn't fixed; it follows from the grouping rule. Each project is one coherent, fundable build outcome that one workstream owns, and gaps closed by the same build outcome are grouped into one project rather than split. Each project MUST record:
   - a stable id (EP-01, EP-02, and so on) and a name. Ids are never reused or renumbered, and a new project takes the next free number;
   - the gaps it closes, each linked to the page that documents it;
   - its outcome;
@@ -250,31 +258,33 @@ Executives and architects see the portfolio in two diagrams:
   - its main work steps, three to six, each saying who does it: Copilot or Cowork (with the reviewing role), another tool, or a person;
   - its overall Copilot and Cowork applicability class.
 - **FR-004**: Each project MUST carry exactly one of three applicability classes:
-  - **Copilot or Cowork with human review**: Copilot or Cowork does the work, and a named role reviews it.
+  - **Copilot or Cowork**: Copilot or Cowork does the work, and people review and decide.
   - **Combined**: Copilot or Cowork works together with other tools or processes.
-  - **Not applicable**: Copilot or Cowork can't be used; the page gives the reason and an alternative.
+  - **Automation only**: Copilot or Cowork isn't used; the page gives the reason and the automation that does the work.
+
+  Every Copilot or Cowork step is reviewed by a named role in every class (FR-005).
 
   Every project MUST have at least one step done by Copilot, Cowork, or another tool; work done only by people isn't a project and is recorded in the gap inventory as content work or excluded. The overall class follows from the work steps:
-  - "with human review" when at least one step is done by Copilot or Cowork and every other step by a person;
-  - "combined" when at least one step is done by Copilot or Cowork and at least one by another tool;
-  - "not applicable" when no step is done by Copilot or Cowork: the project relies fully on automation with other tools, and people only approve or decide.
+  - "Copilot or Cowork" when at least one step is done by Copilot or Cowork and every other step by a person;
+  - "Combined" when at least one step is done by Copilot or Cowork and at least one by another tool;
+  - "Automation only" when no step is done by Copilot or Cowork: the project relies fully on automation with other tools, and people only approve or decide.
 
   FR-005 to FR-007 apply to each step as well as to the project: a Copilot or Cowork step names its capability, prerequisite, reviewer, and source, and a step Copilot or Cowork can't do gives the reason and an alternative.
 
   Gaps usually closed by automation an enterprise already runs (FR-008) and content-only gaps (FR-020) MUST NOT become projects.
-- **FR-005**: For the "with human review" and "combined" classes, the page MUST name:
+- **FR-005**: For the "Copilot or Cowork" and "Combined" classes, the page MUST name:
   - the specific in-scope Copilot or Cowork capability and what it does in the process;
   - its license or billing prerequisite. A Cowork step runs under the spending policy that already covers the person, and the project notes the step, without figures, as a cost consideration for the cost owner's section 03 forecast; the page MUST NOT propose a separate program spending policy;
   - the human review point and the accountable role. The review happens before any output is sent, published, or used in a decision, and any Cowork action that sends, shares, or changes something needs the person's approval first;
   - the data boundary it works within: the permissions of the person it acts for, sensitivity labels, and data loss prevention (DLP).
 
   Each capability claim MUST cite official Microsoft documentation with a verification date. A preview capability MUST be labeled preview with its date and MUST have a fallback that isn't preview. A capability Microsoft has announced but not yet released MAY be proposed in a work step only if it is labeled "planned" with its announcement source, such as the Microsoft 365 roadmap or a Message center post, and the date checked. It MUST have a released fallback (generally available, or the manual procedure or another tool) and is tracked through section 11 change intake. A project whose overall class depends on a planned step shows the class with "(planned)".
-- **FR-006**: For the "combined" class, the page MUST name the other tools or processes and split the responsibilities:
+- **FR-006**: For the "Combined" class, the page MUST name the other tools or processes and split the responsibilities:
   - what the other tool does, for example trigger, schedule, data movement, system of record, approval, or deterministic action;
   - what Copilot or Cowork does, for example summarize, draft, reason, assemble, or review.
 
   Where the North Star leaves a tool to the organization's choice, the page MAY name a Microsoft service only as a cited optional example marked "the organization's choice", as section 08 does. Firm North Star defaults, such as Microsoft Graph, Microsoft Entra ID, Microsoft Purview, and Microsoft Agent 365, are named as defaults. The page MUST NOT turn an organization's choice into a firm default.
-- **FR-007**: For the "not applicable" class, the page MUST state the reason, for example:
+- **FR-007**: For the "Automation only" class, the page MUST state the reason, for example:
   - no documented Copilot or Cowork capability;
   - the work needs unattended or deterministic execution;
   - the work needs admin roles or app-only permissions;
@@ -290,7 +300,7 @@ Executives and architects see the portfolio in two diagrams:
 - **FR-009**: The page MUST NOT propose Copilot Studio, Microsoft Security Copilot, or Copilot in Dynamics 365 and Power Platform as tools, and MUST NOT name GitHub Copilot at all. Power Platform, Azure, Microsoft Graph, Microsoft Entra, and Microsoft Purview services MAY be named as combined tools.
 - **FR-010**: Copilot or Cowork MUST NOT be proposed to hold admin roles or to change tenant configuration, licenses, or access on its own. Such actions stay with an accountable human role, or with an automation that runs as its own managed identity, as in the section 11 catalog defaults. Copilot or Cowork MAY prepare the drafts for these actions. Copilot or Cowork MUST run only under the accountable person's own account, with that person's permissions, licenses, and Conditional Access; the page MUST NOT propose shared or service accounts licensed for Copilot or Cowork.
 - **FR-011**: Projects that process usage or activity data MUST follow the section 09 measurement privacy rules. The page MUST NOT propose Copilot or Cowork to evaluate individual employees.
-- **FR-012**: The page MUST link the section 11 automation catalog rather than restate it. A project that builds catalog automations references the catalog and the tasks' home pages, and adds only its own engineering scope, such as the shared platform the automations run on.
+- **FR-012**: The page MUST link the section 11 automation catalog rather than restate it. A project that builds catalog automations references the catalog and the tasks' home pages, and adds only its own engineering scope, such as the shared platform the automations run on. The page MUST also list the eight catalog tasks in one short catalog enhancements table: each task linked to the catalog and its home page, with an optional Copilot or Cowork enhancement, its source, and its reviewing role, or "none". Triggers, APIs, and manual procedures stay in the catalog. An enhancement follows FR-005 and FR-010: it runs under the accountable person's own account and doesn't replace the automation's managed identity.
 - **FR-013**: The page MUST:
   - order projects by the stage they are placed at, the earliest stage whose gate needs them;
   - show the dependency order, with no cycles in the dependencies;
@@ -303,7 +313,12 @@ Executives and architects see the portfolio in two diagrams:
   - a Summary of at most 150 words, and a length justification if the page exceeds 900 words;
   - Known limitations and status, Deferred detail with where each entry would be deepened, Related sections, and References.
 
-  It MUST include a generic and a product-specific diagram, with ids D-12-01 and D-12-02, each with a title, legend, caption, description, and sources, and both listed in the diagram index. The product-specific diagram MUST use icons from the icon register; any missing row is added before its first use.
+  It MUST include three diagrams, each with a title, legend, caption, description, and sources, and all three listed in the diagram index:
+  - D-12-01, generic: the portfolio map, with projects on a stage-by-workstream grid, class marks, and no dependency arrows;
+  - D-12-02, generic: the dependency diagram, with every dependency between projects as one arrow;
+  - D-12-03, product-specific: one lane per workstream, each project a box with the icons of the Microsoft products it combines with Copilot and Cowork, and no dependency arrows.
+
+  The product-specific diagram MUST use icons from the icon register; any missing row is added before its first use.
 
   The validator checks appendix pages only for a title, and collects diagrams only from sections 01 to 11 and the documentation home. It MUST therefore be extended so that this page gets the same front matter, heading, length, diagram, and icon checks as a section page.
 - **FR-015**: The feature MUST record the portfolio method in a new decision record, DR-143: the gap sources, the applicability classes, the acknowledged-item and content work rules, the scope, and the interim appendix placement. It MUST register new sources in the source register and add new terms, such as engineering project and applicability class, to the glossary.
@@ -335,12 +350,13 @@ Executives and architects see the portfolio in two diagrams:
 
 ### Key Entities *(include if feature involves data)*
 
-- **Engineering project**: one coherent, fundable build outcome, owned by one workstream, that closes one or more documented gaps. It is active or retired (closed, merged, or dropped); a retired project keeps its id, which is never reused. It has an id, a name, gaps, an outcome, a workstream, an owner role, a stage and gate criterion, dependencies, relative effort, a success measure, three to six work steps, and an overall applicability class.
+- **Engineering project**: one coherent, fundable build outcome, owned by one workstream, that closes one or more documented gaps. It is built once for the organization and extended for business units, never copied per unit. It is active or retired (closed, merged, or dropped); a retired project keeps its id, which is never reused. It has an id, a name, gaps, an outcome, a workstream, an owner role, a stage and gate criterion, dependencies, relative effort, a success measure, three to six work steps, and an overall applicability class.
 - **Gap**: a documented shortfall in sections 01 to 11, with a source type (exit criterion, Deferred detail, known limitation, manual procedure, organization's choice, or Microsoft not documented), the page that documents it, and one disposition (FR-002).
 - **Work step**: one of a project's three to six main steps, with who does it (Copilot or Cowork with a reviewing role, another tool, or a person) and, for a step Copilot or Cowork can't do, the reason and an alternative.
-- **Applicability class**: how Copilot or Cowork applies to a project, derived from its work steps. It is one of "with human review", "combined", or "not applicable", with its capability, prerequisite, review point, and sources, or its reason and alternative.
-- **Combined tool or process**: a firm North Star default, a Microsoft service named as an optional example of the organization's choice, or a process that a "combined" project relies on, with the part of the work it does.
+- **Applicability class**: how Copilot or Cowork applies to a project, derived from its work steps. It is one of "Copilot or Cowork", "Combined", or "Automation only", with its capability, prerequisite, review point, and sources, or its reason and alternative.
+- **Combined tool or process**: a firm North Star default, a Microsoft service named as an optional example of the organization's choice, or a process that a "Combined" project relies on, with the part of the work it does.
 - **Acknowledged item**: a gap usually closed by automation an enterprise already runs, with its usual mechanism, its related page, and an optional Copilot or Cowork enhancement.
+- **Catalog task enhancement**: an optional Copilot or Cowork addition to one of the eight automation catalog tasks, with its source and reviewing role, or "none"; the task itself stays in the catalog.
 - **Content work item**: a content-only gap, such as a template, runbook, or agenda, with the Copilot or Cowork capability that can draft it and the role that reviews it.
 - **Microsoft product gap**: a gap caused by something Microsoft doesn't document or provide. It is shown on the page only when it blocks or limits a project, with the affected projects, the interim workaround, and the change intake link.
 - **Gap inventory**: the feature artifact with one row per documented item of the FR-002 source types, each with its page link and disposition, plus the disposition rules and their row counts. It shows completeness and is not published in `docs/`.
@@ -351,15 +367,15 @@ Executives and architects see the portfolio in two diagrams:
 
 - **SC-001**: 100% of projects link at least one documented gap. The gap inventory has one row for every documented item of the FR-002 source types, and 100% of rows have a disposition, either written for the row or taken from a recorded rule.
 - **SC-002**: The gap inventory records the FR-002 engineering judgment for 100% of the section 10 exit criterion clauses, and 100% of clauses judged to need engineering map to a project or an acknowledged item.
-- **SC-003**: The portfolio holds 15 to 25 projects, 100% of projects have every field FR-003 requires, and no project states a price.
+- **SC-003**: Each project is one build outcome owned by one workstream, no two projects deliver the same build outcome, 100% of projects have every field FR-003 requires, and no project states a price.
 - **SC-004**: 100% of Copilot and Cowork capability claims cite official Microsoft documentation verified during this feature, 100% of preview claims carry a label, a date, and a fallback, and 100% of planned claims carry the "planned" label, an announcement source, the date checked, and a released fallback.
-- **SC-005**: 100% of "not applicable" projects, and of steps Copilot or Cowork can't do, give a reason and at least one alternative. 100% of projects list three to six work steps, at least one of them done by Copilot, Cowork, or another tool, and each project's overall class matches the FR-004 rule for its steps, so no project matches two classes.
+- **SC-005**: 100% of "Automation only" projects, and of steps Copilot or Cowork can't do, give a reason and at least one alternative. 100% of projects list three to six work steps, at least one of them done by Copilot, Cowork, or another tool, and each project's overall class matches the FR-004 rule for its steps, so no project matches two classes.
 - **SC-006**: The page proposes no out-of-scope product as a tool and names GitHub Copilot zero times.
-- **SC-007**: The page links all eight automation catalog tasks and restates none of their triggers, APIs, or manual procedures.
+- **SC-007**: The page links all eight automation catalog tasks, gives each an optional Copilot or Cowork enhancement with its source and reviewing role, or "none", and restates none of their triggers, APIs, or manual procedures.
 - **SC-008**: Each of the five workstreams has at least one project or an explicit statement why it needs none.
 - **SC-009**: A reader reaches any project from the documentation home in at most two links. For any project, the reader can tell whether and how Copilot or Cowork applies from that project's entry alone.
 - **SC-010**: Every project sits at exactly one stage, the earliest stage whose gate needs it, and the dependency graph has no cycles.
-- **SC-011**: The validator reports 0 failures and 0 warnings, and both diagrams remain legible in grayscale.
+- **SC-011**: The validator reports 0 failures and 0 warnings, and all three diagrams remain legible in grayscale.
 - **SC-012**: 100% of content work items name a drafting capability with a source and a reviewing role, and none of them also appears as a project.
 - **SC-013**: 100% of rows in the Microsoft product gaps table name at least one affected project, a workaround or manual procedure, a source with its verification date, and the change intake link, and no product gap appears that affects no project.
 - **SC-014**: 100% of projects that build an agent, plugin, skill, or connector name the section 06 route and the section 04 risk tier criteria, and the page proposes no personal skill or other user-managed extension for a program process.
@@ -367,6 +383,7 @@ Executives and architects see the portfolio in two diagrams:
 - **SC-016**: The summary table lists every project exactly once, and its id, name, workstream, stage, effort, and class match the project's own entry.
 - **SC-017**: Every project id appears exactly once across the summary table and the Retired projects table, and no id is reused or renumbered.
 - **SC-018**: `docs/contributing.md` contains the FR-023 pull-request rule for changes to Deferred detail entries, known limitations, and manual procedures.
+- **SC-019**: Each build outcome appears as exactly one project for the whole organization, and no project is listed per business unit.
 
 ## Assumptions
 
@@ -379,4 +396,4 @@ Executives and architects see the portfolio in two diagrams:
 - Where the North Star leaves a component to the organization's choice, the page refers to it generically, for example "the organization's ITSM", and adds a Microsoft service only as a cited optional example (FR-006).
 - Released capabilities are verified on Microsoft Learn, and announced ones on the Microsoft 365 roadmap or in Message center, during this feature; both are re-checked through the revalidation checklist.
 - Pages other than the new one change only where they add links or update the shared records (decision log, source register, glossary, icon register, diagram index, revalidation checklist), and `docs/contributing.md` gains the FR-023 pull-request rule. The validator changes only as FR-014 and FR-016 require.
-- The page is expected to exceed 900 words by far, at about 150 to 250 words for each of 15 to 25 projects plus the shared tables, and will carry a length justification.
+- The page is expected to exceed 900 words by far, at about 150 to 250 words for each project plus the shared tables, and will carry a length justification.
