@@ -110,6 +110,8 @@ Constitution Principle I names Microsoft 365, Entra, Purview, Azure, and Power P
 - Q: When a project stores data and the organization has regions with data residency requirements, does "built once" still mean a single store? → A: No. It stays one project with one design and one id; where a region's residency rules require it, the project deploys a regional instance, and only group-level results are combined centrally. The entry states whether the project stores data and so may need regional instances.
 - Q: Must a project's owner always be its workstream's owner, or may it be another role? → A: The owner defaults to the workstream owner; a different glossary role may deliver the project when a North Star page assigns that work to it, cited in the entry, and the workstream owner stays accountable.
 - Q: Which values can an acknowledged item's relevance mark take after the later review, and what happens to rows judged not relevant? → A: Three fixed values, "relevance to be judged", "relevant", and "not relevant"; judged rows stay in the table with their mark.
+- Q: May a project introduce a new architecture component, or must every project build or extend the seven existing section 02 components? → A: Every project builds or extends one or more of the seven existing components, named in a "Component" field; no project introduces a new component.
+- Q: What is a project's success measure when no existing section 09 KPI or section 10 exit criterion fits it? → A: A "completion check", labeled as such: an observable done condition, for example "manual procedure replaced, runs each cycle, fallback tested". An existing KPI or exit criterion is used wherever one fits, and the page never defines new KPIs.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -223,7 +225,7 @@ Executives and architects see the portfolio in three diagrams:
 ### Edge Cases
 
 - **A Microsoft product limitation causes the gap.** Examples: no API, a beta-only API, or an undocumented limit. It isn't a project on its own. If it blocks or limits a project, it goes in the Microsoft product gaps table (FR-021). Otherwise it stays in the gap inventory only.
-- **No gate criterion needs the project**, for example it only automates a manual procedure. It is placed at the stage its source page names, or Scale, with gate criterion "none" and a section 09 KPI as its success measure (FR-003). Section 10 says every roadmap item serves a stage criterion so that no capability is planned ahead of its controls; such a project is planned after the items its stage's gate needs and never enables a capability ahead of its controls, and DR-143 records this as an extension of the section 10 rule.
+- **No gate criterion needs the project**, for example it only automates a manual procedure. It is placed at the stage its source page names, or Scale, with gate criterion "none" and, as its success measure, a section 09 KPI or, where none fits, a labeled completion check (FR-003). Section 10 says every roadmap item serves a stage criterion so that no capability is planned ahead of its controls; such a project is planned after the items its stage's gate needs and never enables a capability ahead of its controls, and DR-143 records this as an extension of the section 10 rule.
 - **One gap needs several projects, or one project closes several gaps.** The mapping is many to many, and each pairing is listed once on the project.
 - **The same gap appears on several section pages**, for example a template deferred on eight pages, or a section 02 summary of a gap from sections 03 to 11. The content work, acknowledged items, and Microsoft product gaps tables show it in one row that links every page where it appears; the gap inventory keeps one row per occurrence and maps each to that row (FR-002).
 - **An automation catalog task already covers the gap.** No new project is created. Building the shared platform the catalog automations run on can still be a project; it links the catalog rows and doesn't restate them. Any Copilot or Cowork addition to a catalog task goes in the catalog enhancements table (FR-012).
@@ -241,6 +243,7 @@ Executives and architects see the portfolio in three diagrams:
 - **Closing the gap needs only people's work**, with no step for Copilot, Cowork, or another tool. It isn't a project; the gap inventory records it as content work or excluded (FR-004).
 - **Closing the gap is content work rather than engineering**, for example templates, runbooks, or agendas. It doesn't become a project. It goes in the content work table with the Copilot or Cowork drafting capability and the role that reviews the draft (FR-020).
 - **The project would need an out-of-scope product.** The product isn't proposed, and an alternative is given. The page doesn't name GitHub Copilot (FR-009).
+- **A project would need a part the architecture doesn't name**, for example a shared automation platform. It is described as part of an existing component, such as the Data and action plane or Observability, and the project names that component; no new architecture component is introduced (FR-003).
 - **The organization already has a tool of the needed kind**, for example ITSM or a data platform. Where the North Star leaves the tool open, the page names a Microsoft service only as a cited optional example marked "the organization's choice" (FR-006), so the existing tool remains a valid choice.
 
 ## Requirements *(mandatory)*
@@ -267,12 +270,13 @@ Executives and architects see the portfolio in three diagrams:
   - a stable id (EP-01, EP-02, and so on) and a name. Ids are never reused or renumbered, and a new project takes the next free number;
   - the gaps it closes, each linked to the page that documents it;
   - its outcome;
+  - a "Component" field naming the one or more existing architecture components from the glossary that it builds or extends: Users and personas, Microsoft 365 Copilot experience, Copilot Cowork experience, Extensibility plane, Data and action plane, Control plane, or Observability. A project MUST NOT introduce a new architecture component; parts such as a shared automation platform or a data store are described as part of an existing component;
   - one of the five section 10 workstreams;
   - an owner role from the glossary, which defaults to the workstream owner. A different glossary role MAY deliver the project when a North Star page assigns that work to it; the entry then names that delivery role with a link to the page, and the workstream owner stays accountable for the roadmap item and its evidence;
   - the stage it is placed at, which is the earliest stage whose gate needs it, and the gate criterion it serves there, plus any later gate criteria it also serves. A project that no gate criterion needs, for example one that only automates a manual procedure or works around a known limitation, is placed at the stage its source page names for that work, such as the automation catalog's "automated from" stage, or at Scale if none is named; its gate criterion reads "none";
   - its dependencies, on other projects or on North Star prerequisites;
   - its relative effort as a T-shirt size: S, M, L, or XL, relative only and not defined further, so the organization interprets the sizes;
-  - a success measure linked to a section 09 KPI or a section 10 exit criterion; a project whose gate criterion is "none" uses a section 09 KPI;
+  - a success measure linked to an existing section 09 KPI or section 10 exit criterion wherever one fits; a project whose gate criterion is "none" uses a section 09 KPI where one fits. Where none fits, the success measure is a "completion check", labeled as such: an observable done condition, for example "manual procedure replaced, runs each cycle, fallback tested". The page MUST NOT define new KPIs; section 09 stays their only home;
   - its main work steps, three to six, each starting with a fixed label that says who does it: "Copilot or Cowork:" (with the reviewing role), "Tool:", or "Person:";
   - its overall Copilot and Cowork applicability class;
   - a "Security and compliance" field naming only what is specific to the project: the identities it uses (the person's own account, or a managed identity and its role), the most sensitive data it touches (sensitivity label or data class), and its audit evidence. It also states whether the project stores data and so may need regional instances where residency rules require them (FR-001). The common rules (FR-005, FR-010, FR-011, FR-022) live once in the page's "Security, governance, and measurement implications" section and aren't repeated per project.
@@ -347,6 +351,7 @@ Executives and architects see the portfolio in three diagrams:
   The validator checks appendix pages only for a title, and collects diagrams only from sections 01 to 11 and the documentation home. It MUST therefore be extended so that this page gets the same front matter, heading, length, diagram, and icon checks as a section page. It MUST also gain permanent portfolio checks that fail when:
   - a project id is duplicated or reused across the summary table and the Retired projects table;
   - a summary row doesn't match a project entry, or an entry has no summary row;
+  - a Component field names something other than a glossary architecture component;
   - an entry lacks a field FR-003 requires, or has fewer than three or more than six work steps;
   - a work step doesn't start with "Copilot or Cowork:", "Tool:", or "Person:";
   - a project's class doesn't match the FR-004 rule for its labeled steps;
@@ -382,7 +387,7 @@ Executives and architects see the portfolio in three diagrams:
 
 ### Key Entities *(include if feature involves data)*
 
-- **Engineering project**: one coherent, fundable build outcome, owned by one workstream, that closes one or more documented gaps. It is built once for the organization and extended for business units, never copied per unit. It is active or retired (closed, merged, or dropped); a retired project keeps its id, which is never reused. It has an id, a name, gaps, an outcome, a workstream, an owner role (the workstream owner unless a cited North Star page assigns the work to another role), a stage and gate criterion, dependencies, relative effort, a success measure, three to six work steps, an overall applicability class, and a security and compliance field.
+- **Engineering project**: one coherent, fundable build outcome, owned by one workstream, that closes one or more documented gaps. It is built once for the organization and extended for business units, never copied per unit. It is active or retired (closed, merged, or dropped); a retired project keeps its id, which is never reused. It has an id, a name, gaps, an outcome, a workstream, the existing architecture components it builds or extends, an owner role (the workstream owner unless a cited North Star page assigns the work to another role), a stage and gate criterion, dependencies, relative effort, a success measure, three to six work steps, an overall applicability class, and a security and compliance field.
 - **Gap**: a documented shortfall in sections 01 to 11, with a source type (exit criterion, Deferred detail, known limitation, manual procedure, organization's choice, or Microsoft not documented), the page that documents it, and one disposition (FR-002).
 - **Work step**: one of a project's three to six main steps, labeled with who does it ("Copilot or Cowork:" with a reviewing role, "Tool:", or "Person:") and, for a step Copilot or Cowork can't do, the reason and an alternative. A custom-engine agent or a Work IQ API caller counts as a tool, not as Copilot or Cowork (FR-004).
 - **Applicability class**: how Copilot or Cowork applies to a project, derived from its work steps. It is one of "Copilot or Cowork", "Combined", or "Automation only", with its capability, prerequisite, review point, and sources, or its reason and alternative.
@@ -399,7 +404,7 @@ Executives and architects see the portfolio in three diagrams:
 
 - **SC-001**: 100% of projects link at least one documented gap. The gap inventory has one row for every documented item of the FR-002 source types, and 100% of rows have a disposition, either written for the row or taken from a recorded rule.
 - **SC-002**: The gap inventory records the FR-002 engineering judgment for 100% of the section 10 exit criterion clauses, and 100% of clauses judged to need engineering map to a project or an acknowledged item.
-- **SC-003**: Each project is one build outcome owned by one workstream, no two projects deliver the same build outcome, 100% of projects have every field FR-003 requires, and no project states a price.
+- **SC-003**: Each project is one build outcome owned by one workstream and names only existing glossary architecture components, no two projects deliver the same build outcome, 100% of projects have every field FR-003 requires, and no project states a price.
 - **SC-004**: 100% of Copilot and Cowork capability claims cite official Microsoft documentation verified during this feature, 100% of preview claims carry a label, a date, and a fallback, and 100% of planned claims carry the "planned" label, an announcement source, the date checked, and a released fallback.
 - **SC-005**: 100% of "Automation only" projects, and of steps Copilot or Cowork can't do, give a reason and at least one alternative. 100% of projects list three to six work steps, at least one of them done by Copilot, Cowork, or another tool, and each project's overall class matches the FR-004 rule for its steps, so no project matches two classes.
 - **SC-006**: The page proposes no out-of-scope product as a tool and names GitHub Copilot zero times.
@@ -420,6 +425,7 @@ Executives and architects see the portfolio in three diagrams:
 - **SC-021**: The validator fails on a deliberately broken copy of the page for each FR-014 portfolio check (duplicate id, missing summary row, missing field, unlabeled step, wrong class, unknown dependency, cycle) and passes on the published page.
 - **SC-022**: 100% of acknowledged items name a likely mechanism, the related page, a Copilot or Cowork enhancement with its source or "none", and a relevance mark that is exactly one of "relevance to be judged", "relevant", or "not relevant"; at first publication every mark is "relevance to be judged".
 - **SC-023**: No distinct item appears in more than one row of the content work, acknowledged items, or Microsoft product gaps tables, and each row links every page where its item appears.
+- **SC-024**: 100% of success measures name an existing section 09 KPI or section 10 exit criterion, or are labeled "completion check" with an observable done condition, and the page defines no new KPI.
 
 ## Assumptions
 
