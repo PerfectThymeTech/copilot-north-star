@@ -128,7 +128,7 @@ An enterprise architect or platform owner opens one page and sees every engineer
 1. **Given** the engineering projects page, **When** a reader looks up any project, **Then** they find:
    - its id and name;
    - the gaps it closes, each linked to the page that documents it;
-   - its outcome, workstream, owner role, the stage and gate criterion it serves, and its dependencies;
+   - its outcome, the architecture components it builds or extends, workstream, owner role, the stage and gate criterion it serves, and its dependencies;
    - its relative effort and success measure;
    - its main work steps and its overall applicability class;
    - its security and compliance field: identities, most sensitive data, and audit evidence.
