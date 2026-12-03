@@ -1,0 +1,160 @@
+# Data Model: Engineering Projects
+
+**Date**: 2026-12-03 | **Spec**: [spec.md](./spec.md) | **Plan**: [plan.md](./plan.md)
+
+The feature produces documentation, not software, so these "entities" are the structured records the page and the gap inventory hold. Field names in `code` are the exact labels the page and the validator use ([page contract](./contracts/engineering-projects-page.md), [validator contract](./contracts/validator-portfolio-checks.md)).
+
+## Engineering project
+
+One coherent, fundable build outcome, owned by one workstream, built once for the organization (spec FR-001, FR-003).
+
+| Field | Rule | Spec |
+|---|---|---|
+| Id | `EP-nn`, two digits, assigned in stage order at first publication; never reused or renumbered; new projects take the next free number | FR-003, SC-017 |
+| Name | Short noun phrase; unique | FR-003 |
+| `Gaps` | One or more links to the pages that document the gaps, each with a short gap name | FR-003, SC-001 |
+| `Outcome` | One sentence: what exists when the project is done | FR-003 |
+| `Component` | One or more of the seven glossary architecture components, comma-separated | FR-003, SC-003 |
+| `Workstream` | One of: Licensing and cost; Governance and extensibility; Security and compliance; Integration; Adoption, measurement, and continuous evaluation | FR-003, FR-018 |
+| `Owner` | A glossary role; defaults to the workstream owner. Another role may deliver it when a cited page assigns the work: "program lead (delivered by the platform owner, [section 09](…))" | FR-003 |
+| `Stage` | One of the five stages; the earliest stage whose gate needs the project, or, with gate criterion "none", the stage its source page names, or Scale | FR-003, SC-010 |
+| `Gate criteria` | The gate criterion clause it serves at its stage, plus later ones it also serves; or "none" | FR-003 |
+| `Dependencies` | Project ids, North Star prerequisites with links, or "none" | FR-003, FR-013 |
+| `Effort` | S, M, L, or XL (relative, undefined) | FR-003 |
+| `Success measure` | A section 09 KPI or section 10 exit criterion where one fits; otherwise "Completion check: …" | FR-003, SC-024 |
+| `Class` | "Copilot or Cowork", "Combined", or "Automation only", optionally followed by " (planned)" | FR-004, FR-005 |
+| `Security and compliance` | Identities (the person's own account, or a managed identity and its role); the most sensitive data (label or data class); audit evidence; any pre-authorized routine send; whether regional instances may be needed | FR-003, FR-005 |
+| Work steps | Three to six numbered steps (see Work step) | FR-003, FR-004 |
+| State | Active (in the summary table and entries) or retired (in the Retired projects table) | FR-013 |
+
+**Relationships**: a project closes one or more gaps, and a gap may be closed by several projects (many to many); a project depends on zero or more active projects (acyclic); a business unit's or region's gap maps to the same project id (FR-001).
+
+## Work step
+
+| Field | Rule |
+|---|---|
+| Label | Exactly one of `Copilot or Cowork:`, `Tool:`, `Person:` at the start of the list item |
+| Text | What the step does |
+| For `Copilot or Cowork:` | The capability (from [research R3](./research.md#r3-copilot-and-cowork-capabilities-for-work-steps)), what it does, the license or billing prerequisite, the reviewing role, the data boundary, and a source id; "planned" with an announcement source, date, and released fallback where it applies; "pre-authorized send to <list>" where R5 allows it (see Pre-authorized send) |
+| For `Tool:` | The tool (firm default, optional example marked "the organization's choice", or a generic name), what it does, and its identity (managed identity for unattended work); custom-engine agents and Work IQ API callers are tools |
+| For `Person:` | The role and the decision or action |
+| Not done by Copilot or Cowork | When a step could look like Copilot or Cowork work but isn't, the step says why and names the alternative (FR-007) |
+
+**Class rule** (FR-004), with C = steps labeled `Copilot or Cowork:` and T = steps labeled `Tool:`:
+
+| C | T | Class |
+|---|---|---|
+| ≥ 1 | 0 | Copilot or Cowork |
+| ≥ 1 | ≥ 1 | Combined |
+| 0 | ≥ 1 | Automation only |
+| 0 | 0 | Not a project (people only) |
+
+A class ends in " (planned)" when the class would differ without the planned steps.
+
+## Pre-authorized send
+
+An exception to the review rule (FR-005), so it carries the fields constitution Principle IV requires of any exception.
+
+| Field | Rule |
+|---|---|
+| Recipients | A fixed internal list named in the project (for example "the cost owners' group") |
+| Scenario tier | Low under the section 04 risk tier criteria |
+| Content | Group-level only |
+| Owner | The accountable person whose account runs the scheduled task |
+| Rationale | One sentence |
+| Expiry | The next quarterly compliance review, where it is renewed or removed (FR-023) |
+
+It appears in the work step and in the project's `Security and compliance` field as "pre-authorized send: <recipients>; owner <role>; expires at the next quarterly review".
+
+## Gap inventory row
+
+Committed as `specs/015-engineering-projects/gap-inventory.csv` ([gap inventory contract](./contracts/gap-inventory.md)).
+
+| Column | Rule |
+|---|---|
+| `id` | `G-nnnn`, stable within the snapshot |
+| `page` | Path under `docs/`, for example `10-roadmap-maturity/stage-criteria.md` |
+| `type` | Primary source type: exit criterion clause, Deferred detail, Deferred detail (annex), known limitation, manual procedure, organization's choice, Microsoft not documented |
+| `also` | Other source types the text matches, comma-separated, or empty |
+| `text` | The item's text, whitespace-normalized |
+| `engineering` | For exit criterion clauses only: yes or no, with the R2 test |
+| `disposition` | project, acknowledged item, content work, automation catalog task, Microsoft product gap, or excluded |
+| `target` | The project id, the table row name, the catalog task, or empty for excluded |
+| `rule` | The disposition rule id (`GR-1` …) when the disposition comes from a rule; empty when written for the row |
+| `reason` | Required when `rule` is empty; short |
+| `snapshot` | The date the inventory was built |
+
+A second section of the same file isn't possible in CSV, so the rules live in `specs/015-engineering-projects/gap-inventory-rules.md`: one row per rule with id, statement, and row count (FR-002).
+
+## Acknowledged item
+
+| Field | Rule |
+|---|---|
+| Item | Linked to every page where it appears |
+| Likely mechanism | The enterprise automation that usually closes it |
+| Copilot or Cowork enhancement | Capability with source and reviewing role, or "none" |
+| Relevance | Exactly "relevance to be judged", "relevant", or "not relevant"; all "relevance to be judged" at first publication |
+
+## Content work item
+
+| Field | Rule |
+|---|---|
+| Item | Linked to every page that defers it |
+| Drafting capability | In-scope Copilot or Cowork capability with its source |
+| Reviewer and owner | Glossary role |
+
+## Microsoft product gap
+
+| Field | Rule |
+|---|---|
+| Gap | With source and verification date, linked to every page that documents it |
+| Affected projects | One or more active project ids |
+| Workaround | Interim workaround or manual procedure |
+| Tracking | Link to section 11 change intake |
+
+## Catalog task enhancement
+
+| Field | Rule |
+|---|---|
+| Task | Linked to the automation catalog and the task's home page |
+| Enhancement | Copilot or Cowork capability with source, or "none" with the reason |
+| Reviewing role | Glossary role, or "–" when the enhancement is "none" |
+
+## Retired project
+
+| Field | Rule |
+|---|---|
+| Id | The retired id |
+| Date | YYYY-MM-DD |
+| Reason | Closed, merged, or dropped, with one sentence |
+| Merged into | An active id, or "–" |
+
+The Retired projects table appears only once the first project is retired.
+
+## State transitions
+
+```mermaid
+stateDiagram-v2
+  [*] --> Active: first publication or added later (next free id)
+  Active --> Active: updated by change intake or a pull request that changes a gap
+  Active --> Retired: closed, merged, or dropped
+  Retired --> [*]
+```
+
+Acknowledged items move from "relevance to be judged" to "relevant" or "not relevant" at the owner's review and stay in the table.
+
+## Volumes (2026-12-03, first pass)
+
+| Item | Expected |
+|---|---|
+| Gap inventory rows | about 750 to 800 (772 before clause merging) |
+| Exit criterion clauses after merging | about 100 |
+| Projects | about 20 expected from the first pass; no fixed range, the grouping rule alone sets the number (FR-003) |
+| Work steps | about 60 to 120 |
+| Acknowledged items | about 8 to 20 |
+| Content work items | about 10 to 15 |
+| Microsoft product gaps on the page | about 8 to 12 |
+| Catalog task enhancements | 8 |
+| Diagrams | 3 (D-12-01 to D-12-03) |
+| New sources | about 8 to 11 (S-566 onward) |
+| New glossary terms | 8 |
