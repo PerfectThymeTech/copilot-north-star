@@ -61,5 +61,8 @@ Each test edits the page in the working tree, runs `pwsh -NoProfile -File tools/
 | N10 | Add "USD 5" to one entry's Outcome | P9 price |
 | N11 | Rename the diagram id D-12-03 to D-11-99 on the page | Section check: id doesn't match the section number |
 | N12 | Make one Foundation project depend on a Production project | P7 later-stage dependency |
+| N13 | Set one entry's Component to "Automation platform" | P4 value (component) |
+| N14 | Set one catalog enhancements row's Building project to `EP-99` | P7 inactive building project |
+| N15 | Delete work steps from one entry until two remain | P5 step count |
 
-After N1 to N12 are restored, the full run reports 0 failures and 0 warnings (SC-011, SC-021).
+After N1 to N15 are restored, the full run reports 0 failures and 0 warnings (SC-011, SC-021).

@@ -18,7 +18,7 @@ Everything outside the new page that the feature changes (FR-015, FR-016, FR-023
   - gap sources, the per-clause engineering test, and the snapshot gap inventory;
   - one project per fundable build outcome, built once for the organization, extended for business units, with regional instances where residency requires; only existing architecture components;
   - the three classes ("Copilot or Cowork", "Combined", "Automation only") derived from labeled work steps; custom-engine agents and Work IQ API callers count as tools;
-  - own account only, with the Microsoft 365 Admin agent read-only under an admin's own roles; no admin roles or tenant, license, or access changes by Copilot or Cowork; group-level data only; review before output is sent, published, or used; scheduled runs allowed, with pre-authorized routine sends bounded to Low-tier scenarios, fixed internal recipients, and group-level content, each recorded with an owner, a rationale, and an expiry at the next quarterly review;
+  - own account only, with the Microsoft 365 Admin agent read-only under an admin's own roles; no admin roles or tenant, license, or access changes by Copilot or Cowork; group-level data only; review before output is sent, published, or used; scheduled runs allowed, with pre-authorized routine sends bounded to Low-tier scenarios, fixed internal recipients, group-level content, and content that isn't itself a decision record, each recorded with an owner, a rationale, and an expiry at the next quarterly review;
   - a capabilities used table stating each capability's license, status, and data boundary once; acknowledged items (inclusive, relevance to be judged, traced to the gap inventory), content work, Microsoft product gaps that block or limit a project, and catalog task enhancements, each naming the project that builds the task's automation;
   - projects that no gate criterion needs are placed at the stage their source page names, or Scale, with gate criterion "none", planned after the items their stage's gate needs and never enabling a capability ahead of its controls; this extends DR-110's rule that roadmap items tie to gate criteria;
   - success measures: an existing KPI or exit criterion where one fits, otherwise a labeled completion check; no new KPIs;
@@ -48,7 +48,7 @@ New rows from S-566, only for sources the page cites ([research R3](../research.
 | Draft and add content with Copilot in Word | https://support.microsoft.com/en-us/word/copilot/draft-and-add-content-with-copilot-in-word |
 | Add knowledge sources in Agent Builder | https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge |
 
-Existing rows whose facts the page relies on (S-006, S-021, S-538 for scheduled tasks and pre-authorization; S-498; S-487) get "12" added to "Used in" and, where the note lacks the fact, a note update with the 2026 re-check date. Each URL is fetched again at implementation; a changed page updates the claim.
+Existing rows whose facts the page relies on (S-006, S-021, S-538 for Cowork scheduled tasks and pre-authorization; S-498; S-487) get "12" added to "Used in" and, where the note lacks the fact, a note update with the 2026 re-check date. Each URL is fetched again at implementation; a changed page updates the claim.
 
 ## Glossary (`docs/12-appendix/glossary.md`)
 
@@ -73,7 +73,7 @@ A new section, `## Engineering projects items`, with "Pages to update: `[Enginee
 - planned claims: still announced, released, slipped, or withdrawn (S-487);
 - Microsoft product gaps: still open, or closed by a Microsoft change;
 - pre-authorized routine sends: still within the bounds;
-- renames: Copilot Notebooks to Copilot Workspaces, scheduled prompts to scheduled tasks.
+- renames: Copilot Notebooks to Copilot Workspaces, Copilot Chat scheduled prompts to Copilot Chat scheduled tasks.
 
 ## Contributing guide (`docs/contributing.md`)
 

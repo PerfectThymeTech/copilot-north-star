@@ -60,11 +60,12 @@ An exception to the review rule (FR-005), so it carries the fields constitution 
 | Recipients | A fixed internal list named in the project (for example "the cost owners' group") |
 | Scenario tier | Low under the section 04 risk tier criteria |
 | Content | Group-level only |
-| Owner | The accountable person whose account runs the scheduled task |
+| Effect | Changes no shared system, tenant configuration, license, or access; the send isn't itself a decision record, and recipients who use its content in a decision review it first in the forum that decides (analysis decision 2026-12-04 A1) |
+| Owner | The accountable person whose account runs the Cowork scheduled task |
 | Rationale | One sentence |
 | Expiry | The next quarterly compliance review, where it is renewed or removed (FR-023) |
 
-It appears in the work step and in the project's `Security and compliance` field as "pre-authorized routine send: <recipients>; owner <role>; expires at the next quarterly review".
+The full record appears once, in the project's `Security and compliance` field, as "pre-authorized routine send to <recipients>; Low tier; group-level; owner <role>; rationale: <sentence>; expires at the next quarterly review". The work step names only "pre-authorized routine send to <recipients>". A send in a catalog enhancement is recorded in its building project's field (analysis decision 2026-12-04 U1).
 
 ## Gap inventory row
 
@@ -92,7 +93,7 @@ Only items that rows of the gap inventory point to. Examples of enterprise autom
 
 | Field | Rule |
 |---|---|
-| Item | Linked to every page where it appears |
+| Item | Linked to every page where it appears; these links are its related North Star pages |
 | Likely mechanism | The enterprise automation that usually closes it |
 | Copilot or Cowork enhancement | Capability with source and reviewing role, or "none" |
 | Relevance | Exactly "relevance to be judged", "relevant", or "not relevant"; all "relevance to be judged" at first publication |
@@ -127,7 +128,7 @@ One row of the capabilities used table (FR-005).
 | Data boundary | The person's permissions, sensitivity labels, and DLP, plus any capability-specific limit |
 | Source | Source id |
 
-Every capability a step names has exactly one row, and no row is unused.
+Every capability the page names, in a step or in the catalog enhancements, acknowledged items, or content work tables, has exactly one row, and no row is unused (analysis decision 2026-12-04 I2).
 
 ## Catalog task enhancement
 
@@ -165,7 +166,7 @@ Acknowledged items move from "relevance to be judged" to "relevant" or "not rele
 
 | Item | Expected |
 |---|---|
-| Gap inventory rows | about 750 to 800 (772 before clause merging) |
+| Gap inventory rows | about 730 (772 before clause merging) |
 | Exit criterion clauses after merging | about 100 |
 | Projects | about 20 expected from the first pass; no fixed range, the grouping rule alone sets the number (FR-003) |
 | Work steps | about 60 to 120 |

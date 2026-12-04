@@ -20,7 +20,7 @@ Expected: 0 failures and 0 warnings; a note accepts the page's length with its j
 
 ## Scenario 2: the portfolio checks catch broken pages
 
-Run negative tests N1 to N12 from the [validator contract](./contracts/validator-portfolio-checks.md#negative-tests), one at a time, restoring the page after each with `git checkout -- docs/12-appendix/engineering-projects.md`. Expected: each run fails with the named check; after the last restore, Scenario 1 passes again. (SC-021)
+Run negative tests N1 to N15 from the [validator contract](./contracts/validator-portfolio-checks.md#negative-tests), one at a time, restoring the page after each with `git checkout -- docs/12-appendix/engineering-projects.md`. Expected: each run fails with the named check; after the last restore, Scenario 1 passes again. (SC-021)
 
 ## Scenario 3: the gap inventory is complete
 
@@ -69,8 +69,9 @@ python <session>\tools\check_015.py content docs/12-appendix/engineering-project
 Expected:
 - every "Copilot or Cowork:" step cites a source id; every "preview" claim has a date; every "planned" claim has an announcement source, a date, and a released fallback (SC-004);
 - no step reads row-level or per-user data (SC-020);
-- every pre-authorized routine send names a Low-tier scenario, a fixed internal list, group-level content, an owner, a rationale, and an expiry, and appears in the Security and compliance field (SC-015);
-- every capability a step names has one row in the capabilities used table, and no row is unused (SC-004);
+- every pre-authorized routine send's step names the send and its recipients, and the project's Security and compliance field holds its one full record: a Low-tier scenario, a fixed internal list, group-level content, an owner, a rationale, and an expiry (SC-015);
+- every capability a step or a catalog enhancements, acknowledged items, or content work row names has one row in the capabilities used table, and no row is unused (SC-004);
+- no bare "scheduled task" or "scheduled prompt" appears without "Cowork" or "Copilot Chat" (FR-005);
 - every catalog enhancements row names an active building project (SC-007);
 - "GitHub Copilot" appears zero times; Copilot Studio appears only in the scope statement; no Security Copilot experience is proposed (SC-006);
 - no prices (FR-017); every success measure is a KPI, an exit criterion, or a labeled completion check (SC-024).

@@ -12,10 +12,10 @@ Add one appendix page, `docs/12-appendix/engineering-projects.md`, that lists th
 
 - **Gap inventory**: a session script extracts every documented gap in sections 01 to 11 (772 items on 2026-12-03) into `specs/015-engineering-projects/gap-inventory.csv`. Each item gets one source type and one disposition, written per row or taken from a recorded rule (R1). Exit criterion clauses are merged into whole clauses and judged against the engineering test (R2).
 - **Portfolio**: about 20 candidate projects across all five workstreams (R8), each one build outcome on existing architecture components. The final list, ids, and classes come from the full inventory.
-- **Copilot and Cowork answers**: every step uses a capability verified on Microsoft Learn or Microsoft Support on 2026-12-03 (R3). These include Copilot Chat, Cowork and its scheduled tasks, Researcher, Analyst, Copilot Notebooks, Copilot in Excel and Word, Agent Builder agents, the Microsoft 365 Admin agent, Planner Agent, Facilitator, and the Release Communications MCP server. Security Copilot experiences and pay-as-you-go agents stay out (R4).
+- **Copilot and Cowork answers**: every step uses a capability verified on Microsoft Learn or Microsoft Support on 2026-12-03 (R3). These include Copilot Chat and Copilot Chat scheduled prompts, Cowork and Cowork scheduled tasks, Researcher, Analyst, Copilot Notebooks, Copilot in Excel and Word, Agent Builder agents, the Microsoft 365 Admin agent, Planner Agent, Facilitator, and the Release Communications MCP server. Security Copilot experiences and pay-as-you-go agents stay out (R4).
 - **Page**: the section page standard, with the portfolio under Key considerations. It has a capabilities used table, a summary table, entries per stage, and four further tables: catalog task enhancements, acknowledged items, content work, and Microsoft product gaps ([page contract](./contracts/engineering-projects-page.md)).
 - **Diagrams**: D-12-01 (portfolio map) and D-12-02 (dependencies) in Mermaid; D-12-03 (workstream lanes with product icons) as a generated `.drawio.svg` with register icons ([diagrams contract](./contracts/diagrams.md)).
-- **Validator**: the page joins the section page checks, and a new block enforces checks P1 to P9, with negative tests N1 to N12 ([validator contract](./contracts/validator-portfolio-checks.md)).
+- **Validator**: the page joins the section page checks, and a new block enforces checks P1 to P9, with negative tests N1 to N15 ([validator contract](./contracts/validator-portfolio-checks.md)).
 - **Records**: DR-143, with DR-110 amended by it; sources from S-566; nine glossary terms; a revalidation checklist section; the contributing rule; links from the documentation home and three section pages ([records contract](./contracts/records-and-links.md)).
 
 ### Decisions
@@ -45,7 +45,7 @@ Clarification decisions (spec, 2026-12-01 to 2026-12-03; 40 answers in nine roun
 - a Low-tier Cowork scenario;
 - a fixed internal recipient list;
 - group-level content;
-- no change to systems, configuration, licenses, or access, and no decision use.
+- no change to systems, configuration, licenses, or access, and content that isn't itself a decision record (narrowed by analysis decision 2026-12-04 A1).
 
 Copilot Chat scheduled prompts produce drafts only (R5). To meet Principle IV, each pre-authorized routine send also records an owner, a rationale, and an expiry at the next quarterly review ([data-model.md](./data-model.md#pre-authorized-routine-send)).
 
@@ -73,6 +73,18 @@ Analysis decisions (asked one per finding in `/speckit-analyze` on 2026-12-03; r
 - T1: "pre-authorized routine send" everywhere, with a ninth glossary term.
 - I4: the spec uses the extraction's figures (772 items, about 730 after merging clause fragments).
 - G2: `check_015.py inventory` checks that table rows and Gaps fields link every page of the inventory rows that target them.
+
+Analysis decisions, second pass (asked one per finding in `/speckit-analyze` on 2026-12-04; I4 and I5 fix planning artifacts only, and the others are recorded in the spec as "analysis decision 2026-12-04"):
+- I1: the hand-written subsections "how the portfolio is built" and "classes and work steps" come before `### Engineering projects: capabilities used`, where the generated region starts; the generator refuses to run if either lies inside it.
+- A1: a pre-authorized routine send isn't itself a decision record; recipients who use its content in a decision review it first in the forum that decides. The showback send stays, and the section 03 monthly cost review reviews it.
+- I2: the capabilities used table covers every capability the page names, in steps and in the catalog enhancements, acknowledged items, and content work tables.
+- T1: scheduled runs always name the product, "Cowork scheduled task" or "Copilot Chat scheduled prompt", never a bare "scheduled task"; `check_015.py content` flags a bare use.
+- I3: an acknowledged item's page links are its related North Star pages; there is no separate field.
+- G1: negative tests N13 (Component), N14 (inactive building project), and N15 (two work steps) cover the rest of FR-014; SC-021 lists every check.
+- U1: a pre-authorized routine send's full record appears once, in the project's Security and compliance field; the step names only the send and its recipients.
+- I4: the plan and data model use nine glossary terms and about 730 inventory rows.
+- I5: the R8 candidate table's license lifecycle automation row is indented like the others.
+- I6: FR-013 says the summary table opens the project listing, after the method, classes, and capabilities used subsections.
 
 ### Edits
 
@@ -106,7 +118,7 @@ No change to the constitution, the traceability view, other section text, the ro
 
 **Storage**: Files in the Git repository; icons embedded as base64 in the diagram.
 
-**Testing**: `tools/validate-docs.ps1` with 0 failures and 0 warnings; negative tests N1 to N12; `check_015.py` (inventory completeness, diagram and table agreement, claims and scope); renders; reader checks; see [quickstart.md](./quickstart.md).
+**Testing**: `tools/validate-docs.ps1` with 0 failures and 0 warnings; negative tests N1 to N15; `check_015.py` (inventory completeness, diagram and table agreement, claims and scope); renders; reader checks; see [quickstart.md](./quickstart.md).
 
 **Target Platform**: GitHub rendering of Markdown, Mermaid, and `.drawio.svg` (light and dark themes; the diagram carries a white background); editing in draw.io
 
@@ -125,7 +137,7 @@ No change to the constitution, the traceability view, other section text, the ro
 - 772 inventory items before clause merging, 142 exit criterion clause fragments (about 100 after merging);
 - about 20 projects with 60 to 120 work steps;
 - 8 catalog task enhancements, about 8 to 20 acknowledged items, 10 to 15 content work items, and 8 to 12 product gaps;
-- 3 diagrams, about 10 new sources, 8 glossary terms, 1 decision record;
+- 3 diagrams, about 10 new sources, 9 glossary terms, 1 decision record;
 - page length 5,000 to 7,500 words.
 
 ## Constitution Check
@@ -257,7 +269,7 @@ docs/
     ├── diagrams/engineering-projects.drawio.svg   # New
     ├── decision-log.md                  # DR-143; DR-110 amended
     ├── source-register.md               # S-566 onward
-    ├── glossary.md                      # Eight terms
+    ├── glossary.md                      # Nine terms
     ├── diagram-index.md                 # D-12-01 to D-12-03
     ├── revalidation-checklist.md        # Engineering projects items
     └── icon-register.md                 # Only if a new row is needed
