@@ -12,7 +12,7 @@ Three diagrams (spec clarification 2026-12-02; FR-014). Each has the fields the 
 - **Legend**: subgraphs are stages; the second line is the workstream; the marks are the classes.
 - **Caption**: supports choosing which projects to plan for the organization's next gate.
 - **Description**: one paragraph per stage naming its projects and classes.
-- **Sources**: [S-001] plus the sources of the stage criteria page.
+- **Sources**: `North Star design ([decision log](./decision-log.md), DR-143)`; [S-001] plus the sources of the stage criteria page.
 
 ## D-12-02 – Engineering project dependencies
 
@@ -21,7 +21,7 @@ Three diagrams (spec clarification 2026-12-02; FR-014). Each has the fields the 
 - **Legend**: an arrow means "must be in place before".
 - **Caption**: supports sequencing prerequisites across workstreams so they start in time.
 - **Description**: the dependency chains in words, prerequisites first.
-- **Sources**: [S-001].
+- **Sources**: `North Star design ([decision log](./decision-log.md), DR-143)`; [S-001].
 
 ## D-12-03 – Engineering projects and the Microsoft products they combine
 
@@ -33,11 +33,12 @@ Three diagrams (spec clarification 2026-12-02; FR-014). Each has the fields the 
 - **Legend**: lanes are workstreams; boxes are projects; icons are the Microsoft products the project combines with Copilot and Cowork; products marked "(the organization's choice)" are optional examples; icon sources with the register link and the DR-142 logo attribution, as on other product-specific diagrams.
 - **Caption**: supports seeing which Microsoft products each workstream's projects rely on.
 - **Description**: one paragraph per lane.
-- **Sources**: the icon sources and the capability sources the products cite.
+- **Sources**: `North Star design ([decision log](./decision-log.md), DR-143)`, then the icon sources and the capability sources the products cite.
 - **Alt text**: one sentence per lane, naming projects and products.
 
 ## Checks
 
 - Every active id appears once in D-12-01 and once in D-12-03 (US5); no project box has more than three product icons, and Copilot or Cowork is among them when a step uses them.
 - D-12-01 shows every active id exactly once, and D-12-02's arrows equal the union of the entries' project dependencies; validator check P10 enforces both permanently, alongside `check_015.py diagrams` (P4-G1).
+- Each diagram's Sources line starts with the DR-143 citation; `check_015.py diagrams` fails a diagram without it (constitution: decision records referenced from the relevant diagrams; P5-C1).
 - Renders in color and grayscale stay legible (SC-011).

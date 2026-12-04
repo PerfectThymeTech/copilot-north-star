@@ -25,7 +25,7 @@ A new block, `# ---------- Engineering projects portfolio (specs/015-engineering
 | Id | Check | Fails when |
 |---|---|---|
 | P1 | Ids | An `EP-nn` id is malformed, appears twice among the entry headings, or appears in both the summary table and the Retired projects table |
-| P2 | Summary and entries | A summary row has no entry, an entry has no summary row, or Name, Workstream, Stage, Effort, or Class differ between them |
+| P2 | Summary and entries | A summary row has no entry, an entry has no summary row, or Name, Workstream, Stage, Effort, or Class differ between them, or a summary Id's link target isn't the GitHub slug of its entry heading |
 | P3 | Fields | An entry's field table lacks one of the twelve fields, has them out of order, or has an empty value |
 | P4 | Values | Workstream isn't one of the five; Stage isn't one of the five stages; Effort isn't S, M, L, or XL; Class isn't one of the three classes, optionally with " (planned)"; a Component value isn't a glossary architecture component; the Owner's leading role isn't a glossary role |
 | P5 | Work steps | An entry has no `**Work steps**:` list, fewer than three or more than six numbered steps, or a step that doesn't start with `Copilot or Cowork:`, `Tool:`, or `Person:` |
@@ -36,7 +36,7 @@ A new block, `# ---------- Engineering projects portfolio (specs/015-engineering
 | P10 | Diagram agreement | D-12-01's Mermaid block doesn't show every active id exactly once, or D-12-02's arrows differ from the dependencies between projects listed in the entries |
 
 Parsing:
-- Summary table: `Get-TableRows` after `Engineering projects: portfolio summary`; the id is the link text in the first cell.
+- Summary table: `Get-TableRows` after `Engineering projects: portfolio summary`; the id is the link text in the first cell, and its target must be `#` plus the entry heading's GitHub slug (lowercase; characters other than letters, digits, spaces, and hyphens removed; spaces to hyphens) (P5-G1).
 - Entries: `(?m)^#### (EP-\d{2}) – (.+)$`; an entry ends at the next heading of level 2 to 4. The field table is the first table in the entry; the steps are the numbered lines after `**Work steps**:`.
 - Retired projects: `Get-TableRows` after `Engineering projects: retired projects`, if present.
 - Catalog task enhancements: `Get-TableRows` after `Engineering projects: catalog task enhancements`; Building project is the second column; if present.
@@ -68,5 +68,6 @@ Each test edits the page in the working tree, runs `pwsh -NoProfile -File tools/
 | N14 | Set one catalog enhancements row's Building project to `EP-99` | P7 inactive building project |
 | N15 | Delete work steps from one entry until two remain | P5 step count |
 | N16 | Delete one arrow from D-12-02's Mermaid block | P10 diagram agreement |
+| N17 | Change one summary Id link's anchor to `#ep-99--missing` | P2 summary link target |
 
-After N1 to N16 are restored, the full run reports 0 failures and 0 warnings (SC-011, SC-021).
+After N1 to N17 are restored, the full run reports 0 failures and 0 warnings (SC-011, SC-021).

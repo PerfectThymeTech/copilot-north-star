@@ -20,7 +20,7 @@ Expected: 0 failures and 0 warnings; a note accepts the page's length with its j
 
 ## Scenario 2: the portfolio checks catch broken pages
 
-Run negative tests N1 to N16 from the [validator contract](./contracts/validator-portfolio-checks.md#negative-tests), one at a time, restoring the page after each with `git checkout -- docs/12-appendix/engineering-projects.md`. Expected: each run fails with the named check; after the last restore, Scenario 1 passes again. (SC-021)
+Run negative tests N1 to N17 from the [validator contract](./contracts/validator-portfolio-checks.md#negative-tests), one at a time, restoring the page after each with `git checkout -- docs/12-appendix/engineering-projects.md`. Expected: each run fails with the named check; after the last restore, Scenario 1 passes again. (SC-021)
 
 ## Scenario 3: the gap inventory is complete
 
@@ -57,6 +57,7 @@ Expected:
 - no project box in D-12-03 shows more than three product icons, and Copilot or Cowork is among them when a step uses them;
 - D-12-02's arrows equal the project dependencies (also validator check P10);
 - every icon in D-12-03 comes from a register row;
+- each diagram's Sources line starts with the DR-143 citation;
 - the color and grayscale renders are legible.
 
 ([diagrams contract](./contracts/diagrams.md), US5, SC-011)
@@ -78,6 +79,7 @@ Expected:
 - every project entry has 150 to 250 words without its Gaps field and Cost consideration line (FR-013);
 - every project whose steps or catalog enhancement use Cowork has exactly one `**Cost consideration**:` line after its steps, and no other project has one (FR-005);
 - "GitHub Copilot" appears zero times; Copilot Studio appears only in the scope statement; no Security Copilot experience is proposed (SC-006);
+- no unresolved `[src:<key>]` remains on the page or in DR-143's entry, and no recorded source id has changed (P5-U1);
 - no prices (FR-017); every success measure is a KPI, an exit criterion, or a labeled completion check (SC-024).
 
 ## Scenario 7: records and links

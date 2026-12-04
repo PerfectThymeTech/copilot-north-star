@@ -65,7 +65,7 @@ The first table after its heading:
 ```
 
 - One row per active project, in id order.
-- The Id cell links to the entry's heading anchor (GitHub slug: lowercase, punctuation other than hyphens removed, spaces to hyphens; the en dash leaves two hyphens).
+- The Id cell links to the entry's heading anchor (GitHub slug: lowercase, punctuation other than hyphens removed, spaces to hyphens; the en dash leaves two hyphens), which validator check P2 checks (P5-G1).
 - Name, Workstream, Stage, Effort, and Class equal the entry's values (SC-016).
 
 ## Project entry

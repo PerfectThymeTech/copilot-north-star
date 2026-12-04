@@ -33,7 +33,7 @@ After DR-110's Sources line: `- **Amended by**: DR-143 (<date>)`. DR-110's decis
 
 ## Source register (`docs/12-appendix/source-register.md`)
 
-New rows from S-566, only for sources the page cites ([research R3](../research.md#r3-copilot-and-cowork-capabilities-for-work-steps)), each with title, URL, the retrieval date, status (`verified` or `preview`), "Used in" `12`, and a note with the page date and the facts relied on. Candidates:
+New rows from S-566, only for sources the page cites ([research R3](../research.md#r3-copilot-and-cowork-capabilities-for-work-steps)), each with title, URL, the retrieval date, status (`verified` or `preview`), "Used in" `12`, and a note with the page date and the facts relied on. Each id is assigned on first citation, recorded in the session source map, and never changed; hand-written page text and DR-143 cite new sources by key until the generator resolves them (P5-U1). Candidates:
 
 | Candidate | URL |
 |---|---|

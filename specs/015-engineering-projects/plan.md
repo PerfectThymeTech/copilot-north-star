@@ -15,7 +15,7 @@ Add one appendix page, `docs/12-appendix/engineering-projects.md`, that lists th
 - **Copilot and Cowork answers**: every step uses a capability verified on Microsoft Learn or Microsoft Support on 2026-12-03 (R3). These include Copilot Chat and Copilot Chat scheduled prompts, Cowork and Cowork scheduled tasks, Researcher, Analyst, Copilot Notebooks, Copilot in Excel and Word, Agent Builder agents, the Microsoft 365 Admin agent, Planner Agent, Facilitator, and the Release Communications MCP server. Security Copilot experiences and pay-as-you-go agents stay out (R4).
 - **Page**: the section page standard, with the portfolio under Key considerations. It has a capabilities used table, a summary table, entries per stage, and four further tables: catalog task enhancements, acknowledged items, content work, and Microsoft product gaps ([page contract](./contracts/engineering-projects-page.md)).
 - **Diagrams**: D-12-01 (portfolio map) and D-12-02 (dependencies) in Mermaid; D-12-03 (workstream lanes with product icons) as a generated `.drawio.svg` with register icons ([diagrams contract](./contracts/diagrams.md)).
-- **Validator**: the page joins the section page checks, and a new block enforces checks P1 to P10, with negative tests N1 to N16 ([validator contract](./contracts/validator-portfolio-checks.md)).
+- **Validator**: the page joins the section page checks, and a new block enforces checks P1 to P10, with negative tests N1 to N17 ([validator contract](./contracts/validator-portfolio-checks.md)).
 - **Records**: DR-143, with DR-110 amended by it; sources from S-566; nine glossary terms; a revalidation checklist section; the contributing rule; links from the documentation home and three section pages ([records contract](./contracts/records-and-links.md)).
 
 ### Decisions
@@ -105,6 +105,13 @@ Analysis decisions, fourth pass (asked one per finding in `/speckit-analyze` on 
 - P4-G2: the revalidation checklist gains an item for acknowledged items still "relevance to be judged".
 - P4-I3: a Person step may name an actor a North Star page names, with a link; owner, delivery, and reviewing roles stay glossary roles.
 
+Analysis decisions, fifth pass (asked one per finding in `/speckit-analyze` on 2026-12-05; recorded in the spec with ids P5-C1 to P5-G2):
+- P5-C1 (critical, constitution): D-12-01 to D-12-03 cite DR-143 at the start of their Sources line; `check_015.py diagrams` enforces it.
+- P5-U1: new source ids are recorded in `sources-015.json` once assigned and never change; the generator resolves `[src:<key>]` anywhere on the page and in DR-143.
+- P5-G1: check P2 also checks each summary link's anchor, with negative test N17.
+- P5-I1: the license edge case puts the prerequisite in the capabilities used table and Cowork use in the Cost consideration line.
+- P5-G2: each task's commit stages `tasks.md` with its checkmark; T006 also stages `research.md` if T002 changed it.
+
 ### Edits
 
 - **New page**: `docs/12-appendix/engineering-projects.md`.
@@ -137,7 +144,7 @@ No change to the constitution, the traceability view, other section text, the ro
 
 **Storage**: Files in the Git repository; icons embedded as base64 in the diagram.
 
-**Testing**: `tools/validate-docs.ps1` with 0 failures and 0 warnings; negative tests N1 to N16; `check_015.py` (inventory completeness, diagram and table agreement, claims and scope); renders; reader checks; see [quickstart.md](./quickstart.md).
+**Testing**: `tools/validate-docs.ps1` with 0 failures and 0 warnings; negative tests N1 to N17; `check_015.py` (inventory completeness, diagram and table agreement, claims and scope); renders; reader checks; see [quickstart.md](./quickstart.md).
 
 **Target Platform**: GitHub rendering of Markdown, Mermaid, and `.drawio.svg` (light and dark themes; the diagram carries a white background); editing in draw.io
 
@@ -172,7 +179,7 @@ Evaluated against `.specify/memory/constitution.md` v1.4.0.
 | III. Layered, consistent views and traceability | Existing glossary components and roles only; no new component (FR-003); the traceability view below maps requirements to artifacts; the gap inventory traces every project to its gaps. | Pass |
 | IV. Secure, governed, compliant by design | Own account only, no admin actions, managed identities for automation, group-level data only, review before use, the section 06 route and risk tiers, regional instances for residency; a Security and compliance field per project. The one exception, pre-authorized routine sends, is bounded and recorded with owner, rationale, and expiry at the next quarterly review. | Pass |
 | V. Scalable, phased, measurable | Projects are placed by stage, ordered by dependencies, built once and extended per business unit and region, with success measures tied to section 09 KPIs, exit criteria, or completion checks. | Pass |
-| Source accuracy, naming, decision records | Capabilities verified 2026-12-03 and cited (S-566 onward); preview and planned labels; Learn names with renames noted; DR-143, with DR-110 amended. | Pass |
+| Source accuracy, naming, decision records | Capabilities verified 2026-12-03 and cited (S-566 onward); preview and planned labels; Learn names with renames noted; DR-143, with DR-110 amended, cited from D-12-01 to D-12-03 (P5-C1). | Pass |
 | Accessibility and confidentiality | Class marks as text; grayscale renders; alt text and descriptions; no identifiers, prices, or personal data. | Pass |
 | Conventional Commits and the PR compliance check | Applied; the pull request states the five-principle check and the planning decision. | Pass |
 
