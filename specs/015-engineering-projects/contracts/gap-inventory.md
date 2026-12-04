@@ -32,7 +32,7 @@ Every row gets exactly one:
 | project | `EP-nn` |
 | acknowledged item | The acknowledged items row name |
 | content work | The content work row name |
-| automation catalog task | The catalog task name |
+| automation catalog task | The catalog task name; the row counts for the task's building project, read from the catalog table (P3-I1) |
 | Microsoft product gap | The product gaps row name, or "inventory only" when it blocks or limits no project (FR-021) |
 | excluded | Empty; `reason` or `rule` required |
 
@@ -56,6 +56,6 @@ The "Rows" column is computed from the CSV, so the counts always match.
 - Every row has a disposition, and every `project` target is an active id on the page (SC-001).
 - Every exit criterion clause has `engineering` set, and every "yes" clause maps to a project or an acknowledged item (SC-002).
 - Every rule's row count equals the CSV count.
-- Every project on the page is the target of at least one row (SC-001).
+- Every project on the page is the target of at least one row, counting automation catalog task rows for their building project (SC-001; P3-I1).
 - Every acknowledged item, content work item, and product gap row on the page is the target of at least one row; an item appearing on several pages is one target (SC-023).
-- Every table row links every page of the inventory rows that point to it, and every project's Gaps field links every page of the inventory rows that point to the project (SC-023).
+- Every table row links every page of the inventory rows that point to it, and every project's Gaps field links every page of the inventory rows that point to the project, including its automation catalog task rows (SC-023).

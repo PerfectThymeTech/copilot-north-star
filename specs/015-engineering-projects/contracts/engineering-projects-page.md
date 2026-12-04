@@ -102,9 +102,9 @@ Rules:
 - `Class` may end in " (planned)" (FR-005).
 - `Gate criteria` is "none" for a project no gate needs; its `Stage` then follows the FR-003 placement rule, and its `Success measure` is a section 09 KPI or a completion check.
 - A pre-authorized routine send's full record appears once, in `Security and compliance`, in the data model's format; the step names only "pre-authorized routine send to <recipients>" ([data-model.md](../data-model.md#pre-authorized-routine-send)).
-- `Gaps` lists one item per documenting page: the page link and up to three of the main gap names on that page, then "and n more" where needed.
+- `Gaps` lists one item per documenting page: the page link and up to three of the main gap names on that page, then "and n more" where needed. It includes the pages of the automation catalog task rows the project builds (P3-I1).
 - A `Copilot or Cowork:` step names its capability exactly as in the capabilities used table, what it does, and the reviewer, and cites the source; it doesn't repeat the license, status, or data boundary.
-- About 150 to 250 words per entry, including the table.
+- About 150 to 250 words per entry, including the table but not the Gaps field; `check_015.py content` flags entries outside that range (P3-I3).
 
 ## Other tables
 
@@ -119,7 +119,7 @@ Rules:
 
 The acknowledged items subsection opens with one sentence naming the enterprise automation the page assumes, including examples that no documented gap points to; only items an inventory row points to are rows.
 
-Fields follow [data-model.md](../data-model.md). Catalog enhancements, acknowledged items, and content work rows name capabilities exactly as in the capabilities used table. An item appearing on several pages takes one row linking every page (FR-020, FR-021).
+Fields follow [data-model.md](../data-model.md). Catalog enhancements, acknowledged items, and content work rows name capabilities exactly as in the capabilities used table, with a reviewing role, and follow the review and approval rules as steps do. A catalog enhancements row counts as part of its building project, whose entry carries any Cowork cost consideration and pre-authorized routine send record (P3-U1). An item appearing on several pages takes one row linking every page (FR-020, FR-021).
 
 ## Content rules
 

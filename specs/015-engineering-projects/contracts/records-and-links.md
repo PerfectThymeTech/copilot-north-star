@@ -18,7 +18,7 @@ Everything outside the new page that the feature changes (FR-015, FR-016, FR-023
   - gap sources, the per-clause engineering test, and the snapshot gap inventory;
   - one project per fundable build outcome, built once for the organization, extended for business units, with regional instances where residency requires; only existing architecture components;
   - the three classes ("Copilot or Cowork", "Combined", "Automation only") derived from labeled work steps; custom-engine agents and Work IQ API callers count as tools;
-  - own account only, with the Microsoft 365 Admin agent read-only under an admin's own roles; no admin roles or tenant, license, or access changes by Copilot or Cowork; group-level data only; review before output is sent, published, or used; scheduled runs allowed, with pre-authorized routine sends bounded to Low-tier scenarios, fixed internal recipients, group-level content, and content that isn't itself a decision record, each recorded with an owner, a rationale, and an expiry at the next quarterly review;
+  - own account only, with the Microsoft 365 Admin agent read-only under an admin's own roles; no admin roles or tenant, license, or access changes by Copilot or Cowork; group-level data only; review before output is sent, published, or used; scheduled runs allowed, with pre-authorized routine sends bounded to Low-tier scenarios, fixed internal recipients, group-level content, and content that isn't itself a decision record, each recorded with its decision use, an owner, a rationale, and an expiry at the next quarterly review;
   - a capabilities used table stating each capability's license, status, and data boundary once; acknowledged items (inclusive, relevance to be judged, traced to the gap inventory), content work, Microsoft product gaps that block or limit a project, and catalog task enhancements, each naming the project that builds the task's automation;
   - projects that no gate criterion needs are placed at the stage their source page names, or Scale, with gate criterion "none", planned after the items their stage's gate needs and never enabling a capability ahead of its controls; this extends DR-110's rule that roadmap items tie to gate criteria;
   - success measures: an existing KPI or exit criterion where one fits, otherwise a labeled completion check; no new KPIs;
@@ -64,7 +64,7 @@ New term rows, `[S-001]` as source, each a North Star term:
 | Catalog task enhancement | An optional Copilot or Cowork addition to an automation catalog task; the task stays in the catalog |
 | Microsoft product gap | Something Microsoft doesn't document or provide that blocks or limits an engineering project, with its workaround |
 | Completion check | An observable done condition used as an engineering project's success measure when no KPI or exit criterion fits |
-| Pre-authorized routine send | The single exception to the review rule: a send in a Low-tier Cowork scheduled task to a fixed internal list, with group-level content, recorded with its owner, rationale, and expiry at the next quarterly review |
+| Pre-authorized routine send | The single exception to the review rule: a send in a Low-tier Cowork scheduled task to a fixed internal list, with group-level content, recorded with its decision use, owner, rationale, and expiry at the next quarterly review |
 
 ## Revalidation checklist (`docs/12-appendix/revalidation-checklist.md`)
 

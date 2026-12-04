@@ -86,6 +86,15 @@ Analysis decisions, second pass (asked one per finding in `/speckit-analyze` on 
 - I5: the R8 candidate table's license lifecycle automation row is indented like the others.
 - I6: FR-013 says the summary table opens the project listing, after the method, classes, and capabilities used subsections.
 
+Analysis decisions, third pass (asked one per finding in `/speckit-analyze` on 2026-12-04; recorded in the spec with ids P3-I1 to P3-U2):
+- P3-I1: an automation catalog task row counts for the task's building project, through the catalog table, in the SC-001 check and the project's Gaps field.
+- P3-A1: each pre-authorized routine send record names its decision use: "none", or the forum, linked, that reviews the content before deciding.
+- P3-I2: FR-004 and the Applicability class entity no longer put the prerequisite in steps; it stays in the capabilities used table.
+- P3-I3: the 150 to 250 words per entry exclude the Gaps field; `check_015.py content` flags entries outside the range.
+- P3-U1: a catalog enhancement counts as part of its building project (Cowork cost consideration, send record); review and approval rules and checks apply to table rows naming a Copilot or Cowork capability; acknowledged item enhancements name a reviewing role.
+- P3-D1: the catalog task reader scenario moves from US1 to US3; T014's method subsection links the catalog and the catalog task enhancements subsection without listing the tasks.
+- P3-U2: FR-014 and SC-021 list the relevance-mark check (P8) and the content check (P9).
+
 ### Edits
 
 - **New page**: `docs/12-appendix/engineering-projects.md`.

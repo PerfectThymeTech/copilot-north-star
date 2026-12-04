@@ -12,7 +12,7 @@ One coherent, fundable build outcome, owned by one workstream, built once for th
 |---|---|---|
 | Id | `EP-nn`, two digits, assigned in stage order at first publication; never reused or renumbered; new projects take the next free number | FR-003, SC-017 |
 | Name | Short noun phrase; unique | FR-003 |
-| `Gaps` | One item per documenting page: the page link and up to three of the main gap names on that page, then "and n more" where needed; the gap inventory holds the full mapping | FR-003, SC-001, SC-023 |
+| `Gaps` | One item per documenting page: the page link and up to three of the main gap names on that page, then "and n more" where needed; the gap inventory holds the full mapping, including the rows of the automation catalog tasks the project builds (P3-I1); not counted in the entry's 150 to 250 words (P3-I3) | FR-003, SC-001, SC-023 |
 | `Outcome` | One sentence: what exists when the project is done | FR-003 |
 | `Component` | One or more of the seven glossary architecture components, comma-separated | FR-003, SC-003 |
 | `Workstream` | One of: Licensing and cost; Governance and extensibility; Security and compliance; Integration; Adoption, measurement, and continuous evaluation | FR-003, FR-018 |
@@ -61,11 +61,12 @@ An exception to the review rule (FR-005), so it carries the fields constitution 
 | Scenario tier | Low under the section 04 risk tier criteria |
 | Content | Group-level only |
 | Effect | Changes no shared system, tenant configuration, license, or access; the send isn't itself a decision record, and recipients who use its content in a decision review it first in the forum that decides (analysis decision 2026-12-04 A1) |
+| Decision use | "none", or the forum, linked, that reviews the content before any decision, for example the section 03 monthly cost review (P3-A1) |
 | Owner | The accountable person whose account runs the Cowork scheduled task |
 | Rationale | One sentence |
 | Expiry | The next quarterly compliance review, where it is renewed or removed (FR-023) |
 
-The full record appears once, in the project's `Security and compliance` field, as "pre-authorized routine send to <recipients>; Low tier; group-level; owner <role>; rationale: <sentence>; expires at the next quarterly review". The work step names only "pre-authorized routine send to <recipients>". A send in a catalog enhancement is recorded in its building project's field (analysis decision 2026-12-04 U1).
+The full record appears once, in the project's `Security and compliance` field, as "pre-authorized routine send to <recipients>; Low tier; group-level; decision use: <none, or reviewed in <linked forum> before deciding>; owner <role>; rationale: <sentence>; expires at the next quarterly review". The work step names only "pre-authorized routine send to <recipients>". A send in a catalog enhancement is recorded in its building project's field (analysis decision 2026-12-04 U1).
 
 ## Gap inventory row
 
@@ -80,7 +81,7 @@ Committed as `specs/015-engineering-projects/gap-inventory.csv` ([gap inventory 
 | `text` | The item's text, whitespace-normalized |
 | `engineering` | For exit criterion clauses only: yes or no, with the R2 test |
 | `disposition` | project, acknowledged item, content work, automation catalog task, Microsoft product gap, or excluded |
-| `target` | The project id, the table row name, the catalog task, or empty for excluded |
+| `target` | The project id, the table row name, the catalog task (which counts for its building project, P3-I1), or empty for excluded |
 | `rule` | The disposition rule id (`GR-1` …) when the disposition comes from a rule; empty when written for the row |
 | `reason` | Required when `rule` is empty; short |
 | `snapshot` | The date the inventory was built |
@@ -138,6 +139,8 @@ Every capability the page names, in a step or in the catalog enhancements, ackno
 | Building project | The active project id that builds the task's automation |
 | Enhancement | Copilot or Cowork capability with source, or "none" with the reason |
 | Reviewing role | Glossary role, or "–" when the enhancement is "none" |
+
+An enhancement counts as part of its building project: that project's entry carries any Cowork cost consideration and the record of any pre-authorized routine send, and the review and approval rules apply to the row as to a step (P3-U1).
 
 ## Retired project
 

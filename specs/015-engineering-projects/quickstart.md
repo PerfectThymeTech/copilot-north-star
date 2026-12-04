@@ -31,7 +31,7 @@ python <session>\tools\check_015.py inventory specs/015-engineering-projects/gap
 Expected:
 - every row has one disposition, and every rule's row count matches `gap-inventory-rules.md`;
 - every exit criterion clause has an engineering judgment, and every "yes" maps to a project or an acknowledged item;
-- every active project, acknowledged item, content work item, and product gap on the page is the target of at least one row;
+- every active project, acknowledged item, content work item, and product gap on the page is the target of at least one row, with automation catalog task rows counting for their building project;
 - every table row, and every project's Gaps field, links every page of the inventory rows that point to it.
 
 (SC-001, SC-002, SC-023; [gap inventory contract](./contracts/gap-inventory.md))
@@ -69,10 +69,12 @@ python <session>\tools\check_015.py content docs/12-appendix/engineering-project
 Expected:
 - every "Copilot or Cowork:" step cites a source id; every "preview" claim has a date; every "planned" claim has an announcement source, a date, and a released fallback (SC-004);
 - no step reads row-level or per-user data (SC-020);
-- every pre-authorized routine send's step names the send and its recipients, and the project's Security and compliance field holds its one full record: a Low-tier scenario, a fixed internal list, group-level content, an owner, a rationale, and an expiry (SC-015);
+- every pre-authorized routine send's step names the send and its recipients, and the project's Security and compliance field holds its one full record: a Low-tier scenario, a fixed internal list, group-level content, a decision use, an owner, a rationale, and an expiry (SC-015);
 - every capability a step or a catalog enhancements, acknowledged items, or content work row names has one row in the capabilities used table, and no row is unused (SC-004);
 - no bare "scheduled task" or "scheduled prompt" appears without "Cowork" or "Copilot Chat" (FR-005);
 - every catalog enhancements row names an active building project (SC-007);
+- every catalog, acknowledged, or content work row that names a Copilot or Cowork capability names a reviewing role (SC-015, SC-022);
+- every project entry has 150 to 250 words without its Gaps field (FR-013);
 - "GitHub Copilot" appears zero times; Copilot Studio appears only in the scope statement; no Security Copilot experience is proposed (SC-006);
 - no prices (FR-017); every success measure is a KPI, an exit criterion, or a labeled completion check (SC-024).
 
