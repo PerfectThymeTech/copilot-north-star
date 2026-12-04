@@ -2,7 +2,7 @@
 
 **Feature**: [015-engineering-projects](../spec.md) | **Page**: `docs/12-appendix/engineering-projects.md`
 
-Three diagrams (spec clarification 2026-12-02; FR-014). Each has the fields the section checks require: `### D-12-nn – Title`, `**Tier**`, the diagram, `**Legend**`, `**Caption**`, `**Description**`, and `**Sources**`, and is listed in `docs/12-appendix/diagram-index.md` with section "12".
+Three diagrams (spec clarification 2026-12-02; FR-014). Each has the fields the section checks require: `### D-12-nn – Title`, `**Tier**`, the diagram, `**Legend**`, `**Caption**`, `**Description**`, and `**Sources**`, and is listed in `docs/12-appendix/diagram-index.md` with section "12". In D-12-01 and D-12-02, Mermaid node ids are `EPnn` (no hyphen), and each node label starts with `EP-nn`, so validator check P10 can compare them with the entries (P4-G1).
 
 ## D-12-01 – Engineering portfolio map
 
@@ -39,5 +39,5 @@ Three diagrams (spec clarification 2026-12-02; FR-014). Each has the fields the 
 ## Checks
 
 - Every active id appears once in D-12-01 and once in D-12-03 (US5); no project box has more than three product icons, and Copilot or Cowork is among them when a step uses them.
-- D-12-02's arrows equal the union of the entries' project dependencies.
+- D-12-01 shows every active id exactly once, and D-12-02's arrows equal the union of the entries' project dependencies; validator check P10 enforces both permanently, alongside `check_015.py diagrams` (P4-G1).
 - Renders in color and grayscale stay legible (SC-011).

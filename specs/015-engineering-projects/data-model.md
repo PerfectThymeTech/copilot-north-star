@@ -25,6 +25,7 @@ One coherent, fundable build outcome, owned by one workstream, built once for th
 | `Class` | "Copilot or Cowork", "Combined", or "Automation only", optionally followed by " (planned)" | FR-004, FR-005 |
 | `Security and compliance` | Identities (the person's own account, or a managed identity and its role); the most sensitive data (label or data class); audit evidence; any pre-authorized routine send; whether regional instances may be needed | FR-003, FR-005 |
 | Work steps | Three to six numbered steps (see Work step) | FR-003, FR-004 |
+| Cost consideration | Only when a step or the project's catalog enhancement uses Cowork: one line after the work steps, "**Cost consideration**: Cowork credits fall under the spending policy that already covers each person; no figures (section 03 forecast)." Steps don't repeat it, and it isn't counted in the entry's 150 to 250 words (P4-U2) | FR-005, FR-012 |
 | State | Active (in the summary table and entries) or retired (in the Retired projects table) | FR-013 |
 
 **Relationships**: a project closes one or more gaps, and a gap may be closed by several projects (many to many); a project depends on zero or more active projects (acyclic); a business unit's or region's gap maps to the same project id (FR-001).
@@ -37,7 +38,7 @@ One coherent, fundable build outcome, owned by one workstream, built once for th
 | Text | What the step does |
 | For `Copilot or Cowork:` | The capability, named exactly as in the capabilities used table (from [research R3](./research.md#r3-copilot-and-cowork-capabilities-for-work-steps)), what it does, the reviewing role, and the capability's source id; the license or billing, status, and data boundary are only in the table; "planned" with an announcement source, date, and released fallback where it applies; "pre-authorized routine send to <list>" where R5 allows it (see Pre-authorized routine send) |
 | For `Tool:` | The tool (firm default, optional example marked "the organization's choice", or a generic name), what it does, and its identity (managed identity for unattended work); custom-engine agents and Work IQ API callers are tools |
-| For `Person:` | The role and the decision or action |
+| For `Person:` | A glossary role, or another actor a North Star page names, with a link to that page (for example the site owner, P4-I3); and the decision or action |
 | Not done by Copilot or Cowork | When a step could look like Copilot or Cowork work but isn't, the step says why and names the alternative (FR-007) |
 
 **Class rule** (FR-004), with C = steps labeled `Copilot or Cowork:` and T = steps labeled `Tool:`:
@@ -80,7 +81,7 @@ Committed as `specs/015-engineering-projects/gap-inventory.csv` ([gap inventory 
 | `also` | Other source types the text matches, comma-separated, or empty |
 | `text` | The item's text, whitespace-normalized |
 | `engineering` | For exit criterion clauses only: yes or no, with the R2 test |
-| `disposition` | project, acknowledged item, content work, automation catalog task, Microsoft product gap, or excluded |
+| `disposition` | project, acknowledged item, content work, automation catalog task, Microsoft product gap, or excluded; an exit criterion clause with engineering "yes" is only project or acknowledged item (P4-A1) |
 | `target` | The project id, the table row name, the catalog task (which counts for its building project, P3-I1), or empty for excluded |
 | `rule` | The disposition rule id (`GR-1` …) when the disposition comes from a rule; empty when written for the row |
 | `reason` | Required when `rule` is empty; short |
@@ -140,7 +141,7 @@ Every capability the page names, in a step or in the catalog enhancements, ackno
 | Enhancement | Copilot or Cowork capability with source, or "none" with the reason |
 | Reviewing role | Glossary role, or "–" when the enhancement is "none" |
 
-An enhancement counts as part of its building project: that project's entry carries any Cowork cost consideration and the record of any pre-authorized routine send, and the review and approval rules apply to the row as to a step (P3-U1).
+An enhancement counts as part of its building project: that project's entry carries the Cost consideration line when the enhancement uses Cowork (P4-U2), and the record of any pre-authorized routine send, and the review and approval rules apply to the row as to a step (P3-U1).
 
 ## Retired project
 

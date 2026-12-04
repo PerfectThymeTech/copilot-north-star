@@ -30,18 +30,21 @@ A new block, `# ---------- Engineering projects portfolio (specs/015-engineering
 | P4 | Values | Workstream isn't one of the five; Stage isn't one of the five stages; Effort isn't S, M, L, or XL; Class isn't one of the three classes, optionally with " (planned)"; a Component value isn't a glossary architecture component; the Owner's leading role isn't a glossary role |
 | P5 | Work steps | An entry has no `**Work steps**:` list, fewer than three or more than six numbered steps, or a step that doesn't start with `Copilot or Cowork:`, `Tool:`, or `Person:` |
 | P6 | Class rule | The Class (without " (planned)") doesn't match the FR-004 rule for the step labels ([data-model.md](../data-model.md#work-step)), or no step is labeled `Copilot or Cowork:` or `Tool:` |
-| P7 | Dependencies | A Dependencies value names an `EP-nn` that isn't an active project or is placed at a later stage than the dependent project; a catalog enhancements row's Building project isn't an active project; or the dependencies form a cycle |
-| P8 | Relevance marks | An acknowledged items row's Relevance isn't exactly "relevance to be judged", "relevant", or "not relevant" |
+| P7 | Dependencies | A Dependencies value names an `EP-nn` that isn't an active project or is placed at a later stage than the dependent project; a catalog enhancements row's Building project isn't an active project (when that table is present); or the dependencies form a cycle |
+| P8 | Relevance marks | An acknowledged items row's Relevance isn't exactly "relevance to be judged", "relevant", or "not relevant" (when that table is present) |
 | P9 | Content rules | The page contains "GitHub Copilot", or a price pattern: a currency symbol or ISO code next to a number (`$`, `€`, `£`, `USD`, `EUR`, `GBP`) |
+| P10 | Diagram agreement | D-12-01's Mermaid block doesn't show every active id exactly once, or D-12-02's arrows differ from the dependencies between projects listed in the entries |
 
 Parsing:
 - Summary table: `Get-TableRows` after `Engineering projects: portfolio summary`; the id is the link text in the first cell.
 - Entries: `(?m)^#### (EP-\d{2}) – (.+)$`; an entry ends at the next heading of level 2 to 4. The field table is the first table in the entry; the steps are the numbered lines after `**Work steps**:`.
 - Retired projects: `Get-TableRows` after `Engineering projects: retired projects`, if present.
-- Catalog task enhancements: `Get-TableRows` after `Engineering projects: catalog task enhancements`; Building project is the second column.
+- Catalog task enhancements: `Get-TableRows` after `Engineering projects: catalog task enhancements`; Building project is the second column; if present.
 - Stage order: Foundation, Controlled pilot, Production, Scale, Agentic enterprise.
-- Acknowledged items: `Get-TableRows` after `Engineering projects: acknowledged items`; Relevance is the last column.
+- Acknowledged items: `Get-TableRows` after `Engineering projects: acknowledged items`; Relevance is the last column; if present.
 - Cycle check: depth-first search over the active ids.
+- P10: the Mermaid blocks after `### D-12-01 – ` and `### D-12-02 – `. Node ids are `EPnn`, read as `EP-nn`; D-12-01 holds each active id exactly once, and the `-->` arrows of D-12-02, from prerequisite to dependent project, equal the dependencies between projects in the entries. P10 is added in T033, once both diagrams exist.
+- The catalog task enhancements, acknowledged items, content work, and Microsoft product gaps tables are optional while the feature is built (P4-U1); T037 confirms all four are present.
 
 ## Negative tests
 
@@ -64,5 +67,6 @@ Each test edits the page in the working tree, runs `pwsh -NoProfile -File tools/
 | N13 | Set one entry's Component to "Automation platform" | P4 value (component) |
 | N14 | Set one catalog enhancements row's Building project to `EP-99` | P7 inactive building project |
 | N15 | Delete work steps from one entry until two remain | P5 step count |
+| N16 | Delete one arrow from D-12-02's Mermaid block | P10 diagram agreement |
 
-After N1 to N15 are restored, the full run reports 0 failures and 0 warnings (SC-011, SC-021).
+After N1 to N16 are restored, the full run reports 0 failures and 0 warnings (SC-011, SC-021).

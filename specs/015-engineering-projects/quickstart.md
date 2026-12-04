@@ -20,7 +20,7 @@ Expected: 0 failures and 0 warnings; a note accepts the page's length with its j
 
 ## Scenario 2: the portfolio checks catch broken pages
 
-Run negative tests N1 to N15 from the [validator contract](./contracts/validator-portfolio-checks.md#negative-tests), one at a time, restoring the page after each with `git checkout -- docs/12-appendix/engineering-projects.md`. Expected: each run fails with the named check; after the last restore, Scenario 1 passes again. (SC-021)
+Run negative tests N1 to N16 from the [validator contract](./contracts/validator-portfolio-checks.md#negative-tests), one at a time, restoring the page after each with `git checkout -- docs/12-appendix/engineering-projects.md`. Expected: each run fails with the named check; after the last restore, Scenario 1 passes again. (SC-021)
 
 ## Scenario 3: the gap inventory is complete
 
@@ -30,7 +30,8 @@ python <session>\tools\check_015.py inventory specs/015-engineering-projects/gap
 
 Expected:
 - every row has one disposition, and every rule's row count matches `gap-inventory-rules.md`;
-- every exit criterion clause has an engineering judgment, and every "yes" maps to a project or an acknowledged item;
+- every exit criterion clause has an engineering judgment, and every "yes" maps to a project or an acknowledged item, never to an automation catalog task;
+- the catalog task enhancements, acknowledged items, content work, and Microsoft product gaps tables are all on the page;
 - every active project, acknowledged item, content work item, and product gap on the page is the target of at least one row, with automation catalog task rows counting for their building project;
 - every table row, and every project's Gaps field, links every page of the inventory rows that point to it.
 
@@ -54,7 +55,7 @@ python <session>\tools\render_011.py docs/12-appendix/diagrams/engineering-proje
 Expected:
 - every active id appears once in D-12-01 and once in D-12-03;
 - no project box in D-12-03 shows more than three product icons, and Copilot or Cowork is among them when a step uses them;
-- D-12-02's arrows equal the project dependencies;
+- D-12-02's arrows equal the project dependencies (also validator check P10);
 - every icon in D-12-03 comes from a register row;
 - the color and grayscale renders are legible.
 
@@ -74,7 +75,8 @@ Expected:
 - no bare "scheduled task" or "scheduled prompt" appears without "Cowork" or "Copilot Chat" (FR-005);
 - every catalog enhancements row names an active building project (SC-007);
 - every catalog, acknowledged, or content work row that names a Copilot or Cowork capability names a reviewing role (SC-015, SC-022);
-- every project entry has 150 to 250 words without its Gaps field (FR-013);
+- every project entry has 150 to 250 words without its Gaps field and Cost consideration line (FR-013);
+- every project whose steps or catalog enhancement use Cowork has exactly one `**Cost consideration**:` line after its steps, and no other project has one (FR-005);
 - "GitHub Copilot" appears zero times; Copilot Studio appears only in the scope statement; no Security Copilot experience is proposed (SC-006);
 - no prices (FR-017); every success measure is a KPI, an exit criterion, or a labeled completion check (SC-024).
 

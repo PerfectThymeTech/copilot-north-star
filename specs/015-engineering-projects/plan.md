@@ -15,7 +15,7 @@ Add one appendix page, `docs/12-appendix/engineering-projects.md`, that lists th
 - **Copilot and Cowork answers**: every step uses a capability verified on Microsoft Learn or Microsoft Support on 2026-12-03 (R3). These include Copilot Chat and Copilot Chat scheduled prompts, Cowork and Cowork scheduled tasks, Researcher, Analyst, Copilot Notebooks, Copilot in Excel and Word, Agent Builder agents, the Microsoft 365 Admin agent, Planner Agent, Facilitator, and the Release Communications MCP server. Security Copilot experiences and pay-as-you-go agents stay out (R4).
 - **Page**: the section page standard, with the portfolio under Key considerations. It has a capabilities used table, a summary table, entries per stage, and four further tables: catalog task enhancements, acknowledged items, content work, and Microsoft product gaps ([page contract](./contracts/engineering-projects-page.md)).
 - **Diagrams**: D-12-01 (portfolio map) and D-12-02 (dependencies) in Mermaid; D-12-03 (workstream lanes with product icons) as a generated `.drawio.svg` with register icons ([diagrams contract](./contracts/diagrams.md)).
-- **Validator**: the page joins the section page checks, and a new block enforces checks P1 to P9, with negative tests N1 to N15 ([validator contract](./contracts/validator-portfolio-checks.md)).
+- **Validator**: the page joins the section page checks, and a new block enforces checks P1 to P10, with negative tests N1 to N16 ([validator contract](./contracts/validator-portfolio-checks.md)).
 - **Records**: DR-143, with DR-110 amended by it; sources from S-566; nine glossary terms; a revalidation checklist section; the contributing rule; links from the documentation home and three section pages ([records contract](./contracts/records-and-links.md)).
 
 ### Decisions
@@ -95,6 +95,16 @@ Analysis decisions, third pass (asked one per finding in `/speckit-analyze` on 2
 - P3-D1: the catalog task reader scenario moves from US1 to US3; T014's method subsection links the catalog and the catalog task enhancements subsection without listing the tasks.
 - P3-U2: FR-014 and SC-021 list the relevance-mark check (P8) and the content check (P9).
 
+Analysis decisions, fourth pass (asked one per finding in `/speckit-analyze` on 2026-12-04; recorded in the spec with ids P4-U1 to P4-I3):
+- P4-U1: the generator writes each of the four tables only once every row in its file is complete; P7's building-project check and P8 run only when their table is present; T025 adds the catalog link to the method subsection; T037 requires all four tables.
+- P4-U2: the Cowork cost consideration is one fixed "**Cost consideration**:" line after the work steps, exactly when a step or the project's catalog enhancement uses Cowork; it isn't counted in the entry's words.
+- P4-A1: an exit criterion clause that needs engineering gets "project" (a catalog task's building project when a task automates it) or "acknowledged item", never "automation catalog task".
+- P4-G1: validator check P10 keeps D-12-01 and D-12-02 in agreement with the entries, with negative test N16; Mermaid node ids are `EPnn`; the page is maintained by hand after the feature.
+- P4-I1: the rename note reads "being renamed Copilot Chat scheduled tasks".
+- P4-I2: FR-014 and SC-021 list P4's value checks.
+- P4-G2: the revalidation checklist gains an item for acknowledged items still "relevance to be judged".
+- P4-I3: a Person step may name an actor a North Star page names, with a link; owner, delivery, and reviewing roles stay glossary roles.
+
 ### Edits
 
 - **New page**: `docs/12-appendix/engineering-projects.md`.
@@ -127,7 +137,7 @@ No change to the constitution, the traceability view, other section text, the ro
 
 **Storage**: Files in the Git repository; icons embedded as base64 in the diagram.
 
-**Testing**: `tools/validate-docs.ps1` with 0 failures and 0 warnings; negative tests N1 to N15; `check_015.py` (inventory completeness, diagram and table agreement, claims and scope); renders; reader checks; see [quickstart.md](./quickstart.md).
+**Testing**: `tools/validate-docs.ps1` with 0 failures and 0 warnings; negative tests N1 to N16; `check_015.py` (inventory completeness, diagram and table agreement, claims and scope); renders; reader checks; see [quickstart.md](./quickstart.md).
 
 **Target Platform**: GitHub rendering of Markdown, Mermaid, and `.drawio.svg` (light and dark themes; the diagram carries a white background); editing in draw.io
 
@@ -193,7 +203,7 @@ flowchart LR
   S["Labeled work steps: Copilot or Cowork, Tool, Person"]
   C["Class: Copilot or Cowork, Combined, Automation only"]
   R["Section 10 roadmap item"]
-  V["Validator checks P1 to P9"]
+  V["Validator checks P1 to P10"]
   G --> I
   I --> P
   I --> A
@@ -252,7 +262,7 @@ specs/015-engineering-projects/
 ├── contracts/
 │   ├── engineering-projects-page.md     # Page structure, entries, tables, content rules
 │   ├── gap-inventory.md                 # Extraction, columns, dispositions, rules, checks
-│   ├── validator-portfolio-checks.md    # Section loop reuse, P1–P9, negative tests
+│   ├── validator-portfolio-checks.md    # Section loop reuse, P1–P10, negative tests
 │   ├── diagrams.md                      # D-12-01 to D-12-03
 │   └── records-and-links.md             # DR-143, sources, glossary, checklist, guide, links
 ├── checklists/

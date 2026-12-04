@@ -23,7 +23,7 @@ Everything outside the new page that the feature changes (FR-015, FR-016, FR-023
   - projects that no gate criterion needs are placed at the stage their source page names, or Scale, with gate criterion "none", planned after the items their stage's gate needs and never enabling a capability ahead of its controls; this extends DR-110's rule that roadmap items tie to gate criteria;
   - success measures: an existing KPI or exit criterion where one fits, otherwise a labeled completion check; no new KPIs;
   - ids never reused; retired projects listed.
-- **Consequences**: the validator checks the page like a section page and enforces the portfolio rules (P1 to P9); contributors state in pull requests whether gap changes affect the page; the quarterly review re-checks preview and planned claims, product gaps, and pre-authorized routine sends.
+- **Consequences**: the validator checks the page like a section page and enforces the portfolio rules (P1 to P10); contributors state in pull requests whether gap changes affect the page; the quarterly review re-checks preview and planned claims, product gaps, and pre-authorized routine sends.
 - **Affects**: 10-roadmap-maturity, 11-continuous-evaluation, 12-appendix, D-12-01, D-12-02, D-12-03
 - **Sources**: [S-001], [S-021], [S-487], [S-538], and the new capability sources the page cites.
 
@@ -73,6 +73,7 @@ A new section, `## Engineering projects items`, with "Pages to update: `[Enginee
 - planned claims: still announced, released, slipped, or withdrawn (S-487);
 - Microsoft product gaps: still open, or closed by a Microsoft change;
 - pre-authorized routine sends: still within the bounds;
+- acknowledged items still marked "relevance to be judged": judge each as relevant or not relevant (FR-008; P4-G2);
 - renames: Copilot Notebooks to Copilot Workspaces, Copilot Chat scheduled prompts to Copilot Chat scheduled tasks.
 
 ## Contributing guide (`docs/contributing.md`)

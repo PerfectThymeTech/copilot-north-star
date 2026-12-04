@@ -41,7 +41,7 @@ The ten required `##` headings appear in the validator's order. Content per head
 
 ## Key considerations subsections, in order
 
-Each is a `###` heading starting with "Engineering projects: " (unique across the documentation, so no duplicate-heading warning). Subsections 1 and 2 are hand-written and come before the generated region, which runs from subsection 3 up to `## Recommendations`; the generator refuses to run if either lies inside it.
+Each is a `###` heading starting with "Engineering projects: " (unique across the documentation, so no duplicate-heading warning). Subsections 1 and 2 are hand-written and come before the generated region, which runs from subsection 3 up to `## Recommendations`; the generator refuses to run if either lies inside it. Subsections 6 to 9 appear once every row of their table is complete, in US2 and US3 (P4-U1).
 
 1. `### Engineering projects: how the portfolio is built`: the six gap source types, the per-clause engineering test, the snapshot date and size of the gap inventory (kept with the feature specification, not linked), and the dispositions. Labeled "North Star default, adjustable".
 2. `### Engineering projects: classes and work steps`: the class table and rule, including the "(planned)" rule with fallback labels; the three step labels; the review rule and its single exception, with its record fields; scheduled runs; the Microsoft 365 Admin agent read-only; and custom-engine agents and Work IQ API callers counting as tools.
@@ -92,7 +92,9 @@ The first table after its heading:
 
 1. Tool: … (the organization's choice; managed identity).
 2. Copilot or Cowork: Cowork drafts … for the site owner; the security and compliance reviewer reviews it before it is sent [S-021].
-3. Person: The site owner …
+3. Person: The [site owner](../05-security-compliance-responsible-ai/oversharing-remediation.md) …
+
+**Cost consideration**: Cowork credits fall under the spending policy that already covers each person; no figures (section 03 forecast).
 ```
 
 Rules:
@@ -104,7 +106,8 @@ Rules:
 - A pre-authorized routine send's full record appears once, in `Security and compliance`, in the data model's format; the step names only "pre-authorized routine send to <recipients>" ([data-model.md](../data-model.md#pre-authorized-routine-send)).
 - `Gaps` lists one item per documenting page: the page link and up to three of the main gap names on that page, then "and n more" where needed. It includes the pages of the automation catalog task rows the project builds (P3-I1).
 - A `Copilot or Cowork:` step names its capability exactly as in the capabilities used table, what it does, and the reviewer, and cites the source; it doesn't repeat the license, status, or data boundary.
-- About 150 to 250 words per entry, including the table but not the Gaps field; `check_015.py content` flags entries outside that range (P3-I3).
+- A project whose steps or catalog enhancement use Cowork has exactly one `**Cost consideration**:` line after the steps, in the wording above; other projects have none, and steps don't repeat it (P4-U2).
+- About 150 to 250 words per entry, including the table but not the Gaps field or the Cost consideration line; `check_015.py content` flags entries outside that range (P3-I3).
 
 ## Other tables
 
@@ -119,13 +122,13 @@ Rules:
 
 The acknowledged items subsection opens with one sentence naming the enterprise automation the page assumes, including examples that no documented gap points to; only items an inventory row points to are rows.
 
-Fields follow [data-model.md](../data-model.md). Catalog enhancements, acknowledged items, and content work rows name capabilities exactly as in the capabilities used table, with a reviewing role, and follow the review and approval rules as steps do. A catalog enhancements row counts as part of its building project, whose entry carries any Cowork cost consideration and pre-authorized routine send record (P3-U1). An item appearing on several pages takes one row linking every page (FR-020, FR-021).
+Fields follow [data-model.md](../data-model.md). Catalog enhancements, acknowledged items, and content work rows name capabilities exactly as in the capabilities used table, with a reviewing role, and follow the review and approval rules as steps do. A catalog enhancements row counts as part of its building project, whose entry carries the Cost consideration line when it uses Cowork, and any pre-authorized routine send record (P3-U1, P4-U2). An item appearing on several pages takes one row linking every page (FR-020, FR-021).
 
 ## Content rules
 
 - No prices, rates, or commercial terms (FR-017).
 - The page never names GitHub Copilot and proposes no out-of-scope Copilot product (FR-009, research R4).
 - Every capability claim carries a source id; preview claims carry "preview" and a date; planned claims carry "planned", the announcement source, the date checked, and a released fallback (FR-005).
-- Scheduled runs always name the product, "Cowork scheduled task" or "Copilot Chat scheduled prompt", never a bare "scheduled task"; the rename of Copilot Chat scheduled prompts is noted once, with the drafts-only rule.
-- Glossary names and roles only; "the organization's choice" marks optional examples (FR-006).
+- Scheduled runs always name the product, "Cowork scheduled task" or "Copilot Chat scheduled prompt", never a bare "scheduled task"; the rename is noted once, with the drafts-only rule, as "being renamed Copilot Chat scheduled tasks" (P4-I1).
+- Glossary names; owner, delivery, and reviewing roles are glossary roles. A `Person:` step may also name another actor that a North Star page names, for example the site owner, with a link to that page (P4-I3). "The organization's choice" marks optional examples (FR-006).
 - Links are relative; the gap inventory isn't linked from `docs/`.
