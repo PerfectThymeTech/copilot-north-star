@@ -13,10 +13,10 @@ Add one appendix page, `docs/12-appendix/engineering-projects.md`, that lists th
 - **Gap inventory**: a session script extracts every documented gap in sections 01 to 11 (772 items on 2026-12-03) into `specs/015-engineering-projects/gap-inventory.csv`. Each item gets one source type and one disposition, written per row or taken from a recorded rule (R1). Exit criterion clauses are merged into whole clauses and judged against the engineering test (R2).
 - **Portfolio**: about 20 candidate projects across all five workstreams (R8), each one build outcome on existing architecture components. The final list, ids, and classes come from the full inventory.
 - **Copilot and Cowork answers**: every step uses a capability verified on Microsoft Learn or Microsoft Support on 2026-12-03 (R3). These include Copilot Chat, Cowork and its scheduled tasks, Researcher, Analyst, Copilot Notebooks, Copilot in Excel and Word, Agent Builder agents, the Microsoft 365 Admin agent, Planner Agent, Facilitator, and the Release Communications MCP server. Security Copilot experiences and pay-as-you-go agents stay out (R4).
-- **Page**: the section page standard, with the portfolio under Key considerations. It has a summary table, entries per stage, and four further tables: catalog task enhancements, acknowledged items, content work, and Microsoft product gaps ([page contract](./contracts/engineering-projects-page.md)).
+- **Page**: the section page standard, with the portfolio under Key considerations. It has a capabilities used table, a summary table, entries per stage, and four further tables: catalog task enhancements, acknowledged items, content work, and Microsoft product gaps ([page contract](./contracts/engineering-projects-page.md)).
 - **Diagrams**: D-12-01 (portfolio map) and D-12-02 (dependencies) in Mermaid; D-12-03 (workstream lanes with product icons) as a generated `.drawio.svg` with register icons ([diagrams contract](./contracts/diagrams.md)).
-- **Validator**: the page joins the section page checks, and a new block enforces checks P1 to P9, with negative tests N1 to N11 ([validator contract](./contracts/validator-portfolio-checks.md)).
-- **Records**: DR-143, with DR-110 amended by it; sources from S-566; eight glossary terms; a revalidation checklist section; the contributing rule; links from the documentation home and three section pages ([records contract](./contracts/records-and-links.md)).
+- **Validator**: the page joins the section page checks, and a new block enforces checks P1 to P9, with negative tests N1 to N12 ([validator contract](./contracts/validator-portfolio-checks.md)).
+- **Records**: DR-143, with DR-110 amended by it; sources from S-566; nine glossary terms; a revalidation checklist section; the contributing rule; links from the documentation home and three section pages ([records contract](./contracts/records-and-links.md)).
 
 ### Decisions
 
@@ -47,17 +47,32 @@ Clarification decisions (spec, 2026-12-01 to 2026-12-03; 40 answers in nine roun
 - group-level content;
 - no change to systems, configuration, licenses, or access, and no decision use.
 
-Copilot Chat scheduled prompts produce drafts only (R5). To meet Principle IV, each pre-authorized send also records an owner, a rationale, and an expiry at the next quarterly review ([data-model.md](./data-model.md#pre-authorized-send)).
+Copilot Chat scheduled prompts produce drafts only (R5). To meet Principle IV, each pre-authorized routine send also records an owner, a rationale, and an expiry at the next quarterly review ([data-model.md](./data-model.md#pre-authorized-routine-send)).
 
 Plan-phase choices without a new spec decision (research):
 - the inventory as CSV with source-type precedence (R1);
 - clause merge rules (R2);
-- Admin agent for questions and summaries only (R6);
+- Admin agent read-only, for questions and summaries only (R6; analysis decision K1);
 - firm defaults and optional examples (R7);
 - page structure and reuse of the section loop (R10);
 - product icon nodes inside project boxes in D-12-03 (R11);
 - DR-110 amended by DR-143 (R12);
 - current Learn names, with renames noted (R14).
+
+Analysis decisions (asked one per finding in `/speckit-analyze` on 2026-12-03; recorded in the spec as "analysis decision 2026-12-03"):
+- K1: the Microsoft 365 Admin agent is allowed read-only, for questions and summaries under the admin's own roles, never proposing or confirming a change (FR-010).
+- C1: the spec itself requires each pre-authorized routine send to record an owner, a rationale, and an expiry at the next quarterly review (FR-005, SC-015), as Principle IV requires of any exception.
+- U1: a capabilities used table states each capability's license or billing, status, and data boundary once; steps name the capability, what it does, and the reviewer, and cite the source.
+- G1: every catalog task names the project that builds its automation; a license lifecycle automation project (Licensing and cost, from Scale) builds the monthly inactivity check and the license review notices.
+- U2: a project's Gaps field lists one item per documenting page, with up to three gap names and "and n more".
+- I1: a project depends only on projects at the same or an earlier stage, checked by P7 with negative test N12.
+- I2: examples of enterprise automation that no documented gap points to appear only in the assumption statement, not as acknowledged item rows.
+- I3: D-12-03 shows up to three product icons per project, always including Copilot or Cowork when a step uses them.
+- A1: the "(planned)" mark compares the class with each planned step replaced by its released fallback's label.
+- A2: FR-007's example reason reads "deterministic processing, data movement, or a system identity".
+- T1: "pre-authorized routine send" everywhere, with a ninth glossary term.
+- I4: the spec uses the extraction's figures (772 items, about 730 after merging clause fragments).
+- G2: `check_015.py inventory` checks that table rows and Gaps fields link every page of the inventory rows that target them.
 
 ### Edits
 
@@ -66,7 +81,7 @@ Plan-phase choices without a new spec decision (research):
 - **Appendix records**:
   - `decision-log.md`: DR-143, and DR-110's "Amended by" line;
   - `source-register.md`: S-566 onward, plus "Used in" updates;
-  - `glossary.md`: eight terms;
+  - `glossary.md`: nine terms;
   - `diagram-index.md`: three rows;
   - `revalidation-checklist.md`: the new section;
   - `icon-register.md` and `images/icon-sheet.drawio.svg`: only if D-12-03 needs a new row.
@@ -91,7 +106,7 @@ No change to the constitution, the traceability view, other section text, the ro
 
 **Storage**: Files in the Git repository; icons embedded as base64 in the diagram.
 
-**Testing**: `tools/validate-docs.ps1` with 0 failures and 0 warnings; negative tests N1 to N11; `check_015.py` (inventory completeness, diagram and table agreement, claims and scope); renders; reader checks; see [quickstart.md](./quickstart.md).
+**Testing**: `tools/validate-docs.ps1` with 0 failures and 0 warnings; negative tests N1 to N12; `check_015.py` (inventory completeness, diagram and table agreement, claims and scope); renders; reader checks; see [quickstart.md](./quickstart.md).
 
 **Target Platform**: GitHub rendering of Markdown, Mermaid, and `.drawio.svg` (light and dark themes; the diagram carries a white background); editing in draw.io
 
@@ -133,7 +148,7 @@ Evaluated against `.specify/memory/constitution.md` v1.4.0.
 **Post-design re-check (after Phase 1)**: Pass.
 - The contracts keep every step's claim sourced and labeled.
 - The validator enforces the portfolio rules, so later edits can't break them.
-- The pre-authorized send carries owner, rationale, and expiry.
+- The pre-authorized routine send carries owner, rationale, and expiry.
 - No NEEDS CLARIFICATION remains.
 
 ## Design Views
@@ -193,7 +208,7 @@ The product-specific view is D-12-03, "Engineering projects and the Microsoft pr
 |---|---|---|---|
 | FR-001, FR-003, FR-013, FR-017, FR-018 | Engineering projects page: summary table and entries | D-12-01, D-12-02 | [S-001], section pages |
 | FR-002 | Gap inventory CSV and rules file | – | – |
-| FR-004 to FR-007, FR-010, FR-011, FR-022 | Work steps, classes, shared implications section | D-12-03 | R3 sources (S-566 onward, existing ids) |
+| FR-004 to FR-007, FR-010, FR-011, FR-022 | Work steps, classes, capabilities used table, shared implications section | D-12-03 | R3 sources (S-566 onward, existing ids) |
 | FR-008, FR-012, FR-020, FR-021 | Acknowledged items, catalog enhancements, content work, product gaps tables | – | As cited per row |
 | FR-009 | Content rules and check P9 | – | – |
 | FR-014, FR-019 | Validator: section loop and portfolio block; negative tests | – | – |

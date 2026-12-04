@@ -18,12 +18,12 @@ Everything outside the new page that the feature changes (FR-015, FR-016, FR-023
   - gap sources, the per-clause engineering test, and the snapshot gap inventory;
   - one project per fundable build outcome, built once for the organization, extended for business units, with regional instances where residency requires; only existing architecture components;
   - the three classes ("Copilot or Cowork", "Combined", "Automation only") derived from labeled work steps; custom-engine agents and Work IQ API callers count as tools;
-  - own account only; no admin roles or tenant, license, or access changes by Copilot or Cowork; group-level data only; review before output is sent, published, or used; scheduled runs allowed, with pre-authorized routine sends bounded to Low-tier scenarios, fixed internal recipients, and group-level content;
-  - acknowledged items (inclusive, relevance to be judged), content work, Microsoft product gaps that block or limit a project, and catalog task enhancements;
+  - own account only, with the Microsoft 365 Admin agent read-only under an admin's own roles; no admin roles or tenant, license, or access changes by Copilot or Cowork; group-level data only; review before output is sent, published, or used; scheduled runs allowed, with pre-authorized routine sends bounded to Low-tier scenarios, fixed internal recipients, and group-level content, each recorded with an owner, a rationale, and an expiry at the next quarterly review;
+  - a capabilities used table stating each capability's license, status, and data boundary once; acknowledged items (inclusive, relevance to be judged, traced to the gap inventory), content work, Microsoft product gaps that block or limit a project, and catalog task enhancements, each naming the project that builds the task's automation;
   - projects that no gate criterion needs are placed at the stage their source page names, or Scale, with gate criterion "none", planned after the items their stage's gate needs and never enabling a capability ahead of its controls; this extends DR-110's rule that roadmap items tie to gate criteria;
   - success measures: an existing KPI or exit criterion where one fits, otherwise a labeled completion check; no new KPIs;
   - ids never reused; retired projects listed.
-- **Consequences**: the validator checks the page like a section page and enforces the portfolio rules (P1 to P9); contributors state in pull requests whether gap changes affect the page; the quarterly review re-checks preview and planned claims, product gaps, and pre-authorized sends.
+- **Consequences**: the validator checks the page like a section page and enforces the portfolio rules (P1 to P9); contributors state in pull requests whether gap changes affect the page; the quarterly review re-checks preview and planned claims, product gaps, and pre-authorized routine sends.
 - **Affects**: 10-roadmap-maturity, 11-continuous-evaluation, 12-appendix, D-12-01, D-12-02, D-12-03
 - **Sources**: [S-001], [S-021], [S-487], [S-538], and the new capability sources the page cites.
 
@@ -64,10 +64,11 @@ New term rows, `[S-001]` as source, each a North Star term:
 | Catalog task enhancement | An optional Copilot or Cowork addition to an automation catalog task; the task stays in the catalog |
 | Microsoft product gap | Something Microsoft doesn't document or provide that blocks or limits an engineering project, with its workaround |
 | Completion check | An observable done condition used as an engineering project's success measure when no KPI or exit criterion fits |
+| Pre-authorized routine send | The single exception to the review rule: a send in a Low-tier Cowork scheduled task to a fixed internal list, with group-level content, recorded with its owner, rationale, and expiry at the next quarterly review |
 
 ## Revalidation checklist (`docs/12-appendix/revalidation-checklist.md`)
 
-A new section, `## Engineering projects items`, with "Pages to update: [Engineering projects](./engineering-projects.md)" and checkbox items for:
+A new section, `## Engineering projects items`, with "Pages to update: `[Engineering projects](./engineering-projects.md)`" and checkbox items for:
 - preview claims and their dates;
 - planned claims: still announced, released, slipped, or withdrawn (S-487);
 - Microsoft product gaps: still open, or closed by a Microsoft change;
@@ -76,13 +77,13 @@ A new section, `## Engineering projects items`, with "Pages to update: [Engineer
 
 ## Contributing guide (`docs/contributing.md`)
 
-Under "Commits and pull requests", one rule (FR-023): a pull request that adds, changes, or removes a Deferred detail entry, a known limitation, or a manual procedure states in its description whether it affects the [engineering projects page](./12-appendix/engineering-projects.md), and updates the page in the same pull request if it does. The follow-up topics list gets no new entry.
+Under "Commits and pull requests", one rule (FR-023): a pull request that adds, changes, or removes a Deferred detail entry, a known limitation, or a manual procedure states in its description whether it affects the `[engineering projects page](./12-appendix/engineering-projects.md)`, and updates the page in the same pull request if it does. The follow-up topics list gets no new entry.
 
 ## Documentation home (`docs/README.md`)
 
 - Sections table, 12 Appendix row: add "engineering projects" to the purpose list.
 - Appendix pages line: add `[engineering projects](./12-appendix/engineering-projects.md)`.
-- "Where each requested topic lives": add the row "Engineering projects to run Copilot and Cowork at scale | [12 Appendix](./12-appendix/engineering-projects.md)".
+- "Where each requested topic lives": add the row "Engineering projects to run Copilot and Cowork at scale | `[12 Appendix](./12-appendix/engineering-projects.md)`".
 
 ## Section pages: one link each
 

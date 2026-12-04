@@ -34,7 +34,7 @@ Every decision below resolves an open design point in the [plan](./plan.md). The
   | Deferred detail (other) | 41 |
   | **Total** | **772** |
 
-  The spec's estimate of about 830 counted overlapping matches more than once; 772 is the de-duplicated figure. Section 10 holds 203 items (142 of them clauses), section 11 101, section 08 90, and section 09 78.
+  The spec's estimate of about 830 counted overlapping matches more than once; 772 is the de-duplicated figure, which the spec now uses (analysis decision I4). Section 10 holds 203 items (142 of them clauses), section 11 101, section 08 90, and section 09 78.
 - **Rationale**: CSV keeps 750+ rows reviewable in a diff and sortable for the completeness checks (SC-001, SC-002), and it lives outside `docs/` as FR-002 requires. Precedence makes each item's primary type unambiguous.
 - **Alternatives considered**: a Markdown table (unwieldy at this size); a session-only file (completeness couldn't be reviewed in the pull request); counting every pattern match (double counts).
 
@@ -86,7 +86,7 @@ Verified 2026-12-03. "New" marks sources to register (R12); existing ids are alr
 - **Rationale**: FR-009 and the constitution's source-accuracy rule.
 - **Alternatives considered**: naming them with a caveat (the page would advertise out-of-scope products).
 
-## R5. Scheduled Copilot and Cowork runs and pre-authorized sends
+## R5. Scheduled Copilot and Cowork runs and pre-authorized routine sends
 
 - **Decision** (planning decision 2026-12-03, recorded in the spec):
   - A work step may use a Cowork scheduled task or a Copilot Chat scheduled prompt under the accountable person's own account.
@@ -96,14 +96,14 @@ Verified 2026-12-03. "New" marks sources to register (R12); existing ids are alr
     - the recipients are a fixed internal list named in the project;
     - the content is group-level;
     - the action changes no shared system, tenant configuration, license, or access and doesn't feed a decision.
-  - Each pre-authorized send appears in its work step ("pre-authorized send to …") and in the project's Security and compliance field, and the revalidation checklist lists them for the quarterly review (FR-023).
+  - Each pre-authorized routine send appears in its work step ("pre-authorized routine send to …") and in the project's Security and compliance field, and the revalidation checklist lists them for the quarterly review (FR-023).
   - The offline behavior of a scheduled Cowork run that needs approval isn't documented; it goes in the Microsoft product gaps table if a project relies on it.
 - **Rationale**: Microsoft documents both capabilities as running unattended under the user's identity, so they don't conflict with FR-010; the bounds keep the exception testable and tied to existing North Star risk tiers.
-- **Alternatives considered**: drafting only, with no pre-authorized sends (recommended, not chosen); no scheduled runs (would ignore a documented capability the request asks about).
+- **Alternatives considered**: drafting only, with no pre-authorized routine sends (recommended, not chosen); no scheduled runs (would ignore a documented capability the request asks about).
 
 ## R6. Microsoft 365 Admin agent
 
-- **Decision**: steps use the Admin agent only for questions and summaries, for example "Summarize all my messages related to Copilot" in Message center, under the admin's own roles. Steps don't use it to change licenses, settings, or access, even though it can propose changes with admin confirmation.
+- **Decision**: steps use the Admin agent only for questions and summaries, for example "Summarize all my messages related to Copilot" in Message center, under the admin's own roles. Steps don't use it to change licenses, settings, or access, even though it can propose changes with admin confirmation. Analysis decision K1 records this in FR-010: read-only, under the admin's own roles, never proposing or confirming a change.
 - **Rationale**: keeps FR-010 simple and checkable: Copilot never changes tenant configuration, licenses, or access in a program process. The Admin agent is a Microsoft agent, so its steps are labeled "Copilot or Cowork:" (FR-004).
 - **Alternatives considered**: allowing confirmed writes (blurs FR-010 and the managed-identity default for licensing group changes in section 11).
 
@@ -129,6 +129,7 @@ Verified 2026-12-03. "New" marks sources to register (R12); existing ids are alr
   | Support and adoption help agent | Adoption, measurement, and continuous evaluation | Microsoft 365 Copilot experience | Controlled pilot (support channel); also Production (support targets met) | Copilot or Cowork | Support channel and FAQ answered manually |
   | Consolidated measurement platform: store, restricted load step, reporting views | Adoption, measurement, and continuous evaluation (delivered by the platform owner, section 09) | Observability | Production (store running with snapshots); also Scale (reporting views for six audiences) | Combined | Section 09 store, snapshots, short-history sources |
   | Cost data pipeline, showback, and unit cost | Licensing and cost | Observability | Production (monthly showback); also Scale (unit cost per successful task, optimization review) | Combined | Beta cost API, per-service benchmarks, meter-level forecasting |
+| License lifecycle automation: monthly inactivity check, licensing group changes, and license review notices | Licensing and cost | Control plane | Scale (gate criterion "none"; the automation catalog automates license tasks from Scale) | Combined | Catalog tasks that no project owning their data builds (analysis decision G1) |
   | Extension release pipeline for Copilot extensions | Governance and extensibility | Extensibility plane | Production (pipeline live for Medium and High) | Combined | Dev, test, and production separation; release approval |
   | Extension and integration inventory with registry reconciliation | Governance and extensibility | Control plane | Production (registry owners complete; integration inventory complete); also Scale (inventory reconciles, recertification on schedule, retirement tested) | Combined | Registry export automation; governance record fields Agent 365 doesn't hold |
   | AI incident containment playbooks | Security and compliance | Control plane | Production (incident containment tested); also Agentic enterprise (containment playbooks tested) | Automation only | Beta agent identity disable; delegated-only package block |
@@ -142,26 +143,28 @@ Verified 2026-12-03. "New" marks sources to register (R12); existing ids are alr
   | Release intelligence and feature evaluation workspace | Adoption, measurement, and continuous evaluation | Control plane | Gate criterion "none"; placed at the stage section 11 names for change intake | Combined | Message center intake, roadmap tracking, evaluation records |
   | Runtime risk signal routing | Security and compliance | Observability | Agentic enterprise (runtime risk monitoring) | Automation only | May become an acknowledged item (security log ingestion) |
 
+  Building projects for the eight catalog tasks (analysis decision G1): Message center intake, the release intelligence and feature evaluation workspace; the monthly inactivity check and licensing group changes, and the license review notices, license lifecycle automation; the monthly re-enablement record, champion coverage and re-enablement tooling; source snapshots and the restricted load step, and the KPI extract, the consolidated measurement platform; evidence pack assembly, the gate evidence workspace; showback, the cost data pipeline.
+
 - **Rationale**: every candidate traces to at least one exit criterion clause or Deferred entry; all five workstreams are covered (FR-018); each is a single build outcome (FR-003).
 - **Alternatives considered**: one project per gap (rejected in clarification); fixing the list in the plan (the full inventory may change it).
 
 ## R9. Preliminary tables: acknowledged items, content work, product gaps, catalog enhancements
 
-- **Acknowledged items** (inclusive, all marked "relevance to be judged"): identity lifecycle (Entra ID Governance lifecycle workflows remove leavers), group-based licensing, ITSM ticket routing, security log ingestion (Purview and Defender alerts into the SIEM), release pipelines (general CI/CD), endpoint management (device compliance for Conditional Access), automatic labeling (Purview auto-labeling), access reviews, and any further item the inventory finds.
+- **Acknowledged items** (inclusive, all marked "relevance to be judged"; only items that inventory rows point to become rows, and examples no documented gap points to are named only in the page's assumption statement, analysis decision I2). Candidates: identity lifecycle (Entra ID Governance lifecycle workflows remove leavers), group-based licensing, ITSM ticket routing, security log ingestion (Purview and Defender alerts into the SIEM), release pipelines (general CI/CD), endpoint management (device compliance for Conditional Access), automatic labeling (Purview auto-labeling), access reviews, and any further item the inventory finds.
 - **Content work** (one row per distinct item): certification evidence templates per tier (deferred on eight pages); registry review runbook; forum agenda and minutes templates (Facilitator can draft minutes); council onboarding and decision templates; governance review agendas and evidence pack templates; governance operations runbooks; responsible AI assessment templates; framework-specific control mappings; tenant-specific runbooks (site remediation, incidents); the label taxonomy and DLP policy catalog. Items needing legal judgment, such as country-specific works council requirements, are excluded with that reason.
 - **Microsoft product gaps** (only those blocking or limiting a project): Copilot Cost Management API in beta; no documented spending policy management API; Cowork access after license removal not documented; agent identity disable in beta; package block delegated only; the usage report status conflict; the Message center connector in preview and not listing posts; Analyst code execution not documented; offline approval behavior of scheduled Cowork runs not documented.
 - **Catalog enhancements** (all eight tasks):
 
-  | Task | Copilot or Cowork enhancement |
-  |---|---|
-  | Message center intake | The Admin agent or a Cowork scheduled task with the Release Communications MCP server drafts a weekly digest for the platform owner |
-  | Monthly inactivity check and licensing group changes | None: per-user data and group changes stay with the automation (FR-010, FR-011) |
-  | License review notices | Copilot in Word drafts the notice text; sending stays with the automation |
-  | Monthly re-enablement record | Copilot drafts the summary from the group-level record |
-  | Source snapshots and the restricted load step | None: row-level data and deterministic processing |
-  | KPI extract | Copilot in Excel or Analyst drafts the narrative from the group-level extract |
-  | Evidence pack assembly | Copilot Notebooks drafts the evidence narrative from the pack's group-level items |
-  | Showback | A Low-tier Cowork scheduled task sends the monthly group-level summary to the fixed cost owner list (pre-authorized, R5) |
+  | Task | Building project (candidate) | Copilot or Cowork enhancement |
+  |---|---|---|
+  | Message center intake | Release intelligence and feature evaluation workspace | The Admin agent (read-only) or a Cowork scheduled task with the Release Communications MCP server drafts a weekly digest for the platform owner |
+  | Monthly inactivity check and licensing group changes | License lifecycle automation | None: per-user data and group changes stay with the automation (FR-010, FR-011) |
+  | License review notices | License lifecycle automation | Copilot in Word drafts the notice text; sending stays with the automation |
+  | Monthly re-enablement record | Champion coverage and re-enablement tooling | Copilot drafts the summary from the group-level record |
+  | Source snapshots and the restricted load step | Consolidated measurement platform | None: row-level data and deterministic processing |
+  | KPI extract | Consolidated measurement platform | Copilot in Excel or Analyst drafts the narrative from the group-level extract |
+  | Evidence pack assembly | Gate evidence workspace | Copilot Notebooks drafts the evidence narrative from the pack's group-level items |
+  | Showback | Cost data pipeline, showback, and unit cost | A Low-tier Cowork scheduled task sends the monthly group-level summary to the fixed cost owner list (pre-authorized routine send, R5) |
 
 - **Rationale**: shows the implementation what each table holds; the final rows come from the inventory.
 - **Alternatives considered**: none; these follow the spec.
@@ -170,6 +173,7 @@ Verified 2026-12-03. "New" marks sources to register (R12); existing ids are alr
 
 - **Decision**:
   - The page uses the section page standard (FR-014): front matter with `section: 12-appendix`, `status: foundation`, `diagram-style: reference`, and a `length-justification`; the ten required headings in order.
+  - A generated `### Engineering projects: capabilities used` subsection holds one row per capability the steps name, with its license or billing, status, data boundary, and source, so steps don't repeat them (analysis decision U1).
   - The portfolio lives under "Key considerations" as `### Engineering projects: …` subsections, and each project is a `#### EP-nn – Name` heading with a fixed field table and a `**Work steps**:` numbered list ([page contract](./contracts/engineering-projects-page.md)).
   - The validator appends the page to its section page list with the appendix folder as its section, so every section check applies unchanged, including the `D-12-` id prefix and the icon checks. A new portfolio block runs checks P1 to P9 ([validator contract](./contracts/validator-portfolio-checks.md)).
 - **Rationale**: reusing the section loop gives FR-014's checks with a small change; the fixed field names make the portfolio machine-checkable (spec clarification 2026-12-02).
@@ -180,17 +184,17 @@ Verified 2026-12-03. "New" marks sources to register (R12); existing ids are alr
 - **Decision**:
   - D-12-01 "Engineering portfolio map" (generic): a Mermaid flowchart with one subgraph per stage and project nodes labeled with id, short name, workstream, and class mark; no edges.
   - D-12-02 "Engineering project dependencies" (generic): a Mermaid flowchart of the project ids with one arrow per dependency, left to right by stage.
-  - D-12-03 "Engineering projects and the Microsoft products they combine" (product-specific): a session diagram spec rendered by the session generator into `docs/12-appendix/diagrams/engineering-projects.drawio.svg`; five workstream lanes, each project a box with the icons of its products, using register rows; optional examples are labeled "organization's choice" in the Legend. New register rows (for example Microsoft Fabric) are added only if the diagram shows them.
+  - D-12-03 "Engineering projects and the Microsoft products they combine" (product-specific): a session diagram spec rendered by the session generator into `docs/12-appendix/diagrams/engineering-projects.drawio.svg`; five workstream lanes, each project a box with up to three icons of its products, always including Copilot or Cowork when a step uses them (analysis decision I3), using register rows; optional examples are labeled "organization's choice" in the Legend. New register rows (for example Microsoft Fabric) are added only if the diagram shows them.
 - **Rationale**: matches the spec's three diagrams (clarification 2026-12-02) and the repository's two-tier pattern.
 - **Alternatives considered**: drawing D-12-01 in draw.io (the generic tier uses Mermaid throughout).
 
 ## R12. Records, sources, and links
 
 - **Decision**:
-  - **DR-143** "Engineering project portfolio": gap sources, the engineering test, applicability classes and labels, the acknowledged-item, content work, and product gap rules, scope, interim appendix placement, scheduled runs with pre-authorized sends, and the stage placement of projects that no gate criterion needs as an extension of the section 10 roadmap rule.
-  - **Glossary**: engineering project, applicability class, work step, acknowledged item, content work item, catalog task enhancement, Microsoft product gap, completion check.
+  - **DR-143** "Engineering project portfolio": gap sources, the engineering test, applicability classes and labels, the acknowledged-item, content work, and product gap rules, scope, interim appendix placement, scheduled runs with pre-authorized routine sends, and the stage placement of projects that no gate criterion needs as an extension of the section 10 roadmap rule.
+  - **Glossary**: engineering project, applicability class, work step, acknowledged item, content work item, catalog task enhancement, Microsoft product gap, completion check, pre-authorized routine send.
   - **Sources**: S-566 onward for the new rows in R3 that the page cites; none is registered unless cited (the validator fails on uncited sources).
-  - **Revalidation checklist**: an "Engineering projects items" section covering preview claims, planned claims, product gaps, and pre-authorized sends.
+  - **Revalidation checklist**: an "Engineering projects items" section covering preview claims, planned claims, product gaps, and pre-authorized routine sends.
   - **Contributing guide**: the FR-023 pull-request rule.
   - **Links**: the documentation home (appendix row, appendix pages line, topic table), and the Related sections of Roadmap planning, Maturity assessment, and Automation catalog.
   - **Diagram index**: rows for D-12-01 to D-12-03 with section "12".

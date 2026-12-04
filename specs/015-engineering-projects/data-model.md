@@ -12,14 +12,14 @@ One coherent, fundable build outcome, owned by one workstream, built once for th
 |---|---|---|
 | Id | `EP-nn`, two digits, assigned in stage order at first publication; never reused or renumbered; new projects take the next free number | FR-003, SC-017 |
 | Name | Short noun phrase; unique | FR-003 |
-| `Gaps` | One or more links to the pages that document the gaps, each with a short gap name | FR-003, SC-001 |
+| `Gaps` | One item per documenting page: the page link and up to three of the main gap names on that page, then "and n more" where needed; the gap inventory holds the full mapping | FR-003, SC-001, SC-023 |
 | `Outcome` | One sentence: what exists when the project is done | FR-003 |
 | `Component` | One or more of the seven glossary architecture components, comma-separated | FR-003, SC-003 |
 | `Workstream` | One of: Licensing and cost; Governance and extensibility; Security and compliance; Integration; Adoption, measurement, and continuous evaluation | FR-003, FR-018 |
-| `Owner` | A glossary role; defaults to the workstream owner. Another role may deliver it when a cited page assigns the work: "program lead (delivered by the platform owner, [section 09](…))" | FR-003 |
+| `Owner` | A glossary role; defaults to the workstream owner. Another role may deliver it when a cited page assigns the work: "program lead (delivered by the platform owner, `[section 09](…)`)" | FR-003 |
 | `Stage` | One of the five stages; the earliest stage whose gate needs the project, or, with gate criterion "none", the stage its source page names, or Scale | FR-003, SC-010 |
 | `Gate criteria` | The gate criterion clause it serves at its stage, plus later ones it also serves; or "none" | FR-003 |
-| `Dependencies` | Project ids, North Star prerequisites with links, or "none" | FR-003, FR-013 |
+| `Dependencies` | Project ids placed at the same or an earlier stage, North Star prerequisites with links, or "none" | FR-003, FR-013, SC-010 |
 | `Effort` | S, M, L, or XL (relative, undefined) | FR-003 |
 | `Success measure` | A section 09 KPI or section 10 exit criterion where one fits; otherwise "Completion check: …" | FR-003, SC-024 |
 | `Class` | "Copilot or Cowork", "Combined", or "Automation only", optionally followed by " (planned)" | FR-004, FR-005 |
@@ -35,7 +35,7 @@ One coherent, fundable build outcome, owned by one workstream, built once for th
 |---|---|
 | Label | Exactly one of `Copilot or Cowork:`, `Tool:`, `Person:` at the start of the list item |
 | Text | What the step does |
-| For `Copilot or Cowork:` | The capability (from [research R3](./research.md#r3-copilot-and-cowork-capabilities-for-work-steps)), what it does, the license or billing prerequisite, the reviewing role, the data boundary, and a source id; "planned" with an announcement source, date, and released fallback where it applies; "pre-authorized send to <list>" where R5 allows it (see Pre-authorized send) |
+| For `Copilot or Cowork:` | The capability, named exactly as in the capabilities used table (from [research R3](./research.md#r3-copilot-and-cowork-capabilities-for-work-steps)), what it does, the reviewing role, and the capability's source id; the license or billing, status, and data boundary are only in the table; "planned" with an announcement source, date, and released fallback where it applies; "pre-authorized routine send to <list>" where R5 allows it (see Pre-authorized routine send) |
 | For `Tool:` | The tool (firm default, optional example marked "the organization's choice", or a generic name), what it does, and its identity (managed identity for unattended work); custom-engine agents and Work IQ API callers are tools |
 | For `Person:` | The role and the decision or action |
 | Not done by Copilot or Cowork | When a step could look like Copilot or Cowork work but isn't, the step says why and names the alternative (FR-007) |
@@ -49,9 +49,9 @@ One coherent, fundable build outcome, owned by one workstream, built once for th
 | 0 | ≥ 1 | Automation only |
 | 0 | 0 | Not a project (people only) |
 
-A class ends in " (planned)" when the class would differ without the planned steps.
+For the " (planned)" mark, the class is computed again with each planned step replaced by its released fallback's label (`Copilot or Cowork` for a released Copilot or Cowork capability, `Tool` for another tool, `Person` for a manual procedure). The class ends in " (planned)" when that class differs, and the fallback version must still have at least one `Copilot or Cowork:` or `Tool:` step.
 
-## Pre-authorized send
+## Pre-authorized routine send
 
 An exception to the review rule (FR-005), so it carries the fields constitution Principle IV requires of any exception.
 
@@ -64,7 +64,7 @@ An exception to the review rule (FR-005), so it carries the fields constitution 
 | Rationale | One sentence |
 | Expiry | The next quarterly compliance review, where it is renewed or removed (FR-023) |
 
-It appears in the work step and in the project's `Security and compliance` field as "pre-authorized send: <recipients>; owner <role>; expires at the next quarterly review".
+It appears in the work step and in the project's `Security and compliance` field as "pre-authorized routine send: <recipients>; owner <role>; expires at the next quarterly review".
 
 ## Gap inventory row
 
@@ -87,6 +87,8 @@ Committed as `specs/015-engineering-projects/gap-inventory.csv` ([gap inventory 
 A second section of the same file isn't possible in CSV, so the rules live in `specs/015-engineering-projects/gap-inventory-rules.md`: one row per rule with id, statement, and row count (FR-002).
 
 ## Acknowledged item
+
+Only items that rows of the gap inventory point to. Examples of enterprise automation that no documented gap points to are named only in the page's statement of assumed enterprise automation.
 
 | Field | Rule |
 |---|---|
@@ -112,11 +114,27 @@ A second section of the same file isn't possible in CSV, so the rules live in `s
 | Workaround | Interim workaround or manual procedure |
 | Tracking | Link to section 11 change intake |
 
+## Capability entry
+
+One row of the capabilities used table (FR-005).
+
+| Field | Rule |
+|---|---|
+| Capability | The name steps use, for example "Cowork scheduled task" or "Researcher agent" |
+| Used for | What program steps use it for |
+| License or billing | The prerequisite; the Cowork row also states that credits fall under the spending policy that already covers the person |
+| Status | GA, preview with date, or rolling out |
+| Data boundary | The person's permissions, sensitivity labels, and DLP, plus any capability-specific limit |
+| Source | Source id |
+
+Every capability a step names has exactly one row, and no row is unused.
+
 ## Catalog task enhancement
 
 | Field | Rule |
 |---|---|
 | Task | Linked to the automation catalog and the task's home page |
+| Building project | The active project id that builds the task's automation |
 | Enhancement | Copilot or Cowork capability with source, or "none" with the reason |
 | Reviewing role | Glossary role, or "–" when the enhancement is "none" |
 
@@ -157,4 +175,4 @@ Acknowledged items move from "relevance to be judged" to "relevant" or "not rele
 | Catalog task enhancements | 8 |
 | Diagrams | 3 (D-12-01 to D-12-03) |
 | New sources | about 8 to 11 (S-566 onward) |
-| New glossary terms | 8 |
+| New glossary terms | 9 |

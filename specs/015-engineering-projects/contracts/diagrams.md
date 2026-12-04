@@ -27,7 +27,7 @@ Three diagrams (spec clarification 2026-12-02; FR-014). Each has the fields the 
 
 - **Tier**: product-specific; `docs/12-appendix/diagrams/engineering-projects.drawio.svg`, embedded with `![alt](./diagrams/engineering-projects.drawio.svg)`.
 - **Source**: a session diagram spec, `12-engineering-projects.json`, rendered by the session generator (`gen_reference.py`) exactly like the 97 existing diagrams, with uncompressed draw.io XML and embedded icons; under 400 KB.
-- **Layout**: five horizontal lanes (level-0 groups), one per workstream, numbered 1 to 5 with markers. Each project is a level-1 group box inside its lane, titled with its id and short name. Inside each project box sit up to three icon nodes, one per Microsoft product its work steps use, each captioned with the product's register name, so the icon checks compare them with every other diagram (I-CON). Copilot steps show the Copilot logo (Microsoft 365 Copilot) or the family logo (Copilot Chat, Copilot Cowork); a project with more than three products shows the three its steps rely on most and lists the rest in the Description. No dependency arrows.
+- **Layout**: five horizontal lanes (level-0 groups), one per workstream, numbered 1 to 5 with markers. Each project is a level-1 group box inside its lane, titled with its id and short name. Inside each project box sit up to three icon nodes, one per Microsoft product its work steps use, always including Copilot or Cowork when a step uses them, each captioned with the product's register name, so the icon checks compare them with every other diagram (I-CON). Copilot steps show the Copilot logo (Microsoft 365 Copilot) or the family logo (Copilot Chat, Copilot Cowork); a project with more than three products shows the three its steps rely on most and lists the rest in the Description. No dependency arrows.
 - **Icons**: only register rows (`docs/12-appendix/icon-register.md`). A product without a row gets one added, with its source and kind, before the diagram is generated (FR-014). The validator's icon checks apply.
 - **Steps** (the page uses `diagram-style: reference`): five numbered items, one per lane, naming its projects and products.
 - **Legend**: lanes are workstreams; boxes are projects; icons are the Microsoft products the project combines with Copilot and Cowork; products marked "(the organization's choice)" are optional examples; icon sources with the register link and the DR-142 logo attribution, as on other product-specific diagrams.
@@ -38,6 +38,6 @@ Three diagrams (spec clarification 2026-12-02; FR-014). Each has the fields the 
 
 ## Checks
 
-- Every active id appears once in D-12-01 and once in D-12-03 (US5).
+- Every active id appears once in D-12-01 and once in D-12-03 (US5); no project box has more than three product icons, and Copilot or Cowork is among them when a step uses them.
 - D-12-02's arrows equal the union of the entries' project dependencies.
 - Renders in color and grayscale stay legible (SC-011).

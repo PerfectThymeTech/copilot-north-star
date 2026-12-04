@@ -20,7 +20,7 @@ Expected: 0 failures and 0 warnings; a note accepts the page's length with its j
 
 ## Scenario 2: the portfolio checks catch broken pages
 
-Run negative tests N1 to N11 from the [validator contract](./contracts/validator-portfolio-checks.md#negative-tests), one at a time, restoring the page after each with `git checkout -- docs/12-appendix/engineering-projects.md`. Expected: each run fails with the named check; after the last restore, Scenario 1 passes again. (SC-021)
+Run negative tests N1 to N12 from the [validator contract](./contracts/validator-portfolio-checks.md#negative-tests), one at a time, restoring the page after each with `git checkout -- docs/12-appendix/engineering-projects.md`. Expected: each run fails with the named check; after the last restore, Scenario 1 passes again. (SC-021)
 
 ## Scenario 3: the gap inventory is complete
 
@@ -31,7 +31,8 @@ python <session>\tools\check_015.py inventory specs/015-engineering-projects/gap
 Expected:
 - every row has one disposition, and every rule's row count matches `gap-inventory-rules.md`;
 - every exit criterion clause has an engineering judgment, and every "yes" maps to a project or an acknowledged item;
-- every active project, acknowledged item, content work item, and product gap on the page is the target of at least one row.
+- every active project, acknowledged item, content work item, and product gap on the page is the target of at least one row;
+- every table row, and every project's Gaps field, links every page of the inventory rows that point to it.
 
 (SC-001, SC-002, SC-023; [gap inventory contract](./contracts/gap-inventory.md))
 
@@ -52,6 +53,7 @@ python <session>\tools\render_011.py docs/12-appendix/diagrams/engineering-proje
 
 Expected:
 - every active id appears once in D-12-01 and once in D-12-03;
+- no project box in D-12-03 shows more than three product icons, and Copilot or Cowork is among them when a step uses them;
 - D-12-02's arrows equal the project dependencies;
 - every icon in D-12-03 comes from a register row;
 - the color and grayscale renders are legible.
@@ -67,7 +69,9 @@ python <session>\tools\check_015.py content docs/12-appendix/engineering-project
 Expected:
 - every "Copilot or Cowork:" step cites a source id; every "preview" claim has a date; every "planned" claim has an announcement source, a date, and a released fallback (SC-004);
 - no step reads row-level or per-user data (SC-020);
-- every pre-authorized send names a Low-tier scenario, a fixed internal list, and group-level content, and appears in the Security and compliance field (SC-015);
+- every pre-authorized routine send names a Low-tier scenario, a fixed internal list, group-level content, an owner, a rationale, and an expiry, and appears in the Security and compliance field (SC-015);
+- every capability a step names has one row in the capabilities used table, and no row is unused (SC-004);
+- every catalog enhancements row names an active building project (SC-007);
 - "GitHub Copilot" appears zero times; Copilot Studio appears only in the scope statement; no Security Copilot experience is proposed (SC-006);
 - no prices (FR-017); every success measure is a KPI, an exit criterion, or a labeled completion check (SC-024).
 
@@ -76,7 +80,7 @@ Expected:
 Expected:
 - DR-143 is present, and DR-110 has its "Amended by" line;
 - the new sources are registered and cited, with no uncited source (the validator also checks this);
-- the eight glossary terms, the revalidation checklist section, and the contributing rule are present;
+- the nine glossary terms, the revalidation checklist section, and the contributing rule are present;
 - the documentation home, Roadmap planning, Maturity assessment, and Automation catalog link to the page;
 - the diagram index lists D-12-01 to D-12-03.
 

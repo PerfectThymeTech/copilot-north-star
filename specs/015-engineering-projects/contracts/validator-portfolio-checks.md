@@ -30,7 +30,7 @@ A new block, `# ---------- Engineering projects portfolio (specs/015-engineering
 | P4 | Values | Workstream isn't one of the five; Stage isn't one of the five stages; Effort isn't S, M, L, or XL; Class isn't one of the three classes, optionally with " (planned)"; a Component value isn't a glossary architecture component; the Owner's leading role isn't a glossary role |
 | P5 | Work steps | An entry has no `**Work steps**:` list, fewer than three or more than six numbered steps, or a step that doesn't start with `Copilot or Cowork:`, `Tool:`, or `Person:` |
 | P6 | Class rule | The Class (without " (planned)") doesn't match the FR-004 rule for the step labels ([data-model.md](../data-model.md#work-step)), or no step is labeled `Copilot or Cowork:` or `Tool:` |
-| P7 | Dependencies | A Dependencies value names an `EP-nn` that isn't an active project, or the dependencies form a cycle |
+| P7 | Dependencies | A Dependencies value names an `EP-nn` that isn't an active project or is placed at a later stage than the dependent project; a catalog enhancements row's Building project isn't an active project; or the dependencies form a cycle |
 | P8 | Relevance marks | An acknowledged items row's Relevance isn't exactly "relevance to be judged", "relevant", or "not relevant" |
 | P9 | Content rules | The page contains "GitHub Copilot", or a price pattern: a currency symbol or ISO code next to a number (`$`, `€`, `£`, `USD`, `EUR`, `GBP`) |
 
@@ -38,6 +38,8 @@ Parsing:
 - Summary table: `Get-TableRows` after `Engineering projects: portfolio summary`; the id is the link text in the first cell.
 - Entries: `(?m)^#### (EP-\d{2}) – (.+)$`; an entry ends at the next heading of level 2 to 4. The field table is the first table in the entry; the steps are the numbered lines after `**Work steps**:`.
 - Retired projects: `Get-TableRows` after `Engineering projects: retired projects`, if present.
+- Catalog task enhancements: `Get-TableRows` after `Engineering projects: catalog task enhancements`; Building project is the second column.
+- Stage order: Foundation, Controlled pilot, Production, Scale, Agentic enterprise.
 - Acknowledged items: `Get-TableRows` after `Engineering projects: acknowledged items`; Relevance is the last column.
 - Cycle check: depth-first search over the active ids.
 
@@ -58,5 +60,6 @@ Each test edits the page in the working tree, runs `pwsh -NoProfile -File tools/
 | N9 | Set one acknowledged item's Relevance to "maybe" | P8 relevance mark |
 | N10 | Add "USD 5" to one entry's Outcome | P9 price |
 | N11 | Rename the diagram id D-12-03 to D-11-99 on the page | Section check: id doesn't match the section number |
+| N12 | Make one Foundation project depend on a Production project | P7 later-stage dependency |
 
-After N1 to N11 are restored, the full run reports 0 failures and 0 warnings (SC-011, SC-021).
+After N1 to N12 are restored, the full run reports 0 failures and 0 warnings (SC-011, SC-021).
