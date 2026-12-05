@@ -148,6 +148,7 @@ flowchart LR
 - [ITSM integration](../08-integration-workflows/itsm-integration.md)
 - [Measurement data foundation](../09-measurement-kpis/measurement-data-foundation.md)
 - [Evidence packs](../10-roadmap-maturity/evidence-packs.md)
+- [Engineering projects](../12-appendix/engineering-projects.md)
 
 ## References
 

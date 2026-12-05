@@ -288,11 +288,11 @@
 - No row also appears as a project.
 - (SC-007, SC-012, SC-022, SC-023)
 
-- [ ] T022 [P] [US3] Write the acknowledged items in `<session>\portfolio-015\tables\acknowledged.json` (FR-008):
+- [X] T022 [P] [US3] Write the acknowledged items in `<session>\portfolio-015\tables\acknowledged.json` (FR-008):
   - inclusive: every distinct item that inventory rows with the disposition "acknowledged item" point to. An R9 example that no inventory row points to (for example endpoint management or access reviews) isn't a row; it goes in the `assumed` list, which the subsection's opening sentence names (analysis decision I2);
   - one row per distinct item, linking every page where it appears, with its likely mechanism, an optional Copilot or Cowork enhancement with source and reviewing role (or "none"), and the relevance "relevance to be judged";
   - name each capability exactly as in research R3 and the capabilities used table; T025 adds any missing row (analysis decision 2026-12-04 I2).
-- [ ] T023 [P] [US3] Write the catalog task enhancements in `<session>\portfolio-015\tables\catalog.json` (FR-012):
+- [X] T023 [P] [US3] Write the catalog task enhancements in `<session>\portfolio-015\tables\catalog.json` (FR-012):
   - eight rows, one per automation catalog task, each linking the `[automation catalog](../11-continuous-evaluation/automation-catalog.md)` and the task's home page;
   - each row names its building project, an active id from T008 (analysis decision G1);
   - start from the R9 table and verify each enhancement against R3;
@@ -301,12 +301,12 @@
   - restate no triggers, APIs, or manual procedures;
   - reviewing role, or "–" when the enhancement is "none";
   - name each capability exactly as in research R3 and the capabilities used table; T025 adds any missing row (analysis decision 2026-12-04 I2).
-- [ ] T024 [P] [US3] Write the content work items in `<session>\portfolio-015\tables\content-work.json` (FR-020):
+- [X] T024 [P] [US3] Write the content work items in `<session>\portfolio-015\tables\content-work.json` (FR-020):
   - one row per distinct item from the inventory's "content work" rows, linking every page that defers it, for example certification evidence templates per tier (deferred on eight pages), the registry review runbook, and forum agenda and minutes templates;
   - each row gives the drafting capability with its source (for example Facilitator for minutes, or Copilot in Word for templates) and the reviewing and owning glossary role;
   - items needing legal judgment, such as country-specific works council requirements, stay excluded in the inventory with that reason;
   - name each drafting capability exactly as in research R3 and the capabilities used table; T025 adds any missing row (analysis decision 2026-12-04 I2).
-- [ ] T025 [US3] Publish and link (depends on T022–T024):
+- [X] T025 [US3] Publish and link (depends on T022–T024):
   - add any missing `tables\capabilities.json` row, from research R3, for a capability T022 to T024 name, and, for each catalog enhancement that uses Cowork, any pre-authorized routine send's full record in its building project's Security and compliance field; the generator adds the `**Cost consideration**:` line to that project's entry (analysis decisions 2026-12-04 I2, A1, and U1; P3-U1; P4-U2);
   - add to the catalog sentence of `### Engineering projects: how the portfolio is built` a link to `#engineering-projects-catalog-task-enhancements` (P4-U1);
   - run `gen_portfolio_015.py`;
