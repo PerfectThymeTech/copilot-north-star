@@ -48,7 +48,7 @@ New rows from S-566, only for sources the page cites ([research R3](../research.
 | Draft and add content with Copilot in Word | https://support.microsoft.com/en-us/word/copilot/draft-and-add-content-with-copilot-in-word |
 | Add knowledge sources in Agent Builder | https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge |
 
-Existing rows whose facts the page relies on (S-006, S-021, S-538 for Cowork scheduled tasks and pre-authorization; S-498; S-487) get "12" added to "Used in" and, where the note lacks the fact, a note update with the 2026 re-check date. Each URL is fetched again at implementation; a changed page updates the claim.
+Existing rows whose facts the page relies on (S-006, S-021, S-538 for Cowork scheduled prompts and pre-authorization; S-498; S-487) get "12" added to "Used in" and, where the note lacks the fact, a note update with the 2026 re-check date. Each URL is fetched again at implementation; a changed page updates the claim.
 
 ## Glossary (`docs/12-appendix/glossary.md`)
 
@@ -64,7 +64,7 @@ New term rows, `[S-001]` as source, each a North Star term:
 | Catalog task enhancement | An optional Copilot or Cowork addition to an automation catalog task; the task stays in the catalog |
 | Microsoft product gap | Something Microsoft doesn't document or provide that blocks or limits an engineering project, with its workaround |
 | Completion check | An observable done condition used as an engineering project's success measure when no KPI or exit criterion fits |
-| Pre-authorized routine send | The single exception to the review rule: a send in a Low-tier Cowork scheduled task to a fixed internal list, with group-level content, recorded with its decision use, owner, rationale, and expiry at the next quarterly review |
+| Pre-authorized routine send | The single exception to the review rule: a send in a Low-tier Cowork scheduled prompt to a fixed internal list, with group-level content, recorded with its decision use, owner, rationale, and expiry at the next quarterly review |
 
 ## Revalidation checklist (`docs/12-appendix/revalidation-checklist.md`)
 

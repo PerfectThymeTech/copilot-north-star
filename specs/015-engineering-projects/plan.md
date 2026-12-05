@@ -12,7 +12,7 @@ Add one appendix page, `docs/12-appendix/engineering-projects.md`, that lists th
 
 - **Gap inventory**: a session script extracts every documented gap in sections 01 to 11 (772 items on 2026-12-03) into `specs/015-engineering-projects/gap-inventory.csv`. Each item gets one source type and one disposition, written per row or taken from a recorded rule (R1). Exit criterion clauses are merged into whole clauses and judged against the engineering test (R2).
 - **Portfolio**: about 20 candidate projects across all five workstreams (R8), each one build outcome on existing architecture components. The final list, ids, and classes come from the full inventory.
-- **Copilot and Cowork answers**: every step uses a capability verified on Microsoft Learn or Microsoft Support on 2026-12-03 (R3). These include Copilot Chat and Copilot Chat scheduled prompts, Cowork and Cowork scheduled tasks, Researcher, Analyst, Copilot Notebooks, Copilot in Excel and Word, Agent Builder agents, the Microsoft 365 Admin agent, Planner Agent, Facilitator, and the Release Communications MCP server. Security Copilot experiences and pay-as-you-go agents stay out (R4).
+- **Copilot and Cowork answers**: every step uses a capability verified on Microsoft Learn or Microsoft Support on 2026-12-03 (R3). These include Copilot Chat and Copilot Chat scheduled prompts, Cowork and Cowork scheduled prompts, Researcher, Analyst, Copilot Notebooks, Copilot in Excel and Word, Agent Builder agents, the Microsoft 365 Admin agent, Planner Agent, Facilitator, and the Release Communications MCP server. Security Copilot experiences and pay-as-you-go agents stay out (R4).
 - **Page**: the section page standard, with the portfolio under Key considerations. It has a capabilities used table, a summary table, entries per stage, and four further tables: catalog task enhancements, acknowledged items, content work, and Microsoft product gaps ([page contract](./contracts/engineering-projects-page.md)).
 - **Diagrams**: D-12-01 (portfolio map) and D-12-02 (dependencies) in Mermaid; D-12-03 (workstream lanes with product icons) as a generated `.drawio.svg` with register icons ([diagrams contract](./contracts/diagrams.md)).
 - **Validator**: the page joins the section page checks, and a new block enforces checks P1 to P10, with negative tests N1 to N17 ([validator contract](./contracts/validator-portfolio-checks.md)).
@@ -41,7 +41,7 @@ Clarification decisions (spec, 2026-12-01 to 2026-12-03; 40 answers in nine roun
 - completion checks;
 - GitHub Copilot not named.
 
-**Planning decision (2026-12-03)**: Microsoft Learn documents that Cowork scheduled tasks run unattended as the user who created them, can have actions pre-authorized, and that Copilot Chat scheduled prompts run unattended with approval only in the prompt wording. The user chose to allow scheduled runs, including pre-authorized routine sends recorded per project. The spec records this as a planning decision. It bounds "low-risk" to:
+**Planning decision (2026-12-03)**: Microsoft Learn documents that Cowork scheduled prompts run unattended as the user who created them, can have actions pre-authorized, and that Copilot Chat scheduled prompts run unattended with approval only in the prompt wording. The user chose to allow scheduled runs, including pre-authorized routine sends recorded per project. The spec records this as a planning decision. It bounds "low-risk" to:
 - a Low-tier Cowork scenario;
 - a fixed internal recipient list;
 - group-level content;
@@ -111,6 +111,8 @@ Analysis decisions, fifth pass (asked one per finding in `/speckit-analyze` on 2
 - P5-G1: check P2 also checks each summary link's anchor, with negative test N17.
 - P5-I1: the license edge case puts the prerequisite in the capabilities used table and Cowork use in the Cost consideration line.
 - P5-G2: each task's commit stages `tasks.md` with its checkmark; T006 also stages `research.md` if T002 changed it.
+
+Implementation decision (2026-12-05): source re-verification (T002) found that Microsoft's Cowork page calls Cowork's recurring runs "scheduled prompts"; the artifacts now say "Cowork scheduled prompt" instead of "Cowork scheduled task" (analysis decision T1 is otherwise unchanged).
 
 ### Edits
 

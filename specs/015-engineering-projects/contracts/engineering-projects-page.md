@@ -129,6 +129,6 @@ Fields follow [data-model.md](../data-model.md). Catalog enhancements, acknowled
 - No prices, rates, or commercial terms (FR-017).
 - The page never names GitHub Copilot and proposes no out-of-scope Copilot product (FR-009, research R4).
 - Every capability claim carries a source id; preview claims carry "preview" and a date; planned claims carry "planned", the announcement source, the date checked, and a released fallback (FR-005).
-- Scheduled runs always name the product, "Cowork scheduled task" or "Copilot Chat scheduled prompt", never a bare "scheduled task"; the rename is noted once, with the drafts-only rule, as "being renamed Copilot Chat scheduled tasks" (P4-I1).
+- Scheduled runs always name the product, "Cowork scheduled prompt" or "Copilot Chat scheduled prompt", never a bare "scheduled task"; the rename is noted once, with the drafts-only rule, as "being renamed Copilot Chat scheduled tasks" (P4-I1).
 - Glossary names; owner, delivery, and reviewing roles are glossary roles. A `Person:` step may also name another actor that a North Star page names, for example the site owner, with a link to that page (P4-I3). "The organization's choice" marks optional examples (FR-006).
 - Links are relative; the gap inventory isn't linked from `docs/`.

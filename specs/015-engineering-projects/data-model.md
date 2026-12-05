@@ -63,7 +63,7 @@ An exception to the review rule (FR-005), so it carries the fields constitution 
 | Content | Group-level only |
 | Effect | Changes no shared system, tenant configuration, license, or access; the send isn't itself a decision record, and recipients who use its content in a decision review it first in the forum that decides (analysis decision 2026-12-04 A1) |
 | Decision use | "none", or the forum, linked, that reviews the content before any decision, for example the section 03 monthly cost review (P3-A1) |
-| Owner | The accountable person whose account runs the Cowork scheduled task |
+| Owner | The accountable person whose account runs the Cowork scheduled prompt |
 | Rationale | One sentence |
 | Expiry | The next quarterly compliance review, where it is renewed or removed (FR-023) |
 
@@ -123,7 +123,7 @@ One row of the capabilities used table (FR-005).
 
 | Field | Rule |
 |---|---|
-| Capability | The name steps use, for example "Cowork scheduled task" or "Researcher agent" |
+| Capability | The name steps use, for example "Cowork scheduled prompt" or "Researcher agent" |
 | Used for | What program steps use it for |
 | License or billing | The prerequisite; the Cowork row also states that credits fall under the spending policy that already covers the person |
 | Status | GA, preview with date, or rolling out |
