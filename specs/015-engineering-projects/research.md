@@ -60,7 +60,7 @@ Verified 2026-12-03. "New" marks sources to register (R12); existing ids are alr
 | Copilot Chat (with Microsoft 365 Copilot) | Summarize, draft, and reason over files and group-level data the person can open | Microsoft 365 Copilot (Premium) for work data | GA | Signed-in user's permissions | – | [S-020] |
 | Copilot Chat scheduled prompts | Recurring drafts, for example a weekly digest; being renamed "scheduled tasks" in Task Hub | Microsoft 365 Copilot license | GA; the Power Platform version retires 2026-12-31 | Runs unattended; approval exists only as prompt wording, so drafts only (planning decision) | 10 active, 50 total per user | New: `learn.microsoft.com/copilot/manage/scheduled-prompts` (2026-11-03) |
 | Copilot Cowork tasks | Multi-step work across apps: assemble, draft, file, send with approval | Microsoft 365 Copilot license, usage-based billing, and a spending policy that selects Cowork (Copilot Credits) | GA for work or school accounts | Runs as the user; asks before sending email, posting, or changing a shared system | 50 custom skills; 250,000 characters per message | [S-021], [S-006], [S-538] |
-| Cowork scheduled tasks | Recurring Cowork work without the person present | As Cowork | GA | "Runs as the user who created it"; actions can be pre-authorized when the task is created; offline behavior of a run that needs approval isn't documented | 25 scheduled tasks per user | [S-538], [S-006] |
+| Cowork scheduled prompts | Recurring Cowork work without the person present | As Cowork | GA | "Runs as the user who created it"; actions can be pre-authorized when the task is created; offline behavior of a run that needs approval isn't documented | 25 scheduled prompts per user | [S-538], [S-006] |
 | Cowork skills, plugins, and connectors | Packaged program procedures; MCP connectors to program systems | As Cowork | GA (App skill is Frontier) | Plugin route and tool controls in sections 04 and 06 | Upload limits in [S-258] | [S-007], [S-125], [S-258], [S-123] |
 | Researcher agent | Multi-step research over work data and the web with cited reports, for example drafting a feature evaluation brief | Microsoft 365 Copilot license | GA | User's permissions; admins can block it | 25 queries per user per month; 10 to 45 minutes for complex queries | New: `learn.microsoft.com/copilot/manage/researcher-agent` (2026-02-19) |
 | Analyst agent | Analysis of attached Excel or CSV files into insights, charts, and tables | Microsoft 365 Copilot license | GA | User's permissions | Code execution isn't documented on Learn or Support (checked 2026-12-03), so the page claims none | New: Microsoft Support "Get started with Analyst" |
@@ -68,7 +68,7 @@ Verified 2026-12-03. "New" marks sources to register (R12); existing ids are alr
 | Copilot in Excel and Word | Analyze a group-level extract; draft documents from reference files | Microsoft 365 Copilot (Premium) for priority access | GA; some Word experiences rolling out | User's permissions | – | New: Microsoft Support "Get started with Copilot in Excel"; "Draft and add content with Copilot in Word" |
 | Agent Builder and declarative agents | Answer questions from the adoption kit or policy pages; route to support | Microsoft 365 Copilot for licensed users | GA | User's permissions; section 06 route (FR-022) | 100 SharePoint items, 20 uploaded files per agent | [S-131], [S-130], new: `learn.microsoft.com/plugins/agent-builder-add-knowledge` (2026-11-20) |
 | Microsoft 365 Admin agent (formerly Copilot in the Microsoft 365 admin center) | Questions and summaries about licenses, settings, service health, and Message center | No additional license for admins | GA | Follows the admin's roles; every write needs explicit admin confirmation | – | New: `learn.microsoft.com/copilot/manage/copilot-ai-admin-agent` (2026-07-09) |
-| Planner Agent (formerly Project Manager agent) | Status reports and task execution in program plans | Microsoft 365 Copilot; premium features need Planner Plan 1 or Project Plan 3 | GA (status reports rolling out) | User's permissions; output goes to a Loop component for review | – | New: Microsoft Support "Access Planner Agent" |
+| Planner Agent (formerly Project Manager agent) | Status reports and task execution in program plans | Microsoft 365 Copilot; premium features need Planner Plan 1 or Planner and Project Plan 3 | GA (status reports rolling out) | User's permissions; output goes to a Loop component for review | – | New: Microsoft Support "Access Planner Agent" |
 | Facilitator agent | Live notes and Word drafts of AI council and forum meetings | Microsoft 365 Copilot and Teams | Notes and Word drafts GA; Planner tracking preview | Started by a licensed user; scheduled meetings only | Not in 1:1, group chats, or external meetings | New: `learn.microsoft.com/microsoftteams/facilitator-teams` (2026-11-04) |
 | Release Communications MCP server | Gives a Cowork connector or agent Microsoft 365 roadmap and release data | – | Available; unauthenticated | – | – | [S-498] |
 | Microsoft Copilot Roadmap | Source for "planned" capabilities (FR-005) | – | Estimated dates change; items are removed once GA, cancelled, or postponed | – | – | [S-487] |
@@ -89,9 +89,9 @@ Verified 2026-12-03. "New" marks sources to register (R12); existing ids are alr
 ## R5. Scheduled Copilot and Cowork runs and pre-authorized routine sends
 
 - **Decision** (planning decision 2026-12-03, recorded in the spec):
-  - A work step may use a Cowork scheduled task or a Copilot Chat scheduled prompt under the accountable person's own account.
+  - A work step may use a Cowork scheduled prompt or a Copilot Chat scheduled prompt under the accountable person's own account.
   - Copilot Chat scheduled prompts produce drafts only.
-  - A Cowork scheduled task may pre-authorize a routine send only when:
+  - A Cowork scheduled prompt may pre-authorize a routine send only when:
     - the Cowork scenario is Low tier under the section 04 risk tier criteria;
     - the recipients are a fixed internal list named in the project;
     - the content is group-level;
@@ -157,14 +157,14 @@ Verified 2026-12-03. "New" marks sources to register (R12); existing ids are alr
 
   | Task | Building project (candidate) | Copilot or Cowork enhancement |
   |---|---|---|
-  | Message center intake | Release intelligence and feature evaluation workspace | The Admin agent (read-only) or a Cowork scheduled task with the Release Communications MCP server drafts a weekly digest for the platform owner |
+  | Message center intake | Release intelligence and feature evaluation workspace | The Admin agent (read-only) or a Cowork scheduled prompt with the Release Communications MCP server drafts a weekly digest for the platform owner |
   | Monthly inactivity check and licensing group changes | License lifecycle automation | None: per-user data and group changes stay with the automation (FR-010, FR-011) |
   | License review notices | License lifecycle automation | Copilot in Word drafts the notice text; sending stays with the automation |
   | Monthly re-enablement record | Champion coverage and re-enablement tooling | Copilot drafts the summary from the group-level record |
   | Source snapshots and the restricted load step | Consolidated measurement platform | None: row-level data and deterministic processing |
   | KPI extract | Consolidated measurement platform | Copilot in Excel or Analyst drafts the narrative from the group-level extract |
   | Evidence pack assembly | Gate evidence workspace | Copilot Notebooks drafts the evidence narrative from the pack's group-level items |
-  | Showback | Cost data pipeline, showback, and unit cost | A Low-tier Cowork scheduled task sends the monthly group-level summary to the fixed cost owner list (pre-authorized routine send, R5); the summary isn't a decision record, and the section 03 monthly cost review reviews it before deciding (analysis decision 2026-12-04 A1) |
+  | Showback | Cost data pipeline, showback, and unit cost | A Low-tier Cowork scheduled prompt sends the monthly group-level summary to the fixed cost owner list (pre-authorized routine send, R5); the summary isn't a decision record, and the section 03 monthly cost review reviews it before deciding (analysis decision 2026-12-04 A1) |
 
 - **Rationale**: shows the implementation what each table holds; the final rows come from the inventory.
 - **Alternatives considered**: none; these follow the spec.
@@ -209,6 +209,6 @@ Verified 2026-12-03. "New" marks sources to register (R12); existing ids are alr
 
 ## R14. Naming changes found during verification
 
-- **Decision**: the page uses the current Learn names: "Microsoft 365 Admin agent" (formerly Copilot in the Microsoft 365 admin center), "Planner Agent" (formerly Project Manager agent), "Copilot Notebooks", noting the rename to "Copilot Workspaces" that is rolling out, and "scheduled prompts" in Copilot Chat, noting the rename, worded "being renamed Copilot Chat scheduled tasks" (P4-I1). The page always names the product, "Cowork scheduled task" or "Copilot Chat scheduled prompt", never a bare "scheduled task" (analysis decision 2026-12-04 T1). Learn now also calls the license "Microsoft Copilot"; the page keeps the glossary's "Microsoft 365 Copilot" as the glossary already records.
+- **Decision**: the page uses the current Learn names: "Microsoft 365 Admin agent" (formerly Copilot in the Microsoft 365 admin center), "Planner Agent" (formerly Project Manager agent), "Copilot Notebooks", noting the rename to "Copilot Workspaces" that is rolling out, and "scheduled prompts" in Copilot Chat, noting the rename, worded "being renamed Copilot Chat scheduled tasks" (P4-I1). The page always names the product, "Cowork scheduled prompt" or "Copilot Chat scheduled prompt", never a bare "scheduled task" (analysis decision 2026-12-04 T1). Learn now also calls the license "Microsoft Copilot"; the page keeps the glossary's "Microsoft 365 Copilot" as the glossary already records.
 - **Rationale**: naming rule in the constitution; the revalidation checklist re-checks the renames.
 - **Alternatives considered**: using only new names (readers may still see the old ones in their tenant).
