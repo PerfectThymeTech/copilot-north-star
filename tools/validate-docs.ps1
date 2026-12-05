@@ -8,7 +8,8 @@
   specs/003-governance-operating-model/contracts/ (optional 'length-justification' front matter
   for pages above 900 words), and the repository's root README (links, images, sync with
   section 01, glossary component names, at most 200 words; specs/013-main-readme), and
-  the icon register and icon checks (specs/014-icon-coverage).
+  the icon register and icon checks (specs/014-icon-coverage), and the engineering projects
+  page, checked like a section page plus its portfolio rules (specs/015-engineering-projects).
 .DESCRIPTION
   Failures make the script exit with code 1. Warnings are reported but do not fail the run.
   Requires PowerShell 7+. No external dependencies.
@@ -111,13 +112,17 @@ $headingSeen = @{}     # duplicate ### heading detection
 $productSvgs = [System.Collections.Generic.List[string]]::new()  # product-specific diagram files (icon checks)
 
 # ---------- Section pages 01-11 (index.md and every other page in the section folder) ----------
-$sectionPages = foreach ($sec in (Get-ChildItem -Path $docs -Directory | Where-Object { $_.Name -match '^(0[1-9]|1[01])-' } | Sort-Object Name)) {
+$sectionPages = @(foreach ($sec in (Get-ChildItem -Path $docs -Directory | Where-Object { $_.Name -match '^(0[1-9]|1[01])-' } | Sort-Object Name)) {
   $idx = Join-Path $sec.FullName 'index.md'
   if (-not (Test-Path -LiteralPath $idx)) { Fail "$(Rel $idx) is missing" }
   Get-ChildItem -Path $sec.FullName -Filter *.md -File |
   Sort-Object @{ Expression = { $_.Name -ne 'index.md' } }, Name |
   ForEach-Object { [pscustomobject]@{ Section = $sec; Path = $_.FullName } }
-}
+})
+# The engineering projects page is checked like a section page (specs/015-engineering-projects).
+$epSectionPage = Join-Path $appendix 'engineering-projects.md'
+if (Test-Path -LiteralPath $epSectionPage) { $sectionPages += [pscustomobject]@{ Section = (Get-Item -LiteralPath $appendix); Path = $epSectionPage } }
+else { Fail 'docs/12-appendix/engineering-projects.md is missing' }
 foreach ($sp in $sectionPages) {
   $sec = $sp.Section
   $page = $sp.Path
@@ -266,7 +271,7 @@ else {
 # ---------- Light checks: contributing and appendix pages ----------
 foreach ($p in 'contributing.md', '12-appendix/glossary.md', '12-appendix/decision-log.md', '12-appendix/source-register.md',
   '12-appendix/diagram-index.md', '12-appendix/traceability.md', '12-appendix/exception-template.md', '12-appendix/revalidation-checklist.md',
-  '12-appendix/icon-register.md') {
+  '12-appendix/icon-register.md', '12-appendix/engineering-projects.md') {
   $full = Join-Path $docs $p
   $t = Read-Text $full
   if (-not $t) { Fail "docs/$p is missing" }
@@ -621,6 +626,34 @@ if ($ep) {
     $rel8 = [string]$r[$r.Count - 1]
     $item8 = ([string]$r[0] -split ' \(')[0]
     if ($rel8 -cnotin @('relevance to be judged', 'relevant', 'not relevant')) { Fail "engineering-projects.md P8: acknowledged item '$item8' has relevance '$rel8'" }
+  }
+
+  # P10: D-12-01 shows every active id once; D-12-02's arrows equal the dependencies between projects
+  foreach ($did in 'D-12-01', 'D-12-02') {
+    $hm = [regex]::Match($ep, "(?m)^### $did – ")
+    $mer = ''
+    if ($hm.Success) {
+      $rest10 = $ep.Substring($hm.Index + $hm.Length)
+      $nx10 = [regex]::Match($rest10, '(?m)^#{2,3} ')
+      $blk10 = if ($nx10.Success) { $rest10.Substring(0, $nx10.Index) } else { $rest10 }
+      $mm10 = [regex]::Match($blk10, '(?s)```mermaid\r?\n(.*?)```')
+      if ($mm10.Success) { $mer = $mm10.Groups[1].Value }
+    }
+    if (-not $mer) { Fail "engineering-projects.md P10: $did has no Mermaid block"; continue }
+    if ($did -eq 'D-12-01') {
+      $shown = @([regex]::Matches($mer, '(?m)^\s*EP(\d{2})\[') | ForEach-Object { "EP-$($_.Groups[1].Value)" })
+      foreach ($id in $epEntries.Keys) {
+        $c10 = @($shown | Where-Object { $_ -eq $id }).Count
+        if ($c10 -ne 1) { Fail "engineering-projects.md P10: D-12-01 shows $id $c10 times (exactly once)" }
+      }
+      foreach ($id in @($shown | Select-Object -Unique)) { if (-not $epEntries.Contains($id)) { Fail "engineering-projects.md P10: D-12-01 shows $id, which isn't an active project" } }
+    }
+    else {
+      $arrows = @([regex]::Matches($mer, '(?m)^\s*EP(\d{2})\s*-->\s*EP(\d{2})\s*\r?$') | ForEach-Object { "EP-$($_.Groups[1].Value) --> EP-$($_.Groups[2].Value)" })
+      $wanted = @(foreach ($id in $epEntries.Keys) { foreach ($d in $epDeps[$id]) { if ($epEntries.Contains($d)) { "$d --> $id" } } })
+      foreach ($w in $wanted) { if ($w -notin $arrows) { Fail "engineering-projects.md P10: D-12-02 lacks the arrow $w" } }
+      foreach ($a in $arrows) { if ($a -notin $wanted) { Fail "engineering-projects.md P10: D-12-02 has the arrow $a, which no entry lists" } }
+    }
   }
 
   # P9: content rules

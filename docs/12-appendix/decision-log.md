@@ -1606,5 +1606,5 @@ Architecture and policy decisions, including differences found between the resea
   - Success measures use an existing KPI or exit criterion where one fits, otherwise a labeled completion check; the page defines no KPIs.
   - Ids are never reused; retired projects are listed.
 - **Consequences**: The validator checks the page like a section page and enforces the portfolio rules; contributors state in pull requests whether gap changes affect the page; the quarterly review re-checks preview and planned claims, product gaps, pre-authorized routine sends, and the acknowledged items' relevance.
-- **Affects**: 10-roadmap-maturity, 11-continuous-evaluation, 12-appendix
-- **Sources**: [S-001], [S-021], [S-487], [S-538]
+- **Affects**: 10-roadmap-maturity, 11-continuous-evaluation, 12-appendix, D-12-01, D-12-02, D-12-03
+- **Sources**: [S-001], [S-021], [S-487], [S-538], [S-572], [S-573]

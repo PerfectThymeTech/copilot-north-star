@@ -385,7 +385,7 @@
     - **Caption**, **Description** (one paragraph per lane), and **Sources** (the DR-143 citation, then icon and capability sources; P5-C1);
   - run `check_015.py diagrams …` (passes);
   - commit with `docs(diagrams): add engineering projects diagrams`.
-- [ ] T033 [US5] Check the page like a section page (depends on T032):
+- [X] T033 [US5] Check the page like a section page (depends on T032):
   - in `tools/validate-docs.ps1`, append `docs/12-appendix/engineering-projects.md` to `$sectionPages` with the `12-appendix` folder as its section, and fail with "docs/12-appendix/engineering-projects.md is missing" if it's absent;
   - add `'12-appendix/engineering-projects.md'` to the light-check list, and mention `specs/015-engineering-projects` in the synopsis;
   - append rows for D-12-01 and D-12-02 ("inline") and D-12-03 (`docs/12-appendix/diagrams/engineering-projects.drawio.svg`) to `docs/12-appendix/diagram-index.md`, all with section "12";

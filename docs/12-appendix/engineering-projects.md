@@ -561,7 +561,7 @@ At Controlled pilot, the evaluation harness (EP-03) and requests and exceptions 
 
 At Production, seven projects run: showback and unit cost (EP-05, Licensing and cost); inventory and recertification (EP-06) and the release pipeline (EP-07), both Governance and extensibility; detection and containment (EP-08, Security and compliance), the only Automation only project; service levels and recovery (EP-09, Integration); and champion coverage (EP-10) and the measurement platform (EP-11), both Adoption, measurement, and continuous evaluation. All but EP-08 are Combined.
 
-At Scale, license lifecycle (EP-12, Licensing and cost), the shared hosting platform (EP-13, Integration), and program records (EP-14, Adoption, measurement, and continuous evaluation) are Combined. No project is placed at Optimized.
+At Scale, license lifecycle (EP-12, Licensing and cost), the shared hosting platform (EP-13, Integration), and program records (EP-14, Adoption, measurement, and continuous evaluation) are Combined. No project is placed at Agentic enterprise.
 
 **Sources**: North Star design ([decision log](./decision-log.md), DR-143); [S-001].
 
