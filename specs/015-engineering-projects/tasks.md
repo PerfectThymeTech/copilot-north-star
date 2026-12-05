@@ -440,7 +440,7 @@
   - any project is two links from `docs/README.md`;
   - the roadmap copy works for three projects from different stages;
   - for one project of each class, how Copilot or Cowork applies is stated from the entry alone.
-- [ ] T039 Check the changed files and open the pull request:
+- [X] T039 Check the changed files and open the pull request:
   - `git --no-pager diff --name-only main...HEAD` lists only the plan's [Edits](./plan.md#edits) and `specs/015-engineering-projects/`, and never `docs/11-continuous-evaluation/diagrams/Spec_Descriptions.md`;
   - push `015-engineering-projects` and open the pull request titled `docs(appendix): add engineering projects portfolio`, with its body in `<session>\pr-015-body.md`. The body carries:
     - a summary;
