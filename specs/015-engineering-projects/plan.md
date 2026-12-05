@@ -16,7 +16,7 @@ Add one appendix page, `docs/12-appendix/engineering-projects.md`, that lists th
 - **Page**: the section page standard, with the portfolio under Key considerations. It has a capabilities used table, a summary table, entries per stage, and four further tables: catalog task enhancements, acknowledged items, content work, and Microsoft product gaps ([page contract](./contracts/engineering-projects-page.md)).
 - **Diagrams**: D-12-01 (portfolio map) and D-12-02 (dependencies) in Mermaid; D-12-03 (workstream lanes with product icons) as a generated `.drawio.svg` with register icons ([diagrams contract](./contracts/diagrams.md)).
 - **Validator**: the page joins the section page checks, and a new block enforces checks P1 to P10, with negative tests N1 to N17 ([validator contract](./contracts/validator-portfolio-checks.md)).
-- **Records**: DR-143, with DR-110 amended by it; sources from S-566; nine glossary terms; a revalidation checklist section; the contributing rule; links from the documentation home and three section pages ([records contract](./contracts/records-and-links.md)).
+- **Records**: DR-143, with DR-110 amended by it; sources from S-566; eight glossary terms; a revalidation checklist section; the contributing rule; links from the documentation home and three section pages ([records contract](./contracts/records-and-links.md)).
 
 ### Decisions
 
@@ -114,6 +114,8 @@ Analysis decisions, fifth pass (asked one per finding in `/speckit-analyze` on 2
 
 Implementation decision (2026-12-05): source re-verification (T002) found that Microsoft's Cowork page calls Cowork's recurring runs "scheduled prompts"; the artifacts now say "Cowork scheduled prompt" instead of "Cowork scheduled task" (analysis decision T1 is otherwise unchanged).
 
+Implementation decision (2026-12-05, review finding): the section 04 risk tier criteria class "unattended actions without approval" as High autonomy, so a Low-tier pre-authorized routine send can't exist, and DR-059 already rejected a tiered pre-authorization rule. The page uses no pre-authorized actions; every Cowork send waits for the person's approval, and the glossary gains eight terms. This supersedes the planning decision above and analysis decisions C1, T1, A1, U1, and P3-A1 where they concern pre-authorized routine sends.
+
 ### Edits
 
 - **New page**: `docs/12-appendix/engineering-projects.md`.
@@ -121,7 +123,7 @@ Implementation decision (2026-12-05): source re-verification (T002) found that M
 - **Appendix records**:
   - `decision-log.md`: DR-143, and DR-110's "Amended by" line;
   - `source-register.md`: S-566 onward, plus "Used in" updates;
-  - `glossary.md`: nine terms;
+  - `glossary.md`: eight terms;
   - `diagram-index.md`: three rows;
   - `revalidation-checklist.md`: the new section;
   - `icon-register.md` and `images/icon-sheet.drawio.svg`: only if D-12-03 needs a new row.
@@ -179,7 +181,7 @@ Evaluated against `.specify/memory/constitution.md` v1.4.0.
 | I. Architecture first, implementation-grounded | Every project names the existing architecture components it builds, the Microsoft capabilities and tools in each step, its owner, stage, dependencies, and success measure; acknowledged items name the mechanism that realizes them. | Pass |
 | II. Visual-first, two tiers, official icons, editable sources | Two generic Mermaid diagrams and one product-specific `.drawio.svg`, each with title, Legend, Caption, Description, and Sources; icons only from the icon register; the diagram is generated from an editable spec. | Pass |
 | III. Layered, consistent views and traceability | Existing glossary components and roles only; no new component (FR-003); the traceability view below maps requirements to artifacts; the gap inventory traces every project to its gaps. | Pass |
-| IV. Secure, governed, compliant by design | Own account only, no admin actions, managed identities for automation, group-level data only, review before use, the section 06 route and risk tiers, regional instances for residency; a Security and compliance field per project. The one exception, pre-authorized routine sends, is bounded and recorded with owner, rationale, and expiry at the next quarterly review. | Pass |
+| IV. Secure, governed, compliant by design | Own account only, no admin actions, managed identities for automation, group-level data only, review before use, the section 06 route and risk tiers, regional instances for residency; a Security and compliance field per project. No pre-authorized actions: every Cowork send waits for the person's approval. | Pass |
 | V. Scalable, phased, measurable | Projects are placed by stage, ordered by dependencies, built once and extended per business unit and region, with success measures tied to section 09 KPIs, exit criteria, or completion checks. | Pass |
 | Source accuracy, naming, decision records | Capabilities verified 2026-12-03 and cited (S-566 onward); preview and planned labels; Learn names with renames noted; DR-143, with DR-110 amended, cited from D-12-01 to D-12-03 (P5-C1). | Pass |
 | Accessibility and confidentiality | Class marks as text; grayscale renders; alt text and descriptions; no identifiers, prices, or personal data. | Pass |
@@ -188,7 +190,7 @@ Evaluated against `.specify/memory/constitution.md` v1.4.0.
 **Post-design re-check (after Phase 1)**: Pass.
 - The contracts keep every step's claim sourced and labeled.
 - The validator enforces the portfolio rules, so later edits can't break them.
-- The pre-authorized routine send carries owner, rationale, and expiry.
+- No Cowork action is pre-authorized (implementation decision 2026-12-05).
 - No NEEDS CLARIFICATION remains.
 
 ## Design Views
@@ -297,7 +299,7 @@ docs/
     ├── diagrams/engineering-projects.drawio.svg   # New
     ├── decision-log.md                  # DR-143; DR-110 amended
     ├── source-register.md               # S-566 onward
-    ├── glossary.md                      # Nine terms
+    ├── glossary.md                      # Eight terms
     ├── diagram-index.md                 # D-12-01 to D-12-03
     ├── revalidation-checklist.md        # Engineering projects items
     └── icon-register.md                 # Only if a new row is needed

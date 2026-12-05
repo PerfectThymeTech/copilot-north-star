@@ -23,7 +23,7 @@ One coherent, fundable build outcome, owned by one workstream, built once for th
 | `Effort` | S, M, L, or XL (relative, undefined) | FR-003 |
 | `Success measure` | A section 09 KPI or section 10 exit criterion where one fits; otherwise "Completion check: …" | FR-003, SC-024 |
 | `Class` | "Copilot or Cowork", "Combined", or "Automation only", optionally followed by " (planned)" | FR-004, FR-005 |
-| `Security and compliance` | Identities (the person's own account, or a managed identity and its role); the most sensitive data (label or data class); audit evidence; any pre-authorized routine send; whether regional instances may be needed | FR-003, FR-005 |
+| `Security and compliance` | Identities (the person's own account, or a managed identity and its role); the most sensitive data (label or data class); audit evidence; whether regional instances may be needed | FR-003, FR-005 |
 | Work steps | Three to six numbered steps (see Work step) | FR-003, FR-004 |
 | Cost consideration | Only when a step or the project's catalog enhancement uses Cowork: one line after the work steps, "**Cost consideration**: Cowork credits fall under the spending policy that already covers each person; no figures (section 03 forecast)." Steps don't repeat it, and it isn't counted in the entry's 150 to 250 words (P4-U2) | FR-005, FR-012 |
 | State | Active (in the summary table and entries) or retired (in the Retired projects table) | FR-013 |
@@ -54,20 +54,7 @@ For the " (planned)" mark, the class is computed again with each planned step re
 
 ## Pre-authorized routine send
 
-An exception to the review rule (FR-005), so it carries the fields constitution Principle IV requires of any exception.
-
-| Field | Rule |
-|---|---|
-| Recipients | A fixed internal list named in the project (for example "the cost owners' group") |
-| Scenario tier | Low under the section 04 risk tier criteria |
-| Content | Group-level only |
-| Effect | Changes no shared system, tenant configuration, license, or access; the send isn't itself a decision record, and recipients who use its content in a decision review it first in the forum that decides (analysis decision 2026-12-04 A1) |
-| Decision use | "none", or the forum, linked, that reviews the content before any decision, for example the section 03 monthly cost review (P3-A1) |
-| Owner | The accountable person whose account runs the Cowork scheduled prompt |
-| Rationale | One sentence |
-| Expiry | The next quarterly compliance review, where it is renewed or removed (FR-023) |
-
-The full record appears once, in the project's `Security and compliance` field, as "pre-authorized routine send to <recipients>; Low tier; group-level; decision use: <none, or reviewed in <linked forum> before deciding>; owner <role>; rationale: <sentence>; expires at the next quarterly review". The work step names only "pre-authorized routine send to <recipients>". A send in a catalog enhancement is recorded in its building project's field (analysis decision 2026-12-04 U1).
+Not used: the section 04 risk tier criteria class unattended actions without approval as High autonomy, so every Cowork send, post, or change waits for the person's approval (implementation decision 2026-12-05, DR-059).
 
 ## Gap inventory row
 
@@ -141,7 +128,7 @@ Every capability the page names, in a step or in the catalog enhancements, ackno
 | Enhancement | Copilot or Cowork capability with source, or "none" with the reason |
 | Reviewing role | Glossary role, or "–" when the enhancement is "none" |
 
-An enhancement counts as part of its building project: that project's entry carries the Cost consideration line when the enhancement uses Cowork (P4-U2), and the record of any pre-authorized routine send, and the review and approval rules apply to the row as to a step (P3-U1).
+An enhancement counts as part of its building project: that project's entry carries the Cost consideration line when the enhancement uses Cowork (P4-U2), and the review and approval rules apply to the row as to a step (P3-U1).
 
 ## Retired project
 
@@ -173,7 +160,7 @@ Acknowledged items move from "relevance to be judged" to "relevant" or "not rele
 | Gap inventory rows | about 730 (772 before clause merging) | 749 |
 | Exit criterion clauses after merging | about 100 | 119 (41 judged "yes") |
 | Projects | about 20 expected from the first pass; no fixed range, the grouping rule alone sets the number (FR-003) | 14 |
-| Work steps | about 60 to 120 | 58 |
+| Work steps | about 60 to 120 | 60 |
 | Acknowledged items | about 8 to 20 | 5 |
 | Content work items | about 10 to 15 | 12 |
 | Microsoft product gaps on the page | about 8 to 12 | 15 |

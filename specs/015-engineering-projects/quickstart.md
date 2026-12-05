@@ -71,7 +71,7 @@ python <session>\tools\check_015.py content docs/12-appendix/engineering-project
 Expected:
 - every "Copilot or Cowork:" step cites a source id; every "preview" claim has a date; every "planned" claim has an announcement source, a date, and a released fallback (SC-004);
 - no step reads row-level or per-user data (SC-020);
-- every pre-authorized routine send's step names the send and its recipients, and the project's Security and compliance field holds its one full record: a Low-tier scenario, a fixed internal list, group-level content, a decision use, an owner, a rationale, and an expiry (SC-015);
+- every step or row in which Cowork sends, shares, or changes something names the person's approval first, and no step uses a pre-authorized action (SC-015);
 - every capability a step or a catalog enhancements, acknowledged items, or content work row names has one row in the capabilities used table, and no row is unused (SC-004);
 - no bare "scheduled task" or "scheduled prompt" appears without "Cowork" or "Copilot Chat" (FR-005);
 - every catalog enhancements row names an active building project (SC-007);
@@ -87,7 +87,7 @@ Expected:
 Expected:
 - DR-143 is present, and DR-110 has its "Amended by" line;
 - the new sources are registered and cited, with no uncited source (the validator also checks this);
-- the nine glossary terms, the revalidation checklist section, and the contributing rule are present;
+- the eight glossary terms, the revalidation checklist section, and the contributing rule are present;
 - the documentation home, Roadmap planning, Maturity assessment, and Automation catalog link to the page;
 - the diagram index lists D-12-01 to D-12-03.
 

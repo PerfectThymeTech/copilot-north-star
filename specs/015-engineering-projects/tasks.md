@@ -428,14 +428,14 @@
     - there are no prices;
   - run `gen_portfolio_015.py` (no diff), `check_015.py content …`, and the validator (0 failures, 0 warnings);
   - commit with `docs(appendix): finish engineering projects page and add revalidation and contributing guidance`.
-- [ ] T037 Run the full validation and record it in `<session>\validation-015.txt`:
+- [X] T037 Run the full validation and record it in `<session>\validation-015.txt`:
   - the validator reports 0 failures and 0 warnings;
   - negative tests N1 to N17 again, restoring after each;
   - `check_015.py inventory`, `diagrams`, and `content`, with all four tables (catalog task enhancements, acknowledged items, content work, Microsoft product gaps) on the page (P4-U1);
   - quickstart scenarios 1 to 8.
 
   Fix and re-run until all pass.
-- [ ] T038 Run the reader checks of quickstart scenario 4 and record them in `<session>\reader-check-015.txt`:
+- [X] T038 Run the reader checks of quickstart scenario 4 and record them in `<session>\reader-check-015.txt`:
   - ten random inventory rows trace to the page;
   - any project is two links from `docs/README.md`;
   - the roadmap copy works for three projects from different stages;

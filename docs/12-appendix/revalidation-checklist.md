@@ -230,10 +230,9 @@ Pages to update: [Vision and scope](../01-vision-and-scope/index.md) and the roo
 
 Pages to update: [Engineering projects](./engineering-projects.md). These items re-check the portfolio's Copilot and Cowork claims and its open items each quarter.
 
-- [ ] Preview claims and their dates: the Evaluations CLI in the evaluation harness (verified 2026-11-24) [S-509], Facilitator's Planner tracking (verified 2026-12-05) [S-571], and the beta Copilot Cost Management API, agent identity disable, and package block (verified 2026-11-20 and 2026-11-24) [S-435], [S-375], [S-378]. Update each date, and drop the fallback once the capability is generally available.
+- [ ] Preview claims and their dates: the Evaluations CLI in the evaluation harness (verified 2026-11-24) [S-509], Facilitator's Planner tracking (verified 2026-12-05) [S-571], the beta Copilot Cost Management API, agent identity disable, and package block (verified 2026-11-20 and 2026-11-24) [S-435], [S-375], [S-378], and the Copilot usage user detail report and the Package Management API, treated as beta (verified 2026-11-24) [S-406], [S-445]. Update each date, and drop the fallback once the capability is generally available.
 - [ ] Planned claims: every step marked planned is still announced, released, slipped, or withdrawn on the Microsoft Copilot Roadmap [S-487]; switch to the released capability, or to the fallback if it slipped or was withdrawn.
 - [ ] Microsoft product gaps: each row is still open, or closed by a Microsoft change; remove a closed gap and update the affected projects' steps.
-- [ ] Pre-authorized routine sends, such as the showback summary: still a Low-tier scenario, a fixed internal recipient list, group-level content that isn't a decision record, and no change to a shared system; renew or remove each one at the quarterly compliance review [S-006], [S-538].
 - [ ] Acknowledged items still marked "relevance to be judged": the page owner judges each as relevant or not relevant.
 - [ ] Renames: Copilot Notebooks to Copilot Workspaces [S-568], and Copilot Chat scheduled prompts to Copilot Chat scheduled tasks [S-572]; update the page once Microsoft completes them.
 
