@@ -517,6 +517,54 @@ Only the gaps that block or limit a project; [change intake](../11-continuous-ev
 
 The diagrams show the portfolio by stage and workstream, the dependencies between projects, and the Microsoft products each project combines with Copilot and Cowork.
 
+### D-12-01 – Engineering portfolio map
+
+**Tier**: generic
+
+```mermaid
+flowchart LR
+  subgraph ST1["Foundation"]
+    direction TB
+    EP01["EP-01 Oversharing remediation<br/>Security and compliance<br/>[C+T]"]
+    EP02["EP-02 Release intelligence<br/>Adoption, measurement, and continuous evaluation<br/>[C+T]"]
+  end
+  subgraph ST2["Controlled pilot"]
+    direction TB
+    EP03["EP-03 Evaluation harness<br/>Governance and extensibility<br/>[C+T]"]
+    EP04["EP-04 Requests and exceptions<br/>Governance and extensibility<br/>[C+T]"]
+  end
+  subgraph ST3["Production"]
+    direction TB
+    EP05["EP-05 Showback and unit cost<br/>Licensing and cost<br/>[C+T]"]
+    EP06["EP-06 Inventory and recertification<br/>Governance and extensibility<br/>[C+T]"]
+    EP07["EP-07 Release pipeline<br/>Governance and extensibility<br/>[C+T]"]
+    EP08["EP-08 Detection and containment<br/>Security and compliance<br/>[T]"]
+    EP09["EP-09 Service levels and recovery<br/>Integration<br/>[C+T]"]
+    EP10["EP-10 Champion coverage<br/>Adoption, measurement, and continuous evaluation<br/>[C+T]"]
+    EP11["EP-11 Measurement platform<br/>Adoption, measurement, and continuous evaluation<br/>[C+T]"]
+  end
+  subgraph ST4["Scale"]
+    direction TB
+    EP12["EP-12 License lifecycle<br/>Licensing and cost<br/>[C+T]"]
+    EP13["EP-13 Shared hosting platform<br/>Integration<br/>[C+T]"]
+    EP14["EP-14 Program records<br/>Adoption, measurement, and continuous evaluation<br/>[C+T]"]
+  end
+```
+
+**Legend**: Outer boxes are the maturity stages the projects are placed at; each rectangle is one project, with its id, short name, and workstream, and a class mark: [C] for Copilot or Cowork, [C+T] for Combined, and [T] for Automation only. The map has no arrows; D-12-02 shows the dependencies.
+
+**Caption**: Supports choosing which projects to plan for the organization's next gate.
+
+**Description**: At Foundation, oversharing remediation (EP-01, Security and compliance) and release intelligence (EP-02, Adoption, measurement, and continuous evaluation) are both Combined.
+
+At Controlled pilot, the evaluation harness (EP-03) and requests and exceptions (EP-04), both Governance and extensibility, are Combined.
+
+At Production, seven projects run: showback and unit cost (EP-05, Licensing and cost); inventory and recertification (EP-06) and the release pipeline (EP-07), both Governance and extensibility; detection and containment (EP-08, Security and compliance), the only Automation only project; service levels and recovery (EP-09, Integration); and champion coverage (EP-10) and the measurement platform (EP-11), both Adoption, measurement, and continuous evaluation. All but EP-08 are Combined.
+
+At Scale, license lifecycle (EP-12, Licensing and cost), the shared hosting platform (EP-13, Integration), and program records (EP-14, Adoption, measurement, and continuous evaluation) are Combined. No project is placed at Optimized.
+
+**Sources**: North Star design ([decision log](./decision-log.md), DR-143); [S-001].
+
 ### D-12-02 – Engineering project dependencies
 
 **Tier**: generic
@@ -557,6 +605,36 @@ flowchart LR
 
 **Sources**: North Star design ([decision log](./decision-log.md), DR-143); [S-001].
 
+### D-12-03 – Engineering projects and the Microsoft products they combine
+
+**Tier**: product-specific
+
+![Diagram of the engineering projects in five workstream lanes, each project box showing the Microsoft products it combines with Copilot and Cowork. Licensing and cost: EP-05 showback and unit cost with Copilot Cowork, cost management in the Microsoft 365 admin center, and Azure Cost Management, and EP-12 license lifecycle with Microsoft Graph, Microsoft Entra ID Governance, and Microsoft 365 Copilot. Governance and extensibility: EP-03 evaluation harness with Copilot Chat, Analyst agent, and a developer tool; EP-04 requests and exceptions with Copilot Chat and, as the organization's choice, Power Automate and Azure Logic Apps; EP-06 inventory and recertification with Copilot Cowork, Microsoft Agent 365, and Microsoft Graph; and EP-07 release pipeline with Azure DevOps as the organization's choice, Microsoft 365 Copilot, and the Microsoft 365 admin center. Security and compliance: EP-01 oversharing remediation with Copilot Cowork, Data Security Posture Management (DSPM) for AI, and SharePoint, and EP-08 detection and containment with Microsoft Sentinel as the organization's choice, Microsoft Agent 365, and Microsoft Defender XDR. Integration: EP-09 service levels and recovery with Azure Monitor, Application Insights, and Microsoft 365 Copilot, and EP-13 shared hosting platform with Azure API Management, Azure Container Apps as the organization's choice, and Copilot Chat. Adoption, measurement, and continuous evaluation: EP-02 release intelligence with Copilot Cowork, Researcher agent, and Message center; EP-10 champion coverage with Microsoft Graph, organizational messages, and Copilot Chat; EP-11 measurement platform with Microsoft Purview Audit, Viva Insights, and Analyst agent; and EP-14 program records with SharePoint as the organization's choice, Microsoft 365 Copilot, and Microsoft Teams.](./diagrams/engineering-projects.drawio.svg)
+
+**Steps**:
+
+1. Licensing and cost: EP-05 Showback and unit cost (Copilot Cowork, Cost management (Microsoft 365 admin center), Azure Cost Management); EP-12 License lifecycle (Microsoft Graph, Microsoft Entra ID Governance, Microsoft 365 Copilot).
+2. Governance and extensibility: EP-03 Evaluation harness (Copilot Chat, Analyst agent, Developer tool); EP-04 Requests and exceptions (Copilot Chat, Power Automate (the organization's choice), Azure Logic Apps (the organization's choice)); EP-06 Inventory and recertification (Copilot Cowork, Microsoft Agent 365, Microsoft Graph); EP-07 Release pipeline (Azure DevOps (the organization's choice), Microsoft 365 Copilot, Microsoft 365 admin center).
+3. Security and compliance: EP-01 Oversharing remediation (Copilot Cowork, Data Security Posture Management (DSPM) for AI, SharePoint); EP-08 Detection and containment (Microsoft Sentinel (the organization's choice), Microsoft Agent 365, Microsoft Defender XDR).
+4. Integration: EP-09 Service levels and recovery (Azure Monitor, Application Insights, Microsoft 365 Copilot); EP-13 Shared hosting platform (Azure API Management, Azure Container Apps (the organization's choice), Copilot Chat).
+5. Adoption, measurement, and continuous evaluation: EP-02 Release intelligence (Copilot Cowork, Researcher agent, Message center); EP-10 Champion coverage (Microsoft Graph, Organizational messages, Copilot Chat); EP-11 Measurement platform (Microsoft Purview Audit, Viva Insights, Analyst agent); EP-14 Program records (SharePoint (the organization's choice), Microsoft 365 Copilot, Microsoft Teams).
+
+**Legend**: Numbered lanes are the five workstreams and match the Steps list; dashed boxes are the projects, titled with id and short name; icons are the Microsoft products each project combines with Copilot and Cowork, at most three per project, captioned with their register names; products marked "(the organization's choice)" are optional examples. There are no arrows; D-12-02 shows the dependencies. Icons ([icon register](./icon-register.md)): Microsoft Entra [S-003], Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
+
+**Caption**: Supports seeing which Microsoft products each workstream's projects rely on.
+
+**Description**: In Licensing and cost, showback and unit cost (EP-05) loads cost management data from the Microsoft 365 admin center, through the beta Copilot Cost Management API with the admin center export as the fallback, and Azure Cost Management exports; a Cowork scheduled prompt sends the monthly summary, and Copilot in Excel, part of Microsoft 365 Copilot, drafts the credit benchmarks. License lifecycle (EP-12) moves inactive users between licensing groups through Microsoft Graph, Microsoft Entra ID Governance lifecycle workflows remove leavers, and Copilot in Word, part of Microsoft 365 Copilot, drafts the notice text.
+
+In Governance and extensibility, the evaluation harness (EP-03) has Copilot Chat draft test prompts and Analyst agent summarize pass rates, while a developer tool, such as the Evaluations CLI, runs the test sets. Requests and exceptions (EP-04) runs approvals in the ITSM tool, with Power Automate or Azure Logic Apps as optional examples, and Copilot Chat drafts each decision summary. Inventory and recertification (EP-06) exports the Microsoft Agent 365 registry and package data through Microsoft Graph, and Copilot Cowork drafts each owner's recertification request. The release pipeline (EP-07) builds packages in Azure DevOps or another tool and publishes Medium and High extensions through the Microsoft 365 admin center, and Copilot in Word, part of Microsoft 365 Copilot, drafts the release notes.
+
+In Security and compliance, oversharing remediation (EP-01) runs Data Security Posture Management (DSPM) for AI assessments of SharePoint sites; Copilot in Excel ranks the exported sites, and Copilot Cowork drafts each site owner's remediation request for approval. Detection and containment (EP-08), the only Automation only project, raises alerts in the organization's SIEM, with Microsoft Sentinel as an optional example, from Microsoft Defender XDR, Purview, and Microsoft Agent 365 signals, and its playbooks block packages and disable agent identities.
+
+In Integration, service levels and recovery (EP-09) tracks availability with Azure Monitor alerts and Application Insights telemetry from the central API gateway, and Copilot in Excel, part of Microsoft 365 Copilot, summarizes the monthly export. The shared hosting platform (EP-13) deploys the central gateway on Azure API Management and compute such as Azure Container Apps, and Copilot Chat drafts each reference design's documentation.
+
+In Adoption, measurement, and continuous evaluation, release intelligence (EP-02) brings Message center posts into the ITSM tool through Microsoft Graph; a Cowork scheduled prompt drafts the weekly change digest, and Researcher agent drafts feature briefs. Champion coverage (EP-10) joins the champion roster with team membership from Microsoft Graph, organizational messages details are exported by hand, and Copilot Chat drafts the re-enablement summary. The measurement platform (EP-11) snapshots Microsoft Purview Audit, usage reports, and the Viva Insights custom consumption query into the store, and Analyst agent drafts the steering review narrative. Program records (EP-14) keeps the records in the organization's chosen store, with SharePoint as an example; Copilot Notebooks drafts gate narratives, and Facilitator drafts the AI council's decision notes in Microsoft Teams meetings.
+
+**Sources**: North Star design ([decision log](./decision-log.md), DR-143); icons [S-002], [S-003], [S-005], [S-073], [S-558], [S-559]; products and capabilities [S-020], [S-021], [S-082], [S-106], [S-134], [S-268], [S-291], [S-350], [S-355], [S-369], [S-375], [S-377], [S-378], [S-383], [S-395], [S-406], [S-428], [S-435], [S-440], [S-457], [S-498], [S-501], [S-509], [S-521], [S-526], [S-538], [S-566], [S-567], [S-568], [S-569], [S-570], [S-571].
+
 ## Security, governance, and measurement implications
 
 Every project follows these rules; each entry's Security and compliance field adds only its identities, most sensitive data, audit evidence, pre-authorized routine sends, and whether it needs regional instances.
@@ -589,6 +667,9 @@ Every project follows these rules; each entry's Security and compliance field ad
 ## References
 
 - [S-001] Researcher's draft: Microsoft 365 Copilot + Cowork North Star Architecture and Adoption Plan (20261113_162045): Local file, not committed (docs/reference/)
+- [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
+- [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
+- [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
 - [S-006] Manage Copilot Cowork for your organization: https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance
 - [S-020] What is Microsoft Copilot?: https://learn.microsoft.com/en-us/copilot/plan/copilot-overview
 - [S-021] Copilot Cowork overview: https://learn.microsoft.com/en-us/copilot/cowork/
@@ -596,6 +677,7 @@ Every project follows these rules; each entry's Security and compliance field ad
 - [S-062] Usage-Based Billing and Cost Management for Copilot Credits: https://learn.microsoft.com/en-us/copilot/plan/usage-based-billing-overview-copilot-credits
 - [S-063] Managing AI experiences enabled by usage-based billing: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-credits
 - [S-064] Set up usage-based billing for Copilot Credits: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-copilot-credits-setup
+- [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
 - [S-075] User subscription licenses and usage-based billing: https://learn.microsoft.com/en-us/copilot/plan/user-subscription-license-usage-based-billing
 - [S-082] Agent Registry in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview
 - [S-106] Prevent oversharing with data risk assessments from Microsoft Purview Data Security Posture Management: https://learn.microsoft.com/en-us/purview/data-security-posture-management-oversharing
@@ -630,6 +712,8 @@ Every project follows these rules; each entry's Security and compliance field ad
 - [S-521] Lifecycle workflow built-in tasks: https://learn.microsoft.com/en-us/entra/id-governance/lifecycle-workflow-tasks
 - [S-526] Detect and investigate threats to AI agents (preview): https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-detection-protection
 - [S-538] Use Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/use-cowork
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
 - [S-566] Get started with Researcher agent in Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/manage/researcher-agent
 - [S-567] Get started with Analyst in Microsoft Copilot: https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-analyst-in-microsoft-365-copilot
 - [S-568] Get started with Microsoft Copilot Notebooks: https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-microsoft-365-copilot-notebooks

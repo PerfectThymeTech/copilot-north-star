@@ -361,14 +361,14 @@
 - Every active id appears once in D-12-01 and once in D-12-03, and every product shows its register icon.
 - (quickstart scenario 5; SC-011)
 
-- [ ] T030 [P] [US5] Add D-12-01 to `docs/12-appendix/engineering-projects.md`, before D-12-02:
+- [X] T030 [P] [US5] Add D-12-01 to `docs/12-appendix/engineering-projects.md`, before D-12-02:
   - add `### D-12-01 – Engineering portfolio map` with `**Tier**: generic`, then run `gen_portfolio_015.py`. The Mermaid block is `flowchart LR`, with one subgraph per stage. Each node shows id and short name, workstream, and a class mark as text: "[C]" for Copilot or Cowork, "[C+T]" for Combined, "[T]" for Automation only, plus "(planned)" where it applies. There are no edges;
   - add **Legend**, **Caption** ("supports choosing which projects to plan for the organization's next gate"), **Description** (one paragraph per stage), and **Sources**, starting with `North Star design ([decision log](./decision-log.md), DR-143)` (P5-C1).
-- [ ] T031 [P] [US5] Check the icon register for D-12-03's products:
+- [X] T031 [P] [US5] Check the icon register for D-12-03's products:
   - list the products each project's steps use (at most three per project, always including Copilot or Cowork when a step uses them) from the generated `<session>\specs\12-engineering-projects.json`, and compare them with `<session>\register-014.json`;
   - for each missing product, add a row to the rows of `<session>\tools\build_register_014.py`, at the end so existing numbers don't change. Choose the icon by DR-141's five steps (official icon set; product or family logo; feature glyph; third-party logo; concept glyph), with a glyph unique to the row (I-UNI) and its source;
   - only if rows were added, rebuild the map and regenerate `docs/12-appendix/icon-register.md` with `gen_register_page_014.py` and `docs/12-appendix/images/icon-sheet.drawio.svg` with `gen_icon_sheet_014.py`, then run the validator.
-- [ ] T032 [US5] Generate D-12-03 and its page block (depends on T030 and T031):
+- [X] T032 [US5] Generate D-12-03 and its page block (depends on T030 and T031):
   - render `<session>\specs\12-engineering-projects.json` with `gen_reference.py` into `docs/12-appendix/diagrams/engineering-projects.drawio.svg`, following the [diagrams contract](./contracts/diagrams.md#d-12-03--engineering-projects-and-the-microsoft-products-they-combine):
     - five workstream lanes as level-0 groups, with markers 1 to 5;
     - each project as a level-1 group;
