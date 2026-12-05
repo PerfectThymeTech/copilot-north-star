@@ -504,6 +504,101 @@ foreach ($g in $byGlyph.Keys) {
   }
 }
 
+# ---------- Engineering projects portfolio (specs/015-engineering-projects) ----------
+# Reads docs/12-appendix/engineering-projects.md once; each failure names its check (P1 to P10) and the project or row.
+$epPath = Join-Path $appendix 'engineering-projects.md'
+$ep = Read-Text $epPath
+$epEntries = [ordered]@{}
+if ($ep) {
+  $epStages = @('Foundation', 'Controlled pilot', 'Production', 'Scale', 'Agentic enterprise')
+  $epWorkstreams = @('Licensing and cost', 'Governance and extensibility', 'Security and compliance', 'Integration', 'Adoption, measurement, and continuous evaluation')
+  $epFields = @('Gaps', 'Outcome', 'Component', 'Workstream', 'Owner', 'Stage', 'Gate criteria', 'Dependencies', 'Effort', 'Success measure', 'Class', 'Security and compliance')
+  $epClasses = @('Copilot or Cowork', 'Combined', 'Automation only')
+  function Get-EpSlug([string]$h) { return (($h.ToLowerInvariant() -replace '[^\p{L}\p{N}\- _]', '') -replace ' ', '-') }
+
+  # P1: entry headings and ids
+  $epIdCount = @{}
+  foreach ($m in [regex]::Matches($ep, '(?m)^#### (\S+) – (.+?)\r?$')) {
+    $id = $m.Groups[1].Value
+    if ($id -notmatch '^EP-\d{2}$') { Fail "engineering-projects.md P1: malformed id '$id'"; continue }
+    $epIdCount[$id] = 1 + $(if ($epIdCount.ContainsKey($id)) { $epIdCount[$id] } else { 0 })
+    $rest = $ep.Substring($m.Index + $m.Length)
+    $next = [regex]::Match($rest, '(?m)^#{2,4} ')
+    $body = if ($next.Success) { $rest.Substring(0, $next.Index) } else { $rest }
+    if (-not $epEntries.Contains($id)) { $epEntries[$id] = @{ Name = $m.Groups[2].Value.Trim(); Body = $body; Heading = "$id – $($m.Groups[2].Value.Trim())" } }
+  }
+  foreach ($id in $epIdCount.Keys) { if ($epIdCount[$id] -gt 1) { Fail "engineering-projects.md P1: $id appears $($epIdCount[$id]) times among the entry headings" } }
+  $epRetired = @(Get-TableRows $ep 'Engineering projects: retired projects' | ForEach-Object { $_[0] })
+  foreach ($id in $epRetired) { if ($id -notmatch '^EP-\d{2}$') { Fail "engineering-projects.md P1: malformed retired id '$id'" } }
+
+  # P3 and P4: field tables and values
+  $epValues = @{}
+  foreach ($id in $epEntries.Keys) {
+    $rows = @(Get-TableRows $epEntries[$id].Body $null)
+    $names = @($rows | ForEach-Object { $_[0] })
+    $v = @{}
+    foreach ($r in $rows) { if ($r.Count -ge 2) { $v[$r[0]] = $r[1] } }
+    $epValues[$id] = $v
+    foreach ($f in $epFields) { if (-not $v.ContainsKey($f) -or [string]::IsNullOrWhiteSpace($v[$f])) { Fail "engineering-projects.md P3: $id lacks the '$f' field or its value" } }
+    if (($names -join '|') -ne ($epFields -join '|') -and $names.Count -eq $epFields.Count) { Fail "engineering-projects.md P3: $id fields are out of order" }
+    elseif ($names.Count -ne $epFields.Count) { Fail "engineering-projects.md P3: $id has $($names.Count) fields (twelve required)" }
+    if ($v['Workstream'] -and $v['Workstream'] -notin $epWorkstreams) { Fail "engineering-projects.md P4: $id workstream '$($v['Workstream'])' isn't one of the five" }
+    if ($v['Stage'] -and $v['Stage'] -notin $epStages) { Fail "engineering-projects.md P4: $id stage '$($v['Stage'])' isn't one of the five" }
+    if ($v['Effort'] -and $v['Effort'] -notin @('S', 'M', 'L', 'XL')) { Fail "engineering-projects.md P4: $id effort '$($v['Effort'])' isn't S, M, L, or XL" }
+    if ($v['Class'] -and ($v['Class'] -replace ' \(planned\)$', '') -notin $epClasses) { Fail "engineering-projects.md P4: $id class '$($v['Class'])' isn't one of the three" }
+    if ($v['Component']) { foreach ($c in ($v['Component'] -split ',\s*')) { if ($c -notin $components) { Fail "engineering-projects.md P4: $id component '$c' isn't a glossary architecture component" } } }
+    if ($v['Owner']) {
+      $o = $v['Owner'].ToLowerInvariant()
+      if (-not @($roles | Where-Object { $o.StartsWith($_) }).Count) { Fail "engineering-projects.md P4: $id owner '$($v['Owner'])' doesn't start with a glossary role" }
+    }
+  }
+
+  # P2: summary table and entries
+  $epSummary = @(Get-TableRows $ep 'Engineering projects: portfolio summary')
+  $epSummaryIds = @()
+  foreach ($r in $epSummary) {
+    $lm = [regex]::Match($r[0], '^\[([^\]]+)\]\(([^)]+)\)$')
+    $id = if ($lm.Success) { $lm.Groups[1].Value } else { $r[0] }
+    $epSummaryIds += $id
+    if ($id -in $epRetired) { Fail "engineering-projects.md P1: $id is in both the summary table and the Retired projects table" }
+    if (-not $epEntries.Contains($id)) { Fail "engineering-projects.md P2: summary row $id has no entry"; continue }
+    $want = '#' + (Get-EpSlug $epEntries[$id].Heading)
+    if (-not $lm.Success -or $lm.Groups[2].Value -ne $want) { Fail "engineering-projects.md P2: summary link for $id doesn't point to $want" }
+    $v = $epValues[$id]
+    $pairs = @(@('Name', $epEntries[$id].Name), @('Workstream', $v['Workstream']), @('Stage', $v['Stage']), @('Effort', $v['Effort']), @('Class', $v['Class']))
+    for ($k = 0; $k -lt 5; $k++) { if ($r.Count -gt $k + 1 -and $r[$k + 1] -ne $pairs[$k][1]) { Fail "engineering-projects.md P2: $id $($pairs[$k][0]) differs between the summary and the entry" } }
+  }
+  foreach ($id in $epEntries.Keys) { if ($id -notin $epSummaryIds) { Fail "engineering-projects.md P2: entry $id has no summary row" } }
+
+  # P7: dependencies, catalog building projects, cycles
+  $epDeps = @{}
+  foreach ($id in $epEntries.Keys) {
+    $deps = @([regex]::Matches([string]$epValues[$id]['Dependencies'], 'EP-\d{2}') | ForEach-Object { $_.Value })
+    $epDeps[$id] = $deps
+    foreach ($d in $deps) {
+      if (-not $epEntries.Contains($d)) { Fail "engineering-projects.md P7: $id depends on $d, which isn't an active project"; continue }
+      $si = [array]::IndexOf($epStages, [string]$epValues[$id]['Stage']); $di = [array]::IndexOf($epStages, [string]$epValues[$d]['Stage'])
+      if ($si -ge 0 -and $di -gt $si) { Fail "engineering-projects.md P7: $id depends on $d, which is placed at a later stage" }
+    }
+  }
+  foreach ($r in @(Get-TableRows $ep 'Engineering projects: catalog task enhancements')) {
+    $b = [regex]::Match([string]$r[1], 'EP-\d{2}')
+    $task = ([string]$r[0] -split ' \(')[0]
+    if (-not $b.Success -or -not $epEntries.Contains($b.Value)) { Fail "engineering-projects.md P7: catalog task '$task' has building project '$($r[1])', which isn't an active project" }
+  }
+  $epState = @{}
+  function Test-EpCycle([string]$n, [string[]]$path) {
+    $script:epState[$n] = 1
+    foreach ($d in $script:epDeps[$n]) {
+      if (-not $script:epDeps.ContainsKey($d)) { continue }
+      if ($script:epState[$d] -eq 1) { Fail "engineering-projects.md P7: dependency cycle $(($path + $d) -join ' -> ')" }
+      elseif (-not $script:epState[$d]) { Test-EpCycle $d ($path + $d) }
+    }
+    $script:epState[$n] = 2
+  }
+  foreach ($id in $epEntries.Keys) { if (-not $epState[$id]) { Test-EpCycle $id @($id) } }
+}
+
 # ---------- Links, source ids, content safety (all pages) ----------
 $guid = '\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b'
 $secret = '(?i)(password|passwd|secret|api[_-]?key|token)\s*[:=]\s*["'']?[A-Za-z0-9/+_\-]{12,}|-----BEGIN [A-Z ]*PRIVATE KEY|AKIA[0-9A-Z]{16}|eyJ[A-Za-z0-9_\-]{20,}\.'
