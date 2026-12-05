@@ -142,11 +142,11 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T007 Judge every exit criterion clause in `specs/015-engineering-projects/gap-inventory.csv` (depends on T003):
+- [X] T007 Judge every exit criterion clause in `specs/015-engineering-projects/gap-inventory.csv` (depends on T003):
   - set `engineering` to `yes: <what must be built>` when the clause's evidence "needs something built or integrated (a data store or pipeline, an automation, an integration, an extension, a report, or a test setup) beyond admin settings, policies, and documents", otherwise `no: <setting, policy, or document>`;
   - a mandatory-control clause "evidenced by" another clause takes that clause's judgment;
   - expect roughly a quarter "yes", including "consolidated measurement data store running", "monthly showback", "pipeline live for Medium and High", "incident containment tested", "tier service levels monitored", "shared hosting platform and reference designs reused across units", "reporting views live for the six audiences", "continuous evaluation", and "model-change regression".
-- [ ] T008 Decide the final portfolio and write `<session>\portfolio-015\` (depends on T007):
+- [X] T008 Decide the final portfolio and write `<session>\portfolio-015\` (depends on T007):
   - start from the candidates in [research R8](./research.md#r8-preliminary-candidate-portfolio);
   - give every automation catalog task a building project: the project that owns its data, or license lifecycle automation (Licensing and cost, from Scale, gate criterion "none") for the monthly inactivity check and the license review notices (analysis decision G1). Write each task's building project into `tables\catalog.json` now, so T009's checks can follow catalog task rows to it (P3-I1);
   - group every "yes" clause, and every Deferred detail entry, manual procedure, organization's-choice item, and known limitation that implies build work, into projects;
@@ -160,7 +160,7 @@
     - a project depends only on projects at the same or an earlier stage;
     - the dependencies form no cycle;
   - create the other `tables\` files with the item names only (`catalog.json` already holds the eight task names and their building projects), and `tables\capabilities.json` with one row per capability in research R3 (Capability, Used for, License or billing, Status, Data boundary, and source key from `<session>\sources-015.json`). Every acknowledged item gets the relevance "relevance to be judged". Leave `retired.json` empty.
-- [ ] T009 Assign a disposition to every inventory row and write `specs/015-engineering-projects/gap-inventory-rules.md` (depends on T008):
+- [X] T009 Assign a disposition to every inventory row and write `specs/015-engineering-projects/gap-inventory-rules.md` (depends on T008):
   - every row gets one disposition (project, acknowledged item, content work, automation catalog task, Microsoft product gap, or excluded), its `target`, and either a `rule` or a `reason`. A row closed by an automation catalog task keeps the disposition "automation catalog task" and counts for the task's building project (P3-I1). An exit criterion clause judged "yes" never takes that disposition: when a catalog task automates it, it gets "project" with the task's building project as target (P4-A1);
   - final rule wording follows the [gap inventory contract](./contracts/gap-inventory.md#rules-file) (GR-1 to GR-6). A section 02 summary takes the disposition of the detailed item (GR-6). A product gap that blocks or limits no project has the target "inventory only";
   - an item on several pages maps to one table row name;

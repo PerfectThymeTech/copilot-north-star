@@ -166,18 +166,18 @@ stateDiagram-v2
 
 Acknowledged items move from "relevance to be judged" to "relevant" or "not relevant" at the owner's review and stay in the table.
 
-## Volumes (2026-12-03, first pass)
+## Volumes (2026-12-03 first pass; built 2026-12-05)
 
-| Item | Expected |
-|---|---|
-| Gap inventory rows | about 730 (772 before clause merging) |
-| Exit criterion clauses after merging | about 100 |
-| Projects | about 20 expected from the first pass; no fixed range, the grouping rule alone sets the number (FR-003) |
-| Work steps | about 60 to 120 |
-| Acknowledged items | about 8 to 20 |
-| Content work items | about 10 to 15 |
-| Microsoft product gaps on the page | about 8 to 12 |
-| Catalog task enhancements | 8 |
-| Diagrams | 3 (D-12-01 to D-12-03) |
-| New sources | about 8 to 11 (S-566 onward) |
-| New glossary terms | 9 |
+| Item | Expected | Built |
+|---|---|---|
+| Gap inventory rows | about 730 (772 before clause merging) | 749 |
+| Exit criterion clauses after merging | about 100 | 119 (41 judged "yes") |
+| Projects | about 20 expected from the first pass; no fixed range, the grouping rule alone sets the number (FR-003) | 14 |
+| Work steps | about 60 to 120 | 57 |
+| Acknowledged items | about 8 to 20 | 5 |
+| Content work items | about 10 to 15 | 12 |
+| Microsoft product gaps on the page | about 8 to 12 | 15 |
+| Catalog task enhancements | 8 | 8 |
+| Diagrams | 3 (D-12-01 to D-12-03) | 3 |
+| New sources | about 8 to 11 (S-566 onward) | set when the page is generated |
+| New glossary terms | 9 | 9 |
