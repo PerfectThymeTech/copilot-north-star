@@ -268,7 +268,7 @@
   - run `check_015.py content docs/12-appendix/engineering-projects.md` and `check_015.py inventory …`; both pass;
   - run the validator (0 failures, 0 warnings);
   - commit with `docs(appendix): add Copilot and Cowork applicability to engineering projects`.
-- [ ] T021 [US2] Add the portfolio block, part 2, to `tools/validate-docs.ps1` (depends on T015 and T020):
+- [X] T021 [US2] Add the portfolio block, part 2, to `tools/validate-docs.ps1` (depends on T015 and T020):
   - add checks P5 (the `**Work steps**:` list, three to six steps, labels), P6 (class rule; at least one `Copilot or Cowork:` or `Tool:` step), and P9 ("GitHub Copilot", and price patterns with `$`, `€`, `£`, `USD`, `EUR`, or `GBP` next to a number);
   - run negative tests N5, N6, N10, and N15, restoring after each;
   - the full run reports 0 failures and 0 warnings;

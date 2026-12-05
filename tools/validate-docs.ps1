@@ -597,6 +597,29 @@ if ($ep) {
     $script:epState[$n] = 2
   }
   foreach ($id in $epEntries.Keys) { if (-not $epState[$id]) { Test-EpCycle $id @($id) } }
+
+  # P5 and P6: labeled work steps and the class rule
+  foreach ($id in $epEntries.Keys) {
+    $body = $epEntries[$id].Body
+    $wi = $body.IndexOf('**Work steps**:')
+    if ($wi -lt 0) { Fail "engineering-projects.md P5: $id has no '**Work steps**:' list"; continue }
+    $steps = @([regex]::Matches($body.Substring($wi), '(?m)^\d+\. (.*?)\r?$') | ForEach-Object { $_.Groups[1].Value })
+    if ($steps.Count -lt 3 -or $steps.Count -gt 6) { Fail "engineering-projects.md P5: $id has $($steps.Count) work steps (three to six)" }
+    $c = 0; $tl = 0
+    for ($k = 0; $k -lt $steps.Count; $k++) {
+      if ($steps[$k] -match '^Copilot or Cowork: ') { $c++ }
+      elseif ($steps[$k] -match '^Tool: ') { $tl++ }
+      elseif ($steps[$k] -notmatch '^Person: ') { Fail "engineering-projects.md P5: $id step $($k + 1) doesn't start with 'Copilot or Cowork:', 'Tool:', or 'Person:'" }
+    }
+    $derived = if ($c -and -not $tl) { 'Copilot or Cowork' } elseif ($c -and $tl) { 'Combined' } elseif ($tl) { 'Automation only' } else { $null }
+    if (-not $derived) { Fail "engineering-projects.md P6: $id has no step labeled 'Copilot or Cowork:' or 'Tool:'" }
+    elseif ($epValues[$id]['Class'] -and ($epValues[$id]['Class'] -replace ' \(planned\)$', '') -ne $derived) { Fail "engineering-projects.md P6: $id class '$($epValues[$id]['Class'])' doesn't match its steps ($derived)" }
+  }
+
+  # P9: content rules
+  if ($ep -match 'GitHub Copilot') { Fail 'engineering-projects.md P9: the page names GitHub Copilot' }
+  $price = [regex]::Match($ep, '(\$|€|£)\s?\d|\b(USD|EUR|GBP)\s?\d|\d\s?(USD|EUR|GBP)\b')
+  if ($price.Success) { Fail "engineering-projects.md P9: price pattern '$($price.Value)'" }
 }
 
 # ---------- Links, source ids, content safety (all pages) ----------
