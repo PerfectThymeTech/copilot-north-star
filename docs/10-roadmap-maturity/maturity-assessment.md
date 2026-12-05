@@ -197,6 +197,7 @@ flowchart TD
 - [Capabilities and controls](./capabilities-and-controls.md)
 - [Federation](./federation.md)
 - [Sustain and revert](./sustain-and-revert.md)
+- [Engineering projects](../12-appendix/engineering-projects.md)
 
 ## References
 

@@ -333,17 +333,17 @@
 - D-12-02 shows every dependency, with no cycle.
 - (SC-010; quickstart scenario 4, step 3)
 
-- [ ] T027 [US4] Review the sequencing in `<session>\portfolio-015\projects\EP-*.json`:
+- [X] T027 [US4] Review the sequencing in `<session>\portfolio-015\projects\EP-*.json`:
   - each project is placed at exactly one stage by the FR-003 rule;
   - dependencies point only to projects at the same or an earlier stage, or to linked North Star prerequisites, and form no cycle;
   - a cross-workstream dependency is listed in both the entry and the dependency data;
   - do the roadmap copy test for every project and record it in `<session>\roadmap-copy-015.txt`;
   - fix any gap, but never renumber an id.
-- [ ] T028 [US4] Add D-12-02 to `docs/12-appendix/engineering-projects.md` (depends on T027):
+- [X] T028 [US4] Add D-12-02 to `docs/12-appendix/engineering-projects.md` (depends on T027):
   - under `## Diagrams`, add `### D-12-02 – Engineering project dependencies` with `**Tier**: generic`, then run `gen_portfolio_015.py` to write its Mermaid block;
   - add **Legend**, **Caption**, **Description**, and **Sources** per the [diagrams contract](./contracts/diagrams.md#d-12-02--engineering-project-dependencies): an arrow means "must be in place before", the caption supports sequencing prerequisites across workstreams, and the description gives the chains in words, prerequisites first, and the Sources start with `North Star design ([decision log](./decision-log.md), DR-143)` (P5-C1);
   - run `check_015.py diagrams …`: the arrows equal the union of the entries' project dependencies.
-- [ ] T029 [US4] Link the roadmap pages (depends on T028):
+- [X] T029 [US4] Link the roadmap pages (depends on T028):
   - add one Related sections link to `../12-appendix/engineering-projects.md` in `docs/10-roadmap-maturity/roadmap-planning.md` and in `docs/10-roadmap-maturity/maturity-assessment.md`, leaving their `last-reviewed` dates unchanged;
   - run the validator (0 failures, 0 warnings);
   - commit with `docs(roadmap): link engineering projects and add their dependency diagram`.

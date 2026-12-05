@@ -517,6 +517,46 @@ Only the gaps that block or limit a project; [change intake](../11-continuous-ev
 
 The diagrams show the portfolio by stage and workstream, the dependencies between projects, and the Microsoft products each project combines with Copilot and Cowork.
 
+### D-12-02 – Engineering project dependencies
+
+**Tier**: generic
+
+```mermaid
+flowchart LR
+  EP01["EP-01 Oversharing remediation"]
+  EP02["EP-02 Release intelligence"]
+  EP03["EP-03 Evaluation harness"]
+  EP04["EP-04 Requests and exceptions"]
+  EP05["EP-05 Showback and unit cost"]
+  EP06["EP-06 Inventory and recertification"]
+  EP07["EP-07 Release pipeline"]
+  EP08["EP-08 Detection and containment"]
+  EP09["EP-09 Service levels and recovery"]
+  EP10["EP-10 Champion coverage"]
+  EP11["EP-11 Measurement platform"]
+  EP12["EP-12 License lifecycle"]
+  EP13["EP-13 Shared hosting platform"]
+  EP14["EP-14 Program records"]
+  EP11 --> EP05
+  EP04 --> EP06
+  EP03 --> EP07
+  EP06 --> EP07
+  EP06 --> EP08
+  EP06 --> EP09
+  EP11 --> EP10
+  EP13 --> EP12
+  EP09 --> EP13
+  EP11 --> EP14
+```
+
+**Legend**: Rectangles are the active projects, each with its id and short name; an arrow means "must be in place before" and points from the prerequisite to the project that needs it. North Star prerequisites that aren't projects stay in the entries.
+
+**Caption**: Supports sequencing prerequisites across workstreams so they start in time.
+
+**Description**: The request, approval, and exception workflow (EP-04) comes before the extension and integration inventory (EP-06), which comes before the extension release pipeline (EP-07), AI incident detection and containment (EP-08), and integration service levels and recovery testing (EP-09); the release pipeline also needs the agent and extension evaluation harness (EP-03). Integration service levels come before the shared integration hosting platform (EP-13), which comes before license lifecycle automation (EP-12). The consolidated measurement platform (EP-11) comes before showback and unit cost reporting (EP-05), champion coverage and re-enablement tooling (EP-10), and the program records and gate evidence workspace (EP-14). Oversharing assessment and remediation (EP-01) and the release intelligence and feature evaluation workspace (EP-02) depend on no other project. Four arrows cross workstreams: EP-06 to EP-08 and EP-09, EP-13 to EP-12, and EP-11 to EP-05.
+
+**Sources**: North Star design ([decision log](./decision-log.md), DR-143); [S-001].
+
 ## Security, governance, and measurement implications
 
 Every project follows these rules; each entry's Security and compliance field adds only its identities, most sensitive data, audit evidence, pre-authorized routine sends, and whether it needs regional instances.
@@ -548,6 +588,7 @@ Every project follows these rules; each entry's Security and compliance field ad
 
 ## References
 
+- [S-001] Researcher's draft: Microsoft 365 Copilot + Cowork North Star Architecture and Adoption Plan (20261113_162045): Local file, not committed (docs/reference/)
 - [S-006] Manage Copilot Cowork for your organization: https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance
 - [S-020] What is Microsoft Copilot?: https://learn.microsoft.com/en-us/copilot/plan/copilot-overview
 - [S-021] Copilot Cowork overview: https://learn.microsoft.com/en-us/copilot/cowork/
