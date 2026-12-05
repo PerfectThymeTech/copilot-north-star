@@ -232,7 +232,7 @@
 
 **Independent Test**: For one project of each class, a reader can state from the entry alone how Copilot or Cowork applies to each step, which tools are involved, who reviews the output, and the source. `check_015.py content` passes (quickstart scenarios 4 and 6; SC-004, SC-005, SC-015, SC-020).
 
-- [ ] T016 [US2] In `docs/12-appendix/engineering-projects.md`, between `### Engineering projects: how the portfolio is built` and `### Engineering projects: capabilities used`, write `### Engineering projects: classes and work steps`, with sources. It covers:
+- [X] T016 [US2] In `docs/12-appendix/engineering-projects.md`, between `### Engineering projects: how the portfolio is built` and `### Engineering projects: capabilities used`, write `### Engineering projects: classes and work steps`, with sources. It covers:
   - the class table and rule, including the "(planned)" rule with fallback labels;
   - the three step labels;
   - custom-engine agents and Work IQ API callers counting as tools;
@@ -240,7 +240,7 @@
   - Cowork scheduled prompts and Copilot Chat scheduled prompts (drafts only);
   - the Microsoft 365 Admin agent read-only, for questions and summaries under the admin's own roles;
   - preview and planned labels with their fallback.
-- [ ] T017 [US2] Write `## Security, governance, and measurement implications` in `docs/12-appendix/engineering-projects.md` (depends on T016), with the shared rules of the [page contract](./contracts/engineering-projects-page.md#headings-in-order):
+- [X] T017 [US2] Write `## Security, governance, and measurement implications` in `docs/12-appendix/engineering-projects.md` (depends on T016), with the shared rules of the [page contract](./contracts/engineering-projects-page.md#headings-in-order):
   - own account only;
   - no admin roles, and no tenant, license, or access changes;
   - managed identities for unattended automation;
@@ -249,7 +249,7 @@
   - the section 06 route and the section 04 risk tier criteria for any extension;
   - regional instances;
   - measurement privacy.
-- [ ] T018 [P] [US2] Check the applicability of every step in `<session>\portfolio-015\projects\EP-*.json` and fix what fails:
+- [X] T018 [P] [US2] Check the applicability of every step in `<session>\portfolio-015\projects\EP-*.json` and fix what fails:
   - **Every `Copilot or Cowork:` step (FR-005)**: names the capability as in the capabilities used table, what it does, and the reviewing role, and cites the source. The capability's row gives the license or billing prerequisite, status, data boundary (the person's permissions, sensitivity labels, DLP), and source, and no row is unused.
   - **Cowork use**: every project whose steps or catalog enhancement use Cowork has the one `**Cost consideration**:` line after its work steps, in the data model's wording, and no step repeats it; no program spending policy is proposed (P4-U2).
   - **Combined projects (FR-006)**: the split between what the tool does and what Copilot or Cowork does is stated.
@@ -259,11 +259,11 @@
   - **Data and actions**: no step reads row-level or per-user extracts, user-detail reports, or raw audit exports (FR-011), and no Copilot or Cowork step changes configuration, licenses, or access (FR-010).
   - **Extensions**: they follow the section 06 route with the section 04 risk tier criteria and no default tier; no personal skills (FR-022).
   - **Open needs**: resolve those in `<session>\portfolio-decisions-015.txt`.
-- [ ] T019 [P] [US2] Write the Microsoft product gaps in `<session>\portfolio-015\tables\product-gaps.json` (FR-021):
+- [X] T019 [P] [US2] Write the Microsoft product gaps in `<session>\portfolio-015\tables\product-gaps.json` (FR-021):
   - only gaps that block or limit an active project; the candidates are in [research R9](./research.md#r9-preliminary-tables-acknowledged-items-content-work-product-gaps-catalog-enhancements), for example the beta Copilot Cost Management API, the delegated-only package block, and the undocumented offline approval of scheduled Cowork runs;
   - each row gives the gap with its source and verification date, a link to every page that documents it, the affected project ids, the interim workaround or manual procedure, and a link to `[change intake](../11-continuous-evaluation/change-intake.md)`;
   - set the inventory target "inventory only" for every other product gap in `specs/015-engineering-projects/gap-inventory.csv`.
-- [ ] T020 [US2] Regenerate and check (depends on T016–T019):
+- [X] T020 [US2] Regenerate and check (depends on T016–T019):
   - run `gen_portfolio_015.py`;
   - run `check_015.py content docs/12-appendix/engineering-projects.md` and `check_015.py inventory …`; both pass;
   - run the validator (0 failures, 0 warnings);

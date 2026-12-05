@@ -29,6 +29,20 @@ North Star default, adjustable. The portfolio comes from six kinds of documented
 
 The stage criteria don't change, and a gate advances on evidence, not on finished projects. Each project is built once for the organization: a business unit's gap maps to the same project, which its workstream extends, and a project that stores data deploys a regional instance where residency rules require it. The eight tasks of the [automation catalog](../11-continuous-evaluation/automation-catalog.md) stay there, and each is built by one project.
 
+### Engineering projects: classes and work steps
+
+Each project's class follows from its labeled work steps:
+
+| Class | Rule |
+|---|---|
+| Copilot or Cowork | At least one step is labeled Copilot or Cowork, and every other step is done by a person. |
+| Combined | At least one Copilot or Cowork step and at least one Tool step. |
+| Automation only | No Copilot or Cowork step: other tools do the work, and people approve or decide. |
+
+Every project has at least one Copilot or Cowork or Tool step; work done only by people is content work or excluded. "Copilot or Cowork:" covers Microsoft's Copilot and Cowork orchestration: Copilot Chat, Microsoft's agents, Agent Builder and declarative agents, and Cowork with its skills, plugins, and connectors. Custom-engine agents and apps that call the Work IQ API are "Tool:" steps. A step marked planned names its announcement source, the date checked, and a released fallback, and the class shows "(planned)" when it changes once each planned step is replaced by its fallback; a preview claim carries its verification date and a fallback that isn't preview.
+
+The person named in a Copilot or Cowork step reviews its output before it is sent, published, or used in a decision, and Cowork asks for approval before it sends, posts, or changes a shared system [S-021]. Cowork scheduled prompts run unattended as the person who created them, and their actions can be pre-authorized when they are created [S-538], [S-006]. That allows the single exception to the review rule: a pre-authorized routine send in a Cowork scheduled prompt, for a Low-tier scenario under the [section 04 risk tier criteria](../04-governance-operating-model/risk-tiers.md), to a fixed internal recipient list, with group-level content that isn't itself a decision record, and with no change to a shared system, configuration, license, or access. The project's Security and compliance field records its recipients, decision use, owner, rationale, and expiry at the next quarterly review. Copilot Chat scheduled prompts, being renamed Copilot Chat scheduled tasks, produce drafts only, because their approval exists only as prompt wording [S-572]. The Microsoft 365 Admin agent is used read-only, for questions and summaries under the admin's own roles, never to propose or confirm a change [S-573].
+
 ### Engineering projects: capabilities used
 
 Each Copilot or Cowork capability the portfolio names, with its prerequisite, status, and data boundary, stated once; steps and table rows name the capability and cite its source.
@@ -115,7 +129,7 @@ Every active project once, in id order; the id links to its entry.
 **Work steps**:
 
 1. Tool: The section 08 flow reads Message center posts through Microsoft Graph and opens one ITSM item per post, as its own managed identity [S-501].
-2. Copilot or Cowork: A Cowork scheduled prompt, with the Release Communications MCP server as a connector, drafts a weekly change digest; the platform owner reviews it before sharing [S-538], [S-498].
+2. Copilot or Cowork: A Cowork scheduled prompt, with the Release Communications MCP server added as a connector through the section 06 route, drafts a weekly change digest; the platform owner reviews it before sharing [S-538], [S-498].
 3. Copilot or Cowork: Researcher agent drafts a cited brief for each feature selected for evaluation; the platform owner reviews it before the decision [S-566].
 4. Person: The platform owner links roadmap ids to posts by hand, decides each evaluation record, and hands adoption decisions to section 10.
 
@@ -421,6 +435,28 @@ Every active project once, in id order; the id links to its entry.
 4. Copilot or Cowork: Facilitator drafts the AI council's decision notes during the gate review; the program lead reviews them before they enter the record [S-571].
 5. Person: The AI council decides, and the program lead records the decision.
 
+### Engineering projects: Microsoft product gaps
+
+Only the gaps that block or limit a project; [change intake](../11-continuous-evaluation/change-intake.md) re-checks each one when Microsoft changes the product.
+
+| Gap | Affected projects | Workaround | Tracking |
+|---|---|---|---|
+| No API for the Copilot Chat, Cowork, and Agents usage reports [S-405], [S-466] (verified 2026-11-23; [Data sources](../09-measurement-kpis/data-sources.md), [Measurement and KPIs](../09-measurement-kpis/index.md), [Measurement data foundation](../09-measurement-kpis/measurement-data-foundation.md), [Reporting views](../09-measurement-kpis/reporting-views.md)) | [EP-11](#ep-11--consolidated-measurement-platform) | Monthly manual upload of the report CSVs through the drop zone, before their windows close | [change intake](../11-continuous-evaluation/change-intake.md) |
+| The Copilot Cost Management API is beta, without per-agent or per-policy reports or a generally available export [S-435], [S-062] (verified 2026-11-24; [Integrations](../02-target-architecture/integrations.md), [Optimization and unit economics](../03-licensing-and-cost/optimization-and-unit-economics.md), [Usage tracking and showback](../03-licensing-and-cost/usage-tracking-and-showback.md), [Data sources](../09-measurement-kpis/data-sources.md), [Measurement and KPIs](../09-measurement-kpis/index.md), [Measurement data foundation](../09-measurement-kpis/measurement-data-foundation.md), [Reporting views](../09-measurement-kpis/reporting-views.md), [Automation catalog](../11-continuous-evaluation/automation-catalog.md)) | [EP-05](#ep-05--showback-and-unit-cost-reporting) | The admin center Consumption export, with the manual monthly procedure as the fallback | [change intake](../11-continuous-evaluation/change-intake.md) |
+| Agent identity disable and package block are beta, and package block is delegated only [S-375], [S-378] (verified 2026-11-20; [ITSM integration](../08-integration-workflows/itsm-integration.md)) | [EP-08](#ep-08--ai-incident-detection-and-containment) | An admin blocks the agent in the admin center; playbooks are re-tested after beta changes | [change intake](../11-continuous-evaluation/change-intake.md) |
+| Connected platforms sync third-party agents manually and read-only [S-443] (verified 2026-11-26; [Integrations](../02-target-architecture/integrations.md), [Data sources](../09-measurement-kpis/data-sources.md)) | [EP-06](#ep-06--extension-and-integration-inventory) | A scheduled manual sync and a monthly registry snapshot | [change intake](../11-continuous-evaluation/change-intake.md) |
+| Package approval automation, rollback, and rollout timing aren't documented [S-134], [S-268] (verified 2026-11-19; [Publishing and catalog](../06-extensibility/publishing-and-catalog.md), [Release pipeline for extensions](../06-extensibility/release-pipeline.md), [Testing and operations](../06-extensibility/testing-and-operations.md)) | [EP-07](#ep-07--extension-release-pipeline) | Manual approval recorded in the pipeline; rollback redeploys the previous version; an installation record per package | [change intake](../11-continuous-evaluation/change-intake.md) |
+| No API creates or reads organizational messages [S-291] (verified 2026-11-25; [Automation catalog](../11-continuous-evaluation/automation-catalog.md)) | [EP-10](#ep-10--champion-coverage-and-re-enablement-tooling) | A monthly manual export of message details for the re-enablement record | [change intake](../11-continuous-evaluation/change-intake.md) |
+| No Copilot-inactivity trigger for lifecycle workflows [S-521] (verified 2026-11-24; [Automation catalog](../11-continuous-evaluation/automation-catalog.md)) | [EP-12](#ep-12--license-lifecycle-automation) | A scheduled monthly check that runs as its own managed identity | [change intake](../11-continuous-evaluation/change-intake.md) |
+| No documented API to manage spending policies [S-064] (verified 2026-11-16; [Spending policy patterns](../03-licensing-and-cost/spending-policy-patterns.md)) | [EP-12](#ep-12--license-lifecycle-automation) | The cost owner changes policies in the admin center; group-scoped policies carry most changes through membership | [change intake](../11-continuous-evaluation/change-intake.md) |
+| Cowork access after license removal isn't documented [S-045], [S-075] (verified 2026-11-16; [Entitlements and license planning](../03-licensing-and-cost/entitlements-and-license-planning.md), [Licensing and cost](../03-licensing-and-cost/index.md), [License lifecycle](../03-licensing-and-cost/license-lifecycle.md), [Spending policy patterns](../03-licensing-and-cost/spending-policy-patterns.md)) | [EP-12](#ep-12--license-lifecycle-automation) | The cost owner removes the user from the Cowork spending policy together with the license | [change intake](../11-continuous-evaluation/change-intake.md) |
+| No admin notification for new credit requests [S-063] (verified 2026-11-20; [ITSM integration](../08-integration-workflows/itsm-integration.md)) | [EP-04](#ep-04--request-approval-and-exception-workflow) | The cost owner checks pending requests in the admin center on a set cadence | [change intake](../11-continuous-evaluation/change-intake.md) |
+| No connector reads Message center, no Roadmap API, and no mapping from roadmap ids to posts [S-222], [S-487] (verified 2026-11-20; [ITSM integration](../08-integration-workflows/itsm-integration.md), [Change intake and triage](../11-continuous-evaluation/change-intake.md), [Process and currency](../11-continuous-evaluation/process-and-currency.md)) | [EP-02](#ep-02--release-intelligence-and-feature-evaluation-workspace) | Graph service announcements into the ITSM tool, the Release Communications MCP server for roadmap data, and roadmap ids linked by hand | [change intake](../11-continuous-evaluation/change-intake.md) |
+| No Copilot detection rule templates or Graph API for Agent 365 risk signals [S-526], [S-082] (verified 2026-11-24; [Detection rules](../11-continuous-evaluation/detection-rules.md)) | [EP-08](#ep-08--ai-incident-detection-and-containment) | Rules the organization writes in its SIEM, and risk signals read in the portal during triage | [change intake](../11-continuous-evaluation/change-intake.md) |
+| No control to pin a model, and not every model change is announced [S-504] (verified 2026-11-24; [Adoption decisions](../11-continuous-evaluation/adoption-decisions.md), [Evaluation criteria](../11-continuous-evaluation/evaluation-criteria.md), [Continuous evaluation and improvement](../11-continuous-evaluation/index.md), [Model evaluation](../11-continuous-evaluation/model-evaluation.md)) | [EP-03](#ep-03--agent-and-extension-evaluation-harness) | The regression set runs after every announced model change and on a fixed schedule | [change intake](../11-continuous-evaluation/change-intake.md) |
+| Evaluators for plugins, skills, and connectors, and unattended evaluation credentials, aren't documented [S-509], [S-134] (verified 2026-11-24; [Quality evaluation](../11-continuous-evaluation/quality-evaluation.md)) | [EP-03](#ep-03--agent-and-extension-evaluation-harness) | Manual test runs and the generally available evaluators, run interactively where unattended credentials aren't documented | [change intake](../11-continuous-evaluation/change-intake.md) |
+| No task completion flag or cost per completed task [S-141], [S-161] (verified 2026-11-23; [KPI catalog](../09-measurement-kpis/kpi-catalog.md)) | [EP-05](#ep-05--showback-and-unit-cost-reporting) | Task success sampled for the unit cost calculation | [change intake](../11-continuous-evaluation/change-intake.md) |
+
 ## Recommendations
 
 1. Start from the maturity assessment: take on only the projects whose gaps it finds, and copy each into a section 10 roadmap item.
@@ -437,7 +473,15 @@ The diagrams show the portfolio by stage and workstream, the dependencies betwee
 
 ## Security, governance, and measurement implications
 
-Every project follows the shared rules in this section; each entry's Security and compliance field adds only what is specific to it.
+Every project follows these rules; each entry's Security and compliance field adds only its identities, most sensitive data, audit evidence, pre-authorized routine sends, and whether it needs regional instances.
+
+- **Identity**: Copilot and Cowork run only under the accountable person's own account, with that person's permissions, licenses, and Conditional Access; no shared or service account is licensed for them. They hold no admin roles and change no tenant configuration, licenses, or access; an accountable person, or an automation with its own managed identity, does that, as the [automation catalog](../11-continuous-evaluation/automation-catalog.md) defaults set.
+- **Unattended work**: deterministic processing, data movement, admin actions, and row-level data go to automation that runs as its own managed identity; a Cowork scheduled prompt may draft, prepare, or make a recorded pre-authorized routine send.
+- **Data**: Copilot and Cowork steps read group-level data only, such as the KPI extract, reporting views, and evidence pack items. Row-level and per-user extracts, user-detail reports, and raw audit exports stay with the [restricted load step](../09-measurement-kpis/measurement-data-foundation.md), and no step evaluates individual employees ([measurement privacy](../09-measurement-kpis/measurement-privacy.md)).
+- **Review**: output is reviewed before it is sent, published, or used in a decision, except a recorded pre-authorized routine send.
+- **Extensions**: a project that builds or adds an agent, plugin, skill, or connector follows the [section 06 route](../06-extensibility/release-pipeline.md), with its risk tier from the [section 04 criteria](../04-governance-operating-model/risk-tiers.md) and no default tier; personal skills aren't used for program processes.
+- **Residency**: a project that stores data deploys a regional instance of the same design where residency rules require it, and only group-level results are combined centrally.
+- **Cost**: Cowork use falls under each person's existing spending policy; entries with Cowork use carry a cost consideration for the section 03 forecast, and no program spending policy is added.
 
 ## Known limitations and status
 
@@ -461,9 +505,17 @@ Every project follows the shared rules in this section; each entry's Security an
 - [S-006] Manage Copilot Cowork for your organization: https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance
 - [S-020] What is Microsoft Copilot?: https://learn.microsoft.com/en-us/copilot/plan/copilot-overview
 - [S-021] Copilot Cowork overview: https://learn.microsoft.com/en-us/copilot/cowork/
+- [S-045] Determine access controls for Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-access
+- [S-062] Usage-Based Billing and Cost Management for Copilot Credits: https://learn.microsoft.com/en-us/copilot/plan/usage-based-billing-overview-copilot-credits
+- [S-063] Managing AI experiences enabled by usage-based billing: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-credits
+- [S-064] Set up usage-based billing for Copilot Credits: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-copilot-credits-setup
+- [S-075] User subscription licenses and usage-based billing: https://learn.microsoft.com/en-us/copilot/plan/user-subscription-license-usage-based-billing
 - [S-082] Agent Registry in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview
 - [S-106] Prevent oversharing with data risk assessments from Microsoft Purview Data Security Posture Management: https://learn.microsoft.com/en-us/purview/data-security-posture-management-oversharing
 - [S-134] Integrate Work IQ Dev Tools into Microsoft 365 Copilot plugin CI/CD: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugin-ci-cd
+- [S-141] Connect to the Microsoft Copilot Dashboard for Microsoft 365 customers: https://learn.microsoft.com/en-us/viva/insights/org-team-insights/copilot-dashboard
+- [S-161] AI Adoption Category in Adoption Score: https://learn.microsoft.com/en-us/microsoft-365/admin/adoption/ai-adoption-score
+- [S-222] Prepare for Microsoft 365 updates with Message center: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center
 - [S-268] Monitor, update, and retire your plugin or agent: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/improve-plugin
 - [S-291] Organizational messages in Microsoft 365: https://learn.microsoft.com/en-us/microsoft-365/admin/misc/organizational-messages-microsoft-365
 - [S-350] Overview of MCP servers in Azure API Management: https://learn.microsoft.com/en-us/azure/api-management/mcp-server-overview
@@ -474,13 +526,18 @@ Every project follows the shared rules in this section; each entry's Security an
 - [S-378] Package Management API overview: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/admin-settings/package/overview
 - [S-383] Get started with Power Automate approvals: https://learn.microsoft.com/en-us/power-automate/get-started-approvals
 - [S-395] Monitor Azure API Management: https://learn.microsoft.com/en-us/azure/api-management/monitor-api-management
+- [S-405] copilotReportRoot resource type (Copilot usage reports API): https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/admin-settings/reports/resources/copilotreportroot
 - [S-406] copilotReportRoot: getMicrosoft365CopilotUsageUserDetail: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail
 - [S-428] Create a custom consumption query (Viva Insights): https://learn.microsoft.com/en-us/viva/insights/advanced/analyst/ai-cost-query
 - [S-435] Copilot usage reports overview (Copilot Cost Management API): https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/usage-reports-overview
 - [S-440] Tutorial: Create and manage Cost Management exports: https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-improved-exports
+- [S-443] Connected platforms in Microsoft Agent 365: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms
 - [S-457] Create auditLogQuery (Microsoft Graph): https://learn.microsoft.com/en-us/graph/api/security-auditcoreroot-post-auditlogqueries
+- [S-466] Working with Microsoft 365 usage reports in Microsoft Graph (beta): https://learn.microsoft.com/en-us/graph/api/resources/report?view=graph-rest-beta
+- [S-487] Microsoft Copilot Roadmap: https://www.microsoft.com/en-us/microsoft-365/roadmap
 - [S-498] Release Communications MCP Server: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp
 - [S-501] serviceUpdateMessage resource type: https://learn.microsoft.com/en-us/graph/api/resources/serviceupdatemessage?view=graph-rest-1.0
+- [S-504] Understanding AI functionality and models in Microsoft Online Services: https://learn.microsoft.com/en-us/copilot/plan/ai-models-overview
 - [S-509] Microsoft 365 Copilot Evaluations CLI overview: https://learn.microsoft.com/en-us/plugins/evaluations-cli-overview
 - [S-514] Planning red teaming for large language models and their applications: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/red-teaming
 - [S-521] Lifecycle workflow built-in tasks: https://learn.microsoft.com/en-us/entra/id-governance/lifecycle-workflow-tasks
@@ -492,3 +549,5 @@ Every project follows the shared rules in this section; each entry's Security an
 - [S-569] Get started with Copilot in Excel: https://support.microsoft.com/en-us/excel/copilot/get-started-with-copilot-in-excel
 - [S-570] Draft and add content with Copilot in Word: https://support.microsoft.com/en-us/word/copilot/draft-and-add-content-with-copilot-in-word
 - [S-571] Set up Facilitator in Microsoft Teams: https://learn.microsoft.com/en-us/microsoftteams/facilitator-teams
+- [S-572] Manage scheduled prompts for Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/manage/scheduled-prompts
+- [S-573] Use Microsoft 365 Admin agent: https://learn.microsoft.com/en-us/copilot/manage/copilot-ai-admin-agent
