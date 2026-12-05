@@ -31,9 +31,9 @@ Read in order for the full picture, or jump to the topic you need. Each section 
 | [09 Measurement and KPIs](./09-measurement-kpis/index.md) | KPI catalog, thresholds, value measurement, reviews, data sources and foundation, privacy, and reporting views | foundation |
 | [10 Roadmap and maturity](./10-roadmap-maturity/index.md) | Stage criteria, maturity assessment, gate reviews and evidence packs, roadmap, capabilities and controls by stage, federation, and re-checks and reverts | foundation |
 | [11 Continuous evaluation and improvement](./11-continuous-evaluation/index.md) | Change intake, evaluation criteria, pilots and release timing, adoption decisions, quality evaluation of agents and extensions, model evaluation, automation catalog, detection rules, and process and currency | foundation |
-| [12 Appendix](./12-appendix/glossary.md) | Glossary, decision log, source register, diagram index, traceability, exception template, revalidation checklist, icon register | foundation |
+| [12 Appendix](./12-appendix/glossary.md) | Glossary, decision log, source register, diagram index, traceability, exception template, revalidation checklist, icon register, engineering projects | foundation |
 
-Appendix pages: [glossary](./12-appendix/glossary.md), [decision log](./12-appendix/decision-log.md), [source register](./12-appendix/source-register.md), [diagram index](./12-appendix/diagram-index.md), [traceability view](./12-appendix/traceability.md), [exception template](./12-appendix/exception-template.md), [revalidation checklist](./12-appendix/revalidation-checklist.md), [icon register](./12-appendix/icon-register.md).
+Appendix pages: [glossary](./12-appendix/glossary.md), [decision log](./12-appendix/decision-log.md), [source register](./12-appendix/source-register.md), [diagram index](./12-appendix/diagram-index.md), [traceability view](./12-appendix/traceability.md), [exception template](./12-appendix/exception-template.md), [revalidation checklist](./12-appendix/revalidation-checklist.md), [icon register](./12-appendix/icon-register.md), [engineering projects](./12-appendix/engineering-projects.md).
 
 Contributing: see [contributing.md](./contributing.md).
 
@@ -47,6 +47,7 @@ Contributing: see [contributing.md](./contributing.md).
 | Monitoring impact and KPIs | [09](./09-measurement-kpis/index.md) |
 | Roadmap for continuous evolution | [10](./10-roadmap-maturity/index.md) |
 | Evaluating and adopting new features | [11](./11-continuous-evaluation/index.md) |
+| Engineering projects to run Copilot and Cowork at scale | [12 Appendix](./12-appendix/engineering-projects.md) |
 
 ## Diagrams
 

@@ -167,7 +167,7 @@
   - the rules file has one table, "Rule · Statement · Rows", with counts computed from the CSV;
   - `python <session>\tools\check_015.py inventory specs/015-engineering-projects/gap-inventory.csv --portfolio <session>\portfolio-015` passes;
   - commit both files with `docs(spec): add engineering projects gap inventory`.
-- [ ] T010 Create the page skeleton and its records (depends on T009):
+- [X] T010 Create the page skeleton and its records (depends on T009):
   - **`docs/12-appendix/engineering-projects.md`**:
     - front matter exactly as in the [page contract](./contracts/engineering-projects-page.md#front-matter), with `owner: enterprise architect` and `last-reviewed` set to today;
     - `# Engineering projects`, then the ten `##` headings in the validator's order;

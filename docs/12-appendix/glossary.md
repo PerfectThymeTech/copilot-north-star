@@ -151,6 +151,15 @@ Copilot Studio is out of scope for this North Star; it is not defined here.
 | Approved model list | The enterprise architect's list of models makers may use for custom-engine agents, reviewed quarterly. | [S-001] | approved model list | – |
 | Model template | Microsoft term for the set of Cowork models a spending policy allows. | [S-063] | model template | – |
 | Automation catalog | The section 11 list of recurring program tasks with trigger, owner, Microsoft API and status, data protection, manual procedure, and the stage from which each is automated. | [S-001] | automation catalog | – |
+| Engineering project | One fundable build outcome, owned by one workstream and built once for the organization, that closes documented gaps; listed with an `EP-nn` id on the engineering projects page. | [S-001] | engineering project | – |
+| Applicability class | How Copilot or Cowork applies to an engineering project: Copilot or Cowork, Combined, or Automation only, derived from its work steps. | [S-001] | applicability class | – |
+| Work step | One of an engineering project's three to six main steps, labeled Copilot or Cowork, Tool, or Person. | [S-001] | work step | – |
+| Acknowledged item | A gap that automation an enterprise already runs might close, listed with its likely mechanism and a relevance mark instead of a project. | [S-001] | acknowledged item | – |
+| Content work item | A gap closed by writing content, such as a template or runbook, that Copilot or Cowork can draft for a named reviewer. | [S-001] | content work item | – |
+| Catalog task enhancement | An optional Copilot or Cowork addition to an automation catalog task; the task stays in the catalog. | [S-001] | catalog task enhancement | – |
+| Microsoft product gap | Something Microsoft doesn't document or provide that blocks or limits an engineering project, listed with its workaround. | [S-001] | Microsoft product gap | – |
+| Completion check | An observable done condition used as an engineering project's success measure when no KPI or exit criterion fits. | [S-001] | completion check | – |
+| Pre-authorized routine send | The single exception to the review rule: a send in a Low-tier Cowork scheduled prompt to a fixed internal list, with group-level content, recorded with its decision use, owner, rationale, and expiry at the next quarterly review. | [S-001] | pre-authorized routine send | – |
 | Detection rule category | A class of AI incident the organization detects, with its Microsoft data source, owner, section 05 severity, and review triggers, without query content. | [S-001] | detection rule category | – |
 | Emergency switch-off | Turning an adopted feature off or narrowing it at once when it causes harm, by the platform owner or by operations and support during an incident, confirmed or reversed by the deciding forum within 5 business days. | [S-001] | emergency switch-off | – |
 | Business change freeze | A period set by the organization (for example year-end closing) in which only emergency switch-offs change settings, while triage and evaluation continue. | [S-001] | business change freeze | – |
