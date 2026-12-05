@@ -23,7 +23,403 @@ The enterprise architect owns this page and reviews it at each quarterly complia
 
 The subsections below explain how the portfolio is built and how Copilot or Cowork applies, then list the capabilities used, the projects by stage, and the tables that complete the portfolio.
 
+### Engineering projects: how the portfolio is built
+
+North Star default, adjustable. The portfolio comes from six kinds of documented gaps in sections 01 to 11: section 10 exit criterion clauses, Deferred detail entries, known limitations, manual procedures, components left to the organization's choice, and statements that Microsoft doesn't document or provide something. A clause needs engineering when its evidence needs something built or integrated, such as a data store, pipeline, automation, integration, extension, report, or test setup, beyond admin settings, policies, and documents; the test is applied per clause, and 41 of the 119 clauses pass it. A gap inventory of 749 items, a snapshot dated 2026-12-05 kept with the feature specification, gives every item one disposition: project, acknowledged item, content work, automation catalog task, Microsoft product gap, or excluded, with a reason or a recorded rule.
+
+The stage criteria don't change, and a gate advances on evidence, not on finished projects. Each project is built once for the organization: a business unit's gap maps to the same project, which its workstream extends, and a project that stores data deploys a regional instance where residency rules require it. The eight tasks of the [automation catalog](../11-continuous-evaluation/automation-catalog.md) stay there, and each is built by one project.
+
 ### Engineering projects: capabilities used
+
+Each Copilot or Cowork capability the portfolio names, with its prerequisite, status, and data boundary, stated once; steps and table rows name the capability and cite its source.
+
+| Capability | Used for | License or billing | Status | Data boundary | Source |
+|---|---|---|---|---|---|
+| Copilot Chat | Summarize, draft, and reason over files and group-level data the person can open | Microsoft 365 Copilot (Premium) for work data [S-020] | GA | The person's permissions, sensitivity labels, and DLP | [S-020] |
+| Copilot Cowork | Multi-step work across apps: assemble, draft, file, and send with the person's approval | Microsoft 365 Copilot, usage-based billing, and a spending policy that selects Cowork; credits fall under the spending policy that already covers the person | GA for work or school accounts | The person's permissions, sensitivity labels, and DLP; runs as the person and asks before sending, posting, or changing a shared system | [S-021], [S-006] |
+| Cowork scheduled prompt | Recurring Cowork work without the person present | As Copilot Cowork | GA | The person's permissions, sensitivity labels, and DLP; runs as the person who created it; actions can be pre-authorized at creation; 25 per person; offline approval behavior not documented | [S-538], [S-006] |
+| Researcher agent | Multi-step research over work data and the web into cited reports | Microsoft 365 Copilot (Premium), which includes agents that use work data [S-020] | GA | The person's permissions, sensitivity labels, and DLP | [S-566] |
+| Analyst agent | Analysis of attached Excel or CSV files into insights, charts, and tables | Microsoft 365 Copilot (Premium), which includes agents that use work data [S-020] | GA; code execution not documented, so none is claimed | The person's permissions, sensitivity labels, and DLP; admins can turn it off | [S-567] |
+| Copilot Notebooks | A workspace that grounds drafts only in the files and pages added | Microsoft 365 Copilot or Copilot Chat, plus a SharePoint or OneDrive service plan | GA; being renamed Copilot Workspaces | The person's permissions, sensitivity labels, and DLP; answers from the notebook's references | [S-568] |
+| Copilot in Excel | Analyze a group-level extract into tables and summaries | Microsoft 365 Copilot (Premium) for the full experience [S-020] | GA; edit mode on iPad and iPhone rolling out | The person's permissions, sensitivity labels, and DLP; changes stay editable under the person's control | [S-569] |
+| Copilot in Word | Draft documents and notices from reference files | An eligible Microsoft 365 subscription or Microsoft 365 Copilot | GA; some experiences rolling out | The person's permissions, sensitivity labels, and DLP; the person keeps, revises, or discards the draft | [S-570] |
+| Facilitator | Live notes and Word drafts of council and forum meetings | Included with Microsoft 365 Copilot, with an eligible base license and Teams | Notes and Word documents GA; Planner tracking preview (verified 2026-12-05) | The person's permissions, sensitivity labels, and DLP; started by a licensed user; not in 1:1 or group chats | [S-571] |
+| Release Communications MCP server | Microsoft 365 roadmap and release data for a Cowork connector | None | Available; unauthenticated | Public release data only | [S-498] |
+
+### Engineering projects: portfolio summary
+
+Every active project once, in id order; the id links to its entry.
+
+| Id | Name | Workstream | Stage | Effort | Class |
+|---|---|---|---|---|---|
+| [EP-01](#ep-01--oversharing-assessment-and-remediation) | Oversharing assessment and remediation | Security and compliance | Foundation | L | Combined |
+| [EP-02](#ep-02--release-intelligence-and-feature-evaluation-workspace) | Release intelligence and feature evaluation workspace | Adoption, measurement, and continuous evaluation | Foundation | M | Combined |
+| [EP-03](#ep-03--agent-and-extension-evaluation-harness) | Agent and extension evaluation harness | Governance and extensibility | Controlled pilot | L | Combined |
+| [EP-04](#ep-04--request-approval-and-exception-workflow) | Request, approval, and exception workflow | Governance and extensibility | Controlled pilot | M | Combined |
+| [EP-05](#ep-05--showback-and-unit-cost-reporting) | Showback and unit cost reporting | Licensing and cost | Production | L | Combined |
+| [EP-06](#ep-06--extension-and-integration-inventory) | Extension and integration inventory | Governance and extensibility | Production | L | Combined |
+| [EP-07](#ep-07--extension-release-pipeline) | Extension release pipeline | Governance and extensibility | Production | L | Combined |
+| [EP-08](#ep-08--ai-incident-detection-and-containment) | AI incident detection and containment | Security and compliance | Production | L | Automation only |
+| [EP-09](#ep-09--integration-service-levels-and-recovery-testing) | Integration service levels and recovery testing | Integration | Production | M | Combined |
+| [EP-10](#ep-10--champion-coverage-and-re-enablement-tooling) | Champion coverage and re-enablement tooling | Adoption, measurement, and continuous evaluation | Production | M | Combined |
+| [EP-11](#ep-11--consolidated-measurement-platform) | Consolidated measurement platform | Adoption, measurement, and continuous evaluation | Production | XL | Combined |
+| [EP-12](#ep-12--license-lifecycle-automation) | License lifecycle automation | Licensing and cost | Scale | M | Combined |
+| [EP-13](#ep-13--shared-integration-hosting-platform) | Shared integration hosting platform | Integration | Scale | XL | Combined |
+| [EP-14](#ep-14--program-records-and-gate-evidence-workspace) | Program records and gate evidence workspace | Adoption, measurement, and continuous evaluation | Scale | M | Combined |
+
+### Engineering projects: Foundation
+
+#### EP-01 – Oversharing assessment and remediation
+
+| Field | Value |
+|---|---|
+| Gaps | [Data governance oversight](../04-governance-operating-model/data-governance-oversight.md): assessment results expire after 30 days; [Oversharing remediation](../05-security-compliance-responsible-ai/oversharing-remediation.md): custom assessments beyond the top 100 sites; [Evidence packs](../10-roadmap-maturity/evidence-packs.md): DSPM export before expiry; [Maturity assessment](../10-roadmap-maturity/maturity-assessment.md): assessment results expire after 30 days; [Stage criteria](../10-roadmap-maturity/stage-criteria.md): oversharing assessment, pilot oversharing remediated, including the sources of pilot connectors |
+| Outcome | Every wave site is assessed for oversharing and remediated, with progress tracked per site. |
+| Component | Control plane |
+| Workstream | Security and compliance |
+| Owner | security and compliance reviewer |
+| Stage | Foundation |
+| Gate criteria | Foundation mandatory controls: oversharing assessment; also Controlled pilot governance: pilot oversharing remediated, including the sources of pilot connectors |
+| Dependencies | [section 05 control baseline](../05-security-compliance-responsible-ai/control-baseline.md) |
+| Effort | L |
+| Success measure | [SEC-L](../09-measurement-kpis/kpi-catalog.md) (2) wave sites remediated |
+| Class | Combined |
+| Security and compliance | Identities: own accounts; the security and compliance reviewer's admin role for assessments; data: site and sharing counts, Confidential; audit: Purview Audit; pre-authorized routine sends: none; regional instances: not needed |
+
+**Work steps**:
+
+1. Tool: Purview DSPM runs the default top-100 assessment plus custom assessments for other wave sites, exported before results expire after 30 days [S-106].
+2. Copilot or Cowork: Copilot in Excel ranks the exported sites into a remediation plan per wave, from site-level counts only; the security and compliance reviewer reviews it before use [S-569].
+3. Copilot or Cowork: Copilot Cowork drafts each site owner's remediation request from the plan, and the security and compliance reviewer approves every send [S-021].
+4. Person: Each [site owner](../05-security-compliance-responsible-ai/oversharing-remediation.md) fixes permissions; the security and compliance reviewer re-runs the assessment and records the result.
+
+**Cost consideration**: Cowork credits fall under the spending policy that already covers each person; no figures (section 03 forecast).
+
+#### EP-02 – Release intelligence and feature evaluation workspace
+
+| Field | Value |
+|---|---|
+| Gaps | [Change intake and triage](../11-continuous-evaluation/change-intake.md): evaluation record store; [Evaluation criteria](../11-continuous-evaluation/evaluation-criteria.md): evaluation record store; [Pilots and release timing](../11-continuous-evaluation/pilots-and-release-timing.md): early rollout observation, pilot calendar; [Process and currency](../11-continuous-evaluation/process-and-currency.md): process measures from evaluation records |
+| Outcome | Microsoft and vendor changes arrive as triaged items with a digest, a cited brief per evaluated feature, and one decided record each. |
+| Component | Control plane |
+| Workstream | Adoption, measurement, and continuous evaluation |
+| Owner | program lead (delivered by the platform owner, [Change intake](../11-continuous-evaluation/change-intake.md)) |
+| Stage | Foundation |
+| Gate criteria | none (section 08 sets up the ITSM flows, including Message center intake, before the controlled pilot) |
+| Dependencies | [ITSM flows](../08-integration-workflows/itsm-integration.md) |
+| Effort | M |
+| Success measure | [GOV-O](../09-measurement-kpis/kpi-catalog.md) (5) changes announced ahead decided before they reach users |
+| Class | Combined |
+| Security and compliance | Identities: managed identity (Message center flow); own account (platform owner); data: release information and evaluation records, General; audit: ITSM history and Purview Audit; pre-authorized routine sends: none; regional instances: not needed |
+
+**Work steps**:
+
+1. Tool: The section 08 flow reads Message center posts through Microsoft Graph and opens one ITSM item per post, as its own managed identity [S-501].
+2. Copilot or Cowork: A Cowork scheduled prompt, with the Release Communications MCP server as a connector, drafts a weekly change digest; the platform owner reviews it before sharing [S-538], [S-498].
+3. Copilot or Cowork: Researcher agent drafts a cited brief for each feature selected for evaluation; the platform owner reviews it before the decision [S-566].
+4. Person: The platform owner links roadmap ids to posts by hand, decides each evaluation record, and hands adoption decisions to section 10.
+
+**Cost consideration**: Cowork credits fall under the spending policy that already covers each person; no figures (section 03 forecast).
+
+### Engineering projects: Controlled pilot
+
+#### EP-03 – Agent and extension evaluation harness
+
+| Field | Value |
+|---|---|
+| Gaps | [KPI catalog](../09-measurement-kpis/kpi-catalog.md): test set KPIs; [Stage criteria](../10-roadmap-maturity/stage-criteria.md): baseline test sets, regression, adversarial, and security testing (evidenced by the extensibility clause; not applicable without Medium- or High-tier items), continuous evaluation, and 2 more; [Quality evaluation](../11-continuous-evaluation/quality-evaluation.md): accessibility tests, red-team runs, a non-preview red-team path, and 2 more |
+| Outcome | Every agent and extension has test sets that run on each release and each model change, with adversarial sets for higher tiers. |
+| Component | Extensibility plane |
+| Workstream | Governance and extensibility |
+| Owner | platform owner |
+| Stage | Controlled pilot |
+| Gate criteria | Controlled pilot mandatory controls: baseline test sets; also Production: regression, adversarial, and security testing; Agentic enterprise: continuous evaluation, model-change regression, High tier red-teamed at recertification |
+| Dependencies | none |
+| Effort | L |
+| Success measure | [QUA-L](../09-measurement-kpis/kpi-catalog.md) (1) test set coverage and (4) re-tests passed after Microsoft changes |
+| Class | Combined |
+| Security and compliance | Identities: own accounts; test runner with its own identity (the organization's choice); data: test prompts with synthetic or approved sample data, General; audit: test run records kept with each release; pre-authorized routine sends: none; regional instances: not needed |
+
+**Work steps**:
+
+1. Copilot or Cowork: Copilot Chat drafts test prompts and expected answers from each extension's design; the business owner reviews them before they join the test set [S-020].
+2. Tool: The organization's test tool runs the sets on each release and model change, for example the Evaluations CLI (preview, verified 2026-11-24) with a manual run as the fallback [S-509].
+3. Person: The security and compliance reviewer runs the manual red-team round for High-tier extensions at certification and recertification [S-514].
+4. Copilot or Cowork: Analyst agent summarizes pass rates per test set into a release-readiness note; the platform owner reviews it before the release decision [S-567].
+
+#### EP-04 – Request, approval, and exception workflow
+
+| Field | Value |
+|---|---|
+| Gaps | [Approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md): exception register and decision times; [ITSM integration](../08-integration-workflows/itsm-integration.md): credit request approval, approval automation tools; [Stage criteria](../10-roadmap-maturity/stage-criteria.md): approvals within target times, exceptions within expiry |
+| Outcome | Agent, extension, credit, and exception requests run through one tracked workflow that records decision times and exception expiry. |
+| Component | Control plane |
+| Workstream | Governance and extensibility |
+| Owner | platform owner |
+| Stage | Controlled pilot |
+| Gate criteria | Controlled pilot governance: approvals within target times; also Production governance: exceptions within expiry |
+| Dependencies | [ITSM integration](../08-integration-workflows/itsm-integration.md) |
+| Effort | M |
+| Success measure | [GOV-O](../09-measurement-kpis/kpi-catalog.md) (3) approvals in time and (2) overdue exceptions |
+| Class | Combined |
+| Security and compliance | Identities: managed identity (reminders); own accounts; data: request records, General; audit: ITSM and approval history; pre-authorized routine sends: none; regional instances: not needed |
+
+**Work steps**:
+
+1. Tool: The organization's ITSM tool takes requests and runs approvals, with Azure Logic Apps or Power Automate approvals as optional examples (the organization's choice) [S-383].
+2. Tool: The workflow records decision times and each exception's owner, rationale, and expiry, and sends reminders before expiry as its own managed identity.
+3. Copilot or Cowork: Copilot Chat drafts the decision summary for each request against the section 04 risk tier criteria; the platform owner reviews it before the approver decides [S-020].
+4. Person: The approver named in section 04 decides; the cost owner assigns credits in the admin center, because no admin notification for credit requests is documented.
+
+### Engineering projects: Production
+
+#### EP-05 – Showback and unit cost reporting
+
+| Field | Value |
+|---|---|
+| Gaps | [Credit budgeting and forecasting](../03-licensing-and-cost/credit-budgeting-and-forecasting.md): per-service credit benchmarks, pay-as-you-go meter forecasting; [Optimization and unit economics](../03-licensing-and-cost/optimization-and-unit-economics.md): support cost per extension, task success sampling, per-extension cost tagging; [Hosting architecture](../08-integration-workflows/hosting-architecture.md): cost allocation by component tags; [Data sources](../09-measurement-kpis/data-sources.md): admin center cost export, Azure cost exports; [Measurement data foundation](../09-measurement-kpis/measurement-data-foundation.md): Azure cost export loads, cost pipeline; [Stage criteria](../10-roadmap-maturity/stage-criteria.md): monthly showback, showback, unit cost per successful task, and 1 more; [Automation catalog](../11-continuous-evaluation/automation-catalog.md): Showback (catalog task) |
+| Outcome | One cost feed gives monthly showback, unit cost per successful task, and cost per extension. |
+| Component | Observability |
+| Workstream | Licensing and cost |
+| Owner | cost owner |
+| Stage | Production |
+| Gate criteria | Production cost: monthly showback; also Scale: showback, unit cost per successful task; Agentic enterprise: total cost per extension reviewed |
+| Dependencies | [EP-11](#ep-11--consolidated-measurement-platform) |
+| Effort | L |
+| Success measure | [COS-O](../09-measurement-kpis/kpi-catalog.md) (3) credits per successful task; exit criterion [monthly showback](../10-roadmap-maturity/stage-criteria.md) |
+| Class | Combined |
+| Security and compliance | Identities: managed identity (loads); own account; data: group-level cost and credits, Confidential; audit: load logs; pre-authorized routine send to the cost owners' group; Low tier; group-level; decision use: reviewed in the [monthly cost review](../03-licensing-and-cost/usage-tracking-and-showback.md) before deciding; owner cost owner; rationale: a fixed summary for the figures' owners; expires at the next quarterly review; regional instances: per the store |
+
+**Work steps**:
+
+1. Tool: The store loads Cost Management API records daily (beta, no production support; admin center export as fallback) and tagged Azure cost exports [S-435], [S-440].
+2. Tool: Queries join credits with sampled task success and component tags; a chargeback feed is optional (the organization's choice).
+3. Copilot or Cowork: A Cowork scheduled prompt makes a pre-authorized routine send to the cost owners' group with the monthly summary [S-538].
+4. Copilot or Cowork: Copilot in Excel drafts per-service credit benchmarks from the group-level extract; the cost owner reviews them for the section 03 forecast [S-569].
+5. Person: The cost owner and finance partner decide at the monthly cost review.
+
+**Cost consideration**: Cowork credits fall under the spending policy that already covers each person; no figures (section 03 forecast).
+
+#### EP-06 – Extension and integration inventory
+
+| Field | Value |
+|---|---|
+| Gaps | [Agent and extension lifecycle](../04-governance-operating-model/agent-and-extension-lifecycle.md): monthly registry review, ownerless-agent review; [Monitoring and improvement](../04-governance-operating-model/monitoring-and-improvement.md): registry snapshots without Agent 365, monthly registry snapshots; [Extension threat model](../06-extensibility/extension-threat-model.md): vendor tool list checks; [Publishing and catalog](../06-extensibility/publishing-and-catalog.md): registry export automation; [Integration operations](../08-integration-workflows/integration-operations.md): recertification triggers; [Capabilities and controls](../10-roadmap-maturity/capabilities-and-controls.md): manual registry review fallback; [Stage criteria](../10-roadmap-maturity/stage-criteria.md): registry owners complete, inventory complete, inventory reconciled with deployed assets (evidenced by the cross-cutting clause), and 4 more |
+| Outcome | One inventory reconciles the registry, installed packages, and integrations, and drives owner checks, recertification, and retirement. |
+| Component | Control plane |
+| Workstream | Governance and extensibility |
+| Owner | platform owner |
+| Stage | Production |
+| Gate criteria | Production governance: registry owners complete; integration: inventory complete; also Scale: inventory reconciled with deployed assets, recertification on schedule, retirement tested; Agentic enterprise: High-tier agents recertified quarterly |
+| Dependencies | [EP-04](#ep-04--request-approval-and-exception-workflow) |
+| Effort | L |
+| Success measure | [GOV-L](../09-measurement-kpis/kpi-catalog.md) (1) owned and reviewed assets and (3) recertifications on time |
+| Class | Combined |
+| Security and compliance | Identities: managed identity (registry and package reads); own account (platform owner); data: asset records, General; audit: export history and Purview Audit; pre-authorized routine sends: none; regional instances: not needed |
+
+**Work steps**:
+
+1. Tool: A scheduled export reads the Agent 365 registry where Agent 365 or E7 is licensed, or a monthly snapshot otherwise, and the Package Management API, as a managed identity [S-082], [S-378].
+2. Tool: A reconciliation job compares the export with the integration inventory and governance records, flagging ownerless, unregistered, or changed items, including vendor tool lists.
+3. Copilot or Cowork: Copilot Cowork drafts each owner's recertification request from the results, and the platform owner approves every send [S-021].
+4. Person: Owners recertify or retire; the platform owner runs retirements through the section 06 route.
+
+**Cost consideration**: Cowork credits fall under the spending policy that already covers each person; no figures (section 03 forecast).
+
+#### EP-07 – Extension release pipeline
+
+| Field | Value |
+|---|---|
+| Gaps | [Release pipeline for extensions](../06-extensibility/release-pipeline.md): manual packaging, manual approval and rollback, packaging for Low extensions, and 1 more; [KPI catalog](../09-measurement-kpis/kpi-catalog.md): release readiness KPIs; [Stage criteria](../10-roadmap-maturity/stage-criteria.md): dev, test, and production separation, release approval, tested rollback, and 2 more |
+| Outcome | Medium- and High-tier extensions ship through separate development, test, and production stages with approval, tests, rollback, and shared templates. |
+| Component | Extensibility plane |
+| Workstream | Governance and extensibility |
+| Owner | platform owner |
+| Stage | Production |
+| Gate criteria | Production extensibility: pipeline live for Medium and High; mandatory controls: separation, release approval; cross-cutting: tested rollback; also Scale: shared templates reused |
+| Dependencies | [EP-03](#ep-03--agent-and-extension-evaluation-harness), [EP-06](#ep-06--extension-and-integration-inventory) |
+| Effort | L |
+| Success measure | [REL-L](../09-measurement-kpis/kpi-catalog.md) (1) release readiness and [REL-O](../09-measurement-kpis/kpi-catalog.md) (3) change failure rate |
+| Class | Combined |
+| Security and compliance | Identities: pipeline service connection (the organization's choice); own accounts; data: source and packages, General; audit: pipeline history; pre-authorized routine sends: none; regional instances: not needed |
+
+**Work steps**:
+
+1. Tool: The pipeline (Azure DevOps or another tool, the organization's choice) builds packages through development, test, and production stages and runs the EP-03 test sets [S-134].
+2. Tool: An approval stage records the approver's decision and keeps the previous version for redeployment, because approval automation and rollback aren't documented [S-268].
+3. Copilot or Cowork: Copilot in Word drafts release notes and the catalog description from the change record; the platform owner reviews them before publishing [S-570].
+4. Person: The platform owner publishes to the catalog; makers start from the shared templates instead of manual packaging.
+
+#### EP-08 – AI incident detection and containment
+
+| Field | Value |
+|---|---|
+| Gaps | [Incident response](../05-security-compliance-responsible-ai/incident-response.md): Cowork removal through the spending policy; [ITSM integration](../08-integration-workflows/itsm-integration.md): DLP containment step; [Stage criteria](../10-roadmap-maturity/stage-criteria.md): incident containment tested, runtime risk monitoring, realized through Microsoft Agent 365 risk signals, which need Microsoft 365 E7 or Agent 365 [S-082], tested way to block an agent or remove Cowork access (evidenced by the cross-cutting clause), and 2 more; [Detection rules](../11-continuous-evaluation/detection-rules.md): detection rule content |
+| Outcome | Detection rules raise AI incidents, and tested playbooks block an agent or remove Cowork access within minutes. |
+| Component | Control plane, Observability |
+| Workstream | Security and compliance |
+| Owner | security and compliance reviewer |
+| Stage | Production |
+| Gate criteria | Production security: incident containment tested; also Agentic enterprise: runtime risk monitoring, tested way to block an agent or remove Cowork access, containment playbooks tested |
+| Dependencies | [EP-06](#ep-06--extension-and-integration-inventory) |
+| Effort | L |
+| Success measure | [SEC-O](../09-measurement-kpis/kpi-catalog.md) (3) AI incidents contained |
+| Class | Automation only |
+| Security and compliance | Identities: managed identities (playbooks); own accounts; data: per-user audit and alert data, Highly Confidential; audit: SIEM incidents and playbook runs; pre-authorized routine sends: none; regional instances: per the SIEM |
+
+**Work steps**:
+
+1. Tool: Rules the organization writes in its SIEM (Microsoft Sentinel as an optional example) raise alerts from Purview, Defender, and Agent 365 signals, since no Copilot rule templates exist [S-526].
+2. Tool: Playbooks run as managed identities: block the package (beta, delegated only), disable the agent identity (beta), and revoke sessions, with manual steps as the fallback [S-377], [S-375].
+3. Person: The security and compliance reviewer approves containment above Critical severity and removes users from the Cowork spending policy, the only documented Cowork switch.
+4. Person: The security and compliance reviewer tests the playbooks quarterly; Copilot or Cowork isn't used, because the work needs system identities and per-user data, though Copilot in Word can draft lessons learned without personal data.
+
+#### EP-09 – Integration service levels and recovery testing
+
+| Field | Value |
+|---|---|
+| Gaps | [Hosting architecture](../08-integration-workflows/hosting-architecture.md): gateway telemetry; [Integration operations](../08-integration-workflows/integration-operations.md): availability and error alerts; [Data sources](../09-measurement-kpis/data-sources.md): component metrics; [Stage criteria](../10-roadmap-maturity/stage-criteria.md): service levels (evidenced by the integration clause), tier service levels monitored, recovery tested |
+| Outcome | Every integration tier has monitored service levels and a scheduled, recorded recovery test. |
+| Component | Data and action plane |
+| Workstream | Integration |
+| Owner | enterprise architect (delivered by operations and support, [Integration operations](../08-integration-workflows/integration-operations.md)) |
+| Stage | Production |
+| Gate criteria | Production integration: tier service levels monitored, recovery tested; mandatory controls: service levels |
+| Dependencies | [EP-06](#ep-06--extension-and-integration-inventory) |
+| Effort | M |
+| Success measure | [REL-O](../09-measurement-kpis/kpi-catalog.md) (1) availability and (2) recovery within target |
+| Class | Combined |
+| Security and compliance | Identities: managed identities (monitoring); own accounts; data: component metrics without payloads, General; audit: Azure activity logs and ITSM records; pre-authorized routine sends: none; regional instances: per region |
+
+**Work steps**:
+
+1. Tool: Azure Monitor alerts and Application Insights telemetry from the central API gateway track availability and errors per tier (the organization's choice) [S-395], [S-369].
+2. Tool: A recovery test redeploys each tier's components on schedule and records recovery time against the tier target.
+3. Copilot or Cowork: Copilot in Excel summarizes the monthly service level export per tier; the enterprise architect reviews it before it is reported [S-569].
+4. Person: Operations and support fixes breaches and records them in the ITSM tool.
+
+#### EP-10 – Champion coverage and re-enablement tooling
+
+| Field | Value |
+|---|---|
+| Gaps | [Stage criteria](../10-roadmap-maturity/stage-criteria.md): an active champion in every team of each live wave, re-enablement running, champion ratio met across the wave program, and 1 more; [Automation catalog](../11-continuous-evaluation/automation-catalog.md): Monthly re-enablement record (catalog task) |
+| Outcome | Champion coverage per team and the monthly re-enablement record come from data, not from a hand-kept list. |
+| Component | Users and personas |
+| Workstream | Adoption, measurement, and continuous evaluation |
+| Owner | program lead |
+| Stage | Production |
+| Gate criteria | Production adoption: an active champion in every team of each live wave; also Scale: re-enablement running, champion ratio met; Agentic enterprise: Scale champion coverage sustained |
+| Dependencies | [EP-11](#ep-11--consolidated-measurement-platform) |
+| Effort | M |
+| Success measure | Exit criterion [an active champion in every team of each live wave](../10-roadmap-maturity/stage-criteria.md) |
+| Class | Combined |
+| Security and compliance | Identities: managed identity (roster join); own account (program lead); data: group-level coverage counts, General; audit: load logs; pre-authorized routine sends: none; regional instances: per the store |
+
+**Work steps**:
+
+1. Tool: A monthly job joins the champion roster with team membership from Microsoft Graph and writes group-level coverage counts to the store, as a managed identity.
+2. Person: The program lead exports organizational message details by hand each month, because no API reads them [S-291].
+3. Copilot or Cowork: Copilot in Excel lists coverage gaps per wave from the group-level counts; the program lead reviews them before champions are recruited [S-569].
+4. Copilot or Cowork: Copilot Chat drafts the monthly re-enablement summary from the group-level record; the program lead reviews it before the monthly program review [S-020].
+
+#### EP-11 – Consolidated measurement platform
+
+| Field | Value |
+|---|---|
+| Gaps | [Logical architecture](../02-target-architecture/logical-architecture.md): measurement data foundation; [Data sources](../09-measurement-kpis/data-sources.md): Cowork usage report load, consumption query load, communication compliance source, and 3 more; [Measurement and KPIs](../09-measurement-kpis/index.md): manual scorecard until Production; [KPI catalog](../09-measurement-kpis/kpi-catalog.md): KPI scorecard tool, survey uploads; [Measurement data foundation](../09-measurement-kpis/measurement-data-foundation.md): manual scorecard, store technology, Source snapshots and the restricted load step (catalog task), and 4 more; [Reporting views](../09-measurement-kpis/reporting-views.md): reporting tool, scorecard tool; [Value measurement](../09-measurement-kpis/value-measurement.md): survey tool; [Stage criteria](../10-roadmap-maturity/stage-criteria.md): consolidated measurement data store running, with snapshots of short-history sources, reporting views live for the six audiences; [Automation catalog](../11-continuous-evaluation/automation-catalog.md): KPI extract (catalog task) |
+| Outcome | A consolidated store keeps snapshots of short-history sources and serves the KPI extract and the six reporting views. |
+| Component | Observability |
+| Workstream | Adoption, measurement, and continuous evaluation |
+| Owner | program lead (delivered by the platform owner, [Measurement data foundation](../09-measurement-kpis/measurement-data-foundation.md)) |
+| Stage | Production |
+| Gate criteria | Production measurement: consolidated measurement data store running, with snapshots of short-history sources; also Scale: reporting views live for the six audiences |
+| Dependencies | [measurement privacy approval](../09-measurement-kpis/measurement-privacy.md) |
+| Effort | XL |
+| Success measure | Exit criterion [consolidated measurement data store running](../10-roadmap-maturity/stage-criteria.md) |
+| Class | Combined |
+| Security and compliance | Identities: managed identity (restricted load step); own accounts; data: row-level extracts in the restricted area, group-level tables elsewhere, Highly Confidential; audit: load and access logs; pre-authorized routine sends: none; regional instances: may be needed |
+
+**Work steps**:
+
+1. Tool: The restricted load step snapshots Purview audit, the consumption query, usage reports, and cost data before they expire; manual CSVs enter only through the drop zone [S-457], [S-428].
+2. Tool: The store (technology the organization's choice) builds group-level tables, the KPI extract, and the six reporting views.
+3. Copilot or Cowork: Analyst agent drafts the steering review narrative from the group-level KPI extract; the program lead reviews it before the review [S-567].
+4. Person: The platform owner uploads reports without an API each month and keeps the manual scorecard as the fallback.
+
+### Engineering projects: Scale
+
+#### EP-12 – License lifecycle automation
+
+| Field | Value |
+|---|---|
+| Gaps | [License lifecycle](../03-licensing-and-cost/license-lifecycle.md): name concealment for the user detail report; [Automation catalog](../11-continuous-evaluation/automation-catalog.md): notices by email |
+| Outcome | Inactive licenses are found each month, licensing groups change automatically, and users get review notices first. |
+| Component | Control plane |
+| Workstream | Licensing and cost |
+| Owner | cost owner |
+| Stage | Scale |
+| Gate criteria | none (the automation catalog automates license tasks from Scale) |
+| Dependencies | [EP-13](#ep-13--shared-integration-hosting-platform) |
+| Effort | M |
+| Success measure | [COS-L](../09-measurement-kpis/kpi-catalog.md) (1) license utilization and (2) unassigned licenses |
+| Class | Combined |
+| Security and compliance | Identities: managed identity (usage reads, group changes, notices); own account (cost owner); data: per-user usage, Confidential, inside the automation only; audit: Entra audit logs; pre-authorized routine sends: none; regional instances: not needed |
+
+**Work steps**:
+
+1. Tool: The monthly inactivity check reads Copilot usage user detail and moves inactive users between licensing groups as a managed identity, as no inactivity trigger exists for lifecycle workflows [S-406], [S-521].
+2. Tool: The automation sends license review notices by email, because app-only Teams chat messages aren't supported.
+3. Copilot or Cowork: Copilot in Word drafts the notice text from the section 07 template; the cost owner reviews it before the automation uses it [S-570].
+4. Person: The cost owner removes users from the Cowork spending policy by hand, because its effect after license removal isn't documented.
+
+#### EP-13 – Shared integration hosting platform
+
+| Field | Value |
+|---|---|
+| Gaps | [Logical architecture](../02-target-architecture/logical-architecture.md): hosting technology, custom integration components; [Solution architecture](../02-target-architecture/solution-architecture.md): Azure hosting services; [Hosting architecture](../08-integration-workflows/hosting-architecture.md): hosting design, Azure service choices, hosting design table, and 7 more; [Stage criteria](../10-roadmap-maturity/stage-criteria.md): shared hosting platform and reference designs reused across units; [Automation catalog](../11-continuous-evaluation/automation-catalog.md): automation tool |
+| Outcome | One hosting platform with a central API gateway and reference designs serves every unit's integration components. |
+| Component | Data and action plane |
+| Workstream | Integration |
+| Owner | enterprise architect (delivered by the platform owner, [Integration operations](../08-integration-workflows/integration-operations.md)) |
+| Stage | Scale |
+| Gate criteria | Scale integration: shared hosting platform and reference designs reused across units |
+| Dependencies | [EP-09](#ep-09--integration-service-levels-and-recovery-testing) |
+| Effort | XL |
+| Success measure | [REU-O](../09-measurement-kpis/kpi-catalog.md) (1) shared component reuse |
+| Class | Combined |
+| Security and compliance | Identities: managed identities; Key Vault for secrets; data: integration payloads per tier, up to Highly Confidential; audit: gateway and Azure activity logs; pre-authorized routine sends: none; regional instances: per region where residency requires |
+
+**Work steps**:
+
+1. Tool: Templates deploy the central API gateway (Azure API Management), compute such as Container Apps or Functions, and Key Vault, per region where residency requires [S-350], [S-355].
+2. Tool: Integration components, automation workflows, and custom-engine agents deploy with the same logging, managed identity, and integration record.
+3. Copilot or Cowork: Copilot Chat drafts each reference design's documentation from the template and design record; the enterprise architect reviews it before publishing [S-020].
+4. Person: The enterprise architect approves each business unit's onboarding onto the platform.
+
+#### EP-14 – Program records and gate evidence workspace
+
+| Field | Value |
+|---|---|
+| Gaps | [Reviews and actions](../09-measurement-kpis/reviews-and-actions.md): steering review inputs; [Evidence packs](../10-roadmap-maturity/evidence-packs.md): evidence pack store; [Federation](../10-roadmap-maturity/federation.md): business-unit records; [Gate reviews](../10-roadmap-maturity/gate-reviews.md): AI council decision record; [Maturity assessment](../10-roadmap-maturity/maturity-assessment.md): assessment tool, assessment record; [Roadmap planning](../10-roadmap-maturity/roadmap-planning.md): roadmap tool; [Sustain, re-check, and revert](../10-roadmap-maturity/sustain-and-revert.md): revert decision record |
+| Outcome | Assessment, roadmap, decision, and business-unit records live in one workspace that assembles each gate's evidence pack. |
+| Component | Observability |
+| Workstream | Adoption, measurement, and continuous evaluation |
+| Owner | program lead |
+| Stage | Scale |
+| Gate criteria | none (the automation catalog automates evidence pack assembly from Scale) |
+| Dependencies | [EP-11](#ep-11--consolidated-measurement-platform) |
+| Effort | M |
+| Success measure | Completion check: every gate's evidence pack is assembled without manual collection each cycle, and manual assembly is tested as the fallback |
+| Class | Combined |
+| Security and compliance | Identities: managed identity (assembly); own accounts; data: group-level evidence, Confidential; audit: store version history and Purview Audit; pre-authorized routine sends: none; regional instances: not needed |
+
+**Work steps**:
+
+1. Tool: The organization's chosen store holds the assessment record, roadmap items, AI council decision records, and one record per business unit.
+2. Tool: The evidence pack assembly collects the KPI extract, registry export, and assessment exports for each gate, as a managed identity.
+3. Copilot or Cowork: Copilot Notebooks drafts each gate's evidence narrative from the pack's group-level items; the program lead reviews it before the gate review [S-568].
+4. Copilot or Cowork: Facilitator drafts the AI council's decision notes during the gate review; the program lead reviews them before they enter the record [S-571].
+5. Person: The AI council decides, and the program lead records the decision.
 
 ## Recommendations
 
@@ -62,4 +458,37 @@ Every project follows the shared rules in this section; each entry's Security an
 
 ## References
 
-- [S-001] Researcher's draft: Microsoft 365 Copilot + Cowork North Star Architecture: Local file, not committed (docs/reference/)
+- [S-006] Manage Copilot Cowork for your organization: https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance
+- [S-020] What is Microsoft Copilot?: https://learn.microsoft.com/en-us/copilot/plan/copilot-overview
+- [S-021] Copilot Cowork overview: https://learn.microsoft.com/en-us/copilot/cowork/
+- [S-082] Agent Registry in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview
+- [S-106] Prevent oversharing with data risk assessments from Microsoft Purview Data Security Posture Management: https://learn.microsoft.com/en-us/purview/data-security-posture-management-oversharing
+- [S-134] Integrate Work IQ Dev Tools into Microsoft 365 Copilot plugin CI/CD: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugin-ci-cd
+- [S-268] Monitor, update, and retire your plugin or agent: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/improve-plugin
+- [S-291] Organizational messages in Microsoft 365: https://learn.microsoft.com/en-us/microsoft-365/admin/misc/organizational-messages-microsoft-365
+- [S-350] Overview of MCP servers in Azure API Management: https://learn.microsoft.com/en-us/azure/api-management/mcp-server-overview
+- [S-355] Choose an Azure service for your MCP server: https://learn.microsoft.com/en-us/azure/container-apps/mcp-choosing-azure-service
+- [S-369] Monitor MCP server traffic in Azure API Management: https://learn.microsoft.com/en-us/azure/api-management/monitor-mcp-servers
+- [S-375] Update agentIdentity (beta): https://learn.microsoft.com/en-us/graph/api/agentidentity-update?view=graph-rest-beta
+- [S-377] Automate threat response with playbooks in Microsoft Sentinel: https://learn.microsoft.com/en-us/azure/sentinel/automate-responses-with-playbooks
+- [S-378] Package Management API overview: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/admin-settings/package/overview
+- [S-383] Get started with Power Automate approvals: https://learn.microsoft.com/en-us/power-automate/get-started-approvals
+- [S-395] Monitor Azure API Management: https://learn.microsoft.com/en-us/azure/api-management/monitor-api-management
+- [S-406] copilotReportRoot: getMicrosoft365CopilotUsageUserDetail: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail
+- [S-428] Create a custom consumption query (Viva Insights): https://learn.microsoft.com/en-us/viva/insights/advanced/analyst/ai-cost-query
+- [S-435] Copilot usage reports overview (Copilot Cost Management API): https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/usage-reports-overview
+- [S-440] Tutorial: Create and manage Cost Management exports: https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-improved-exports
+- [S-457] Create auditLogQuery (Microsoft Graph): https://learn.microsoft.com/en-us/graph/api/security-auditcoreroot-post-auditlogqueries
+- [S-498] Release Communications MCP Server: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp
+- [S-501] serviceUpdateMessage resource type: https://learn.microsoft.com/en-us/graph/api/resources/serviceupdatemessage?view=graph-rest-1.0
+- [S-509] Microsoft 365 Copilot Evaluations CLI overview: https://learn.microsoft.com/en-us/plugins/evaluations-cli-overview
+- [S-514] Planning red teaming for large language models and their applications: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/red-teaming
+- [S-521] Lifecycle workflow built-in tasks: https://learn.microsoft.com/en-us/entra/id-governance/lifecycle-workflow-tasks
+- [S-526] Detect and investigate threats to AI agents (preview): https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-detection-protection
+- [S-538] Use Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/use-cowork
+- [S-566] Get started with Researcher agent in Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/manage/researcher-agent
+- [S-567] Get started with Analyst in Microsoft Copilot: https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-analyst-in-microsoft-365-copilot
+- [S-568] Get started with Microsoft Copilot Notebooks: https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-microsoft-365-copilot-notebooks
+- [S-569] Get started with Copilot in Excel: https://support.microsoft.com/en-us/excel/copilot/get-started-with-copilot-in-excel
+- [S-570] Draft and add content with Copilot in Word: https://support.microsoft.com/en-us/word/copilot/draft-and-add-content-with-copilot-in-word
+- [S-571] Set up Facilitator in Microsoft Teams: https://learn.microsoft.com/en-us/microsoftteams/facilitator-teams

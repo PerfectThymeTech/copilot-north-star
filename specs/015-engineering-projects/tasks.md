@@ -197,14 +197,14 @@
 
 **Independent Test**: Pick ten inventory rows at random with type "exit criterion clause" and engineering "yes", or type "Deferred detail". Each shows its disposition and target, and the target exists on the page. Every project links at least one gap. From `docs/README.md`, any project is two links away (quickstart scenario 4, steps 1–2; SC-001, SC-002, SC-009).
 
-- [ ] T011 [P] [US1] Complete the Foundation and Controlled pilot projects in `<session>\portfolio-015\projects\EP-nn.json`:
+- [X] T011 [P] [US1] Complete the Foundation and Controlled pilot projects in `<session>\portfolio-015\projects\EP-nn.json`:
   - check that every Gaps link resolves from `docs/12-appendix/`;
   - write the Security and compliance field, for example: "Identities: own account (program lead); managed identity (load step); data: Confidential, group-level; audit: Purview audit; pre-authorized routine sends: none; regional instances: not needed";
   - write three to six labeled work steps under the identity, data, review, and tool rules above. Each step names its capability or tool and its role; each `Copilot or Cowork:` step names its capability as in `tables\capabilities.json` and cites `[S-nnn]` or `[src:<key>]`;
   - keep each entry at about 150 to 250 words, including the field table but not the Gaps field (P3-I3).
-- [ ] T012 [P] [US1] Complete the Production projects the same way, in their `<session>\portfolio-015\projects\EP-nn.json` files.
-- [ ] T013 [P] [US1] Complete the Scale and Agentic enterprise projects the same way, including the projects with gate criterion "none". Their Success measure is a section 09 KPI where one fits, otherwise "Completion check: <observable done condition>", for example "manual procedure replaced, runs each cycle, fallback tested".
-- [ ] T014 [US1] Write the portfolio into the page (depends on T011–T013):
+- [X] T012 [P] [US1] Complete the Production projects the same way, in their `<session>\portfolio-015\projects\EP-nn.json` files.
+- [X] T013 [P] [US1] Complete the Scale and Agentic enterprise projects the same way, including the projects with gate criterion "none". Their Success measure is a section 09 KPI where one fits, otherwise "Completion check: <observable done condition>", for example "manual procedure replaced, runs each cycle, fallback tested".
+- [X] T014 [US1] Write the portfolio into the page (depends on T011–T013):
   - in `docs/12-appendix/engineering-projects.md`, after the introductory sentence and right before `### Engineering projects: capabilities used`, add `### Engineering projects: how the portfolio is built`, labeled "North Star default, adjustable". It covers:
     - the six gap source types and the per-clause engineering test;
     - the inventory's snapshot date and row counts, kept with the feature specification and not linked;
