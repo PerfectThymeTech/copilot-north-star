@@ -651,6 +651,10 @@ Every project follows these rules; each entry's Security and compliance field ad
 
 - The gap inventory behind this page is a snapshot dated 2026-12-05; it is kept with the feature specification and isn't maintained.
 - The appendix placement is interim; moving the page into a section is a new decision ([DR-143](./decision-log.md)).
+- Preview and beta claims carry their verification dates: the Evaluations CLI (2026-11-24) [S-509], Facilitator's Planner tracking (2026-12-05) [S-571], and the Copilot Cost Management API, agent identity disable, and package block (2026-11-20 to 2026-11-24) [S-435], [S-375], [S-378]. No step is marked planned at first publication; the [revalidation checklist](./revalidation-checklist.md) re-checks these claims each quarter.
+- Microsoft doesn't document code execution in Analyst agent (verified 2026-12-05) [S-567], so no step relies on it.
+- Microsoft doesn't document what a Cowork scheduled prompt does when an action needs approval and its creator is offline (verified 2026-12-05) [S-538], [S-006]; steps that need approval keep the person present, and only pre-authorized routine sends run unattended.
+- Microsoft doesn't document whether agents grounded only on uploaded files are billed for Copilot Chat users without a Microsoft 365 Copilot license (verified 2026-12-05) [S-066]; no step uses such agents for those users.
 
 ## Deferred detail
 
@@ -677,6 +681,7 @@ Every project follows these rules; each entry's Security and compliance field ad
 - [S-062] Usage-Based Billing and Cost Management for Copilot Credits: https://learn.microsoft.com/en-us/copilot/plan/usage-based-billing-overview-copilot-credits
 - [S-063] Managing AI experiences enabled by usage-based billing: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-credits
 - [S-064] Set up usage-based billing for Copilot Credits: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-copilot-credits-setup
+- [S-066] Microsoft Copilot pay-as-you-go overview: https://learn.microsoft.com/en-us/copilot/plan/pay-as-you-go-overview
 - [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
 - [S-075] User subscription licenses and usage-based billing: https://learn.microsoft.com/en-us/copilot/plan/user-subscription-license-usage-based-billing
 - [S-082] Agent Registry in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview

@@ -173,7 +173,7 @@ Acknowledged items move from "relevance to be judged" to "relevant" or "not rele
 | Gap inventory rows | about 730 (772 before clause merging) | 749 |
 | Exit criterion clauses after merging | about 100 | 119 (41 judged "yes") |
 | Projects | about 20 expected from the first pass; no fixed range, the grouping rule alone sets the number (FR-003) | 14 |
-| Work steps | about 60 to 120 | 57 |
+| Work steps | about 60 to 120 | 58 |
 | Acknowledged items | about 8 to 20 | 5 |
 | Content work items | about 10 to 15 | 12 |
 | Microsoft product gaps on the page | about 8 to 12 | 15 |

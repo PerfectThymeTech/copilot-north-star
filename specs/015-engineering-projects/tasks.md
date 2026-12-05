@@ -404,15 +404,15 @@
 
 **Purpose**: Ongoing currency (FR-023), the final page pass, full validation, and the pull request.
 
-- [ ] T034 [P] Add the section `## Engineering projects items` to `docs/12-appendix/revalidation-checklist.md`, per the [records contract](./contracts/records-and-links.md#revalidation-checklist-docs12-appendixrevalidation-checklistmd). It opens with "Pages to update: `[Engineering projects](./engineering-projects.md)`" and has checkbox items for:
+- [X] T034 [P] Add the section `## Engineering projects items` to `docs/12-appendix/revalidation-checklist.md`, per the [records contract](./contracts/records-and-links.md#revalidation-checklist-docs12-appendixrevalidation-checklistmd). It opens with "Pages to update: `[Engineering projects](./engineering-projects.md)`" and has checkbox items for:
   - preview claims and their dates;
   - planned claims (S-487);
   - Microsoft product gaps;
   - pre-authorized routine sends (still within the bounds, and renewed or removed);
   - acknowledged items still marked "relevance to be judged" (judge each as relevant or not relevant; P4-G2);
   - the renames Copilot Notebooks to Copilot Workspaces and Copilot Chat scheduled prompts to Copilot Chat scheduled tasks.
-- [ ] T035 [P] Add the pull-request rule under "Commits and pull requests" in `docs/contributing.md` (FR-023): "a pull request that adds, changes, or removes a Deferred detail entry, a known limitation, or a manual procedure states in its description whether it affects the `[engineering projects page](./12-appendix/engineering-projects.md)`, and updates the page in the same pull request if it does."
-- [ ] T036 Finish the page `docs/12-appendix/engineering-projects.md` (depends on T033–T035):
+- [X] T035 [P] Add the pull-request rule under "Commits and pull requests" in `docs/contributing.md` (FR-023): "a pull request that adds, changes, or removes a Deferred detail entry, a known limitation, or a manual procedure states in its description whether it affects the `[engineering projects page](./12-appendix/engineering-projects.md)`, and updates the page in the same pull request if it does."
+- [X] T036 Finish the page `docs/12-appendix/engineering-projects.md` (depends on T033–T035):
   - Summary: at most 150 words;
   - `length-justification`: one sentence;
   - Known limitations and status:
