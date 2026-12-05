@@ -313,7 +313,7 @@
   - add one Related sections link to `../12-appendix/engineering-projects.md` in `docs/11-continuous-evaluation/automation-catalog.md`, leaving its `last-reviewed` date unchanged;
   - run `check_015.py inventory …` and `check_015.py content …` (both pass) and the validator (0 failures, 0 warnings);
   - commit with `docs(appendix): add acknowledged items, catalog enhancements, and content work`.
-- [ ] T026 [US3] Add the portfolio block, part 3, to `tools/validate-docs.ps1` (depends on T021 and T025):
+- [X] T026 [US3] Add the portfolio block, part 3, to `tools/validate-docs.ps1` (depends on T021 and T025):
   - add check P8 (every acknowledged items row's Relevance is exactly "relevance to be judged", "relevant", or "not relevant");
   - run negative tests N9 and N14, restoring after each;
   - the full run reports 0 failures and 0 warnings;

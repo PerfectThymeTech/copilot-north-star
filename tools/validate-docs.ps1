@@ -616,6 +616,13 @@ if ($ep) {
     elseif ($epValues[$id]['Class'] -and ($epValues[$id]['Class'] -replace ' \(planned\)$', '') -ne $derived) { Fail "engineering-projects.md P6: $id class '$($epValues[$id]['Class'])' doesn't match its steps ($derived)" }
   }
 
+  # P8: acknowledged item relevance marks
+  foreach ($r in @(Get-TableRows $ep 'Engineering projects: acknowledged items')) {
+    $rel8 = [string]$r[$r.Count - 1]
+    $item8 = ([string]$r[0] -split ' \(')[0]
+    if ($rel8 -cnotin @('relevance to be judged', 'relevant', 'not relevant')) { Fail "engineering-projects.md P8: acknowledged item '$item8' has relevance '$rel8'" }
+  }
+
   # P9: content rules
   if ($ep -match 'GitHub Copilot') { Fail 'engineering-projects.md P9: the page names GitHub Copilot' }
   $price = [regex]::Match($ep, '(\$|€|£)\s?\d|\b(USD|EUR|GBP)\s?\d|\d\s?(USD|EUR|GBP)\b')
