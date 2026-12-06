@@ -183,7 +183,7 @@ Every active project once, in id order; the id links to its entry.
 1. Tool: The organization's ITSM tool takes requests and runs approvals, with Azure Logic Apps or Power Automate approvals as optional examples (the organization's choice) [S-383].
 2. Tool: The workflow records decision times and each exception's owner, rationale, and expiry, and sends reminders before expiry as its own managed identity.
 3. Copilot or Cowork: Copilot Chat drafts the decision summary for each request against the section 04 risk tier criteria; the request's reviewer, or the security and compliance reviewer for exceptions, reviews it before the approver decides [S-020].
-4. Person: The approver named in section 04 decides; credit requests are redirected to the ITSM tool for the cost owner's approval, and the platform owner assigns the credits in the admin center.
+4. Person: The approver named in section 04 decides; credit requests are redirected to the ITSM tool for the cost owner's approval [S-065], and the platform owner assigns the credits in the admin center.
 
 ### Engineering projects: Production
 
@@ -331,7 +331,7 @@ Every active project once, in id order; the id links to its entry.
 
 **Work steps**:
 
-1. Tool: A monthly job joins the champion roster with team membership from Microsoft Graph and writes group-level coverage counts to the store, as a managed identity.
+1. Tool: A monthly job joins the champion roster with team membership from Microsoft Graph [S-574] and writes group-level coverage counts to the store, as a managed identity.
 2. Person: The program lead exports organizational message details by hand each month, because no API reads them [S-291].
 3. Copilot or Cowork: Copilot in Excel lists coverage gaps per wave from the group-level counts; the program lead reviews them before champions are recruited [S-569].
 4. Copilot or Cowork: Copilot Chat drafts the monthly re-enablement summary from the group-level [re-enablement record](../07-adoption-change/measuring-adoption.md); the program lead reviews it before the monthly program review [S-020].
@@ -383,7 +383,7 @@ Every active project once, in id order; the id links to its entry.
 
 1. Tool: The monthly inactivity check reads Copilot usage user detail through Microsoft Graph (treated as beta, verified 2026-11-24; the section 03 monthly review as fallback) as a managed identity, as no inactivity trigger exists for lifecycle workflows [S-406], [S-521].
 2. Copilot or Cowork: Copilot in Word drafts the notice text from the section 07 [template](../07-adoption-change/communication-templates.md); the cost owner reviews it before the automation uses it [S-570].
-3. Tool: The automation sends license review notices by email, because app-only Teams chat messages aren't supported.
+3. Tool: The automation sends license review notices by email, because app-only Teams chat messages aren't supported [S-532].
 4. Person: The cost owner decides to reclaim each license or records a justification with an expiry.
 5. Tool: The automation changes Microsoft Entra ID licensing groups for reclaimed users as a managed identity [S-068].
 6. Person: The platform owner removes reclaimed users from Cowork spending policies in the same change, by hand, because no API manages spending policies.
@@ -460,9 +460,9 @@ The page assumes the enterprise already runs common automation, such as identity
 |---|---|---|---|
 | ITSM ticket routing ([ITSM integration](../08-integration-workflows/itsm-integration.md)) | The organization's ITSM tool routes each item by category to its owning team and support tier | Copilot Chat drafts the monthly ticket trend summary from the ITSM tool's group-level category counts [S-020] (reviewed by operations and support) | relevance to be judged |
 | Security log ingestion ([Threat protection](../05-security-compliance-responsible-ai/threat-protection.md), [Stage criteria](../10-roadmap-maturity/stage-criteria.md), [Detection rules](../11-continuous-evaluation/detection-rules.md)) | The SIEM's connectors ingest Purview and Defender alerts and audit events; the SIEM is the organization's choice | none | relevance to be judged |
-| Automatic labeling ([Security control baseline](../05-security-compliance-responsible-ai/control-baseline.md), [Data protection](../05-security-compliance-responsible-ai/data-protection.md)) | Purview auto-labeling policies for sensitive information types (E5), or a default label and manual labeling (E3) | none | relevance to be judged |
-| Access reviews of licensing and spending-policy groups ([Data governance oversight](../04-governance-operating-model/data-governance-oversight.md), [Monitoring and improvement](../04-governance-operating-model/monitoring-and-improvement.md)) | Microsoft Entra ID Governance access reviews of the groups, run quarterly by the security and compliance reviewer | none | relevance to be judged |
-| Identity protection and privileged role reviews ([Identity and access](../05-security-compliance-responsible-ai/identity-and-access.md)) | Microsoft Entra ID Protection risk policies and Privileged Identity Management (E5), or the manual E3 reviews | none | relevance to be judged |
+| Automatic labeling ([Security control baseline](../05-security-compliance-responsible-ai/control-baseline.md), [Data protection](../05-security-compliance-responsible-ai/data-protection.md)) | Purview auto-labeling policies for sensitive information types (E5) [S-102], or a default label and manual labeling (E3) | none | relevance to be judged |
+| Access reviews of licensing and spending-policy groups ([Data governance oversight](../04-governance-operating-model/data-governance-oversight.md), [Monitoring and improvement](../04-governance-operating-model/monitoring-and-improvement.md)) | Microsoft Entra ID Governance access reviews of the groups [S-202], run quarterly by the security and compliance reviewer | none | relevance to be judged |
+| Identity protection and privileged role reviews ([Identity and access](../05-security-compliance-responsible-ai/identity-and-access.md)) | Risk-based Conditional Access and Privileged Identity Management with Microsoft Entra ID P2, included in E5 [S-107], [S-114], or the manual E3 reviews of risky sign-ins and role assignments | none | relevance to be judged |
 
 ### Engineering projects: content work
 
@@ -498,7 +498,7 @@ Only the gaps that block or limit a project; [change intake](../11-continuous-ev
 | No Copilot-inactivity trigger for lifecycle workflows [S-521] (verified 2026-11-24; [Automation catalog](../11-continuous-evaluation/automation-catalog.md)) | [EP-12](#ep-12--license-lifecycle-automation) | A scheduled monthly check that runs as its own managed identity | [change intake](../11-continuous-evaluation/change-intake.md) |
 | No documented API to manage spending policies [S-064] (verified 2026-11-16; [Spending policy patterns](../03-licensing-and-cost/spending-policy-patterns.md)) | [EP-12](#ep-12--license-lifecycle-automation) | The platform owner changes policies in the admin center once the cost owner decides; group-scoped policies carry most changes through membership | [change intake](../11-continuous-evaluation/change-intake.md) |
 | Cowork access after license removal isn't documented [S-045], [S-075] (verified 2026-11-16; [Entitlements and license planning](../03-licensing-and-cost/entitlements-and-license-planning.md), [Licensing and cost](../03-licensing-and-cost/index.md), [License lifecycle](../03-licensing-and-cost/license-lifecycle.md), [Spending policy patterns](../03-licensing-and-cost/spending-policy-patterns.md)) | [EP-12](#ep-12--license-lifecycle-automation) | The platform owner removes the user from Cowork spending policies in the same change as the license | [change intake](../11-continuous-evaluation/change-intake.md) |
-| No admin notification for new credit requests [S-063] (verified 2026-11-20; [ITSM integration](../08-integration-workflows/itsm-integration.md)) | [EP-04](#ep-04--request-approval-and-exception-workflow) | Credit requests are redirected to the ITSM tool for the cost owner's approval, and the platform owner assigns the credits in the admin center | [change intake](../11-continuous-evaluation/change-intake.md) |
+| No admin notification for new credit requests [S-063] (verified 2026-11-20; [ITSM integration](../08-integration-workflows/itsm-integration.md)) | [EP-04](#ep-04--request-approval-and-exception-workflow) | Credit requests are redirected to the ITSM tool for the cost owner's approval [S-065], and the platform owner assigns the credits in the admin center | [change intake](../11-continuous-evaluation/change-intake.md) |
 | No connector reads Message center, no Roadmap API, and no mapping from roadmap ids to posts [S-222], [S-487] (verified 2026-11-20; [ITSM integration](../08-integration-workflows/itsm-integration.md), [Change intake and triage](../11-continuous-evaluation/change-intake.md), [Process and currency](../11-continuous-evaluation/process-and-currency.md)) | [EP-02](#ep-02--release-intelligence-and-feature-evaluation-workspace) | Graph service announcements into the ITSM tool, the Release Communications MCP server for roadmap data, and roadmap ids linked by hand | [change intake](../11-continuous-evaluation/change-intake.md) |
 | No Copilot detection rule templates or Graph API for Agent 365 risk signals [S-526], [S-082] (verified 2026-11-24; [Detection rules](../11-continuous-evaluation/detection-rules.md)) | [EP-08](#ep-08--ai-incident-detection-and-containment) | Rules the organization writes in its SIEM, and risk signals read in the portal during triage | [change intake](../11-continuous-evaluation/change-intake.md) |
 | No control to pin a model, and not every model change is announced [S-504] (verified 2026-11-24; [Adoption decisions](../11-continuous-evaluation/adoption-decisions.md), [Evaluation criteria](../11-continuous-evaluation/evaluation-criteria.md), [Continuous evaluation and improvement](../11-continuous-evaluation/index.md), [Model evaluation](../11-continuous-evaluation/model-evaluation.md)) | [EP-03](#ep-03--agent-and-extension-evaluation-harness) | The regression set runs after every announced model change and on a fixed schedule | [change intake](../11-continuous-evaluation/change-intake.md) |
@@ -635,7 +635,7 @@ In Integration, service levels and recovery (EP-09) tracks availability with gat
 
 In Adoption, measurement, and continuous evaluation, release intelligence (EP-02) brings Message center posts into the ITSM tool through Microsoft Graph; a Cowork scheduled prompt drafts the weekly change digest, and Researcher agent drafts feature briefs. Champion coverage (EP-10) joins the champion roster with team membership from Microsoft Graph, organizational messages details are exported by hand, and Copilot Chat drafts the re-enablement summary. The measurement platform (EP-11) snapshots Microsoft Purview Audit and the Viva Insights custom consumption query through the restricted load step and loads usage reports directly, and Analyst agent drafts the steering review narrative. Program records (EP-14) keeps the records in the organization's chosen store; Copilot Notebooks drafts gate narratives, and Facilitator drafts the AI council's decision notes in the Microsoft Teams gate review.
 
-**Sources**: North Star design ([decision log](./decision-log.md), DR-143); icons [S-002], [S-003], [S-005], [S-073], [S-558], [S-559]; products and capabilities [S-020], [S-021], [S-068], [S-082], [S-084], [S-090], [S-106], [S-134], [S-248], [S-268], [S-291], [S-350], [S-355], [S-369], [S-375], [S-376], [S-378], [S-383], [S-395], [S-406], [S-428], [S-435], [S-440], [S-457], [S-498], [S-501], [S-509], [S-514], [S-521], [S-526], [S-538], [S-566], [S-567], [S-568], [S-569], [S-570], [S-571].
+**Sources**: North Star design ([decision log](./decision-log.md), DR-143); icons [S-002], [S-003], [S-005], [S-073], [S-558], [S-559]; products and capabilities [S-020], [S-021], [S-065], [S-068], [S-082], [S-084], [S-090], [S-106], [S-134], [S-248], [S-268], [S-291], [S-350], [S-355], [S-369], [S-375], [S-376], [S-378], [S-383], [S-395], [S-406], [S-428], [S-435], [S-440], [S-457], [S-498], [S-501], [S-509], [S-514], [S-521], [S-526], [S-532], [S-538], [S-566], [S-567], [S-568], [S-569], [S-570], [S-571], [S-574].
 
 ## Security, governance, and measurement implications
 
@@ -689,6 +689,7 @@ Every project follows these rules; each entry's Security and compliance field ad
 - [S-062] Usage-Based Billing and Cost Management for Copilot Credits: https://learn.microsoft.com/en-us/copilot/plan/usage-based-billing-overview-copilot-credits
 - [S-063] Managing AI experiences enabled by usage-based billing: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-credits
 - [S-064] Set up usage-based billing for Copilot Credits: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-copilot-credits-setup
+- [S-065] Monitor Copilot Credit spending: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-copilot-credits-monitor-spending
 - [S-066] Microsoft Copilot pay-as-you-go overview: https://learn.microsoft.com/en-us/copilot/plan/pay-as-you-go-overview
 - [S-068] Manage licenses for groups in the Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses
 - [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
@@ -697,10 +698,14 @@ Every project follows these rules; each entry's Security and compliance field ad
 - [S-084] Manage plugins, skills, and MCP servers in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
 - [S-090] Agents admin guide for Microsoft 365: https://learn.microsoft.com/en-us/microsoft-365/copilot/agent-essentials/m365-agents-admin-guide
 - [S-100] Use Microsoft Purview to manage data security & compliance for Microsoft 365 Copilot Cowork: https://learn.microsoft.com/en-us/purview/ai-copilot-cowork
+- [S-102] Copilot controls security and governance: https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-controls/copilot-controls-security-governance
 - [S-106] Prevent oversharing with data risk assessments from Microsoft Purview Data Security Posture Management: https://learn.microsoft.com/en-us/purview/data-security-posture-management-oversharing
+- [S-107] How do I apply Zero Trust principles to Microsoft Copilot?: https://learn.microsoft.com/en-us/security/zero-trust/copilots/zero-trust-microsoft-365-copilot
+- [S-114] Plan your Microsoft Entra Conditional Access deployment: https://learn.microsoft.com/en-us/entra/identity/conditional-access/plan-conditional-access
 - [S-134] Integrate Work IQ Dev Tools into Microsoft 365 Copilot plugin CI/CD: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugin-ci-cd
 - [S-141] Connect to the Microsoft Copilot Dashboard for Microsoft 365 customers: https://learn.microsoft.com/en-us/viva/insights/org-team-insights/copilot-dashboard
 - [S-161] AI Adoption Category in Adoption Score: https://learn.microsoft.com/en-us/microsoft-365/admin/adoption/ai-adoption-score
+- [S-202] What are access reviews? (Microsoft Entra ID Governance): https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview
 - [S-222] Prepare for Microsoft 365 updates with Message center: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center
 - [S-248] Plan costs and understand Microsoft Sentinel pricing and billing: https://learn.microsoft.com/en-us/azure/sentinel/billing
 - [S-268] Monitor, update, and retire your plugin or agent: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/improve-plugin
@@ -730,6 +735,7 @@ Every project follows these rules; each entry's Security and compliance field ad
 - [S-514] Planning red teaming for large language models and their applications: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/red-teaming
 - [S-521] Lifecycle workflow built-in tasks: https://learn.microsoft.com/en-us/entra/id-governance/lifecycle-workflow-tasks
 - [S-526] Detect and investigate threats to AI agents (preview): https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-detection-protection
+- [S-532] Send chatMessage in a channel or a chat: https://learn.microsoft.com/en-us/graph/api/chatmessage-post?view=graph-rest-1.0
 - [S-538] Use Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/use-cowork
 - [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
 - [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
@@ -741,3 +747,4 @@ Every project follows these rules; each entry's Security and compliance field ad
 - [S-571] Set up Facilitator in Microsoft Teams: https://learn.microsoft.com/en-us/microsoftteams/facilitator-teams
 - [S-572] Manage scheduled prompts for Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/manage/scheduled-prompts
 - [S-573] Use Microsoft 365 Admin agent: https://learn.microsoft.com/en-us/copilot/manage/copilot-ai-admin-agent
+- [S-574] List group members: https://learn.microsoft.com/en-us/graph/api/group-list-members?view=graph-rest-1.0
