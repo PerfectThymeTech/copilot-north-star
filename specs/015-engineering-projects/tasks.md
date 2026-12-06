@@ -531,3 +531,9 @@ These edit different files in `<session>\portfolio-015\` and the register toolin
 - [X] T044 Make each catalog task's building project entry reference the automation catalog and the task's home page: add the catalog link to EP-02 (Message center intake) and EP-14 (evidence pack assembly), and the home page links to EP-05 (usage-tracking-and-showback.md), EP-10 (measuring-adoption.md), EP-11 (reviews-and-actions.md), and EP-12 (communication-templates.md), within each entry's word budget, per FR-012 (partial)
 - [X] T045 Align D-12-03's product icons with the products each project's work steps use: name and cite the Microsoft 365 admin center in EP-07, Microsoft Entra ID Governance in EP-12, and SharePoint as the organization's choice in EP-14, or replace each with a product the steps use; then regenerate the spec, Steps list, and description, and run `check_015.py diagrams` per plan: diagrams contract D-12-03 (partial)
 - [X] T046 Add the stage criteria page's diagram source, North Star design (DR-104), to D-12-01's Sources line after the DR-143 citation per plan: diagrams contract D-12-01 (partial)
+
+---
+
+## Phase 10: Convergence
+
+- [X] T047 CRITICAL: Qualify and cite the product claims in the Data protection and Oversharing bullets of the "Security, governance, and measurement implications" section of `docs/12-appendix/engineering-projects.md`: label inheritance as section 05 documents it (Copilot: Word, PowerPoint, and Outlook content [S-044]; Cowork: new Word, Excel, PowerPoint, Outlook, and PDF files, highest-priority label wins, none above 50 MB [S-100]), Purview DLP support [S-044], and grounding only on content the person can open [S-022]; then run `gen_portfolio_015.py` (References and "Used in"), `check_015.py content`, and the validator (0 failures, 0 warnings) per Constitution: Architecture Deliverable Standards, source accuracy (partial)
