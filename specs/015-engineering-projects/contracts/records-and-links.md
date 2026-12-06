@@ -14,6 +14,7 @@ Everything outside the new page that the feature changes (FR-015, FR-016, FR-023
 - **Options considered**: a page in section 10, a page in section 11 next to the automation catalog, a new section 13, or an interim appendix page.
 - **Decision**, in short paragraphs or bullets:
   - an interim appendix page, `engineering-projects.md`, owned by the enterprise architect; moving it into a section later is a new decision;
+  - scope: Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork for work or school accounts; Copilot Studio, Microsoft Security Copilot, and Copilot in Dynamics 365 and Power Platform not proposed; GitHub Copilot not named; non-commercial clouds and the organization-specific annex excluded (FR-015; convergence task T043);
   - "North Star default, adjustable": organizations take on the projects whose gaps their maturity assessment finds; stage criteria are unchanged;
   - gap sources, the per-clause engineering test, and the snapshot gap inventory;
   - one project per fundable build outcome, built once for the organization, extended for business units, with regional instances where residency requires; only existing architecture components;

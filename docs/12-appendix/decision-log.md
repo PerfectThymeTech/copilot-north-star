@@ -1596,6 +1596,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Options considered**: A page in section 10; a page in section 11 next to the automation catalog; a new section 13; an interim appendix page.
 - **Decision**:
   - An interim appendix page, [Engineering projects](./engineering-projects.md), owned by the enterprise architect; moving it into a section later is a new decision.
+  - Scope: Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork for work or school accounts. Copilot Studio (DR-139), Microsoft Security Copilot, and Copilot in Dynamics 365 and Power Platform aren't proposed as tools, GitHub Copilot isn't named, and gaps that exist only for non-commercial clouds or the organization-specific annex are excluded.
   - North Star default, adjustable: organizations take on the projects whose gaps their maturity assessment finds; stage criteria are unchanged, and gates advance on evidence.
   - Gaps come from exit criterion clauses (judged per clause), Deferred detail entries, known limitations, manual procedures, the organization's choices, and statements that Microsoft doesn't document something; a snapshot gap inventory stays with the feature specification.
   - One project per fundable build outcome, built once for the organization, extended per business unit, with regional instances where residency requires; only existing architecture components.
