@@ -550,3 +550,10 @@ These edit different files in `<session>\portfolio-015\` and the register toolin
 ## Phase 12: Convergence
 
 - [X] T050 CRITICAL: Cite the two admin center capabilities in `docs/12-appendix/engineering-projects.md` that no supporting source covers: blocking an agent in the Microsoft 365 admin center [S-086] in EP-08 step 3 and in the workaround of the "Agent identity disable and package block are beta" product gap, and the admin center cost export [S-065] in EP-05 step 1 and in the workaround of the "Copilot Cost Management API is beta" product gap. Keep EP-05 and EP-08 within `check_015.py content`'s 150 to 250 words, add any new id to D-12-03's Sources line, and run `gen_portfolio_015.py`, the `check_015.py` checks, `check_014.py --section 12`, the validator (0 failures, 0 warnings), and negative tests N1 to N17 per Constitution: Architecture Deliverable Standards, source accuracy (partial)
+
+---
+
+## Phase 13: Convergence
+
+- [X] T051 CRITICAL: Cite [S-081] in EP-06 step 1 of `docs/12-appendix/engineering-projects.md` for reading the Agent 365 registry through the Microsoft Graph registry API, which needs Agent 365 or Microsoft 365 E7 (data-sources.md:97); [S-082] and [S-378] don't document it. Keep EP-06 within `check_015.py content`'s 150 to 250 words, add [S-081] to D-12-03's Sources line, and run `gen_portfolio_015.py`, the `check_015.py` checks, and the validator (0 failures, 0 warnings) per Constitution: Architecture Deliverable Standards, source accuracy (partial)
+- [X] T052 CRITICAL: Cite the organization's-choice examples that no source on the page supports: Azure Logic Apps approvals in EP-04 step 1 (the Logic Apps source the North Star uses, for example [S-398], or reword so only the cited Power Automate approvals [S-383] are named) and Key Vault in EP-13 step 1 [S-358]. Keep both entries within their word budgets, sync D-12-03's Sources line, and run the checks, the validator, and negative tests N1 to N17 per FR-006 and Constitution: Architecture Deliverable Standards, source accuracy (partial)
