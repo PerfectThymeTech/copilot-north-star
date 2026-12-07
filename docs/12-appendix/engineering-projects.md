@@ -39,7 +39,7 @@ Each project's class follows from its labeled work steps:
 | Combined | At least one Copilot or Cowork step and at least one Tool step. |
 | Automation only | No Copilot or Cowork step: other tools do the work, and people approve or decide. |
 
-Every project has at least one Copilot or Cowork or Tool step; work done only by people is content work or excluded. "Copilot or Cowork:" covers Microsoft's Copilot and Cowork orchestration: Copilot Chat, Microsoft's agents, Agent Builder and declarative agents, and Cowork with its skills, plugins, and connectors. Custom-engine agents and apps that call the Work IQ API are "Tool:" steps. A step marked planned names its announcement source, the date checked, and a released fallback, and the class shows "(planned)" when it changes once each planned step is replaced by its fallback; a preview claim carries its verification date and a fallback that isn't preview.
+Every project has at least one Copilot or Cowork or Tool step; work done only by people is content work or excluded. "Copilot or Cowork:" covers Microsoft's Copilot and Cowork orchestration: Copilot Chat, Microsoft's agents, Agent Builder and declarative agents, and Cowork with its skills, plugins, and connectors [S-007], [S-125]. Custom-engine agents and apps that call the Work IQ API are "Tool:" steps. A step marked planned names its announcement source, the date checked, and a released fallback, and the class shows "(planned)" when it changes once each planned step is replaced by its fallback; a preview claim carries its verification date and a fallback that isn't preview.
 
 The person named in a Copilot or Cowork step reviews its output before it is sent, published, or used in a decision, and Cowork asks for approval before it sends, posts, or changes a shared system [S-021]. Cowork scheduled prompts run unattended as the person who created them [S-538], [S-006]. Their actions can be pre-authorized when they are created, but the portfolio pre-authorizes none: the [section 04 risk tier criteria](../04-governance-operating-model/risk-tiers.md) class unattended actions without approval as High autonomy, and [DR-059](./decision-log.md) keeps Cowork's built-in approvals. A Cowork scheduled prompt drafts or prepares, and the person approves every send. Copilot Chat scheduled prompts, being renamed Copilot Chat scheduled tasks, produce drafts only, because their approval exists only as prompt wording [S-572]. The Microsoft 365 Admin agent is used read-only, for questions and summaries under the admin's own roles, never to propose or confirm a change [S-573].
 
@@ -58,7 +58,7 @@ Each Copilot or Cowork capability the portfolio names, with its prerequisite, st
 | Copilot in Excel | Analyze a group-level extract into tables and summaries | Microsoft 365 Copilot (Premium) for the full experience [S-020] | GA; edit mode on iPad and iPhone rolling out | The person's permissions, sensitivity labels, and DLP; changes stay editable under the person's control | [S-569] |
 | Copilot in Word | Draft documents and notices from reference files | An eligible Microsoft 365 subscription or Microsoft 365 Copilot | GA; some experiences rolling out | The person's permissions, sensitivity labels, and DLP; the person keeps, revises, or discards the draft | [S-570] |
 | Facilitator | Live notes and Word drafts of council and forum meetings | Included with Microsoft 365 Copilot, with an eligible base license and Teams | Notes and Word documents GA; Planner tracking preview (verified 2026-12-05) | The person's permissions, sensitivity labels, and DLP; started by a licensed user; not in 1:1 or group chats | [S-571] |
-| Release Communications MCP server | Microsoft 365 roadmap and release data for a Cowork connector | None | Available; unauthenticated | Public release data only | [S-498] |
+| Release Communications MCP server | Microsoft 365 roadmap and release data for a Cowork connector | None | Available; unauthenticated | Public release data only | [S-498], [S-125] |
 
 ### Engineering projects: portfolio summary
 
@@ -129,7 +129,7 @@ Every active project once, in id order; the id links to its entry.
 **Work steps**:
 
 1. Tool: The section 08 Message center intake ([automation catalog](../11-continuous-evaluation/automation-catalog.md)) reads posts through Microsoft Graph and opens one ITSM item per post, as its own managed identity [S-501].
-2. Copilot or Cowork: A Cowork scheduled prompt, with the Release Communications MCP server added as a connector through the section 06 route, drafts a weekly change digest; the platform owner reviews it before sharing [S-538], [S-498].
+2. Copilot or Cowork: A Cowork scheduled prompt, with the Release Communications MCP server added as a Cowork connector [S-125] through the section 06 route, drafts a weekly change digest; the platform owner reviews it before sharing [S-538], [S-498].
 3. Copilot or Cowork: Researcher agent drafts a cited brief for each feature selected for evaluation; the platform owner reviews it before the decision [S-566].
 4. Person: The platform owner links roadmap ids to posts by hand; the decision maker for each record's risk tier decides it, and the program lead hands adoption decisions to section 10.
 
@@ -443,7 +443,7 @@ Each [automation catalog](../11-continuous-evaluation/automation-catalog.md) tas
 
 | Task | Building project | Enhancement | Reviewing role |
 |---|---|---|---|
-| Message center intake ([catalog](../11-continuous-evaluation/automation-catalog.md); [ITSM integration](../08-integration-workflows/itsm-integration.md)) | [EP-02](#ep-02--release-intelligence-and-feature-evaluation-workspace) | A Cowork scheduled prompt with the Release Communications MCP server drafts the weekly change digest [S-538], [S-498] | platform owner |
+| Message center intake ([catalog](../11-continuous-evaluation/automation-catalog.md); [ITSM integration](../08-integration-workflows/itsm-integration.md)) | [EP-02](#ep-02--release-intelligence-and-feature-evaluation-workspace) | A Cowork scheduled prompt with the Release Communications MCP server as a Cowork connector drafts the weekly change digest [S-538], [S-498], [S-125] | platform owner |
 | Monthly inactivity check and licensing group changes ([catalog](../11-continuous-evaluation/automation-catalog.md); [License lifecycle](../03-licensing-and-cost/license-lifecycle.md)) | [EP-12](#ep-12--license-lifecycle-automation) | none: the check reads per-user usage and changes licensing groups, which stay with the automation's managed identity | – |
 | License review notices ([catalog](../11-continuous-evaluation/automation-catalog.md); [Communication templates](../07-adoption-change/communication-templates.md)) | [EP-12](#ep-12--license-lifecycle-automation) | Copilot in Word drafts the notice text from the section 07 template; sending stays with the automation [S-570] | cost owner |
 | Monthly re-enablement record ([catalog](../11-continuous-evaluation/automation-catalog.md); [Measuring and sustaining adoption](../07-adoption-change/measuring-adoption.md)) | [EP-10](#ep-10--champion-coverage-and-re-enablement-tooling) | Copilot Chat drafts the monthly re-enablement summary from the group-level record [S-020] | program lead |
@@ -635,7 +635,7 @@ In Integration, service levels and recovery (EP-09) tracks availability with gat
 
 In Adoption, measurement, and continuous evaluation, release intelligence (EP-02) brings Message center posts into the ITSM tool through Microsoft Graph; a Cowork scheduled prompt drafts the weekly change digest, and Researcher agent drafts feature briefs. Champion coverage (EP-10) joins the champion roster with team membership from Microsoft Graph, organizational messages details are exported by hand, and Copilot Chat drafts the re-enablement summary. The measurement platform (EP-11) snapshots Microsoft Purview Audit and the Viva Insights custom consumption query through the restricted load step and loads usage reports directly, and Analyst agent drafts the steering review narrative. Program records (EP-14) keeps the records in the organization's chosen store; Copilot Notebooks drafts gate narratives, and Facilitator drafts the AI council's decision notes in the Microsoft Teams gate review.
 
-**Sources**: North Star design ([decision log](./decision-log.md), DR-143); icons [S-002], [S-003], [S-005], [S-073], [S-558], [S-559]; products and capabilities [S-020], [S-021], [S-065], [S-068], [S-081], [S-082], [S-084], [S-086], [S-090], [S-106], [S-134], [S-248], [S-268], [S-291], [S-350], [S-355], [S-358], [S-369], [S-375], [S-376], [S-378], [S-383], [S-395], [S-398], [S-406], [S-428], [S-435], [S-440], [S-457], [S-498], [S-501], [S-509], [S-514], [S-521], [S-526], [S-532], [S-538], [S-566], [S-567], [S-568], [S-569], [S-570], [S-571], [S-574].
+**Sources**: North Star design ([decision log](./decision-log.md), DR-143); icons [S-002], [S-003], [S-005], [S-073], [S-558], [S-559]; products and capabilities [S-020], [S-021], [S-065], [S-068], [S-081], [S-082], [S-084], [S-086], [S-090], [S-106], [S-125], [S-134], [S-248], [S-268], [S-291], [S-350], [S-355], [S-358], [S-369], [S-375], [S-376], [S-378], [S-383], [S-395], [S-398], [S-406], [S-428], [S-435], [S-440], [S-457], [S-498], [S-501], [S-509], [S-514], [S-521], [S-526], [S-532], [S-538], [S-566], [S-567], [S-568], [S-569], [S-570], [S-571], [S-574].
 
 ## Security, governance, and measurement implications
 
@@ -681,6 +681,7 @@ Every project follows these rules; each entry's Security and compliance field ad
 - [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
 - [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
 - [S-006] Manage Copilot Cowork for your organization: https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance
+- [S-007] Use plugins with Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugins
 - [S-020] What is Microsoft Copilot?: https://learn.microsoft.com/en-us/copilot/plan/copilot-overview
 - [S-021] Copilot Cowork overview: https://learn.microsoft.com/en-us/copilot/cowork/
 - [S-022] Data, Privacy, and Security for Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy
@@ -704,6 +705,7 @@ Every project follows these rules; each entry's Security and compliance field ad
 - [S-106] Prevent oversharing with data risk assessments from Microsoft Purview Data Security Posture Management: https://learn.microsoft.com/en-us/purview/data-security-posture-management-oversharing
 - [S-107] How do I apply Zero Trust principles to Microsoft Copilot?: https://learn.microsoft.com/en-us/security/zero-trust/copilots/zero-trust-microsoft-365-copilot
 - [S-114] Plan your Microsoft Entra Conditional Access deployment: https://learn.microsoft.com/en-us/entra/identity/conditional-access/plan-conditional-access
+- [S-125] Build plugins for Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugin-development
 - [S-134] Integrate Work IQ Dev Tools into Microsoft 365 Copilot plugin CI/CD: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugin-ci-cd
 - [S-141] Connect to the Microsoft Copilot Dashboard for Microsoft 365 customers: https://learn.microsoft.com/en-us/viva/insights/org-team-insights/copilot-dashboard
 - [S-161] AI Adoption Category in Adoption Score: https://learn.microsoft.com/en-us/microsoft-365/admin/adoption/ai-adoption-score
