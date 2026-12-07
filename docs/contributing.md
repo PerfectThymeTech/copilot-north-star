@@ -217,6 +217,7 @@ Consolidated from each section's `Deferred detail` entries.
 - Use Conventional Commits only: `type(scope): description`, for example `docs(extensibility): add plugin test pack guidance`.
 - The pull request title follows the same style.
 - Check each pull request against the five constitution principles: architecture first and implementation-grounded; visual-first with two diagram tiers; layered and consistent views with traceability; secure, governed, and compliant by design; scalable, phased, and measurable adoption. Justify any deviation in the description.
+- A pull request that adds, changes, or removes a Deferred detail entry, a known limitation, or a manual procedure states in its description whether it affects the [engineering projects page](./12-appendix/engineering-projects.md), and updates the page in the same pull request if it does.
 
 ## Validate before you commit
 

@@ -1217,6 +1217,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Roadmap items tie to gate criteria; dates move when a gate holds.
 - **Affects**: 10-roadmap-maturity, 12-appendix
 - **Sources**: [S-222]
+- **Amended by**: DR-143 (2026-12-05)
 
 ## DR-111 – Federation across business units and regions
 
@@ -1586,3 +1587,25 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Microsoft 365 Copilot, Copilot Chat, Copilot Cowork, and Work IQ show the Copilot logo; Exchange Online shows the Exchange logo; OpenAI shows its Blossom symbol with an attribution; SpaceXAI and Anthropic show the "AI model provider" glyph and GitHub the "source repository" glyph. The quarterly re-check covers SpaceXAI's brand and naming and switches to a logo once they settle.
 - **Affects**: 01-vision-and-scope to 11-continuous-evaluation, 12-appendix
 - **Sources**: [S-558], [S-560], [S-561], [S-562], [S-563], [S-564], [S-565]
+
+## DR-143 – Engineering project portfolio
+
+- **Status**: accepted
+- **Date**: 2026-12-05
+- **Context**: Sections 01 to 11 document about 750 gaps (gap inventory snapshot 2026-12-05), and section 10 turns assessment gaps into roadmap items, but no page listed the engineering work needed to run Copilot and Cowork at scale, or how Copilot and Cowork themselves can help.
+- **Options considered**: A page in section 10; a page in section 11 next to the automation catalog; a new section 13; an interim appendix page.
+- **Decision**:
+  - An interim appendix page, [Engineering projects](./engineering-projects.md), owned by the enterprise architect; moving it into a section later is a new decision.
+  - Scope: Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork for work or school accounts. Copilot Studio (DR-139), Microsoft Security Copilot, and Copilot in Dynamics 365 and Power Platform aren't proposed as tools, GitHub Copilot isn't named, and gaps that exist only for non-commercial clouds or the organization-specific annex are excluded.
+  - North Star default, adjustable: organizations take on the projects whose gaps their maturity assessment finds; stage criteria are unchanged, and gates advance on evidence.
+  - Gaps come from exit criterion clauses (judged per clause), Deferred detail entries, known limitations, manual procedures, the organization's choices, and statements that Microsoft doesn't document something; a snapshot gap inventory stays with the feature specification.
+  - One project per fundable build outcome, built once for the organization, extended per business unit, with regional instances where residency requires; only existing architecture components.
+  - Three classes, Copilot or Cowork, Combined, and Automation only, derived from labeled work steps; custom-engine agents and Work IQ API callers count as tools.
+  - Copilot and Cowork run only under the person's own account, with the Microsoft 365 Admin agent read-only under an admin's own roles; they hold no admin roles and change no tenant configuration, licenses, or access; they read group-level data only; their output is reviewed before it is sent, published, or used. Scheduled runs are allowed under the person's own account, and every send, post, or change waits for the person's approval: section 04 classes unattended actions without approval as High autonomy, and DR-059 keeps Cowork's built-in approvals, so no action is pre-authorized.
+  - A capabilities used table states each capability's license, status, and data boundary once; further tables hold acknowledged items (inclusive, relevance to be judged), content work, Microsoft product gaps that block or limit a project, and catalog task enhancements, each naming the project that builds the task's automation.
+  - Projects that no gate criterion needs are placed at the stage their source page names, or Scale, with gate criterion "none", planned after the items their stage's gate needs and never enabling a capability ahead of its controls; this extends DR-110's rule that roadmap items tie to gate criteria.
+  - Success measures use an existing KPI or exit criterion where one fits, otherwise a labeled completion check; the page defines no KPIs.
+  - Ids are never reused; retired projects are listed.
+- **Consequences**: The validator checks the page like a section page and enforces the portfolio rules; contributors state in pull requests whether gap changes affect the page; the quarterly review re-checks preview and planned claims, product gaps, and the acknowledged items' relevance.
+- **Affects**: 10-roadmap-maturity, 11-continuous-evaluation, 12-appendix, D-12-01, D-12-02, D-12-03
+- **Sources**: [S-001], [S-021], [S-487], [S-538], [S-572], [S-573]

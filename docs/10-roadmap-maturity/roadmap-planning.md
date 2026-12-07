@@ -190,6 +190,7 @@ flowchart LR
 - [Adoption strategy](../07-adoption-change/adoption-strategy.md)
 - [Reviews and actions](../09-measurement-kpis/reviews-and-actions.md)
 - [Continuous evaluation and improvement](../11-continuous-evaluation/index.md)
+- [Engineering projects](../12-appendix/engineering-projects.md)
 
 ## References
 

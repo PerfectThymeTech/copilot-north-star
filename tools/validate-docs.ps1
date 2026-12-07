@@ -8,7 +8,8 @@
   specs/003-governance-operating-model/contracts/ (optional 'length-justification' front matter
   for pages above 900 words), and the repository's root README (links, images, sync with
   section 01, glossary component names, at most 200 words; specs/013-main-readme), and
-  the icon register and icon checks (specs/014-icon-coverage).
+  the icon register and icon checks (specs/014-icon-coverage), and the engineering projects
+  page, checked like a section page plus its portfolio rules (specs/015-engineering-projects).
 .DESCRIPTION
   Failures make the script exit with code 1. Warnings are reported but do not fail the run.
   Requires PowerShell 7+. No external dependencies.
@@ -111,13 +112,17 @@ $headingSeen = @{}     # duplicate ### heading detection
 $productSvgs = [System.Collections.Generic.List[string]]::new()  # product-specific diagram files (icon checks)
 
 # ---------- Section pages 01-11 (index.md and every other page in the section folder) ----------
-$sectionPages = foreach ($sec in (Get-ChildItem -Path $docs -Directory | Where-Object { $_.Name -match '^(0[1-9]|1[01])-' } | Sort-Object Name)) {
+$sectionPages = @(foreach ($sec in (Get-ChildItem -Path $docs -Directory | Where-Object { $_.Name -match '^(0[1-9]|1[01])-' } | Sort-Object Name)) {
   $idx = Join-Path $sec.FullName 'index.md'
   if (-not (Test-Path -LiteralPath $idx)) { Fail "$(Rel $idx) is missing" }
   Get-ChildItem -Path $sec.FullName -Filter *.md -File |
   Sort-Object @{ Expression = { $_.Name -ne 'index.md' } }, Name |
   ForEach-Object { [pscustomobject]@{ Section = $sec; Path = $_.FullName } }
-}
+})
+# The engineering projects page is checked like a section page (specs/015-engineering-projects).
+$epSectionPage = Join-Path $appendix 'engineering-projects.md'
+if (Test-Path -LiteralPath $epSectionPage) { $sectionPages += [pscustomobject]@{ Section = (Get-Item -LiteralPath $appendix); Path = $epSectionPage } }
+else { Fail 'docs/12-appendix/engineering-projects.md is missing' }
 foreach ($sp in $sectionPages) {
   $sec = $sp.Section
   $page = $sp.Path
@@ -266,7 +271,7 @@ else {
 # ---------- Light checks: contributing and appendix pages ----------
 foreach ($p in 'contributing.md', '12-appendix/glossary.md', '12-appendix/decision-log.md', '12-appendix/source-register.md',
   '12-appendix/diagram-index.md', '12-appendix/traceability.md', '12-appendix/exception-template.md', '12-appendix/revalidation-checklist.md',
-  '12-appendix/icon-register.md') {
+  '12-appendix/icon-register.md', '12-appendix/engineering-projects.md') {
   $full = Join-Path $docs $p
   $t = Read-Text $full
   if (-not $t) { Fail "docs/$p is missing" }
@@ -502,6 +507,159 @@ foreach ($g in $byGlyph.Keys) {
   if ($rs.Count -gt 1 -and @($rs | Where-Object { $_[5] -ne 'family logo' }).Count -gt 1) {
     Fail "icon-register.md: glyph '$g' is used by rows $(($rs | ForEach-Object { "$($_[0]) ('$($_[3])')" }) -join ', ')"
   }
+}
+
+# ---------- Engineering projects portfolio (specs/015-engineering-projects) ----------
+# Reads docs/12-appendix/engineering-projects.md once; each failure names its check (P1 to P10) and the project or row.
+$epPath = Join-Path $appendix 'engineering-projects.md'
+$ep = Read-Text $epPath
+$epEntries = [ordered]@{}
+if ($ep) {
+  $epStages = @('Foundation', 'Controlled pilot', 'Production', 'Scale', 'Agentic enterprise')
+  $epWorkstreams = @('Licensing and cost', 'Governance and extensibility', 'Security and compliance', 'Integration', 'Adoption, measurement, and continuous evaluation')
+  $epFields = @('Gaps', 'Outcome', 'Component', 'Workstream', 'Owner', 'Stage', 'Gate criteria', 'Dependencies', 'Effort', 'Success measure', 'Class', 'Security and compliance')
+  $epClasses = @('Copilot or Cowork', 'Combined', 'Automation only')
+  function Get-EpSlug([string]$h) { return (($h.ToLowerInvariant() -replace '[^\p{L}\p{N}\- _]', '') -replace ' ', '-') }
+
+  # P1: entry headings and ids
+  $epIdCount = @{}
+  foreach ($m in [regex]::Matches($ep, '(?m)^#### (\S+) – (.+?)\r?$')) {
+    $id = $m.Groups[1].Value
+    if ($id -notmatch '^EP-\d{2}$') { Fail "engineering-projects.md P1: malformed id '$id'"; continue }
+    $epIdCount[$id] = 1 + $(if ($epIdCount.ContainsKey($id)) { $epIdCount[$id] } else { 0 })
+    $rest = $ep.Substring($m.Index + $m.Length)
+    $next = [regex]::Match($rest, '(?m)^#{2,4} ')
+    $body = if ($next.Success) { $rest.Substring(0, $next.Index) } else { $rest }
+    if (-not $epEntries.Contains($id)) { $epEntries[$id] = @{ Name = $m.Groups[2].Value.Trim(); Body = $body; Heading = "$id – $($m.Groups[2].Value.Trim())" } }
+  }
+  foreach ($id in $epIdCount.Keys) { if ($epIdCount[$id] -gt 1) { Fail "engineering-projects.md P1: $id appears $($epIdCount[$id]) times among the entry headings" } }
+  $epRetired = @(Get-TableRows $ep 'Engineering projects: retired projects' | ForEach-Object { $_[0] })
+  foreach ($id in $epRetired) { if ($id -notmatch '^EP-\d{2}$') { Fail "engineering-projects.md P1: malformed retired id '$id'" } }
+
+  # P3 and P4: field tables and values
+  $epValues = @{}
+  foreach ($id in $epEntries.Keys) {
+    $rows = @(Get-TableRows $epEntries[$id].Body $null)
+    $names = @($rows | ForEach-Object { $_[0] })
+    $v = @{}
+    foreach ($r in $rows) { if ($r.Count -ge 2) { $v[$r[0]] = $r[1] } }
+    $epValues[$id] = $v
+    foreach ($f in $epFields) { if (-not $v.ContainsKey($f) -or [string]::IsNullOrWhiteSpace($v[$f])) { Fail "engineering-projects.md P3: $id lacks the '$f' field or its value" } }
+    if (($names -join '|') -ne ($epFields -join '|') -and $names.Count -eq $epFields.Count) { Fail "engineering-projects.md P3: $id fields are out of order" }
+    elseif ($names.Count -ne $epFields.Count) { Fail "engineering-projects.md P3: $id has $($names.Count) fields (twelve required)" }
+    if ($v['Workstream'] -and $v['Workstream'] -notin $epWorkstreams) { Fail "engineering-projects.md P4: $id workstream '$($v['Workstream'])' isn't one of the five" }
+    if ($v['Stage'] -and $v['Stage'] -notin $epStages) { Fail "engineering-projects.md P4: $id stage '$($v['Stage'])' isn't one of the five" }
+    if ($v['Effort'] -and $v['Effort'] -notin @('S', 'M', 'L', 'XL')) { Fail "engineering-projects.md P4: $id effort '$($v['Effort'])' isn't S, M, L, or XL" }
+    if ($v['Class'] -and ($v['Class'] -replace ' \(planned\)$', '') -notin $epClasses) { Fail "engineering-projects.md P4: $id class '$($v['Class'])' isn't one of the three" }
+    if ($v['Component']) { foreach ($c in ($v['Component'] -split ',\s*')) { if ($c -notin $components) { Fail "engineering-projects.md P4: $id component '$c' isn't a glossary architecture component" } } }
+    if ($v['Owner']) {
+      $o = $v['Owner'].ToLowerInvariant()
+      if (-not @($roles | Where-Object { $o.StartsWith($_) }).Count) { Fail "engineering-projects.md P4: $id owner '$($v['Owner'])' doesn't start with a glossary role" }
+    }
+  }
+
+  # P2: summary table and entries
+  $epSummary = @(Get-TableRows $ep 'Engineering projects: portfolio summary')
+  $epSummaryIds = @()
+  foreach ($r in $epSummary) {
+    $lm = [regex]::Match($r[0], '^\[([^\]]+)\]\(([^)]+)\)$')
+    $id = if ($lm.Success) { $lm.Groups[1].Value } else { $r[0] }
+    $epSummaryIds += $id
+    if ($id -in $epRetired) { Fail "engineering-projects.md P1: $id is in both the summary table and the Retired projects table" }
+    if (-not $epEntries.Contains($id)) { Fail "engineering-projects.md P2: summary row $id has no entry"; continue }
+    $want = '#' + (Get-EpSlug $epEntries[$id].Heading)
+    if (-not $lm.Success -or $lm.Groups[2].Value -ne $want) { Fail "engineering-projects.md P2: summary link for $id doesn't point to $want" }
+    $v = $epValues[$id]
+    $pairs = @(@('Name', $epEntries[$id].Name), @('Workstream', $v['Workstream']), @('Stage', $v['Stage']), @('Effort', $v['Effort']), @('Class', $v['Class']))
+    for ($k = 0; $k -lt 5; $k++) { if ($r.Count -gt $k + 1 -and $r[$k + 1] -ne $pairs[$k][1]) { Fail "engineering-projects.md P2: $id $($pairs[$k][0]) differs between the summary and the entry" } }
+  }
+  foreach ($id in $epEntries.Keys) { if ($id -notin $epSummaryIds) { Fail "engineering-projects.md P2: entry $id has no summary row" } }
+
+  # P7: dependencies, catalog building projects, cycles
+  $epDeps = @{}
+  foreach ($id in $epEntries.Keys) {
+    $deps = @([regex]::Matches([string]$epValues[$id]['Dependencies'], 'EP-\d{2}') | ForEach-Object { $_.Value })
+    $epDeps[$id] = $deps
+    foreach ($d in $deps) {
+      if (-not $epEntries.Contains($d)) { Fail "engineering-projects.md P7: $id depends on $d, which isn't an active project"; continue }
+      $si = [array]::IndexOf($epStages, [string]$epValues[$id]['Stage']); $di = [array]::IndexOf($epStages, [string]$epValues[$d]['Stage'])
+      if ($si -ge 0 -and $di -gt $si) { Fail "engineering-projects.md P7: $id depends on $d, which is placed at a later stage" }
+    }
+  }
+  foreach ($r in @(Get-TableRows $ep 'Engineering projects: catalog task enhancements')) {
+    $b = [regex]::Match([string]$r[1], 'EP-\d{2}')
+    $task = ([string]$r[0] -split ' \(')[0]
+    if (-not $b.Success -or -not $epEntries.Contains($b.Value)) { Fail "engineering-projects.md P7: catalog task '$task' has building project '$($r[1])', which isn't an active project" }
+  }
+  $epState = @{}
+  function Test-EpCycle([string]$n, [string[]]$path) {
+    $script:epState[$n] = 1
+    foreach ($d in $script:epDeps[$n]) {
+      if (-not $script:epDeps.ContainsKey($d)) { continue }
+      if ($script:epState[$d] -eq 1) { Fail "engineering-projects.md P7: dependency cycle $(($path + $d) -join ' -> ')" }
+      elseif (-not $script:epState[$d]) { Test-EpCycle $d ($path + $d) }
+    }
+    $script:epState[$n] = 2
+  }
+  foreach ($id in $epEntries.Keys) { if (-not $epState[$id]) { Test-EpCycle $id @($id) } }
+
+  # P5 and P6: labeled work steps and the class rule
+  foreach ($id in $epEntries.Keys) {
+    $body = $epEntries[$id].Body
+    $wi = $body.IndexOf('**Work steps**:')
+    if ($wi -lt 0) { Fail "engineering-projects.md P5: $id has no '**Work steps**:' list"; continue }
+    $steps = @([regex]::Matches($body.Substring($wi), '(?m)^\d+\. (.*?)\r?$') | ForEach-Object { $_.Groups[1].Value })
+    if ($steps.Count -lt 3 -or $steps.Count -gt 6) { Fail "engineering-projects.md P5: $id has $($steps.Count) work steps (three to six)" }
+    $c = 0; $tl = 0
+    for ($k = 0; $k -lt $steps.Count; $k++) {
+      if ($steps[$k] -match '^Copilot or Cowork: ') { $c++ }
+      elseif ($steps[$k] -match '^Tool: ') { $tl++ }
+      elseif ($steps[$k] -notmatch '^Person: ') { Fail "engineering-projects.md P5: $id step $($k + 1) doesn't start with 'Copilot or Cowork:', 'Tool:', or 'Person:'" }
+    }
+    $derived = if ($c -and -not $tl) { 'Copilot or Cowork' } elseif ($c -and $tl) { 'Combined' } elseif ($tl) { 'Automation only' } else { $null }
+    if (-not $derived) { Fail "engineering-projects.md P6: $id has no step labeled 'Copilot or Cowork:' or 'Tool:'" }
+    elseif ($epValues[$id]['Class'] -and ($epValues[$id]['Class'] -replace ' \(planned\)$', '') -ne $derived) { Fail "engineering-projects.md P6: $id class '$($epValues[$id]['Class'])' doesn't match its steps ($derived)" }
+  }
+
+  # P8: acknowledged item relevance marks
+  foreach ($r in @(Get-TableRows $ep 'Engineering projects: acknowledged items')) {
+    $rel8 = [string]$r[$r.Count - 1]
+    $item8 = ([string]$r[0] -split ' \(')[0]
+    if ($rel8 -cnotin @('relevance to be judged', 'relevant', 'not relevant')) { Fail "engineering-projects.md P8: acknowledged item '$item8' has relevance '$rel8'" }
+  }
+
+  # P10: D-12-01 shows every active id once; D-12-02's arrows equal the dependencies between projects
+  foreach ($did in 'D-12-01', 'D-12-02') {
+    $hm = [regex]::Match($ep, "(?m)^### $did – ")
+    $mer = ''
+    if ($hm.Success) {
+      $rest10 = $ep.Substring($hm.Index + $hm.Length)
+      $nx10 = [regex]::Match($rest10, '(?m)^#{2,3} ')
+      $blk10 = if ($nx10.Success) { $rest10.Substring(0, $nx10.Index) } else { $rest10 }
+      $mm10 = [regex]::Match($blk10, '(?s)```mermaid\r?\n(.*?)```')
+      if ($mm10.Success) { $mer = $mm10.Groups[1].Value }
+    }
+    if (-not $mer) { Fail "engineering-projects.md P10: $did has no Mermaid block"; continue }
+    if ($did -eq 'D-12-01') {
+      $shown = @([regex]::Matches($mer, '(?m)^\s*EP(\d{2})\[') | ForEach-Object { "EP-$($_.Groups[1].Value)" })
+      foreach ($id in $epEntries.Keys) {
+        $c10 = @($shown | Where-Object { $_ -eq $id }).Count
+        if ($c10 -ne 1) { Fail "engineering-projects.md P10: D-12-01 shows $id $c10 times (exactly once)" }
+      }
+      foreach ($id in @($shown | Select-Object -Unique)) { if (-not $epEntries.Contains($id)) { Fail "engineering-projects.md P10: D-12-01 shows $id, which isn't an active project" } }
+    }
+    else {
+      $arrows = @([regex]::Matches($mer, '(?m)^\s*EP(\d{2})\s*-->\s*EP(\d{2})\s*\r?$') | ForEach-Object { "EP-$($_.Groups[1].Value) --> EP-$($_.Groups[2].Value)" })
+      $wanted = @(foreach ($id in $epEntries.Keys) { foreach ($d in $epDeps[$id]) { if ($epEntries.Contains($d)) { "$d --> $id" } } })
+      foreach ($w in $wanted) { if ($w -notin $arrows) { Fail "engineering-projects.md P10: D-12-02 lacks the arrow $w" } }
+      foreach ($a in $arrows) { if ($a -notin $wanted) { Fail "engineering-projects.md P10: D-12-02 has the arrow $a, which no entry lists" } }
+    }
+  }
+
+  # P9: content rules
+  if ($ep -match 'GitHub Copilot') { Fail 'engineering-projects.md P9: the page names GitHub Copilot' }
+  $price = [regex]::Match($ep, '(\$|€|£)\s?\d|\b(USD|EUR|GBP)\s?\d|\d\s?(USD|EUR|GBP)\b')
+  if ($price.Success) { Fail "engineering-projects.md P9: price pattern '$($price.Value)'" }
 }
 
 # ---------- Links, source ids, content safety (all pages) ----------

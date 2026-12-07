@@ -195,3 +195,6 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-11-18 | Detection signals from Microsoft security products | product-specific | 11 | docs/11-continuous-evaluation/diagrams/detection-rules.drawio.svg |
 | D-11-19 | Process and currency loops | generic | 11 | inline |
 | D-11-20 | Process measures and North Star currency | product-specific | 11 | docs/11-continuous-evaluation/diagrams/process-and-currency.drawio.svg |
+| D-12-01 | Engineering portfolio map | generic | 12 | inline |
+| D-12-02 | Engineering project dependencies | generic | 12 | inline |
+| D-12-03 | Engineering projects and the Microsoft products they combine | product-specific | 12 | docs/12-appendix/diagrams/engineering-projects.drawio.svg |
