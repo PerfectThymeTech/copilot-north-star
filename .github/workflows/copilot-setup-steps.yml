@@ -2,7 +2,8 @@
 # GitHub Actions (issue assignment, including by the intake workflows). Copilot runs the
 # `copilot-setup-steps` job before the agent starts. Cloud-sandbox sessions
 # don't use this file; they run the Spec Kit skills and scripts committed in
-# the repository, which need only bash, git, and python3, and the
+# the repository, which need bash, git, and python3 with PyYAML (Spec Kit's
+# .specify/scripts/bash/common.sh parses the preset manifest with it), and the
 # documentation validator, which needs pwsh (preinstalled on ubuntu-latest).
 name: Copilot setup steps
 
@@ -37,11 +38,24 @@ jobs:
             || uv tool install specify-cli --force --from "git+https://github.com/github/spec-kit.git@v${version}"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
+      - name: Provide PyYAML for the Spec Kit scripts
+        # common.sh resolves templates through the agentic-sdd preset manifest
+        # with the scripts' python3 and stops when PyYAML is missing. The
+        # Specify CLI's own copy is in its isolated uv environment, which
+        # python3 can't import from.
+        run: |
+          set -euo pipefail
+          if ! python3 -c 'import yaml' 2>/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq python3-yaml
+          fi
+
       - name: Verify toolchain
         run: |
           set -euo pipefail
           specify --version
           python3 --version
+          python3 -c 'import yaml; print("PyYAML", yaml.__version__)'
           git --version
           pwsh --version
           python3 .specify/extensions/agentic/scripts/python/gates.py --help > /dev/null
