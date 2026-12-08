@@ -108,6 +108,10 @@ Fixes to the adopted harness that upstream doesn't have yet:
 - Copilot setup steps provide PyYAML to `python3`. Spec Kit's `common.sh`
   needs it to resolve templates through the preset, and the Specify CLI's own
   copy is in its isolated uv environment.
+- **Assessment outcome** no longer half-applies a verdict from a merged fork
+  pull request, whose run has a read-only token. It skips the automatic job
+  for forks and fails with the `gh workflow run assess-outcome.yml -f pr=<n>`
+  command, which a maintainer runs from the default branch.
 
 ### Removed
 
