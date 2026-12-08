@@ -235,7 +235,11 @@ After `tasks.md` is written successfully:
    `analyze=pending approval=pending` so the analyze loop and approval run
    again. If `implement` is not `pending`, also set
    `implement=pending converge=pending`, so the changed tasks are implemented
-   and converged again.
+   and converged again. If `questions.md` has open analyze questions
+   (including the approval question), mark them `status: superseded` and
+   record that the tasks changed; do not treat them as answered. Set
+   `awaiting=agent` when those questions are superseded, then repeat analysis
+   and approval.
 3. Run `gates.py log --feature-dir <FEATURE_DIR> "tasks created or updated"`.
 4. For large features that several people or agents will build in parallel,
    suggest `/speckit-github-taskstoissues` to turn independent `[P]` task
