@@ -53,7 +53,16 @@ questions from any device.
 3. Build or refresh the pull request body. Keep what people wrote outside the
    `sdd-status` markers, but refresh the **Summary** so it describes the pull
    request as it is now (for example, once implementation lands, not "specify
-   stage only"). A new body has this layout:
+   stage only"). A new body starts from the repository's pull request
+   template, `.github/pull_request_template.md`, when it exists. Keep its
+   headings, HTML comments, and checklist in order, and fill every section it
+   asks for. In this repository that includes the **Constitution check**: one
+   line per core principle and the engineering projects line, taken from
+   `plan.md`'s constitution check and the feature's changes. Put
+   `Closes #<ISSUE>` first, the summary under **Summary**, and the status
+   block between the template's `sdd-status` markers, then add the
+   **How to continue from any device** section at the end. Without a
+   template, use this layout:
 
    ```markdown
    Closes #<ISSUE>
