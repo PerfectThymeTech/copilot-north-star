@@ -93,6 +93,21 @@ Fixes to the adopted harness that upstream doesn't have yet:
   (`https://github.com/<owner>/<repo>/blob/<head-sha>/...`), as
   `tooling/ci/status_block.py` does. The relative links it built resolved
   against the pull request's page and broke.
+- `/speckit-agentic-pr` builds a new pull request body from
+  `.github/pull_request_template.md`, including its constitution check,
+  instead of a fixed layout that skipped it.
+- The implement and converge loops stop on an open question without marking it
+  answered when no answer exists. Before, a run without an answer could close
+  the human gate.
+- A scope change during converge reopens clarify, plan, tasks, analyze, and
+  approval, even if clarify finds nothing more to ask. Before, the old approval
+  could stand.
+- Regenerating tasks supersedes open analyze and approval questions and sets
+  `awaiting=agent`, as a plan change does. Before, the feature stayed blocked
+  on an obsolete approval question.
+- Copilot setup steps provide PyYAML to `python3`. Spec Kit's `common.sh`
+  needs it to resolve templates through the preset, and the Specify CLI's own
+  copy is in its isolated uv environment.
 
 ### Removed
 
