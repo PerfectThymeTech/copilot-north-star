@@ -5,8 +5,8 @@ extension:
   name: "Agentic SDD harness"
   version: "1.2.0"
   description: "GitHub-native harness for Spec Kit: issue-linked features and idea assessments, gate ledger, PR sync, and resume-from-any-device context"
-  author: "PerfectThymeTech/agentic-engineering"
-  repository: "https://github.com/PerfectThymeTech/agentic-engineering"
+  author: "PerfectThymeTech/copilot-north-star"
+  repository: "https://github.com/PerfectThymeTech/copilot-north-star"
   license: "MIT"
 
 requires:

@@ -43,15 +43,17 @@ them, then continue the pipeline.
   the result is `Converged`.
 - Work only in your own feature directory and your own branch. In a cloud
   agent session, stay on the `copilot/*` branch you were given.
-- Follow the constitution (`.specify/memory/constitution.md`). If a plan
-  needs to violate it, stop and ask instead.
+- Follow the constitution (`.specify/memory/constitution.md`) and the
+  documentation conventions in `docs/contributing.md`. If a plan needs to
+  violate either, stop and ask instead.
 - Use Conventional Commits that end with `Refs #<issue>`. Keep the pull request
-  title `[#<issue>] <title>` and the body's `Closes #<issue>` line.
+  title a Conventional Commit (`type(scope): description`) and the body's
+  `Closes #<issue>` line.
 - Keep the branch mergeable: merge the latest default branch into it when
   you resume a branch and before you end a session that pushed commits (a
-  merge commit; never rebase or force-push), resolve conflicts, and re-run the
-  tests. GitHub runs no pull request checks while a pull request conflicts
-  with its base.
+  merge commit; never rebase or force-push), resolve conflicts, and re-run
+  `pwsh -File tools/validate-docs.ps1`. GitHub runs no pull request checks
+  while a pull request conflicts with its base.
 - Never end a session with uncommitted changes or a stale pull request
   status block: commit and push the ledger too, and refresh the status block
   with `/speckit-agentic-pr`.

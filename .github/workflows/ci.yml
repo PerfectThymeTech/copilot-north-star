@@ -1,5 +1,5 @@
-# Repository checks. Add your project's build, lint, and test commands to the
-# `project` job; the constitution requires CI to be green before merge.
+# Repository checks. `Project checks` runs the North Star documentation
+# validator; the constitution requires CI to be green before merge.
 # The SDD review triage workflow dispatches this workflow on a pull request's
 # head branch after it pushes fixes, because pushes made with GITHUB_TOKEN
 # don't trigger workflows. `merge_group` runs both required checks on the
@@ -157,10 +157,8 @@ jobs:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Build and test
-        run: |
-          # Replace this step with your stack's commands, for example:
-          #   npm ci && npm test
-          #   uv run pytest
-          #   dotnet test
-          echo "No project code yet. Add build and test commands here when /speckit-plan picks a stack."
+      - name: Validate the North Star documentation
+        # Structure, links, citations, diagrams, icons, and the root README
+        # (docs/contributing.md#validate-before-you-commit).
+        shell: pwsh
+        run: ./tools/validate-docs.ps1

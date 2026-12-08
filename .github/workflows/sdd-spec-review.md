@@ -267,10 +267,12 @@ its reviews, comments, and labels.
    `sdd:spec-changes-requested`, remove the other if present, and remove
    `sdd:re-review` if present.
 5. If the pull request has the `sdd:exempt` label, check only that it doesn't
-   change the behavior of what the repository builds (documentation, CI,
-   dependencies, and the harness under `.github/` and `tooling/` qualify, also
-   when they change how the automation behaves), submit a short `COMMENT`
-   review, and set no conformance label.
+   change the North Star guidance (constitution Delivery Process D1: the
+   harness under `.github/` and `tooling/` and its process docs, CI,
+   dependencies, and editorial fixes that change no recommendation,
+   decision, fact, or diagram meaning qualify, also when they change how the
+   automation behaves), submit a short `COMMENT` review, and set no
+   conformance label.
 
 End the review with the next step for the human: "The SDD review triage
 applies, rejects, or escalates each finding automatically. Answer escalated

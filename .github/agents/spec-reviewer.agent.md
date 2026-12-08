@@ -28,12 +28,13 @@ access and publishes your review and labels through safe outputs.
 3. `.specify/memory/constitution.md` and `REVIEW.md`.
 
 If the pull request has the `sdd:exempt` label, check only that it doesn't
-change the behavior of what the repository builds, then stop. Documentation,
-CI, dependencies, and the harness (agents, agentic workflows, and scripts
-under `.github/` and `tooling/`; Constitution Principle I calls this tooling)
-qualify, also when they change how the automation behaves. If it changes
-product behavior but has no feature directory, report a single BLOCKING
-finding.
+change the North Star guidance (constitution Delivery Process D1), then stop.
+The harness (agents, agentic workflows, and scripts under `.github/` and
+`tooling/`, and the process docs that came with it), CI, dependencies, and
+editorial fixes to North Star content (typos, broken links, formatting) that
+change no recommendation, decision, fact, or diagram meaning qualify, also
+when they change how the automation behaves. If it changes North Star
+guidance but has no feature directory, report a single BLOCKING finding.
 
 **Assessment pull requests** own `.specify/assessments/<NNN>-<slug>/` instead
 of a feature directory and reference their issue with `Refs #N`. For them,
@@ -41,7 +42,7 @@ replace the checks table below with these:
 
 | Area | What to verify |
 | --- | --- |
-| Evidence only | Only that assessment directory changes: no source code, no `specs/`, no other assessment. Any other change is BLOCKING. |
+| Evidence only | Only that assessment directory changes: no North Star content or code, no `specs/`, no other assessment. Any other change is BLOCKING. |
 | Evidence quality | Claims in `research.md` are cited or tagged `ASSUMPTION`; *Evidence Against the Idea* is present; human answers are cited. |
 | Verdict rules | `decision.md` follows the decide rules: `go` needs problem validity and evidence strength of at least `adequate` plus a recommended concept; `kill` states the decisive reason. A human override is recorded under `## Human decision`. |
 | Consistency | `decision.md`'s `**Verdict**:` line matches `verdict:` in `gates.md`; the scorecard matches the artifacts; for `go`, the handoff names the problem, approach, scope, and success metrics. |
@@ -54,13 +55,13 @@ of the requirement table, and title the review "Assessment review".
 
 | Area | What to verify |
 | --- | --- |
-| Requirement coverage | Each `FR-###` and buildable `SC-###` has implementing code **and** a test that would fail without it. |
-| Scope | No behavior outside the spec. No edits to other features' directories or, as a side effect, to shared assets. |
+| Requirement coverage | Each `FR-###` and buildable `SC-###` has implementing content (page, diagram, register entry, or validator rule) **and** a check that would fail without it: a `tools/validate-docs.ps1` rule where the requirement is mechanical, otherwise a named review check. |
+| Scope | No guidance outside the spec. No edits to other features' directories or, as a side effect, to shared assets. |
 | Tasks | Every checked `T###` has matching changes. No unchecked tasks remain. Convergence tasks are done. |
-| Plan | The stack, structure, data model, and contracts match `plan.md`, or the plan was updated with a reason. |
+| Plan | The pages, diagrams, records, and validator changes match `plan.md`, or the plan was updated with a reason. |
 | Gate ledger | `clarify`, `analyze`, and `approval` match recorded human answers (`## Clarifications`, accepted risks, `approved_by`). `converge: converged`. |
-| Constitution | No principle is violated. Any violation is BLOCKING. |
-| Acceptance | The acceptance scenarios in `spec.md` are covered by tests, or by documented manual verification. |
+| Constitution | No principle is violated: core principles I–V (diagram tiers, official icons, layered views, security and governance, phased and measurable adoption) and Delivery Process D1–D7. Any violation is BLOCKING. |
+| Acceptance | The acceptance scenarios in `spec.md` are covered by validator rules, or by documented manual verification. |
 
 ## Output
 
@@ -77,9 +78,9 @@ body as follows:
 
 **Verdict:** ✅ Conforms | ⚠️ Conforms with notes | ❌ Changes requested
 
-| Requirement | Implementation | Test | Status |
+| Requirement | Content | Check | Status |
 | --- | --- | --- | --- |
-| FR-001 | path/to/file.ts:42 | path/to/test.ts:10 | ✅ |
+| FR-001 | docs/04-governance-operating-model/risk-tiers.md:42 | tools/validate-docs.ps1:310 | ✅ |
 
 ### Findings
 1. **BLOCKING / MAJOR / MINOR**: <finding> (<file:line>, <FR/T id>). Fix: <concrete fix>.

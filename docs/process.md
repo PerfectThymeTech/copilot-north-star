@@ -73,14 +73,17 @@ decides how to build it. The form adds the `sdd:feature` and `sdd:triage`
 labels.
 
 Bugs use the **Bug report** form and follow the same pipeline at a smaller
-scale. The bug gets its own feature directory; its spec states the expected
-behavior and names any requirement it restores (for example,
-`Restores FR-003 of specs/042-photo-albums`), and its first task is a failing
-test that reproduces the bug. The loops are short for a well-described bug.
-Changes that don't alter the behavior of what the repository builds
-(documentation, CI, dependency bumps, and the harness: agents, agentic
-workflows, and scripts under `.github/` and `tooling/`) can skip SDD: open a
-pull request with the `sdd:exempt` label and a reason.
+scale. The bug (a wrong fact, a broken link or diagram, a validator failure)
+gets its own feature directory; its spec states the correct content and names
+any requirement it restores (for example,
+`Restores FR-003 of specs/004-security-compliance-rai`), and its first task
+reproduces the bug, with a failing validator check where the rule is
+mechanical. The loops are short for a well-described bug.
+Changes that don't alter the North Star guidance (the harness: agents,
+agentic workflows, and scripts under `.github/` and `tooling/` and these
+process docs; CI; dependency bumps; and editorial fixes that change no
+recommendation, decision, fact, or diagram meaning) can skip SDD: open a pull
+request with the `sdd:exempt` label and a reason (constitution D1).
 
 ## 2. Start the agent
 
@@ -101,7 +104,8 @@ a new feature and for resuming one.
 
 `/speckit-specify` creates `specs/<NNN>-<slug>/spec.md` from the issue,
 records `**Issue**: #NNN`, creates the gate ledger `gates.md`, and opens a
-draft pull request titled `[#NNN] <title>` that closes the issue. Locally, the
+draft pull request with a Conventional Commit title (`type(scope): description`)
+that closes the issue. Locally, the
 branch is `<NNN>-<slug>`. Cloud agent sessions keep their own `copilot/*`
 branch. The `git` extension commits after each phase, so progress is always
 pushed.
@@ -339,7 +343,8 @@ merge, enable auto-merge, or add a pull request to the merge queue.
   once the requirements are met. On GitHub Mobile, open the pull request and
   tap **Merge when ready**, or **Enable auto-merge**. Select **Disable
   auto-merge** or **Remove from queue** to take it back.
-- **Squash commit.** The squash commit uses the PR title (`[#42] ...`), and
+- **Squash commit.** The squash commit uses the PR title (a Conventional
+  Commit, for example `docs(governance): add Cowork approval tiers`), and
   `Closes #42` closes the issue.
 - **Agent Merge (optional, per person).** Copilot can keep a pull request
   ready to merge: it fixes failed GitHub Actions workflows and resolves merge
@@ -376,7 +381,7 @@ a new issue and a new feature directory.
 | `sdd:review-triage` | Review triage round in progress (lock). `SDD gates` blocks merging while it's present. |
 | `sdd:re-triage` | Ask the review triage to run another round |
 | `sdd:spec-conformant`, `sdd:spec-changes-requested` | Spec-conformance verdict |
-| `sdd:exempt` | The PR doesn't change product behavior (documentation, CI, dependencies, or the harness in `.github/` and `tooling/`), so no spec is required |
+| `sdd:exempt` | The PR doesn't change North Star guidance (the harness in `.github/` and `tooling/`, CI, dependencies, or editorial fixes), so no spec is required |
 | `constitution` | The PR amends the constitution |
 | `assess:*` | Idea assessment: `assess:idea`, triage, phase, and outcome labels ([list](assessment.md#labels)). Assessments use `sdd:needs-input` too. |
 

@@ -5,21 +5,30 @@ Copilot code review, and the spec-conformance reviewer agent.
 
 ## Every pull request
 
-- **Traceability.** A pull request that changes behavior links an issue
-  (`Closes #N`) and includes or updates that issue's feature directory
-  (`specs/<NNN>-<slug>/`). Changes that don't alter the behavior of what the
-  repository builds carry the `sdd:exempt` label and explain why:
-  documentation, CI, dependencies, and the harness (agents, agentic
-  workflows, and scripts under `.github/` and `tooling/`; Constitution
-  Principle I calls this tooling). Harness changes that change how the
-  automation behaves still qualify.
-- **Scope.** Flag code that implements behavior missing from `spec.md`, and
+- **Traceability.** A pull request that changes North Star guidance links an
+  issue (`Closes #N`) and includes or updates that issue's feature directory
+  (`specs/<NNN>-<slug>/`). Changes that don't alter the guidance carry the
+  `sdd:exempt` label and explain why: the harness (agents, agentic workflows,
+  and scripts under `.github/` and `tooling/`, and the process docs that came
+  with it), CI, dependencies, and editorial fixes (typos, broken links,
+  formatting) that change no recommendation, decision, fact, or diagram
+  meaning (constitution Delivery Process D1). Harness changes that change how
+  the automation behaves still qualify.
+- **Scope.** Flag content that adds guidance missing from `spec.md`, and
   flag edits to other features' `specs/` directories or to shared assets
   (`.specify/`, `tooling/`, `.github/`, and the constitution) that a feature
   pull request makes as a side effect.
-- **Tests.** Each functional requirement touched by the pull request has a test
-  that would fail without the change. Flag tests that only restate the
-  implementation.
+- **Checks.** Each functional requirement touched by the pull request is
+  covered by a `tools/validate-docs.ps1` rule that would fail without the
+  change, or, where the rule isn't mechanical, by a named review check. Flag
+  validator rules that only restate the content.
+- **North Star content.** Confirm what the constitution's review rule asks
+  for: diagram sources present (both tiers where required), icons from
+  official Microsoft icon sources or recorded logo exceptions, every product
+  claim cited from the source register, security and governance sections
+  complete, adoption metrics defined, and the conventions in
+  `docs/contributing.md` (one home per topic, decision records, glossary
+  names).
 - **Security.** Flag secrets, overly broad tokens or workflow permissions,
   Actions that aren't pinned to a full commit SHA (with a `# vX.Y.Z`
   comment), and unvalidated untrusted input.
@@ -31,8 +40,8 @@ Copilot code review, and the spec-conformance reviewer agent.
 
 - `gates.md` must be truthful. Flag a passed gate that has no matching human
   answers (in `## Clarifications`, the accepted-risk list, or `approved_by`).
-- Every checked task in `tasks.md` has matching code or tests in the diff.
-- Choices in `plan.md` (stack, structure, contracts) are followed. If the code
+- Every checked task in `tasks.md` has matching content or validator changes in the diff.
+- Choices in `plan.md` (pages, diagrams, records, contracts) are followed. If the content
   deviates, the plan must be updated in the same pull request with a reason.
 - Constitution violations are always blocking.
 
@@ -44,7 +53,7 @@ on formatting that a linter would catch.
 
 ## How review comments are handled
 
-The **SDD review triage** Automation processes every unresolved review thread
+The **SDD review triage** agentic workflow processes every unresolved review thread
 (see `.github/agents/review-triager.agent.md`):
 
 - **Applied**: the comment names a concrete defect, and the fix stays inside

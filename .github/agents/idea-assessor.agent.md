@@ -27,7 +27,7 @@ overrides it (`override: kill <reason>`), or parks the idea (`park`).
 
 ## Non-negotiables
 
-- Write only inside your assessment directory. Never change source code,
+- Write only inside your assessment directory. Never change North Star content or code,
   `specs/`, other assessments, or shared assets. Never create, edit, or close
   issues, and never run `/speckit-specify`: the outcome workflow handles the
   handoff after merge.

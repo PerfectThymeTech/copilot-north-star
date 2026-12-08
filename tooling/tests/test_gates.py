@@ -125,6 +125,19 @@ class SddGatesTest(unittest.TestCase):
         self.assertTrue(sdd_gates.evaluate(["src/app.py"], draft=False, exempt=True)["ok"])
         self.assertTrue(sdd_gates.evaluate(["docs/process.md", ".github/x.yml"], draft=False, exempt=False)["ok"])
 
+    def test_north_star_content_is_behavior(self):
+        for path in ["README.md", "docs/README.md", "docs/contributing.md",
+                     "docs/04-governance-operating-model/risk-tiers.md",
+                     "docs/02-target-architecture/diagrams/enterprise-architecture.drawio.svg",
+                     "docs/12-appendix/source-register.md", "docs/images/north-star-banner.svg",
+                     "tools/validate-docs.ps1"]:
+            self.assertTrue(sdd_gates.is_behavioral(path), path)
+            self.assertFalse(sdd_gates.evaluate([path], draft=False, exempt=False)["ok"], path)
+            self.assertTrue(sdd_gates.evaluate([path], draft=False, exempt=True)["ok"], path)
+        for path in ["docs/process.md", "docs/setup.md", "docs/diagrams/overview.md", "REVIEW.md",
+                     "CHANGELOG.md", "specs/README.md", "tooling/ci/sdd_gates.py"]:
+            self.assertFalse(sdd_gates.is_behavioral(path), path)
+
     def test_waiting_round_changes_with_each_question_round(self):
         paths = ["specs/007-login/spec.md"]
         set_ledger = lambda *kv: subprocess.run(

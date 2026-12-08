@@ -1,10 +1,14 @@
 # Copilot instructions
 
-This repository is a baseline for agent-driven development. It combines
+This repository is the Microsoft 365 Copilot and Cowork North Star: an
+architecture and adoption plan written as Markdown pages with draw.io SVG
+diagrams under `docs/`. It's built with
 [Spec Kit](https://github.com/github/spec-kit) (Spec-Driven Development, or
-SDD) with GitHub Copilot. The end-to-end process is in `docs/process.md`.
-The project constitution in `.specify/memory/constitution.md` is
-non-negotiable.
+SDD) and GitHub Copilot, using the agentic-engineering harness. The
+end-to-end process is in `docs/process.md`; the documentation conventions are
+in `docs/contributing.md`. The project constitution in
+`.specify/memory/constitution.md` is non-negotiable: core principles I–V
+govern the content, and Delivery Process D1–D7 governs how changes land.
 
 ## How work flows
 
@@ -20,11 +24,13 @@ non-negotiable.
   `@copilot` on an SDD pull request, run `/speckit-agentic-start` for that
   issue. Answers to open questions arrive in pull request comments such as
   `@copilot Q1: B, Q2: yes`.
-- Bugs follow the same pipeline at a smaller scale. The bug issue gets its own
-  `specs/<NNN>-<slug>/` directory whose spec states the expected behavior and
+- Bugs (wrong facts, broken links or diagrams, validator failures) follow the
+  same pipeline at a smaller scale. The bug issue gets its own
+  `specs/<NNN>-<slug>/` directory whose spec states the correct content and
   names any requirement it restores (for example,
-  `Restores FR-003 of specs/042-photo-albums`). Its first task is a failing
-  test that reproduces the bug. Never edit the original feature's directory.
+  `Restores FR-003 of specs/004-security-compliance-rai`). Its first task
+  reproduces the bug, with a failing validator check where the rule is
+  mechanical. Never edit the original feature's directory.
 - Ideas that might not be worth building start from an *Idea assessment*
   issue (label `assess:idea`). When you are assigned one, or mentioned with
   `@copilot` on its pull request, run `/speckit-agentic-assess <issue-number>`.
@@ -52,7 +58,9 @@ non-negotiable.
 ## Working in parallel
 
 - Edit only your own feature directory. Never rename, renumber, or edit
-  another feature's `specs/` directory.
+  another feature's `specs/` directory. `specs/001-*` to `specs/015-*`
+  predate the harness: they have no gate ledger and keep their sequential
+  numbers.
 - Idea assessments are the one per-issue exception inside `.specify/`: an
   assessment owns only `.specify/assessments/<NNN>-<slug>/`.
 - Shared assets (the rest of `.specify/`, `tooling/`, `.github/`, and the
@@ -64,15 +72,23 @@ non-negotiable.
 
 ## Conventions
 
-- Commits: Conventional Commits that end with `Refs #<issue>`. When a Spec Kit
+- Commits: Conventional Commits only (`type(scope): description`), ending
+  with a `Refs #<issue>` footer when there is an issue. When a Spec Kit
   command surfaces a `speckit.git.commit` hook, run it without asking.
-- Pull requests: title `[#<issue>] <feature title>`, a body that starts with
-  `Closes #<issue>`, and the `sdd-status` block maintained by
-  `/speckit-agentic-pr`.
+- Pull requests: a Conventional Commit title such as
+  `docs(governance): add Cowork approval tiers` (squash merges use it as the
+  commit title), a body that starts with `Closes #<issue>`, and the
+  `sdd-status` block maintained by `/speckit-agentic-pr`. Check the change
+  against the five core principles in the description.
+- North Star content: follow `docs/contributing.md` (page structure, two
+  diagram tiers, icon register, source register, decision log) and run
+  `pwsh -File tools/validate-docs.ps1` before you push. CI runs it in
+  `Project checks`.
 - In a Copilot cloud agent session, stay on your `copilot/*` branch: never
   create or switch branches.
 - GitHub Actions: pin every `uses:` to a full commit SHA with a
   `# vX.Y.Z` comment (see `.github/instructions/workflows.instructions.md`).
   CI rejects tags and branches.
-- Helper scripts use Bash and Python 3 (standard library only). Run them from
-  the repository root.
+- Helper scripts use Bash and Python 3 (standard library only); the
+  documentation validator uses PowerShell 7. Run them from the repository
+  root.

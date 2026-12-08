@@ -3,6 +3,14 @@
 This page lists what is configured for this repository, the steps that only
 work in the web UI, and how to reuse the baseline in a new repository.
 
+> **In this repository.** This page comes from the
+> [agentic-engineering](https://github.com/PerfectThymeTech/agentic-engineering)
+> baseline (`main` at `cbdcb0a`). *What is configured* and the dated
+> verifications below describe that template repository. This repository's
+> adoption and its adaptations are recorded in the
+> [changelog](../CHANGELOG.md). To finish the setup, continue with step 3 of
+> [Use this baseline in a new repository](#use-this-baseline-in-a-new-repository).
+
 ## What is configured
 
 These settings were applied to this repository on 2026-12-03, while it was a
@@ -333,7 +341,7 @@ way (`secrets.<NAME>`), and `enable-agentic-workflows.sh` accepts them.
   repositories** is simpler, but then the token can write to every repository
   in the organization as you.
 
-Create each secret: Organization settings → Secrets and variables → Actions →
+To create each secret, open Organization settings → Secrets and variables → Actions →
 **New organization secret** → *Repository access*: **Selected repositories**.
 Or with the CLI, which needs the `admin:org` scope
 (`gh auth refresh -h github.com -s admin:org`) and prompts for the value:

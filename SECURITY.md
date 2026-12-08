@@ -17,9 +17,12 @@ with it. If you found a leaked credential, say where it is, but don't use it.
 
 ## Scope
 
-This repository is a template for agent-driven development. Reports are
-especially welcome for:
+This repository holds the Microsoft 365 Copilot and Cowork North Star
+documentation and the agent harness that maintains it. Reports are especially
+welcome for:
 
+- committed secrets, tenant identifiers, customer data, or other non-public
+  information in the documentation or its history;
 - ways to make an agent act on text from someone who isn't a maintainer, for
   example bypassing the intake author gate (`tooling/ci/author_gate.py`), the
   review triage guards, or gh-aw's safe outputs;
@@ -31,9 +34,11 @@ especially welcome for:
 Vulnerabilities in GitHub itself, Copilot, Spec Kit, or gh-aw belong to those
 projects: report them through
 [GitHub's bug bounty](https://bounty.github.com/) or the project's own
-security policy.
+security policy. Vulnerabilities in the agent harness itself can also be
+reported to
+[PerfectThymeTech/agentic-engineering](https://github.com/PerfectThymeTech/agentic-engineering/security),
+which it comes from.
 
 ## Supported versions
 
-Only the latest commit on the default branch is supported. Repositories
-created from this template should apply fixes from here themselves.
+Only the latest commit on the default branch is supported.

@@ -62,7 +62,23 @@ NON_BEHAVIORAL = [
 ]
 
 
+# The North Star documentation is what this repository builds, so its pages,
+# diagrams, images, landing page, and validator are behavior even though they
+# match NON_BEHAVIORAL (docs/*, *.md). The process docs that came with the
+# harness (docs/process.md, docs/setup.md, ...) stay non-behavioral.
+NORTH_STAR_CONTENT = [
+    "README.md",
+    "docs/README.md",
+    "docs/contributing.md",
+    "docs/[0-9][0-9]-*",
+    "docs/images/*",
+    "tools/*",
+]
+
+
 def is_behavioral(path: str) -> bool:
+    if any(fnmatch.fnmatch(path, pattern) for pattern in NORTH_STAR_CONTENT):
+        return True
     return not any(fnmatch.fnmatch(path, pattern) for pattern in NON_BEHAVIORAL)
 
 

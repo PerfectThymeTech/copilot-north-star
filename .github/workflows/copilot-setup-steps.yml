@@ -2,7 +2,8 @@
 # GitHub Actions (issue assignment, including by the intake workflows). Copilot runs the
 # `copilot-setup-steps` job before the agent starts. Cloud-sandbox sessions
 # don't use this file; they run the Spec Kit skills and scripts committed in
-# the repository, which need only bash, git, and python3.
+# the repository, which need only bash, git, and python3, and the
+# documentation validator, which needs pwsh (preinstalled on ubuntu-latest).
 name: Copilot setup steps
 
 on:
@@ -42,5 +43,6 @@ jobs:
           specify --version
           python3 --version
           git --version
+          pwsh --version
           python3 .specify/extensions/agentic/scripts/python/gates.py --help > /dev/null
           bash .specify/extensions/agentic/scripts/bash/resolve-feature.sh --hook

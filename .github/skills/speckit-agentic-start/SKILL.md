@@ -4,7 +4,7 @@ description: Start or resume Spec-Driven Development for a GitHub issue and driv
   it to the next human gate
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: PerfectThymeTech/agentic-engineering
+  author: PerfectThymeTech/copilot-north-star
   source: extension:agentic
   version: 1.2.0
 ---

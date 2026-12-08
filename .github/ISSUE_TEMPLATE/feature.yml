@@ -1,5 +1,5 @@
 name: Feature request (SDD)
-description: Propose a feature. Copilot turns it into a spec, asks you clarifying questions, plans, implements, and opens a pull request.
+description: Propose new or changed North Star guidance. Copilot turns it into a spec, asks you clarifying questions, plans, writes the content, and opens a pull request.
 title: "[Feature]: "
 labels: ["sdd:feature", "sdd:triage"]
 body:
@@ -19,8 +19,8 @@ body:
     id: problem
     attributes:
       label: Problem and desired outcome
-      description: What problem does this solve, and what changes for users when it ships?
-      placeholder: Team leads can't see which tasks are blocked, so blocked work goes unnoticed for days...
+      description: What gap in the North Star does this close, and what can readers decide or do when it ships?
+      placeholder: Architects can't tell which Cowork actions need an approval step, so pilots stall in security review...
     validations:
       required: true
 
@@ -28,10 +28,10 @@ body:
     id: users
     attributes:
       label: Users and scenarios
-      description: Who uses this, and the main things they do with it, in priority order.
+      description: Which roles read this (see the glossary's canonical roles), and what they use it for, in priority order.
       placeholder: |
-        1. As a team lead, I see all blocked tasks on one page.
-        2. As a member, I mark my task as blocked with a reason.
+        1. As a security architect, I find the approval rule for each Cowork action tier on one page.
+        2. As a platform owner, I see which control implements each rule.
     validations:
       required: true
 
@@ -39,9 +39,10 @@ body:
     id: acceptance
     attributes:
       label: Acceptance criteria
-      description: How you'll know it works. Given/When/Then is ideal; each line should be testable.
+      description: How you'll know it's done. Each line should be checkable by the validator (tools/validate-docs.ps1) or a named review check.
       placeholder: |
-        - Given a task marked blocked, when the lead opens the board, then the task appears under "Blocked" within 5 seconds.
+        - Section 04 has a product-specific diagram of the approval flow with a title, legend, and caption.
+        - Every product claim cites a source-register entry.
     validations:
       required: true
 
@@ -51,19 +52,19 @@ body:
       label: Scope and non-goals
       description: What is explicitly in and out of scope.
       placeholder: |
-        In: web UI. Out: mobile notifications, reporting.
+        In: section 04 governance pages. Out: licensing, Copilot Studio.
 
   - type: textarea
     id: constraints
     attributes:
       label: Constraints
-      description: Security, privacy, compliance, performance, accessibility, deadlines, or dependencies.
+      description: Security, compliance, licensing, product availability or preview status, deadlines, or dependencies on other sections.
 
   - type: textarea
     id: technical
     attributes:
       label: Technical direction (optional)
-      description: Stack or architecture preferences for the plan. Leave empty to follow the constitution and existing code.
+      description: Section, page, or diagram preferences for the plan. Leave empty to follow the constitution and docs/contributing.md.
 
   - type: dropdown
     id: priority

@@ -48,7 +48,7 @@
     "agentic": {
       "version": "1.2.0",
       "source": "local",
-      "manifest_hash": "sha256:b57f8dfc0d9a2cd50233afedbe258b481a9cb346370c1326dfd260b985b0c068",
+      "manifest_hash": "sha256:61859244518cff430d458382db9e4260c580c9a7e9f9b11d5d90dfc2b6a7edb4",
       "enabled": true,
       "priority": 10,
       "registered_commands": {},
@@ -59,7 +59,7 @@
         "speckit-agentic-context",
         "speckit-agentic-assess"
       ],
-      "installed_at": "2026-12-07T13:56:47.958018+00:00"
+      "installed_at": "2026-12-08T06:04:05.554910+00:00"
     }
   }
 }

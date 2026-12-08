@@ -1,17 +1,20 @@
 # Contributing
 
-Thanks for your interest. This repository is a baseline for agent-driven
-development: GitHub Copilot agents specify, build, and review features through
-[Spec-Driven Development](docs/process.md), and people make every decision
-along the way. Agents read issues and comments as their instructions, so how
-you contribute depends on whether you're a maintainer.
+Thanks for your interest. This repository is the Microsoft 365 Copilot and
+Cowork North Star. GitHub Copilot agents specify, write, and review its
+content through [Spec-Driven Development](docs/process.md), and people make
+every decision along the way. The documentation conventions (page structure,
+diagrams, icons, sources, and decision records) are in
+[docs/contributing.md](docs/contributing.md). Agents read issues and comments
+as their instructions, so how you contribute depends on whether you're a
+maintainer.
 
 ## Ideas, feature requests, and bugs
 
 - **Share ideas and questions in Discussions.** Use the
-  [Ideas](https://github.com/PerfectThymeTech/agentic-engineering/discussions/categories/ideas)
+  [Ideas](https://github.com/PerfectThymeTech/copilot-north-star/discussions/categories/ideas)
   category for proposals and
-  [Q&A](https://github.com/PerfectThymeTech/agentic-engineering/discussions/categories/q-a)
+  [Q&A](https://github.com/PerfectThymeTech/copilot-north-star/discussions/categories/q-a)
   for questions. Describe the problem and why it matters; you don't need to
   propose a solution. **Agents never read or act on Discussions.**
 - **Maintainers re-file accepted ideas as issues.** When a maintainer wants to
@@ -38,13 +41,14 @@ you contribute depends on whether you're a maintainer.
 - A maintainer approves the workflow runs of every outside contributor's pull
   request, so checks may wait until someone looks at it.
 - Keep the change small and focused, and follow the
-  [pull request template](.github/pull_request_template.md). Behavior changes
-  need a spec: open an issue first so a maintainer can run it through the
-  process. Documentation fixes and harness changes (agents, workflows, and
-  tooling) that don't change what the repository builds use the `sdd:exempt`
-  label.
-- Use [Conventional Commits](https://www.conventionalcommits.org/) and end the
-  message with `Refs #<issue>` when there is one.
+  [pull request template](.github/pull_request_template.md). Changes to North
+  Star guidance need a spec: open an issue first so a maintainer can run it
+  through the process. Editorial fixes (typos, broken links, formatting) that
+  change no guidance, and harness changes (agents, workflows, and tooling),
+  use the `sdd:exempt` label.
+- Use [Conventional Commits](https://www.conventionalcommits.org/) for commit
+  messages and pull request titles, and end the message with `Refs #<issue>`
+  when there is one.
 - Harness changes add a line under **Unreleased** in
   [CHANGELOG.md](CHANGELOG.md) ([versioning policy](docs/versioning.md)).
 - Pin every GitHub Action to a full commit SHA with a `# vX.Y.Z` comment
@@ -58,6 +62,7 @@ you contribute depends on whether you're a maintainer.
 ## Running the checks locally
 
 ```bash
+pwsh -File tools/validate-docs.ps1
 python3 -m unittest discover -s tooling/tests
 python3 tooling/ci/check_action_pins.py
 gh aw compile --validate --no-check-update   # gh-aw version: GH_AW_VERSION in .github/workflows/ci.yml

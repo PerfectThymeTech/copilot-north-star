@@ -1,5 +1,5 @@
 name: Bug report
-description: Report broken behavior. Copilot reproduces it with a failing test, fixes it, and opens a pull request.
+description: Report a wrong fact, broken link or diagram, or a validator failure. Copilot reproduces it (with a failing validator check where one applies), fixes it, and opens a pull request.
 title: "[Bug]: "
 labels: ["bug", "sdd:triage"]
 body:
@@ -7,7 +7,7 @@ body:
     id: observed
     attributes:
       label: What happened
-      description: The observed behavior, including any error messages.
+      description: What is wrong, where (page and heading, or diagram id), including any validator output.
     validations:
       required: true
 
@@ -15,7 +15,7 @@ body:
     id: expected
     attributes:
       label: What you expected
-      description: The expected behavior. Link the spec (`specs/<NNN>-<slug>/spec.md`) or requirement ID if one applies.
+      description: The correct content, with a source for any fact. Link the spec (`specs/<NNN>-<slug>/spec.md`) or requirement ID if one applies.
     validations:
       required: true
 
@@ -33,4 +33,4 @@ body:
     id: context
     attributes:
       label: Environment and context
-      description: Version or commit, browser or OS, and logs.
+      description: Commit, the source you checked against and its date, and anything else that helps.

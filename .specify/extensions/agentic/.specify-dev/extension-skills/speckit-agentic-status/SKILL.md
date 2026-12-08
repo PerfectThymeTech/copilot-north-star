@@ -4,7 +4,7 @@ description: Show the active feature or idea assessment, its gate ledger, open q
   and the next step
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: PerfectThymeTech/agentic-engineering
+  author: PerfectThymeTech/copilot-north-star
   source: extension:agentic
   version: 1.2.0
 ---
@@ -33,7 +33,7 @@ that the script refreshes, do not modify files, commit, or push.
    exactly one assessment directory (`git diff --name-only <default-branch>...HEAD`),
    report that assessment instead of a feature: use it as `FEATURE_DIR` in
    steps 2–4 and skip step 1. Its pull request is titled
-   `[#<N>] Assess: ...` and its body references `Refs #<N>`. Recommend the
+   `docs(assess): ...` and its body references `Refs #<N>`. Recommend the
    next step by its phase: `running` →
    `/speckit-agentic-assess <issue>`; `clarify` or `approval` →
    answer the open questions or accept the verdict (`accept`,

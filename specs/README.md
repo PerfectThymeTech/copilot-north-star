@@ -1,25 +1,24 @@
 # Feature specifications
 
 Each directory here holds one feature, named `<NNN>-<slug>`, where `NNN` is
-the zero-padded GitHub issue number (issue #42 → `042-photo-albums`). Spec Kit
+the zero-padded GitHub issue number (issue #42 → `042-cowork-approval-tiers`). Spec Kit
 commands create and maintain these directories. See
 [the process guide](../docs/process.md).
 
 | File | Purpose |
 | --- | --- |
 | `spec.md` | What and why: user stories, requirements (`FR-###`), success criteria (`SC-###`), and `## Clarifications` |
-| `plan.md`, `research.md`, `data-model.md`, `contracts/` | How: the technical design |
+| `plan.md`, `research.md`, `data-model.md`, `contracts/` | How: pages, diagrams, records, and validator rules |
 | `tasks.md` | Dependency-ordered tasks (`T###`) |
 | `checklists/` | Requirement-quality checklists |
 | `gates.md` | Gate ledger: the state of every human-gated loop (checked by `SDD gates`) |
 | `questions.md` | Open questions waiting for a human answer |
 
 Directories stay here after their pull request merges, as the permanent record
-of what was built and why. Later changes get a new issue and a new directory.
+of what was written and why. Later changes get a new issue and a new directory.
 
-**In the template repository,** the directories here are the template's own
-features (it builds its improvements through the same process). A repository
-created from the template removes them in its first pull request, because its
-issue numbers start again at 1 and issue #N maps to `NNN-*`
-([setup](../docs/setup.md#use-this-baseline-in-a-new-repository)). Template
-upgrades never copy them ([versioning](../docs/versioning.md)).
+**Features before the harness.** `001-*` to `015-*` were written before this
+repository adopted the agentic SDD harness. Their numbers are sequential, not
+issue numbers, and they have no `gates.md` or `questions.md`. They aren't
+reopened: a change to their content gets a new issue and directory. New
+features start at the next issue number (#18 or later), so no number collides.

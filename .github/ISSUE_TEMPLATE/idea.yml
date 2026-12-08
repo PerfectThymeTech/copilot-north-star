@@ -1,5 +1,5 @@
 name: Idea assessment
-description: Not sure it's worth building? Copilot gathers evidence and recommends go, kill, or needs-clarification before any spec or code.
+description: Not sure it belongs in the North Star? Copilot gathers evidence and recommends go, kill, or needs-clarification before any spec or content.
 title: "[Idea]: "
 labels: ["assess:idea", "assess:triage"]
 body:
@@ -8,7 +8,7 @@ body:
       value: |
         This issue is the input to an **idea assessment** with Spec Kit's
         `assess` extension: intake → research → define → shape → decide.
-        The result is an evidence-backed decision, not code.
+        The result is an evidence-backed decision, not content.
 
         **To start:** add the `assess:ready` label. The assess intake
         workflow then assigns Copilot with the `idea-assessor` agent.
@@ -25,7 +25,7 @@ body:
     attributes:
       label: The idea
       description: What could we do? One or two paragraphs, in plain language. Rough is fine.
-      placeholder: Let field technicians keep working offline and sync their changes when they reconnect.
+      placeholder: Add guidance for running Cowork with a second, sovereign-cloud tenant.
     validations:
       required: true
 
@@ -34,7 +34,7 @@ body:
     attributes:
       label: Who raised it and why now
       description: Who asked for it, and what triggered it (a complaint, an outage, a sales ask, a strategy shift)?
-      placeholder: Support team, after 40 tickets in Q3 about lost work in basements and rural sites.
+      placeholder: Two public-sector programs asked whether the single-tenant assumption blocks them.
     validations:
       required: true
 
@@ -55,7 +55,7 @@ body:
     attributes:
       label: Decision needed
       description: What should the assessment help you decide, and by when?
-      placeholder: Whether to invest a quarter in offline support, decided by the end of the month.
+      placeholder: Whether to widen the scope beyond one production tenant, decided before the next roadmap review.
 
   - type: checkboxes
     id: availability

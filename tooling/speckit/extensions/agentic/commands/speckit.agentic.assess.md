@@ -175,7 +175,7 @@ Decide once, at the start:
    this verdict.
 
 8. **Keep the pull request current.**
-   - Title: `[#<N>] Assess: <short title>`.
+   - Title: `docs(assess): <short title>` (a Conventional Commit).
    - Body: start with `Refs #<N>`, not `Closes`. The outcome workflow closes
      the issue with the right reason after merge. (Cloud agent sessions append
      `Fixes #<N>` on their own; that's fine, because the outcome workflow

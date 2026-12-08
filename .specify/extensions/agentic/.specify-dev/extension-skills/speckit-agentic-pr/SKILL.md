@@ -3,7 +3,7 @@ name: speckit-agentic-pr
 description: Open or refresh the feature pull request and its status block
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: PerfectThymeTech/agentic-engineering
+  author: PerfectThymeTech/copilot-north-star
   source: extension:agentic
   version: 1.2.0
 ---
@@ -69,12 +69,13 @@ questions from any device.
 4. Apply the body, depending on where you run:
    - **Copilot cloud agent** (GitHub created your `copilot/*` branch and pull
      request): don't call `gh`. Put the body in the pull request description
-     with your normal progress reporting, and use the title
-     `[#<ISSUE>] <feature title>`.
+     with your normal progress reporting, and use a Conventional Commit title,
+     `<type>(<scope>): <feature summary>` (for example
+     `docs(governance): add Cowork approval tiers`).
    - **Workstation or Codespace** with an authenticated `gh`: push the branch
      (`git push -u origin HEAD`). Run `gh pr view --json number,isDraft`. If
      there is no pull request, create one with
-     `gh pr create --draft --title "[#<ISSUE>] <feature title>" --body-file <tmpfile>`.
+     `gh pr create --draft --title "<type>(<scope>): <feature summary>" --body-file <tmpfile>`.
      Otherwise, update it with `gh pr edit --body-file <tmpfile>`.
    - **No GitHub access**: print the body and ask the human to paste it.
 
