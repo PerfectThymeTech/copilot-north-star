@@ -6,10 +6,14 @@ docs/assets/icons/*
 __pycache__/
 *.pyc
 
-# Spec Kit catalog download caches (machine-local)
+# Spec Kit machine-local state: catalog download caches, the dev-install skill cache
+# (`specify extension add --dev` regenerates it; the committed skills are in
+# .github/skills/), and Spec Kit's bundled workflow engine, which the agentic
+# process doesn't use
 .specify/extensions/.cache/
 .specify/presets/.cache/
-.specify/workflows/.cache/
+.specify/extensions/*/.specify-dev/
+.specify/workflows/
 
 # Editor and OS files
 .DS_Store
