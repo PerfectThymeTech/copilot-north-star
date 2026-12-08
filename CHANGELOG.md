@@ -80,6 +80,20 @@ Adaptations of the template to a documentation repository:
 - **LICENSE:** keeps the template's copyright notice next to this
   repository's, as the template's reuse terms ask.
 
+### Fixed
+
+Fixes to the adopted harness that upstream doesn't have yet:
+
+- `tooling/ci/check_action_pins.py` also checks flow-style (`- {uses: ...}`)
+  and quoted-key (`"uses": ...`) declarations, and reports `uses` forms it
+  can't read (a value on the next line, block scalars, aliases, tags) instead
+  of skipping them. In `.github/workflows/*.md` it checks only the
+  frontmatter, because the body is the agent's prompt.
+- `/speckit-agentic-pr` builds absolute artifact links
+  (`https://github.com/<owner>/<repo>/blob/<head-sha>/...`), as
+  `tooling/ci/status_block.py` does. The relative links it built resolved
+  against the pull request's page and broke.
+
 ### Removed
 
 - The `speckit-bug-assess`, `speckit-bug-fix`, and `speckit-bug-test` skills,
