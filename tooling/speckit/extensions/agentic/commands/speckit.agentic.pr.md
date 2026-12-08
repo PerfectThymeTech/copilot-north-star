@@ -33,15 +33,22 @@ questions from any device.
    ### SDD status
    <output of: python3 .specify/extensions/agentic/scripts/python/gates.py status --feature-dir <FEATURE_DIR>>
 
-   Artifacts: [spec](<FEATURE_DIR>/spec.md) · [plan](<FEATURE_DIR>/plan.md) · [tasks](<FEATURE_DIR>/tasks.md) · [gates](<FEATURE_DIR>/gates.md) · [questions](<FEATURE_DIR>/questions.md)
+   Artifacts: [spec](<BLOB>/<FEATURE_DIR>/spec.md) · [plan](<BLOB>/<FEATURE_DIR>/plan.md) · [tasks](<BLOB>/<FEATURE_DIR>/tasks.md) · [gates](<BLOB>/<FEATURE_DIR>/gates.md) · [questions](<BLOB>/<FEATURE_DIR>/questions.md)
 
    <If questions are open: list "Q<n>: <question> (recommended: <option>)" lines and the answer instructions>
    <!-- sdd-status:end -->
    ```
 
-   Link only to artifacts that exist. The `SDD gates` check also rewrites
-   this block from the ledger on every run (`tooling/ci/status_block.py`), so
-   it catches up even if a session ends before this step.
+   Link only to artifacts that exist. Links must be absolute, because a
+   relative link in a pull request description resolves against the pull
+   request's page: `<BLOB>` is `https://github.com/<owner>/<repo>/blob/<HEAD_SHA>`,
+   where `<owner>/<repo>` comes from `git remote get-url origin` (without
+   `.git` or credentials), `<HEAD_SHA>` is `git rev-parse HEAD` once your
+   changes are committed (the links work once that commit is pushed in step
+   4), and `<FEATURE_DIR>` is the repository-relative path with forward
+   slashes. The `SDD gates` check also rewrites this block from the ledger on
+   every run, with the same links (`tooling/ci/status_block.py`), so it
+   catches up even if a session ends before this step.
 
 3. Build or refresh the pull request body. Keep what people wrote outside the
    `sdd-status` markers, but refresh the **Summary** so it describes the pull
