@@ -23,12 +23,20 @@ In this section, `gates.py <subcommand>` means
 (PowerShell: `.specify/extensions/agentic/scripts/powershell/resolve-feature.ps1 -Json`).
 
 0. **Ingest pending answers.** If `<FEATURE_DIR>/questions.md` has
-   `gate: converge` and `status: open`, read the human's direction from the
-   user input or the triggering pull request comment. For example: `continue`
-   (run another set of passes), guidance on the remaining gaps (add it as
-   Convergence tasks), or a scope change (record it in `spec.md` and go back
-   through `__SPECKIT_COMMAND_CLARIFY__`). Set `status: answered` and log the
-   decision. If there is no answer yet, stop.
+   `gate: converge` and `status: open`, look for the human's direction in the
+   user input or the triggering pull request comment. If there is no answer
+   yet, stop without changing `questions.md`: the question stays open.
+   Otherwise apply the direction, then set `status: answered` and log the
+   decision:
+   - `continue`: run another set of passes.
+   - Guidance on the remaining gaps: add it as Convergence tasks.
+   - A scope change: record it in `spec.md`. A scope change invalidates the
+     plan, the tasks, and the approval, also if clarify then finds nothing
+     more to ask, so run
+     `gates.py set clarify=in-progress plan=pending tasks=pending analyze=pending approval=pending approved_by= implement=pending converge=pending awaiting=agent`
+     and `gates.py log "scope changed during converge; clarify, plan, tasks, analyze, and approval reopened"`.
+     Then leave this loop and continue with `__SPECKIT_COMMAND_CLARIFY__`,
+     then planning, tasks, and the analyze loop with a new human approval.
 1. **Precondition.** The ledger must show `approval=approved` and
    `implement=done`. Otherwise, stop and point to
    `__SPECKIT_COMMAND_IMPLEMENT__`. Run

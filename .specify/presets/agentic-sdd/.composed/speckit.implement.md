@@ -18,11 +18,12 @@ In this section, `gates.py <subcommand>` means
 **Before the core procedure:**
 
 0. **Ingest pending answers.** If `<FEATURE_DIR>/questions.md` has
-   `gate: implement` and `status: open`, read the human's answer from the user
-   input or the triggering pull request comment (`proceed`, `stop`, or
-   specific direction). Apply it, set `status: answered` in `questions.md`,
-   and log it with `gates.py log`. If the answer is `stop` or there is no
-   answer yet, stop.
+   `gate: implement` and `status: open`, look for the human's answer in the
+   user input or the triggering pull request comment (`proceed`, `stop`, or
+   specific direction). If there is no answer yet, stop without changing
+   `questions.md`: the question stays open. Otherwise apply the answer, then
+   set `status: answered` in `questions.md` and log it with `gates.py log`.
+   If the answer is `stop`, stop after recording it.
 1. The ledger must show `analyze=passed` and `approval=approved`. Otherwise,
    **stop**: implementation needs a clean analyze loop and human approval.
    Point to `__SPECKIT_COMMAND_ANALYZE__`. The only exception is a converge
