@@ -46,6 +46,16 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
 
 ### Changed
 
+- **gh-aw v1.4.8** (was v1.4.4), from Dependabot's `setup-cli` bump (#19). The
+  agentic workflow lock files and `.github/aw/actions-lock.json` are
+  recompiled. This moves the Copilot CLI to 1.0.115, the gh-aw firewall to
+  0.29.23, the MCP gateway to v0.5.17, and `actions/setup-node` to v7.2.0.
+  `GH_AW_VERSION` in `ci.yml` and the docs say v1.4.8. None of the release's
+  breaking changes apply: the workflows use no `goal: cost-speed`, no `repos`
+  next to `allowed-repos`, no `create-pull-request` review credentials, and
+  only the Copilot engine. v1.4.6 also fixes safe-output target authorization
+  bypasses.
+
 Adaptations of the template to a documentation repository:
 
 - **SDD gates:** North Star content (`README.md`, `docs/README.md`,
