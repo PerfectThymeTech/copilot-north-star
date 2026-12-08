@@ -367,6 +367,30 @@ class ActionPinsTest(unittest.TestCase):
         text = f"- uses: ./.github/actions/x\n- uses: docker://alpine@sha256:{digest}\n- uses: docker://alpine:3\n"
         self.assertEqual(self.refs(text), ["docker://alpine:3"])
 
+    def test_flow_style_and_quoted_keys_are_checked(self):
+        text = ("- {uses: actions/checkout@main}\n"
+                "- \"uses\": actions/checkout@v7\n"
+                "- 'uses': 'owner/repo@main'\n"
+                f"- {{name: x, uses: \"actions/checkout@{self.SHA}\", with: {{a: b}}}}\n")
+        self.assertEqual(self.refs(text), ["actions/checkout@main", "actions/checkout@v7", "owner/repo@main",
+                                           f"actions/checkout@{self.SHA}"])
+        pinned = (f"- {{uses: actions/checkout@{self.SHA}, with: {{a: b}}}} # v7.0.1\n"
+                  f"- \"uses\": \"actions/checkout@{self.SHA}\" # v7.0.1\n")
+        self.assertEqual(self.refs(pinned), [])
+
+    def test_unsupported_forms_are_reported_not_skipped(self):
+        for text in ("- uses:\n    actions/checkout@main\n", "- uses: *checkout\n", "- uses: >-\n    a@main\n",
+                     "- uses: !!str actions/checkout@main\n", "- {uses: \"actions/checkout@main}\n"):
+            problems = pins.problems_in(text)
+            self.assertEqual(len(problems), 1, text)
+            self.assertIn("unsupported", problems[0][2], text)
+
+    def test_markdown_sources_are_checked_in_their_frontmatter_only(self):
+        source = "---\nsteps:\n  - uses: actions/checkout@v7\n---\n\nThe agent uses: whatever, uses: it likes.\n"
+        problems = pins.problems_in(pins.yaml_text(Path("x.md"), source))
+        self.assertEqual([(line, ref) for line, ref, _ in problems], [(3, "actions/checkout@v7")])
+        self.assertEqual(pins.yaml_text(Path("x.md"), "No frontmatter, uses: x@main\n"), "")
+
 
 class AuthorGateTest(unittest.TestCase):
     def event(self, association, login="someone", number=7):
