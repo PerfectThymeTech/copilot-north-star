@@ -172,7 +172,9 @@ new idea issue. It gets a new directory and can cite the old one.
 If the workflow failed or was skipped, run it again from the Actions tab
 (**Assessment outcome** → **Run workflow** with the pull request number). It
 is idempotent: for a `go`, it finds the feature issue it already opened
-through a hidden `assess-handoff` marker instead of opening another.
+through a hidden `assess-handoff` marker instead of opening another. A merged
+pull request from a fork always needs this run: its automatic run has a
+read-only token, so it fails with the command to use instead.
 
 ## Labels
 

@@ -30,7 +30,12 @@ concurrency:
 jobs:
   outcome:
     name: Assessment outcome
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
+    # A merged pull request from a fork gets a read-only token here, so its
+    # verdict is applied by a maintainer's dispatch instead (fork-merge below).
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.merged == true &&
+       github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -68,3 +73,20 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number || inputs.pr }}
         run: python3 tooling/ci/assess_outcome.py
+
+  fork-merge:
+    name: Assessment outcome (fork pull request)
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Ask a maintainer to apply the verdict
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          echo "::error::Pull request #${PR} came from a fork, so this run has a read-only token and can't apply the verdict. A maintainer applies it from the default branch: gh workflow run assess-outcome.yml --repo ${GITHUB_REPOSITORY} -f pr=${PR}"
+          exit 1
