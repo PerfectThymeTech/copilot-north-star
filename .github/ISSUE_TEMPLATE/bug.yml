@@ -1,0 +1,36 @@
+name: Bug report
+description: Report a wrong fact, broken link or diagram, or a validator failure. Copilot reproduces it (with a failing validator check where one applies), fixes it, and opens a pull request.
+title: "[Bug]: "
+labels: ["bug", "sdd:triage"]
+body:
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened
+      description: What is wrong, where (page and heading, or diagram id), including any validator output.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: The correct content, with a source for any fact. Link the spec (`specs/<NNN>-<slug>/spec.md`) or requirement ID if one applies.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Environment and context
+      description: Commit, the source you checked against and its date, and anything else that helps.

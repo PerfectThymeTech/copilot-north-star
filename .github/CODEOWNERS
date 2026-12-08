@@ -1,0 +1,11 @@
+# Changes to the harness, the documentation validator, the agents' instructions,
+# the Spec Kit project, and the constitution request a review from the
+# repository owner. To require that
+# review before merging, turn on "Require review from Code Owners" in the
+# default-branch ruleset (tooling/repo/rulesets/main.json) and keep the admin
+# bypass so a single owner can still merge.
+/.github/                         @marvinbuss
+/tooling/                         @marvinbuss
+/tools/                           @marvinbuss
+/.specify/                        @marvinbuss
+/.specify/memory/constitution.md  @marvinbuss

@@ -1,0 +1,86 @@
+name: Feature request (SDD)
+description: Propose new or changed North Star guidance. Copilot turns it into a spec, asks you clarifying questions, plans, writes the content, and opens a pull request.
+title: "[Feature]: "
+labels: ["sdd:feature", "sdd:triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is the input to Spec-Driven Development (SDD).
+        Describe **what** you need and **why**. The plan decides **how**.
+
+        **To start:** add the `sdd:ready` label (the intake workflow assigns
+        Copilot), or assign the issue to **Copilot** with the `sdd-developer`
+        agent. Copilot asks questions on the pull request. Answer them from any
+        device with one comment, for example `@copilot Q1: B, Q2: yes`.
+        Read the full process in [docs/process.md](../blob/main/docs/process.md).
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and desired outcome
+      description: What gap in the North Star does this close, and what can readers decide or do when it ships?
+      placeholder: Architects can't tell which Cowork actions need an approval step, so pilots stall in security review...
+    validations:
+      required: true
+
+  - type: textarea
+    id: users
+    attributes:
+      label: Users and scenarios
+      description: Which roles read this (see the glossary's canonical roles), and what they use it for, in priority order.
+      placeholder: |
+        1. As a security architect, I find the approval rule for each Cowork action tier on one page.
+        2. As a platform owner, I see which control implements each rule.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How you'll know it's done. Each line should be checkable by the validator (tools/validate-docs.ps1) or a named review check.
+      placeholder: |
+        - Section 04 has a product-specific diagram of the approval flow with a title, legend, and caption.
+        - Every product claim cites a source-register entry.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and non-goals
+      description: What is explicitly in and out of scope.
+      placeholder: |
+        In: section 04 governance pages. Out: licensing, Copilot Studio.
+
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints
+      description: Security, compliance, licensing, product availability or preview status, deadlines, or dependencies on other sections.
+
+  - type: textarea
+    id: technical
+    attributes:
+      label: Technical direction (optional)
+      description: Section, page, or diagram preferences for the plan. Leave empty to follow the constitution and docs/contributing.md.
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - P1 (must have)
+        - P2 (should have)
+        - P3 (nice to have)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: availability
+    attributes:
+      label: Human in the loop
+      options:
+        - label: I'll answer the clarify and analyze questions on the pull request, or ask someone who can.
+          required: true

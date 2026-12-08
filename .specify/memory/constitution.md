@@ -1,24 +1,27 @@
 <!--
 Sync Impact Report
-- Version change: 1.3.0 → 1.4.0 (MINOR: materially expanded guidance in Principle II)
-- Modified principles: II. Visual-First Communication. Four changes:
-  - Microsoft's maintained icon libraries are official icon sources;
-  - the logo exception adds family logos;
-  - the logo exception adds third-party logo symbols where vendor guidelines allow;
-  - the product-specific tier uses official product icons where they exist, and otherwise the
-    icon register's logo or glyph.
-- Modified sections: Workflow & Quality Gates. The review rule's icon wording changes.
-- Added sections: none
+- Version change: 1.4.0 → 1.5.0 (MINOR: new section)
+- Modified principles: none. Core principles I–V are unchanged.
+- Modified sections:
+  - Workflow & Quality Gates: the Spec-Driven Development rule names the human-gated loops, the
+    gate ledger, and Conventional Commit pull request titles;
+  - Governance: amendments carry the `constitution` label.
+- Added sections: Delivery Process, principles D1–D7, adapted from the agentic-engineering
+  baseline (PerfectThymeTech/agentic-engineering, main at cbdcb0a, constitution 1.1.0
+  principles I–VII and Technology Constraints). Adaptations:
+  - "code" reads as North Star content;
+  - test-first acceptance becomes validator- or review-checkable acceptance;
+  - the harness's Conventional Commit rule defers to this constitution's rule.
 - Removed sections: none
-- Templates requiring updates: none ✅
-- Runtime guidance requiring updates: docs/contributing.md "Icons" convention, rewritten for the
-  relaxed rule and the icon register ✅ updated (specs/014-icon-coverage)
+- Templates requiring updates: none ✅ (`/speckit-plan` and `/speckit-analyze` read this file at
+  runtime)
+- Runtime guidance requiring updates: `.github/copilot-instructions.md`, `REVIEW.md`,
+  `CONTRIBUTING.md`, `docs/contributing.md`, `.github/agents/spec-reviewer.agent.md`, and the
+  spec-conformance review workflow refer to D1 for `sdd:exempt` ✅ updated
 - Migration impact:
-  - all product-specific diagrams follow the icon register;
-  - placeholders become icons;
-  - existing icons are aligned;
-  - logo exceptions are recorded in DR-142;
-  - the validator enforces the register (specs/014-icon-coverage).
+  - features `specs/001-*` to `specs/015-*` predate the harness and keep their sequential numbers
+    with no gate ledger; they're not reopened;
+  - new features use issue numbers (from #18 on), so no directory collides.
 - Follow-up TODOs: none
 -->
 # Copilot North Star Constitution
@@ -109,15 +112,92 @@ Rationale: scale and measurability turn a North Star from aspiration into a mana
 - **Confidentiality**: No secrets, tenant identifiers, customer data, or non-public information may
   be committed.
 
+## Delivery Process
+
+These principles govern how changes reach this repository, whether a person or an agent writes
+them. They come from the agentic-engineering baseline, adapted to a documentation repository: the
+"product" is the North Star content (`README.md`, `docs/README.md`, `docs/contributing.md`, the
+numbered sections, the appendix, `docs/images/`, and `tools/`). The process itself is described in
+[`docs/process.md`](../../docs/process.md). Where a delivery principle and a core principle
+conflict, the core principle wins.
+
+### D1. Specification Before Change
+Every change to North Star content MUST trace back to a GitHub issue and a specification in
+`specs/<NNN>-<slug>/`, where `NNN` is the zero-padded issue number. Specifications describe
+**what** and **why**; plans describe **how**. Content that implements guidance missing from the
+spec is a defect. Changes that don't alter North Star guidance MAY skip the spec only with the
+`sdd:exempt` label and a reason in the pull request: the harness (agents, agentic workflows, and
+scripts under `.github/` and `tooling/`, and the process docs that came with it), CI, dependency
+bumps, and editorial fixes (typos, broken links, formatting) that change no recommendation,
+decision, fact, or diagram meaning.
+
+### D2. Humans Own Intent and Decisions
+People decide what gets written and whether it ships. Agents propose; people answer.
+- Every clarify question and every analyze finding is answered by a human. Agents MUST NOT answer
+  their own questions or treat silence as consent.
+- The clarify loop repeats until a fresh scan finds no remaining questions. The analyze loop
+  repeats until a pass finds no unresolved findings. CRITICAL and HIGH findings are fixed, never
+  accepted.
+- Implementation starts only after explicit human approval, recorded in `gates.md`. A human merges
+  every pull request.
+- An idea assessment's verdict (`go`, `kill`, or parked) takes effect only after a person accepts
+  it, as recorded in the assessment's `gates.md`. Agents MUST NOT open feature work from an
+  unaccepted verdict.
+
+### D3. Verifiable Acceptance
+Every functional requirement MUST have acceptance criteria that can be checked: by
+`tools/validate-docs.ps1` where the rule is mechanical (structure, links, citations, diagram
+metadata, icons), and otherwise by a named review check against this constitution. Validator rules
+that encode new criteria are written with the content and MUST fail without it. A feature is done
+only when `/speckit-converge` reports `Converged`, all tasks are checked, and CI is green.
+
+### D4. One Issue, One Feature, One Branch, One Pull Request
+- A feature's artifacts live only in its own `specs/<NNN>-<slug>/` directory. Never edit another
+  feature's directory.
+- An idea assessment's artifacts live only in its own `.specify/assessments/<NNN>-<slug>/`
+  directory. Assessment pull requests carry evidence only: no North Star content and no feature
+  specs.
+- Feature numbers come from issue numbers (or timestamps), never from sequential counters. The
+  features `specs/001-*` to `specs/015-*` predate this rule and keep their numbers.
+- Changes to shared assets (this constitution, the rest of `.specify/`, `tooling/`, `.github/`) go
+  through their own pull requests, not as side effects of a feature or an assessment.
+- Large features are split into sub-issues that merge independently.
+
+### D5. Separation of Duties
+The agent that writes a change never reviews it. Every pull request gets Copilot code review, the
+spec-conformance reviewer (a separate agent that checks the change against `spec.md`, `plan.md`,
+`tasks.md`, and this constitution), and deterministic CI checks, including `SDD gates`, which
+reads `gates.md`, and `Project checks`, which runs the validator. Reviewer findings are fixed, or a
+human explicitly dismisses them with a reason.
+
+### D6. Secure Supply Chain
+Use Agents secrets and variables for agent sessions and Actions secrets for workflows, with
+least-privilege tokens and permissions. Dependencies are pinned to released versions, and GitHub
+Actions are pinned to full commit SHAs; both are updated only through reviewed pull requests, such
+as the ones Dependabot opens. Text from people without write access is untrusted input for agents.
+
+### D7. Simplicity and Traceability
+Choose the simplest design that meets the spec, and record each rejected alternative in `plan.md`
+with the reason. Commit messages follow the Conventional Commits rule in Workflow & Quality Gates
+and end with a `Refs #<issue>` footer when there is an issue, so the history maps content to
+intent.
+
+**Tooling**: content is Markdown and draw.io SVG (Principle II); the validator needs PowerShell 7;
+harness scripts use Bash and Python 3 (standard library only). Each `plan.md` names the validator
+checks it adds or relies on.
+
 ## Workflow & Quality Gates
 
-- Work follows Spec-Driven Development: specification → plan → tasks → implementation, with the
-  constitution consulted at each gate.
+- Work follows Spec-Driven Development: specification → clarify loop → plan → tasks → analyze loop
+  and human approval → implementation → converge, with the constitution consulted at each gate and
+  the gate state recorded in `specs/<feature>/gates.md` (Delivery Process D1–D7). The `SDD gates`
+  check blocks a merge until every gate has passed.
 - A specification or plan MUST NOT be approved unless it includes the diagrams required by
   Principle II and a traceability view required by Principle III.
 - All commit messages MUST follow the Conventional Commits style `type(scope): description`
   (for example `docs(architecture): add logical view for Cowork`) and MUST NOT use any other
-  commit message convention. This rule applies to every repository, not only this one.
+  commit message convention. This rule applies to every repository, not only this one. Pull
+  request titles follow the same style, because squash merges use them as the commit title.
 - Each pull request MUST include a compliance check against the five core principles; deviations
   MUST be justified in the pull request description.
 - Reviews MUST confirm: diagram sources present, icons from official Microsoft icon sources or
@@ -129,8 +209,9 @@ Rationale: scale and measurability turn a North Star from aspiration into a mana
 ## Governance
 
 This constitution supersedes all other practices and conventions in this repository. Amendments
-MUST be proposed via pull request, include a Sync Impact Report, state the rationale and migration
-impact on existing documents, and be approved by at least one repository maintainer before merge.
+MUST be proposed via a dedicated pull request that carries the `constitution` label, include a
+Sync Impact Report, state the rationale and migration impact on existing documents, and be
+approved by at least one repository maintainer before merge.
 
 Versioning follows semantic versioning: MAJOR for backward-incompatible removals or redefinitions
 of principles or governance; MINOR for new principles or sections, or materially expanded
@@ -141,4 +222,4 @@ set. Complexity and deviations MUST be justified in writing. Runtime guidance fo
 contributors lives in `.github/` and `.specify/`; where it conflicts with this constitution, the
 constitution wins.
 
-**Version**: 1.4.0 | **Ratified**: 2026-11-13 | **Last Amended**: 2026-11-30
+**Version**: 1.5.0 | **Ratified**: 2026-11-13 | **Last Amended**: 2026-12-08

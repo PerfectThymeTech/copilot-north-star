@@ -1,11 +1,70 @@
 ---
-name: "speckit-converge"
-description: "Assess the current codebase against the feature's spec, plan, and tasks, then append any remaining unbuilt work as new tasks to tasks.md so implement can complete it."
-compatibility: "Requires spec-kit project structure with .specify/ directory"
+name: speckit-converge
+description: Assess the current codebase against the feature's spec, plan, and tasks,
+  then append any remaining unbuilt work as new tasks to tasks.md so implement can
+  complete it.
+compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: "github-spec-kit"
-  source: "templates/commands/converge.md"
+  author: github-spec-kit
+  source: preset:agentic-sdd
+  version: 1.0.0
 ---
+
+# Speckit Converge Skill
+
+## Agentic SDD: repeat-until-converged loop
+
+Convergence is a **loop**: converge, implement the appended tasks, then
+converge again until the result is `Converged`. The core procedure at the end
+of this command defines **one pass**.
+
+In this section, `gates.py <subcommand>` means
+`python3 .specify/extensions/agentic/scripts/python/gates.py <subcommand> --feature-dir <FEATURE_DIR>`
+(use `python` if `python3` is unavailable). Resolve `FEATURE_DIR` with
+`.specify/extensions/agentic/scripts/bash/resolve-feature.sh --json`
+(PowerShell: `.specify/extensions/agentic/scripts/powershell/resolve-feature.ps1 -Json`).
+
+0. **Ingest pending answers.** If `<FEATURE_DIR>/questions.md` has
+   `gate: converge` and `status: open`, look for the human's direction in the
+   user input or the triggering pull request comment. If there is no answer
+   yet, stop without changing `questions.md`: the question stays open.
+   Otherwise apply the direction, then set `status: answered` and log the
+   decision:
+   - `continue`: run another set of passes.
+   - Guidance on the remaining gaps: add it as Convergence tasks.
+   - A scope change: record it in `spec.md`. A scope change invalidates the
+     plan, the tasks, and the approval, also if clarify then finds nothing
+     more to ask, so run
+     `gates.py set clarify=in-progress plan=pending tasks=pending analyze=pending approval=pending approved_by= implement=pending converge=pending awaiting=agent`
+     and `gates.py log "scope changed during converge; clarify, plan, tasks, analyze, and approval reopened"`.
+     Then leave this loop and continue with `/speckit-clarify`,
+     then planning, tasks, and the analyze loop with a new human approval.
+1. **Precondition.** The ledger must show `approval=approved` and
+   `implement=done`. Otherwise, stop and point to
+   `/speckit-implement`. Run
+   `gates.py set converge=in-progress awaiting=agent`.
+2. **Pass.** Run the core procedure once, then increment `converge_passes`
+   (a running total across sessions; also count the passes in this session).
+3. **Converged.** Run the project's tests and linters, as defined by the
+   constitution and `plan.md`. If they pass, run
+   `gates.py set converge=converged implement=done awaiting=agent` and
+   `gates.py log "converged after <n> pass(es); tests green"`. Commit the
+   final ledger and other convergence changes before the post-execution
+   hooks, which refresh the pull request and mark it ready. If tests fail,
+   treat each failure like an appended task (step 4).
+4. **Tasks appended.** Run `gates.py set converge=in-progress implement=in-progress`,
+   then run `/speckit-implement` scoped to the new tasks under the
+   Convergence section. The implement gate accepts this because approval
+   already exists. Then run the next pass (step 2).
+5. **Safety valve.** After five passes **in this session** without
+   convergence, stop. Run `gates.py set awaiting=human` and log the remaining
+   gaps, then ask the human how to proceed (live) or post the question to
+   `questions.md` with `gate: converge` (async). Never stop the loop by
+   declaring the remaining gaps acceptable on your own.
+
+---
+
+## Core converge procedure (one pass)
 
 
 ## User Input
@@ -94,7 +153,7 @@ skip constitution checks gracefully rather than failing.
 
 ### 1. Initialize Convergence Context
 
-Run `.specify/scripts/powershell/check-prerequisites.ps1 -Json -RequireSpec -RequireTasks -IncludeTasks` once from repo root and parse JSON for FEATURE_DIR and AVAILABLE_DOCS. Derive absolute paths:
+Run `.specify/scripts/bash/check-prerequisites.sh --json --require-spec --require-tasks --include-tasks` once from repo root and parse JSON for FEATURE_DIR and AVAILABLE_DOCS. Derive absolute paths:
 
 - SPEC = FEATURE_DIR/spec.md
 - PLAN = FEATURE_DIR/plan.md

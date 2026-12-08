@@ -124,7 +124,7 @@ A change that adds, renames, or removes a building block, realizing product, or 
 - **Exceptions** use the [exception template](./12-appendix/exception-template.md): every exception has an owner, a rationale, and an expiry.
 - **Confidentiality**: no secrets, tenant identifiers, customer data, or non-public information.
 - **Researcher's draft** (`docs/reference/`) is input only and is never committed. Where it differs from official sources, official sources win and the difference goes in the decision log.
-- **Landing page**: the root [README](../README.md) repeats section 01's vision and scope sentences word for word, the five objective names (as link titles) with their D-01-01 short forms, and section 02's component names; its banner carries the Copilot logo as a logo exception (DR-140). A change to any of them updates the README in the same pull request; the validator fails when the README's links or images break, its sentences or objective names drift from section 01, it stops naming a glossary component, or it exceeds 200 words.
+- **Landing page**: the root [README](../README.md) repeats section 01's vision and scope sentences word for word, the five objective names (as link titles) with their D-01-01 short forms, and section 02's component names; its banner carries the Copilot logo as a logo exception (DR-140). A change to any of them updates the README in the same pull request; the validator fails when the README's links or images break, its sentences or objective names drift from section 01, it stops naming a glossary component, or it exceeds 200 words. The closing *How this repository is built* section (the delivery process, Discussions, contributing, security, and changelog links) isn't landing content: it's excluded from the 200 words and capped at 100 words of its own.
 
 ## Extending a section in a later spec
 
@@ -214,8 +214,9 @@ Consolidated from each section's `Deferred detail` entries.
 
 ## Commits and pull requests
 
-- Use Conventional Commits only: `type(scope): description`, for example `docs(extensibility): add plugin test pack guidance`.
-- The pull request title follows the same style.
+- Changes follow the agentic Spec-Driven Development process in [process.md](./process.md) (constitution, Delivery Process D1–D7): open an issue with the *Feature request (SDD)* form, and the feature lives in `specs/<NNN>-<slug>/`, where `NNN` is the issue number. Editorial fixes that change no recommendation, decision, fact, or diagram meaning, and harness changes, use the `sdd:exempt` label with a reason instead. [CONTRIBUTING.md](../CONTRIBUTING.md) covers outside contributions, and [setup.md](./setup.md) covers the harness configuration.
+- Use Conventional Commits only: `type(scope): description`, for example `docs(extensibility): add plugin test pack guidance`. End the message with a `Refs #<issue>` footer when there is an issue.
+- The pull request title follows the same style, because the squash merge uses it as the commit title, and the body starts with `Closes #<issue>`.
 - Check each pull request against the five constitution principles: architecture first and implementation-grounded; visual-first with two diagram tiers; layered and consistent views with traceability; secure, governed, and compliant by design; scalable, phased, and measurable adoption. Justify any deviation in the description.
 - A pull request that adds, changes, or removes a Deferred detail entry, a known limitation, or a manual procedure states in its description whether it affects the [engineering projects page](./12-appendix/engineering-projects.md), and updates the page in the same pull request if it does.
 
@@ -225,4 +226,4 @@ Consolidated from each section's `Deferred detail` entries.
 pwsh -File tools/validate-docs.ps1
 ```
 
-The script fails on structural problems (missing headings, broken links, unknown source ids, missing diagram metadata, secrets or tenant-identifier patterns, tracked icon files) and warns on length and duplicated headings. The one-home-section rule and fact accuracy remain manual review items.
+The script fails on structural problems (missing headings, broken links, unknown source ids, missing diagram metadata, secrets or tenant-identifier patterns, tracked icon files) and warns on length and duplicated headings. The one-home-section rule and fact accuracy remain manual review items. CI runs the same script in the `Project checks` job on every pull request.

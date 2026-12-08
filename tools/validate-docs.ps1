@@ -7,7 +7,8 @@
   reference-style diagram Steps lists), and
   specs/003-governance-operating-model/contracts/ (optional 'length-justification' front matter
   for pages above 900 words), and the repository's root README (links, images, sync with
-  section 01, glossary component names, at most 200 words; specs/013-main-readme), and
+  section 01, glossary component names, at most 200 words, plus at most 100 words in the
+  'How this repository is built' process section; specs/013-main-readme), and
   the icon register and icon checks (specs/014-icon-coverage), and the engineering projects
   page, checked like a section page plus its portfolio rules (specs/015-engineering-projects).
 .DESCRIPTION
@@ -764,6 +765,14 @@ else {
   $w = $w -replace '!\[[^\]]*\]\([^)]*\)', '' -replace '\[([^\]]*)\]\([^)]*\)', '$1'
   $w = (($w -split "`r?`n") | Where-Object { $_ -notmatch 'are trademarks of the Microsoft group of companies' }) -join "`n"
   $w = $w -replace '<[^>]+>', ''
+  # The process section (how changes are made, contributing, security) isn't landing content:
+  # it's excluded from the 200-word count and capped on its own.
+  $process = [regex]::Match($w, '(?ms)^## How this repository is built[ \t]*\r?\n.*?(?=^## |\z)')
+  if ($process.Success) {
+    $w = $w.Remove($process.Index, $process.Length)
+    $processWords = @($process.Value -split '\s+' | Where-Object { $_ -match '[\p{L}\p{N}]' }).Count
+    if ($processWords -gt 100) { Fail "README.md section 'How this repository is built' has $processWords words (limit 100)" }
+  }
   $words = @($w -split '\s+' | Where-Object { $_ -match '[\p{L}\p{N}]' }).Count
   if ($words -gt 200) { Fail "README.md has $words words (limit 200)" }
 }
