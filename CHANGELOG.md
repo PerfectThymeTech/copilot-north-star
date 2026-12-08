@@ -21,7 +21,8 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
   - custom agents `sdd-developer`, `spec-reviewer`, `review-triager`, and
     `idea-assessor`;
   - agentic workflows (SDD intake, Assess intake, spec-conformance review,
-    review triage, daily dashboard), compiled with gh-aw v1.4.4. They stay off
+    review triage, daily dashboard), compiled with gh-aw v1.4.8 (v1.4.4 at
+    adoption; see **Changed**). They stay off
     until `tooling/repo/enable-agentic-workflows.sh` sets
     `AGENTIC_WORKFLOWS=on`;
   - the `SDD gates`, `CI` (`Harness checks`, `Dependency review`,
