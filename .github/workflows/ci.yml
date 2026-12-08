@@ -32,7 +32,7 @@ jobs:
       ACTIONLINT_REF: 914e7df21a07ef503a81201c76d2b11c789d3fca # v1.7.12
       # gh-aw CLI that compiles .github/workflows/*.md into *.lock.yml. Keep it
       # in step with the setup-cli action pin below.
-      GH_AW_VERSION: v1.4.4
+      GH_AW_VERSION: v1.4.8
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Check out
@@ -91,7 +91,7 @@ jobs:
           go run "github.com/rhysd/actionlint/cmd/actionlint@${ACTIONLINT_REF}" -color "${files[@]}"
 
       - name: Install the gh-aw CLI
-        uses: github/gh-aw/actions/setup-cli@6f07959bbeab37750e2a2f64e660a4277f95448f # v1.4.4
+        uses: github/gh-aw/actions/setup-cli@8320375318b28229673a6b518c5208d774f7f30c # v1.4.8
         with:
           version: ${{ env.GH_AW_VERSION }}
 
