@@ -135,6 +135,11 @@ Fixes to the adopted harness that template v1.2.0 doesn't have yet:
 - Copilot setup steps provide PyYAML to `python3`. Spec Kit's `common.sh`
   needs it to resolve templates through the preset, and the Specify CLI's own
   copy is in its isolated uv environment.
+- `tooling/ci/check_action_pins.py` also fails closed on `uses` keys in
+  multiline, anchored, and tagged flow mappings, and on a quoted `uses` key
+  after a multiline quoted scalar, instead of letting them pass unchecked
+  (Copilot review on #21). GitHub's `sha_pinning_required` setting already
+  rejects unpinned actions at run time; this keeps the lint check honest.
 
 Local fixes from #18 that the template now covers, replaced by its versions in
 the v1.2.0 upgrade:
