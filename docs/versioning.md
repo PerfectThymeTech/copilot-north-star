@@ -145,7 +145,7 @@ without action or stays off until you turn it on. Then:
   🔔, to assign Copilot from the issue's **Assign** → **Copilot** dialog with
   the agent, Claude Opus 5.5, and High. Later `@copilot` comments keep the
   task's model and effort (verified on #81), so one choice covers the whole
-  feature. This repository uses `manual`. To switch:
+  feature. This repository uses `auto`. To opt into manual assignment:
   `SDD_INTAKE_ASSIGN=manual tooling/repo/setup-repo.sh owner/repo`.
 - **Models and cost.** `sdd-developer` and `idea-assessor` now run on Claude
   Opus 5.5 (their agent profiles and the intakes). Opus at High uses more AI
