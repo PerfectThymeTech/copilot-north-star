@@ -79,7 +79,7 @@ continue by themselves. Bring in the changes, then:
   repository variable `SDD_AUTO_CONTINUE` (default `off`). To turn on
   [automatic continuation](setup.md#automatic-continuation):
   `SDD_AUTO_CONTINUE=on tooling/repo/setup-repo.sh owner/repo`. This
-  repository keeps it `off` and resumes paused sessions with `@copilot continue`.
+  repository uses `on`.
 - **Run *Spec Kit sync* after merging.** The `agentic-sdd` preset and the
   `agentic` extension are 1.3.1: one pushed commit per task, one `tasks.md`
   phase (at most 10 tasks) per implement session, a time-budget check before
@@ -145,8 +145,8 @@ without action or stays off until you turn it on. Then:
   🔔, to assign Copilot from the issue's **Assign** → **Copilot** dialog with
   the agent, Claude Opus 5.5, and High. Later `@copilot` comments keep the
   task's model and effort (verified on #81), so one choice covers the whole
-  feature. This repository uses `auto`. To opt into manual assignment:
-  `SDD_INTAKE_ASSIGN=manual tooling/repo/setup-repo.sh owner/repo`.
+  feature. This repository uses `manual`. To switch to automatic assignment:
+  `SDD_INTAKE_ASSIGN=auto tooling/repo/setup-repo.sh owner/repo`.
 - **Models and cost.** `sdd-developer` and `idea-assessor` now run on Claude
   Opus 5.5 (their agent profiles and the intakes). Opus at High uses more AI
   credits than 1.0.0's Sonnet: #81's first session cost about 95 AIC, where

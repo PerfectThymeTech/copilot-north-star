@@ -57,9 +57,8 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
     (`gates.py budget`) before each task and loop round, and a clean pause.
     `@copilot continue` starts the next session. Copilot setup steps record
     the session start and allow the full 59 minutes (was 15).
-  - Optional automatic continuation (`SDD_AUTO_CONTINUE`, `off` here) and
-    intake assignment mode (`SDD_INTAKE_ASSIGN`, `auto` here), set by
-    `setup-repo.sh`.
+  - Optional automatic continuation (`SDD_AUTO_CONTINUE`) and intake
+    assignment mode (`SDD_INTAKE_ASSIGN`), set by `setup-repo.sh`.
   - Review triage pushes its fixes with `GH_AW_AGENT_TOKEN`, so their checks
     count; `triage: explain <question>`; decisions carried out at the round
     limit; an escalated thread resolved without a decision keeps failing
@@ -83,6 +82,14 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
   `goal: cost-speed`, no `repos` next to `allowed-repos`, no
   `create-pull-request` review credentials, and only the Copilot engine.
   v1.4.6 also fixes safe-output target authorization bypasses.
+- **Automatic continuation on, manual intake assignment** (were `off` and
+  `auto` at the v1.2.0 upgrade), the template's own values, set with
+  `SDD_AUTO_CONTINUE=on SDD_INTAKE_ASSIGN=manual tooling/repo/setup-repo.sh`.
+  The triage sweep posts `@copilot continue` for paused implementations (at
+  most 8 sessions per approval). After the SDD or Assess intake's 🔔, a
+  maintainer assigns Copilot from the issue's **Assign** → **Copilot** dialog
+  with the agent, Claude Opus 5.5, and High
+  ([setup](docs/setup.md#intake-assignment)).
 
 Adaptations of the template to a documentation repository:
 
