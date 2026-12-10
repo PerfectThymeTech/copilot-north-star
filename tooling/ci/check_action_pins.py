@@ -27,6 +27,8 @@ USES_RE = re.compile(r"""^\s*(?:-\s+)?(["']?)uses\1:\s*["']?([^"'\s#]+)["']?\s*(
 USES_KEY_RE = re.compile(r"""(?:^|[\s{\[,])(?:uses\s*:(?=\s|$|[,\]}])|(["'])uses\1\s*:)""")
 HEX_ESCAPE_RE = re.compile(r"\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8})")
 ANCHOR_RE = re.compile(r"&[^\s\[\]{},]+")
+# A node tag (`!!map`, `!local`, `!<tag:yaml.org,2002:map>`) decorates the next node, like an anchor.
+TAG_RE = re.compile(r"!(?:<[^>\s]*>|[^\s\[\]{},]*)")
 SHA_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[^@\s]+)?@[0-9a-f]{40}$")
 DOCKER_RE = re.compile(r"^docker://[^@\s]+@sha256:[0-9a-f]{64}$")
 VERSION_COMMENT_RE = re.compile(r"^#\s*v?\d+(?:\.\d+)*\S*")
@@ -85,6 +87,11 @@ def _code(line: str, flow_depth: int, plain: bool, quote: str) -> tuple[str, int
             out.append(" ")
             i = anchor.end()
             continue
+        if not plain and ch == "!" and (tag := TAG_RE.match(line, i)):
+            # So does a tag, for example `- !!map {"uses": ...}`.
+            out.append(" ")
+            i = tag.end()
+            continue
         following = line[i + 1:i + 2]
         separated = not following or following.isspace()
         if not plain and ch in "[{":
@@ -100,7 +107,8 @@ def _code(line: str, flow_depth: int, plain: bool, quote: str) -> tuple[str, int
             plain = plain or ch not in "-?" or not separated
         out.append(ch)
         i += 1
-    return "".join(out), flow_depth, bool(flow_depth and plain), quote if flow_depth else ""
+    # A quoted scalar can span lines in block style too, so its quote stays open on the next line.
+    return "".join(out), flow_depth, bool(flow_depth and plain), quote
 
 
 def _key_column(line: str) -> int:
@@ -127,7 +135,7 @@ def problems_in(text: str) -> list[tuple[int, str, str]]:
             if not line.strip() or indent > scalar_indent:
                 continue
             scalar_indent = None
-        match = USES_RE.match(line) if not flow_depth else None
+        match = USES_RE.match(line) if not flow_depth and not quote else None
         if not match:
             code, flow_depth, plain, quote = _code(line, flow_depth, plain, quote)
             if USES_KEY_RE.search(code):

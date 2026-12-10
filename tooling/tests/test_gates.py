@@ -597,6 +597,23 @@ class ActionPinsTest(unittest.TestCase):
         self.assertEqual(self.refs(step), [step])
         self.assertEqual(self.refs('- &named {"name": "uses: in text"}'), [])
 
+    def test_tagged_flow_mappings_are_checked_like_anchored_ones(self):
+        for tag in ("!!map", "!local", "!<tag:yaml.org,2002:map>"):
+            with self.subTest(tag=tag):
+                quoted = f'- {tag} {{"uses": actions/checkout@main}}'
+                plain = f"- {tag} {{uses: actions/checkout@main}}"
+                self.assertEqual(self.refs(quoted), [quoted])
+                self.assertEqual(self.refs(plain), [plain])
+        self.assertEqual(self.refs('- !!map {"name": "uses: in text"}\n- name: !!str hello\n'), [])
+
+    def test_multiline_quoted_scalars_keep_their_quote_in_block_style(self):
+        for quote in ('"', "'"):
+            with self.subTest(quote=quote):
+                hidden = f'- name: {quote}Checkout\n    {{sources{quote}\n  "uses": actions/checkout@main\n'
+                self.assertEqual(self.refs(hidden), ["actions/checkout@main"])
+                text = f"- name: {quote}Checkout\n    uses: actions/checkout@main{quote}\n  run: echo ok\n"
+                self.assertEqual(self.refs(text), [])
+
     def test_escaped_uses_keys_require_a_literal_block_key(self):
         for key in (r'"us\x65s"', r'"us\u0065s"', r'"us\U00000065s"', r'"\x75\u0073\U00000065s"'):
             with self.subTest(key=key):
