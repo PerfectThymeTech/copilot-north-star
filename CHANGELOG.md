@@ -42,7 +42,7 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
     ([process](docs/process.md), [assessment](docs/assessment.md),
     [devices](docs/devices.md), [setup](docs/setup.md),
     [research](docs/research.md), [versioning](docs/versioning.md),
-    [vision](docs/vision.md), [diagrams](docs/diagrams/overview.md)).
+    [diagrams](docs/diagrams/overview.md)).
 - Constitution 1.5.0: the Delivery Process section (D1–D7) adapts the
   template's principles I–VII and Technology Constraints to this repository.
 
@@ -73,8 +73,6 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
   - The *Every agent session* rules in `.github/copilot-instructions.md`, for
     `@copilot` follow-up sessions that run without the custom agent; here
     they re-run the documentation validator instead of tests.
-  - A harness vision page, [docs/vision.md](docs/vision.md). Not linked from
-    the root README, which stays the North Star landing page.
 - **gh-aw v1.4.8** (was v1.4.4), from Dependabot's `setup-cli` bump (#19). The
   agentic workflow lock files and `.github/aw/actions-lock.json` are compiled
   with it, which moves the Copilot CLI to 1.0.115, the gh-aw firewall to
@@ -166,6 +164,11 @@ the v1.2.0 upgrade:
 
 ### Not adopted
 
+- The template's vision page (`docs/vision.md`, added in v1.2.0) and its
+  diagram assets (`docs/diagrams/assets/`). Its detailed diagram uses unofficial
+  GitHub marks and hand-drawn stand-ins for Microsoft products, which
+  constitution Principle II and DR-142 rule out here, and the harness doesn't
+  need the page (#21).
 - The template's own features (`specs/037-*`, `specs/038-*`), its
   `README.md` and `CHANGELOG.md`. Features `specs/001-*` to `specs/015-*`
   predate the harness and keep their sequential numbers without gate ledgers.
