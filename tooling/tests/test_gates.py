@@ -581,6 +581,17 @@ class ActionPinsTest(unittest.TestCase):
                 step = f"- {{name: {name}, uses: owner/example@{self.SHA}}} # v1.0.0"
                 self.assertEqual(self.refs(step), [step])
 
+    def test_quoted_uses_in_multiline_flow_mapping_requires_block_style(self):
+        step = '  name: Checkout, "uses": ./example'
+        self.assertEqual(self.refs(f"- {{\n{step}\n}}\n"), [step.strip()])
+        self.assertEqual(self.refs('- {\n  "uses": ./example\n}\n- uses: ./example\n'),
+                         ['"uses": ./example'])
+
+    def test_braces_in_multiline_flow_strings_do_not_change_flow_depth(self):
+        self.assertEqual(self.refs('- {name: "a\n  {b", run: echo ok}\n- uses: ./example\n'), [])
+        step = '  }b", "uses": ./example}'
+        self.assertEqual(self.refs(f'- {{name: "a\n{step}\n'), [step.strip()])
+
     def test_escaped_uses_keys_require_a_literal_block_key(self):
         for key in (r'"us\x65s"', r'"us\u0065s"', r'"us\U00000065s"', r'"\x75\u0073\U00000065s"'):
             with self.subTest(key=key):

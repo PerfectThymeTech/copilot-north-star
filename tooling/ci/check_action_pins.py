@@ -35,26 +35,27 @@ VERSION_COMMENT_RE = re.compile(r"^#\s*v?\d+(?:\.\d+)*\S*")
 BLOCK_SCALAR_RE = re.compile(r"""(?:^\s*-\s+|:\s+)[|>][-+0-9]*\s*$""")
 
 
-def _code(line: str) -> str:
-    """The line as the fallback key search sees it: the YAML comment removed (a `#` at the start or after
-    whitespace, outside quotes), and quoted scalars blanked unless they are `uses` keys. Double-quoted
-    keys may encode letters with numeric escapes. A quote inside plain text doesn't start a quoted scalar
-    and is blanked, so quoted text in a plain value never reads as a key."""
+def _code(line: str, flow_depth: int, plain: bool, quote: str) -> tuple[str, int, bool, str]:
+    """Return the line for the fallback key search and the updated flow state.
+
+    Strip YAML comments and blank quoted scalars unless they are `uses` keys. Double-quoted keys may
+    encode letters with numeric escapes. A quote inside plain text doesn't start a quoted scalar."""
     out, i, n = [], 0, len(line)
-    plain, flow_depth = False, 0
     while i < n:
         ch = line[i]
-        if ch == "#" and (i == 0 or line[i - 1].isspace()):
+        if not quote and ch == "#" and (i == 0 or line[i - 1].isspace()):
             break
         if plain and ch in "'\"":
             # Text inside a plain scalar, for example JSON in `run: echo '{"uses":"x"}'`: never a quoted key.
             out.append("_")
             i += 1
             continue
-        if not plain and ch in "'\"":
-            j, text = i + 1, []
+        if quote or (not plain and ch in "'\""):
+            continuing = bool(quote)
+            quote = quote or ch
+            j, text = (i if continuing else i + 1), []
             while j < n:
-                if ch == '"' and line[j] == "\\" and j + 1 < n:
+                if quote == '"' and line[j] == "\\" and j + 1 < n:
                     escape = HEX_ESCAPE_RE.match(line, j)
                     if escape:
                         codepoint = int(escape[0][2:], 16)
@@ -64,17 +65,18 @@ def _code(line: str) -> str:
                         text.append(line[j:j + 2])
                         j += 2
                     continue
-                if line[j] == ch:
-                    if ch == "'" and j + 1 < n and line[j + 1] == "'":
+                if line[j] == quote:
+                    if quote == "'" and j + 1 < n and line[j + 1] == "'":
                         text.append("''")
                         j += 2
                         continue
                     break
                 text.append(line[j])
                 j += 1
-            rest = line[j + 1:].lstrip()
-            is_uses_key = rest.startswith(":") and "".join(text) == "uses"
-            out.append(ch + ("uses" if is_uses_key else "") + ch)
+            is_uses_key = not continuing and line[j + 1:].lstrip().startswith(":") and "".join(text) == "uses"
+            out.append(quote + ("uses" if is_uses_key else "") + quote)
+            if j < n:
+                quote = ""
             i = j + 1
             continue
         following = line[i + 1:i + 2]
@@ -92,7 +94,7 @@ def _code(line: str) -> str:
             plain = plain or ch not in "-?" or not separated
         out.append(ch)
         i += 1
-    return "".join(out)
+    return "".join(out), flow_depth, bool(flow_depth and plain), quote if flow_depth else ""
 
 
 def _key_column(line: str) -> int:
@@ -111,6 +113,7 @@ def _key_column(line: str) -> int:
 def problems_in(text: str) -> list[tuple[int, str, str]]:
     found = []
     scalar_indent = None
+    flow_depth, plain, quote = 0, False, ""
     for lineno, line in enumerate(text.splitlines(), start=1):
         indent = len(line) - len(line.lstrip())
         if scalar_indent is not None:
@@ -118,12 +121,12 @@ def problems_in(text: str) -> list[tuple[int, str, str]]:
             if not line.strip() or indent > scalar_indent:
                 continue
             scalar_indent = None
-        match = USES_RE.match(line)
+        match = USES_RE.match(line) if not flow_depth else None
         if not match:
-            code = _code(line)
+            code, flow_depth, plain, quote = _code(line, flow_depth, plain, quote)
             if USES_KEY_RE.search(code):
                 found.append((lineno, line.strip(), "write `uses:` as a block mapping key on its own line"))
-            if BLOCK_SCALAR_RE.search(code):
+            if not flow_depth and BLOCK_SCALAR_RE.search(code):
                 scalar_indent = _key_column(line)
             continue
         ref, comment = match.group(2), (match.group(3) or "").strip()
