@@ -79,7 +79,7 @@ continue by themselves. Bring in the changes, then:
   repository variable `SDD_AUTO_CONTINUE` (default `off`). To turn on
   [automatic continuation](setup.md#automatic-continuation):
   `SDD_AUTO_CONTINUE=on tooling/repo/setup-repo.sh owner/repo`. This
-  repository uses `on`.
+  repository keeps it `off` and resumes paused sessions with `@copilot continue`.
 - **Run *Spec Kit sync* after merging.** The `agentic-sdd` preset and the
   `agentic` extension are 1.3.1: one pushed commit per task, one `tasks.md`
   phase (at most 10 tasks) per implement session, a time-budget check before
