@@ -13,11 +13,12 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
 
 - The agentic Spec-Driven Development harness from
   [PerfectThymeTech/agentic-engineering](https://github.com/PerfectThymeTech/agentic-engineering),
-  adopted from `main` at `cbdcb0a9a98c640d614b38db2f2c2d3954e31bbc`
-  (2026-12-08). That commit is template version 1.0.0 plus the template's
-  unreleased changes, so `tooling/TEMPLATE_VERSION` says `1.0.0`. For the next
-  upgrade ([versioning](docs/versioning.md)), diff from that commit, not from
-  the `v1.0.0` tag. The harness includes:
+  first adopted from `main` at `cbdcb0a9a98c640d614b38db2f2c2d3954e31bbc`
+  (2026-12-08, template 1.0.0 plus unreleased changes) and upgraded to
+  template release **v1.2.0** (`57f949f65c3738400d9dc30e161e80c2f5009c2f`,
+  2026-12-10; see **Changed**). `tooling/TEMPLATE_VERSION` says `1.2.0`, so
+  the next upgrade follows [versioning](docs/versioning.md) from the `v1.2.0`
+  tag. The harness includes:
   - custom agents `sdd-developer`, `spec-reviewer`, `review-triager`, and
     `idea-assessor`;
   - agentic workflows (SDD intake, Assess intake, spec-conformance review,
@@ -30,8 +31,8 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
     Spec Kit sync, and Copilot setup steps workflows, and Dependabot for
     action pins;
   - the Spec Kit 1.4.7 project in `.specify/` with the `git`, `github`, and
-    `assess` extensions, the `agentic` extension, and the `agentic-sdd` preset
-    (sources in `tooling/speckit/`), and the generated skills in
+    `assess` extensions, the `agentic` extension and the `agentic-sdd`
+    preset (both 1.3.1; sources in `tooling/speckit/`), and the generated skills in
     `.github/skills/`;
   - issue forms (feature request, idea assessment, bug), the Ideas discussion
     form, the pull request template, `REVIEW.md`, `CONTRIBUTING.md`,
@@ -41,21 +42,49 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
     ([process](docs/process.md), [assessment](docs/assessment.md),
     [devices](docs/devices.md), [setup](docs/setup.md),
     [research](docs/research.md), [versioning](docs/versioning.md),
-    [diagrams](docs/diagrams/overview.md)).
+    [vision](docs/vision.md), [diagrams](docs/diagrams/overview.md)).
 - Constitution 1.5.0: the Delivery Process section (D1–D7) adapts the
   template's principles I–VII and Technology Constraints to this repository.
 
 ### Changed
 
+- **Template v1.2.0** (was `cbdcb0a`), through the template's v1.1.0, v1.1.1,
+  and v1.2.0 releases ([upgrade notes](docs/versioning.md#upgrade-notes)),
+  applied with the documented `git diff | git apply --3way` and our
+  adaptations kept. What it brings:
+  - Implementation runs in bounded, pushed sessions: one commit per task,
+    one `tasks.md` phase (at most 10 tasks) per session, a time-budget check
+    (`gates.py budget`) before each task and loop round, and a clean pause.
+    `@copilot continue` starts the next session. Copilot setup steps record
+    the session start and allow the full 59 minutes (was 15).
+  - Optional automatic continuation (`SDD_AUTO_CONTINUE`, `off` here) and
+    intake assignment mode (`SDD_INTAKE_ASSIGN`, `auto` here), set by
+    `setup-repo.sh`.
+  - Review triage pushes its fixes with `GH_AW_AGENT_TOKEN`, so their checks
+    count; `triage: explain <question>`; decisions carried out at the round
+    limit; an escalated thread resolved without a decision keeps failing
+    `SDD gates`.
+  - `SDD gates` runs `tooling/ci` from the default branch and reads Actions
+    runs; the triage sweep waits for Copilot reviews more reliably and no
+    longer dispatches triage twice; *SDD conflicts* asks to update pull
+    requests that run an older copy of the review automation.
+  - Clarify asks about the structure of visual output, and the *Feature
+    request (SDD)* form has an optional *Expected visuals or UX* field.
+  - The *Every agent session* rules in `.github/copilot-instructions.md`, for
+    `@copilot` follow-up sessions that run without the custom agent; here
+    they re-run the documentation validator instead of tests.
+  - A harness vision page, [docs/vision.md](docs/vision.md). Not linked from
+    the root README, which stays the North Star landing page.
 - **gh-aw v1.4.8** (was v1.4.4), from Dependabot's `setup-cli` bump (#19). The
-  agentic workflow lock files and `.github/aw/actions-lock.json` are
-  recompiled. This moves the Copilot CLI to 1.0.115, the gh-aw firewall to
+  agentic workflow lock files and `.github/aw/actions-lock.json` are compiled
+  with it, which moves the Copilot CLI to 1.0.115, the gh-aw firewall to
   0.29.23, the MCP gateway to v0.5.17, and `actions/setup-node` to v7.2.0.
-  `GH_AW_VERSION` in `ci.yml` and the docs say v1.4.8. None of the release's
-  breaking changes apply: the workflows use no `goal: cost-speed`, no `repos`
-  next to `allowed-repos`, no `create-pull-request` review credentials, and
-  only the Copilot engine. v1.4.6 also fixes safe-output target authorization
-  bypasses.
+  `GH_AW_VERSION` in `ci.yml` and the docs say v1.4.8. The template still
+  compiles with v1.4.4, so its workflow changes in v1.2.0 were recompiled here
+  with v1.4.8. None of gh-aw's breaking changes apply: the workflows use no
+  `goal: cost-speed`, no `repos` next to `allowed-repos`, no
+  `create-pull-request` review credentials, and only the Copilot engine.
+  v1.4.6 also fixes safe-output target authorization bypasses.
 
 Adaptations of the template to a documentation repository:
 
@@ -93,13 +122,8 @@ Adaptations of the template to a documentation repository:
 
 ### Fixed
 
-Fixes to the adopted harness that upstream doesn't have yet:
+Fixes to the adopted harness that template v1.2.0 doesn't have yet:
 
-- `tooling/ci/check_action_pins.py` also checks flow-style (`- {uses: ...}`)
-  and quoted-key (`"uses": ...`) declarations, and reports `uses` forms it
-  can't read (a value on the next line, block scalars, aliases, tags) instead
-  of skipping them. In `.github/workflows/*.md` it checks only the
-  frontmatter, because the body is the agent's prompt.
 - `/speckit-agentic-pr` builds absolute artifact links
   (`https://github.com/<owner>/<repo>/blob/<head-sha>/...`), as
   `tooling/ci/status_block.py` does. The relative links it built resolved
@@ -107,22 +131,24 @@ Fixes to the adopted harness that upstream doesn't have yet:
 - `/speckit-agentic-pr` builds a new pull request body from
   `.github/pull_request_template.md`, including its constitution check,
   instead of a fixed layout that skipped it.
-- The implement and converge loops stop on an open question without marking it
-  answered when no answer exists. Before, a run without an answer could close
-  the human gate.
-- A scope change during converge reopens clarify, plan, tasks, analyze, and
-  approval, even if clarify finds nothing more to ask. Before, the old approval
-  could stand.
-- Regenerating tasks supersedes open analyze and approval questions and sets
-  `awaiting=agent`, as a plan change does. Before, the feature stayed blocked
-  on an obsolete approval question.
+- The implement loop stops on an open question without marking it answered
+  when no answer exists. Before, a run without an answer could close the
+  human gate.
 - Copilot setup steps provide PyYAML to `python3`. Spec Kit's `common.sh`
   needs it to resolve templates through the preset, and the Specify CLI's own
   copy is in its isolated uv environment.
-- **Assessment outcome** no longer half-applies a verdict from a merged fork
-  pull request, whose run has a read-only token. It skips the automatic job
-  for forks and fails with the `gh workflow run assess-outcome.yml -f pr=<n>`
-  command, which a maintainer runs from the default branch.
+
+Local fixes from #18 that the template now covers, replaced by its versions in
+the v1.2.0 upgrade:
+
+- The action pin check fails closed on quoted keys and flow mappings (template
+  #79), and skips `uses:` text in comments and block scalars.
+- A converge answer that changes scope reopens the design gates, and converge
+  stops without an explicit decision (template #76).
+- Changed tasks supersede open analyze questions and set `awaiting=agent`
+  (template #77).
+- *Assessment outcome* stops with a re-run command for a pull request from a
+  fork (template #78).
 
 ### Removed
 
