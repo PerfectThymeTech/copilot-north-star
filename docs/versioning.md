@@ -145,8 +145,8 @@ without action or stays off until you turn it on. Then:
   🔔, to assign Copilot from the issue's **Assign** → **Copilot** dialog with
   the agent, Claude Opus 5.5, and High. Later `@copilot` comments keep the
   task's model and effort (verified on #81), so one choice covers the whole
-  feature. This repository uses `manual`. To switch:
-  `SDD_INTAKE_ASSIGN=manual tooling/repo/setup-repo.sh owner/repo`.
+  feature. This repository uses `manual`. To switch to automatic assignment:
+  `SDD_INTAKE_ASSIGN=auto tooling/repo/setup-repo.sh owner/repo`.
 - **Models and cost.** `sdd-developer` and `idea-assessor` now run on Claude
   Opus 5.5 (their agent profiles and the intakes). Opus at High uses more AI
   credits than 1.0.0's Sonnet: #81's first session cost about 95 AIC, where
