@@ -592,6 +592,11 @@ class ActionPinsTest(unittest.TestCase):
         step = '  }b", "uses": ./example}'
         self.assertEqual(self.refs(f'- {{name: "a\n{step}\n'), [step.strip()])
 
+    def test_quoted_uses_in_anchored_flow_mapping_requires_block_style(self):
+        step = '- &checkout {"uses": ./example}'
+        self.assertEqual(self.refs(step), [step])
+        self.assertEqual(self.refs('- &named {"name": "uses: in text"}'), [])
+
     def test_escaped_uses_keys_require_a_literal_block_key(self):
         for key in (r'"us\x65s"', r'"us\u0065s"', r'"us\U00000065s"', r'"\x75\u0073\U00000065s"'):
             with self.subTest(key=key):

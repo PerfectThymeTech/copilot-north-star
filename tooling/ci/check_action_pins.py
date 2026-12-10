@@ -26,6 +26,7 @@ USES_RE = re.compile(r"""^\s*(?:-\s+)?(["']?)uses\1:\s*["']?([^"'\s#]+)["']?\s*(
 # YAML also allows the value right after the colon (`{"uses":"..."}`).
 USES_KEY_RE = re.compile(r"""(?:^|[\s{\[,])(?:uses\s*:(?=\s|$|[,\]}])|(["'])uses\1\s*:)""")
 HEX_ESCAPE_RE = re.compile(r"\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8})")
+ANCHOR_RE = re.compile(r"&[^\s\[\]{},]+")
 SHA_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[^@\s]+)?@[0-9a-f]{40}$")
 DOCKER_RE = re.compile(r"^docker://[^@\s]+@sha256:[0-9a-f]{64}$")
 VERSION_COMMENT_RE = re.compile(r"^#\s*v?\d+(?:\.\d+)*\S*")
@@ -78,6 +79,11 @@ def _code(line: str, flow_depth: int, plain: bool, quote: str) -> tuple[str, int
             if j < n:
                 quote = ""
             i = j + 1
+            continue
+        if not plain and ch == "&" and (anchor := ANCHOR_RE.match(line, i)):
+            # An anchor decorates the next node; it isn't a plain scalar.
+            out.append(" ")
+            i = anchor.end()
             continue
         following = line[i + 1:i + 2]
         separated = not following or following.isspace()
