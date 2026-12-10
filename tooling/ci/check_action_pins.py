@@ -6,17 +6,9 @@ Allowed forms:
   ./local/action                                    (same repository)
   docker://image@sha256:<64-hex digest>
 
-A `uses` key is found in block style (`uses: ref`, `- uses: ref`) and in flow
-style (`- {uses: ref, with: {...}}`), with a plain, single-quoted, or
-double-quoted key and value. The reference must be on the same line as its
-key; other forms (a value on the next line, block scalars, aliases, tags) are
-reported as unsupported instead of being skipped. The version comment ends the
-line.
-
 Scans .github/workflows/*.yml|yaml (including the compiled agentic workflow
-locks, *.lock.yml), the frontmatter of the agentic workflow sources
-(.github/workflows/*.md, whose frontmatter can contain steps), and
-.github/actions/**/action.yml|yaml.
+locks, *.lock.yml), the agentic workflow sources (.github/workflows/*.md,
+whose frontmatter can contain steps), and .github/actions/**/action.yml|yaml.
 Usage: check_action_pins.py [paths...]
 """
 
@@ -26,72 +18,141 @@ import re
 import sys
 from pathlib import Path
 
-# A `uses` key at the start of a line (block style, after indentation and an
-# optional "- ") or after "{" or "," (flow style); the key may be quoted.
-KEY_RE = re.compile(r"""(?:^[ \t]*(?:-[ \t]+)?|(?P<flow>[{,])[ \t]*)(?P<q>["']?)uses(?P=q)[ \t]*:(?=\s|$)""")
-QUOTED_RE = re.compile(r""""([^"\\]*)"|'([^']*)'""")
-PLAIN_BLOCK_RE = re.compile(r"[^\s#]+")
-PLAIN_FLOW_RE = re.compile(r"[^\s#,{}\[\]]+")
-COMMENT_RE = re.compile(r"(?:^|\s)(#.*)$")
+# A `uses` key in block style; the key itself may be quoted (`"uses": ...`).
+USES_RE = re.compile(r"""^\s*(?:-\s+)?(["']?)uses\1:\s*["']?([^"'\s#]+)["']?\s*(#.*)?$""")
+# Any other `uses` key, for example in a flow mapping (`- {uses: ...}`). Those forms aren't parsed,
+# so they fail closed instead of passing unchecked.
+# An unquoted key's colon is followed by whitespace (or ends the line or a flow item); after a quoted key,
+# YAML also allows the value right after the colon (`{"uses":"..."}`).
+USES_KEY_RE = re.compile(r"""(?:^|[\s{\[,])(?:uses\s*:(?=\s|$|[,\]}])|(["'])uses\1\s*:)""")
+HEX_ESCAPE_RE = re.compile(r"\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8})")
+ANCHOR_RE = re.compile(r"&[^\s\[\]{},]+")
+# A node tag (`!!map`, `!local`, `!<tag:yaml.org,2002:map>`) decorates the next node, like an anchor.
+TAG_RE = re.compile(r"!(?:<[^>\s]*>|[^\s\[\]{},]*)")
 SHA_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[^@\s]+)?@[0-9a-f]{40}$")
 DOCKER_RE = re.compile(r"^docker://[^@\s]+@sha256:[0-9a-f]{64}$")
 VERSION_COMMENT_RE = re.compile(r"^#\s*v?\d+(?:\.\d+)*\S*")
-UNSUPPORTED = "unsupported `uses` form: put a plain or quoted reference on the same line as `uses:`"
 
 
-def references(line: str) -> list[tuple[str | None, str]]:
-    """Each `uses` value on the line, with the line's trailing comment. The value is
-    None when it isn't a plain or quoted scalar on this line."""
-    found = []
-    for key in KEY_RE.finditer(line):
-        rest = line[key.end():]
-        start = key.end() + len(rest) - len(rest.lstrip(" \t"))
-        quoted = QUOTED_RE.match(line, start)
-        plain = (PLAIN_FLOW_RE if key.group("flow") else PLAIN_BLOCK_RE).match(line, start)
-        if quoted:
-            ref, end = quoted.group(1) if quoted.group(1) is not None else quoted.group(2), quoted.end()
-        elif plain and line[start] not in "|>*&!'\"[{":
-            ref, end = plain.group(0), plain.end()
-        else:
-            ref, end = None, start
-        tail = line[end:]
-        if ref is not None and not key.group("flow") and tail.strip() and not tail.lstrip().startswith("#"):
-            ref = None
-        comment = COMMENT_RE.search(tail)
-        found.append((ref, comment.group(1).strip() if comment else ""))
-    return found
+# A line that starts a block scalar (`run: |`, `- >-`): the more indented lines after it are text.
+BLOCK_SCALAR_RE = re.compile(r"""(?:^\s*-\s+|:\s+)[|>][-+0-9]*\s*$""")
+
+
+def _code(line: str, flow_depth: int, plain: bool, quote: str) -> tuple[str, int, bool, str]:
+    """Return the line for the fallback key search and the updated flow state.
+
+    Strip YAML comments and blank quoted scalars unless they are `uses` keys. Double-quoted keys may
+    encode letters with numeric escapes. A quote inside plain text doesn't start a quoted scalar."""
+    out, i, n = [], 0, len(line)
+    while i < n:
+        ch = line[i]
+        if not quote and ch == "#" and (i == 0 or line[i - 1].isspace()):
+            break
+        if plain and ch in "'\"":
+            # Text inside a plain scalar, for example JSON in `run: echo '{"uses":"x"}'`: never a quoted key.
+            out.append("_")
+            i += 1
+            continue
+        if quote or (not plain and ch in "'\""):
+            continuing = bool(quote)
+            quote = quote or ch
+            j, text = (i if continuing else i + 1), []
+            while j < n:
+                if quote == '"' and line[j] == "\\" and j + 1 < n:
+                    escape = HEX_ESCAPE_RE.match(line, j)
+                    if escape:
+                        codepoint = int(escape[0][2:], 16)
+                        text.append(chr(codepoint) if codepoint <= 0x10FFFF else escape[0])
+                        j = escape.end()
+                    else:
+                        text.append(line[j:j + 2])
+                        j += 2
+                    continue
+                if line[j] == quote:
+                    if quote == "'" and j + 1 < n and line[j + 1] == "'":
+                        text.append("''")
+                        j += 2
+                        continue
+                    break
+                text.append(line[j])
+                j += 1
+            is_uses_key = not continuing and line[j + 1:].lstrip().startswith(":") and "".join(text) == "uses"
+            out.append(quote + ("uses" if is_uses_key else "") + quote)
+            if j < n:
+                quote = ""
+            i = j + 1
+            continue
+        if not plain and ch == "&" and (anchor := ANCHOR_RE.match(line, i)):
+            # An anchor decorates the next node; it isn't a plain scalar.
+            out.append(" ")
+            i = anchor.end()
+            continue
+        if not plain and ch == "!" and (tag := TAG_RE.match(line, i)):
+            # So does a tag, for example `- !!map {"uses": ...}`.
+            out.append(" ")
+            i = tag.end()
+            continue
+        following = line[i + 1:i + 2]
+        separated = not following or following.isspace()
+        if not plain and ch in "[{":
+            flow_depth += 1
+        elif flow_depth and ch in ",]}":
+            if ch != ",":
+                flow_depth -= 1
+            plain = False
+        elif ch == ":" and (not plain or separated or (flow_depth and following in ",[]{}")):
+            plain = False
+        elif not ch.isspace():
+            # `-` and `?` are indicators only before a node and followed by separation.
+            plain = plain or ch not in "-?" or not separated
+        out.append(ch)
+        i += 1
+    # A quoted scalar can span lines in block style too, so its quote stays open on the next line.
+    return "".join(out), flow_depth, bool(flow_depth and plain), quote
+
+
+def _key_column(line: str) -> int:
+    """The column a block scalar's text must be indented beyond: the key's (after `- `), or the dash's
+    for a bare `- |` item."""
+    indent = len(line) - len(line.lstrip())
+    rest = line.lstrip()
+    if rest.startswith("-") and rest[1:2] in (" ", ""):
+        inner = rest[1:].lstrip()
+        if inner[:1] in ("|", ">"):
+            return indent
+        return indent + len(rest) - len(inner)
+    return indent
 
 
 def problems_in(text: str) -> list[tuple[int, str, str]]:
     found = []
+    scalar_indent = None
+    flow_depth, plain, quote = 0, False, ""
     for lineno, line in enumerate(text.splitlines(), start=1):
-        for ref, comment in references(line):
-            if ref is None:
-                found.append((lineno, line.strip(), UNSUPPORTED))
+        indent = len(line) - len(line.lstrip())
+        if scalar_indent is not None:
+            # Inside a block scalar (for example a `run: |` script), `uses:` is text, not a key.
+            if not line.strip() or indent > scalar_indent:
                 continue
-            if ref.startswith("./"):
-                continue
-            if DOCKER_RE.match(ref):
-                continue
-            if not SHA_RE.match(ref):
-                found.append((lineno, ref, "pin to a full 40-character commit SHA"))
-            elif not VERSION_COMMENT_RE.match(comment):
-                found.append((lineno, ref, "add a trailing version comment, for example `# v1.2.3`"))
+            scalar_indent = None
+        match = USES_RE.match(line) if not flow_depth and not quote else None
+        if not match:
+            code, flow_depth, plain, quote = _code(line, flow_depth, plain, quote)
+            if USES_KEY_RE.search(code):
+                found.append((lineno, line.strip(), "write `uses:` as a block mapping key on its own line"))
+            if not flow_depth and BLOCK_SCALAR_RE.search(code):
+                scalar_indent = _key_column(line)
+            continue
+        ref, comment = match.group(2), (match.group(3) or "").strip()
+        if ref.startswith("./"):
+            continue
+        if DOCKER_RE.match(ref):
+            continue
+        if not SHA_RE.match(ref):
+            found.append((lineno, ref, "pin to a full 40-character commit SHA"))
+        elif not VERSION_COMMENT_RE.match(comment):
+            found.append((lineno, ref, "add a trailing version comment, for example `# v1.2.3`"))
     return found
-
-
-def yaml_text(path: Path, text: str) -> str:
-    """The YAML to scan: the whole file, or the frontmatter of a Markdown workflow
-    source (its body is the agent's prompt). Line numbers are kept."""
-    if path.suffix != ".md":
-        return text
-    lines = text.splitlines()
-    if not lines or lines[0].strip() != "---":
-        return ""
-    for index, line in enumerate(lines[1:], start=1):
-        if line.strip() == "---":
-            return "\n".join(lines[:index])
-    return "\n".join(lines)
 
 
 def default_files(root: Path) -> list[Path]:
@@ -108,7 +169,7 @@ def main(argv: list[str]) -> int:
     files = [Path(p) for p in argv] or default_files(Path("."))
     failures = 0
     for path in files:
-        for lineno, ref, hint in problems_in(yaml_text(path, path.read_text(encoding="utf-8"))):
+        for lineno, ref, hint in problems_in(path.read_text(encoding="utf-8")):
             print(f"::error file={path.as_posix()},line={lineno}::{ref}: {hint}")
             failures += 1
     if failures:
