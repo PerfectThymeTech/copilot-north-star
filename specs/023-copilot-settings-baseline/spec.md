@@ -101,7 +101,7 @@ The AI council and the platform owner see which settings are adjustable North St
 
 - **FR-001**: The North Star MUST have one settings register page for Copilot > Settings in the Microsoft 365 admin center: a new section 05 page, `docs/05-security-compliance-responsible-ai/copilot-settings-baseline.md`, next to the control baseline, which links to it from its default settings.
 - **FR-002**: The register MUST have one row for every entry Microsoft Learn lists under Copilot > Settings (User access, Data access, Copilot actions, Other settings) and for the Copilot app experience controls on the verification date, plus the Cloud Policy settings it links to for web search and for Copilot Pages and Copilot Notebooks. Each row MUST take exactly one of these treatments:
-  - **North Star value**: configurable entries in scope, including Search, the Create brand kit, and the code previews Cloud Policy (valued with Pages and Notebooks).
+  - **North Star value**: configurable entries in scope, including the Create brand kit and the code previews Cloud Policy (valued with Pages and Notebooks).
   - **Fixed by Microsoft**: entries that inform but don't configure, such as Copilot in Bing, Edge, and Windows, and Pin Copilot Chat (FR-010).
   - **Link to its home**: entries another baseline or service owns: Copilot in Edge and the Copilot key (Edge, Windows, and client policies, #34), Copilot pay-as-you-go billing (#36), Data security and compliance (Purview), and the rows FR-007 names.
   - **Out of scope, with a link**: Copilot in Power Platform and Dynamics 365, and Microsoft Security Copilot.

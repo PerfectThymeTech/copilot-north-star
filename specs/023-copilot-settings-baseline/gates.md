@@ -46,3 +46,4 @@ on the human's behalf.
 - 2026-12-11 — specified from issue #23; facts checked on Microsoft Learn 2026-12-11
 - 2026-12-11 — clarify round 1: 5 question(s) posted
 - 2026-12-11 — clarify round 1: 5 answered, 0 deferred
+- 2026-12-11 — clarify round 2: 4 question(s) posted
