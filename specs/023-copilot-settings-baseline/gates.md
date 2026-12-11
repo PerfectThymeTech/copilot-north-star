@@ -1,9 +1,9 @@
 ---
 feature: 023-copilot-settings-baseline
 issue: 23
-awaiting: human
+awaiting: agent
 clarify: in-progress
-clarify_rounds: 1
+clarify_rounds: 2
 plan: pending
 tasks: pending
 analyze: pending
@@ -47,3 +47,4 @@ on the human's behalf.
 - 2026-12-11 — clarify round 1: 5 question(s) posted
 - 2026-12-11 — clarify round 1: 5 answered, 0 deferred
 - 2026-12-11 — clarify round 2: 4 question(s) posted
+- 2026-12-11 — clarify round 2: 4 answered, 0 deferred
