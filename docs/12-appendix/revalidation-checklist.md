@@ -55,6 +55,43 @@ Pages to update: [Security, compliance, and responsible AI](../05-security-compl
 - [ ] E3 versus E5 split for Purview capabilities used by Copilot [S-236], [S-102].
 - [ ] ISO/IEC 42001 scope (Copilot Cowork listed or not) and Compliance Manager templates [S-234], [S-235].
 - [ ] Built-in prompt injection and jailbreak protections [S-117].
+
+## Copilot settings register items
+
+Pages to update: [Copilot settings baseline](../05-security-compliance-responsible-ai/copilot-settings-baseline.md). One item per register row: re-check what it names on Microsoft Learn, then update the row's values, status, and verification date.
+
+- [ ] New or removed entries: compare the Copilot > Settings entries on Microsoft Learn with the register's rows, and add a row for each new entry or retire a removed one [S-486].
+- [ ] Copilot Frontier: the path under View all, the default (not stated on Learn on 2026-12-11), the *Specific users and groups* option, the roles that can set it, and the 3-hour propagation [S-223], [S-486].
+- [ ] Microsoft Copilot self-service purchases: the path, the Allow default for new products, the trials-only option, the Billing Administrator role through the MSCommerce PowerShell module, and the 72-hour propagation [S-486], [S-580], [S-587].
+- [ ] Pin Microsoft Copilot Chat: Copilot Chat is still pinned and can't be unpinned [S-493].
+- [ ] Pin the Microsoft Copilot app to the Windows taskbar: the path, the Do not pin default, the scope options (all devices, paid Copilot users, or selected groups), the Intune Administrator role, the Intune-managed Windows 11 requirement, and the 8-hour propagation [S-486], [S-579].
+- [ ] Microsoft Copilot in admin centers: the path, the On default with the pre-installed Microsoft 365 Admin agent, whether a group scope is now documented, and the AI Administrator role [S-486], [S-573].
+- [ ] Copilot in Bing, Edge, and Windows: the entry is still information only, with no control on this page [S-486].
+- [ ] Copilot in Edge: the Edge configuration policy path, and whether #34 has published the value; then replace the deferral with a link [S-486].
+- [ ] Copilot pay-as-you-go billing: the Billing & usage path, the Off default, the AI Administrator and Billing Administrator roles, and whether #36 has published the value [S-066], [S-486].
+- [ ] Access to usage-based billing experiences: whether the entry now appears on the Learn page, and whether #27 has published the value [S-063].
+- [ ] Microsoft Security Copilot: whether the entry still appears and still opens the Security Copilot portal [S-486], [S-555].
+- [ ] Agents: the Data access path, and whether #24 has published the value [S-486].
+- [ ] AI providers operating as Microsoft subprocessors: the path, the AI Administrator role, and the provider list against the control baseline default settings [S-486].
+- [ ] AI providers operating as independent processors: the path, the AI Administrator role, and the provider list against the control baseline default settings [S-486].
+- [ ] Web search for Microsoft Copilot and Microsoft Copilot Chat: the Cloud Policy name, the default in commercial tenants, the Office Apps Administrator role, and a documented propagation time [S-230], [S-486].
+- [ ] Azure DevOps data in Microsoft 365 Copilot: the path, the default and license (not stated on Learn on 2026-12-11), the users and groups options, the AI Administrator role, and the Limited status [S-486].
+- [ ] People Skills in Microsoft Copilot: both paths, the setup default and user opt-out, the AI Administrator and Knowledge Administrator roles, the E3 and E5 inferencing scope, and the 24-hour (72 end to end) propagation [S-486], [S-581], [S-590].
+- [ ] Recommendations for Microsoft Copilot licensing: the path, the default (not stated on Learn on 2026-12-11), the AI Administrator role and the license-management permissions needed to view it, and the 72-hour report time [S-157], [S-486].
+- [ ] Data security and compliance: the Microsoft Purview shortcuts the entry opens [S-486].
+- [ ] Copilot in Power Platform and Dynamics 365: the entry still opens the Power Platform admin center [S-486], [S-557].
+- [ ] Copilot image generation: the path, the default (not stated on Learn on 2026-12-11), the AI Administrator role, and the supported experiences [S-486].
+- [ ] Screen and camera sharing: the path, the default (not stated on Learn on 2026-12-11), the AI Administrator role, and DLP and audit coverage of shared screen and camera content [S-486], [S-582].
+- [ ] Advanced package uploads: the path, the default (not stated on Learn on 2026-12-11), the All users, No users, and Specific users or groups options, and the AI Administrator role [S-486], [S-578].
+- [ ] Copilot in Teams meetings: the Teams admin center shortcut, and whether #35 has published the value [S-486].
+- [ ] Copilot custom dictionary: the path, the tenant-only scope, the AI Administrator role, the license, and the 24-hour availability [S-486], [S-583].
+- [ ] Copilot diagnostics logs: the path, the one-user-per-submission scope, and whether a role narrower than Global Administrator is documented [S-486], [S-584].
+- [ ] Search: the Search & intelligence path, the item insights default, the Search Administrator role and the Global Administrator requirement for item insights, and the 48-hour propagation [S-486], [S-586], [S-588], [S-589].
+- [ ] Create (brand kit): the two Cloud Policy names, their defaults (*Restrict brand kit creation* not stated on Learn on 2026-12-11), the one-group-per-policy scope, the Office Apps Administrator role, and the organization assets library requirement [S-486], [S-585].
+- [ ] Copilot key: the Windows policy and Intune settings catalog path, and whether #34 has published the value [S-486].
+- [ ] Create and view Copilot Pages and Copilot Notebooks: the Cloud Policy name, the Enabled default, the Office Apps Administrator role, the propagation times, and the `Loop` application name in Purview and audit [S-486], [S-575], [S-576], [S-577].
+- [ ] Enable code previews for AI-generated content in Microsoft Copilot Chat and Copilot Pages: the Cloud Policy name, the Enabled default, the Office Apps Administrator role, and the propagation times [S-575].
+
 ## Extensibility items
 
 Pages to update: [Extensibility](../06-extensibility/index.md) and its subpages.
