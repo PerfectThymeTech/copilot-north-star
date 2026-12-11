@@ -1,13 +1,13 @@
 ---
 feature: 023-copilot-settings-baseline
 issue: 23
-awaiting: agent
+awaiting: human
 clarify: passed
 clarify_rounds: 2
 plan: done
 tasks: done
-analyze: pending
-analyze_passes: 1
+analyze: passed
+analyze_passes: 2
 accepted_risks: 0
 approval: pending
 approved_by:
@@ -57,3 +57,9 @@ on the human's behalf.
 - 2026-12-11 — clarify passed after 2 round(s); fresh scan after analyze pass 1 answers found no remaining questions (US1 scenario 1 and SC-001 aligned with Q3)
 - 2026-12-11 — plan created or updated
 - 2026-12-11 — tasks created or updated
+- 2026-12-11 — spec.md changed: US3 independent test aligned with Q3; T005 aligned with the DR-144 contract (Q1, Q2); clarify, plan, tasks, analyze reopened
+- 2026-12-11 — clarify passed after 2 round(s); fresh scan found no remaining questions
+- 2026-12-11 — plan created or updated
+- 2026-12-11 — tasks created or updated
+- 2026-12-11 — analyze pass 2: no unresolved findings
+- 2026-12-11 — analyze passed after 2 pass(es); waiting for approval

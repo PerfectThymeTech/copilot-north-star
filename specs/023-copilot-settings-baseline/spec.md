@@ -82,7 +82,7 @@ The AI council and the platform owner see which settings are adjustable North St
 
 **Why this priority**: The control baseline rule (the AI council decides, for a documented reason) has to extend to every setting that changes a data flow, a provider, or a user-facing AI capability, not only the four it covers today, without sending routine operational changes to the council.
 
-**Independent Test**: For each row, confirm that the deviation condition and the approver (AI council or platform owner) are stated in one line.
+**Independent Test**: For each row with a North Star value, confirm that the deviation condition and the approver (AI council or platform owner) are stated in one line; Fixed by Microsoft and Linked elsewhere rows state the approver "none" and the fixed deviation text.
 
 **Acceptance Scenarios**:
 
