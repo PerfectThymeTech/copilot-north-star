@@ -84,3 +84,5 @@ on the human's behalf.
 - 2026-12-11 — resumed: T018 (Phase 5: User Story 3)
 - 2026-12-11 — implement session: T018–T020 (Phase 5: User Story 3)
 - 2026-12-11 — paused after T020: Phase 5: User Story 3 done
+- 2026-12-11 — resumed: T021 (Phase 6: Polish and cross-cutting)
+- 2026-12-11 — implement session: T021–T023 (Phase 6: Polish and cross-cutting)
