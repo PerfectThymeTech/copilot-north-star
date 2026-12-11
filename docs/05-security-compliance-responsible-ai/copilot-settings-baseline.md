@@ -121,6 +121,86 @@ The AI Administrator and the platform owner configure a new tenant from this pag
 
 ## Diagrams
 
+### D-05-21 – Copilot settings map
+
+**Tier**: generic
+
+```mermaid
+flowchart LR
+    ADM["Admin center Copilot settings"]
+    subgraph UA["User access"]
+        UA1("Copilot Frontier: Scoped")
+        UA2>"Microsoft Copilot self-service purchases: Off"]
+        UA3(["Pin Microsoft Copilot Chat: Fixed"])
+        UA4["Pin the Microsoft Copilot app to the Windows taskbar: On"]
+        UA5{{"Microsoft Copilot in admin centers: Off until evaluated"}}
+        UA6(["Copilot in Bing, Edge, and Windows: Fixed"])
+        UA7[/"Copilot in Edge: Linked"/]
+        UA8[/"Copilot pay-as-you-go billing: Linked"/]
+        UA9[/"Access to usage-based billing experiences: Linked"/]
+        UA10[/"Microsoft Security Copilot: Linked"/]
+    end
+    subgraph DA["Data access"]
+        DA1[/"Agents: Linked"/]
+        DA2[/"AI providers operating as Microsoft subprocessors: Linked"/]
+        DA3[/"AI providers operating as independent processors: Linked"/]
+        DA4[/"Web search for Microsoft Copilot and Microsoft Copilot Chat: Linked"/]
+        DA5{{"Azure DevOps data in Microsoft 365 Copilot: Off until evaluated"}}
+        DA6{{"People Skills in Microsoft Copilot: Off until evaluated"}}
+        DA7["Recommendations for Microsoft Copilot licensing: On"]
+        DA8[/"Data security and compliance: Linked"/]
+        DA9[/"Copilot in Power Platform and Dynamics 365: Linked"/]
+    end
+    subgraph CA["Copilot actions"]
+        CA1["Copilot image generation: On"]
+        CA2{{"Screen and camera sharing: Off until evaluated"}}
+        CA3("Advanced package uploads: Scoped")
+        CA4[/"Copilot in Teams meetings: Linked"/]
+    end
+    subgraph OS["Other settings"]
+        OS1["Copilot custom dictionary: On"]
+        OS2>"Copilot diagnostics logs: Off"]
+    end
+    subgraph AP["Copilot app"]
+        AP1[/"Search: Linked"/]
+        AP2["Create (brand kit): On"]
+        AP3[/"Copilot key: Linked"/]
+        AP4["Create and view Copilot Pages and Copilot Notebooks: On"]
+        AP5["Enable code previews for AI-generated content in Microsoft Copilot Chat and Copilot Pages: On"]
+    end
+    subgraph SV["Services that hold the value or the control"]
+        OP["Office app policy service"]
+        MA["Meetings admin"]
+        BM["Browser management"]
+        CP["Compliance portal"]
+        EE["Employee experience admin"]
+        BI["Billing"]
+        LC["Low-code admin"]
+        SA["Security AI portal"]
+        SR["Search admin"]
+        DM["Device management"]
+    end
+    ADM --> UA & DA & CA & OS & AP
+    DA4 & AP2 & AP4 & AP5 -.-> OP
+    CA4 -.-> MA
+    UA7 -.-> BM
+    DA8 -.-> CP
+    DA6 -.-> EE
+    UA8 -.-> BI
+    DA9 -.-> LC
+    UA10 -.-> SA
+    AP1 -.-> SR
+    UA4 & AP3 -.-> DM
+```
+
+**Legend**: Shapes and tags show each row's value class: rectangle "On" (on for everyone in scope from Foundation), rounded rectangle "Scoped" (on only for named groups), hexagon "Off until evaluated", flag "Off" (a decided Off at every stage), stadium "Fixed" (Microsoft enforces it), and parallelogram "Linked" (another page, companion baseline, or service holds the value). Solid arrows group the settings by admin center category; dashed arrows point to the service that holds the value or the control.
+
+**Caption**: Supports deciding which Copilot settings to set, scope, keep off until evaluated, or leave to another home.
+
+**Description**: The admin center's Copilot settings fall into five categories. In User access, Copilot Frontier is scoped to a group, self-service purchases are a decided Off, the Copilot Chat pin and Copilot in Bing, Edge, and Windows are fixed by Microsoft, the taskbar pin is on, and Microsoft Copilot in admin centers stays off until evaluated; Copilot in Edge, pay-as-you-go billing, usage-based billing, and Microsoft Security Copilot are linked elsewhere. In Data access, Azure DevOps data and People Skills stay off until evaluated, licensing recommendations are on, and Agents, both AI provider settings, web search, data security and compliance, and Copilot in Power Platform and Dynamics 365 are linked elsewhere. In Copilot actions, image generation is on, screen and camera sharing stays off until evaluated, advanced package uploads are scoped, and Copilot in Teams meetings is linked elsewhere. In Other settings, the custom dictionary is on and diagnostics logs are a decided Off. In the Copilot app, Search and the Copilot key are linked elsewhere, and the brand kit, Pages and Notebooks, and code previews are on. Ten services hold values or controls outside the page: the Office app policy service (web search, brand kit, Pages and Notebooks, code previews), meetings admin, browser management, the compliance portal, employee experience admin (People Skills), billing, low-code admin, the security AI portal, search admin, and device management (taskbar pin, Copilot key).
+
+**Sources**: Facts only: [S-486], [S-575], [S-585], [S-588].
+
 ## Security, governance, and measurement implications
 
 ## Known limitations and status
