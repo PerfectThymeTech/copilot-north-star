@@ -11,7 +11,7 @@ analyze_passes: 2
 accepted_risks: 0
 approval: approved
 approved_by: marvinbuss
-implement: in-progress
+implement: done
 converge: pending
 converge_passes: 0
 converge_gap_passes: 0
@@ -88,3 +88,4 @@ on the human's behalf.
 - 2026-12-11 — implement session: T021–T023 (Phase 6: Polish and cross-cutting)
 - 2026-12-11 — T022 quickstart review checks: 10 of 10 pass, no fixes needed (results in the PR description)
 - 2026-12-11 — T023 constitution check: principles I-V pass; engineering projects page affected: yes (T017)
+- 2026-12-11 — implementation complete
