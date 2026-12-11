@@ -32,15 +32,24 @@ Phase 0 of the plan. All facts were checked on Microsoft Learn (and one Microsof
 | Web search for Microsoft Copilot and Copilot Chat | Cloud Policy *Allow web search in Copilot*, users or groups; three options; not configured means available unless optional connected experiences are disabled; Office Apps admin; propagation not stated for this policy. Page 2026-11-19. | [S-230], [S-486] |
 | Copilot in Bing, Edge, and Windows | Information only; the settings page isn't where it's configured. | [S-486] |
 
+**Entry re-check (T001, 2026-12-11).** [S-486] (updated 2026-11-04) was compared entry by entry against the rows in [contracts/register-page.md](./contracts/register-page.md):
+
+- **Missing entries**: none. Every entry in the four categories, the *View all* entries, and the Microsoft Copilot app experience controls has a row. The app's *Chat* and *Agents* controls point to *Pin Microsoft Copilot Chat* and the Data access *Agents* entry, so they add no rows. *Access to usage-based billing experiences* is still not on the page.
+- **Category corrections**: *Copilot in Power Platform and Dynamics 365* is under Data access, and *Copilot in Teams meetings* is under Copilot actions. *Microsoft Security Copilot* is a note under the User access table, shown only if its entry appears. The three rows stay in T009; only their Category field changes.
+- **Exact names (FR-003)**: *Pin the Microsoft Copilot app to the Windows taskbar* and *Web search for Microsoft Copilot and Microsoft Copilot Chat*. The register uses these names. T007 and T008 keep their shorter labels, which name the same rows.
+- **Name variant**: [S-584] calls the setting *Copilot diagnostic logs*; the register uses the anchor's name, *Copilot diagnostics logs*.
+- **Path note**: [S-486] gives no path for *Advanced package uploads* and links to S-578, which gives the path.
+
 ## R3. Value changes against the adopted values
 
 - **Decision**: No adopted North Star value changes (FR-009). Research adds realization details, which the rows record:
   - Frontier: "Specific users and groups" with `<frontier-subset>` (the section 07 Frontier subset); regulated business units stay out while Frontier lacks ISO and HIPAA BAA coverage (deviation note).
   - Taskbar pin: "Pin for all devices" at the section 07 Copilot Chat launch; role Intune Administrator, not AI Administrator.
-  - Self-service purchases: "Do not allow"; the role is Global Administrator per the commerce pages.
-  - Diagnostics logs: Global Administrator per Learn's steps.
+  - Self-service purchases: "Do not allow". Role (T001): Billing Administrator, through the MSCommerce PowerShell module, where Global or Billing Administrator can change product policies [S-587]. Global Administrator is needed only for the *Settings > Org settings > Self-service trials and purchases* page [S-580]. Learn doesn't name a role for the Copilot > Settings entry, so the Foundation verification records which role the tenant accepts there.
+  - Diagnostics logs: Global Administrator (T001). No narrower role is documented: the only steps, in [S-584], sign in as a Global Admin, and neither [S-486] nor the feedback policy page names a role for this setting. The Role cell gives that reason.
   - People Skills: "Off" means don't complete setup; the rollback note warns that turning user experiences off deletes historical data.
   - Brand kit: both Cloud Policies set to `<brand-managers>`.
+  - Search (T001): Search Administrator for the Microsoft Search settings under *Settings > Search & intelligence* [S-588]. Global Administrator only for item insights, which Learn says requires it [S-589]. The row is Linked elsewhere, and its Role cell names both roles with that reason.
   - Admin agent: the clarified value stays tenant-wide on the setting. Scoping the agent in Agents > Registry belongs to the Agent 365 settings baseline (#24), so the row links there for it.
 - **Rationale**: Each fact refines how the value is applied; none contradicts the value or its reason.
 - **Accepted** (analyze Q4): the refinements stand. T001 also looks for a narrower documented role wherever a row names Global Administrator (self-service purchases, diagnostics logs, Search), and records Global Administrator only where Learn requires it, with the reason in the Role cell.
@@ -69,6 +78,11 @@ Phase 0 of the plan. All facts were checked on Microsoft Learn (and one Microsof
 | S-584 | Enable feedback for declarative agents (diagnostics logs) | https://learn.microsoft.com/en-us/plugins/declarative-agent-enable-feedback |
 | S-585 | Configure brand kit governance and organizational assets | https://learn.microsoft.com/en-us/copilot/implement/configure-brand-kit-governance-organizational-assets |
 | S-586 | Item insights overview | https://learn.microsoft.com/en-us/graph/item-insights-overview |
+| S-587 | Use AllowSelfServicePurchase for the MSCommerce PowerShell module | https://learn.microsoft.com/en-us/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell |
+| S-588 | Set up Microsoft Search | https://learn.microsoft.com/en-us/microsoftsearch/setup-microsoft-search |
+| S-589 | Customize item insights privacy in Microsoft Graph | https://learn.microsoft.com/en-us/graph/insights-customize-item-insights-privacy |
+
+T001 added S-587 to S-589 for the role results in R3. T004 adds them to the source register with the rest of this table.
 
 Reused and re-verified: [S-486] (note updated to cover the Copilot actions and Other settings lists), [S-157], [S-162], [S-223], [S-230], [S-493], [S-573]. The implementer re-checks titles against the pages when adding rows.
 
