@@ -73,3 +73,4 @@ on the human's behalf.
 - 2026-12-11 — paused after T005: Phase 2: Foundational done
 - 2026-12-11 — resumed: T006 (Phase 3: User Story 1)
 - 2026-12-11 — implement session: T006–T014 (Phase 3: User Story 1)
+- 2026-12-11 — T014 taken before T012: it doesn't depend on the diagrams, and T012 needs a fresh icon download

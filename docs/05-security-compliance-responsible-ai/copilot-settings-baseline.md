@@ -119,6 +119,12 @@ The AI Administrator and the platform owner configure a new tenant from this pag
 
 ## Recommendations
 
+1. Configure a new tenant from the values table in Foundation, and record the observed state of every default that Learn doesn't state in that row's Verify step.
+2. Keep every Off until evaluated row off until its [section 11 evaluation](../11-continuous-evaluation/adoption-decisions.md) passes, and run the coverage test before Pages, Notebooks, and code previews go on.
+3. Create the placeholder groups the rows name (`<frontier-subset>`, `<brand-managers>`, `<engineering-groups>`, `<maker-sandbox-group>`, `<maker-test-group>`, and `<release-pipeline-identities>`) and record their tenant names in the organization-specific annex.
+4. Compare the tenant with the register at each [gate review](../10-roadmap-maturity/gate-reviews.md), and record every difference as a deviation with the approver its row names.
+5. Change a Linked elsewhere value only at its home: the control baseline, data protection, or the companion baseline the row names.
+
 ## Diagrams
 
 ### D-05-21 – Copilot settings map
@@ -203,10 +209,54 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
+The register is Foundation evidence for the [stage criteria](../10-roadmap-maturity/stage-criteria.md), and each [gate review](../10-roadmap-maturity/gate-reviews.md) checks the tenant against it. Deviations follow [approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md), with the approver each row names. New data sources, providers, and agents stay off until a [section 11 evaluation](../11-continuous-evaluation/adoption-decisions.md) passes, and People Skills waits for the [section 09 privacy review](../09-measurement-kpis/measurement-privacy.md). Licensing recommendations feed [license lifecycle](../03-licensing-and-cost/license-lifecycle.md) decisions.
+
 ## Known limitations and status
+
+- Not stated on Learn (2026-12-11): the Microsoft defaults for Copilot Frontier, Azure DevOps data, licensing recommendations, image generation, Screen and camera sharing, Advanced package uploads, and the *Restrict brand kit creation* Cloud Policy [S-486], [S-585]. Each row's Verify step records the observed tenant state in Foundation.
+- Not stated on Learn (2026-12-11): Purview coverage (DLP, audit, retention, eDiscovery) for Screen and camera sharing content [S-582] and for code previews [S-575]. The coverage test checks it in each tenant.
+- Pages and Notebooks storage: content created from November 2025 is stored in the user's OneDrive, and earlier content stays in a SharePoint Embedded container that Purview and audit show as `Loop` [S-577]. The compliance summary still describes only the container [S-576].
+- Propagation times: Learn doesn't state one for web search [S-230]; other rows give the time Learn states.
+- Access to usage-based billing experiences isn't shown on the Learn settings page (verified 2026-12-11) [S-486].
 
 ## Deferred detail
 
+- Deferred: Tenant group names behind the register's placeholder groups, and tenant-specific values (deepen in an organization-specific annex, outside the North Star)
+
 ## Related sections
 
+- [Security, compliance, and responsible AI overview](./index.md)
+- [Control baseline](./control-baseline.md)
+- [Data protection](./data-protection.md)
+- [Adoption decisions](../11-continuous-evaluation/adoption-decisions.md)
+- [Gate reviews](../10-roadmap-maturity/gate-reviews.md)
+- [Entitlements and license planning](../03-licensing-and-cost/entitlements-and-license-planning.md)
+
 ## References
+
+- [S-063] Managing AI experiences enabled by usage-based billing: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-credits
+- [S-066] Microsoft Copilot pay-as-you-go overview: https://learn.microsoft.com/en-us/copilot/plan/pay-as-you-go-overview
+- [S-157] Microsoft Copilot Readiness Report: https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-readiness
+- [S-223] Get started with the Microsoft Frontier Program: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/get-started-frontier
+- [S-230] Data, privacy, and security for web search in Microsoft Copilot: https://learn.microsoft.com/en-us/microsoft-365/copilot/manage-public-web-access
+- [S-486] Configure Microsoft Copilot settings in the Microsoft 365 admin center: https://learn.microsoft.com/en-us/copilot/implement/configure-copilot-admin-center
+- [S-493] Pin Microsoft Copilot Chat in the Microsoft 365 apps: https://learn.microsoft.com/en-us/copilot/implement/pin-copilot-chat-navbar
+- [S-555] What is Microsoft Security Copilot?: https://learn.microsoft.com/en-us/copilot/security/microsoft-security-copilot
+- [S-557] FAQs about AI capabilities in Dynamics 365: https://learn.microsoft.com/en-us/dynamics365/copilot/faqs-about-ai-dynamics365
+- [S-573] Microsoft 365 Admin agent: https://learn.microsoft.com/en-us/copilot/manage/copilot-ai-admin-agent
+- [S-575] Manage Copilot Pages and Copilot Notebooks in your organization: https://learn.microsoft.com/en-us/microsoft-365/loop/cpcn-admin-configuration
+- [S-576] Summary of governance, lifecycle, and compliance capabilities for Copilot Pages and Copilot Notebooks: https://learn.microsoft.com/en-us/microsoft-365/loop/cpcn-compliance-summary
+- [S-577] Overview of Copilot Pages and Copilot Notebooks storage: https://learn.microsoft.com/en-us/microsoft-365/loop/cpcn-storage
+- [S-578] Manage advanced package uploads for Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/manage/configure-copilot-advanced-package-uploads
+- [S-579] Pin Microsoft Copilot to the Windows taskbar: https://learn.microsoft.com/en-us/copilot/implement/pin-copilot-taskbar
+- [S-580] Self-service purchase FAQ: https://learn.microsoft.com/en-us/microsoft-365/commerce/subscriptions/self-service-purchase-faq
+- [S-581] Manage Privacy and Sharing controls in People Skills: https://learn.microsoft.com/en-us/copilot/manage/people-skills-sharing-inferencing-controls
+- [S-582] How vision in Microsoft Copilot works: https://support.microsoft.com/en-us/microsoft-365-copilot/how-vision-microsoft-365-works
+- [S-583] Manage custom dictionaries for Microsoft Teams meetings and events: https://learn.microsoft.com/en-us/microsoftteams/copilot-custom-dictionary
+- [S-584] Enable feedback for your declarative agents for Microsoft 365 Copilot: https://learn.microsoft.com/en-us/plugins/declarative-agent-enable-feedback
+- [S-585] Configure brand kit governance and organizational assets: https://learn.microsoft.com/en-us/copilot/implement/configure-brand-kit-governance-organizational-assets
+- [S-586] Item insights in Microsoft Graph: https://learn.microsoft.com/en-us/graph/item-insights-overview
+- [S-587] Use AllowSelfServicePurchase for the MSCommerce PowerShell module: https://learn.microsoft.com/en-us/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell
+- [S-588] Set up Microsoft Search: https://learn.microsoft.com/en-us/microsoftsearch/setup-microsoft-search
+- [S-589] Customize item insights privacy in Microsoft Graph: https://learn.microsoft.com/en-us/graph/insights-customize-item-insights-privacy
+- [S-590] Set Up People Skills for Your Organization: https://learn.microsoft.com/en-us/copilot/manage/people-skills-setup

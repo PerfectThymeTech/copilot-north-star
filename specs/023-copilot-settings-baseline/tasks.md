@@ -46,7 +46,7 @@
 - [X] T011 [US1] Add D-05-21 (generic, Mermaid) under Diagrams on the page per `specs/023-copilot-settings-baseline/contracts/diagrams.md`, with node shapes and text tags for data-model.md Value class, legend, caption, description, and sources
 - [ ] T012 [US1] Create `docs/05-security-compliance-responsible-ai/diagrams/copilot-settings-baseline.drawio.svg` (D-05-22, uncompressed XML, icons from T002) per `specs/023-copilot-settings-baseline/contracts/diagrams.md`, add any new rows to `docs/12-appendix/icon-register.md` first, and embed it on the page with alt text, Steps, legend, caption, description, and sources
 - [ ] T013 [P] [US1] Add D-05-21 and D-05-22 to `docs/12-appendix/diagram-index.md`
-- [ ] T014 [US1] Write Recommendations, Security, governance, and measurement implications, Known limitations and status (defaults not stated on Learn, Vision and code preview coverage not stated, the Pages storage difference), Deferred detail (tenant group names and values in the organization-specific annex), Related sections, and References on the page
+- [X] T014 [US1] Write Recommendations, Security, governance, and measurement implications, Known limitations and status (defaults not stated on Learn, Vision and code preview coverage not stated, the Pages storage difference), Deferred detail (tenant group names and values in the organization-specific annex), Related sections, and References on the page
 
 **Checkpoint**: The register is complete; R1 to R6 pass.
 
