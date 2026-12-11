@@ -30,6 +30,7 @@ Routes security, compliance, and responsible AI questions to the page that answe
 | Question | Page |
 |---|---|
 | Which controls must be on before the pilot, and which does each tier add? | [Control baseline](./control-baseline.md) |
+| Which value does each Copilot > Settings entry get, and who approves a change? | [Copilot settings baseline](./copilot-settings-baseline.md) |
 | Which access policies, devices, consent settings, and admin roles apply? | [Identity and access](./identity-and-access.md) |
 | How are agents, plugins, and MCP servers checked and governed? | [Agent and extension security](./agent-and-extension-security.md) |
 | How are labels, encryption, and DLP applied, and what are the Cowork gaps? | [Data protection](./data-protection.md) |
@@ -137,6 +138,7 @@ Decision rights, risk tiers, exceptions, and the AI incident response role alloc
 
 - [Target architecture](../02-target-architecture/index.md)
 - [Control baseline](./control-baseline.md)
+- [Copilot settings baseline](./copilot-settings-baseline.md)
 - [Governance and operating model](../04-governance-operating-model/index.md)
 - [Licensing and cost](../03-licensing-and-cost/index.md)
 - [Extensibility](../06-extensibility/index.md)
