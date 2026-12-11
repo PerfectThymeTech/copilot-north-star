@@ -1609,3 +1609,23 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: The validator checks the page like a section page and enforces the portfolio rules; contributors state in pull requests whether gap changes affect the page; the quarterly review re-checks preview and planned claims, product gaps, and the acknowledged items' relevance.
 - **Affects**: 10-roadmap-maturity, 11-continuous-evaluation, 12-appendix, D-12-01, D-12-02, D-12-03
 - **Sources**: [S-001], [S-021], [S-487], [S-538], [S-572], [S-573]
+
+## DR-144 – Copilot settings register
+
+- **Status**: accepted
+- **Date**: 2026-12-11
+- **Context**: Section 02 lists Copilot settings and release preferences as a building block, but no page said which settings Copilot > Settings in the Microsoft 365 admin center holds, which value to choose, for whom, and why. The control baseline default settings decide only web search, AI providers, Cowork browsing, and in-product feedback. The current Learn page lists the settings but no longer states most Microsoft defaults [S-486].
+- **Options considered**: A new page in section 05, linked from the control baseline; a new page in section 08 as tenant configuration; a register table on the control baseline page.
+- **Decision**:
+  - Home: [Copilot settings baseline](../05-security-compliance-responsible-ai/copilot-settings-baseline.md), a section 05 page linked from the control baseline default settings. Every entry Learn lists under Copilot > Settings and the Copilot app experience controls becomes a row [S-486].
+  - North Star default, adjustable: each row with a North Star value gives exactly one value per maturity stage, with one line each for why, the trade-off, when to deviate, and who approves the deviation.
+  - Six value classes: On, Scoped to groups, Off until evaluated, Off (decided), Fixed by Microsoft, and Linked elsewhere. Off (decided) is a deliberate Off at every stage, used for self-service purchases [S-580], [S-587] and for standing diagnostics log submissions, which send prompts and responses and override user feedback policies [S-486], [S-584]. People Skills stays Off until evaluated, held Off until the section 09 privacy review approves a change, because turning it off again later deletes historical user-level data [S-581].
+  - Values that another page or a companion baseline owns are linked, not restated; out-of-scope entries are listed with a link (DR-139). New data flows and AI capabilities stay off until a section 11 evaluation.
+  - Coverage test: before a row gated by Purview coverage turns on, the security and compliance reviewer checks a sensitivity-labeled test item, an audit search for the app (`Loop` for Pages and Notebooks [S-577]), and a DLP test match. It runs in Foundation for Pages, Notebooks, and code previews [S-575], [S-576], and inside the section 11 evaluation for Screen and camera sharing, whose page states no DLP or audit coverage [S-582]. A failure keeps the row Off and is recorded as a known limitation.
+  - Where current Learn doesn't state a Microsoft default, the row says "Not stated on Learn" with the verification date, and its verification step records the tenant's observed state at Foundation; superseded pages aren't cited.
+  - Approver split, extending the control baseline rule (DR-060): the AI council approves deviations for settings that change a data flow, a provider, or a user-facing AI capability; the platform owner approves operational deviations, consulting the cost owner first for self-service purchases. Fixed by Microsoft and Linked elsewhere rows have no approver.
+  - *Microsoft Copilot in admin centers* deliberately differs from Microsoft's default, where the Microsoft 365 Admin agent is pre-installed for all admins [S-573]: off at Foundation until a section 11 evaluation, then on for all admins from Controlled pilot, tenant-wide because Learn documents no group scope for the setting [S-486]. Earlier use needs the AI council.
+  - Group names stay `<placeholder>` values, and the register holds no tenant identifiers.
+- **Consequences**: An AI Administrator configures a new tenant from one page, and a reviewer compares a tenant with it at each gate, a manual procedure listed on the engineering projects page. The validator checks the register's tables and its revalidation checklist entries, and every row is re-checked with the revalidation checklist.
+- **Affects**: 05-security-compliance-responsible-ai (Copilot settings baseline, control baseline), 12-appendix (revalidation checklist, engineering projects)
+- **Sources**: [S-486], [S-573], [S-575], [S-576], [S-577], [S-580], [S-581], [S-582], [S-584], [S-587]
