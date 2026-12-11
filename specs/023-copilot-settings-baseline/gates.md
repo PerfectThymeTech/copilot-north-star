@@ -86,3 +86,4 @@ on the human's behalf.
 - 2026-12-11 — paused after T020: Phase 5: User Story 3 done
 - 2026-12-11 — resumed: T021 (Phase 6: Polish and cross-cutting)
 - 2026-12-11 — implement session: T021–T023 (Phase 6: Polish and cross-cutting)
+- 2026-12-11 — T022 quickstart review checks: 10 of 10 pass, no fixes needed (results in the PR description)
