@@ -147,6 +147,7 @@ The AI council and the platform owner see which settings are adjustable North St
 
 - The audience works in a commercial Microsoft 365 tenant; government clouds are out of scope.
 - The maturity stages are the ones section 10 defines; Agentic enterprise inherits the Scale value unless a row says otherwise.
+- A setting that is off until a section 11 evaluation turns on (for its stated scope) from Controlled pilot, as the Admin agent answer sets, unless the section 10 capabilities and controls page already gives that capability a later stage; the evaluation runs during Foundation.
 - The license baseline is the control baseline's (Microsoft 365 E5 plus Microsoft 365 Copilot), with Copilot Chat available to every user.
 - Out of scope: agent and tool settings (#24, #25), Teams meeting policy values (#35), Edge, Windows, and Microsoft 365 Apps client policies (#34), creating billing policies (#36), Cowork access (#27), Purview policy contents, Copilot Studio and Power Platform settings, and government clouds.
 - Clarify confirmed the proposed values in issue #23; plan research may change a value only for a verified fact that differs (FR-009).
