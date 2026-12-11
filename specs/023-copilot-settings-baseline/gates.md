@@ -1,8 +1,8 @@
 ---
 feature: 023-copilot-settings-baseline
 issue: 23
-awaiting: agent
-clarify: pending
+awaiting: human
+clarify: in-progress
 clarify_rounds: 0
 plan: pending
 tasks: pending
@@ -44,3 +44,4 @@ on the human's behalf.
 ## History
 
 - 2026-12-11 — specified from issue #23; facts checked on Microsoft Learn 2026-12-11
+- 2026-12-11 — clarify round 1: 5 question(s) posted
