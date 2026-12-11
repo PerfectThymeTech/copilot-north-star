@@ -4,7 +4,7 @@
 
 | File | Change | Requirement |
 |---|---|---|
-| `docs/12-appendix/source-register.md` | Add S-575 to S-589 (research R5) with title, URL, verification date 2026-12-11, status, and the sections that cite them; re-verify S-486 (note covers the Copilot actions and Other settings lists) and the reused sources | FR-014 |
+| `docs/12-appendix/source-register.md` | Add S-575 to S-590 (research R5) with title, URL, verification date 2026-12-11, status, and the sections that cite them; re-verify S-486 (note covers the Copilot actions and Other settings lists) and the reused sources | FR-014 |
 | `docs/12-appendix/diagram-index.md` | Add D-05-21 and D-05-22 | FR-012 |
 | `docs/12-appendix/icon-register.md` | Add rows only for services D-05-22 shows that have no row yet | FR-012 |
 | `docs/12-appendix/decision-log.md` | DR-144 – Copilot settings register: home page, value classes (including Off (decided)), the coverage test, defaults not stated on Learn, approver split extending the control baseline rule, and the Admin agent's deliberate change from Microsoft's default | FR-009, FR-016 |

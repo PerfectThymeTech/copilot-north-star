@@ -81,8 +81,9 @@ Phase 0 of the plan. All facts were checked on Microsoft Learn (and one Microsof
 | S-587 | Use AllowSelfServicePurchase for the MSCommerce PowerShell module | https://learn.microsoft.com/en-us/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell |
 | S-588 | Set up Microsoft Search | https://learn.microsoft.com/en-us/microsoftsearch/setup-microsoft-search |
 | S-589 | Customize item insights privacy in Microsoft Graph | https://learn.microsoft.com/en-us/graph/insights-customize-item-insights-privacy |
+| S-590 | Set Up People Skills for Your Organization | https://learn.microsoft.com/en-us/copilot/manage/people-skills-setup |
 
-T001 added S-587 to S-589 for the role results in R3. T004 adds them to the source register with the rest of this table.
+T001 added S-587 to S-589 for the role results in R3. T004 adds them to the source register with the rest of this table. T004 added S-590: the People Skills setup role (AI Administrator or Knowledge Administrator) in R2 is stated on the setup page, not on [S-581]. T004 also used the current page titles, which differ from the short titles above for most rows.
 
 Reused and re-verified: [S-486] (note updated to cover the Copilot actions and Other settings lists), [S-157], [S-162], [S-223], [S-230], [S-493], [S-573]. The implementer re-checks titles against the pages when adding rows.
 

@@ -68,3 +68,4 @@ on the human's behalf.
 - 2026-12-11 — paused after T002: Phase 1: Setup done
 - 2026-12-11 — resumed: T003 (Phase 2: Foundational)
 - 2026-12-11 — implement session: T003–T005 (Phase 2: Foundational)
+- 2026-12-11 — T004: added S-575 to S-590 (S-590, People Skills setup, carries the setup role that S-581 doesn't state) and re-verified the reused sources; the register's 'every source is cited' check fails for S-575 to S-590 until the page rows (T007 to T010) cite them
