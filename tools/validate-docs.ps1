@@ -10,7 +10,8 @@
   section 01, glossary component names, at most 200 words, plus at most 100 words in the
   'How this repository is built' process section; specs/013-main-readme), and
   the icon register and icon checks (specs/014-icon-coverage), and the engineering projects
-  page, checked like a section page plus its portfolio rules (specs/015-engineering-projects).
+  page, checked like a section page plus its portfolio rules (specs/015-engineering-projects),
+  and the Copilot settings register checks R1 to R7 (specs/023-copilot-settings-baseline).
 .DESCRIPTION
   Failures make the script exit with code 1. Warnings are reported but do not fail the run.
   Requires PowerShell 7+. No external dependencies.
@@ -661,6 +662,131 @@ if ($ep) {
   if ($ep -match 'GitHub Copilot') { Fail 'engineering-projects.md P9: the page names GitHub Copilot' }
   $price = [regex]::Match($ep, '(\$|€|£)\s?\d|\b(USD|EUR|GBP)\s?\d|\d\s?(USD|EUR|GBP)\b')
   if ($price.Success) { Fail "engineering-projects.md P9: price pattern '$($price.Value)'" }
+}
+
+# ---------- Copilot settings register (specs/023-copilot-settings-baseline) ----------
+# Reads the register's two tables and the revalidation checklist; each failure names its check (R1 to R7) and the setting.
+$csrPath = Join-Path $docs '05-security-compliance-responsible-ai/copilot-settings-baseline.md'
+$csr = Read-Text $csrPath
+function Get-CsrTable([string]$text, [string]$heading) {
+  $hm = [regex]::Match($text, "(?m)^###\s+$([regex]::Escape($heading))\s*\r?$")
+  if (-not $hm.Success) { return $null }
+  $rest = $text.Substring($hm.Index + $hm.Length)
+  $nx = [regex]::Match($rest, '(?m)^#{1,6} ')
+  $body = if ($nx.Success) { $rest.Substring(0, $nx.Index) } else { $rest }
+  $header = $null; $rows = [System.Collections.Generic.List[object]]::new(); $inTable = $false
+  foreach ($l in ($body -split "`r?`n")) {
+    if ($l -match '^\s*\|') {
+      $inTable = $true
+      if ($l -match '^\s*\|\s*:?-{2,}') { continue }
+      $s = $l.Trim()
+      if ($s.StartsWith('|')) { $s = $s.Substring(1) }
+      if ($s.EndsWith('|') -and -not $s.EndsWith('\|')) { $s = $s.Substring(0, $s.Length - 1) }
+      $cells = @(($s -split '(?<!\\)\|') | ForEach-Object { $_.Trim() })
+      if ($null -eq $header) { $header = $cells } else { $rows.Add($cells) }
+    }
+    elseif ($inTable) { break }
+  }
+  return @{ Header = $header; Rows = @($rows) }
+}
+if (-not $csr) { Fail 'Copilot settings register R1: docs/05-security-compliance-responsible-ai/copilot-settings-baseline.md is missing' }
+else {
+  $csrStages = @('Foundation', 'Controlled pilot', 'Production', 'Scale')
+  $csrValueClasses = @('On', 'Scoped to groups', 'Off until evaluated', 'Off (decided)')
+  $csrClasses = $csrValueClasses + @('Fixed by Microsoft', 'Linked elsewhere')
+  $csrApprovers = @('AI council', 'platform owner', 'none')
+  $csrFixedDeviate = @{ 'Fixed by Microsoft' = 'Not applicable: Microsoft enforces it'; 'Linked elsewhere' = 'Decided at the linked home' }
+  $csrSpecs = [ordered]@{
+    'Copilot settings register: values'    = @('Setting', 'Category', 'Path or policy', 'Scope', 'Microsoft default', 'Foundation', 'Controlled pilot', 'Production', 'Scale', 'Class', 'Role', 'License', 'Status', 'Sources')
+    'Copilot settings register: rationale' = @('Setting', 'Why', 'Trade-off', 'Deviate when', 'Approver', 'Verify', 'Roll back')
+  }
+  $csrTables = @{}
+  foreach ($h in $csrSpecs.Keys) {
+    $tb = Get-CsrTable $csr $h
+    $want = $csrSpecs[$h]
+    if ($null -eq $tb -or $null -eq $tb.Header) { Fail "Copilot settings register R1: the page has no table under '### $h'"; continue }
+    if (($tb.Header -join '|') -cne ($want -join '|')) { Fail "Copilot settings register R1: the table under '### $h' has the columns '$($tb.Header -join ' | ')' (required: '$($want -join ' | ')')"; continue }
+    if ($tb.Rows.Count -eq 0) { Fail "Copilot settings register R1: the table under '### $h' has no rows"; continue }
+    # R2: every row is complete; rows become name -> value maps keyed by column
+    $maps = [System.Collections.Generic.List[object]]::new()
+    foreach ($cells in $tb.Rows) {
+      $name = if ($cells.Count -gt 0 -and $cells[0]) { $cells[0] } else { '(unnamed row)' }
+      if ($cells.Count -ne $want.Count) { Fail "Copilot settings register R2: '$name' has $($cells.Count) cells in the $($h -replace '^.*: ') table ($($want.Count) required)" }
+      $v = [ordered]@{}
+      for ($k = 0; $k -lt $want.Count; $k++) {
+        $v[$want[$k]] = if ($k -lt $cells.Count) { $cells[$k] } else { '' }
+        if ($k -lt $cells.Count -and [string]::IsNullOrWhiteSpace($v[$want[$k]])) { Fail "Copilot settings register R2: '$name' has an empty '$($want[$k])' cell in the $($h -replace '^.*: ') table" }
+      }
+      $maps.Add($v)
+    }
+    $csrTables[$h] = @($maps)
+  }
+  $csrValues = @(if ($csrTables.ContainsKey('Copilot settings register: values')) { $csrTables['Copilot settings register: values'] })
+  $csrRationale = @(if ($csrTables.ContainsKey('Copilot settings register: rationale')) { $csrTables['Copilot settings register: rationale'] })
+  $csrClassOf = @{}
+  foreach ($v in $csrValues) {
+    $name = $v['Setting']
+    $class = $v['Class']
+    if ($name) { $csrClassOf[$name] = $class }
+    # R3: value class
+    if ($class -and $class -cnotin $csrClasses) { Fail "Copilot settings register R3: '$name' has the class '$class' (one of: $($csrClasses -join ', '))" }
+    # R4: stage cells
+    $stageCells = @($csrStages | ForEach-Object { [string]$v[$_] })
+    if ($class -cin $csrValueClasses) {
+      for ($k = 0; $k -lt $csrStages.Count; $k++) {
+        if ($stageCells[$k] -cin @('Fixed', 'Linked', '—')) { Fail "Copilot settings register R4: '$name' ($class) has '$($stageCells[$k])' as its $($csrStages[$k]) value" }
+      }
+      if ($stageCells[0] -ceq 'Same') { Fail "Copilot settings register R4: '$name' has 'Same' as its Foundation value (no earlier stage to repeat)" }
+    }
+    elseif ($class -ceq 'Fixed by Microsoft' -or $class -ceq 'Linked elsewhere') {
+      $word = if ($class -ceq 'Fixed by Microsoft') { 'Fixed' } else { 'Linked' }
+      for ($k = 0; $k -lt $csrStages.Count; $k++) {
+        if ($stageCells[$k] -cne $word) { Fail "Copilot settings register R4: '$name' ($class) has '$($stageCells[$k])' as its $($csrStages[$k]) value ('$word' required)" }
+      }
+      if ($class -ceq 'Linked elsewhere' -and [string]$v['Path or policy'] -notmatch '\]\([^)]+\)|(^|[^\w&])#\d+\b') { Fail "Copilot settings register R4: '$name' (Linked elsewhere) has no Markdown link or issue reference in 'Path or policy'" }
+    }
+    # R5: sources and verification date
+    if ($v['Sources'] -and $v['Sources'] -notmatch '\[S-\d{3,}\]') { Fail "Copilot settings register R5: '$name' cites no [S-nnn] source" }
+    if ($v['Status'] -and $v['Status'] -notmatch '\b\d{4}-\d{2}-\d{2}\b') { Fail "Copilot settings register R5: '$name' has no YYYY-MM-DD date in Status" }
+  }
+  # R6: both tables list the same settings once; approvers and fixed texts
+  $csrSettingSets = @{ 'values' = @($csrValues | ForEach-Object { $_['Setting'] }); 'rationale' = @($csrRationale | ForEach-Object { $_['Setting'] }) }
+  foreach ($t in $csrSettingSets.Keys) {
+    foreach ($g in @($csrSettingSets[$t] | Where-Object { $_ } | Group-Object -CaseSensitive | Where-Object Count -gt 1)) { Fail "Copilot settings register R6: '$($g.Name)' appears $($g.Count) times in the $t table" }
+  }
+  if ($csrValues.Count -and $csrRationale.Count) {
+    foreach ($n in @($csrSettingSets['values'] | Select-Object -Unique)) { if ($n -and $n -cnotin $csrSettingSets['rationale']) { Fail "Copilot settings register R6: '$n' is in the values table but not the rationale table" } }
+    foreach ($n in @($csrSettingSets['rationale'] | Select-Object -Unique)) { if ($n -and $n -cnotin $csrSettingSets['values']) { Fail "Copilot settings register R6: '$n' is in the rationale table but not the values table" } }
+  }
+  foreach ($v in $csrRationale) {
+    $name = $v['Setting']
+    $approver = $v['Approver']
+    $class = if ($name -and $csrClassOf.ContainsKey($name)) { $csrClassOf[$name] } else { $null }
+    if ($approver -and $approver -cnotin $csrApprovers) { Fail "Copilot settings register R6: '$name' has the approver '$approver' (AI council, platform owner, or none)" }
+    if ($class -and $csrFixedDeviate.ContainsKey($class)) {
+      if ($approver -and $approver -cne 'none') { Fail "Copilot settings register R6: '$name' ($class) has the approver '$approver' ('none' required)" }
+      $dw = ([string]$v['Deviate when']).TrimEnd('.')
+      if ($dw -and $dw -cne $csrFixedDeviate[$class]) { Fail "Copilot settings register R6: '$name' ($class) has 'Deviate when' '$($v['Deviate when'])' ('$($csrFixedDeviate[$class])' required)" }
+    }
+    elseif ($class -and $approver -ceq 'none') { Fail "Copilot settings register R6: '$name' ($class) has the approver 'none', which only Fixed by Microsoft and Linked elsewhere rows use" }
+  }
+  # R7: one revalidation checkbox per setting, starting with the setting name and a colon
+  $csrNames = @($csrSettingSets['values'] + $csrSettingSets['rationale'] | Where-Object { $_ } | Select-Object -Unique)
+  if ($csrNames.Count) {
+    $rv = Read-Text (Join-Path $appendix 'revalidation-checklist.md')
+    $rvm = if ($rv) { [regex]::Match($rv, '(?m)^## Copilot settings register items\s*\r?$') } else { $null }
+    if (-not $rvm -or -not $rvm.Success) { Fail "Copilot settings register R7: revalidation-checklist.md has no '## Copilot settings register items' section for the $($csrNames.Count) settings" }
+    else {
+      $rest7 = $rv.Substring($rvm.Index + $rvm.Length)
+      $nx7 = [regex]::Match($rest7, '(?m)^#{1,2} ')
+      $sec7 = if ($nx7.Success) { $rest7.Substring(0, $nx7.Index) } else { $rest7 }
+      $boxes = @([regex]::Matches($sec7, '(?m)^- \[[ xX]\] (.*?)\r?$') | ForEach-Object { $_.Groups[1].Value })
+      foreach ($n in $csrNames) {
+        $c7 = @($boxes | Where-Object { $_.StartsWith("${n}:", [System.StringComparison]::Ordinal) }).Count
+        if ($c7 -ne 1) { Fail "Copilot settings register R7: '$n' has $c7 checkboxes starting with '${n}:' under '## Copilot settings register items' (exactly one)" }
+      }
+    }
+  }
 }
 
 # ---------- Links, source ids, content safety (all pages) ----------
