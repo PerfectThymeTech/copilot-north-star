@@ -60,7 +60,7 @@
 
 - [X] T015 [US2] Add the section `## Copilot settings register items` to `docs/12-appendix/revalidation-checklist.md` with one checkbox per data-model.md Setting row.Setting (data-model.md Revalidation entry), each naming what to re-check (path, default, options, role)
 - [X] T016 [P] [US2] Link the register from the "Copilot settings reviewed" mandatory control in `docs/10-roadmap-maturity/maturity-assessment.md` and from the Copilot Chat row and Foundation note in `docs/10-roadmap-maturity/capabilities-and-controls.md`
-- [ ] T017 [P] [US2] Add the acknowledged item for the manual gate comparison of tenant settings with the register to *Engineering projects: acknowledged items* in `docs/12-appendix/engineering-projects.md` (research R8)
+- [X] T017 [P] [US2] Add the acknowledged item for the manual gate comparison of tenant settings with the register to *Engineering projects: acknowledged items* in `docs/12-appendix/engineering-projects.md` (research R8)
 
 **Checkpoint**: R1 to R7 pass.
 
