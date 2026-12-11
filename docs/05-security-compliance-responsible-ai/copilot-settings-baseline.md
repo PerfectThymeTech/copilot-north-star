@@ -1,0 +1,294 @@
+---
+title: Copilot settings baseline
+section: 05-security-compliance-responsible-ai
+status: foundation
+audience: [platform owner, security and compliance reviewer, AI council, cost owner]
+last-reviewed: 2026-12-11
+diagram-style: reference
+length-justification: The register's two tables must stay on one page so a tenant can be configured and checked from it.
+---
+
+# Copilot settings baseline
+
+## Summary
+
+This register covers every entry under Copilot > Settings in the Microsoft 365 admin center, plus the Microsoft Copilot app controls that are managed elsewhere [S-486]. For each setting, the values table gives:
+
+- the path or policy and the scope
+- the Microsoft default and one North Star value per maturity stage
+- the least-privileged role, the license, the status, and the sources
+
+The rationale table then gives, one line each: why the value fits an enterprise, the trade-off, when to deviate, who approves, how to verify, and how to roll back. New data flows stay off until evaluated. A value that another page owns is linked, not restated.
+
+## Purpose and audience
+
+The AI Administrator and the platform owner configure a new tenant from this page. The security and compliance reviewer compares a tenant with it at each [gate review](../10-roadmap-maturity/gate-reviews.md). The AI council and the cost owner use it to see which defaults they may change. Group names are `<placeholders>`, and the page holds no tenant identifiers.
+
+## Key considerations
+
+### Copilot settings register: rules
+
+- **Stages**: Foundation, Controlled pilot, Production, and Scale follow the [stage criteria](../10-roadmap-maturity/stage-criteria.md). Agentic enterprise inherits Scale. "Same" repeats the previous stage.
+- **Off until evaluated**: the setting turns on from Controlled pilot once a [section 11 evaluation](../11-continuous-evaluation/adoption-decisions.md) passes, unless section 10 names a later stage. If a row's named review isn't a section 11 evaluation, the setting stays Off at every stage until that review approves a deviation.
+- **Value classes** (the Class column describes the Foundation value):
+  - On: on for everyone in scope from Foundation.
+  - Scoped to groups: on only for named `<placeholder>` groups.
+  - Off until evaluated: off at Foundation, as described above.
+  - Off (decided): a deliberate Off at every stage. Changing it is a deviation.
+  - Fixed by Microsoft: Microsoft enforces the behavior or only informs; there's nothing to decide.
+  - Linked elsewhere: another North Star page, a companion baseline, or another service owns the value. Out-of-scope entries are listed this way, with a link.
+- **Fixed and linked rows**: Trade-off is "Not applicable" and the approver is "none". *Deviate when* is "Not applicable: Microsoft enforces it" for Fixed by Microsoft rows and "Decided at the linked home" for Linked elsewhere rows. A companion baseline that has no page yet is named by its issue, and its value is deferred there.
+- **Approver split**: this register keeps the rule in [Control baseline default settings](./control-baseline.md#control-baseline-default-settings) and changes no existing default there. An existing default changes only when the AI council approves a documented reason, not a preference. A deviation from a register value extends that rule by the kind of setting:
+  - AI council: a setting that changes a data flow, a provider, or a user-facing AI capability. Examples are the Frontier scope, the Admin agent, Azure DevOps data, People Skills, image generation, Screen and camera sharing, Advanced package uploads, Pages and Notebooks, and code previews.
+  - Platform owner: an operational setting. Examples are pinning timing, the brand kit managers group, licensing recommendations, the custom dictionary, diagnostics log submissions, and membership of the groups a row already scopes to. For self-service purchases, the platform owner decides after consulting the cost owner.
+  - None: Fixed by Microsoft and Linked elsewhere rows. Any deviation happens at the linked home.
+- **Microsoft default**: as current Microsoft Learn states it, or "Not stated on Learn (2026-12-11)". In that case the row's Verify step records the tenant's observed state at Foundation. Superseded pages aren't cited.
+- **Role and status**: the role is the least-privileged one Learn names. Global Administrator appears only where Learn requires it and documents no narrower role, with the reason in the cell. Status is GA unless Learn marks the entry as preview, or as limited ("where available").
+- **Coverage test**: before a row gated by Microsoft Purview coverage turns on, the security and compliance reviewer runs three checks in the tenant:
+  - a sensitivity-labeled test item
+  - an audit search for the app (`Loop` for Pages and Notebooks [S-577])
+  - a DLP test match
+
+  The test runs in Foundation for Pages, Notebooks, and code previews. For Screen and camera sharing, it runs inside the section 11 evaluation. If it fails, the row stays Off and the gap goes to *Known limitations and status*.
+
+### Copilot settings register: values
+
+| Setting | Category | Path or policy | Scope | Microsoft default | Foundation | Controlled pilot | Production | Scale | Class | Role | License | Status | Sources |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Copilot Frontier | User access | Copilot > Settings > View all > Copilot Frontier: *Turn on Frontier*, then *Specific users and groups* | Users and groups | Not stated on Learn (2026-12-11) | Specific users and groups: `<frontier-subset>` | Same | Same | Same | Scoped to groups | AI Administrator (Security Administrator and Office Apps Administrator also can) | None to enroll; Microsoft 365 Copilot for Frontier features in Copilot | GA setting that grants preview features; applies within 3 hours; verified 2026-12-11 | [S-223], [S-486] |
+| Microsoft Copilot self-service purchases | User access | Copilot > Settings > User access > Microsoft Copilot self-service purchases | Tenant, per product | Allow (new products allow self-service purchases and trials) | Do not allow | Same | Same | Same | Off (decided) | Billing Administrator, through the MSCommerce PowerShell module; Global Administrator only for Settings > Org settings > Self-service trials and purchases | None | GA; applies within 72 hours; verified 2026-12-11 | [S-486], [S-580], [S-587] |
+| Pin Microsoft Copilot Chat | User access | Copilot > Settings > User access > Pin Copilot Chat | Tenant | Pinned, and can't be unpinned | Fixed | Fixed | Fixed | Fixed | Fixed by Microsoft | None: nothing to set (AI Administrator views it) | Copilot Chat, no extra license | GA; nothing to change (Learn still states up to 48 hours for pinning changes); verified 2026-12-11 | [S-493] |
+| Pin the Microsoft Copilot app to the Windows taskbar | User access | Copilot > Settings > View all > Pin the Microsoft Copilot app to the Windows taskbar | All devices, paid Copilot users, or selected groups (Intune-managed Windows 11 only) | Do not pin | Pin for all devices at the [section 07 Copilot Chat launch](../07-adoption-change/adoption-strategy.md) | Same | Same | Same | On | Intune Administrator | None extra; the Microsoft Copilot app must be installed | GA; applies within 8 hours; verified 2026-12-11 | [S-486], [S-579] |
+| Microsoft Copilot in admin centers | User access | Copilot > Settings > User access > Microsoft Copilot in admin centers | Tenant (Learn documents no group scope) | On: the Microsoft 365 Admin agent is pre-installed for all admins | Off | On for all admins | Same | Same | Off until evaluated | AI Administrator | None extra | GA; propagation time not stated; verified 2026-12-11 | [S-486], [S-573] |
+| Copilot in Bing, Edge, and Windows | User access | Copilot > Settings > User access > Copilot in Bing, Edge, and Windows (information only) | Tenant | Information only; configured outside this page | Fixed | Fixed | Fixed | Fixed | Fixed by Microsoft | None: nothing to set | None | GA; propagation time not stated; verified 2026-12-11 | [S-486] |
+| Copilot in Edge | User access | Settings > Microsoft Edge > Configuration policies; Edge and Copilot key baseline (#34; value deferred there) | Users and groups, per #34 | See #34 | Linked | Linked | Linked | Linked | Linked elsewhere | Per #34 | Per #34 | GA; propagation time not stated; verified 2026-12-11 | [S-486] |
+| Copilot pay-as-you-go billing | User access | Billing & usage > Pay-as-you-go services; pay-as-you-go baseline (#36; value deferred there) | Users and groups, per billing policy | Off | Linked | Linked | Linked | Linked | Linked elsewhere | AI Administrator or Billing Administrator | Azure subscription for billing | GA; propagation time not stated; verified 2026-12-11 | [S-066], [S-486] |
+| Access to usage-based billing experiences | User access | Usage-based billing baseline (#27; value deferred there) | Users, groups, or tenant, per spending policy | See #27 | Linked | Linked | Linked | Linked | Linked elsewhere | Per #27 | Copilot Credits | Not shown on the Learn page; propagation time not stated; verified 2026-12-11 | [S-063] |
+| Microsoft Security Copilot | User access | Out of scope: a separate service; the entry, when shown, opens the Security Copilot portal ([scope and boundaries](../01-vision-and-scope/index.md#scope-and-boundaries)) | Not applicable | Not applicable | Linked | Linked | Linked | Linked | Linked elsewhere | Not applicable | Not applicable | Shown only if its entry appears; propagation time not stated; verified 2026-12-11 | [S-486], [S-555] |
+| Agents | Data access | Copilot > Settings > Data access > Agents; Agent 365 settings baseline (#24; value deferred there) | Per #24 | See #24 | Linked | Linked | Linked | Linked | Linked elsewhere | AI Administrator | Per #24 | GA; propagation time not stated; verified 2026-12-11 | [S-486] |
+| AI providers operating as Microsoft subprocessors | Data access | Copilot > Settings > View all > AI providers operating as Microsoft subprocessors; values in [Control baseline default settings](./control-baseline.md#control-baseline-default-settings) | Per provider, as the control baseline states | Per provider, as the control baseline states | Linked | Linked | Linked | Linked | Linked elsewhere | AI Administrator | Per provider | GA; propagation time not stated; verified 2026-12-11 | [S-486] |
+| AI providers operating as independent processors | Data access | Copilot > Settings > Data access > AI providers operating as independent processors; values in [Control baseline default settings](./control-baseline.md#control-baseline-default-settings) | Per provider, as the control baseline states | Per provider, as the control baseline states | Linked | Linked | Linked | Linked | Linked elsewhere | AI Administrator | Per provider | GA; propagation time not stated; verified 2026-12-11 | [S-486] |
+| Web search for Microsoft Copilot and Microsoft Copilot Chat | Data access | Cloud Policy *Allow web search in Copilot* in the Microsoft 365 Apps admin center, linked from Copilot > Settings; value in [Control baseline default settings](./control-baseline.md#control-baseline-default-settings) | Users and groups | On in commercial tenants (not configured means available unless optional connected experiences are off) | Linked | Linked | Linked | Linked | Linked elsewhere | Office Apps Administrator | None extra | GA; propagation time not stated; verified 2026-12-11 | [S-230], [S-486] |
+| Azure DevOps data in Microsoft 365 Copilot | Data access | Copilot > Settings > All settings > Azure DevOps data in Microsoft 365 Copilot | Users and groups | Not stated on Learn (2026-12-11) | No users | Specific users and groups: `<engineering-groups>` | Same | Same | Off until evaluated | AI Administrator | Not stated on Learn (2026-12-11) | Limited (where available); propagation time not stated; verified 2026-12-11 | [S-486] |
+| People Skills in Microsoft Copilot | Data access | Copilot > Settings > Data access > People Skills in Microsoft Copilot, or Settings > Viva > Data management > People Skills | Tenant, group, or user (the most restrictive policy wins) | Not set up; once set up, user experiences and AI inferencing are on, with user opt-out | Off (setup not completed) | Same | Same | Same | Off until evaluated | AI Administrator or Knowledge Administrator | Inferencing applies to Microsoft 365 E3 and E5 users once allowed | GA; changes take up to 24 hours (72 end to end); verified 2026-12-11 | [S-486], [S-581], [S-590] |
+| Recommendations for Microsoft Copilot licensing | Data access | Copilot > Settings > Data access > Recommendations for Microsoft Copilot licensing | Tenant | Not stated on Learn (2026-12-11) | On | Same | Same | Same | On | AI Administrator; viewing also needs license-management permissions | None | GA; report within 72 hours; verified 2026-12-11 | [S-157], [S-486] |
+| Data security and compliance | Data access | Shortcuts to the Microsoft Purview portal; protections in [Data protection](./data-protection.md) | Per Purview policy | See Data protection | Linked | Linked | Linked | Linked | Linked elsewhere | Per Data protection | Per Data protection | GA; propagation time not stated; verified 2026-12-11 | [S-486] |
+| Copilot in Power Platform and Dynamics 365 | Data access | Out of scope: shortcut to the Power Platform admin center ([scope and boundaries](../01-vision-and-scope/index.md#scope-and-boundaries)) | Not applicable | Not applicable | Linked | Linked | Linked | Linked | Linked elsewhere | Not applicable | Not applicable | GA; propagation time not stated; verified 2026-12-11 | [S-486], [S-557] |
+| Copilot image generation | Copilot actions | Copilot > Settings > Copilot actions > Copilot image generation | Tenant | Not stated on Learn (2026-12-11) | On | Same | Same | Same | On | AI Administrator | Per supported experience | GA; propagation time not stated; verified 2026-12-11 | [S-486] |
+| Screen and camera sharing | Copilot actions | Copilot > Settings > Copilot actions > Screen and camera sharing | Tenant | Not stated on Learn (2026-12-11) | Off | On after the section 11 evaluation, including the coverage test, passes | Same | Same | Off until evaluated | AI Administrator | Per supported experience | GA; propagation time not stated; verified 2026-12-11 | [S-486], [S-582] |
+| Advanced package uploads | Copilot actions | Copilot > Settings > All settings > Advanced package uploads | Users or groups | Not stated on Learn (2026-12-11) | Specific users or groups: `<release-pipeline-identities>`, `<maker-test-group>` | Same | Same | Same | Scoped to groups | AI Administrator | Per supported experience | GA; propagation time not stated; verified 2026-12-11 | [S-486], [S-578] |
+| Copilot in Teams meetings | Copilot actions | Shortcut to the Teams admin center; Teams meetings baseline (#35; value deferred there) | Per #35 | See #35 | Linked | Linked | Linked | Linked | Linked elsewhere | Per #35 | Per #35 | GA; propagation time not stated; verified 2026-12-11 | [S-486] |
+| Copilot custom dictionary | Other settings | Copilot > Settings > Other settings > Copilot custom dictionary | Tenant only (no group or user dictionaries) | No dictionary uploaded | Uploaded and maintained by the platform owner | Same | Same | Same | On | AI Administrator | Microsoft Copilot license | GA; available within 24 hours; verified 2026-12-11 | [S-486], [S-583] |
+| Copilot diagnostics logs | Other settings | Copilot > Settings > Other settings > Copilot diagnostics logs | One named user per submission | No submissions until an admin submits one | No standing submissions; one submission per Microsoft support case after a security and compliance review | Same | Same | Same | Off (decided) | Global Administrator: Learn's only steps require it, and no narrower role is documented | None | GA; propagation time not stated; verified 2026-12-11 | [S-486], [S-584] |
+| Search | Copilot app | Settings > Search & intelligence (Microsoft Search and item insights); the Microsoft Search owner decides for all of Microsoft 365 ([data and action plane](../02-target-architecture/logical-architecture.md#logical-architecture-data-and-action-plane)) | Organization or groups (item insights) | Item insights on for the organization | Linked | Linked | Linked | Linked | Linked elsewhere | Search Administrator for Microsoft Search settings [S-588]; Global Administrator only for item insights, which Learn requires [S-589] | None extra | GA; item insights changes take up to 48 hours; verified 2026-12-11 | [S-486], [S-586], [S-588], [S-589] |
+| Create (brand kit) | Copilot app | Cloud Policies *Elevated role for Brand Managers* and *Restrict brand kit creation* in the Microsoft 365 Apps admin center | One mail-enabled security group per policy | *Elevated role for Brand Managers* Not configured; *Restrict brand kit creation* not stated on Learn (2026-12-11) | Both policies set to `<brand-managers>` | Same | Same | Same | On | Office Apps Administrator | Per supported experience; needs an organization assets library connected to Copilot | GA; up to 24 hours; verified 2026-12-11 | [S-486], [S-585] |
+| Copilot key | Copilot app | Windows policies or the Intune settings catalog; Edge and Copilot key baseline (#34; value deferred there) | Devices, per #34 | See #34 | Linked | Linked | Linked | Linked | Linked elsewhere | Per #34 | Per #34 | GA; propagation time not stated; verified 2026-12-11 | [S-486] |
+| Create and view Copilot Pages and Copilot Notebooks | Copilot app | Cloud Policy *Create and view Copilot Pages and Copilot Notebooks* in the Microsoft 365 Apps admin center | Users and groups | Enabled | Enabled for all users once the coverage test passes | Same | Same | Same | On | Office Apps Administrator | Per supported experience | GA; up to 90 minutes, or 24 hours when no policy existed; verified 2026-12-11 | [S-486], [S-575], [S-576], [S-577] |
+| Enable code previews for AI-generated content in Microsoft Copilot Chat and Copilot Pages | Copilot app | Cloud Policy *Enable code previews for AI-generated content in Microsoft Copilot Chat and Copilot Pages* in the Microsoft 365 Apps admin center | Users and groups | Enabled | Enabled for all users once the coverage test passes | Same | Same | Same | On | Office Apps Administrator | Per supported experience | GA; up to 90 minutes, or 24 hours when no policy existed; verified 2026-12-11 | [S-575] |
+
+### Copilot settings register: rationale
+
+| Setting | Why | Trade-off | Deviate when | Approver | Verify | Roll back |
+|---|---|---|---|---|---|---|
+| Copilot Frontier | Preview features get a [section 11 evaluation](../11-continuous-evaluation/adoption-decisions.md) in the [section 07 Frontier subset](../07-adoption-change/champions-and-community.md) before broad exposure | Slower access for enthusiasts outside the subset | Widen only through a section 11 adoption decision, never tenant-wide; regulated business units stay out while Frontier lacks ISO 27001, 27002, 27018, and HIPAA BAA coverage | AI council | The entry shows *Specific users and groups* with only `<frontier-subset>`; after 3 hours, a member sees a Frontier feature and a non-member doesn't | Remove the group or turn Frontier off; the change applies within 3 hours |
+| Microsoft Copilot self-service purchases | Licenses follow the [section 03 entitlement and wave plan](../03-licensing-and-cost/entitlements-and-license-planning.md), and self-bought licenses bypass the cost owner and showback | Blocks individual initiative | *Allow trials only* during a funded discovery phase, after consulting the cost owner | platform owner | The entry shows *Do not allow*; Foundation records which role the tenant accepts on it | Set *Do not allow* again; licenses bought meanwhile go through the [license lifecycle](../03-licensing-and-cost/license-lifecycle.md) |
+| Pin Microsoft Copilot Chat | Microsoft pins Copilot Chat in the Microsoft 365 apps for every tenant | Not applicable | Not applicable: Microsoft enforces it | none | Copilot Chat is pinned in the Microsoft 365 apps | Not applicable: it can't be unpinned |
+| Pin the Microsoft Copilot app to the Windows taskbar | Copilot Chat is everyone's default entitlement, and being easy to find drives adoption | Users see the pin before training | Hold until the [section 07 launch communication](../07-adoption-change/communication-templates.md) goes out | platform owner | A test Intune-managed Windows 11 device with the app installed shows the pin within 8 hours | Set *Do not pin*, then check a test device |
+| Microsoft Copilot in admin centers | An agent acting in admin centers needs evaluation like any new tool, so the North Star deliberately changes Microsoft's default (on for all admins) | Admins wait for the productivity gain | None before the section 11 evaluation; scoping the agent in Agents > Registry belongs to the Agent 365 settings baseline (#24) | AI council | The entry shows Off, and a test admin can't open Copilot in the admin center | Turn it back on; the agent still asks for confirmation before every write |
+| Copilot in Bing, Edge, and Windows | The entry only points to where those experiences are configured | Not applicable | Not applicable: Microsoft enforces it | none | The entry is still information only | Not applicable: nothing to change |
+| Copilot in Edge | One home per topic: the Edge and Copilot key baseline (#34) owns the value | Not applicable | Decided at the linked home | none | As #34 states | As #34 states |
+| Copilot pay-as-you-go billing | One home per topic: the pay-as-you-go baseline (#36) owns the value | Not applicable | Decided at the linked home | none | As #36 states | As #36 states |
+| Access to usage-based billing experiences | One home per topic: the usage-based billing baseline (#27) owns the value | Not applicable | Decided at the linked home | none | As #27 states; re-check whether the entry appears on Learn | As #27 states |
+| Microsoft Security Copilot | One home per topic: the North Star scope excludes Microsoft Security Copilot | Not applicable | Decided at the linked home | none | The entry, if shown, still only opens the Security Copilot portal | Not applicable |
+| Agents | One home per topic: the Agent 365 settings baseline (#24) owns agent access and the registry | Not applicable | Decided at the linked home | none | As #24 states | As #24 states |
+| AI providers operating as Microsoft subprocessors | One home per topic: the control baseline already decides each provider | Not applicable | Decided at the linked home | none | Each provider matches the control baseline | As the control baseline states |
+| AI providers operating as independent processors | One home per topic: the control baseline already decides each provider | Not applicable | Decided at the linked home | none | Each provider matches the control baseline | As the control baseline states |
+| Web search for Microsoft Copilot and Microsoft Copilot Chat | One home per topic: the control baseline owns the value; this row adds the Cloud Policy path, scope, and role | Not applicable | Decided at the linked home | none | The *Allow web search in Copilot* Cloud Policy matches the control baseline, and a test prompt in Copilot Chat shows web results | Change the Cloud Policy; Learn states no propagation time, so re-test |
+| Azure DevOps data in Microsoft 365 Copilot | It's a new data source, and section 02 keeps new tools off until evaluated | Engineers wait for Azure DevOps grounding | None before the section 11 evaluation; widen beyond `<engineering-groups>` only through a section 11 adoption decision | AI council | Foundation records the observed default; the entry shows no users, then only `<engineering-groups>` after the evaluation | Set *No users* |
+| People Skills in Microsoft Copilot | It infers skills from people's work data, which raises works council and privacy questions | No skills-based discovery | After the [section 09 privacy review](../09-measurement-kpis/measurement-privacy.md), and with AI council approval | AI council | Foundation records the observed state; People Skills setup isn't completed | Turn user experiences and inferencing off; turning user experiences off permanently deletes historical user-level data |
+| Recommendations for Microsoft Copilot licensing | It feeds the [section 03 entitlement](../03-licensing-and-cost/entitlements-and-license-planning.md) and [reclamation](../03-licensing-and-cost/license-lifecycle.md) decisions, and only admins with license permissions see it | Uses activity data for license recommendations | When the section 09 privacy review or a works council rejects activity-based recommendations | platform owner | Foundation records the observed default; the Readiness tab shows recommendations within 72 hours | Turn it off |
+| Data security and compliance | One home per topic: [Data protection](./data-protection.md) owns the Microsoft Purview protections | Not applicable | Decided at the linked home | none | As Data protection states | As Data protection states |
+| Copilot in Power Platform and Dynamics 365 | One home per topic: the North Star scope excludes Copilot in Dynamics 365 and Power Platform | Not applicable | Decided at the linked home | none | The entry still only links to the Power Platform admin center | Not applicable |
+| Copilot image generation | Image creation is a common content task, and blocking it pushes users to unmanaged tools | Users can create off-brand or misleading images | When a regulated business unit or a legal review restricts generated images | AI council | Foundation records the observed default; a test user can create an image in Copilot | Prevent image generation |
+| Screen and camera sharing | Vision sends screen and camera images to Copilot, and Learn states no DLP, audit, retention, or eDiscovery coverage for them | Users can't show Copilot their screen or camera | None before the section 11 evaluation | AI council | Foundation records the observed default; the entry shows Off; the coverage test runs inside the section 11 evaluation | Turn it off; voice stays on, and audio and video already captured are kept 48 hours for feedback |
+| Advanced package uploads | Packages with actions or an MCP server can act on data, so only the [release pipeline](../06-extensibility/release-pipeline.md) and makers testing it upload them | Makers outside the test group can't try advanced packages | Add a `<maker-sandbox-group>` for a [maker enablement](../06-extensibility/maker-enablement.md) cohort; membership changes of the named groups go to the platform owner | AI council | Foundation records the observed default; the entry lists only the named groups, and a non-member can't upload a package with actions | Set *No users*, or remove the added group |
+| Copilot in Teams meetings | One home per topic: the Teams meetings baseline (#35) owns the value | Not applicable | Decided at the linked home | none | As #35 states | As #35 states |
+| Copilot custom dictionary | Organization terms such as product names and acronyms improve Copilot in Teams meetings | The platform owner maintains the list | When the 1,000-term limit per language forces a choice between business units' terms | platform owner | Each language's dictionary is uploaded and holds no confidential or personal terms | Remove the dictionary; the change applies within 24 hours |
+| Copilot diagnostics logs | A submission sends a user's prompts, responses, content samples, and logs to Microsoft and temporarily overrides their [in-product feedback policies](./control-baseline.md#control-baseline-default-settings) | Slower Microsoft support investigations | Never as a standing practice; each submission follows a security and compliance review of its support case | platform owner | Each submission is recorded in its support case with its review | Stop submitting; the user's feedback policies apply again after the temporary override |
+| Search | One home per topic: the Microsoft Search owner manages search and item insights for all of Microsoft 365, not only Copilot | Not applicable | Decided at the linked home | none | Item insights match the Microsoft Search owner's decision | As the Microsoft Search owner decides; item insights changes take up to 48 hours |
+| Create (brand kit) | Brand kits keep Create output on brand, and only the brand team should define them | The brand team maintains the kits and the organization assets library | When a business unit runs its own brand and needs its own managers group | platform owner | Both Cloud Policies name `<brand-managers>`, and a kit a test brand manager creates shows in Create for a test user | Set both policies to Not configured; the change takes up to 24 hours |
+| Copilot key | One home per topic: the Edge and Copilot key baseline (#34) owns the value | Not applicable | Decided at the linked home | none | As #34 states | As #34 states |
+| Create and view Copilot Pages and Copilot Notebooks | Pages and Notebooks turn Copilot answers into shared work, and Purview supports eDiscovery, retention, DLP, and audit for them | Sensitivity labels cover Pages only, information barriers aren't supported, and content from before November 2025 sits in a SharePoint Embedded container named `Loop` | When the coverage test fails, or a business unit needs information barriers; keep it Disabled for that group | AI council | The coverage test passes in Foundation, and a test user can create a page that the audit search for `Loop` finds | Set the Cloud Policy to Disabled for the group; it applies within 90 minutes |
+| Enable code previews for AI-generated content in Microsoft Copilot Chat and Copilot Pages | Previews let users check generated code and lightweight apps inside Chat and Pages instead of copying them into unmanaged tools | Learn states no Purview coverage for previewed code, so the coverage test carries that risk | When the coverage test fails or a security review restricts generated apps; disable it for the affected groups | AI council | The coverage test passes in Foundation, and a test user sees a code preview in Copilot Chat | Set the Cloud Policy to Disabled; code previews and lightweight apps stop within 90 minutes |
+
+## Recommendations
+
+1. Configure a new tenant from the values table in Foundation, and record the observed state of every default that Learn doesn't state in that row's Verify step.
+2. Keep every Off until evaluated row off until its [section 11 evaluation](../11-continuous-evaluation/adoption-decisions.md) passes, and run the coverage test before Pages, Notebooks, and code previews go on.
+3. Create the placeholder groups the rows name (`<frontier-subset>`, `<brand-managers>`, `<engineering-groups>`, `<maker-sandbox-group>`, `<maker-test-group>`, and `<release-pipeline-identities>`) and record their tenant names in the organization-specific annex.
+4. Compare the tenant with the register at each [gate review](../10-roadmap-maturity/gate-reviews.md), and record every difference as a deviation with the approver its row names.
+5. Change a Linked elsewhere value only at its home: the control baseline, data protection, or the companion baseline the row names.
+
+## Diagrams
+
+### D-05-21 – Copilot settings map
+
+**Tier**: generic
+
+```mermaid
+flowchart LR
+    ADM["Admin center Copilot settings"]
+    subgraph UA["User access"]
+        UA1("Copilot Frontier: Scoped")
+        UA2>"Microsoft Copilot self-service purchases: Off"]
+        UA3(["Pin Microsoft Copilot Chat: Fixed"])
+        UA4["Pin the Microsoft Copilot app to the Windows taskbar: On"]
+        UA5{{"Microsoft Copilot in admin centers: Off until evaluated"}}
+        UA6(["Copilot in Bing, Edge, and Windows: Fixed"])
+        UA7[/"Copilot in Edge: Linked"/]
+        UA8[/"Copilot pay-as-you-go billing: Linked"/]
+        UA9[/"Access to usage-based billing experiences: Linked"/]
+        UA10[/"Microsoft Security Copilot: Linked"/]
+    end
+    subgraph DA["Data access"]
+        DA1[/"Agents: Linked"/]
+        DA2[/"AI providers operating as Microsoft subprocessors: Linked"/]
+        DA3[/"AI providers operating as independent processors: Linked"/]
+        DA4[/"Web search for Microsoft Copilot and Microsoft Copilot Chat: Linked"/]
+        DA5{{"Azure DevOps data in Microsoft 365 Copilot: Off until evaluated"}}
+        DA6{{"People Skills in Microsoft Copilot: Off until evaluated"}}
+        DA7["Recommendations for Microsoft Copilot licensing: On"]
+        DA8[/"Data security and compliance: Linked"/]
+        DA9[/"Copilot in Power Platform and Dynamics 365: Linked"/]
+    end
+    subgraph CA["Copilot actions"]
+        CA1["Copilot image generation: On"]
+        CA2{{"Screen and camera sharing: Off until evaluated"}}
+        CA3("Advanced package uploads: Scoped")
+        CA4[/"Copilot in Teams meetings: Linked"/]
+    end
+    subgraph OS["Other settings"]
+        OS1["Copilot custom dictionary: On"]
+        OS2>"Copilot diagnostics logs: Off"]
+    end
+    subgraph AP["Copilot app"]
+        AP1[/"Search: Linked"/]
+        AP2["Create (brand kit): On"]
+        AP3[/"Copilot key: Linked"/]
+        AP4["Create and view Copilot Pages and Copilot Notebooks: On"]
+        AP5["Enable code previews for AI-generated content in Microsoft Copilot Chat and Copilot Pages: On"]
+    end
+    subgraph SV["Services that hold the value or the control"]
+        OP["Office app policy service"]
+        MA["Meetings admin"]
+        BM["Browser management"]
+        CP["Compliance portal"]
+        EE["Employee experience admin"]
+        BI["Billing"]
+        LC["Low-code admin"]
+        SA["Security AI portal"]
+        SR["Search admin"]
+        DM["Device management"]
+    end
+    ADM --> UA & DA & CA & OS & AP
+    DA4 & AP2 & AP4 & AP5 -.-> OP
+    CA4 -.-> MA
+    UA7 -.-> BM
+    DA8 -.-> CP
+    DA6 -.-> EE
+    UA8 -.-> BI
+    DA9 -.-> LC
+    UA10 -.-> SA
+    AP1 -.-> SR
+    UA4 & AP3 -.-> DM
+```
+
+**Legend**: Shapes and tags show each row's value class: rectangle "On" (on for everyone in scope from Foundation), rounded rectangle "Scoped" (on only for named groups), hexagon "Off until evaluated", flag "Off" (a decided Off at every stage), stadium "Fixed" (Microsoft enforces it), and parallelogram "Linked" (another page, companion baseline, or service holds the value). Solid arrows group the settings by admin center category; dashed arrows point to the service that holds the value or the control.
+
+**Caption**: Supports deciding which Copilot settings to set, scope, keep off until evaluated, or leave to another home.
+
+**Description**: The admin center's Copilot settings fall into five categories. In User access, Copilot Frontier is scoped to a group, self-service purchases are a decided Off, the Copilot Chat pin and Copilot in Bing, Edge, and Windows are fixed by Microsoft, the taskbar pin is on, and Microsoft Copilot in admin centers stays off until evaluated; Copilot in Edge, pay-as-you-go billing, usage-based billing, and Microsoft Security Copilot are linked elsewhere. In Data access, Azure DevOps data and People Skills stay off until evaluated, licensing recommendations are on, and Agents, both AI provider settings, web search, data security and compliance, and Copilot in Power Platform and Dynamics 365 are linked elsewhere. In Copilot actions, image generation is on, screen and camera sharing stays off until evaluated, advanced package uploads are scoped, and Copilot in Teams meetings is linked elsewhere. In Other settings, the custom dictionary is on and diagnostics logs are a decided Off. In the Copilot app, Search and the Copilot key are linked elsewhere, and the brand kit, Pages and Notebooks, and code previews are on. Ten services hold values or controls outside the page: the Office app policy service (web search, brand kit, Pages and Notebooks, code previews), meetings admin, browser management, the compliance portal, employee experience admin (People Skills), billing, low-code admin, the security AI portal, search admin, and device management (taskbar pin, Copilot key).
+
+**Sources**: Facts only: [S-486], [S-575], [S-585], [S-588].
+
+### D-05-22 – Copilot settings in Microsoft products
+
+**Tier**: product-specific
+
+![Diagram of the Copilot settings register in Microsoft products: the AI Administrator opens Copilot > Settings in the Microsoft 365 admin center, which leads to five boxes of settings (User access, Data access, Copilot actions, Other settings, and Copilot app), each setting shaped by its value class, with dashed arrows to the Microsoft 365 Apps admin center (Cloud Policy), Microsoft Intune, the Microsoft Edge management service, the pay-as-you-go billing policy, Microsoft Security Copilot, People Skills in Viva settings, Microsoft Purview, the Power Platform admin center, the Microsoft Teams admin center, and Search & intelligence in the Microsoft 365 admin center.](./diagrams/copilot-settings-baseline.drawio.svg)
+
+**Steps**:
+
+1. The AI Administrator opens Copilot > Settings in the Microsoft 365 admin center [S-486].
+2. User access settings set who gets Frontier, purchases, pins, and the Admin agent.
+3. Data access settings decide which data sources and providers Copilot uses.
+4. Copilot actions settings decide image generation, Vision (screen and camera sharing), and package uploads.
+5. Other settings hold the custom dictionary and diagnostics logs.
+6. Copilot app controls hand off to Cloud Policy in the Microsoft 365 Apps admin center [S-575].
+7. Linked settings hand off to their owning services and North Star homes.
+
+**Legend**: Boundary boxes are the admin center's categories, and numbered markers match the Steps list. Shapes and tags show each setting's value class, as in D-05-21: rectangle "On", rounded rectangle "Scoped", hexagon "Off until evaluated", flag "Off", stadium "Fixed", and parallelogram "Linked"; the Value class key repeats them. Solid arrows lead from the admin center to each category; dashed arrows point to the service that holds the value or the control. Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
+
+**Caption**: Shows where each Copilot setting is set in Microsoft products, and which service holds the value when it isn't Copilot > Settings.
+
+**Description**: The AI Administrator opens Copilot > Settings in the Microsoft 365 admin center. User access, Data access, Copilot actions, and Other settings are set there, with each setting's value class. Some values are held in other services: Microsoft Intune sets the taskbar pin and the Copilot key, the Microsoft Edge management service holds Copilot in Edge, the pay-as-you-go billing policy holds pay-as-you-go billing, Microsoft Security Copilot holds its own settings, People Skills is set in Viva settings, Microsoft Purview holds data security and compliance, the Power Platform admin center holds Copilot in Power Platform and Dynamics 365, and the Microsoft Teams admin center holds Copilot in Teams meetings. In the Copilot app, Search is set in Search & intelligence in the Microsoft 365 admin center, and web search, the brand kit, Pages and Notebooks, and code previews are set by Cloud Policy in the Microsoft 365 Apps admin center.
+
+**Sources**: [S-002], [S-005], [S-073], [S-486], [S-559], [S-575].
+
+## Security, governance, and measurement implications
+
+The register is Foundation evidence for the [stage criteria](../10-roadmap-maturity/stage-criteria.md), and each [gate review](../10-roadmap-maturity/gate-reviews.md) checks the tenant against it. Deviations follow [approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md), with the approver each row names. New data sources, providers, and agents stay off until a [section 11 evaluation](../11-continuous-evaluation/adoption-decisions.md) passes, and People Skills waits for the [section 09 privacy review](../09-measurement-kpis/measurement-privacy.md). Licensing recommendations feed [license lifecycle](../03-licensing-and-cost/license-lifecycle.md) decisions.
+
+## Known limitations and status
+
+- Not stated on Learn (2026-12-11): the Microsoft defaults for Copilot Frontier, Azure DevOps data, licensing recommendations, image generation, Screen and camera sharing, Advanced package uploads, and the *Restrict brand kit creation* Cloud Policy [S-486], [S-585]. Each row's Verify step records the observed tenant state in Foundation.
+- Not stated on Learn (2026-12-11): Purview coverage (DLP, audit, retention, eDiscovery) for Screen and camera sharing content [S-582] and for code previews [S-575]. The coverage test checks it in each tenant.
+- Pages and Notebooks storage: content created from November 2025 is stored in the user's OneDrive, and earlier content stays in a SharePoint Embedded container that Purview and audit show as `Loop` [S-577]. The compliance summary still describes only the container [S-576].
+- Propagation times not stated on Learn (2026-12-11): Microsoft Copilot in admin centers [S-573]; Azure DevOps data; Copilot image generation; Screen and camera sharing [S-582]; Advanced package uploads [S-578]; Copilot diagnostics logs [S-584]; Copilot in Bing, Edge, and Windows; web search [S-230]; and every other Linked elsewhere row except Search [S-486]. Their Status says *propagation time not stated*, and their Verify step checks the applied value instead. Pin Microsoft Copilot Chat has nothing to change, though Learn still states up to 48 hours for pinning changes [S-493]. The other rows give the time Learn states.
+- Access to usage-based billing experiences isn't shown on the Learn settings page (verified 2026-12-11) [S-486].
+
+## Deferred detail
+
+- Deferred: Tenant group names behind the register's placeholder groups, and tenant-specific values (deepen in an organization-specific annex, outside the North Star)
+
+## Related sections
+
+- [Security, compliance, and responsible AI overview](./index.md)
+- [Control baseline](./control-baseline.md)
+- [Data protection](./data-protection.md)
+- [Adoption decisions](../11-continuous-evaluation/adoption-decisions.md)
+- [Gate reviews](../10-roadmap-maturity/gate-reviews.md)
+- [Entitlements and license planning](../03-licensing-and-cost/entitlements-and-license-planning.md)
+
+## References
+
+- [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
+- [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
+- [S-063] Managing AI experiences enabled by usage-based billing: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-credits
+- [S-066] Microsoft Copilot pay-as-you-go overview: https://learn.microsoft.com/en-us/copilot/plan/pay-as-you-go-overview
+- [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
+- [S-157] Microsoft Copilot Readiness Report: https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-readiness
+- [S-223] Get started with the Microsoft Frontier Program: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/get-started-frontier
+- [S-230] Data, privacy, and security for web search in Microsoft Copilot: https://learn.microsoft.com/en-us/microsoft-365/copilot/manage-public-web-access
+- [S-486] Configure Microsoft Copilot settings in the Microsoft 365 admin center: https://learn.microsoft.com/en-us/copilot/implement/configure-copilot-admin-center
+- [S-493] Pin Microsoft Copilot Chat in the Microsoft 365 apps: https://learn.microsoft.com/en-us/copilot/implement/pin-copilot-chat-navbar
+- [S-555] What is Microsoft Security Copilot?: https://learn.microsoft.com/en-us/copilot/security/microsoft-security-copilot
+- [S-557] FAQs about AI capabilities in Dynamics 365: https://learn.microsoft.com/en-us/dynamics365/copilot/faqs-about-ai-dynamics365
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
+- [S-573] Microsoft 365 Admin agent: https://learn.microsoft.com/en-us/copilot/manage/copilot-ai-admin-agent
+- [S-575] Manage Copilot Pages and Copilot Notebooks in your organization: https://learn.microsoft.com/en-us/microsoft-365/loop/cpcn-admin-configuration
+- [S-576] Summary of governance, lifecycle, and compliance capabilities for Copilot Pages and Copilot Notebooks: https://learn.microsoft.com/en-us/microsoft-365/loop/cpcn-compliance-summary
+- [S-577] Overview of Copilot Pages and Copilot Notebooks storage: https://learn.microsoft.com/en-us/microsoft-365/loop/cpcn-storage
+- [S-578] Manage advanced package uploads for Microsoft Copilot: https://learn.microsoft.com/en-us/copilot/manage/configure-copilot-advanced-package-uploads
+- [S-579] Pin Microsoft Copilot to the Windows taskbar: https://learn.microsoft.com/en-us/copilot/implement/pin-copilot-taskbar
+- [S-580] Self-service purchase FAQ: https://learn.microsoft.com/en-us/microsoft-365/commerce/subscriptions/self-service-purchase-faq
+- [S-581] Manage Privacy and Sharing controls in People Skills: https://learn.microsoft.com/en-us/copilot/manage/people-skills-sharing-inferencing-controls
+- [S-582] How vision in Microsoft Copilot works: https://support.microsoft.com/en-us/microsoft-365-copilot/how-vision-microsoft-365-works
+- [S-583] Manage custom dictionaries for Microsoft Teams meetings and events: https://learn.microsoft.com/en-us/microsoftteams/copilot-custom-dictionary
+- [S-584] Enable feedback for your declarative agents for Microsoft 365 Copilot: https://learn.microsoft.com/en-us/plugins/declarative-agent-enable-feedback
+- [S-585] Configure brand kit governance and organizational assets: https://learn.microsoft.com/en-us/copilot/implement/configure-brand-kit-governance-organizational-assets
+- [S-586] Item insights in Microsoft Graph: https://learn.microsoft.com/en-us/graph/item-insights-overview
+- [S-587] Use AllowSelfServicePurchase for the MSCommerce PowerShell module: https://learn.microsoft.com/en-us/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell
+- [S-588] Set up Microsoft Search: https://learn.microsoft.com/en-us/microsoftsearch/setup-microsoft-search
+- [S-589] Customize item insights privacy in Microsoft Graph: https://learn.microsoft.com/en-us/graph/insights-customize-item-insights-privacy
+- [S-590] Set Up People Skills for Your Organization: https://learn.microsoft.com/en-us/copilot/manage/people-skills-setup

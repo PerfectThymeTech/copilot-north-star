@@ -29,7 +29,7 @@ The program lead and the AI council use this page to sequence the roadmap and to
 | Building block | Depends on | Type | Detail |
 |---|---|---|---|
 | Copilot Chat, Microsoft 365 Copilot (Premium) | Identity and access; entitlements and group-based licensing | Internal | [Entitlements and license planning](../03-licensing-and-cost/entitlements-and-license-planning.md) |
-| Copilot Chat at Foundation | Audit on; Copilot settings and release preferences reviewed | Internal | [Capabilities and controls](../10-roadmap-maturity/capabilities-and-controls.md) |
+| Copilot Chat at Foundation | Audit on; Copilot settings and release preferences reviewed | Internal | [Capabilities and controls](../10-roadmap-maturity/capabilities-and-controls.md); [Copilot settings baseline](../05-security-compliance-responsible-ai/copilot-settings-baseline.md) |
 | Cowork tasks with approval | A Microsoft 365 Copilot license and a spending policy that selects Cowork | Internal | [Spending policy patterns](../03-licensing-and-cost/spending-policy-patterns.md) |
 | Each rollout wave | Data protection with sensitivity labels; oversharing remediation | Internal | [Oversharing remediation](../05-security-compliance-responsible-ai/oversharing-remediation.md) |
 | Publishing and catalog, for organization-wide extensions | A registry entry, a risk tier, and publishing approval | Internal | [Agent and extension lifecycle](../04-governance-operating-model/agent-and-extension-lifecycle.md) |

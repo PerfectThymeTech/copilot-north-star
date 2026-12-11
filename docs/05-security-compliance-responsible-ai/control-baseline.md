@@ -66,6 +66,8 @@ Cumulative; criteria and approvers: [risk tiers](../04-governance-operating-mode
 | Cowork action approvals | Cowork asks before sensitive actions; "Don't ask again" lasts only for the current conversation [S-119]; no tiered pre-authorization rule | No admin setting; High tier relies on DLP, spending policy and audience scope, plugin and MCP tool blocking, audit review |
 | Sensitivity labeling | Default label for new documents and email; auto-labeling (E5); encryption on highest labels; mandatory labeling only for regulated business units | [Decision rights](../04-governance-operating-model/decision-rights-and-forums.md) |
 
+For every other entry under Copilot > Settings, the [Copilot settings baseline](./copilot-settings-baseline.md) gives the value per stage, the path, and who approves a deviation. It links back here for the defaults above.
+
 ### Control baseline for regulated business units
 
 Scope the unit with a Microsoft Entra security group. Grant Cowork through a dedicated spending policy with lower limits [S-006] ([spending policy patterns](../03-licensing-and-cost/spending-policy-patterns.md)). Require mandatory labeling and enforced DLP. Models and web stay on unless the AI council approves a documented reason. Approvals follow risk tiers.
@@ -142,6 +144,7 @@ Baseline status is Foundation stage evidence in the [roadmap](../10-roadmap-matu
 - [Security, compliance, and responsible AI overview](./index.md)
 - [Identity and access](./identity-and-access.md)
 - [Agent and extension security](./agent-and-extension-security.md)
+- [Copilot settings baseline](./copilot-settings-baseline.md)
 - [Risk tiers](../04-governance-operating-model/risk-tiers.md)
 - [Spending policy patterns](../03-licensing-and-cost/spending-policy-patterns.md)
 
