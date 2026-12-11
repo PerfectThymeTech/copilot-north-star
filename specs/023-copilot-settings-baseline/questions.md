@@ -2,7 +2,7 @@
 feature: 023-copilot-settings-baseline
 gate: clarify
 round: 1
-status: open
+status: answered
 ---
 
 # Open questions: clarify round 1

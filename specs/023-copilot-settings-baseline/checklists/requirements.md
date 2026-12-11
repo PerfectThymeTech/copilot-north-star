@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -31,5 +31,5 @@
 
 ## Notes
 
-- Three [NEEDS CLARIFICATION] markers remain (FR-001 home section, FR-002 extra Learn entries, FR-009 Admin agent value). They become the first questions of the clarify loop (`/speckit-clarify`), answered by a human.
+- The three [NEEDS CLARIFICATION] markers (FR-001 home section, FR-002 extra Learn entries, FR-009 Admin agent value) were resolved by the human answers to clarify round 1 (2026-12-11).
 - Product names (Microsoft 365 admin center, Cloud Policy, Purview) are the subject of the feature, not implementation choices.

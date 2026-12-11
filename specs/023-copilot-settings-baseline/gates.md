@@ -3,7 +3,7 @@ feature: 023-copilot-settings-baseline
 issue: 23
 awaiting: human
 clarify: in-progress
-clarify_rounds: 0
+clarify_rounds: 1
 plan: pending
 tasks: pending
 analyze: pending
@@ -45,3 +45,4 @@ on the human's behalf.
 
 - 2026-12-11 — specified from issue #23; facts checked on Microsoft Learn 2026-12-11
 - 2026-12-11 — clarify round 1: 5 question(s) posted
+- 2026-12-11 — clarify round 1: 5 answered, 0 deferred
