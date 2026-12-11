@@ -16,7 +16,7 @@
 **Purpose**: Confirm the row list and prepare local icons.
 
 - [X] T001 Re-check the full entry list on [S-486] (all four categories, View all, and the Copilot app experience controls) against the rows in `specs/023-copilot-settings-baseline/contracts/register-page.md`; add any missing entry with its treatment, and correct categories, recording each addition in `specs/023-copilot-settings-baseline/research.md` R2; for each row whose role is Global Administrator (self-service purchases, diagnostics logs, Search), look for a narrower documented role (for example Billing Administrator for purchases) and record the result for data-model.md Setting row.Role in research R3
-- [ ] T002 [P] Download the official icons D-05-22 needs into the ignored folder `docs/assets/icons/` (icon register rows for the Microsoft 365 admin center, Microsoft Teams, Microsoft Edge, Microsoft Purview, Microsoft Intune, Power Platform, and Fluent UI System Icons [S-559] for services without a product icon), per research R7
+- [X] T002 [P] Download the official icons D-05-22 needs into the ignored folder `docs/assets/icons/` (icon register rows for the Microsoft 365 admin center, Microsoft Teams, Microsoft Edge, Microsoft Purview, Microsoft Intune, Power Platform, and Fluent UI System Icons [S-559] for services without a product icon), per research R7
 
 ---
 

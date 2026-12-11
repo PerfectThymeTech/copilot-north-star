@@ -97,6 +97,12 @@ Reused and re-verified: [S-486] (note updated to cover the Copilot actions and O
 - **Decision**: D-05-21 is inline Mermaid with node shapes per value class plus a text tag. D-05-22 is a `.drawio.svg` with the Microsoft 365 admin center icon for Copilot > Settings, category boundary boxes, and the handoff services on the right, each with its icon-register icon. New icon rows only for services without one (for example Microsoft Search, Viva People Skills, the Microsoft 365 Apps admin center, Microsoft Security Copilot, Power Platform admin center), using Fluent UI System Icons [S-559] where no product icon exists.
 - **Rationale**: Clarify fixed the settings map; the icon register rules fix the icon order. Icons are downloaded locally from the official sets and never committed.
 - **Alternatives considered**: One diagram per category (rejected: two diagram tiers per page, and one map reads faster).
+- **Local icons (T002, 2026-12-11)**: downloaded into the ignored `docs/assets/icons/`:
+  - `window_settings_20_filled.svg`, `people_chat_48_color.svg`, `globe_desktop_24_filled.svg`, and `shield_task_48_filled.svg`, plus the full glyph set, from the npm package `@fluentui/svg-icons` 1.1.347 [S-559].
+  - `10329-icon-service-Intune.svg` from `Azure_Public_Service_Icons_V25.zip` [S-005].
+  - `PowerPlatform_scalable.svg` from `Power-Platform-icons-scalable.zip` [S-073].
+
+  Each fresh clone, including every cloud agent session, has to download them again before it draws D-05-22.
 
 ## R8. Engineering projects page
 
