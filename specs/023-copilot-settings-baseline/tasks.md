@@ -82,7 +82,7 @@
 
 - [X] T021 Run `pwsh -File tools/validate-docs.ps1` and fix every failure; review new warnings (length, traceability labels)
 - [X] T022 Run the review checks in `specs/023-copilot-settings-baseline/quickstart.md` and record the results in the pull request description
-- [ ] T023 State in the pull request description that the engineering projects page is affected (T017), and check the five constitution principles
+- [X] T023 State in the pull request description that the engineering projects page is affected (T017), and check the five constitution principles
 
 ---
 
