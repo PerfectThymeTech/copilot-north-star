@@ -207,6 +207,30 @@ flowchart LR
 
 **Sources**: Facts only: [S-486], [S-575], [S-585], [S-588].
 
+### D-05-22 – Copilot settings in Microsoft products
+
+**Tier**: product-specific
+
+![Diagram of the Copilot settings register in Microsoft products: the AI Administrator opens Copilot > Settings in the Microsoft 365 admin center, which leads to five boxes of settings (User access, Data access, Copilot actions, Other settings, and Copilot app), each setting shaped by its value class, with dashed arrows to the Microsoft 365 Apps admin center (Cloud Policy), Microsoft Intune, the Microsoft Edge management service, the pay-as-you-go billing policy, Microsoft Security Copilot, People Skills in Viva settings, Microsoft Purview, the Power Platform admin center, the Microsoft Teams admin center, and Search & intelligence in the Microsoft 365 admin center.](./diagrams/copilot-settings-baseline.drawio.svg)
+
+**Steps**:
+
+1. The AI Administrator opens Copilot > Settings in the Microsoft 365 admin center [S-486].
+2. User access settings set who gets Frontier, purchases, pins, and the Admin agent.
+3. Data access settings decide which data sources and providers Copilot uses.
+4. Copilot actions settings decide image generation, Vision (screen and camera sharing), and package uploads.
+5. Other settings hold the custom dictionary and diagnostics logs.
+6. Copilot app controls hand off to Cloud Policy in the Microsoft 365 Apps admin center [S-575].
+7. Linked settings hand off to their owning services and North Star homes.
+
+**Legend**: Boundary boxes are the admin center's categories, and numbered markers match the Steps list. Shapes and tags show each setting's value class, as in D-05-21: rectangle "On", rounded rectangle "Scoped", hexagon "Off until evaluated", flag "Off", stadium "Fixed", and parallelogram "Linked"; the Value class key repeats them. Solid arrows lead from the admin center to each category; dashed arrows point to the service that holds the value or the control. Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
+
+**Caption**: Shows where each Copilot setting is set in Microsoft products, and which service holds the value when it isn't Copilot > Settings.
+
+**Description**: The AI Administrator opens Copilot > Settings in the Microsoft 365 admin center. User access, Data access, Copilot actions, and Other settings are set there, with each setting's value class. Some values are held in other services: Microsoft Intune sets the taskbar pin and the Copilot key, the Microsoft Edge management service holds Copilot in Edge, the pay-as-you-go billing policy holds pay-as-you-go billing, Microsoft Security Copilot holds its own settings, People Skills is set in Viva settings, Microsoft Purview holds data security and compliance, the Power Platform admin center holds Copilot in Power Platform and Dynamics 365, and the Microsoft Teams admin center holds Copilot in Teams meetings. In the Copilot app, Search is set in Search & intelligence in the Microsoft 365 admin center, and web search, the brand kit, Pages and Notebooks, and code previews are set by Cloud Policy in the Microsoft 365 Apps admin center.
+
+**Sources**: [S-002], [S-005], [S-073], [S-486], [S-559], [S-575].
+
 ## Security, governance, and measurement implications
 
 The register is Foundation evidence for the [stage criteria](../10-roadmap-maturity/stage-criteria.md), and each [gate review](../10-roadmap-maturity/gate-reviews.md) checks the tenant against it. Deviations follow [approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md), with the approver each row names. New data sources, providers, and agents stay off until a [section 11 evaluation](../11-continuous-evaluation/adoption-decisions.md) passes, and People Skills waits for the [section 09 privacy review](../09-measurement-kpis/measurement-privacy.md). Licensing recommendations feed [license lifecycle](../03-licensing-and-cost/license-lifecycle.md) decisions.
@@ -234,8 +258,11 @@ The register is Foundation evidence for the [stage criteria](../10-roadmap-matur
 
 ## References
 
+- [S-002] Microsoft 365 architecture diagram templates and icons: https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates
+- [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
 - [S-063] Managing AI experiences enabled by usage-based billing: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-credits
 - [S-066] Microsoft Copilot pay-as-you-go overview: https://learn.microsoft.com/en-us/copilot/plan/pay-as-you-go-overview
+- [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
 - [S-157] Microsoft Copilot Readiness Report: https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-readiness
 - [S-223] Get started with the Microsoft Frontier Program: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/get-started-frontier
 - [S-230] Data, privacy, and security for web search in Microsoft Copilot: https://learn.microsoft.com/en-us/microsoft-365/copilot/manage-public-web-access
@@ -243,6 +270,7 @@ The register is Foundation evidence for the [stage criteria](../10-roadmap-matur
 - [S-493] Pin Microsoft Copilot Chat in the Microsoft 365 apps: https://learn.microsoft.com/en-us/copilot/implement/pin-copilot-chat-navbar
 - [S-555] What is Microsoft Security Copilot?: https://learn.microsoft.com/en-us/copilot/security/microsoft-security-copilot
 - [S-557] FAQs about AI capabilities in Dynamics 365: https://learn.microsoft.com/en-us/dynamics365/copilot/faqs-about-ai-dynamics365
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
 - [S-573] Microsoft 365 Admin agent: https://learn.microsoft.com/en-us/copilot/manage/copilot-ai-admin-agent
 - [S-575] Manage Copilot Pages and Copilot Notebooks in your organization: https://learn.microsoft.com/en-us/microsoft-365/loop/cpcn-admin-configuration
 - [S-576] Summary of governance, lifecycle, and compliance capabilities for Copilot Pages and Copilot Notebooks: https://learn.microsoft.com/en-us/microsoft-365/loop/cpcn-compliance-summary
