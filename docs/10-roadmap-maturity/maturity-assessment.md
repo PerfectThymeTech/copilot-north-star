@@ -87,7 +87,7 @@ The first assessment checks all stages. The Foundation mandatory control "oversh
 | Dimension | Foundation criterion not met | Gap owner | Producing page |
 |---|---|---|---|
 | Mandatory controls | Oversharing assessment; incident path | security and compliance reviewer | [Control baseline](../05-security-compliance-responsible-ai/control-baseline.md), [Incident response](../05-security-compliance-responsible-ai/incident-response.md) |
-| Mandatory controls | Agent access off outside the platform test group; Copilot settings reviewed; AI council and platform owner named; asset inventory schema | platform owner | [Capabilities and controls](./capabilities-and-controls.md) |
+| Mandatory controls | Agent access off outside the platform test group; Copilot settings reviewed against the [Copilot settings baseline](../05-security-compliance-responsible-ai/copilot-settings-baseline.md); AI council and platform owner named; asset inventory schema | platform owner | [Capabilities and controls](./capabilities-and-controls.md) |
 | Cross-cutting | Architecture and policies approved; pilot scope risk-assessed; SEC-L and COS-L meet thresholds; audit and cost controls tested | program lead | [Stage criteria](./stage-criteria.md) |
 | Cost | Persona entitlement plan, cost owners named | cost owner | [Entitlements](../03-licensing-and-cost/entitlements-and-license-planning.md) |
 | Governance | Bodies, charter, and risk tiers approved | platform owner | [Monitoring and improvement](../04-governance-operating-model/monitoring-and-improvement.md) |
