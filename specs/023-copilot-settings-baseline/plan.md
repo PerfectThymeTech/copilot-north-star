@@ -49,7 +49,7 @@ No `NEEDS CLARIFICATION` remains. Facts Learn doesn't state are recorded as "not
 | D6 Secure supply chain | No new dependencies or workflows. Icon files are downloaded from official sources locally and never committed. | Pass |
 | D7 Simplicity and traceability | One page, two tables, links instead of restated values; one decision record (DR-144). | Pass |
 
-Re-check after Phase 1 design: all pass. One open item goes to analyze: the five value classes from clarify have no tag for a deliberate, permanent Off (research R4).
+Re-check after Phase 1 design: all pass. Analyze pass 1 resolved the open items in research R4: a sixth value class, Off (decided), for a deliberate Off; one coverage test for rows gated by Purview coverage; and a narrower-role check wherever a row names Global Administrator (research R3).
 
 **Engineering projects page**: affected. The page adds known limitations (defaults and coverage that Learn doesn't state) and a manual procedure (comparing a tenant with the register at each gate; the register defines no automated check, and research found no read API for these settings to rely on). The implementation adds one row to *Engineering projects: acknowledged items* for the manual gate comparison, with relevance to be judged, and states this in the pull request description.
 
@@ -87,6 +87,7 @@ docs/05-security-compliance-responsible-ai/
 docs/02-target-architecture/logical-architecture.md                # catalog entry link
 docs/02-target-architecture/dependencies-and-maturity.md           # "reviewed" links to the register
 docs/10-roadmap-maturity/capabilities-and-controls.md              # Copilot settings reviewed links to the register
+docs/10-roadmap-maturity/maturity-assessment.md                    # Copilot settings reviewed (mandatory control) links to the register
 docs/12-appendix/
 ├── source-register.md                                             # S-575 onward; S-486 and reused sources re-verified
 ├── diagram-index.md                                               # D-05-21, D-05-22

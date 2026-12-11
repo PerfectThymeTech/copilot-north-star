@@ -18,6 +18,8 @@ PowerShell 7 and the repository root as the working directory.
 | One home per topic | Linked rows don't restate a value from the control baseline or a companion baseline | FR-006, FR-007, SC-003 |
 | Fact accuracy | Spot-check paths, defaults, roles, and propagation times against the cited sources | FR-003, FR-011 |
 | Foundation from one page | Pick three value rows and read the Foundation value, path, and role without opening another page | SC-005 |
-| Approver split | The split is stated once, next to the control baseline rule; each value row's approver follows it | FR-005, FR-016 |
+| Approver split | The split is stated once, next to the control baseline rule; each value row's approver follows it; Fixed and Linked rows use "none" and the fixed deviation text | FR-005, FR-016, SC-002 |
+| Coverage test | The rules subsection defines the coverage test once; the Pages and Notebooks, code previews, and Screen and camera sharing rows name it in *Verify*, and a failing test keeps the row Off | FR-008, FR-011 |
+| Least privilege | Every Global Administrator role cell gives the reason no narrower documented role exists | FR-003 |
 | Diagrams | Both follow the settings map; classes read in grayscale; icons from the icon register | FR-012 |
 | Confidentiality | Group names are `<placeholders>`; no tenant identifiers | FR-015 |

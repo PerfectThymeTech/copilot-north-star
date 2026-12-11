@@ -43,13 +43,14 @@ Phase 0 of the plan. All facts were checked on Microsoft Learn (and one Microsof
   - Brand kit: both Cloud Policies set to `<brand-managers>`.
   - Admin agent: the clarified value stays tenant-wide on the setting. Scoping the agent in Agents > Registry belongs to the Agent 365 settings baseline (#24), so the row links there for it.
 - **Rationale**: Each fact refines how the value is applied; none contradicts the value or its reason.
+- **Accepted** (analyze Q4): the refinements stand. T001 also looks for a narrower documented role wherever a row names Global Administrator (self-service purchases, diagnostics logs, Search), and records Global Administrator only where Learn requires it, with the reason in the Role cell.
 - **Alternatives considered**: Scoping the Admin agent through the registry in this register (rejected: one home per topic; #24 owns registry settings).
 
-## R4. Open items for analyze
+## R4. Open items for analyze (resolved in analyze pass 1)
 
-1. **No value class for a deliberate Off.** The five classes from clarify (On, Scoped to groups, Off until evaluated, Fixed by Microsoft, Linked elsewhere) have no tag for a decided, permanent Off: *self-service purchases: Do not allow* and *diagnostics logs: no standing submissions*.
-2. **Code previews coverage.** The adopted value is "on once Purview coverage is verified", but Learn has no coverage statement for code previews, so the check can only be a tenant test.
-3. **Vision coverage.** Learn has no DLP or audit statement for Vision images and audio, so the section 11 evaluation must test coverage in the tenant; until it passes, the value stays Off.
+1. **No value class for a deliberate Off.** The five classes from clarify (On, Scoped to groups, Off until evaluated, Fixed by Microsoft, Linked elsewhere) have no tag for a decided, permanent Off: *self-service purchases: Do not allow* and *diagnostics logs: no standing submissions*. **Resolved** (analyze Q1): a sixth class, Off (decided), with a flag marker and the tag "Off". People Skills stays Off until evaluated, held Off until the section 09 privacy review approves a deviation.
+2. **Code previews coverage.** The adopted value is "on once Purview coverage is verified", but Learn has no coverage statement for code previews, so the check can only be a tenant test. **Resolved** (analyze Q2): the rules subsection defines one coverage test (data-model.md Coverage test), run in Foundation.
+3. **Vision coverage.** Learn has no DLP or audit statement for Vision images and audio, so the section 11 evaluation must test coverage in the tenant; until it passes, the value stays Off. **Resolved** (analyze Q2): the same coverage test runs inside the section 11 evaluation; a failure keeps the row Off and goes to Known limitations.
 4. **Pages storage.** Learn pages disagree (OneDrive from November 2025 versus SharePoint Embedded). The row uses the newer storage page and records the difference as a known limitation.
 
 ## R5. New sources

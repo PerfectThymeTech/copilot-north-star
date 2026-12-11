@@ -1,12 +1,12 @@
 ---
 feature: 023-copilot-settings-baseline
 issue: 23
-awaiting: human
-clarify: passed
+awaiting: agent
+clarify: pending
 clarify_rounds: 2
-plan: done
-tasks: done
-analyze: in-progress
+plan: pending
+tasks: pending
+analyze: pending
 analyze_passes: 1
 accepted_risks: 0
 approval: pending
@@ -52,3 +52,5 @@ on the human's behalf.
 - 2026-12-11 — plan created or updated
 - 2026-12-11 — tasks created or updated
 - 2026-12-11 — analyze pass 1: 5 finding(s) posted as questions
+- 2026-12-11 — analyze pass 1: 5 answered (Q1-Q5: A), 0 accepted
+- 2026-12-11 — spec.md changed by analyze pass 1 answers (Q1 Off (decided) class, Q3 FR-004/FR-005/SC-002 scope); clarify, plan, tasks, analyze, approval reopened

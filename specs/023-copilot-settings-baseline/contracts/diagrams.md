@@ -7,13 +7,13 @@ Both diagrams sit under `## Diagrams` on the register page, are listed once in `
 - **Left**: five boundary groups: User access, Data access, Copilot actions, Other settings, and Copilot app. Each lists its settings by their register names (shortened only where the diagram index description gives the full name).
 - **Right**: the handoff services: Microsoft 365 Apps admin center (Cloud Policy), Teams admin center, Edge management service, Microsoft Purview, Viva (People Skills), Billing & usage, Power Platform admin center, Microsoft Security Copilot portal, Search & intelligence, and Windows policy or Microsoft Intune.
 - **Edges**: from each Linked elsewhere setting, and from each setting configured in another service, to that service.
-- **Value class**: every setting carries a marker shape and a text tag from the data model (On, Scoped, Off until evaluated, Fixed, Linked), never color alone.
+- **Value class**: every setting carries a marker shape and a text tag from the data model (On, Scoped, Off until evaluated, Off, Fixed, Linked), never color alone.
 
 ## D-05-21 – Copilot settings map (generic)
 
 - **Tier**: generic, inline Mermaid `flowchart LR`.
 - Neutral labels: settings by register name, services by function ("Office app policy service", "Meetings admin", "Browser management", "Compliance portal", "Employee experience admin", "Billing", "Low-code admin", "Security AI portal", "Search admin", "Device management").
-- Node shapes per class: `[ ]` On, `( )` Scoped, `{{ }}` Off until evaluated, `([ ])` Fixed, `[/ /]` Linked.
+- Node shapes per class: `[ ]` On, `( )` Scoped, `{{ }}` Off until evaluated, `> ]` Off (decided), `([ ])` Fixed, `[/ /]` Linked.
 - Legend, caption ("Supports deciding which Copilot settings to set, scope, keep off until evaluated, or leave to another home"), description, sources.
 
 ## D-05-22 – Copilot settings in Microsoft products (product-specific)

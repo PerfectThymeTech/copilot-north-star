@@ -2,7 +2,7 @@
 feature: 023-copilot-settings-baseline
 gate: analyze
 round: 1
-status: open
+status: answered
 ---
 
 # Open questions: analyze round 1

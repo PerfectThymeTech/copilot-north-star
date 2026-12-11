@@ -20,7 +20,7 @@ length-justification: <one sentence: the register's two tables must stay on one 
 
 Summary; Purpose and audience; Key considerations, with these subsections:
 
-1. `### Copilot settings register: rules` — how to read the stages (Agentic enterprise inherits Scale; "off until evaluated" turns on from Controlled pilot after the evaluation unless section 10 gives a later stage), the value classes, the "not stated on Learn" rule, and the approver split stated once next to the control baseline rule it extends (FR-016).
+1. `### Copilot settings register: rules` — how to read the stages (Agentic enterprise inherits Scale; "off until evaluated" turns on from Controlled pilot after the evaluation unless section 10 gives a later stage, and a row whose named review isn't a section 11 evaluation stays Off until that review approves a deviation), the six value classes ([data-model.md](../data-model.md) Value class), the fixed texts for Fixed by Microsoft and Linked elsewhere rows (approver "none"; *Deviate when* "Not applicable: Microsoft enforces it" or "Decided at the linked home"), the coverage test ([data-model.md](../data-model.md) Coverage test), the "not stated on Learn" rule, and the approver split stated once next to the control baseline rule it extends (FR-016).
 2. `### Copilot settings register: values` — one table.
 3. `### Copilot settings register: rationale` — one table.
 
@@ -41,7 +41,7 @@ The implementer first re-checks the full entry list on [S-486] and adds a row fo
 | Setting | Category | Class | Value by stage (Foundation / Controlled pilot / Production / Scale) | Approver | Home or note |
 |---|---|---|---|---|---|
 | Copilot Frontier | User access | Scoped to groups | Specific users and groups: `<frontier-subset>` / Same / Same / Same | AI council | Section 07 Frontier subset; regulated business units excluded |
-| Microsoft Copilot self-service purchases | User access | open (R4.1) | Do not allow / Same / Same / Same | platform owner | After consulting the cost owner; "Allow trials only" for a funded discovery phase |
+| Microsoft Copilot self-service purchases | User access | Off (decided) | Do not allow / Same / Same / Same | platform owner | After consulting the cost owner; "Allow trials only" for a funded discovery phase; T001 checks for a role narrower than Global Administrator |
 | Pin Microsoft Copilot Chat | User access | Fixed by Microsoft | Fixed | none | [S-493] |
 | Pin Microsoft Copilot to the Windows taskbar | User access | On | Pin for all devices at the section 07 Copilot Chat launch / Same / Same / Same | platform owner | Intune Administrator |
 | Microsoft Copilot in admin centers | User access | Off until evaluated | Off / On for all admins / Same / Same | AI council | Deliberate change from Microsoft's default; agent registry scoping links to #24 |
@@ -58,17 +58,17 @@ The implementer first re-checks the full entry list on [S-486] and adds a row fo
 | Recommendations for Microsoft Copilot licensing | Data access | On | On / Same / Same / Same | platform owner | Feeds section 03 entitlement and reclamation |
 | Data security and compliance | Data access | Linked elsewhere | Linked | none | Microsoft Purview, section 05 data protection |
 | Copilot image generation | Copilot actions | On | On / Same / Same / Same | AI council | Tenant-wide |
-| Screen and camera sharing | Copilot actions | Off until evaluated | Off / On after the section 11 evaluation confirms DLP and audit coverage / Same / Same | AI council | Learn has no coverage statement (R4.3) |
+| Screen and camera sharing | Copilot actions | Off until evaluated | Off / On after the section 11 evaluation, including the coverage test, passes / Same / Same | AI council | Learn has no coverage statement (R4.3); coverage test inside the section 11 evaluation |
 | Advanced package uploads | Copilot actions | Scoped to groups | Specific users or groups: `<release-pipeline-identities>`, `<maker-test-group>` / Same / Same / Same | AI council | Deviation: a `<maker-sandbox-group>`; membership changes of the named groups go to the platform owner |
 | Copilot custom dictionary | Other settings | On | Uploaded and maintained by the platform owner / Same / Same / Same | platform owner | No confidential or personal terms |
-| Copilot diagnostics logs | Other settings | open (R4.1) | No standing submissions; one submission per Microsoft support case after a security and compliance review / Same / Same / Same | platform owner | Global Administrator per Learn |
+| Copilot diagnostics logs | Other settings | Off (decided) | No standing submissions; one submission per Microsoft support case after a security and compliance review / Same / Same / Same | platform owner | Global Administrator per Learn's steps; T001 checks for a narrower role |
 | Copilot in Teams meetings | Other settings | Linked elsewhere | Linked | none | #35 |
 | Copilot in Power Platform and Dynamics 365 | Other settings | Linked elsewhere | Linked | none | Out of scope, with a link |
 | Microsoft Security Copilot | Other settings | Linked elsewhere | Linked | none | Out of scope, with a link |
-| Search | Copilot app | Linked elsewhere | Linked | none | Microsoft Search and item insights, Settings > Search & intelligence, Global Administrator |
+| Search | Copilot app | Linked elsewhere | Linked | none | Microsoft Search and item insights, Settings > Search & intelligence; Global Administrator per research, T001 checks for a narrower role |
 | Create (brand kit) | Copilot app | On | *Elevated role for Brand Managers* and *Restrict brand kit creation* set to `<brand-managers>` / Same / Same / Same | platform owner | Owned by the brand team |
 | Copilot key | Copilot app | Linked elsewhere | Linked | none | #34 |
-| Create and view Copilot Pages and Copilot Notebooks | Copilot app | On | Enabled for all users once the Purview coverage check passes / Same / Same / Same | AI council | Office Apps admin |
-| Enable code previews for AI-generated content in Microsoft Copilot Chat and Copilot Pages | Copilot app | On | Enabled for all users once the Purview coverage check passes / Same / Same / Same | AI council | Learn has no coverage statement (R4.2) |
+| Create and view Copilot Pages and Copilot Notebooks | Copilot app | On | Enabled for all users once the coverage test passes / Same / Same / Same | AI council | Office Apps admin; coverage test in Foundation |
+| Enable code previews for AI-generated content in Microsoft Copilot Chat and Copilot Pages | Copilot app | On | Enabled for all users once the coverage test passes / Same / Same / Same | AI council | Learn has no coverage statement (R4.2); coverage test in Foundation |
 
 Categories for entries Learn moves are taken from [S-486] on the verification date; the category column above is the plan's best reading and is corrected during implementation without reopening a gate.
