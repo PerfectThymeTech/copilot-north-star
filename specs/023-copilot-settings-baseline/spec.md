@@ -55,7 +55,7 @@ A platform owner (acting with the AI Administrator role) opens one page and conf
 
 **Acceptance Scenarios**:
 
-1. **Given** a tenant at Foundation, **When** the platform owner reads any register row, **Then** the row states exactly one North Star value for Foundation, not a list of options.
+1. **Given** a tenant at Foundation, **When** the platform owner reads any register row with a North Star value, **Then** the row states exactly one North Star value for Foundation, not a list of options.
 2. **Given** a setting that links to another service (for example, web search in Cloud Policy), **When** the platform owner reads its row, **Then** the row names the service, the policy name, and the role that service needs.
 3. **Given** a setting that adds a data flow or provider (for example, Azure DevOps data or People Skills), **When** the platform owner reads its row, **Then** the value is "off until evaluated" or a recorded decision.
 
@@ -138,7 +138,7 @@ The AI council and the platform owner see which settings are adjustable North St
 
 ### Measurable Outcomes
 
-- **SC-001**: 100% of the entries Microsoft Learn lists under Copilot > Settings and the Copilot app experience controls on the verification date appear in the register, each with a North Star value, a link to its home, or an out-of-scope note with a link.
+- **SC-001**: 100% of the entries Microsoft Learn lists under Copilot > Settings and the Copilot app experience controls on the verification date appear in the register, each with a North Star value, a Fixed by Microsoft record, a link to its home, or an out-of-scope note with a link.
 - **SC-002**: 100% of register rows with a North Star value (On, Scoped to groups, Off until evaluated, Off (decided)) state exactly one North Star value per stage, with a reason, a trade-off, and a deviation condition with an approver; 100% of Fixed by Microsoft and Linked elsewhere rows state the approver "none" and the fixed deviation text (FR-005).
 - **SC-003**: 0 register rows restate a value that the control baseline or a companion baseline owns.
 - **SC-004**: 100% of rows have a status, a verification date, a source id, a verification step, and a rollback note, and appear on the revalidation checklist.
