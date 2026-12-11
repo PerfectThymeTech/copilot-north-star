@@ -72,7 +72,7 @@
 
 **Independent Test**: The approver split is stated once next to the control baseline rule, and each row's data-model.md Setting row.Approver follows it.
 
-- [ ] T018 [US3] Add the approver split (data-model.md Approver) once to the rules subsection on the page, next to a link to the control baseline rule it extends, and check every row's data-model.md Setting row.Approver and Setting row.Deviate when against it (FR-005, FR-016)
+- [X] T018 [US3] Add the approver split (data-model.md Approver) once to the rules subsection on the page, next to a link to the control baseline rule it extends, and check every row's data-model.md Setting row.Approver and Setting row.Deviate when against it (FR-005, FR-016)
 - [ ] T019 [P] [US3] Link the register from *Control baseline default settings* and Related sections in `docs/05-security-compliance-responsible-ai/control-baseline.md`, and add a reading path row and a Related sections link in `docs/05-security-compliance-responsible-ai/index.md`
 - [ ] T020 [P] [US3] Link the register from the catalog entry *Copilot settings and release preferences* in `docs/02-target-architecture/logical-architecture.md` and from the "reviewed" row in `docs/02-target-architecture/dependencies-and-maturity.md`
 
