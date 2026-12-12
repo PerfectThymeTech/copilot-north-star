@@ -55,7 +55,7 @@ The implementer first re-checks the full entry list on [S-486] and adds a row fo
 | AI providers operating as independent processors | Data access | Linked elsewhere | Linked | none | Control baseline default settings |
 | Web search for Microsoft Copilot and Microsoft Copilot Chat | Data access | Linked elsewhere | Linked | none | Control baseline default; adds Cloud Policy *Allow web search in Copilot*, users or groups, Office Apps admin, verification |
 | Azure DevOps data in Microsoft 365 Copilot | Data access | Off until evaluated | No users / Specific users and groups: `<engineering-groups>` / Same / Same | AI council | Section 11 evaluation in Foundation |
-| People Skills in Microsoft Copilot | Data access | Off until evaluated | Off (setup not completed) / Same / Same / Same | AI council | Turned on only as a deviation after the section 09 privacy review |
+| People Skills in Microsoft Copilot | Data access | Off until evaluated | Off (leave setup incomplete, or disable user experiences and AI inferencing in a configured tenant) / Same / Same / Same | AI council | Turned on only as a deviation after the section 09 privacy review |
 | Recommendations for Microsoft Copilot licensing | Data access | On | On / Same / Same / Same | platform owner | Feeds section 03 entitlement and reclamation |
 | Data security and compliance | Data access | Linked elsewhere | Linked | none | Microsoft Purview, section 05 data protection |
 | Copilot in Power Platform and Dynamics 365 | Data access | Linked elsewhere | Linked | none | Out of scope, with a link |
