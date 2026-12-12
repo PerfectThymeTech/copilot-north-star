@@ -49,7 +49,7 @@ The split is stated once on the page, next to the control baseline rule it exten
 
 ## Coverage test
 
-One tenant test, defined once in the rules subsection, that the security and compliance reviewer runs before a row gated by Purview coverage turns on: a sensitivity-labeled test item, an audit search for the app (`Loop` for Pages and Notebooks), and a DLP test match. It runs in Foundation for Pages and Notebooks and for code previews, and inside the section 11 evaluation for Screen and camera sharing. If it fails, the row stays Off and the gap goes to *Known limitations and status* (analyze Q2; research R4).
+One coverage procedure, defined in the register's rules subsection, that the security and compliance reviewer runs before rollout: exercise the feature with test identities and synthetic data, check a sensitivity label where supported, and verify audit evidence and a DLP match with expected enforcement for the same test. For Pages and Notebooks, search new OneDrive items by user, time, and item; use `Loop` only for legacy SharePoint Embedded content. It runs in Foundation for Pages, Notebooks, and code previews (higher-priority test group policies while the broad audience is Disabled), and inside the section 11 evaluation for Screen and camera sharing (dedicated test tenant; production remains Off). If evidence is missing or inconclusive, keep the rollout setting Off and record the gap under *Known limitations and status* (analyze Q2; research R4).
 
 ## Linked home
 
