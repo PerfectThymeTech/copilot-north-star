@@ -177,7 +177,8 @@ flowchart LR
         AP4["Create and view Copilot Pages and Copilot Notebooks: On"]
         AP5["Enable code previews for AI-generated content in Microsoft Copilot Chat and Copilot Pages: On"]
     end
-    subgraph SV["Services that hold the value or the control"]
+    subgraph SV["Services and owning homes"]
+        CO["Commerce policy service"]
         OP["Office app policy service"]
         MA["Meetings admin"]
         BM["Browser management"]
@@ -188,25 +189,32 @@ flowchart LR
         SA["Security AI portal"]
         SR["Search admin"]
         DM["Device management"]
+        AG["Agent settings baseline (#24)"]
+        UB["Usage-based billing baseline (#27)"]
+        CB["Control baseline default settings"]
     end
     ADM --> UA & DA & CA & OS & AP
+    UA2 -.-> CO
     DA4 & AP2 & AP4 & AP5 -.-> OP
     CA4 -.-> MA
     UA7 -.-> BM
     DA8 -.-> CP
     DA6 -.-> EE
     UA8 -.-> BI
+    UA9 -.-> UB
+    DA1 -.-> AG
+    DA2 & DA3 -.-> CB
     DA9 -.-> LC
     UA10 -.-> SA
     AP1 -.-> SR
     UA4 & AP3 -.-> DM
 ```
 
-**Legend**: Shapes and tags show each row's value class: rectangle "On" (on for everyone in scope from Foundation), rounded rectangle "Scoped" (on only for named groups), hexagon "Off until evaluated", flag "Off" (a decided Off at every stage), stadium "Fixed" (Microsoft enforces it), and parallelogram "Linked" (another page, companion baseline, or service holds the value). Solid arrows group the settings by admin center category; dashed arrows point to the service that holds the value or the control.
+**Legend**: Shapes and tags show each row's value class: rectangle "On" (on for everyone in scope from Foundation), rounded rectangle "Scoped" (on only for named groups), hexagon "Off until evaluated", flag "Off" (a decided Off at every stage), stadium "Fixed" (Microsoft enforces it), and parallelogram "Linked" (another page, companion baseline, or service holds the value). Solid arrows group settings by category on the left; dashed arrows point to services or owning homes on the right.
 
 **Caption**: Supports deciding which Copilot settings to set, scope, keep off until evaluated, or leave to another home.
 
-**Description**: The admin center's Copilot settings fall into five categories. In User access, Copilot Frontier is scoped to a group, self-service purchases are a decided Off, the Copilot Chat pin and Copilot in Bing, Edge, and Windows are fixed by Microsoft, the taskbar pin is on, and Microsoft Copilot in admin centers stays off until evaluated; Copilot in Edge, pay-as-you-go billing, usage-based billing, and Microsoft Security Copilot are linked elsewhere. In Data access, Azure DevOps data and People Skills stay off until evaluated, licensing recommendations are on, and Agents, both AI provider settings, web search, data security and compliance, and Copilot in Power Platform and Dynamics 365 are linked elsewhere. In Copilot actions, image generation is on, screen and camera sharing stays off until evaluated, advanced package uploads are scoped, and Copilot in Teams meetings is linked elsewhere. In Other settings, the custom dictionary is on and diagnostics logs are a decided Off. In the Copilot app, Search and the Copilot key are linked elsewhere, and the brand kit, Pages and Notebooks, and code previews are on. Ten services hold values or controls outside the page: the Office app policy service (web search, brand kit, Pages and Notebooks, code previews), meetings admin, browser management, the compliance portal, employee experience admin (People Skills), billing, low-code admin, the security AI portal, search admin, and device management (taskbar pin, Copilot key).
+**Description**: Five categories list the settings on the left. On the right, User access hands self-service purchases to commerce policy, the taskbar pin to device management, Copilot in Edge to browser management, pay-as-you-go to billing, usage-based access to its companion baseline, and Security Copilot to the security AI portal. Data access hands Agents to its companion baseline, both AI provider settings to the control baseline, web search to the Office app policy service, People Skills to employee experience admin, data security and compliance to the compliance portal, and Power Platform and Dynamics 365 to low-code admin. Copilot actions hands Teams meetings to meetings admin. Other settings have no handoff. Copilot app hands Search to search admin, the Copilot key to device management, and the brand kit, Pages and Notebooks, and code previews to the Office app policy service.
 
 **Sources**: Facts only: [S-486], [S-575], [S-585], [S-588].
 
@@ -214,7 +222,7 @@ flowchart LR
 
 **Tier**: product-specific
 
-![Diagram of the Copilot settings register in Microsoft products: the AI Administrator opens Copilot > Settings in the Microsoft 365 admin center, which leads to five boxes of settings (User access, Data access, Copilot actions, Other settings, and Copilot app), each setting shaped by its value class, with dashed arrows to the Microsoft 365 Apps admin center (Cloud Policy), Microsoft Intune, the Microsoft Edge management service, the pay-as-you-go billing policy, Microsoft Security Copilot, People Skills in Viva settings, Microsoft Purview, the Power Platform admin center, the Microsoft Teams admin center, and Search & intelligence in the Microsoft 365 admin center.](./diagrams/copilot-settings-baseline.drawio.svg)
+![Copilot settings map in Microsoft products: the Microsoft 365 admin center leads to five categories on the left, with value-class shapes and dashed arrows to the Microsoft services and owning North Star homes on the right. The description below lists the destinations.](./diagrams/copilot-settings-baseline.drawio.svg)
 
 **Steps**:
 
@@ -226,11 +234,11 @@ flowchart LR
 6. Copilot app controls hand off to Cloud Policy in the Microsoft 365 Apps admin center [S-575].
 7. Linked settings hand off to their owning services and North Star homes.
 
-**Legend**: Boundary boxes are the admin center's categories, and numbered markers match the Steps list. Shapes and tags show each setting's value class, as in D-05-21: rectangle "On", rounded rectangle "Scoped", hexagon "Off until evaluated", flag "Off", stadium "Fixed", and parallelogram "Linked"; the Value class key repeats them. Solid arrows lead from the admin center to each category; dashed arrows point to the service that holds the value or the control. Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
+**Legend**: Boundary boxes are the admin center's categories, and numbered markers match the Steps list. Shapes and tags show each setting's value class, as in D-05-21: rectangle "On", rounded rectangle "Scoped", hexagon "Off until evaluated", flag "Off", stadium "Fixed", and parallelogram "Linked"; the Value class key repeats them. Solid arrows lead to the categories on the left; dashed arrows point to the controlling service or a documented home (outlined text box) on the right. Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
 **Caption**: Shows where each Copilot setting is set in Microsoft products, and which service holds the value when it isn't Copilot > Settings.
 
-**Description**: The AI Administrator opens Copilot > Settings in the Microsoft 365 admin center. User access, Data access, Copilot actions, and Other settings are set there, with each setting's value class. Some values are held in other services: Microsoft Intune sets the taskbar pin and the Copilot key, the Microsoft Edge management service holds Copilot in Edge, the pay-as-you-go billing policy holds pay-as-you-go billing, Microsoft Security Copilot holds its own settings, People Skills is set in Viva settings, Microsoft Purview holds data security and compliance, the Power Platform admin center holds Copilot in Power Platform and Dynamics 365, and the Microsoft Teams admin center holds Copilot in Teams meetings. In the Copilot app, Search is set in Search & intelligence in the Microsoft 365 admin center, and web search, the brand kit, Pages and Notebooks, and code previews are set by Cloud Policy in the Microsoft 365 Apps admin center.
+**Description**: The AI Administrator opens Copilot > Settings in the Microsoft 365 admin center and reviews the five categories on the left. Handoffs on the right show MSCommerce for self-service purchases, Intune for the taskbar pin and Copilot key, the Edge management service for Copilot in Edge, Billing & usage for pay-as-you-go (#36), the usage-based billing baseline (#27), the Security Copilot portal, the Agent 365 settings baseline (#24), and Control baseline default settings for both AI provider rows. The remaining destinations are Microsoft 365 Apps admin center Cloud Policy (web search, brand kit, Pages and Notebooks, code previews), Viva settings (People Skills), Microsoft Purview (data security and compliance), the Power Platform admin center, the Teams admin center, and Search & intelligence in the Microsoft 365 admin center.
 
 **Sources**: [S-002], [S-005], [S-073], [S-486], [S-559], [S-575].
 
