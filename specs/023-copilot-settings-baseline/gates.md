@@ -15,8 +15,8 @@ implement: done
 converge: converged
 converge_passes: 2
 converge_gap_passes: 1
-review_rounds: 0
-updated: 2026-12-11
+review_rounds: 1
+updated: 2026-12-12
 ---
 
 # Gate ledger: 023-copilot-settings-baseline
@@ -95,3 +95,4 @@ on the human's behalf.
 - 2026-12-11 — implement session: T024–T026 (Phase 7: Convergence)
 - 2026-12-11 — implementation complete
 - 2026-12-11 — converged after 2 pass(es); tests green
+- 2026-12-12 — review round 1: 13 applied, 0 rejected, 2 escalated
