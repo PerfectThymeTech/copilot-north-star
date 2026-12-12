@@ -15,7 +15,7 @@ implement: done
 converge: converged
 converge_passes: 2
 converge_gap_passes: 1
-review_rounds: 1
+review_rounds: 2
 updated: 2026-12-12
 ---
 
@@ -96,3 +96,4 @@ on the human's behalf.
 - 2026-12-11 — implementation complete
 - 2026-12-11 — converged after 2 pass(es); tests green
 - 2026-12-12 — review round 1: 13 applied, 0 rejected, 2 escalated
+- 2026-12-12 — review round 2: 0 applied, 0 rejected, 1 escalated
