@@ -18,7 +18,7 @@ This register covers every entry under Copilot > Settings in the Microsoft 365 a
 - the Microsoft default and one North Star value per maturity stage
 - the least-privileged role, the license, the status, and the sources
 
-The rationale table then gives, one line each: why the value fits an enterprise, the trade-off, when to deviate, who approves, how to verify, and how to roll back. New data flows stay off until evaluated. A value that another page owns is linked, not restated.
+The rationale table then gives, one line each: why the value fits an enterprise, the trade-off, when to deviate, who approves, how to verify, and how to roll back. New data flows stay off until evaluated. A value that another page owns is linked, not restated. [DR-144](../12-appendix/decision-log.md#dr-144--copilot-settings-register) records the decisions behind the register.
 
 ## Purpose and audience
 
@@ -212,7 +212,7 @@ flowchart LR
 
 **Legend**: Shapes and tags show each row's value class: rectangle "On" (on for everyone in scope from Foundation), rounded rectangle "Scoped" (on only for named groups), hexagon "Off until evaluated", flag "Off" (a decided Off at every stage), stadium "Fixed" (Microsoft enforces it), and parallelogram "Linked" (another page, companion baseline, or service holds the value). Solid arrows group settings by category on the left; dashed arrows point to services or owning homes on the right.
 
-**Caption**: Supports deciding which Copilot settings to set, scope, keep off until evaluated, or leave to another home.
+**Caption**: Supports deciding which Copilot settings to set, scope, keep off until evaluated, or leave to another home. See [DR-144](../12-appendix/decision-log.md#dr-144--copilot-settings-register) for the value classes and governance rationale.
 
 **Description**: Five categories list the settings on the left. On the right, User access hands self-service purchases to commerce policy, the taskbar pin to device management, Copilot in Edge to browser management, pay-as-you-go to billing, usage-based access to its companion baseline, and Security Copilot to the security AI portal. Data access hands Agents to its companion baseline, both AI provider settings to the control baseline, web search to the Office app policy service, People Skills to employee experience admin, data security and compliance to the compliance portal, and Power Platform and Dynamics 365 to low-code admin. Copilot actions hands Teams meetings to meetings admin. Other settings have no handoff. Copilot app hands Search to search admin, the Copilot key to device management, and the brand kit, Pages and Notebooks, and code previews to the Office app policy service.
 
@@ -236,7 +236,7 @@ flowchart LR
 
 **Legend**: Boundary boxes are the admin center's categories, and numbered markers match the Steps list. Shapes and tags show each setting's value class, as in D-05-21: rectangle "On", rounded rectangle "Scoped", hexagon "Off until evaluated", flag "Off", stadium "Fixed", and parallelogram "Linked"; the Value class key repeats them. Solid arrows lead to the categories on the left; dashed arrows point to the controlling service or a documented home (outlined text box) on the right. Icons ([icon register](../12-appendix/icon-register.md)): Azure [S-005], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559].
 
-**Caption**: Shows where each Copilot setting is set in Microsoft products, and which service holds the value when it isn't Copilot > Settings.
+**Caption**: Shows where each Copilot setting is set in Microsoft products, and which service holds the value when it isn't Copilot > Settings. See [DR-144](../12-appendix/decision-log.md#dr-144--copilot-settings-register) for the decisions this map implements.
 
 **Description**: The AI Administrator opens Copilot > Settings in the Microsoft 365 admin center and reviews the five categories on the left. Handoffs on the right show MSCommerce for self-service purchases, Intune for the taskbar pin and Copilot key, the Edge management service for Copilot in Edge, Billing & usage for pay-as-you-go (#36), the usage-based billing baseline (#27), the Security Copilot portal, the Agent 365 settings baseline (#24), and Control baseline default settings for both AI provider rows. The remaining destinations are Microsoft 365 Apps admin center Cloud Policy (web search, brand kit, Pages and Notebooks, code previews), Viva settings (People Skills), Microsoft Purview (data security and compliance), the Power Platform admin center, the Teams admin center, and Search & intelligence in the Microsoft 365 admin center.
 
