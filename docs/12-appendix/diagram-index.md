@@ -77,6 +77,8 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-05-18 | Compliance and privacy with Microsoft products | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/compliance-and-privacy.drawio.svg |
 | D-05-19 | Responsible AI assessment flow by tier | generic | 05 | inline |
 | D-05-20 | Responsible AI practice with Copilot Cowork | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/responsible-ai.drawio.svg |
+| D-05-21 | Copilot settings map | generic | 05 | inline |
+| D-05-22 | Copilot settings in Microsoft products | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/copilot-settings-baseline.drawio.svg |
 | D-06-01 | Extensibility at a glance | generic | 06 | inline |
 | D-06-02 | Extensibility with Microsoft products | product-specific | 06 | docs/06-extensibility/diagrams/extensibility-overview.drawio.svg |
 | D-08-01 | Integration architecture at a glance | generic | 08 | inline |
