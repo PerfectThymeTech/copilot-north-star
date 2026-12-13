@@ -88,6 +88,8 @@ T001 added S-587 to S-589 for the role results in R3. T004 adds them to the sour
 
 Reused and re-verified: [S-486] (note updated to cover the Copilot actions and Other settings lists), [S-157], [S-162], [S-223], [S-230], [S-493], [S-573]. The implementer re-checks titles against the pages when adding rows.
 
+Added in review (2026-12-13, PR #39): [S-591] *Access requests to usage-based billing experiences* (https://learn.microsoft.com/en-us/copilot/implement/request-access-usage-based-billing-experiences), the dedicated article for the request setting that [S-486] doesn't list.
+
 ## R6. Validator checks for the register
 
 - **Decision**: Add R1 to R7 to `tools/validate-docs.ps1` in a block named for this spec, reading the page's two register tables and the revalidation checklist ([contracts/validator-register-checks.md](./contracts/validator-register-checks.md)).

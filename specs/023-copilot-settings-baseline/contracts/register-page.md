@@ -48,7 +48,7 @@ The implementer first re-checks the full entry list on [S-486] and adds a row fo
 | Copilot in Bing, Edge, and Windows | User access | Fixed by Microsoft | Fixed | none | Information only |
 | Copilot in Edge | User access | Linked elsewhere | Linked | none | #34 |
 | Copilot pay-as-you-go billing | User access | Linked elsewhere | Linked | none | #36 |
-| Access to usage-based billing experiences | User access | Linked elsewhere | Linked | none | #27; status "not shown on the Learn page, 2026-12-11" |
+| Access to usage-based billing experiences | User access | Linked elsewhere | Linked | none | #27 owns the value. The row documents the request setting itself, not the spending policy: Copilot > Settings > All settings, audiences All users / Specific users and groups / No users, default All users, Global Administrator, up to 24 hours [S-591]; status "not shown on the Learn settings page" [S-486] |
 | Microsoft Security Copilot | User access | Linked elsewhere | Linked | none | Out of scope, with a link |
 | Agents | Data access | Linked elsewhere | Linked | none | #24 |
 | AI providers operating as Microsoft subprocessors | Data access | Linked elsewhere | Linked | none | Control baseline default settings |
