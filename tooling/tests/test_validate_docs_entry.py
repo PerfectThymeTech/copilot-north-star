@@ -37,7 +37,6 @@ VALIDATOR = textwrap.dedent("""\
     """)
 
 
-@unittest.skipIf(os.name == "nt", "the / drive exists only on Linux and macOS")
 class ValidatorEntryPointTests(unittest.TestCase):
     def setUp(self):
         if not shutil.which("pwsh"):
@@ -54,17 +53,31 @@ class ValidatorEntryPointTests(unittest.TestCase):
         self.session = self.tmp / "broken-session.ps1"
         self.session.write_text(BROKEN_SESSION, encoding="utf-8")
 
-    def run_broken(self, script, validator_tail="", *, completion_code=None):
+    def write_validator(self, validator_tail="", *, completion_code=None):
         if completion_code is not None:
             validator_tail += (
                 f"if ($null -ne $CompletionCode) {{ $CompletionCode.Value = {completion_code} }}\n"
                 f"exit {completion_code}\n"
             )
         (self.repo / "tools/validate-docs.ps1").write_text(VALIDATOR + validator_tail, encoding="utf-8")
+
+    def run_broken(self, script, validator_tail="", *, completion_code=None):
+        if os.name == "nt":
+            self.skipTest("the / drive exists only on Linux and macOS")
+        self.write_validator(validator_tail, completion_code=completion_code)
         return subprocess.run(
             ["pwsh", "-NoProfile", "-NonInteractive", "-File", str(self.session), str(script), str(self.repo)],
             capture_output=True, text=True, timeout=120,
         )
+
+    def test_runs_validator_with_relative_root(self):
+        self.write_validator(completion_code=0)
+        result = subprocess.run(
+            ["pwsh", "-NoProfile", "-NonInteractive", "-File", str(ENTRY), "-Root", self.repo.name],
+            cwd=self.tmp, capture_output=True, text=True, timeout=120,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("validated: index.md", result.stdout)
 
     def test_repairs_the_drive_table_and_runs_the_validator(self):
         direct = self.run_broken(self.repo / "tools/validate-docs.ps1", completion_code=0)
