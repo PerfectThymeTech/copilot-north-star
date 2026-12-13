@@ -89,7 +89,7 @@ Pages to update: [Copilot settings baseline](../05-security-compliance-responsib
 - [ ] Search: the Search & intelligence path, the item insights default, the Search Administrator role and the Global Administrator requirement for item insights, and the 48-hour propagation [S-486], [S-586], [S-588], [S-589].
 - [ ] Create (brand kit): the two Cloud Policy names, their defaults (*Restrict brand kit creation* not stated on Learn on 2026-12-11), the one-group-per-policy scope, the Office Apps Administrator role, and the organization assets library requirement [S-486], [S-585].
 - [ ] Copilot key: the Windows policy and Intune settings catalog path, and whether #34 has published the value [S-486].
-- [ ] Create and view Copilot Pages and Copilot Notebooks: the Cloud Policy name, the Enabled default, the Office Apps Administrator role, the propagation times, and the `Loop` application name in Purview and audit [S-486], [S-575], [S-576], [S-577].
+- [ ] Create and view Copilot Pages and Copilot Notebooks: the Cloud Policy name, the Enabled default, the Office Apps Administrator role, the propagation times, both storage paths (the user's OneDrive for new items, and the legacy SharePoint Embedded container that Purview and audit name `Loop`), and which retention policy scope Learn says covers each path (the compliance summary names "All SharePoint Sites" and still describes only the legacy container) [S-486], [S-575], [S-576], [S-577].
 - [ ] Enable code previews for AI-generated content in Microsoft Copilot Chat and Copilot Pages: the Cloud Policy name, the Enabled default, the Office Apps Administrator role, and the propagation times [S-575].
 
 ## Extensibility items
