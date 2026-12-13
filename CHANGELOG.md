@@ -15,9 +15,9 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
   [PerfectThymeTech/agentic-engineering](https://github.com/PerfectThymeTech/agentic-engineering),
   first adopted from `main` at `cbdcb0a9a98c640d614b38db2f2c2d3954e31bbc`
   (2026-12-08, template 1.0.0 plus unreleased changes) and upgraded to
-  template release **v1.2.0** (`57f949f65c3738400d9dc30e161e80c2f5009c2f`,
-  2026-12-10; see **Changed**). `tooling/TEMPLATE_VERSION` says `1.2.0`, so
-  the next upgrade follows [versioning](docs/versioning.md) from the `v1.2.0`
+  template release **v1.2.1** (`a814b440104739dbeca5614777a0f9957b3a475d`,
+  2026-12-11; see **Changed**). `tooling/TEMPLATE_VERSION` says `1.2.1`, so
+  the next upgrade follows [versioning](docs/versioning.md) from the `v1.2.1`
   tag. The harness includes:
   - custom agents `sdd-developer`, `spec-reviewer`, `review-triager`, and
     `idea-assessor`;
@@ -52,6 +52,27 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
   merge, and an agent may add a pull request to the merge queue after the
   maintainer's explicit approval for that pull request (see **Merging**
   below).
+- **Template v1.2.1** (was v1.2.0; #40), a patch release, applied with the
+  same `git diff | git apply --3way`
+  ([upgrade notes](docs/versioning.md#120-to-121)). It brings:
+  - A person's `triage: apply` or `triage: <instructions>` in an escalated
+    thread that was already resolved is now carried out: triage replies there
+    without resolving it again, and `SDD gates` waits for that reply. You no
+    longer unresolve the thread first (template #109, #112).
+  - A decision posted before triage's first reply in a thread counts
+    (template #112).
+  - The pin check catches anchored and tagged flow mappings (template #112).
+  - Without `GH_AW_AGENT_TOKEN`, a triage push that starts no checks gets
+    `CI` and `SDD gates` dispatched, plus a 🔔.
+
+  The upgrade keeps this repository's review triage changes:
+  - `pwsh:*` (see **Fixed**);
+  - the research hosts and `web-fetch` (see the adaptations below).
+
+  They're merged with the new pre-check, thread snapshot, guard 3, and
+  procedure step 7, and the lock is recompiled with gh-aw v1.4.8. A fix that
+  triage carries out in a resolved thread runs the documentation validator
+  like any other fix.
 - **Template v1.2.0** (was `cbdcb0a`), through the template's v1.1.0, v1.1.1,
   and v1.2.0 releases ([upgrade notes](docs/versioning.md#upgrade-notes)),
   applied with the documented `git diff | git apply --3way` and our
@@ -157,7 +178,7 @@ Adaptations of the template to a documentation repository:
 
 ### Fixed
 
-Fixes to the adopted harness that template v1.2.0 doesn't have yet:
+Fixes to the adopted harness that template v1.2.1 doesn't have yet:
 
 - `/speckit-agentic-pr` builds absolute artifact links
   (`https://github.com/<owner>/<repo>/blob/<head-sha>/...`), as
@@ -173,10 +194,14 @@ Fixes to the adopted harness that template v1.2.0 doesn't have yet:
   needs it to resolve templates through the preset, and the Specify CLI's own
   copy is in its isolated uv environment.
 - `tooling/ci/check_action_pins.py` also fails closed on `uses` keys in
-  multiline, anchored, and tagged flow mappings, and on a quoted `uses` key
-  after a multiline quoted scalar, instead of letting them pass unchecked
-  (Copilot review on #21). GitHub's `sha_pinning_required` setting already
-  rejects unpinned actions at run time; this keeps the lint check honest.
+  multiline flow mappings and on a quoted `uses` key after a multiline quoted
+  scalar, instead of letting them pass unchecked (Copilot review on #21).
+  This repository's checker keeps its state across lines. Template v1.2.1
+  now also catches anchored and tagged flow mappings, which this checker
+  already did (template #112). The template's checker still passes the
+  multiline cases: 4 of the 14 pin tests fail against it. So the local
+  checker stays. GitHub's `sha_pinning_required` setting already rejects
+  unpinned actions at run time; this keeps the lint check honest.
 - Review triage can run the documentation validator. The template's
   `sdd-review-triage.md` allows only `git` and Python in the agent's shell, so
   on #39 every triage round was denied `pwsh -File tools/validate-docs.ps1`
