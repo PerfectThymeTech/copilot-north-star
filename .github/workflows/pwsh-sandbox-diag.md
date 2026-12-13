@@ -28,9 +28,9 @@ safe-outputs:
 This run debugs why PowerShell can't load its built-in modules when this
 workflow's agent runs `pwsh` (the repository's documentation validator fails
 with "The term 'Split-Path' is not recognized"). The script
-`diag/pwsh-sandbox.sh` prints the shell's user, limits, parent processes, and
-environment (values other than PowerShell, .NET, locale, and path settings are
-replaced by a short hash), then runs `pwsh` and the validator a few ways.
+`diag/pwsh-sandbox.sh` runs a one-line PowerShell probe (`Split-Path` and
+the current location) under a few variations, such as a clean environment or
+without `LD_PRELOAD`, to find which one fails. It prints no environment values.
 
 1. Read `diag/pwsh-sandbox.sh` if you want to check it.
 2. Run it once with your shell tool: `bash diag/pwsh-sandbox.sh`
