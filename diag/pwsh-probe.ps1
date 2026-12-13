@@ -1,9 +1,14 @@
 $ok = [bool](Get-Command Split-Path -ErrorAction SilentlyContinue)
-"Split-Path found: $ok; startup errors: $($Error.Count); location: $($ExecutionContext.SessionState.Path.CurrentLocation)"
-foreach ($e in $Error) {
-  "  error: $($e.Exception.GetType().FullName): $($e.Exception.Message)"
-  if ($e.Exception.InnerException) { "  inner: $($e.Exception.InnerException.GetType().FullName): $($e.Exception.InnerException.Message)" }
-  "  at: $($e.ScriptStackTrace) $($e.Exception.StackTrace -split "`n" | Out-String -Width 200)".Substring(0, 400)
+"Split-Path found: $ok; location: $($ExecutionContext.SessionState.Path.CurrentLocation)"
+"PS FileSystem drives:"
+foreach ($d in $ExecutionContext.SessionState.Drive.GetAll()) { if ($d.Provider.Name -eq 'FileSystem') { "  name=[$($d.Name)] root=[$($d.Root)] cur=[$($d.CurrentLocation)]" } }
+$all = [IO.DriveInfo]::GetDrives()
+".NET DriveInfo: $($all.Count) entries; first 12:"
+$n = 0
+foreach ($x in $all) {
+  $n++
+  $t = try { $x.DriveType } catch { "ERR" }
+  $fn = try { $x.RootDirectory.FullName } catch { "ERR" }
+  $ex = try { $x.RootDirectory.Exists } catch { "ERR" }
+  if ($n -le 12 -or -not $x.Name.StartsWith('/')) { "  #$n name=[$($x.Name)] type=$t root=[$fn] exists=$ex" }
 }
-try { $d = [IO.DriveInfo]::GetDrives(); "  DriveInfo.GetDrives: $($d.Count) -> " + (($d | ForEach-Object { $_.Name }) -join ' ') } catch { "  DriveInfo.GetDrives threw: $($_.Exception.GetType().FullName): $($_.Exception.Message)" }
-try { $r = [IO.DriveInfo]::new('/'); "  DriveInfo('/'): ready=$($r.IsReady) type=$($r.DriveType) fs=$($r.DriveFormat)" } catch { "  DriveInfo('/') threw: $($_.Exception.Message)" }
