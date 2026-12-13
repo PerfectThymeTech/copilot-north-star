@@ -15,9 +15,9 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
   [PerfectThymeTech/agentic-engineering](https://github.com/PerfectThymeTech/agentic-engineering),
   first adopted from `main` at `cbdcb0a9a98c640d614b38db2f2c2d3954e31bbc`
   (2026-12-08, template 1.0.0 plus unreleased changes) and upgraded to
-  template release **v1.2.1** (`a814b440104739dbeca5614777a0f9957b3a475d`,
-  2026-12-11; see **Changed**). `tooling/TEMPLATE_VERSION` says `1.2.1`, so
-  the next upgrade follows [versioning](docs/versioning.md) from the `v1.2.1`
+  template release **v1.4.0** (`7b73f89ef10f29fc3f1f3c8353bddeb373b01a8e`,
+  2026-12-13; see **Changed**). `tooling/TEMPLATE_VERSION` says `1.4.0`, so
+  the next upgrade follows [versioning](docs/versioning.md) from the `v1.4.0`
   tag. The harness includes:
   - custom agents `sdd-developer`, `spec-reviewer`, `review-triager`, and
     `idea-assessor`;
@@ -31,9 +31,10 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
     Spec Kit sync, and Copilot setup steps workflows, and Dependabot for
     action pins;
   - the Spec Kit 1.4.7 project in `.specify/` with the `git`, `github`, and
-    `assess` extensions, the `agentic` extension and the `agentic-sdd`
-    preset (both 1.3.1; sources in `tooling/speckit/`), and the generated skills in
-    `.github/skills/`;
+    `assess` extensions, the `agentic` extension (1.4.0) and the
+    `agentic-sdd` preset (1.3.1; sources in `tooling/speckit/`), the
+    generated skills in `.github/skills/`, and the Copilot hooks in
+    `.github/hooks/speckit.json`;
   - issue forms (feature request, idea assessment, bug), the Ideas discussion
     form, the pull request template, `REVIEW.md`, `CONTRIBUTING.md`,
     `SECURITY.md`, `.github/CODEOWNERS`, and path-specific instructions;
@@ -52,6 +53,43 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
   merge, and an agent may add a pull request to the merge queue after the
   maintainer's explicit approval for that pull request (see **Merging**
   below).
+- **Template v1.4.0** (was v1.2.1; #49), through the template's v1.3.0 and
+  v1.4.0 releases ([upgrade notes](docs/versioning.md#130-to-140)), applied
+  with the same `git diff | git apply --3way`, excluding the parts not
+  adopted here (see **Not adopted**). It brings:
+  - One source for the agents' rules: the *SDD agents' rules* section of
+    `.github/copilot-instructions.md`, between the `sdd-agents:start` and
+    `sdd-agents:end` markers, replaces the *Every agent session* section, and
+    the `sdd-developer` and `idea-assessor` profiles keep only their front
+    matter and a pointer. `Harness checks` runs the drift check
+    (`tooling/tests/test_agent_rules.py`). The rules now say the repository
+    explicitly requests every Spec Kit and assessment artifact, and how to
+    merge the default branch into a shallow cloud agent clone.
+  - A Copilot `postToolUse` hook checks the session time budget after every
+    tool call (`agentic` extension 1.4.0, `speckit.agentic.budget`); Copilot
+    setup steps copy the session start for it, and `.gitignore` ignores
+    `**/extensions/agentic/.runtime/`. *Spec Kit sync* writes the hook into
+    `.github/hooks/speckit.json` after the merge.
+  - Review triage picks a model tier per round: up to 3 short Copilot
+    threads in round 1 or 2, with nothing security-relevant, run on
+    `gpt-6.1-terra` at medium effort, everything else on `gpt-6.2-sol` at
+    high effort. `gpt-6.1-terra` is in the `COPILOT_GITHUB_TOKEN` account's
+    catalog (the AWF model inventory of this repository's triage runs, from
+    `gh aw models`), so `TIERS` stays as shipped. The `lock` job writes the
+    thread snapshot, a round with nothing left doesn't run the agent, and
+    **Re-run failed jobs** fails on purpose (use **Re-run all jobs** or
+    `sdd:re-triage`).
+  - A 🔔 names each shell command or URL the Copilot CLI denied triage, and
+    the triager never works around a denied check.
+  - The docs name all four answers to an escalated thread, and the workflow
+    locks are compiled with gh-aw v1.4.8 (already used here).
+
+  The upgrade keeps this repository's adaptations. The rules block carries
+  them (see **SDD agents' rules** below). Review triage keeps `pwsh:*` (see
+  **Fixed**) and the research hosts with `web-fetch`, now next to the
+  template's new comments at `bash:` and `network:`, and the triager's
+  step 4 keeps the documentation validator, through
+  `tooling/ci/run-validate-docs.ps1` (#50), as the North Star content check.
 - **Template v1.2.1** (was v1.2.0; #40), a patch release, applied with the
   same `git diff | git apply --3way`
   ([upgrade notes](docs/versioning.md#120-to-121)). It brings:
@@ -162,8 +200,16 @@ Adaptations of the template to a documentation repository:
   citations against the source register without fetching pages, so it keeps
   `defaults`.
 - **Wording:** the pull request template adds the core-principle check. The
-  issue forms, Copilot instructions, `sdd-developer`, `idea-assessor`,
-  `SECURITY.md`, and `specs/README.md` describe North Star content.
+  issue forms, Copilot instructions, `SECURITY.md`, and `specs/README.md`
+  describe North Star content.
+- **SDD agents' rules:** the marked block in `.github/copilot-instructions.md`
+  is the template's, with the rules that change how the agents work here: the
+  developer re-runs `pwsh -File tools/validate-docs.ps1` instead of tests
+  after merging the default branch, follows `docs/contributing.md` with the
+  constitution, and keeps a Conventional Commit pull request title; the
+  maintainer decides the merge (see **Merging**); and the assessor never
+  changes North Star content. The rest of the file stays outside the
+  markers.
 - **Repository values:** the issue chooser and `CONTRIBUTING.md` point to this
   repository's Discussions, the Spec Kit manifests name this repository, and
   `.github/CODEOWNERS` adds `tools/`.
@@ -178,7 +224,7 @@ Adaptations of the template to a documentation repository:
 
 ### Fixed
 
-Fixes to the adopted harness that template v1.2.1 doesn't have yet:
+Fixes to the adopted harness that template v1.4.0 doesn't have yet:
 
 - `/speckit-agentic-pr` builds absolute artifact links
   (`https://github.com/<owner>/<repo>/blob/<head-sha>/...`), as
@@ -258,11 +304,12 @@ the v1.2.0 upgrade:
 
 ### Not adopted
 
-- The template's vision page (`docs/vision.md`, added in v1.2.0) and its
-  diagram assets (`docs/diagrams/assets/`). Its detailed diagram uses unofficial
+- The template's vision page (`docs/vision.md`, added in v1.2.0, with v1.3.0's
+  project stages) and its diagram assets (`docs/diagrams/assets/`). Its detailed diagram uses unofficial
   GitHub marks and hand-drawn stand-ins for Microsoft products, which
   constitution Principle II and DR-142 rule out here, and the harness doesn't
   need the page (#21).
-- The template's own features (`specs/037-*`, `specs/038-*`), its
-  `README.md` and `CHANGELOG.md`. Features `specs/001-*` to `specs/015-*`
-  predate the harness and keep their sequential numbers without gate ledgers.
+- The template's own features (`specs/037-*`, `specs/038-*`,
+  `specs/111-*`), its `README.md` and `CHANGELOG.md`. Features `specs/001-*`
+  to `specs/015-*` predate the harness and keep their sequential numbers
+  without gate ledgers.

@@ -6,7 +6,7 @@ compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
   author: PerfectThymeTech/copilot-north-star
   source: extension:agentic
-  version: 1.3.1
+  version: 1.4.0
 ---
 
 # Agentic Status Skill
