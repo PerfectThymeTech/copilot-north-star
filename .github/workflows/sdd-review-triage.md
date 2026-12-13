@@ -202,7 +202,12 @@ tools:
     integrity-proxy: false
     toolsets: [default]
   edit:
-  bash: ["git:*", "python3:*", "python:*"]
+  # pwsh runs the documentation validator (`pwsh -File tools/validate-docs.ps1`)
+  # before fixes are pushed. Copilot CLI matches shell rules on the command name
+  # only (a rule with arguments never matches), so this allows any pwsh
+  # command, as python3:* already allows any Python. The sandbox, its firewall,
+  # the read-only token, and the safe outputs remain the limits.
+  bash: ["git:*", "python3:*", "python:*", "pwsh:*"]
 pre-agent-steps:
   - name: Write the pull request's changes for the agent
     # In public repositories gh-aw's integrity filter withholds pull request
