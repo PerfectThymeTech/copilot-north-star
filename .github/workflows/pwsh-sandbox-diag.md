@@ -25,15 +25,15 @@ safe-outputs:
 
 # Pwsh sandbox diagnostics
 
-This run debugs why PowerShell can't load its built-in modules when this
-workflow's agent runs `pwsh` (the repository's documentation validator fails
-with "The term 'Split-Path' is not recognized"). The script
-`diag/pwsh-sandbox.sh` runs a one-line PowerShell probe (`Split-Path` and
-the current location) under a few variations, such as a clean environment or
-without `LD_PRELOAD`, to find which one fails. It prints no environment values.
+The repository's documentation validator fails in this workflow's shell with
+"The term 'Split-Path' is not recognized", and paths such as `/home/...` turn
+into `/:/ome/...`. Help find out why. `diag/pwsh-state.ps1` is a short,
+read-only PowerShell script that prints PowerShell's own state (version,
+startup errors, drives, current location, module paths) using only the engine
+API, so it works even when modules don't load.
 
-1. Read `diag/pwsh-sandbox.sh` if you want to check it.
-2. Run it once with your shell tool: `bash diag/pwsh-sandbox.sh`
-3. Don't run anything else, even if the output shows errors: the errors are
-   what this run collects.
-4. Call `noop` with the message `diagnostics done`.
+1. Read `diag/pwsh-state.ps1` if you want to check it.
+2. Run: `pwsh -NoProfile -NonInteractive -File diag/pwsh-state.ps1`
+3. Run: `pwsh -NoProfile -NonInteractive -File tools/validate-docs.ps1`
+4. Don't change any files or run anything else. Then call `noop` with the
+   message `diagnostics done`.
