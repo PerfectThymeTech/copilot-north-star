@@ -20,7 +20,7 @@ length-justification: <one sentence: the register's two tables must stay on one 
 
 Summary; Purpose and audience; Key considerations, with these subsections:
 
-1. `### Copilot settings register: rules` — how to read the stages (Agentic enterprise inherits Scale; "off until evaluated" turns on from Controlled pilot after the evaluation unless section 10 gives a later stage, and a row whose named review isn't a section 11 evaluation stays Off until that review approves a deviation), the six value classes ([data-model.md](../data-model.md) Value class), the fixed texts for Fixed by Microsoft and Linked elsewhere rows (approver "none"; *Deviate when* "Not applicable: Microsoft enforces it" or "Decided at the linked home"), the coverage test ([data-model.md](../data-model.md) Coverage test), the "not stated on Learn" rule, and the approver split stated once next to the control baseline rule it extends (FR-016).
+1. `### Copilot settings register: rules` — how to read the stages (Agentic enterprise inherits Scale; "off until evaluated" turns on from Controlled pilot after the evaluation unless section 10 gives a later stage, Copilot Frontier opens for the Frontier subset at Controlled pilot without a prior evaluation because section 11 evaluates preview features in that subset, and a row whose named review isn't a section 11 evaluation stays Off until that review approves a deviation), the six value classes ([data-model.md](../data-model.md) Value class), the fixed texts for Fixed by Microsoft and Linked elsewhere rows (approver "none"; *Deviate when* "Not applicable: Microsoft enforces it" or "Decided at the linked home"), the coverage test ([data-model.md](../data-model.md) Coverage test), the "not stated on Learn" rule, and the approver split stated once next to the control baseline rule it extends (FR-016).
 2. `### Copilot settings register: values` — one table.
 3. `### Copilot settings register: rationale` — one table.
 
@@ -40,7 +40,7 @@ The implementer first re-checks the full entry list on [S-486] and adds a row fo
 
 | Setting | Category | Class | Value by stage (Foundation / Controlled pilot / Production / Scale) | Approver | Home or note |
 |---|---|---|---|---|---|
-| Copilot Frontier | User access | Scoped to groups | Specific users and groups: `<frontier-subset>` / Same / Same / Same | AI council | Section 07 Frontier subset; regulated business units excluded |
+| Copilot Frontier | User access | Off until evaluated | Off / Specific users and groups: `<frontier-subset>` / Same / Same | AI council | Section 07 Frontier subset from Controlled pilot, the stage section 10 already sets (FR-016); regulated business units excluded |
 | Microsoft Copilot self-service purchases | User access | Off (decided) | Do not allow / Same / Same / Same | platform owner | After consulting the cost owner; "Allow trials only" for a funded discovery phase; role Billing Administrator through the MSCommerce PowerShell module [S-587]; Global Administrator only for the Settings > Org settings page |
 | Pin Microsoft Copilot Chat | User access | Fixed by Microsoft | Fixed | none | [S-493] |
 | Pin the Microsoft Copilot app to the Windows taskbar | User access | On | Pin for all devices at the section 07 Copilot Chat launch / Same / Same / Same | platform owner | Intune Administrator |

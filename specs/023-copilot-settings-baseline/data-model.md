@@ -32,7 +32,7 @@ One entry that Microsoft Learn lists under Copilot > Settings or the Copilot app
 |---|---|---|
 | On | On for everyone in scope from Foundation | rectangle, tag "On" |
 | Scoped to groups | On only for named `<placeholder>` groups | rounded rectangle, tag "Scoped" |
-| Off until evaluated | Off at Foundation; a later stage names the value after a section 11 evaluation, or the row stays Off at every stage until its named review (for People Skills, the section 09 privacy review) approves a deviation | hexagon, tag "Off until evaluated" |
+| Off until evaluated | Off at Foundation; a later stage names the value after a section 11 evaluation, or the row stays Off at every stage until its named review (for People Skills, the section 09 privacy review) approves a deviation. Copilot Frontier opens for the Frontier subset at Controlled pilot, the stage section 10 sets, without a prior evaluation, because section 11 evaluates preview features in that subset | hexagon, tag "Off until evaluated" |
 | Off (decided) | A deliberate Off at every stage; changing it is a deviation under the approver split | flag (Mermaid asymmetric shape), tag "Off" |
 | Fixed by Microsoft | Microsoft enforces or only informs; no decision | stadium, tag "Fixed" |
 | Linked elsewhere | Another North Star page, companion issue, or service owns the value; includes out-of-scope entries with a link | parallelogram, tag "Linked" |
