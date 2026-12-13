@@ -16,7 +16,7 @@ converge: converged
 converge_passes: 2
 converge_gap_passes: 1
 review_rounds: 3
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # Gate ledger: 023-copilot-settings-baseline
@@ -98,3 +98,4 @@ on the human's behalf.
 - 2026-12-12 — review round 1: 13 applied, 0 rejected, 2 escalated
 - 2026-12-12 — review round 2: 0 applied, 0 rejected, 1 escalated
 - 2026-12-12 — review round 3: 0 applied, 0 rejected, 3 escalated; required documentation validator unavailable
+- 2026-12-13 — review escalations decided by @marvinbuss (6 threads): Frontier Off at Foundation, <frontier-subset> from Controlled pilot (section 10 stage, FR-016); usage-based billing request setting documented with S-591; R1 checks the three required register links; Pages and Notebooks coverage test requires retention evidence per storage location; License cells state the documented entitlement (S-592) or not stated; PR description refreshed. Applied locally, not by a triage round; validate-docs.ps1 0 failures, R1 removal test fails at each location, 190 harness tests pass; spec.md, plan.md, and tasks.md unchanged since approval
