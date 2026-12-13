@@ -1,16 +1,14 @@
 #!/usr/bin/env bash
-# Throwaway diagnostics: why pwsh can't run tools/validate-docs.ps1 in the gh-aw sandbox.
+# Throwaway diagnostics: the shell context the agent's shell tool gives pwsh.
 set +e
-echo "== id, HOME, cwd"; id; echo "HOME=$HOME"; echo "PWD=$PWD"; echo "pwd -P=$(pwd -P)"; echo "cwd link=$(readlink /proc/self/cwd)"
-echo "== pwsh binary"; command -v pwsh; readlink -f "$(command -v pwsh)"; ls -ld /opt/microsoft/powershell/7 /opt/microsoft/powershell/7/Modules 2>&1
-echo "== env names"; env | cut -d= -f1 | sort | tr '\n' ' '; echo
-echo "== env values (PS, DOTNET, HOME, locale, XDG, TMP)"; env | grep -E '^(PS|POWERSHELL|DOTNET|HOME=|PWD=|OLDPWD=|TMPDIR=|XDG|LANG=|LC_|SHELL=|USER=|TERM=)' | sort
-echo "== mounts (mountpoint root fstype)"; awk '{print $5" <- "$4" "$9}' /proc/self/mountinfo | grep -E '^/(home|opt|usr|tmp|host|proc|etc)?( |/)' | head -40
-echo "== pwsh basics"; pwsh -NoProfile -NonInteractive -Command '"PSHOME=$PSHOME"; "PSModulePath=$env:PSModulePath"; "HOME=$HOME"; "PWD=$PWD"; "CurDir=$([IO.Directory]::GetCurrentDirectory())"; "Ver=$($PSVersionTable.PSVersion)"' 2>&1
-echo "== modules"; pwsh -NoProfile -NonInteractive -Command 'Get-Module -ListAvailable Microsoft.PowerShell.* | ForEach-Object { "$($_.Name) $($_.ModuleBase)" }' 2>&1
-echo "== autoload Split-Path"; pwsh -NoProfile -NonInteractive -Command 'Split-Path -Parent "/a/b/c"' 2>&1 | head -5
-echo "== explicit import + drive"; pwsh -NoProfile -NonInteractive -Command 'Import-Module Microsoft.PowerShell.Management; Split-Path -Parent "/a/b/c"; Get-PSDrive -PSProvider FileSystem | ForEach-Object { "drive=[$($_.Name)] root=[$($_.Root)] cur=[$($_.CurrentLocation)]" }; "loc=$((Get-Location).Path)"; Get-ChildItem -LiteralPath "$PWD/docs" -Directory | Select-Object -First 2 | ForEach-Object FullName' 2>&1 | head -12
-echo "== validator as is"; pwsh -NoProfile -NonInteractive -File tools/validate-docs.ps1 2>&1 | tail -4
-echo "== validator, PSModulePath unset"; env -u PSModulePath pwsh -NoProfile -NonInteractive -File tools/validate-docs.ps1 2>&1 | tail -4
-echo "== validator, clean env (HOME, PATH only)"; env -i HOME="$HOME" PATH="$PATH" pwsh -NoProfile -NonInteractive -File tools/validate-docs.ps1 2>&1 | tail -4
+echo "== id, cwd"; id; echo "PWD=$PWD cwd=$(readlink /proc/self/cwd)"
+echo "== proc status"; grep -E '^(Uid|Gid|NoNewPrivs|Seccomp|CapEff|CapBnd|Threads)' /proc/self/status
+echo "== ulimit"; ulimit -a 2>&1 | tr -s ' '
+echo "== parents"; p=$$; for n in 1 2 3 4; do p=$(awk '{print $4}' /proc/$p/stat 2>/dev/null); [ -z "$p" ] && break; echo "ppid=$p: $(tr '\0' ' ' < /proc/$p/cmdline 2>/dev/null | cut -c1-200)"; done
+echo "== env (safe values; others as sha256 prefix)"
+env | sort | while IFS= read -r line; do k=${line%%=*}; v=${line#*=}; case "$k" in PATH|HOME|PWD|OLDPWD|SHELL|USER|LANG|LC_*|TERM|TMPDIR|XDG_*|PS*|POWERSHELL*|DOTNET*|LD_*|COLUMNS|LINES|SHLVL|PAGER|GIT_PAGER|NO_COLOR|FORCE_COLOR|CI|_) echo "$k=$v";; *) echo "$k=#$(printf '%s' "$v" | sha256sum | cut -c1-8) len=${#v}";; esac; done
+echo "== pwsh discovery"; pwsh -NoProfile -NonInteractive -Command 'try { (Get-Command Split-Path -ErrorAction Stop).Source } catch { "ERR: $($_.Exception.Message)" }; "listAvailable=" + @(Get-Module -ListAvailable).Count; "PSModulePath=$env:PSModulePath"; "PWD=$PWD"; "drives=" + ((Get-PSDrive -PSProvider FileSystem -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Name)>$($_.Root)>$($_.CurrentLocation)" }) -join ";")' 2>&1 | head -12
+echo "== validator"; pwsh -NoProfile -NonInteractive -File tools/validate-docs.ps1 2>&1 | tail -3
+echo "== validator, stdin from /dev/null"; pwsh -NoProfile -NonInteractive -File tools/validate-docs.ps1 < /dev/null 2>&1 | tail -3
+echo "== validator, TERM=dumb"; TERM=dumb pwsh -NoProfile -NonInteractive -File tools/validate-docs.ps1 2>&1 | tail -3
 echo "== done"
