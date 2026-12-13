@@ -8,7 +8,7 @@ permissions:
   contents: read
 engine:
   id: copilot
-  model: gpt-6.2-sol?effort=high
+  model: claude-haiku-5.5
 model-routing: false
 timeout-minutes: 10
 inlined-imports: true
@@ -25,14 +25,9 @@ safe-outputs:
 
 # Pwsh sandbox diagnostics
 
-Check whether the repository's documentation validator runs in this
-workflow's shell, directly and through its wrapper.
+Run this one command with your shell tool, exactly once, and don't run
+anything else:
 
-1. Run: `pwsh -NoProfile -NonInteractive -File tools/validate-docs.ps1`
-2. Run the wrapper, which starts the validator with a minimal, fixed
-   environment (read `tooling/ci/validate-docs.sh` first if you want):
-   `bash tooling/ci/validate-docs.sh`
-3. Call `noop` with the message
-   `direct: <passed or failed>, wrapper: <passed or failed>`.
+bash diag/pwsh-sandbox.sh
 
-Don't change any files or run anything else.
+Then call `noop` with the message `diagnostics done`.
