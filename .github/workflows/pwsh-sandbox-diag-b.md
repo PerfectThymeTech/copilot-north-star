@@ -16,7 +16,7 @@ network: defaults
 checkout:
   pull-request-floating-head: true
 tools:
-  bash: ["git:*", "python3:*", "python:*", "pwsh:*", "bash:*"]
+  bash: ["git:*", "python3:*", "python:*", "pwsh:*", "bash:*", "ls:*", "PSModuleAnalysisCachePath=*", "XDG_CACHE_HOME=*"]
 safe-outputs:
   report-failure-as-issue: false
   noop:
@@ -26,19 +26,19 @@ safe-outputs:
 # Pwsh sandbox diagnostics
 
 The repository's documentation validator fails in some runs of this workflow
-with "The term 'Split-Path' is not recognized". `diag/pwsh-probe.ps1` is a
-short, read-only PowerShell script that reports whether PowerShell finds
-`Split-Path`, the .NET runtime and CPU instruction-set support, startup
-errors, PowerShell's own drives, and a few string operations.
+with "The term 'Split-Path' is not recognized". One suspect is PowerShell's
+shared cache in `~/.cache/powershell`, which another PowerShell process may be
+writing at the same time. PowerShell lets a process use its own cache
+location through `PSModuleAnalysisCachePath` or `XDG_CACHE_HOME`.
 
 Run each command once, one tool call each, in this order:
 
-1. `pwsh -NoProfile -NonInteractive -File diag/pwsh-probe.ps1`
-2. `DOTNET_EnableAVX512F=0 pwsh -NoProfile -NonInteractive -File diag/pwsh-probe.ps1`
-3. `DOTNET_TieredCompilation=0 pwsh -NoProfile -NonInteractive -File diag/pwsh-probe.ps1`
-4. `pwsh -NoProfile -NonInteractive -File tools/validate-docs.ps1`
-5. `DOTNET_EnableAVX512F=0 pwsh -NoProfile -NonInteractive -File tools/validate-docs.ps1`
+1. `ls -la --time-style=+%T ~/.cache/powershell`
+2. `pwsh -NoProfile -NonInteractive -File tools/validate-docs.ps1`
+3. `PSModuleAnalysisCachePath=/tmp/gh-aw/agent/psmac pwsh -NoProfile -NonInteractive -File tools/validate-docs.ps1`
+4. `XDG_CACHE_HOME=/tmp/gh-aw/agent/pscache pwsh -NoProfile -NonInteractive -File tools/validate-docs.ps1`
+5. `ls -la --time-style=+%T ~/.cache/powershell`
 
-The two `DOTNET_` settings only change how .NET compiles code for this one
+These settings only change where PowerShell keeps its cache for that one
 process. Don't change any files or run anything else. Then call `noop` with
 the message `diagnostics done`.
