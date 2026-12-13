@@ -160,7 +160,8 @@ Decide once, at the start, and reuse the answer for every gate in this session:
      agent work left): stop after pushing. The next session continues from
      the ledger and the ticked tasks.
    - Pull request ready: stop. Reviews are done by separate agents (Copilot
-     code review and the spec-conformance reviewer), and a human merges.
+     code review and the spec-conformance reviewer), and the maintainer
+     decides the merge.
 
 ## Completion report
 
