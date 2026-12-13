@@ -8,7 +8,7 @@ permissions:
   contents: read
 engine:
   id: copilot
-  model: claude-haiku-5.5
+  model: gpt-6.2-sol?effort=high
 model-routing: false
 timeout-minutes: 10
 inlined-imports: true
@@ -16,7 +16,7 @@ network: defaults
 checkout:
   pull-request-floating-head: true
 tools:
-  bash: ["bash:*", "pwsh:*"]
+  bash: ["git:*", "python3:*", "python:*", "pwsh:*", "bash:*"]
 safe-outputs:
   report-failure-as-issue: false
   noop:
