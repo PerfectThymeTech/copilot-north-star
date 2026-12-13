@@ -121,8 +121,8 @@ Adaptations of the template to a documentation repository:
   - The agent adds the pull request only once the approval's conditions
     hold and every required check is green, and comments on the pull
     request whose approval it acted on.
-  - It never uses `--admin`, a ruleset bypass, or auto-merge without that
-    approval.
+  - It never merges directly, uses `--admin`, or bypasses a ruleset. It
+    must not enable auto-merge without that approval.
   - The rule is in `.github/copilot-instructions.md`, `docs/process.md`
     (stage 9), and constitution 1.6.0 (D2). The pages that describe merging
     say the same.

@@ -102,11 +102,12 @@ everyone else, including you on your phone, sees the new state.
    the web.
 
 Merging stays your decision: an agent adds a pull request to the merge queue
-only after you explicitly approve merging that pull request, and never
-merges, enables auto-merge, or bypasses the rules without it
-([stage 9](process.md#9-merge)). To let Copilot fix failed checks or merge
-conflicts while the pull request waits, turn on **Watch and fix** (Agent
-Merge) in the merge box on the web ([details](process.md#9-merge)).
+only after you explicitly approve merging that pull request. It must not
+enable auto-merge without that approval. It never merges directly, uses
+`--admin`, or bypasses a ruleset ([stage 9](process.md#9-merge)). To let
+Copilot fix failed checks or merge conflicts while the pull request waits,
+turn on **Watch and fix** (Agent Merge) in the merge box on the web
+([details](process.md#9-merge)).
 
 ### Hand off from a local session to the cloud
 
