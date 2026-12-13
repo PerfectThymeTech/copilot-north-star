@@ -223,11 +223,12 @@ tools:
     integrity-proxy: false
     toolsets: [default]
   edit:
-  # pwsh runs the documentation validator (`pwsh -File tools/validate-docs.ps1`)
-  # before fixes are pushed. Copilot CLI matches shell rules on the command name
-  # only (a rule with arguments never matches), so this allows any pwsh
-  # command, as python3:* already allows any Python. The sandbox, its firewall,
-  # the read-only token, and the safe outputs remain the limits.
+  # pwsh runs the documentation validator before fixes are pushed, through
+  # tooling/ci/run-validate-docs.ps1 (it repairs PowerShell's "/" drive, which
+  # this sandbox's mount order can break). Copilot CLI matches shell rules on
+  # the command name only (a rule with arguments never matches), so this allows
+  # any pwsh command, as python3:* already allows any Python. The sandbox, its
+  # firewall, the read-only token, and the safe outputs remain the limits.
   bash: ["git:*", "python3:*", "python:*", "pwsh:*"]
   # GET-only page fetches through the firewall's allowlist above, with no
   # approval prompt. Shell `curl` stays off: Copilot CLI would also need an

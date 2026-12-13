@@ -212,6 +212,23 @@ Fixes to the adopted harness that template v1.2.1 doesn't have yet:
   Copilot CLI matches shell rules on the command name only, so the rule allows
   any `pwsh` command, as `python3:*` already allows any Python; the sandbox
   and safe outputs stay the limits.
+- Review triage's validator runs in the gh-aw sandbox. PowerShell names
+  every Linux mount `/` and builds its `/` drive from the first mount .NET
+  lists. In the sandbox (a chroot), `/` isn't a mount point and the mount
+  order varies by runner. When a mount such as `/sys` comes first, PowerShell
+  marks the `/` drive auto-mounted and checks it on every lookup. It finds no
+  root directory, then hands out a new Windows-style drive with a `drive:path`
+  separator that it can't store. Paths turn into `/:/...`, module autoload
+  fails, and `tools/validate-docs.ps1` stops with "The term 'Split-Path' is
+  not recognized". This hit about a third of runs, including #47's triage
+  round.
+  - The new entry point `tooling/ci/run-validate-docs.ps1` replaces that
+    drive with an ordinary `/` drive, using engine APIs only, then runs the
+    validator. It changes nothing where the drive is right, and fails if the
+    repair or the validator can't run.
+  - `review-triager.agent.md` tells triage to run it instead of the
+    validator.
+  - A unit test recreates the broken drive table.
 
 Local fixes from #18 that the template now covers, replaced by its versions in
 the v1.2.0 upgrade:
