@@ -176,7 +176,25 @@ engine:
 # Keep an explicit model (gh-aw 1.3+ would otherwise route by cost).
 model-routing: false
 timeout-minutes: 30
-network: defaults
+# Research hosts, so triage can check a product fact against its source with
+# web-fetch (below): Microsoft Learn plus the template's research hosts
+# (docs/assessment.md, "Web research and the firewall"), the same list as the
+# Copilot cloud agent's allowlist. A domain also matches its subdomains. No
+# GitHub token reaches the agent's sandbox.
+network:
+  allowed:
+    - defaults
+    - learn.microsoft.com
+    - github.com
+    - gitlab.com
+    - bitbucket.org
+    - atlassian.net
+    - linear.app
+    - notion.so
+    - notion.site
+    - docs.google.com
+    - stackoverflow.com
+    - stackexchange.com
 imports:
   - .github/agents/review-triager.agent.md
 checkout:
@@ -208,6 +226,10 @@ tools:
   # command, as python3:* already allows any Python. The sandbox, its firewall,
   # the read-only token, and the safe outputs remain the limits.
   bash: ["git:*", "python3:*", "python:*", "pwsh:*"]
+  # GET-only page fetches through the firewall's allowlist above, with no
+  # approval prompt. Shell `curl` stays off: Copilot CLI would also need an
+  # --allow-url rule per host, and curl can send data (POST, uploads).
+  web-fetch:
 pre-agent-steps:
   - name: Write the pull request's changes for the agent
     # In public repositories gh-aw's integrity filter withholds pull request
