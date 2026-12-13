@@ -1,8 +1,17 @@
 #!/usr/bin/env bash
-# Throwaway diagnostics: does pwsh fail intermittently in this shell?
+# Throwaway diagnostics: is the agent container's task limit (pids.max counts
+# threads) close enough that pwsh can't start its threads?
 set +e
-echo "== cache files (names, sizes, times)"; ls -la --time-style=+%T "$HOME/.cache/powershell" "$HOME/.local/share/powershell" 2>&1 | head -20
-echo "== 20 sequential probes"; f=0; for i in $(seq 1 20); do out=$(pwsh -NoProfile -NonInteractive -File diag/pwsh-probe.ps1 2>&1); [ "$out" = OK ] || { f=$((f+1)); echo "run $i:"; echo "$out"; }; done; echo "sequential failures: $f/20"
-echo "== 8 concurrent probes"; for i in $(seq 1 8); do pwsh -NoProfile -NonInteractive -File diag/pwsh-probe.ps1 > "/tmp/probe.$i" 2>&1 & done; wait; f=0; for i in $(seq 1 8); do [ "$(cat /tmp/probe.$i)" = OK ] || { f=$((f+1)); echo "run $i:"; cat "/tmp/probe.$i"; }; done; echo "concurrent failures: $f/8"
-echo "== cache files after"; ls -la --time-style=+%T "$HOME/.cache/powershell" 2>&1 | head -10
+cg=/sys/fs/cgroup
+echo "== pids: current=$(cat $cg/pids.current 2>&1) max=$(cat $cg/pids.max 2>&1) peak=$(cat $cg/pids.peak 2>&1)"
+echo "== threads by process (top 8)"; ps -eo nlwp=,comm= --sort=-nlwp 2>&1 | head -8
+echo "== probe with the current headroom"; pwsh -NoProfile -NonInteractive -File diag/pwsh-probe.ps1 2>&1 | head -4
+for free in 40 20 10 5; do
+  cur=$(cat $cg/pids.current); max=$(cat $cg/pids.max); n=$((max - cur - free))
+  pids=(); for i in $(seq 1 $n); do sleep 120 & pids+=($!); done
+  echo "== probe with about $free free task slots (current=$(cat $cg/pids.current))"
+  pwsh -NoProfile -NonInteractive -File diag/pwsh-probe.ps1 2>&1 | head -4
+  kill "${pids[@]}" 2>/dev/null; wait "${pids[@]}" 2>/dev/null
+done
+echo "== pids after: current=$(cat $cg/pids.current) peak=$(cat $cg/pids.peak 2>&1)"
 echo "== done"
