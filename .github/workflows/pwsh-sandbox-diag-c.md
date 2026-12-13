@@ -16,7 +16,7 @@ network: defaults
 checkout:
   pull-request-floating-head: true
 tools:
-  bash: ["git:*", "python3:*", "python:*", "pwsh:*", "bash:*", "ls:*", "PSModuleAnalysisCachePath=*", "XDG_CACHE_HOME=*"]
+  bash: ["git:*", "python3:*", "python:*", "pwsh:*"]
 safe-outputs:
   report-failure-as-issue: false
   noop:
@@ -25,9 +25,14 @@ safe-outputs:
 
 # Pwsh sandbox diagnostics
 
-Run this one command with your shell tool, exactly once, and don't run
-anything else:
+Check that the repository's documentation validator runs in this workflow's
+shell. Run these two commands with your shell tool, one tool call each, in
+this order, and don't run anything else:
 
-bash diag/pwsh-sandbox.sh
+1. `pwsh -NoProfile -NonInteractive -File tools/validate-docs.ps1`
+2. `pwsh -NoProfile -NonInteractive -File tooling/ci/run-validate-docs.ps1`
 
-Then call `noop` with the message `diagnostics done`.
+The second one is the repository's entry point for agentic workflows: it
+repairs PowerShell's root drive when the sandbox's mount order breaks it, then
+runs the same validator. Then call `noop` with the message
+`direct: <exit code>, entry point: <exit code>`.
