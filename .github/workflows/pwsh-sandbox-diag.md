@@ -28,6 +28,6 @@ safe-outputs:
 Run this one command with your shell tool, exactly once, and don't run
 anything else:
 
-bash .github/diag/pwsh-sandbox.sh
+bash diag/pwsh-sandbox.sh
 
 Then call `noop` with the message `diagnostics done`.
