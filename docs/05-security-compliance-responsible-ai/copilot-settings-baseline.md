@@ -123,7 +123,7 @@ The AI Administrator and the platform owner configure a new tenant from this pag
 ## Recommendations
 
 1. Configure a new tenant from the values table in Foundation, and record the observed state of every default that Learn doesn't state in that row's Verify step.
-2. Keep every Off until evaluated row off until its [section 11 evaluation](../11-continuous-evaluation/adoption-decisions.md) passes, and run the coverage test before Pages, Notebooks, and code previews go on.
+2. Keep every Off until evaluated row off until the gate its row names passes: a [section 11 evaluation](../11-continuous-evaluation/adoption-decisions.md) for most rows, and the [section 09 privacy review](../09-measurement-kpis/measurement-privacy.md) with AI council approval for People Skills. Copilot Frontier is the exception: it opens for `<frontier-subset>` at Controlled pilot without a prior evaluation. Run the coverage test before Pages, Notebooks, and code previews go on.
 3. Create the placeholder groups the rows name (`<frontier-subset>`, `<brand-managers>`, `<engineering-groups>`, `<maker-sandbox-group>`, `<maker-test-group>`, and `<release-pipeline-identities>`) and record their tenant names in the organization-specific annex.
 4. Compare the tenant with the register at each [gate review](../10-roadmap-maturity/gate-reviews.md), and record every difference as a deviation with the approver its row names.
 5. Change a Linked elsewhere value only at its home: the control baseline, data protection, or the companion baseline the row names.
