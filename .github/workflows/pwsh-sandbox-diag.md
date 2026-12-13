@@ -25,15 +25,12 @@ safe-outputs:
 
 # Pwsh sandbox diagnostics
 
-The repository's documentation validator fails in this workflow's shell with
-"The term 'Split-Path' is not recognized", and paths such as `/home/...` turn
-into `/:/ome/...`. Help find out why. `diag/pwsh-state.ps1` is a short,
-read-only PowerShell script that prints PowerShell's own state (version,
-startup errors, drives, current location, module paths) using only the engine
-API, so it works even when modules don't load.
+Check whether the repository's documentation validator runs in this
+workflow's shell. Your very first action, before reading any file or using
+any other tool, is to run it with your shell tool:
 
-1. Read `diag/pwsh-state.ps1` if you want to check it.
-2. Run: `pwsh -NoProfile -NonInteractive -File diag/pwsh-state.ps1`
-3. Run: `pwsh -NoProfile -NonInteractive -File tools/validate-docs.ps1`
-4. Don't change any files or run anything else. Then call `noop` with the
-   message `diagnostics done`.
+pwsh -NoProfile -NonInteractive -File tools/validate-docs.ps1
+
+Then run it once more the same way, and call `noop` with the message
+`validator first run: <passed or failed>, second run: <passed or failed>`.
+Don't change any files or run anything else.
