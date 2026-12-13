@@ -147,9 +147,12 @@ Copilot code review and the spec-conformance reviewer.
      have Copilot commit it by replying in the thread
      `@copilot apply the suggestion in this thread`, and then `triage: apply`
      once it lands.
-   - Run the relevant checks: `pwsh -File tools/validate-docs.ps1` for North
-     Star content, `python3 -m unittest discover -s tooling/tests` for the
-     harness tooling, and any other checks from `plan.md`.
+   - Run the relevant checks: `pwsh -NoProfile -File tooling/ci/run-validate-docs.ps1`
+     for North Star content (it runs `tools/validate-docs.ps1` after
+     repairing PowerShell's `/` drive, which this sandbox's mount order can
+     break; don't run the validator directly), `python3 -m unittest discover
+     -s tooling/tests` for the harness tooling, and any other checks from
+     `plan.md`.
    - Commit each fix locally with a Conventional Commit message such as
      `fix(scope): <summary>`, followed by `Refs #<issue>` when the PR closes
      or references an issue. The workflow pushes your commits to the head
