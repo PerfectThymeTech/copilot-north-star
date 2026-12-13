@@ -1,7 +1,7 @@
 {
   "integration": "copilot",
   "version": "1.4.7",
-  "installed_at": "2026-12-13T14:40:03.347897+00:00",
+  "installed_at": "2026-12-13T22:57:19.617105+00:00",
   "files": {
     ".github/skills/speckit-analyze/SKILL.md": "b65d7db8d7d960d88967261441de61bc844a88a355a95b5a7285b1014efe122c",
     ".github/skills/speckit-clarify/SKILL.md": "7919d8406aba1980185157fa47bfbd9c6f7cf546cdd2951b23e49cebcabbcb8a",
@@ -13,7 +13,7 @@
     ".github/skills/speckit-specify/SKILL.md": "bcee19c4869cb2ecefcb26b22627ff08db0e24dead9db92062307cef1fa9de34",
     ".github/skills/speckit-tasks/SKILL.md": "f8b7b4af439bfd0f3ea41a9aeaf706a095c28ed18c5524391cdcb5b50326b654",
     ".specify/events.py": "c5a15ee5817d8d2a498c05dfe88f3168cb98999772aadd234e8719dc268cd15c",
-    ".github/hooks/speckit.json": "8eab9995120048edc8e0e0eb0c44967f0c454fef342be32eb0e88ec9eba15804"
+    ".github/hooks/speckit.json": "48b4a9fb65b0374fe285c3bccccbdf041cedd7c65500083d33f432488225d3a8"
   },
   "ownership_modes": {
     ".specify/events.py": "shared",
