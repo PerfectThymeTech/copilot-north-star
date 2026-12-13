@@ -8,7 +8,7 @@ permissions:
   contents: read
 engine:
   id: copilot
-  model: claude-haiku-5.5
+  model: gpt-6.2-sol?effort=high
 model-routing: false
 timeout-minutes: 10
 inlined-imports: true
@@ -25,9 +25,15 @@ safe-outputs:
 
 # Pwsh sandbox diagnostics
 
-Run this one command with your shell tool, exactly once, and don't run
-anything else:
+The repository's documentation validator often fails in this workflow's shell
+with "The term 'Split-Path' is not recognized". `diag/pwsh-probe.ps1` is a
+short, read-only PowerShell script that reports whether PowerShell can find
+`Split-Path` and, if not, PowerShell's startup errors, current location,
+autoload preference, and visible module count.
 
-bash diag/pwsh-sandbox.sh
-
-Then call `noop` with the message `diagnostics done`.
+1. Read `diag/pwsh-probe.ps1` if you want to check it.
+2. Run it three times, one tool call each:
+   `pwsh -NoProfile -NonInteractive -File diag/pwsh-probe.ps1`
+3. Run once: `pwsh -NoProfile -NonInteractive -File tools/validate-docs.ps1`
+4. Don't change any files or run anything else. Then call `noop` with the
+   message `diagnostics done`.

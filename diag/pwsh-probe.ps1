@@ -1,12 +1,11 @@
-# Prints this process's PowerShell engine state when Split-Path can't be found.
+# Why can't this PowerShell process find Split-Path? Reads PowerShell's own
+# engine state only: startup errors, current location, autoload preference,
+# and how many modules it can see.
 $ok = $true
 try { $null = Get-Command Split-Path -ErrorAction Stop } catch { $ok = $false }
-if ($ok) { "OK"; exit 0 }
-"FAIL pid=$PID"
-"  startup errors: $($Error.Count)"
-$Error | Select-Object -First 4 | ForEach-Object { "    $($_.Exception.GetType().FullName): $($_.Exception.Message)" }
-"  drives: " + (($ExecutionContext.SessionState.Drive.GetAll() | ForEach-Object { "$($_.Name)[$($_.Provider.Name)]=$($_.Root)" }) -join '; ')
-"  location: $($ExecutionContext.SessionState.Path.CurrentLocation)"
-"  autoload pref: $PSModuleAutoloadingPreference"
-"  modules visible: $(@(Get-Module -ListAvailable).Count)"
-exit 1
+"Split-Path found: $ok"
+"startup errors: $($Error.Count)"
+$Error | Select-Object -First 4 | ForEach-Object { "  $($_.Exception.GetType().FullName): $($_.Exception.Message)" }
+"location: $($ExecutionContext.SessionState.Path.CurrentLocation)"
+"autoload preference: $PSModuleAutoloadingPreference"
+"modules visible: $(@(Get-Module -ListAvailable).Count)"
