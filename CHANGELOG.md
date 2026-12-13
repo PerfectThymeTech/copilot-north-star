@@ -147,6 +147,16 @@ Fixes to the adopted harness that template v1.2.0 doesn't have yet:
   after a multiline quoted scalar, instead of letting them pass unchecked
   (Copilot review on #21). GitHub's `sha_pinning_required` setting already
   rejects unpinned actions at run time; this keeps the lint check honest.
+- Review triage can run the documentation validator. The template's
+  `sdd-review-triage.md` allows only `git` and Python in the agent's shell, so
+  on #39 every triage round was denied `pwsh -File tools/validate-docs.ps1`
+  and escalated fixes it could have pushed. `tools.bash` now adds `pwsh:*`,
+  and `review-triager.agent.md` names the validator as the check for North
+  Star content (template
+  [#131](https://github.com/PerfectThymeTech/agentic-engineering/issues/131)).
+  Copilot CLI matches shell rules on the command name only, so the rule allows
+  any `pwsh` command, as `python3:*` already allows any Python; the sandbox
+  and safe outputs stay the limits.
 
 Local fixes from #18 that the template now covers, replaced by its versions in
 the v1.2.0 upgrade:
