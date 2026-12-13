@@ -15,7 +15,7 @@ implement: done
 converge: converged
 converge_passes: 2
 converge_gap_passes: 1
-review_rounds: 4
+review_rounds: 5
 updated: 2026-12-13
 ---
 
@@ -101,3 +101,4 @@ on the human's behalf.
 - 2026-12-13 — review escalations decided by @marvinbuss (6 threads): Frontier Off at Foundation, <frontier-subset> from Controlled pilot (section 10 stage, FR-016); usage-based billing request setting documented with S-591; R1 checks the three required register links; Pages and Notebooks coverage test requires retention evidence per storage location; License cells state the documented entitlement (S-592) or not stated; PR description refreshed. Applied locally, not by a triage round; validate-docs.ps1 0 failures, R1 removal test fails at each location, 190 harness tests pass; spec.md, plan.md, and tasks.md unchanged since approval
 - 2026-12-13 — review round 4: 0 applied, 0 rejected, 2 escalated
 - 2026-12-13 — round 4 escalations decided by @marvinbuss (2 threads): Pages and Notebooks Verify and Roll back check creation and integration, existing items reviewed separately [S-575]; Recommendation 2 defers to each row's named gate (People Skills: section 09 review with AI council; Frontier exception). Applied locally; validate-docs.ps1 0 failures
+- 2026-12-13 — review round 5: 8 applied, 0 rejected, 0 escalated; verified the existing maintainer fixes and PR description refresh for the eight resolved threads; no implementation changes in this round
