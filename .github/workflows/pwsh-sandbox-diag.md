@@ -13,6 +13,8 @@ model-routing: false
 timeout-minutes: 10
 inlined-imports: true
 network: defaults
+checkout:
+  pull-request-floating-head: true
 tools:
   bash: ["bash:*"]
 safe-outputs:
