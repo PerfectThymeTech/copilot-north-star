@@ -10,7 +10,7 @@ title: Copilot settings baseline
 section: 05-security-compliance-responsible-ai
 status: foundation
 audience: [platform owner, security and compliance reviewer, AI council, cost owner]
-last-reviewed: 2026-12-11
+last-reviewed: 2026-12-13
 diagram-style: reference
 length-justification: <one sentence: the register's two tables must stay on one page so a tenant can be configured and checked from it>
 ---

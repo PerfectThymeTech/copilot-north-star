@@ -88,7 +88,7 @@ T001 added S-587 to S-589 for the role results in R3. T004 adds them to the sour
 
 Reused and re-verified: [S-486] (note updated to cover the Copilot actions and Other settings lists), [S-157], [S-162], [S-223], [S-230], [S-493], [S-573]. The implementer re-checks titles against the pages when adding rows.
 
-Added in review (2026-12-13, PR #39): [S-591] *Access requests to usage-based billing experiences* (https://learn.microsoft.com/en-us/copilot/implement/request-access-usage-based-billing-experiences), the dedicated article for the request setting that [S-486] doesn't list.
+Added in review (2026-12-13, PR #39): [S-591] *Access requests to usage-based billing experiences* (https://learn.microsoft.com/en-us/copilot/implement/request-access-usage-based-billing-experiences), the dedicated article for the request setting that [S-486] doesn't list. [S-592] *Requirements for Copilot Pages and Copilot Notebooks* (https://learn.microsoft.com/en-us/microsoft-365/loop/cpcn-requirements), the Pages and Notebooks licenses; [S-568] now also backs the notebook-creation service plan. The other License cells that said "Per supported experience" now say "Not stated in the cited Microsoft guidance (2026-12-13)" after a check of their cited articles.
 
 ## R6. Validator checks for the register
 

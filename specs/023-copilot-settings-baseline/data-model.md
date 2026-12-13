@@ -16,7 +16,7 @@ One entry that Microsoft Learn lists under Copilot > Settings or the Copilot app
 | Foundation, Controlled pilot, Production, Scale | values | Rows with a North Star value (On, Scoped to groups, Off until evaluated, Off (decided)): exactly one value each; "Same" repeats the previous stage; Fixed by Microsoft and Linked elsewhere rows hold "Fixed" or "Linked" in every stage | FR-004, SC-002, SC-003 |
 | Class | values | One value class (below), describing the Foundation value | FR-012 |
 | Role | values | Least-privileged role Learn names (AI Administrator unless Learn requires another). Global Administrator only where Learn requires it and no narrower documented role exists, with the reason in the cell (analyze Q4) | FR-003 |
-| License | values | License the setting needs, or "Copilot Chat" / "Microsoft 365 Copilot" | FR-003 |
+| License | values | License the setting needs as the cited guidance documents it, or "Copilot Chat" / "Microsoft 365 Copilot"; where the cited guidance states none, say so with the verification date (for example "Not stated in the cited Microsoft guidance (2026-12-13)") | FR-003 |
 | Status | values | GA, preview, or limited, with the verification date `YYYY-MM-DD` | FR-003, FR-014 |
 | Sources | values | One or more `[S-nnn]` from the source register | FR-003 |
 | Why | rationale | One line: why the value is right for an enterprise; Fixed by Microsoft and Linked elsewhere rows say why the row is fixed or where its value lives | FR-005 |
