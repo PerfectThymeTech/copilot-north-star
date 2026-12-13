@@ -30,7 +30,7 @@ BROKEN_SESSION = textwrap.dedent("""\
 
 # Uses cmdlets and absolute paths, and stops on errors, as tools/validate-docs.ps1 does.
 VALIDATOR = textwrap.dedent("""\
-    param([string]$Root = (Split-Path -Parent $PSScriptRoot))
+    param([string]$Root = (Split-Path -Parent $PSScriptRoot), [ref]$CompletionCode)
     $ErrorActionPreference = 'Stop'
     $names = @(Get-ChildItem -LiteralPath (Join-Path $Root 'docs') -File | ForEach-Object Name)
     Write-Output "validated: $($names -join ',')"
@@ -54,7 +54,12 @@ class ValidatorEntryPointTests(unittest.TestCase):
         self.session = self.tmp / "broken-session.ps1"
         self.session.write_text(BROKEN_SESSION, encoding="utf-8")
 
-    def run_broken(self, script, validator_tail):
+    def run_broken(self, script, validator_tail="", *, completion_code=None):
+        if completion_code is not None:
+            validator_tail += (
+                f"if ($null -ne $CompletionCode) {{ $CompletionCode.Value = {completion_code} }}\n"
+                f"exit {completion_code}\n"
+            )
         (self.repo / "tools/validate-docs.ps1").write_text(VALIDATOR + validator_tail, encoding="utf-8")
         return subprocess.run(
             ["pwsh", "-NoProfile", "-NonInteractive", "-File", str(self.session), str(script), str(self.repo)],
@@ -62,19 +67,24 @@ class ValidatorEntryPointTests(unittest.TestCase):
         )
 
     def test_repairs_the_drive_table_and_runs_the_validator(self):
-        direct = self.run_broken(self.repo / "tools/validate-docs.ps1", "exit 0\n")
+        direct = self.run_broken(self.repo / "tools/validate-docs.ps1", completion_code=0)
         self.assertNotEqual(direct.returncode, 0, "the broken drive table must break the validator itself")
 
-        result = self.run_broken(ENTRY, "exit 0\n")
+        result = self.run_broken(ENTRY, completion_code=0)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("validated: index.md", result.stdout)
         self.assertIn("replacing the auto-mounted / drive", result.stderr)
 
-    def test_fails_when_the_validator_fails_or_sets_no_exit_code(self):
-        for tail in ("exit 1\n", ""):
+    def test_propagates_reported_failure_code(self):
+        result = self.run_broken(ENTRY, completion_code=7)
+        self.assertEqual(result.returncode, 7, result.stdout + result.stderr)
+
+    def test_fails_when_the_validator_does_not_report_completion(self):
+        for tail in ("", "git --version\n"):
             with self.subTest(tail=tail or "no exit"):
                 result = self.run_broken(ENTRY, tail)
                 self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertIn("ended without reporting a completion code", result.stderr)
 
 
 if __name__ == "__main__":

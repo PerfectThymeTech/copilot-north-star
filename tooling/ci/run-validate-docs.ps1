@@ -56,9 +56,9 @@ try {
   if (-not $IsWindows) { Repair-RootDrive }
   if (-not $Root) { $Root = [IO.Path]::GetFullPath([IO.Path]::Combine($PSScriptRoot, '..', '..')) }
   $null = $ExecutionContext.SessionState.Path.SetLocation($Root)
-  & ([IO.Path]::Combine($Root, 'tools', 'validate-docs.ps1')) -Root $Root
-  $code = $LASTEXITCODE
-  if ($null -eq $code) { throw 'tools/validate-docs.ps1 ended without an exit code' }
+  $code = $null
+  & ([IO.Path]::Combine($Root, 'tools', 'validate-docs.ps1')) -Root $Root -CompletionCode ([ref]$code)
+  if ($null -eq $code) { throw 'tools/validate-docs.ps1 ended without reporting a completion code' }
   exit $code
 }
 catch {

@@ -17,10 +17,13 @@
   Requires PowerShell 7+. No external dependencies.
 .PARAMETER Root
   Repository root. Defaults to the parent folder of this script.
+.PARAMETER CompletionCode
+  Optional reference that receives the final validation result before exit.
 #>
 [CmdletBinding()]
 param(
-  [string]$Root = (Split-Path -Parent $PSScriptRoot)
+  [string]$Root = (Split-Path -Parent $PSScriptRoot),
+  [ref]$CompletionCode
 )
 
 Set-StrictMode -Version Latest
@@ -943,9 +946,13 @@ foreach ($n in $notes) { Write-Host "NOTE: $n" -ForegroundColor Cyan }
 foreach ($w in $warnings) { Write-Host "WARN: $w" -ForegroundColor Yellow }
 foreach ($f in $failures) { Write-Host "FAIL: $f" -ForegroundColor Red }
 Write-Host ''
+$code = 0
 if ($failures.Count -gt 0) {
   Write-Host "FAILED: $($failures.Count) failure(s), $($warnings.Count) warning(s)" -ForegroundColor Red
-  exit 1
+  $code = 1
 }
-Write-Host "PASSED: 0 failures, $($warnings.Count) warning(s)" -ForegroundColor Green
-exit 0
+else {
+  Write-Host "PASSED: 0 failures, $($warnings.Count) warning(s)" -ForegroundColor Green
+}
+if ($null -ne $CompletionCode) { $CompletionCode.Value = $code }
+exit $code
