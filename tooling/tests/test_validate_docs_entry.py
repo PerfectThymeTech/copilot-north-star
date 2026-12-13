@@ -61,23 +61,27 @@ class ValidatorEntryPointTests(unittest.TestCase):
             )
         (self.repo / "tools/validate-docs.ps1").write_text(VALIDATOR + validator_tail, encoding="utf-8")
 
-    def run_broken(self, script, validator_tail="", *, completion_code=None):
+    def run_broken(self, script, validator_tail="", *, completion_code=None, root=None):
         if os.name == "nt":
             self.skipTest("the / drive exists only on Linux and macOS")
         self.write_validator(validator_tail, completion_code=completion_code)
         return subprocess.run(
-            ["pwsh", "-NoProfile", "-NonInteractive", "-File", str(self.session), str(script), str(self.repo)],
-            capture_output=True, text=True, timeout=120,
+            ["pwsh", "-NoProfile", "-NonInteractive", "-File", str(self.session), str(script), root or str(self.repo)],
+            cwd=self.tmp, capture_output=True, text=True, timeout=120,
         )
 
     def test_runs_validator_with_relative_root(self):
         self.write_validator(completion_code=0)
-        result = subprocess.run(
+        healthy = subprocess.run(
             ["pwsh", "-NoProfile", "-NonInteractive", "-File", str(ENTRY), "-Root", self.repo.name],
             cwd=self.tmp, capture_output=True, text=True, timeout=120,
         )
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("validated: index.md", result.stdout)
+        self.assertEqual(healthy.returncode, 0, healthy.stdout + healthy.stderr)
+        self.assertIn("validated: index.md", healthy.stdout)
+        # After a broken start PowerShell's location is Temp:, which must not anchor the root.
+        broken = self.run_broken(ENTRY, completion_code=0, root=self.repo.name)
+        self.assertEqual(broken.returncode, 0, broken.stdout + broken.stderr)
+        self.assertIn("validated: index.md", broken.stdout)
 
     def test_repairs_the_drive_table_and_runs_the_validator(self):
         direct = self.run_broken(self.repo / "tools/validate-docs.ps1", completion_code=0)

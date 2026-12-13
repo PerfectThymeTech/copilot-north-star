@@ -54,13 +54,11 @@ function Repair-RootDrive {
 
 try {
   if (-not $IsWindows) { Repair-RootDrive }
-  if (-not $Root) {
-    $Root = [IO.Path]::GetFullPath([IO.Path]::Combine($PSScriptRoot, '..', '..'))
-  } elseif (-not $PWD -and -not [IO.Path]::IsPathRooted($Root)) {
-    # A broken startup drive can leave PowerShell without a working location.
-    $null = $ExecutionContext.SessionState.Path.SetLocation([Environment]::CurrentDirectory)
-  }
-  $Root = $ExecutionContext.SessionState.Path.SetLocation($Root).ProviderPath
+  if (-not $Root) { $Root = [IO.Path]::Combine($PSScriptRoot, '..', '..') }
+  # Resolve a relative root against the process's working directory: after a broken
+  # start, PowerShell's own location is Temp:, but the process directory is the caller's.
+  $Root = [IO.Path]::GetFullPath($Root, [Environment]::CurrentDirectory)
+  $null = $ExecutionContext.SessionState.Path.SetLocation($Root)
   $code = $null
   & ([IO.Path]::Combine($Root, 'tools', 'validate-docs.ps1')) -Root $Root -CompletionCode ([ref]$code)
   if ($null -eq $code) { throw 'tools/validate-docs.ps1 ended without reporting a completion code' }
