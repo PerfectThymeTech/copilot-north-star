@@ -110,6 +110,15 @@ Adaptations of the template to a documentation repository:
 - **Reviews:** the spec-conformance reviewer and `REVIEW.md` check content and
   validator rules instead of code and tests, and add the constitution's
   review rule for North Star content.
+- **Review triage research access:** triage can check a product fact against
+  its source. Its firewall allows Microsoft Learn and the template's research
+  hosts (`docs/assessment.md`), the same list as the Copilot cloud agent's,
+  instead of `defaults` only, and `web-fetch` gives it GET-only page fetches
+  without approval prompts. On #39 every round was denied its `curl` checks of
+  Microsoft Learn pages. Shell `curl` stays off: Copilot CLI would also need
+  an `--allow-url` rule per host, and curl can send data. Spec review checks
+  citations against the source register without fetching pages, so it keeps
+  `defaults`.
 - **Wording:** the pull request template adds the core-principle check. The
   issue forms, Copilot instructions, `sdd-developer`, `idea-assessor`,
   `SECURITY.md`, and `specs/README.md` describe North Star content.
