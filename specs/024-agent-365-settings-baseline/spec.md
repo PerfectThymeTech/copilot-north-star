@@ -1,0 +1,154 @@
+# Feature Specification: Microsoft Agent 365 Settings Baseline
+
+**Feature Branch**: `copilot/feature-microsoft-agent-365-settings-baseline`
+
+**Created**: 2026-12-13
+
+**Status**: Draft
+
+**Issue**: #24
+
+**Input**: User description: "Issue #24: [Feature]: Microsoft Agent 365 settings baseline (Agents > Settings, policy templates, registry actions, roles). An Agent 365 settings baseline in section 04 that maps each Agents > Settings entry, agent request, registry action, and admin role to the section 04 risk tiers and the maturity stages, with exactly one opinionated North Star value per setting (per stage where it changes), its reason, trade-off, and deviation rule, the license boundary (included with Microsoft 365, or Microsoft Agent 365 / Microsoft 365 E7), a registry review procedure that replaces the deferred registry review runbook, and a generic and a product-specific lifecycle diagram."
+
+## Context
+
+Section 04 makes Microsoft Agent 365 a required control-plane component. [Agent and extension lifecycle](../../docs/04-governance-operating-model/agent-and-extension-lifecycle.md) sets the policy intent: seven lifecycle stages, a 30-day target for ownerless agents, and a monthly manual registry review without Agent 365 or Microsoft 365 E7. Section 06 [maker enablement](../../docs/06-extensibility/maker-enablement.md) already sets the North Star value for Agent Builder sharing. No page turns this intent into values for **Agents > Settings** in the Microsoft 365 admin center, says which management rules to run, which policy template applies at each risk tier, or which admin role may do what. The lifecycle page lists the registry review runbook as deferred, and [engineering projects](../../docs/12-appendix/engineering-projects.md) lists it as content work. The section 05 [Copilot settings baseline](../../docs/05-security-compliance-responsible-ai/copilot-settings-baseline.md) links its *Agents* rows to issue #24 and defers the value here.
+
+### Facts checked during specify (Microsoft Learn, 2026-12-13)
+
+| Fact | Finding | Source |
+|---|---|---|
+| Agents > Settings structure | Seven entries: **Agent management rules**, **Agent and plugin access**, **Security templates**, **Sharing**, **User access**, **Agent feedback sharing**, and **Tags**. Page updated 2026-10-23. | [S-087] |
+| Agent and plugin access | Three options: *Allow agents and plugins built by Microsoft*, *built by your organization*, and *built by external publishers*. Plugins include tools, MCP servers, connectors, and skills. A disabled category doesn't appear in the Agent store; Microsoft items stay visible but can't be installed. Learn doesn't state the Microsoft default. The section 06 pages and risk tiers still call the third option "certified external publishers (undefined on Learn)". | [S-087]; stale label in [S-084], [S-259] |
+| User access | All users (the default), No users, or Specific users or groups; covers agents and plugins. | [S-087] |
+| Sharing | All users, No users (users can still share with specific individuals), or Specific users; applies only to Agent Builder agents. Section 06 records All users as the Microsoft default and already sets the North Star value (trained makers; All users at Scale). | [S-087], [S-265] |
+| Agent management rules | Five rule-based bulk actions; the admin reviews impacted agents before running a rule: *Install Microsoft agents* (installs selected Microsoft agents for all users); *Reassign ownerless agents created with Agent Builder to manager* (Agent Builder only, Microsoft Entra ID manager hierarchy); *Block ownerless agents without usage*; *Apply a template* (one-time bulk operation, not scheduled; only agents with an agent identity, not blueprints or AI teammates); *Reject agent publish requests older than a specified number of days* (Learn's example uses 30). Learn doesn't say whether the other rules can be scheduled. | [S-087] |
+| Policy templates | The path reads *Agents > Settings > Security templates* on [S-087] and *Settings > Templates* on [S-088]. Twelve locked default policies: Purview audit enabled; Detect sensitive information (DSPM) in AI interaction; Purview AI compliance assessment; Identity protection; Network visibility; Lifecycle management for agents; Agent access insights; Restrict external sharing of sites and its content; Access control for sites and OneDrive; Content permissions insights; AI real time protection and investigation; Advanced hunting. Some are enabled automatically, others need configuration. The SharePoint policies need steps in the SharePoint admin center (Global or SharePoint Administrator) and a Microsoft 365 Copilot license in the tenant. Custom templates add Conditional access, Access packages, and Custom security attributes: the policies must exist in Microsoft Entra first, a Conditional Access policy must target at least one agent identity, and custom security attributes need the Attribute Assignment Administrator role. Two default templates exist: all agents except AI teammates, and AI teammates (Frontier preview). Learn also says "Scenarios for AI templates are in preview and available only for Frontier tenants. Custom policies aren't yet supported." Template edits apply only to new activations; the FAQ says a template can't be applied to approved agents, while [S-087] offers the Apply template rule for existing agents. Templates need Agent 365 or Microsoft 365 E7. | [S-088], [S-087], [S-081] |
+| Agent feedback sharing | No agents, All agents, or Selected agents. Controls whether agent developers receive ratings and comments; doesn't affect whether people can rate agents. Learn doesn't state the Microsoft default. | [S-087] |
+| Tags | Up to 50 tags per tenant; admins and users apply them; deleting a tag removes it from every agent. | [S-087] |
+| Agent requests | Path: *Agents > All agents > Requests*. States: Pending review, Pending update, Pending activate, and *Allow user to install* for blocked Microsoft agents. Actions: **Publish to store** (audience, optional preinstall, policy template, permission consent) and **Reject submission**. The user request workflow supports only Microsoft-built agents: users can't request third-party agents, and admins, including Global Administrators, can't approve access to third-party agents in the admin center. Page updated 2026-10-23. | new source (agent requests) |
+| Roles | Global Administrator and AI Administrator view and manage; Global Reader and AI Reader view, read-only for tools and settings; Security Administrator, Security Reader, Reports Reader, and User Experience Success Manager view insights and the registry; User Account Administrator views insights only. Page updated 2026-10-23. AI Administrators can create and apply access packages but can't configure Conditional Access or custom security attributes. | [S-089], [S-088] |
+| Licensing | Registry, basic actions, and tenant-wide tool control are included with the Microsoft cloud subscription; conditions-based lifecycle rules and policy templates need Agent 365 or Microsoft 365 E7. Conditional Access for agents needs Microsoft 365 E7, or Agent 365 with Entra P1 or Microsoft 365 E3. | [S-081], [S-322] |
+| Still to verify in plan research | The Microsoft defaults for Agent and plugin access and Agent feedback sharing; whether the ownerless rules can be scheduled; the registry export format and columns; whether one third-party agent can be deployed while its category is off; the pin and deploy actions; [S-485]; propagation times. | — |
+
+## User Scenarios & Testing *(mandatory)*
+
+### User Story 1 - Configure Agents > Settings once from the baseline (Priority: P1)
+
+A platform owner (acting with the AI Administrator role) opens one page and configures every Agents > Settings entry for the tenant's current maturity stage. For each setting the page shows its path, its options, the Microsoft default, the one North Star value for the stage (and the risk tier where it varies), why it's right, the trade-off, when to deviate and who approves, the role, and the license. The page also says which values change from Controlled pilot to Production.
+
+**Why this priority**: This is the core gap. Section 04 requires Agent 365 as a control plane, but without values every tenant re-derives the same decisions, and the lifecycle's "enforcing controls" have nothing to check against.
+
+**Independent Test**: Take the baseline and, for each row, confirm that a reader can name the path, the role, the license, and the single value to apply at Foundation and at Production without opening another North Star page, except for rows that link to the home of a value set elsewhere.
+
+**Acceptance Scenarios**:
+
+1. **Given** a tenant at Controlled pilot, **When** the platform owner reads any row with a North Star value, **Then** the row states exactly one value for that stage, not a list of options.
+2. **Given** a setting whose value changes between stages (for example, User access), **When** the platform owner moves to Production, **Then** the row shows the new value and the stage gate that triggers it.
+3. **Given** a setting whose North Star value is already set on another page (Agent Builder sharing), **When** the platform owner reads its row, **Then** the row links to that decision and states the known limitation instead of restating the value.
+
+---
+
+### User Story 2 - Apply the policy template that fits each risk tier (Priority: P2)
+
+A security and compliance reviewer sees which policy template applies to each risk tier, which default and custom policies it contains, the prerequisite each policy needs (Microsoft Entra, Microsoft Purview, SharePoint admin center, or Microsoft Defender), and which licenses it needs, including the fallback without Agent 365 or Microsoft 365 E7.
+
+**Why this priority**: Templates are the main way Agent 365 enforces security controls per agent, but they need extra licensing, have prerequisites in four portals, and include preview elements that must not stand alone as a High-tier control.
+
+**Independent Test**: For each default and custom template policy, confirm the page names its prerequisite portal and role, its license, its status, and the lowest risk tier that requires it; and that no High-tier requirement relies only on a preview feature.
+
+**Acceptance Scenarios**:
+
+1. **Given** a High-tier agent is approved, **When** the reviewer looks up its template, **Then** the page names exactly one template, its policies, and the prerequisites to complete before publishing.
+2. **Given** a tenant without Agent 365 or Microsoft 365 E7, **When** the reviewer reads the template rows, **Then** each row names the compensating control.
+
+---
+
+### User Story 3 - Map lifecycle decisions to admin center actions and roles (Priority: P3)
+
+The AI council sees how each lifecycle decision (approve, publish, block, reassign, delete) maps to an admin center action, who approves it, and which role carries it out. The platform owner runs the ownerless-agent process and a monthly registry review from the same page.
+
+**Why this priority**: Separation of duties needs a clear line between the person who decides and the role that applies the decision; the registry review runbook is the last deferred item on the lifecycle page.
+
+**Independent Test**: For each registry action and request state, confirm the page names the approver and the role; for the ownerless process, confirm it names the management rules, their conditions, and the fallback; for the registry review, confirm a reviewer can export, record the fields, and reconcile with the section 06 catalog from the page alone.
+
+**Acceptance Scenarios**:
+
+1. **Given** an agent becomes ownerless, **When** the platform owner follows the page, **Then** the page names the management rule that applies, its conditions, and what happens within 30 days, with and without Agent 365.
+2. **Given** the monthly registry review, **When** the platform owner exports the registry, **Then** the page lists the fields to record and how to reconcile them with the section 06 catalog.
+3. **Given** an admin needs to block an agent, **When** the AI council reads the roles matrix, **Then** it sees the least-privileged role, whether it's eligible through Privileged Identity Management, and who approves the block.
+
+---
+
+### Edge Cases
+
+- The tenant has no Agent 365 or Microsoft 365 E7 license: templates and conditions-based rules aren't available; each such row names the compensating control (the monthly manual registry review or a manual action).
+- An ownerless agent wasn't built with Agent Builder: the reassign rule doesn't apply; the platform owner becomes temporary owner and resolves it within 30 days.
+- An ownerless agent still has usage: the block rule doesn't apply; the agent needs a new owner within 30 days.
+- A vetted third-party agent is needed while *built by external publishers* is off: Learn doesn't say whether one agent can be allowed; the baseline must say what the North Star does.
+- A template was applied when an agent was approved, and the template later changes: edits apply only to new activations; the page must say how existing agents are brought in line.
+- An agent doesn't authenticate with its Microsoft Entra identity: Entra policies in a template might not be enforced; the page must say so.
+- A preview or Frontier-only template capability would be the only High-tier control: not allowed; the page names a non-preview control.
+- The tenant reaches the 50-tag limit: the taxonomy fits within the limit and says which tags can be retired.
+- A setting doesn't appear in a tenant because of licensing or rollout: the row's status and verification date tell the reader, and the row is on the revalidation checklist.
+- *Agent and plugin access* and *User access* also govern plugins: the row value applies to plugins too; plugin-specific controls belong to the Agent 365 tool configuration baseline (#25).
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+- **FR-001**: The North Star MUST have one Agent 365 settings baseline page in section 04, `docs/04-governance-operating-model/agent-365-settings.md`, linked from the [agent and extension lifecycle](../../docs/04-governance-operating-model/agent-and-extension-lifecycle.md) page and the section 04 overview.
+- **FR-002**: The baseline MUST have one row for each entry Microsoft Learn lists under Agents > Settings on the verification date: each of the five agent management rules, each of the three Agent and plugin access categories, Security templates, Sharing, User access, Agent feedback sharing, and Tags. It MUST also have rows for agent requests (each request state), each registry action under Agents > All agents (publish, deploy, block and unblock, delete and restore, approve and reject, assign owner, pin), and each agent management role Learn lists.
+- **FR-003**: Each row MUST give: the setting or action name as the admin center shows it; its path; its options; the Microsoft default (or "not stated on Learn" with the date); the North Star value for Foundation, Controlled pilot, Production, and Scale, and per risk tier where the value differs by tier; the rationale; the least-privileged role; the license (included with Microsoft 365, or Agent 365 / Microsoft 365 E7); the status with its verification date; and at least one source id.
+- **FR-004**: Each row with a North Star value MUST state exactly one recommended value per stage (repeated or marked unchanged where it doesn't change), never a list of options without a recommendation.
+- **FR-005**: Each row with a North Star value MUST give, in one line each, why the value is right for an enterprise, the trade-off it accepts, and the condition under which a customer should deviate and who approves the deviation. The approver follows the split the section 05 Copilot settings baseline states: the AI council for a setting that changes who can install agents from outside the organization, a data flow, or a security control per tier; the platform owner for an operational setting (for example tags, rule timing, and membership of groups a row already scopes to).
+- **FR-006**: Values already set on another North Star page MUST be linked, not restated: Agent Builder sharing (section 06 maker enablement), the 30-day ownerless target and the recertification intervals (section 04 lifecycle and risk tiers), and the tier approvers (section 04 risk tiers). The Sharing row MUST state the known limitation that "No users" still allows sharing with named people.
+- **FR-007**: The Agent and plugin access rows MUST keep *built by Microsoft* and *built by your organization* on from Foundation and MUST set *built by external publishers* per stage so that third-party agents are never below Medium tier and never available before a vendor review. The value for *built by external publishers*, and how a single vetted third-party agent is allowed, is [NEEDS CLARIFICATION: Which per-stage value does *built by external publishers* take, and how is one vetted third-party agent allowed when Learn doesn't document a per-agent exception and the request workflow excludes third-party agents?].
+- **FR-008**: The User access row MUST scope access to `<placeholder>` groups that follow the section 07 waves until the stage where access widens, which is [NEEDS CLARIFICATION: Does User access widen to All users at Production or at Scale, or stay group-scoped at every stage?].
+- **FR-009**: The agent management rule rows MUST say which rules run, at which stages, how often (or after which event), and with which conditions: reassigning ownerless Agent Builder agents to the previous owner's manager and blocking ownerless agents without usage, aligned to the 30-day ownerless target; rejecting publish requests older than N days, with N stated and longer than the High-tier decision time; *Install Microsoft agents* only for Microsoft agents the catalog approves for an audience that fits the narrowest-audience rule; and *Apply template* as the one-time action that brings existing agents in line after a template or tier change.
+- **FR-010**: The ownerless-agent process MUST name the management rules that apply, their conditions, the order of steps within the 30-day target (reassign, temporary owner, block, delete), the agents the rules don't cover (agents not built with Agent Builder, ownerless agents with usage), and the fallback without Agent 365 or Microsoft 365 E7 (the monthly manual registry review).
+- **FR-011**: The policy template rows MUST list each of the twelve default template policies and the three custom template policies, with its prerequisite (Microsoft Entra, Microsoft Purview, SharePoint admin center, or Microsoft Defender), the role the prerequisite needs, its license, its status, and the lowest risk tier that requires it. The baseline MUST name exactly one template per risk tier, which is [NEEDS CLARIFICATION: Which template applies to Low, Medium, and High tier agents, given that custom templates are documented as preview and Frontier-only and High-tier controls must not rely only on preview features?]. Each row MUST name the compensating control without Agent 365 or Microsoft 365 E7 and the limitation that Entra policies might not be enforced for agents that don't authenticate with their Entra identity.
+- **FR-012**: The Agent feedback sharing row MUST set one value per stage, decided alongside the section 05 in-product feedback default, and MUST say whether feedback reaches external publishers.
+- **FR-013**: The Tags row MUST define a tag taxonomy for risk tier, owning business unit, and lifecycle state that fits within the 50-tag limit, name who maintains it, and say how tags that users apply are reconciled.
+- **FR-014**: The agent request rows MUST map Publish to store and Reject submission to the section 04 tier approver, say how Pending update and Pending activate requests are reviewed, and say how *Allow user to install* requests for blocked Microsoft agents are decided. The tier approver decides; an AI Administrator applies the decision.
+- **FR-015**: The registry action rows MUST say which approval each action needs and who carries it out, including when a block may happen before approval (for example a security incident) and how long a blocked agent stays before deletion.
+- **FR-016**: The roles rows MUST form a least-privilege matrix: what each role may do on the Agents pages, which roles platform staff hold, which roles are eligible through Privileged Identity Management instead of permanent, and the additional roles template prerequisites need (Attribute Assignment Administrator, SharePoint Administrator). Privileged Identity Management and Conditional Access policy contents MUST link to the identity baseline (#28) and MUST NOT be set here.
+- **FR-017**: The page MUST have a registry review procedure for the Agents > All agents registry: the export, the fields to record, the cadence, the reconciliation with the section 06 [publishing and catalog](../../docs/06-extensibility/publishing-and-catalog.md) records, the owner, and where the findings go ([monitoring and improvement](../../docs/04-governance-operating-model/monitoring-and-improvement.md)). It MUST replace the "Registry review runbook" content-work row on the engineering projects page, and the lifecycle page's Deferred detail MUST link to it instead of listing it as deferred.
+- **FR-018**: The page MUST have a generic diagram and a product-specific diagram of the agent lifecycle from request through approval, publication, operation, and ownerless handling to retirement, with each step labeled with the Agents > Settings control or registry action that enforces it. Each diagram MUST have a title, legend, caption, description, and sources, read in grayscale, and be listed in the diagram index. The product-specific diagram uses official icons from the icon register.
+- **FR-019**: The section 04 [risk tiers](../../docs/04-governance-operating-model/risk-tiers.md), section 06 [maker enablement](../../docs/06-extensibility/maker-enablement.md) and [publishing and catalog](../../docs/06-extensibility/publishing-and-catalog.md), and section 10 [capabilities and controls](../../docs/10-roadmap-maturity/capabilities-and-controls.md) pages MUST link to the baseline. The section 05 Copilot settings baseline *Agents* rows MUST link to the baseline instead of to issue #24.
+- **FR-020**: Where an existing North Star page names the third Agent and plugin access option "certified external publishers", it MUST use the current Learn label *built by external publishers*, with the verification date.
+- **FR-021**: Every row MUST have a status (generally available, preview, Frontier, or rolling out) and a verification date. No High-tier requirement may rely only on a preview or Frontier-only feature.
+- **FR-022**: Every new source MUST be added to the source register, and the reused sources ([S-081], [S-082], [S-083], [S-086], [S-087], [S-088], [S-089], [S-322]) MUST be re-verified with their notes updated. Every row MUST be on the revalidation checklist. New terms MUST be added to the glossary.
+- **FR-023**: Group names MUST stay `<placeholders>`; the page MUST NOT contain tenant identifiers.
+- **FR-024**: The page MUST follow the page structure, decision log, and source citation conventions in `docs/contributing.md`, and `pwsh -File tools/validate-docs.ps1` MUST pass.
+
+### Key Entities
+
+- **Setting row**: one Agents > Settings entry (or one rule or category within it). Attributes: area, admin center name, path, options, Microsoft default, North Star value per stage (and per tier where it varies), reason, trade-off, deviation condition and approver, least-privileged role, license, status and verification date, source ids.
+- **Template policy row**: one default or custom policy in a policy template. Attributes: name, prerequisite portal, prerequisite role, license, status, lowest risk tier that requires it, compensating control without Agent 365 or Microsoft 365 E7.
+- **Action row**: one agent request state or registry action. Attributes: name, path, approver, role that applies it, preconditions, license, status, source ids.
+- **Role row**: one Microsoft Entra role on the Agents pages. Attributes: permissions, holder, permanent or eligible, link to the identity baseline.
+- **Registry review record**: one monthly review. Attributes: export date, fields recorded per agent, reconciliation result against the catalog, findings, owner.
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-001**: 100% of the entries Learn lists under Agents > Settings on the verification date (with each management rule and access category as its own row), every agent request state, every registry action, and every agent management role appear in the baseline.
+- **SC-002**: 100% of rows with a North Star value state exactly one value per stage (and per tier where it varies), with a reason, a trade-off, and a deviation condition with an approver.
+- **SC-003**: 100% of the fifteen template policies (twelve default, three custom) name a prerequisite portal, a role, a license, a status, and the lowest risk tier that requires them; 0 High-tier requirements rely only on a preview or Frontier-only feature.
+- **SC-004**: 100% of rows have a status, a verification date, a license, and a source id, and appear on the revalidation checklist.
+- **SC-005**: A platform owner can determine the Foundation and Production values, path, and role for every setting from the page alone, except for rows that link to a value set elsewhere.
+- **SC-006**: A reviewer can run the monthly registry review from the page alone: every field to record and every reconciliation check is named.
+- **SC-007**: 0 rows restate a value another North Star page owns.
+- **SC-008**: The documentation validator passes with the new page, diagrams, sources, and links.
+
+## Assumptions
+
+- The audience works in a commercial Microsoft 365 tenant; government clouds are out of scope.
+- The maturity stages are the ones section 10 defines; Agentic enterprise inherits the Scale value unless a row says otherwise.
+- The license baseline is the control baseline's (Microsoft 365 E5 plus Microsoft 365 Copilot). Agent 365 or Microsoft 365 E7 isn't assumed, so every row that needs it names a fallback.
+- The section 04 rules stand: the narrowest audience first, third-party agents never below Medium, the tier approver decides and an AI Administrator applies the decision, and no High-tier control relies only on a preview feature.
+- The deviation approver split is the one the section 05 Copilot settings baseline states (AI council for capability, data flow, and security changes; platform owner for operational changes).
+- Out of scope: the Tools registry, plugins, skills, MCP servers, and gateways (#25); Conditional Access and Privileged Identity Management policy contents (#28); Purview and Defender policy contents (#32, #33); SharePoint site controls beyond the template prerequisite (#30); Copilot Studio and Power Platform environment settings; Agent 365 developer tooling; government clouds.
+- The proposed North Star values in issue #24 are the starting point; clarify confirms or changes them, and plan research may change a value only for a verified fact that differs, recorded with its reason and shown at analyze.
