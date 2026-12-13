@@ -4,7 +4,7 @@ description: Check the session time budget; runs automatically after every tool 
   (post_tool_use event)
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: PerfectThymeTech/agentic-engineering
+  author: PerfectThymeTech/copilot-north-star
   source: extension:agentic
   version: 1.4.0
 ---
