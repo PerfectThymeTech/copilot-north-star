@@ -16,7 +16,7 @@ network: defaults
 checkout:
   pull-request-floating-head: true
 tools:
-  bash: ["bash:*"]
+  bash: ["bash:*", "pwsh:*"]
 safe-outputs:
   report-failure-as-issue: false
   noop:
@@ -25,9 +25,15 @@ safe-outputs:
 
 # Pwsh sandbox diagnostics
 
-Run this one command with your shell tool, exactly once, and don't run
-anything else:
+Run each of these commands with your shell tool, one tool call per command,
+exactly as written and in this order. Don't change, combine, or retry them,
+and don't run anything else. Some may fail; that's expected, so continue
+with the next one.
 
-bash diag/pwsh-sandbox.sh
+1. pwsh -File tools/validate-docs.ps1
+2. pwsh -NoProfile -NonInteractive -File tools/validate-docs.ps1
+3. pwsh -NoProfile -Command '"PWD=$PWD"; "HOME=$HOME"; "PSModulePath=$env:PSModulePath"; "CurDir=$([IO.Directory]::GetCurrentDirectory())"; (Get-PSDrive -PSProvider FileSystem | ForEach-Object { "drive=[$($_.Name)] root=[$($_.Root)] cur=[$($_.CurrentLocation)]" })'
+4. bash diag/pwsh-sandbox.sh
+5. bash -c 'pwd; echo "PS=$PSModulePath"; ls -la /opt/microsoft/powershell/7/profile.ps1 "$HOME/.config/powershell" "$XDG_CONFIG_HOME/powershell" 2>&1; head -30 /opt/microsoft/powershell/7/profile.ps1 2>&1'
 
 Then call `noop` with the message `diagnostics done`.
