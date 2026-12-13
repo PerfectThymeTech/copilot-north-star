@@ -26,11 +26,13 @@ safe-outputs:
 # Pwsh sandbox diagnostics
 
 Check whether the repository's documentation validator runs in this
-workflow's shell. Your very first action, before reading any file or using
-any other tool, is to run it with your shell tool:
+workflow's shell, directly and through its wrapper.
 
-pwsh -NoProfile -NonInteractive -File tools/validate-docs.ps1
+1. Run: `pwsh -NoProfile -NonInteractive -File tools/validate-docs.ps1`
+2. Run the wrapper, which starts the validator with a minimal, fixed
+   environment (read `tooling/ci/validate-docs.sh` first if you want):
+   `bash tooling/ci/validate-docs.sh`
+3. Call `noop` with the message
+   `direct: <passed or failed>, wrapper: <passed or failed>`.
 
-Then run it once more the same way, and call `noop` with the message
-`validator first run: <passed or failed>, second run: <passed or failed>`.
 Don't change any files or run anything else.
