@@ -721,6 +721,26 @@ else {
     }
     $csrTables[$h] = @($maps)
   }
+  # R1: the register link at each required location (FR-001, FR-013); other links on those pages don't count
+  $csrInboundLinks = @(
+    @{ Path = '02-target-architecture/logical-architecture.md'; Heading = 'Logical architecture: Control plane'; Row = 'Copilot settings and release preferences'; Target = '../05-security-compliance-responsible-ai/copilot-settings-baseline.md' }
+    @{ Path = '10-roadmap-maturity/capabilities-and-controls.md'; Heading = 'Capabilities and controls: Microsoft controls by stage'; Row = 'Foundation'; Target = '../05-security-compliance-responsible-ai/copilot-settings-baseline.md' }
+    @{ Path = '05-security-compliance-responsible-ai/control-baseline.md'; Heading = 'Control baseline default settings'; Target = './copilot-settings-baseline.md' }
+  )
+  foreach ($link in $csrInboundLinks) {
+    $page = Read-Text (Join-Path $docs $link.Path)
+    $location = $link.Heading
+    if ($link.ContainsKey('Row')) {
+      $location = "$location / $($link.Row)"
+      $content = @(Get-TableRows $page $link.Heading | Where-Object { $_[0] -ceq $link.Row } | ForEach-Object { $_ -join '|' }) -join "`n"
+    }
+    else {
+      $content = [regex]::Match([string]$page, "(?ms)^### $([regex]::Escape($link.Heading))[^\S\r\n]*\r?\n(.*?)(?=^#{1,3} |\z)").Groups[1].Value
+    }
+    if ($content -cnotmatch ('(?<!!)\[[^\]\r\n]+\]\(' + [regex]::Escape($link.Target) + '(#[^)\s]*)?\)')) {
+      Fail "Copilot settings register R1: docs/$($link.Path) is missing the register link at '$location'"
+    }
+  }
   $csrValues = @(if ($csrTables.ContainsKey('Copilot settings register: values')) { $csrTables['Copilot settings register: values'] })
   $csrRationale = @(if ($csrTables.ContainsKey('Copilot settings register: rationale')) { $csrTables['Copilot settings register: rationale'] })
   $csrClassOf = @{}
