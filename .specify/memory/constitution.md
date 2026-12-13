@@ -1,27 +1,28 @@
 <!--
 Sync Impact Report
-- Version change: 1.4.0 → 1.5.0 (MINOR: new section)
-- Modified principles: none. Core principles I–V are unchanged.
-- Modified sections:
-  - Workflow & Quality Gates: the Spec-Driven Development rule names the human-gated loops, the
-    gate ledger, and Conventional Commit pull request titles;
-  - Governance: amendments carry the `constitution` label.
-- Added sections: Delivery Process, principles D1–D7, adapted from the agentic-engineering
-  baseline (PerfectThymeTech/agentic-engineering, main at cbdcb0a, constitution 1.1.0
-  principles I–VII and Technology Constraints). Adaptations:
-  - "code" reads as North Star content;
-  - test-first acceptance becomes validator- or review-checkable acceptance;
-  - the harness's Conventional Commit rule defers to this constitution's rule.
+- Version change: 1.5.0 → 1.6.0 (MINOR: materially expanded guidance in D2)
+- Modified principles: D2. Humans Own Intent and Decisions. "A human merges every pull request"
+  becomes "A maintainer decides every merge". An agent may add a pull request to the merge queue
+  after the maintainer explicitly approved merging that pull request, never with administrator
+  overrides or a ruleset bypass. Core principles I–V and D1, D3–D7 are unchanged.
+- Added sections: none
 - Removed sections: none
+- Rationale: the maintainer chose to let agents carry out merges they approved, through the merge
+  queue, so approved work lands without a manual step. The decision stays with the maintainer,
+  and the queue still runs every required check. This deviates from the agentic-engineering
+  template, whose agents never merge.
 - Templates requiring updates: none ✅ (`/speckit-plan` and `/speckit-analyze` read this file at
   runtime)
-- Runtime guidance requiring updates: `.github/copilot-instructions.md`, `REVIEW.md`,
-  `CONTRIBUTING.md`, `docs/contributing.md`, `.github/agents/spec-reviewer.agent.md`, and the
-  spec-conformance review workflow refer to D1 for `sdd:exempt` ✅ updated
-- Migration impact:
-  - features `specs/001-*` to `specs/015-*` predate the harness and keep their sequential numbers
-    with no gate ledger; they're not reopened;
-  - new features use issue numbers (from #18 on), so no directory collides.
+- Runtime guidance requiring updates (all ✅ updated):
+  - `.github/copilot-instructions.md`;
+  - `docs/process.md` (stage 9), `docs/devices.md`, `docs/setup.md`, `docs/research.md`, and
+    `docs/diagrams/review-and-merge.md`;
+  - `.github/agents/sdd-developer.agent.md` and `.github/agents/idea-assessor.agent.md`;
+  - the `speckit.agentic.start` command (`tooling/speckit/`) and its generated skill;
+  - the `tooling/repo/setup-repo.sh` comment;
+  - `README.md`.
+- Migration impact: none for existing documents or features. A merge a person starts works as
+  before.
 - Follow-up TODOs: none
 -->
 # Copilot North Star Constitution
@@ -138,8 +139,11 @@ People decide what gets written and whether it ships. Agents propose; people ans
 - The clarify loop repeats until a fresh scan finds no remaining questions. The analyze loop
   repeats until a pass finds no unresolved findings. CRITICAL and HIGH findings are fixed, never
   accepted.
-- Implementation starts only after explicit human approval, recorded in `gates.md`. A human merges
-  every pull request.
+- Implementation starts only after explicit human approval, recorded in `gates.md`. A maintainer
+  decides every merge: a person merges, or an agent adds the pull request to the merge queue
+  after the maintainer explicitly approved merging that pull request (`docs/process.md`,
+  stage 9). Agents MUST NOT merge without that approval, use administrator overrides, or bypass
+  rulesets.
 - An idea assessment's verdict (`go`, `kill`, or parked) takes effect only after a person accepts
   it, as recorded in the assessment's `gates.md`. Agents MUST NOT open feature work from an
   unaccepted verdict.
@@ -222,4 +226,4 @@ set. Complexity and deviations MUST be justified in writing. Runtime guidance fo
 contributors lives in `.github/` and `.specify/`; where it conflicts with this constitution, the
 constitution wins.
 
-**Version**: 1.5.0 | **Ratified**: 2026-11-13 | **Last Amended**: 2026-12-08
+**Version**: 1.6.0 | **Ratified**: 2026-11-13 | **Last Amended**: 2026-12-13

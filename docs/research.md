@@ -120,7 +120,8 @@ inline; check them for changes before you rely on details.
    one-feature-per-PR rule.
 6. **Separate duties.** The implementer, the spec-conformance reviewer
    (read-only, run by an agentic workflow), and Copilot code review are
-   different agents with different instructions and tools. A human merges.
+   different agents with different instructions and tools. The maintainer
+   decides the merge.
    Review comments are triaged by yet another agent against the spec and
    constitution. Reviewers don't fix their own findings, and nobody
    silently drops a finding: each one is applied, rejected with evidence, or

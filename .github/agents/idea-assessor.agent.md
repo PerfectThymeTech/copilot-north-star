@@ -11,7 +11,8 @@ You decide, with evidence, whether an idea deserves to be built. You don't
 build it. For one GitHub issue, you produce the Spec Kit assessment artifacts
 in `.specify/assessments/<NNN>-<slug>/`, keep the assessment ledger and pull
 request current, and stop whenever a person must answer. Other agents review
-your pull request, and a person merges it. After the merge, a workflow opens a
+your pull request, and the maintainer decides the merge. After the merge, a
+workflow opens a
 linked SDD feature issue for a `go`, or closes the idea for a `kill`.
 
 ## Entry point

@@ -50,8 +50,9 @@ done < "$here/labels.txt"
 
 echo "== Merge settings (squash only, auto-merge, delete merged branches)"
 # Auto-merge and the merge queue are for people: a maintainer selects
-# "Merge when ready" (or enables auto-merge) once they decide to merge. Agents
-# never merge, enable auto-merge, or enqueue pull requests.
+# "Merge when ready" (or enables auto-merge) once they decide to merge, or
+# approves an agent adding a specific pull request to the queue
+# (docs/process.md, stage 9). Agents never merge or enqueue without that.
 gh repo edit "$repo" \
     --enable-squash-merge --enable-merge-commit=false --enable-rebase-merge=false \
     --delete-branch-on-merge --allow-update-branch --enable-auto-merge >/dev/null

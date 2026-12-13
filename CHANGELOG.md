@@ -48,6 +48,10 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
 
 ### Changed
 
+- **Constitution 1.6.0** (was 1.5.0): D2 says a maintainer decides every
+  merge, and an agent may add a pull request to the merge queue after the
+  maintainer's explicit approval for that pull request (see **Merging**
+  below).
 - **Template v1.2.0** (was `cbdcb0a`), through the template's v1.1.0, v1.1.1,
   and v1.2.0 releases ([upgrade notes](docs/versioning.md#upgrade-notes)),
   applied with the documented `git diff | git apply --3way` and our
@@ -105,6 +109,23 @@ Adaptations of the template to a documentation repository:
 - **Pull request titles:** Conventional Commits (`type(scope): description`,
   `docs(assess): ...` for assessments) instead of `[#N] Title`, because the
   constitution requires Conventional Commits and squash merges use the title.
+- **Merging:** a deliberate deviation from the template, chosen by the
+  maintainer. In the template, agents never merge, enable auto-merge, or add
+  a pull request to the merge queue. Here an agent may add a pull request to
+  the merge queue only after the maintainer explicitly approved merging that
+  pull request.
+  - The approval must be in the maintainer's own words: in the agent's
+    session, in a comment on the pull request, or forwarded by the
+    maintainer's coordinating Copilot app Project as the user's input. A
+    coordinating agent's summary doesn't count.
+  - The agent adds the pull request only once the approval's conditions
+    hold and every required check is green, and comments on the pull
+    request whose approval it acted on.
+  - It never uses `--admin`, a ruleset bypass, or auto-merge without that
+    approval.
+  - The rule is in `.github/copilot-instructions.md`, `docs/process.md`
+    (stage 9), and constitution 1.6.0 (D2). The pages that describe merging
+    say the same.
 - **Project checks** runs `tools/validate-docs.ps1`. Copilot setup steps
   verify `pwsh`.
 - **Reviews:** the spec-conformance reviewer and `REVIEW.md` check content and
