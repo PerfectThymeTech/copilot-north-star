@@ -49,7 +49,14 @@ govern the content, and Delivery Process D1–D7 governs how changes land.
   push, and end the session with instructions for answering.
 - Implementation starts only after the ledger shows `approval: approved`.
 - Never merge a pull request, enable auto-merge, or add one to the merge
-  queue. Merging is a maintainer's decision (`docs/process.md`, stage 9).
+  queue without the maintainer's explicit approval to merge that pull
+  request. Merging is the maintainer's decision (`docs/process.md`, stage 9).
+  Approval counts when the maintainer gives it in your session, in a comment
+  on that pull request, or in their own words forwarded by their coordinating
+  Copilot app Project; an agent's summary of it doesn't. With approval, add
+  the pull request to the merge queue (`gh pr merge <number>`, no flags) only
+  once the approval's conditions hold and every required check is green.
+  Never use `--admin`, bypass or change a ruleset, or merge another way.
 - Review threads are handled by the SDD review triage
   (`.github/agents/review-triager.agent.md`): it applies, rejects, or
   escalates each one. Never resolve an escalated thread without a person's

@@ -28,6 +28,6 @@ Users and personas reach two experiences, the Microsoft 365 Copilot experience a
 
 ## How this repository is built
 
-Changes start as GitHub issues and run through [Spec-Driven Development](docs/process.md) with GitHub Copilot agents; people answer every question, approve each plan, and merge. Share ideas and questions in [Discussions](https://github.com/PerfectThymeTech/copilot-north-star/discussions): agents act only on issues that maintainers write. See [CONTRIBUTING.md](CONTRIBUTING.md), the [security policy](SECURITY.md), and the [changelog](CHANGELOG.md).
+Changes start as GitHub issues and run through [Spec-Driven Development](docs/process.md) with GitHub Copilot agents; people answer every question, approve each plan, and decide every merge. Share ideas and questions in [Discussions](https://github.com/PerfectThymeTech/copilot-north-star/discussions): agents act only on issues that maintainers write. See [CONTRIBUTING.md](CONTRIBUTING.md), the [security policy](SECURITY.md), and the [changelog](CHANGELOG.md).
 
 *Microsoft, Microsoft 365, Copilot, and the Copilot logo are trademarks of the Microsoft group of companies. This project isn't affiliated with or endorsed by Microsoft.*

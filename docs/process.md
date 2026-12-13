@@ -410,9 +410,9 @@ carry out a person's `triage:` reply.
 
 ## 9. Merge
 
-Merging is a human decision. When every review thread is resolved and the
-checks are green, a maintainer selects **Merge when ready**. Agents never
-merge, enable auto-merge, or add a pull request to the merge queue.
+Merging is the maintainer's decision. When every review thread is resolved
+and the checks are green, a maintainer selects **Merge when ready**, or
+approves an agent adding the pull request to the merge queue.
 
 - **Merge queue.** The default branch requires a merge queue. *Merge when
   ready* adds the pull request to the queue, which runs `SDD gates`,
@@ -430,6 +430,33 @@ merge, enable auto-merge, or add a pull request to the merge queue.
 - **Squash commit.** The squash commit uses the PR title (a Conventional
   Commit, for example `docs(governance): add Cowork approval tiers`), and
   `Closes #42` closes the issue.
+- **An agent adds it, with your approval.** An agent may add a pull request
+  to the merge queue only after the maintainer explicitly approved merging
+  that pull request. This repository chose to allow it; the template doesn't.
+  - *Explicit, for this pull request.* The approval names the pull request
+    and says to merge it, for example "merge #46" or "merge #46 once the
+    checks are green and Copilot approves". An approving review, "looks
+    good", silence, or one approval for every pull request isn't approval to
+    merge.
+  - *In the maintainer's own words.* It counts when the maintainer writes it
+    in the agent's session, or in a comment on the pull request.
+    - It also counts when the maintainer's coordinating Project in the
+      Copilot app forwards the maintainer's message, which the app delivers
+      as the user's own input.
+    - A coordinating agent's summary, paraphrase, or own decision doesn't
+      count. An agent would then assert the approval, and a misread or a
+      prompt injection could produce one.
+  - *When its conditions hold.* The agent adds the pull request only once
+    the approval's conditions hold, every required check is green, and no
+    review thread is unresolved. If the pull request changed after the
+    approval in a way its conditions don't cover, the agent asks again.
+  - *Through the queue only.* `gh pr merge <number>` without flags adds the
+    pull request to the queue, which runs the required checks again. The
+    agent never uses `--admin`, never bypasses or changes a ruleset, never
+    merges directly, and never turns on auto-merge without that approval.
+  - *On the record.* The agent comments on the pull request that it added it
+    to the queue and whose approval it acted on. Then it reports the result:
+    the merge commit, or why the queue removed the pull request.
 - **Agent Merge (optional, per person).** Copilot can keep a pull request
   ready to merge: it fixes failed GitHub Actions workflows and resolves merge
   conflicts, which is useful when parallel features touch the same files.
