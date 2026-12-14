@@ -63,3 +63,5 @@ on the human's behalf.
 - 2026-12-14 — resumed: T002 (Phase 2: Foundational prerequisites)
 - 2026-12-14 — implement session: T002–T003 (Phase 2: Foundational prerequisites)
 - 2026-12-14 — paused after T003: Phase 2: Foundational prerequisites done
+- 2026-12-14 — resumed: T004 (Phase 3: Remediate before a wave)
+- 2026-12-14 — implement session: T004–T010 (Phase 3: Remediate before a wave)
