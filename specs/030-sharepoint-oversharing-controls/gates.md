@@ -65,3 +65,4 @@ on the human's behalf.
 - 2026-12-14 — paused after T003: Phase 2: Foundational prerequisites done
 - 2026-12-14 — resumed: T004 (Phase 3: Remediate before a wave)
 - 2026-12-14 — implement session: T004–T010 (Phase 3: Remediate before a wave)
+- 2026-12-14 — paused after T010: Phase 3: User Story 1 – Remediate before a wave (P1, MVP) done
