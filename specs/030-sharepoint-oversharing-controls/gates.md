@@ -12,8 +12,8 @@ accepted_risks: 0
 approval: approved
 approved_by: marvinbuss
 implement: done
-converge: pending
-converge_passes: 0
+converge: converged
+converge_passes: 1
 converge_gap_passes: 0
 review_rounds: 0
 updated: 2026-12-14
@@ -78,3 +78,4 @@ on the human's behalf.
 - 2026-12-14 — T016 quickstart 3–4: ownerless escalation and 20/10/5 timing checked. Ineffective restrictions and pending reviews block. P1 is annual; E1 and EX-003 meet both deadlines. Day 91 fails; lapse retains protection. OneDrive cleanup follows direct link remediation.
 - 2026-12-14 — T016 quickstart 5–6: six defaults and three lifecycle transitions match, including ownerless enforcement and Archive fallback. Verified 56 links, 21 neutral mappings, both grayscale renders and eight embedded icons. Synthetic data only; no tenant actions.
 - 2026-12-14 — implementation complete
+- 2026-12-14 — converged after 1 pass(es); tests green
