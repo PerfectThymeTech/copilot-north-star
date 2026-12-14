@@ -73,11 +73,54 @@ These approvers decide deviations from the recommendation. They cannot waive lic
 
 ### Site remediation runbook
 
-1. **Assess and report.** Start with the wave's site list. Compare the latest assessment and permission snapshot with fresh activity and file labels. Rate the actual grant, not the site's aggregate counts.
-2. **Review.** Send supported SharePoint findings to site owners. In Site reviews, use **Manage Access** to check the intended audience and correct permissions. Record completion [S-602].
+1. **Assess and report.** Start with the wave's site list. Collect the [evidence](#evidence-window) before reviews begin. Compare each file's intended audience with its current links, inherited permissions, direct grants and group membership. Use the E5 file report where available and have the owner confirm the affected file's label. A label and a broad link on the same site need not concern the same file [S-599].
+2. **Review.** Apply the [ratings](#rate-the-grant). Start SharePoint reviews at least 20 business days before the decision. In Site reviews, the owner uses **Manage Access** to remove unintended links or correct permissions at their source, then records completion [S-602]. For personal files follow the [OneDrive procedure](#onedrive-link-removal) instead.
 3. **Fix or restrict.** Verify a correction first. Use permanent RAC for a required group boundary. Otherwise, if a fix must wait, get AI council approval for a named owner and expiry within 90 days. Use RCD for discovery alone if effective in time, or RAC with a verified group when access must narrow or RCD will be late.
 4. **Decide.** Record the [wave closure checks](./oversharing-remediation.md#wave-closure-criterion). Block if a review is pending, a high finding lacks a verified fix or effective approved protection, or a medium or low finding lacks an owner or due date.
 5. **Follow up.** Remove temporary protection after verifying the fix. If still unfixed, obtain a new approval or retain protection, record the lapse as high and block the next wave. Review permanent groups annually.
+
+### Evidence window
+
+Allow two to 72 hours for the content management assessment and up to five days for the first site permissions snapshot [S-607], [S-601]. For Microsoft Purview Data Security Posture Management (DSPM), allow about four days for first default results and at least 48 hours for custom results. Under **Custom assessments**, select the completed assessment > **Export** before day 30. Results don't refresh. Duplicate the assessment for new results. Optional item-level scanning covers at most ten SharePoint sites, not OneDrive [S-106].
+
+At the decision, require a content management assessment and permissions snapshot **each at most 30 days old** plus fresh activity reports. Refresh activity every 24 hours during the decision window [S-600]. Microsoft recommends monthly assessments; the 30-day evidence limit is our policy, not a claim that SAM results expire like DSPM results.
+
+Rerun eligible reports to verify each fix. Between runs, date a direct check of the item's current links and effective permissions. Confirm the former unintended audience has no remaining route and intended access still works. Never accept the pre-fix snapshot alone. Rerun at the first opportunity and reconcile each check. Reopen and rerate discrepancies. On day 30 a current check and fresh activity can support the snapshot; on day 31 wait for fresh evidence.
+
+### Rate the grant
+
+Only unintended access to a **Confidential or higher** file puts a site in remediation scope on report evidence. Broad means *Everyone*, *Everyone except external users*, *People in your organization* links or *Anyone* links. Incomplete labeling can hide sensitive content. Don't infer “unlabeled” from an absent report.
+
+| Evidence on the affected file | Rating | Required response |
+|---|---|---|
+| Confidential or higher, unintended broad access | High | Verify a fix or effective protection under an approved active exception. |
+| Confidential or higher, unintended named user or group | Medium | Correct the grant through review. Record an owner and due date. |
+| Broad access, report unavailable and owner can't confirm the label | Medium evidence gap | Assign an owner and due date to establish the label. Not confirmed oversharing; doesn't block if all other checks pass. |
+| Broad access, owner confirms no label | Low | Assign an owner and due date to check classification. Don't restrict the site on this evidence. |
+
+### Worked wave (synthetic)
+
+Wave W1 decides on 30 April. Both SAM snapshots are from 1 April. The reviewer checks 30 April activity and logs each item below with its report, grant and follow-up in the annex. The intended audience in each case is the item's project team.
+
+| Finding: site / item | Report and actual grant | Label evidence and rating | Owner, due date and review | Action and dated verification | Next reconciliation |
+|---|---|---|---|---|---|
+| W1-A: site A / budget | 1 April permissions: Everyone | File report: Confidential, high | Site owner A, 25 April; complete | Removed grant; 25 April check confirms only the team has access | 1 May snapshot: matches |
+| W1-B: site B / forecast | 30 April links: organization-wide | Owner confirms Highly Confidential, high | Site owner B, 20 June; review complete | Fix pending; see the temporary record below for the 30 April discovery test | 1 May snapshot: broad grant still open |
+| W1-C: site C / draft | 1 April permissions: extra named group | Owner confirms Confidential, medium | Site owner C, 6 May; review complete | 30 April check confirms extra group; removal scheduled | 1 May snapshot: retain task until verified |
+| W1-D: site D / notes | 30 April links: Anyone | Owner confirms unlabeled, low | Site owner D, 5 May; no pending review | 30 April check confirms link; classify next | 1 May activity: compare with link inventory |
+| W1-E: site E / plan | 30 April activity: Everyone except external users | No file report or owner confirmation, medium gap | Site owner E, 4 May; no pending review | 30 April permissions confirmed; request classification | 1 May snapshot: reconcile grant, still need label |
+
+At decision time W1-A is fixed. W1-B needs effective, approved protection; otherwise block. W1-C through W1-E have owners and dates. A pending owner review would independently block W1. The May checks are follow-up, not April evidence.
+
+### OneDrive link removal
+
+The reviewer asks the OneDrive owner to remove each affected broad link within **10 business days**. On silence escalate to the owner's manager. The platform owner then removes the links directly. Don't start a site access review, apply RCD or RAC, or open an exception for this path.
+
+1. If authorized access is needed, have a SharePoint Administrator open **More features > User profiles > Open > People > Manage User Profiles**. Find the owner, right-click > **Manage site collection owners**. Record existing administrators. Add the authorized operator temporarily for this OneDrive only. Never replace or remove the owner [S-611].
+2. Select the file or folder > **Details > Has Access > Manage access**. Check the audience under **Links**. For each affected sharing link choose **X > Remove link** and confirm. Don't stop all sharing or remove unrelated grants [S-612].
+3. Record the item, removed links, operator, date and remaining permissions. Verify the unintended audience no longer has access, including through parent folders. If access persists, leave the finding open. Remove only the temporary assignment through **Manage site collection owners**, even if the fix failed. Verify and record cleanup [S-611].
+
+For example, if the owner of W1-F doesn't answer about an *Anyone* link to a Confidential workbook, the high finding stays open until the platform owner removes the link and the reviewer verifies the fix. A manager notification isn't a fix.
 
 ### Report commands
 
@@ -138,7 +181,7 @@ flowchart TD
 | B18 | Link the new approval and repeat the RCD or RAC checks | 5 |
 | B19 | Keep RCD or RAC on; mark approval lapsed and block | 5 |
 
-**OneDrive**: use the [direct link procedure](#site-remediation-runbook), not this SharePoint site tree.
+**OneDrive**: use the [direct link procedure](#onedrive-link-removal), not this SharePoint site tree.
 
 **Legend**: Diamonds are tests; rectangles are actions. Each edge ID identifies one row above.
 
@@ -198,3 +241,4 @@ Authentication context doesn't apply on the root site. Test affected clients bef
 - [S-599] [Governance reports](https://learn.microsoft.com/en-us/sharepoint/data-access-governance-reports); [S-600] [report and review commands](https://learn.microsoft.com/en-us/sharepoint/powershell-for-data-access-governance); [S-601] [permissions snapshot](https://learn.microsoft.com/en-us/sharepoint/data-access-governance-site-permissions-report); [S-602] [site access review](https://learn.microsoft.com/en-us/sharepoint/site-access-review).
 - [S-603] [Ownership](https://learn.microsoft.com/en-us/sharepoint/site-ownership-policy); [S-604] [inactivity](https://learn.microsoft.com/en-us/sharepoint/inactive-site-policy); [S-605] [attestation](https://learn.microsoft.com/en-us/sharepoint/request-site-attestations).
 - [S-606] [Block download](https://learn.microsoft.com/en-us/sharepoint/block-download-from-sites); [S-607] [content management assessment](https://learn.microsoft.com/en-us/sharepoint/content-management-assessment); [S-608] [agent insights](https://learn.microsoft.com/en-us/sharepoint/ai-insights); [S-609] [authentication context](https://learn.microsoft.com/en-us/sharepoint/authentication-context-example).
+- [S-611] [OneDrive administrators](https://learn.microsoft.com/en-us/sharepoint/manage-user-profiles); [S-612] [remove a sharing link](https://support.microsoft.com/en-gb/onedrive/sharepoint/manage-sharing-and-permissions-in-onedrive-and-sharepoint).
