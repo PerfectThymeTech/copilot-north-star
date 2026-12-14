@@ -8,7 +8,7 @@ checks locally and restore valid content before committing each increment.
 
 ## Phase 1: Setup
 
-- [ ] T001 Check current source, diagram and decision IDs in `docs/12-appendix/source-register.md`, `docs/12-appendix/diagram-index.md` and `docs/12-appendix/decision-log.md`; verify the clean baseline with `tools/validate-docs.ps1`. Use free IDs when publishing, not reserved placeholders. (FR-016, FR-018)
+- [X] T001 Check current source, diagram and decision IDs in `docs/12-appendix/source-register.md`, `docs/12-appendix/diagram-index.md` and `docs/12-appendix/decision-log.md`; verify the clean baseline with `tools/validate-docs.ps1`. Use free IDs when publishing, not reserved placeholders. (FR-016, FR-018)
 
 ## Phase 2: Foundational prerequisites
 
