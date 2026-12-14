@@ -1,9 +1,9 @@
 ---
 feature: 028-identity-baseline
 issue: 28
-awaiting: human
-clarify: in-progress
-clarify_rounds: 2
+awaiting: agent
+clarify: passed
+clarify_rounds: 3
 plan: pending
 tasks: pending
 analyze: pending
@@ -49,3 +49,5 @@ on the human's behalf.
 - 2026-12-14 — clarify round 2: 5 question(s) posted
 - 2026-12-14 — clarify round 2: 5 answered, 0 deferred
 - 2026-12-14 — clarify round 3: 2 question(s) posted
+- 2026-12-14 — clarify round 3: 2 answered, 0 deferred
+- 2026-12-14 — clarify passed after 3 round(s); fresh scan found no remaining questions

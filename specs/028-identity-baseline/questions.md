@@ -2,24 +2,13 @@
 feature: 028-identity-baseline
 gate: clarify
 round: 3
-status: open
+status: answered
 ---
 
-# Open questions: clarify round 3
+# Answered questions: clarify round 3
 
-The agent paused because these decisions need a human. Answer them from any
-device (GitHub web, GitHub Mobile, VS Code, Copilot CLI, or the Copilot app):
-
-- **On the pull request**, add one comment that starts with `@copilot`, for
-  example: `@copilot Q1: A, Q2: yes`.
-- **In a live agent session**, answer in chat when the agent asks.
-
-`yes` or `recommended` accepts the recommended option. You can also answer in
-your own words in five words or fewer for short-answer questions. Write
-`defer Qn: <reason>` to defer a low-impact clarify question.
-
-[Rounds 1 and 2](spec.md#clarifications) set the defaults. These questions
-cover two licensing gaps, not a change to the Controlled pilot enforcement date.
+[Q1: A, Q2: A](https://github.com/PerfectThymeTech/copilot-north-star/pull/53#issuecomment-7714388948)
+are recorded in the [spec](spec.md#clarifications). The Controlled pilot enforcement date is unchanged.
 
 ## Q1: Global Administrator on E3
 
