@@ -3,7 +3,7 @@ title: Oversharing remediation
 section: 05-security-compliance-responsible-ai
 status: foundation
 audience: [security and compliance reviewer, business-unit governance lead, platform owner, operations and support]
-last-reviewed: 2026-11-18
+last-reviewed: 2026-12-14
 diagram-style: reference
 ---
 
@@ -11,33 +11,35 @@ diagram-style: reference
 
 ## Summary
 
-Microsoft 365 Copilot and Copilot Cowork return content a user can already reach, so every rollout wave starts with an oversharing check of the sites in scope. This page gives the wave process: scope, assess with Microsoft Purview Data Security Posture Management (DSPM) and SharePoint Advanced Management reports, site owner review, permanent fixes, temporary controls recorded as exceptions, and a recorded decision. A wave closes only when the closure criterion is met; a worked example shows how to apply it. The security and compliance reviewer is accountable and site owners remediate, as in section 04.
+Microsoft 365 Copilot and Copilot Cowork can surface files users already have permission to read. Before each wave, combine Microsoft Purview Data Security Posture Management (DSPM) assessments with SharePoint reports, correct unintended access and record a closure decision.
 
 ## Purpose and audience
 
-The security and compliance reviewer decides whether a wave can start; business-unit governance leads coordinate site owners; the platform owner applies tenant-level controls.
+The security and compliance reviewer decides whether a wave can start. Business-unit governance leads coordinate site owners. The platform owner applies approved controls.
 
 ## Key considerations
 
 ### Oversharing wave process
 
+Use the [SharePoint control register](./sharepoint-oversharing-controls.md#control-register) for settings and licenses. Follow the [site remediation runbook](./sharepoint-oversharing-controls.md#site-remediation-runbook) for each finding, including the separate OneDrive link procedure.
+
 | Step | Activity | Capability | Owner | Output |
 |---|---|---|---|---|
 | 1. Scope | List sites and users in the wave | Wave plan | business-unit governance lead | Site list |
-| 2. Assess | Default assessment: weekly, top 100 sites by usage, first results after about 4 days; custom assessment of wave sites: about 48 hours, expires after 30 days | Purview DSPM [S-106], [S-112] | security and compliance reviewer | Findings rated high, medium, low |
-| 3. Report | Data access governance reports, "Everyone except external users" insights | SharePoint Advanced Management [S-092] | operations and support | Overshared sites |
-| 4. Review | Site access review by owners of overshared sites | SharePoint Advanced Management [S-092] | site owners | Review done |
+| 2. Assess | Weekly top 100 sites by usage, first results after about 4 days. For other sites allow at least 48 hours and export custom results before 30-day expiry. | Purview DSPM [S-106], [S-112] | security and compliance reviewer | Candidate findings |
+| 3. Report | Compare permissions, sharing links and "Everyone except external users" grants with file labels | SharePoint Advanced Management [S-092] | operations and support | Evidence for rating |
+| 4. Review | Start site access reviews at least 20 business days before the decision | SharePoint Advanced Management [S-092] | site owners | Review done |
 | 5. Fix | Permissions, labels, inactive sites, site ownership | Site settings, labels, SharePoint Advanced Management policies | site owners | Findings fixed |
-| 6. Temporary control | Restricted content discovery or restricted access control, as an [exception](../04-governance-operating-model/approvals-and-exceptions.md) of at most 90 days | SharePoint Advanced Management [S-092] | platform owner | Exception with expiry |
+| 6. Temporary control | Verify Restricted Content Discovery (RCD) or stopgap Restricted Access Control under an [exception](../04-governance-operating-model/approvals-and-exceptions.md) | SharePoint Advanced Management [S-092] | platform owner | Expiry and test results |
 | 7. Record | Apply the closure criterion | Wave decision record | security and compliance reviewer | Closed or blocked |
 
-The reviewer rates findings; labeled confidential content reachable by everyone except external users is high (North Star default, adjustable).
+The reviewer [rates each grant](./sharepoint-oversharing-controls.md#rate-the-grant). Only unintended access to a file labeled Confidential or higher puts a site in remediation scope on report evidence. A missing label report doesn't prove a file is unlabeled.
 
 ### Oversharing licensing and status
 
 - SharePoint Advanced Management features for Copilot are included once at least one Microsoft Copilot license is assigned; restricted site creation by apps needs the Plan 1 add-on [S-092].
 - DSPM data risk assessments are E5 [S-102]. E3 fallback: data access governance reports and site access review [S-092]. Plan choices: [Licensing and cost](../03-licensing-and-cost/index.md).
-- Custom data risk assessments are not labeled preview (verified 2026-11-18) [S-106].
+- Custom data risk assessments are not labeled preview (verified 2026-12-14) [S-106].
 
 ### Oversharing ownership
 
@@ -45,11 +47,12 @@ The security and compliance reviewer is accountable and site owners are responsi
 
 ### Wave closure criterion
 
-A wave is closed (North Star default, adjustable) when:
+A wave is closed when all of the following hold:
 
-- all high-risk oversharing findings for in-scope sites are fixed or covered by a temporary control recorded as an exception of at most 90 days;
-- medium and low findings have an owner and a due date;
-- site owners have completed their access review.
+- [Evidence is current](./sharepoint-oversharing-controls.md#evidence-window), and no unresolved lapse remains.
+- Every high finding has a verified fix or an effective temporary control under an active AI council exception of at most 90 days.
+- Medium and low findings, including medium evidence gaps, have owners and due dates.
+- Site owners have completed their access reviews.
 
 If any condition fails, the wave is blocked.
 
@@ -59,12 +62,12 @@ Sample wave: 10 sites, 4 findings, 9 of 10 site access reviews done.
 
 | Finding | Risk | State | Met? |
 |---|---|---|---|
-| Finance site: confidential files open to everyone except external users | High | Permissions removed | Yes |
-| HR archive: no owner, broad access | High | Restricted content discovery; exception for 60 days | Yes |
-| Project site: link shared with a large group | Medium | Owner and due date set | Yes |
-| Inactive team site | Low | No owner | No |
+| Finance: Confidential file exposed to Everyone except external users | High | Grant removed and fix verified | Yes |
+| HR archive: Highly Confidential file exposed by an organization-wide link | High | Discovery-only risk; RCD verified under an active 60-day council exception owned by the governance lead | Yes |
+| Project: Confidential file shared with an unintended named group | Medium | Owner and due date set | Yes |
+| Team: Anyone link to a confirmed unlabeled file | Low | Due date set, no owner | No |
 
-Decision: **blocked**. The low finding has no owner and one site access review is open; the wave closes once both are done.
+Decision: **blocked**. Assign the low finding and complete the outstanding review. Recheck evidence and exception status before closing.
 
 ### Oversharing reference blueprint
 
@@ -72,7 +75,7 @@ Use Microsoft's "Secure & Governed Data Foundation for Microsoft Copilot" (remed
 
 ## Recommendations
 
-1. Run a custom assessment on wave sites at least 48 hours before the decision; never reuse expired results.
+1. Collect assessments before owner reviews start. Refresh evidence for the decision.
 2. Delegate site access reviews to owners of every overshared site in scope.
 3. Prefer permanent fixes; use temporary controls only with an exception of at most 90 days.
 4. Apply the closure criterion literally and record the decision before the wave starts.
@@ -115,7 +118,7 @@ flowchart LR
 1. Assess: the DSPM data risk assessment gives findings to the security and compliance reviewer.
 2. Report: data access governance reports show overshared sites.
 3. Site owner review: site access review is delegated to the site owners.
-4. Fix or temporary control: site owners fix their sites; findings that cannot be fixed in time get restricted content discovery.
+4. Fix or temporary control: owners fix grants. The example shows the platform owner applying approved Restricted Content Discovery (RCD) for discovery alone.
 5. Record exception: each temporary control is recorded in the exception register with an expiry; the dashed line shows the reviewer reading it.
 6. Close wave: the reviewer applies the closure criterion and records the wave decision.
 
@@ -133,12 +136,12 @@ Sites remediated per the closure criterion feed SEC-L in [Measurement](../09-mea
 
 ## Known limitations and status
 
-- The default assessment covers only the top 100 sites by usage; assess other wave sites with a custom assessment (verified 2026-11-18) [S-106].
-- Restricted content discovery keeps sites out of Copilot results unless a user recently interacted with them; it is not a permission fix [S-092].
+- The weekly default isn't a tenant-wide inventory [S-106].
+- RCD doesn't fix permissions. The feature article includes recently accessed files [S-593], unlike the license summary [S-092]. [Verify discovery](./sharepoint-oversharing-controls.md#choose-and-test-a-restriction) in organization-wide search and Copilot before counting coverage.
 
 ## Deferred detail
 
-- Deferred: tenant-specific site remediation runbook for SharePoint administrators (deepen in 12-appendix)
+- Deferred: actual site identifiers, approved groups and wave evidence (deepen in the organization-specific annex)
 
 ## Related sections
 
@@ -157,3 +160,4 @@ Sites remediated per the closure criterion feed SEC-L in [Measurement](../09-mea
 - [S-106] Prevent oversharing with data risk assessments from Microsoft Purview Data Security Posture Management: https://learn.microsoft.com/en-us/purview/data-security-posture-management-oversharing
 - [S-112] Learn about Microsoft Purview Data Security Posture Management: https://learn.microsoft.com/en-us/purview/data-security-posture-management-learn-about
 - [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
+- [S-593] Restrict discovery of SharePoint sites and content: https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery
