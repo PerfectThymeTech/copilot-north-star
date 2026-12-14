@@ -60,3 +60,5 @@ on the human's behalf.
 - 2026-12-14 — implement session: T001 (Phase 1: Setup)
 - 2026-12-14 — T001: highest IDs S-592, D-05-22 and DR-144; no duplicates or reservations. Recheck when publishing. Documentation baseline passed with 0 failures and 0 warnings.
 - 2026-12-14 — paused after T001: Phase 1: Setup done
+- 2026-12-14 — resumed: T002 (Phase 2: Foundational prerequisites)
+- 2026-12-14 — implement session: T002–T003 (Phase 2: Foundational prerequisites)

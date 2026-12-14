@@ -12,7 +12,7 @@ checks locally and restore valid content before committing each increment.
 
 ## Phase 2: Foundational prerequisites
 
-- [ ] T002 Recheck S-092, S-096 and S-106 against Microsoft and refresh dates and scope in `docs/12-appendix/source-register.md`; cross-check the remaining claims against `specs/030-sharepoint-oversharing-controls/research.md`. Register new sources with their first citation so none are orphaned. (FR-016)
+- [X] T002 Recheck S-092, S-096 and S-106 against Microsoft and refresh dates and scope in `docs/12-appendix/source-register.md`; cross-check the remaining claims against `specs/030-sharepoint-oversharing-controls/research.md`. Register new sources with their first citation so none are orphaned. (FR-016)
 - [ ] T003 Record the rationale, rejected alternatives, consequences and affected wave process in `docs/12-appendix/decision-log.md`, including the label-only trade-off, evidence age, discovery versus access, lapse and staged enforcement. (FR-004, FR-018)
 
 ## Phase 3: User Story 1 – Remediate before a wave (P1, MVP)
