@@ -6,7 +6,7 @@ Checked Microsoft Learn on 2026-12-14. Existing IDs refer to the [source registe
 
 Use a separate section 06 subpage: the existing page compares patterns, not settings. Rank eligible sources by business value, lower sensitivity and freshness fit, after requiring an owner, source review, licensing and a controllable audience. Prefer Microsoft-built gallery entries for the first two or three. [S-329] distinguishes support models; [Manage connectors](https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/manage-connector) does not offer the same create/edit actions for partners. Apply the checks to partners but follow their deployment instructions.
 
-[S-163] and [S-330] distinguish synced search from live federated access. Check the licensing matrix in [S-330] against section 03: pay-as-you-go permits synced use in agents only, not Copilot grounding or federation. Don't infer eligibility from the ability to index. Keep API limits [S-332], custom federation [S-260] and network requirements [S-333] with section 08, not as universal gallery settings.
+[S-163] and [S-330] distinguish synced search from live federated access. Before ranking sources, check section 03 and the [S-330 licensing matrix](https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/prerequisites#licensing). Microsoft 365 supports synced search. Pay-as-you-go also permits synced use in agents, not Copilot grounding or federation. Don't infer eligibility from the ability to index. Keep API limits [S-332], custom federation [S-260] and network requirements [S-333] with section 08, not as universal gallery settings.
 
 ## Deploy by action, not one role for all actions (FR-002, FR-005, FR-011–013)
 

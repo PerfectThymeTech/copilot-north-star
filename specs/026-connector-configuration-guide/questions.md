@@ -2,19 +2,18 @@
 feature: 026-connector-configuration-guide
 gate: analyze
 round: 1
-status: open
+status: answered
 ---
 
-# Open questions: analyze pass 1
+# Answered questions: analyze pass 1
 
 Both [clarification rounds](./spec.md#clarifications) are complete. The
 [round 2 answer](https://github.com/PerfectThymeTech/copilot-north-star/pull/52#issuecomment-7714376307)
 requires separate index and result evidence for approved "Everyone" connections.
 That decision stands.
 
-Reply on PR #52 in one comment, for example `@copilot Q1: A, Q2: A, Q3: A`,
-or answer in a live session. These answers resolve findings, not approval
-to implement. No risks have been accepted.
+[Q1–Q3: A on PR #52](https://github.com/PerfectThymeTech/copilot-north-star/pull/52#issuecomment-7715509602).
+These answers resolve the three findings, not approval to implement.
 
 ## Q1: Sensitive result fields
 

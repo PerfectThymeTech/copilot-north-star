@@ -15,6 +15,7 @@ Key: step name. Each step has an applicable pattern, path, Microsoft default (or
 One record per connection, linked to its source, application owner, data owner, pattern, tier approval, region, classification, approved content boundary, access model, mapping, retrievable properties, crawl schedule, audience, wave and retirement date. Reference approvals and evidence, never credentials. Each exception needs an owner, reason, compensating controls, approver and expiry per section 04 (at most 90 days). Access approval is additional to tier approval.
 
 - Default: enforce source permissions. For "Everyone", record written confirmation of all-employee readability before security and compliance approval. A change to that boundary invalidates the evidence. A full crawl cannot turn "Everyone" into source-based permissions.
+- `Decision.properties` contains only non-sensitive retrievable fields. An access exception cannot override this restriction.
 - Daily full crawl for synced connections; weekly only for large or rate-limited sources that cannot sustain daily crawls, with security and compliance approval. The platform owner may adjust timing within a cadence, not authorize the weekly exception.
 - Wrong access choice: restrict exposure, delete and verify deletion, re-create under Custom setup with explicit permissions and validation-only audience. Link the replacement to the retired record; never carry results across.
 
