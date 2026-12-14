@@ -2,15 +2,13 @@
 feature: 026-connector-configuration-guide
 gate: clarify
 round: 2
-status: open
+status: answered
 ---
 
-# Open questions: clarify round 2
+# Answered questions: clarify round 2
 
-The [five round 1 decisions](./spec.md#clarifications) are recorded. This
-question concerns the evidence needed for rollout, not who approves access.
-Reply on PR #52 with `@copilot Q1: A` or `@copilot Q1: B`, or answer in a
-live session. This security decision can't be deferred.
+[Q1: A on PR #52](https://github.com/PerfectThymeTech/copilot-north-star/pull/52#issuecomment-7714376307)
+is recorded in the [spec](./spec.md#clarifications).
 
 ## Q1: Testing an approved "Everyone" connection
 

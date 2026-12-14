@@ -1,9 +1,9 @@
 ---
 feature: 026-connector-configuration-guide
 issue: 26
-awaiting: human
-clarify: in-progress
-clarify_rounds: 1
+awaiting: agent
+clarify: passed
+clarify_rounds: 2
 plan: pending
 tasks: pending
 analyze: pending
@@ -47,3 +47,5 @@ on the human's behalf.
 - 2026-12-13 — clarify round 1: 5 question(s) posted
 - 2026-12-14 — clarify round 1: 5 answered, 0 deferred (Q1–Q5: A, PR #52 comment 7694217328)
 - 2026-12-14 — clarify round 2: 1 question(s) posted (FR-006 and FR-009: evidence for an approved Everyone connection)
+- 2026-12-14 — clarify round 2: 1 answered, 0 deferred (Q1: A, PR #52 comment 7714376307)
+- 2026-12-14 — clarify passed after 2 round(s); fresh scan found no remaining questions
