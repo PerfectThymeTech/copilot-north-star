@@ -1,39 +1,31 @@
 ---
 feature: 028-identity-baseline
-gate: clarify
-round: 3
-status: answered
+gate: analyze
+round: 1
+status: open
 ---
 
-# Answered questions: clarify round 3
+# Open questions: analyze pass 1
 
-[Q1: A, Q2: A](https://github.com/PerfectThymeTech/copilot-north-star/pull/53#issuecomment-7714388948)
-are recorded in the [spec](spec.md#clarifications). The Controlled pilot enforcement date is unchanged.
+Answer on [PR #53](https://github.com/PerfectThymeTech/copilot-north-star/pull/53)
+with one comment such as `@copilot Q1: A`, or answer in a live session.
+This resolves a finding, not approval to implement. The [three rounds of
+clarification](spec.md#clarifications) are recorded in the spec.
 
-## Q1: Global Administrator on E3
+## Q1: High user risk for passwordless and external users
 
-**Question:** How should an E3 tenant without Privileged Identity Management handle routine tasks that require Global Administrator? (FR-010)
+**Question:** How should the baseline handle High user risk for people who sign in without a password or whose account belongs to another organization? (I1, HIGH)
 
-Why it matters: Round 1 reserves Global Administrator for [emergency accounts](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access) on E3, but [enabling the workflow and granting Microsoft Graph application permissions in it](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-admin-consent-workflow) require this role outside emergencies.
+Why it matters: FR-003(b) requires a secure password change for all users, but [Microsoft's risk remediation](https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-policies#require-risk-remediation-control) can require reauthentication instead for passwordless users and doesn't support guests or external users.
 
-**Recommended:** Option A - Keep emergency accounts for recovery only and avoid relying on someone to remove elevated access manually. This adds a licensing prerequisite for these tasks.
-
-| Option | Description |
-| --- | --- |
-| A | Require Privileged Identity Management before performing these tasks. Until licensed, mark them blocked. Once licensed, apply the one-hour activation and independent approval from FR-010. |
-| B | Amend the E3 fallback to allow a named non-emergency admin a manually approved assignment for one task. A separate role administrator removes it within one hour and records evidence of removal. |
-| Short | Provide a different short answer (≤5 words). |
-
-## Q2: App-only agents without risk licensing
-
-**Question:** May approved app-only agents run when E3 plus Agent 365 supports blocking unapproved identities but not blocking High agent risk? (FR-007)
-
-Why it matters: [Microsoft's licensing requirements](https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-autonomous-agents#prerequisites) mean the tenant can enforce the first block at Controlled pilot but cannot evaluate risk for the identities it approves.
-
-**Recommended:** Option A - Keep both protections mandatory for app-only access. Manual review cannot block a newly risky identity at sign-in.
+**Recommended:** Option A - Keep protection for all users without requiring a password change where it cannot work. The extra policy lets [guests resolve risk in their home organization](https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-b2b).
 
 | Option | Description |
 | --- | --- |
-| A | Enforce the unapproved-agent block with no exclusions until the High-risk block can also be enforced. Mark the unlicensed risk policy *Not created*. |
-| B | Enforce the unapproved-agent block with approved exclusions. Mark the risk policy *Not created* and require weekly sponsor and security reviews of approved agents until licensed. |
-| Short | Provide a different short answer (≤5 words). |
+| A | Amend FR-003(b) and FR-008: for internal users require risk remediation with MFA strength and *Every time*. Describe secure password change for password compromise and session revocation with reauthentication for passwordless risk. Separately block guests and external users at High user risk until resolved. Update the plan, model, contract, T003 and V1 for nine policy rows and test both scopes. |
+| B | Amend FR-003(b) and FR-008 to block all High-risk users until risk is resolved. Keep eight rows, specify the recovery path and test it in T003 and V1. This loses in-session self-remediation. |
+| Short | Your own resolution (10 words or fewer). |
+
+Both options retain the emergency-account exclusion, all resources, Foundation
+report-only, enforcement from Controlled pilot and the separate sign-in risk
+policy. Neither changes the E3 fallbacks or agent policies.
