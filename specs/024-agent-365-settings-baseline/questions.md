@@ -1,116 +1,91 @@
 ---
 feature: 024-agent-365-settings-baseline
-gate: clarify
-round: 2
-status: answered
+gate: analyze
+round: 1
+status: open
 ---
 
-# Open questions: clarify round 2
+# Open questions: analysis pass 1
 
-The agent paused because these decisions need a human. Answer them from any
-device (GitHub web, GitHub Mobile, VS Code, Copilot CLI, or the Copilot app):
+Both [clarification rounds](./spec.md#clarifications) are recorded. This pass
+compared the [spec](./spec.md), [plan](./plan.md), [research](./research.md),
+[model](./data-model.md), [contract](./contracts/baseline.md), [walkthroughs](./quickstart.md)
+and [tasks](./tasks.md) against the constitution and existing guidance.
+All 24 requirements and eight success criteria map to the 21 tasks. All 12
+constrained fields have implementing tasks. Five findings need decisions.
 
-- **On the pull request**, add one comment that starts with `@copilot`, for
-  example: `@copilot Q1: A, Q2: yes, Q3: B, Q4: A, Q5: A`.
-- **In a live agent session**, answer in chat when the agent asks.
+Answer in one [PR #51](https://github.com/PerfectThymeTech/copilot-north-star/pull/51)
+comment, for example `@copilot Q1: A, Q2: yes, Q3: B, Q4: A, Q5: A`, or in
+a live session with `/speckit-agentic-start 24`. Use a letter, `yes` for the
+recommendation, or your own resolution in ten words or fewer. Implementation
+approval is a separate decision after a clean pass.
 
-For each question, reply with the option letter, say `yes` or `recommended`
-to accept the recommendation, or give your own answer in five words or fewer.
+## Q1: Foundation access
 
-[Round 1 decisions](./spec.md#session-2026-12-14) stand. The options below
-are proposed North Star rules, not Microsoft defaults.
+**Question:** Which makers should have agent access at Foundation? (I1, HIGH)
 
-## Q1: The ownerless-agent deadline
+Why it matters: FR-008 includes makers, but [section 10](../../docs/10-roadmap-maturity/capabilities-and-controls.md#capabilities-and-controls-foundation-agent-access-enforcement) tests that nobody outside the platform test group can use or create agents and sets broad sharing to *No users*.
 
-**Question:** How should the platform owner meet the 30-day deadline if the next weekly rule run or monthly manual review falls after it? (FR-010)
-
-Why it matters: [Section 04](../../docs/04-governance-operating-model/agent-and-extension-lifecycle.md#lifecycle-ownerless-and-unmanaged-agents) requires resolution within 30 days, but the weekly rule only catches unused agents still ownerless after 30 days.
-
-**Recommended:** Option A - Track each deadline from the loss of ownership and manually block unresolved cases on day 30. This preserves the full reassignment window regardless of license or review day.
-
-| Option | Description |
-| --- | --- |
-| A | At owner departure, set a day-30 follow-up. Assign a new owner by then or manually block unresolved agents on day 30, including those with usage. |
-| B | Act at the last review before the deadline, even if that means blocking earlier. If no review falls in the window, act at owner departure. |
-| Short | Provide a different short answer (<=5 words) |
-
-In both options, temporary ownership doesn't reset the deadline. Keep the weekly
-unused-agent rule as a backstop and count the further 30 days to deletion from
-the actual block, not from the loss of ownership.
-
-## Q2: Agent feedback sharing
-
-**Question:** When, if ever, should agent developers receive users' ratings and comments? (FR-012)
-
-Why it matters: This setting controls who receives feedback, not whether users can rate agents or send [in-product feedback to Microsoft](../../docs/05-security-compliance-responsible-ai/control-baseline.md#control-baseline-default-settings).
-
-**Recommended:** Option A - Select reviewed internal agents from Controlled pilot onward so makers can improve them without sending comments to external publishers by default.
+**Recommended:** Option A: Include only makers assigned to the platform test group. This preserves the existing test and keeps general access closed.
 
 | Option | Description |
 | --- | --- |
-| A | *No agents* at Foundation; *Selected agents* from Controlled pilot, limited to reviewed organization-built agents. External sharing requires a vendor review and an AI council exception. |
-| B | *No agents* throughout. Route feedback through internal support instead. |
-| C | *No agents* through Controlled pilot; *Selected agents* from Production for reviewed organization-built agents only. Never include external publishers. |
-| Short | Provide a different short answer (<=5 words) |
+| A | Clarify FR-008 and T005/T008: platform testers only, including designated maker testers. In FR-006 link Foundation sharing to section 10 and later stages to section 06. Keep the licensed and unlicensed negative tests. |
+| B | Amend FR-008 to exclude makers until Controlled pilot. Limit Foundation to platform staff testing access; keep the same sharing and negative tests. |
+| Short | Your own resolution (10 words or fewer). |
 
-## Q3: Registry action approvals
+## Q2: Vendor review before first use
 
-**Question:** Which actions need another decision from the risk-tier approver after an agent is approved? (FR-015)
+**Question:** What must the AI council verify before enabling external publishers for a group? (I2, HIGH)
 
-Why it matters: Repeating approval for routine operations adds delay, but restoring access or widening the audience can change the risk.
+Why it matters: FR-007 requires vendor review before use, but a weekly check can find unreviewed agents only after they become available, and [Learn](./research.md#access-and-feedback-fr-007-fr-008-fr-012-fr-013-fr-020) doesn't establish a per-agent bypass.
 
-**Recommended:** Option A - Keep routine actions with the platform owner and require fresh approval before restoring access or changing the approved scope.
-
-In both options the tier approver decides requests, including updates and
-reactivations. An AI Administrator carries out the decisions. For an
-[incident](../../docs/05-security-compliance-responsible-ai/incident-response.md#incident-containment-actions),
-block immediately and record the decision afterward. Otherwise, the platform
-owner approves blocks in advance. The platform owner approves deletion after
-the [retirement notice](../../docs/06-extensibility/publishing-and-catalog.md#catalog-retirement)
-or the ownerless process, as applicable.
+**Recommended:** Option A: Require a test showing unreviewed agents remain inaccessible. Keep external publishers off if that cannot be demonstrated.
 
 | Option | Description |
 | --- | --- |
-| A | Platform owner approves publication, deployment, pinning and owner assignment within scope. Return to the tier approver for unblock, restore or a scope change. |
-| B | Also require a fresh tier decision for each deployment, pin or permanent owner change, even within scope. Keep temporary assignment and in-scope publication with the platform owner. |
-| Short | Provide a different short answer (<=5 words) |
+| A | Add a precondition to FR-007, T005 and the platform-owner walkthrough: verify that only reviewed agents can be installed and used by the exception group. Retain council approval, expiry, group scope, weekly review and blocking. |
+| B | Remove the category-wide exception from FR-007. Keep the category off until Microsoft documents a supported path for individual vetted agents. |
+| Short | Your own resolution (10 words or fewer). |
 
-## Q4: Read access and privileged roles
+## Q3: High-tier publication
 
-**Question:** Should platform reviewers have standing AI Reader access or activate it only when they need it? (FR-016)
+**Question:** May a High-tier agent go live if a required Entra control is unavailable or cannot be verified at runtime? (A1, HIGH)
 
-Why it matters: Reviewers need registry visibility without permission to change settings or approve their own work.
+Why it matters: FR-011 requires Conditional Access and access packages, but monthly review cannot enforce access and an assigned policy may not apply if the agent doesn't authenticate with its Entra identity.
 
-**Recommended:** Option A - Activate AI Reader for each review so access ends when the review window closes.
-
-Both options reserve AI Administrator for non-maker operators, use separate
-specialist roles for template prerequisites, and make those write roles
-eligible for activation through Privileged Identity Management rather than
-permanent. Neither assigns Global Administrator for routine work. Follow
-[section 05's fallback](../../docs/05-security-compliance-responsible-ai/identity-and-access.md#recommendations)
-where activation isn't licensed; #28 owns the policy.
+**Recommended:** Option A: Hold High-tier publication until the required controls are verified. Keep manual review for inventory and follow-up, not as proof of enforcement.
 
 | Option | Description |
 | --- | --- |
-| A | AI Reader is eligible only. Reviewers activate it for each review. |
-| B | Allow standing AI Reader for daily operations reviewers by documented exception. Other reviewers activate it on demand. |
-| Short | Provide a different short answer (<=5 words) |
+| A | Update FR-011, the policy prerequisites and T010 to require evidence of licensing and effective controls before High publication. Test the unavailable-license and missing-authentication paths in the security walkthrough. |
+| B | Allow an equivalent, tested non-preview control only through a time-limited AI council exception after security and compliance review. Require documented evidence of equivalent enforcement; otherwise hold publication. |
+| Short | Your own resolution (10 words or fewer). |
 
-## Q5: Tags across business units
+## Q4: Unverified license or release status
 
-**Question:** How should the platform owner represent business units when tenant tags cannot cover every unit individually? (FR-013)
+**Question:** What should a row say when Microsoft doesn't confirm the license or release status of a setting? (I3, HIGH)
 
-Why it matters: The 50-tag tenant limit includes risk, ownership and lifecycle tags, and users can apply tags that differ from the approved catalog record.
+Why it matters: FR-003 and FR-021 require definite labels, but S-081 doesn't itemize every setting and the contract prohibits inferring general availability from silence.
 
-**Recommended:** Option A - Group units by parent division so users can still filter by ownership rather than searching a single “Other” category.
-
-Both options reserve three risk tags (Low, Medium, High) and six state tags
-(Draft, In review, Published, Deprecated, Blocked, Retired). The platform
-owner reconciles user-applied tags against the [section 06 catalog](../../docs/06-extensibility/publishing-and-catalog.md) monthly and retires
-obsolete tags only after remapping affected agents.
+**Recommended:** Option A: Keep the row actionable with a dated “unverified” label, a verification step and a safe fallback rather than guessing.
 
 | Option | Description |
 | --- | --- |
-| A | Use up to 41 ownership tags. Group units under parent divisions as needed; record the exact unit in the catalog. |
-| B | Use up to 40 individual unit tags and one shared “Other” tag. Look up the exact unit in the catalog. |
-| Short | Provide a different short answer (<=5 words) |
+| A | Extend FR-003, FR-021, SC-004, the evidence contract and T001/T003/T019. Require the sources checked, date, tenant verification step, fallback and revalidation item for each unsupported claim. Never rely on it alone for High. |
+| B | Retain the current labels. Require additional official evidence in T001 and block completion of the baseline until every classification is verified. |
+| Short | Your own resolution (10 words or fewer). |
+
+## Q5: Registry action coverage
+
+**Question:** Should the register cover the ten governance actions named in FR-002 or every action Microsoft lists? (I4, HIGH)
+
+Why it matters: SC-001 says every action, while the model and validator target A01–A10 and [S-086](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-actions) also lists actions such as permanent deletion, adding owners and starting or stopping Foundry infrastructure.
+
+**Recommended:** Option A: Use the ten named actions as the acceptance scope. Explain related operations and limitations without expanding into infrastructure management.
+
+| Option | Description |
+| --- | --- |
+| A | Align FR-002, SC-001, US3 and T012 to the ten actions in the model. Keep export in the runbook and mention related operations where they affect scope or reversibility. |
+| B | Broaden the inventory to all documented agent governance actions in S-082 and S-086. Extend the model, checks, approval matrix, role coverage and walkthroughs, including product-specific prerequisites. |
+| Short | Your own resolution (10 words or fewer). |
