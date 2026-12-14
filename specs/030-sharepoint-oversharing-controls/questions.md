@@ -1,133 +1,136 @@
 ---
 feature: 030-sharepoint-oversharing-controls
 gate: clarify
-round: 1
-status: answered
+round: 2
+status: open
 ---
 
-# Open questions: clarify round 1
+# Open questions: clarify round 2
 
 The agent paused because these decisions need a human. Answer them from any
 device (GitHub web, GitHub Mobile, VS Code, Copilot CLI, or the Copilot app):
 
 - **On the pull request**, add one comment that starts with `@copilot`, for
-  example: `@copilot Q1: A, Q2: A, Q3: B, Q4: yes, Q5: A`.
+  example: `@copilot Q1: A, Q2: A, Q3: yes, Q4: A, Q5: B`.
 - **In a live agent session**, answer in chat when the agent asks.
 
 `yes` or `recommended` accepts the recommended option. You can also answer in
 your own words in five words or fewer where a question offers *Short*. Write
 `defer Qn: <reason>` to defer a low-impact clarify question; none of the
-questions below can be deferred, because each one changes scope, security, or
-the structure of the diagrams.
+questions below can be deferred, because each one changes scope or security.
 
-Specify re-checked the issue's facts on Microsoft Learn on 2026-12-13 (the
-facts table in `spec.md`). Learn gives no deadline for a site access review,
-doesn't state the default link type, and calls Restricted Content Discovery
-(RCD) "a temporary governance control", so these values are North Star
-decisions. A fresh scan after your answers decides whether a second round is
-needed; the report thresholds (FR-008), the lifecycle policy actions (FR-007),
-and the other SharePoint Advanced Management (SAM) controls (FR-011) are the
-likely candidates.
+Round 1 is integrated in `spec.md` (section *Clarifications*). This round
+covers what the fresh scan found still open: the report thresholds (FR-008),
+the lifecycle policy plan (FR-007), the other SharePoint Advanced Management
+(SAM) controls (FR-011), what happens when a temporary control reaches its
+expiry, and overshared OneDrive accounts. Facts were checked on Microsoft Learn
+on 2026-12-13 and 2026-12-14.
 
-## Q1: Diagrams
+## Q1: Report thresholds and risk ratings
 
-**Question:** Should the two diagrams be a per-site decision tree (generic) and a left-to-right flow from report to site owner review to fix or temporary control (product-specific), as the issue describes? (FR-012, FR-013)
+**Question:** Which data access governance report findings should put a site in a wave's remediation scope, and at which risk rating? (FR-008)
 
-Why it matters: the diagrams are what a reviewer reads first before a wave,
-and their parts and labels decide how the runbook steps are written.
+Why it matters: the thresholds decide how many sites each wave must fix
+before it can close, and the wave closure criterion blocks a wave only on
+high findings. Learn gives report types but no thresholds.
 
-**Recommended:** Option A: it's the issue's reading, and it shows at a glance
-that every overshared site ends in a fix or a time-boxed control, never "left
-open"; the product-specific flow then shows where each step happens and who
-acts.
+**Recommended:** Option A: it keeps today's North Star default (labeled
+confidential content reachable by everyone except external users is high) and
+adds the other two ways content becomes reachable by the whole organization
+(organization-wide and *Anyone* links), so Copilot can't surface confidential
+content through a gap the reports already show; broad access to unlabeled
+content stays medium, so waves aren't blocked on low-risk sites.
 
 | Option | Description |
 | --- | --- |
-| A | **Generic**: a top-to-bottom decision tree per SharePoint site. *In wave scope* → *Overshared above a threshold?* (no: record and close) → *Can the owner fix it before the wave decision?* (yes: the owner fixes it through the site access review, and the report is rerun to verify) → if not, *Must the site stay limited to a group?* (yes: Restricted Access Control (RAC); no: RCD as an exception with an owner and an expiry of at most 90 days) → *Remove the control at fix or expiry*. Each branch is labeled with its admin center control or cmdlet. OneDrive is covered in a note under the diagram, because RCD doesn't apply to it. **Product-specific**: a left-to-right flow across boxes for the SharePoint admin center (data access governance report, site access review, RCD or RAC), the site owner, and the exception register, with numbered steps that match the runbook. |
-| B | As A, but the product-specific diagram adds a Foundation lane above the per-site flow: the tenant sharing defaults and the lifecycle policies in simulation, set once by the platform owner. More complete, but busier. |
-| C | As A, but the generic diagram is a swimlane by role (security and compliance reviewer, site owner, platform owner) instead of a decision tree. Shows who acts, but not the decision at each step. |
+| A | **Reports**: *Site permissions across your organization* (snapshot, rerun every 30 days) at the wave's *Assess* step, plus the *Sharing links* and *Shared with "Everyone except external users"* activity reports at the *Report* step. **High**: content labeled Confidential or higher that is reachable through "Everyone except external users", "Everyone", a *People in your organization* link, or an *Anyone* link. **Medium**: the same broad-access patterns on sites with no Confidential or higher labels, or a site that more than 1,000 users can access. **Low**: a site with fewer than 2 owners or with no activity for 6 months, and no broad access. **Without E5** (no sensitivity label report): broad access on a site that its business-unit governance lead marks as holding confidential content is high. |
+| B | Stricter: any site reachable through "Everyone except external users", "Everyone", or an *Anyone* link is high, whatever its labels. Simpler and safer, but most early waves stay blocked until every broad-access site is fixed. |
+| C | Label-only: only content labeled Confidential or higher counts; broad access to unlabeled content is low. Fewer findings, but it relies on labeling coverage that most tenants don't have at Foundation. |
 | Short | Provide a different short answer (<=5 words) |
 
-## Q2: Page home
+## Q2: Lifecycle policy plan
 
-**Question:** Should the control baseline be a new section 05 page linked from the oversharing remediation page, rather than new subsections on that page? (FR-001)
+**Question:** Which plan per stage should the site ownership, inactive sites, and site attestation policies follow? (FR-007)
 
-Why it matters: it decides which page owns the control register, the sharing
-defaults, and the runbook, and where sections 04 and 10 and engineering
-project EP-01 link.
+Why it matters: ownerless and inactive sites are where oversharing goes
+unnoticed, and active policies can set sites to read-only. Learn: simulation
+mode runs once and reports; active mode runs monthly and acts after three
+monthly notifications (do nothing, read-only, or read-only for 3, 6, 9, or 12
+months and then archive through Microsoft 365 Archive). The site ownership
+policy sets read-only only on sites with no owner. Policies never delete sites,
+and turning a policy off doesn't undo its actions.
 
-**Recommended:** Option A: the oversharing remediation page stays the process
-page (what happens in a wave) and the new page holds the SharePoint
-configuration (how to do it), like the Copilot settings baseline page; adding a
-register of about 13 controls, a sharing defaults table, a runbook, and two
-diagrams would more than double the process page.
+**Recommended:** Option A: simulation at Foundation shows the size of the
+problem without disrupting anyone, the Controlled pilot rerun lets the pilot
+waves fix the findings first, and active mode by Production stops new ownerless
+and inactive sites from building up as Copilot reaches everyone; read-only
+before archive gives owners a last, visible chance to respond.
 
 | Option | Description |
 | --- | --- |
-| A | New page `docs/05-security-compliance-responsible-ai/sharepoint-oversharing-controls.md` ("SharePoint oversharing controls") with the control register, tenant sharing defaults, lifecycle policy plan, runbook, and both diagrams. Oversharing remediation links to it from the wave process and replaces its *Deferred detail* runbook entry with the link. |
-| B | New subsections on the oversharing remediation page itself, with a `length-justification` in its front matter. |
-| C | Two new pages: a control baseline page (register, sharing defaults, lifecycle plan) and a separate site remediation runbook page (decision path and both diagrams), both linked from oversharing remediation. |
+| A | **Foundation**: all three policies in simulation, tenant-wide; the platform owner and the business-unit governance leads review the reports. **Controlled pilot**: simulation rerun before each wave. **Production and Scale**: active. **Values**: site ownership, minimum 2 owners, action read-only (ownerless sites only); inactive sites, 6 months without activity, action read-only for 6 months and then archive (read-only only, if Microsoft 365 Archive isn't enabled); site attestation, every 12 months, action read-only. |
+| B | As A, but every active policy only notifies and reports (*Do nothing*); business-unit governance leads follow up by hand. No disruption, but nothing happens when owners ignore the notifications. |
+| C | As A, but active from the Controlled pilot onward. Earlier enforcement, while the pilot is still learning the process. |
 | Short | Provide a different short answer (<=5 words) |
 
-## Q3: Tenant sharing defaults
+## Q3: Other SAM controls
 
-**Question:** Which set of tenant sharing defaults should the North Star recommend from Foundation onward? (FR-006)
+**Question:** Should the North Star adopt these values for the other SAM controls as proposed? (FR-011)
 
-Why it matters: these defaults decide how much new oversharing appears
-between waves, and customers copy them as-is; Microsoft's own defaults are
-*Anyone* sharing and Edit links.
+Why it matters: each of these is in the Copilot license SAM set, and the
+control register needs one value per stage for each.
 
-**Recommended:** Option A: *Specific people* is the most restrictive default
-link Learn offers, and Microsoft's Copilot deployment blueprint recommends
-restricting company-wide sharing and *Anyone* links; guest sharing stays on for
-SharePoint sites so external collaboration keeps working, while OneDrive, where
-personal files are shared ad hoc, is limited to existing guests.
+**Recommended:** Option A: the assessment and the AI insights speed up the
+report step at no extra license cost; block download and authentication context
+protect the few sites where viewing in a browser is acceptable but copying out
+isn't, without slowing down every site; delegating RCD to site administrators
+would let a site hide itself from Copilot without the exception record that
+principle IV requires.
 
 | Option | Description |
 | --- | --- |
-| A | Default link *Specific people* with *View*; external sharing: SharePoint *New and existing guests*, OneDrive *Existing guests*; *Anyone* links off (so there is no *Anyone* expiration to set); guest access expires after 90 days, and site owners can extend it. |
-| B | Default link *Only people in your organization* with *View*; external sharing *New and existing guests* for SharePoint and OneDrive; *Anyone* links off; guest access expires after 180 days. |
-| C | Default link *Specific people* with *View*; *Anyone* links allowed for SharePoint only, View-only, expiring after 30 days; OneDrive *Existing guests*; guest access expires after 90 days. |
-| D | Lockdown: default link *Specific people* with *View*; SharePoint *Existing guests*, OneDrive *Only people in your organization*; guest access expires after 60 days. |
+| A | Adopt as proposed. **Content management assessment**: run at Foundation and before each wave's *Assess* step (results stay 30 days). **Block download policy**: off by default; applied per site, as a permanent control approved by the security and compliance reviewer, to sites with Highly Confidential content that a broad audience must view in the browser. **SharePoint agent insights**: used with the data access governance reports at the *Report* step. **Authentication context**: applied through the Highly Confidential sensitivity label (E5), with the Conditional Access policy designed in #28. **RCD management by site administrators** (`-DelegateRestrictedContentDiscoverabilityManagement`): off; only SharePoint administrators apply RCD. |
+| B | As A, but no authentication context until the identity baseline (#28) is merged; the row says "not used" until then. |
+| C | As A, but block download is on for every site labeled Highly Confidential, through the label, from Foundation. Broader protection, but it blocks sync and desktop apps on those sites. |
 | Short | Provide a different short answer (<=5 words) |
 
-## Q4: Restricted Access Control by design
+## Q4: Temporary control at expiry
 
-**Question:** When a site must stay limited to one group for business reasons (for example HR or legal), should Restricted Access Control be a permanent control with an owner and a yearly review, rather than a 90-day exception? (FR-009)
+**Question:** What happens when a temporary control (RCD or stopgap RAC) reaches its 90-day expiry and the site still isn't fixed? (FR-009, edge case on expiry)
 
-Why it matters: it decides whether correctly restricted sites need a new
-exception every 90 days, and how the RAC branch of the decision tree is
-labeled.
+Why it matters: section 04 says an exception that isn't renewed lapses and the
+control applies again. Here the "control" is the oversharing rule, so removing
+RCD at expiry would make the content visible to Copilot again while the site is
+still overshared.
 
-**Recommended:** Option A: RAC narrows who can open the site rather than hiding
-a problem, so on such a site it's the target state, not a deviation; 90-day
-exceptions would fill the exception register with renewals for sites that are
-already right, while a yearly review keeps the group list current. RAC used
-only until a permission fix is done stays an exception of at most 90 days.
+**Recommended:** Option A: it never reopens overshared content to Copilot,
+keeps renewal a new decision by the AI council (as section 04 requires), and
+makes an unrenewed exception visible as a high finding that blocks the next
+wave decision, so it can't drift.
 
 | Option | Description |
 | --- | --- |
-| A | By-design RAC is a permanent control: the security and compliance reviewer approves it, the site owner owns it, it's recorded in the organization-specific annex, and its groups are reviewed every 12 months. Stopgap RAC stays an exception of at most 90 days. |
-| B | Every use of RAC is an exception with an expiry of at most 90 days; by-design sites renew it as a new exception decision. |
-| C | By-design RAC is ordinary site configuration with no record or review; only stopgap RAC is an exception. |
+| A | The control stays on. At least 20 business days before expiry, the security and compliance reviewer brings the exception to the AI council, which renews it as a new exception of at most 90 days or not. If it isn't renewed, the exception is recorded as lapsed, the control stays on, and the site is an open high finding that blocks the next wave decision until the owner fixes it. |
+| B | The control is removed at expiry, and the site leaves Copilot scope for the wave (the wave is blocked) until it's fixed. Strictly follows section 04, but it re-exposes the content to Copilot. |
+| C | The control stays on, and the platform owner renews the exception once for up to 90 days without the AI council; a second renewal needs the AI council. Faster, but it changes the section 04 renewal rule. |
 | Short | Provide a different short answer (<=5 words) |
 
-## Q5: Site access review deadline
+## Q5: Overshared OneDrive
 
-**Question:** How long should a site owner have to complete a site access review, and what happens when they don't respond in time? (FR-010)
+**Question:** How should an overshared OneDrive be handled, given that RCD and site access reviews don't apply to OneDrive? (US1 scenario 4)
 
-Why it matters: Learn sets no deadline (a review stays pending until the owner
-completes it), so without a North Star rule one silent owner blocks a wave
-indefinitely.
+Why it matters: OneDrive is where personal files are shared most widely, and
+Copilot can reach anything a user has access to. Learn: RAC works per OneDrive
+(the owner must be in an allowed group) or tenant-wide by security group.
 
-**Recommended:** Option A: 10 business days matches the platform owner's
-approval time in section 04, and starting 20 business days before the wave
-decision leaves room for escalation and for RCD, which can take more than a
-week on sites with over 500,000 items.
+**Recommended:** Option A: it gives OneDrive the same timeline and escalation
+as a site, and uses the only control Learn documents for a single OneDrive;
+blocking the whole tenant's OneDrive by group would hit everyone for one
+user's links.
 
 | Option | Description |
 | --- | --- |
-| A | The owner has 10 business days, and reviews start at least 20 business days before the wave decision. With no response, the security and compliance reviewer escalates to the business-unit governance lead, who has 5 business days to name a new owner or have the site fixed; after that, the platform owner applies RCD (or RAC) as an exception owned by the governance lead, with an expiry of at most 90 days. |
-| B | As A, but the owner has 5 business days and reviews start at least 15 business days before the wave decision. Faster waves, less time for owners. |
-| C | The owner has 10 business days; with no response, the wave stays blocked (as in today's worked example) until the governance lead completes the review. No temporary control is applied automatically. |
+| A | The security and compliance reviewer asks the OneDrive owner to remove the broad links (for example *People in your organization* or *Anyone* links) within the same 10 business days as a site access review. If they don't, the reviewer escalates to the owner's manager, and the platform owner applies per-OneDrive RAC as an exception of at most 90 days. |
+| B | As A, but the platform owner removes the broad links directly, with no exception, after the owner doesn't respond. Faster, but admins change a user's sharing without the user. |
+| C | OneDrive is out of the wave's remediation scope; only the tenant sharing defaults (OneDrive limited to existing guests, no *Anyone* links) protect it. |
 | Short | Provide a different short answer (<=5 words) |
