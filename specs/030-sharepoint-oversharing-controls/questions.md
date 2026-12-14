@@ -1,85 +1,57 @@
 ---
 feature: 030-sharepoint-oversharing-controls
-gate: clarify
-round: 3
-status: answered
+gate: analyze
+round: 1
+status: open
 ---
 
-# Answered questions: clarify round 3
+# Open questions: analysis pass 1
 
-[Round 3 answers](https://github.com/PerfectThymeTech/copilot-north-star/pull/54#issuecomment-7694421060):
-Q1: A, Q2: B, Q3: A, Q4: A, Q5: A. See [Clarifications](spec.md#clarifications).
+All [three clarification rounds](spec.md#clarifications) are integrated.
+These questions concern the [plan](plan.md) and [tasks](tasks.md), not
+approval to implement. Reply on PR #54 in one comment starting with
+`@copilot`, for example `@copilot Q1: A, Q2: B, Q3: A`, or answer in a
+live session. Use a letter, `yes` for the recommendation, or your own
+resolution in at most ten words. High findings require a fix.
 
-## Q1: High and medium findings
+## Q1: Publishing a complete page
 
-**Question:** When content labeled Confidential or higher reaches people outside its intended audience, which findings should be high rather than medium? (FR-008)
+**Question:** How should the tasks ensure the new page passes validation from its first commit, before the later diagram tasks? (I1, HIGH)
 
-Why it matters: [Wave closure](../../docs/05-security-compliance-responsible-ai/oversharing-remediation.md#wave-closure-criterion) requires a fix or approved temporary control for high findings, but an owner and due date for medium and low findings.
+Why it matters: T004 creates the page but T007–T008 supply its diagrams and index rows, so [the validator](../../tools/validate-docs.ps1#L249-L250) would reject the intervening commits.
 
-**Recommended:** Option A: It preserves the distinction between organization-wide exposure and a link shared with a specific group. Broad access to confirmed unlabeled content stays low under either option.
-
-| Option | Description |
-| --- | --- |
-| A | High for *Everyone*, *Everyone except external users*, organization-wide links or *Anyone* links. Medium for unintended named users or groups. |
-| B | High for every unintended recipient of Confidential or higher content, even a single named user. No medium rating for these findings. |
-| Short | Provide a different short answer (<=5 words) |
-
-## Q2: Missing label evidence
-
-**Question:** If the sensitivity label report is unavailable and the owner can't confirm a broadly shared file's label, can the wave close? (FR-008)
-
-Why it matters: A missing E5 report doesn't show that a file is unlabeled.
-
-**Recommended:** Option A: Check the affected files directly before deciding. This preserves the label-only threshold without treating a gap in evidence as low risk.
+**Recommended:** Option A: Publish both valid diagrams and their index entries with the page. Later tasks can refine the examples and test branch coverage without leaving the branch broken.
 
 | Option | Description |
 | --- | --- |
-| A | No. The owner checks the files and supplies evidence to the reviewer. If the label remains unknown, keep the assessment incomplete until verified or the broad access is removed. |
-| B | Yes, if all other closure criteria pass. Record the unknown label as a medium evidence gap with an owner and due date, not as a confirmed oversharing finding. |
-| Short | Provide a different short answer (<=5 words) |
+| A | Move the tree, mapping, numbered product flow and diagram registrations into T004 in `tasks.md`. Keep T007 for O3 checks and T008 for visual and traceability checks. |
+| B | Prepare the complete page and diagrams in the feature directory in T004–T007. In T008 publish them together, register sources and diagrams, enable O3 and remove the drafts. |
+| Short | Your own resolution (10 words or fewer) |
 
-## Q3: Evidence between report runs
+## Q2: Required record fields
 
-**Question:** If another wave or a permission fix falls inside a report's 30-day rerun interval, what evidence may the reviewer accept before the next run? (FR-012)
+**Question:** How should the tasks identify exactly which evidence and approval fields each example must include? (C1, HIGH)
 
-Why it matters: A previous permissions snapshot can't prove a later fix, and waiting for a new one can delay the wave.
+Why it matters: [The record definitions](data-model.md#documented-records-and-decisions) require fields such as the exception register ID, compensating controls, permanent restriction's annex ID, approver and site owner that T005–T007 don't explicitly map to the examples.
 
-**Recommended:** Option A: Verify the affected permissions directly and reconcile them with the next report. This avoids relying on a stale snapshot without forcing waves a month apart.
-
-| Option | Description |
-| --- | --- |
-| A | Use the latest assessment and snapshot (at most 30 days old) with fresh activity reports. Accept dated checks of current permissions and links for each fix, then rerun at the first opportunity. |
-| B | Require a fresh assessment and snapshot for each wave and a new report after a fix. Wait for the next eligible run before counting the fix or removing a temporary control. |
-| Short | Provide a different short answer (<=5 words) |
-
-## Q4: Temporary restrictions on SharePoint sites
-
-**Question:** When a site can't be fixed in time, when should the platform owner temporarily limit who can open it instead of hiding it from organization-wide search and Copilot? (FR-010)
-
-Why it matters: Restricted Content Discovery (RCD) doesn't change permissions and can take over a week on sites with more than 500,000 items, while the minimum review and escalation schedule leaves only five business days.
-
-**Recommended:** Option A: Use temporary Restricted Access Control (RAC) when actual access must be narrowed or RCD can't take effect in time, provided the reviewer can confirm the allowed group.
+**Recommended:** Option A: Add the missing field references to the implementing tasks so the author can verify completeness without copying the rules into a second place.
 
 | Option | Description |
 | --- | --- |
-| A | Prefer RCD for discovery alone. Use stopgap RAC for a verified group when access must be narrowed or RCD won't be effective by the decision. |
-| B | Use stopgap RAC only when access must be narrowed. If RCD is slow, delay the wave rather than changing who can open the site. |
-| Short | Provide a different short answer (<=5 words) |
+| A | Add explicit `data-model.md` record and field citations for all remaining keys, required fields and relationships in T004–T007 and T013–T015, retaining the existing records. |
+| B | Give the same fields short canonical names in `data-model.md` and use those names in each implementing task. Keep every constraint and example. |
+| Short | Your own resolution (10 words or fewer) |
 
-Both options keep the approved exception and 90-day cap, require verification
-before counting a restriction, and leave incomplete owner reviews blocking
-the wave. Neither changes permanent RAC or the OneDrive procedure.
+## Q3: Recently accessed files
 
-## Q5: Branch labels in the decision tree
+**Question:** How should the baseline describe recently accessed files when Microsoft's two sources disagree about Restricted Content Discovery? (A1, HIGH)
 
-**Question:** Where should each branch's SharePoint control or command appear so the generic decision tree stays vendor-neutral? (FR-013)
+Why it matters: [The spec's edge case](spec.md#edge-cases) follows the [license summary](https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-features-copilot-license), but the [feature article](https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery) includes recently interacted files in the restriction and distinguishes documents already in use.
 
-Why it matters: Round 1 calls for a control or command per branch, while [principle II](../../.specify/memory/constitution.md#ii-visual-first-communication-non-negotiable) requires neutral labels in the generic diagram.
-
-**Recommended:** Option A: Put a keyed mapping immediately below the tree so administrators can find each command without switching diagrams.
+**Recommended:** Option A: Distinguish organization-wide discovery from work in an open document. Neither source says this control revokes permissions.
 
 | Option | Description |
 | --- | --- |
-| A | Use neutral action labels and branch IDs in the tree. Match each ID to the SharePoint control or command in an adjacent table. |
-| B | Use neutral labels and shared step numbers in the tree. Put the matching control or command on each numbered product-specific step and in the runbook, without a separate table. |
-| Short | Provide a different short answer (<=5 words) |
+| A | Align the spec's facts and edge case with the feature article for discovery, note the conflicting S-092 caveat and require checking actual propagation before counting coverage. |
+| B | Limit the spec to the common facts: discovery is restricted, direct access and open documents are unaffected. Label recent-file behavior unverified, cite both sources and require a tenant check before relying on it. |
+| Short | Your own resolution (10 words or fewer) |
