@@ -12,7 +12,7 @@
   the icon register and icon checks (specs/014-icon-coverage), and the engineering projects
   page, checked like a section page plus its portfolio rules (specs/015-engineering-projects),
   the Copilot settings register checks R1 to R7 (specs/023-copilot-settings-baseline),
-  and SharePoint branch mappings (specs/030-sharepoint-oversharing-controls).
+  and SharePoint controls, revalidation and branch mappings (specs/030-sharepoint-oversharing-controls).
 .DESCRIPTION
   Failures make the script exit with code 1. Warnings are reported but do not fail the run.
   Requires PowerShell 7+. No external dependencies.
@@ -814,12 +814,95 @@ else {
 }
 
 # ---------- SharePoint oversharing controls (specs/030-sharepoint-oversharing-controls) ----------
+function Test-OversharingKeySet([string]$check, [string[]]$expected, [string[]]$actual) {
+  foreach ($key in $expected) {
+    if ($key -cnotin $actual) { Fail "${check}: missing '$key'" }
+  }
+  foreach ($group in ($actual | Group-Object -CaseSensitive)) {
+    if ($group.Name -cnotin $expected) { Fail "${check}: unexpected '$($group.Name)'" }
+    if ($group.Count -gt 1) { Fail "${check}: duplicate '$($group.Name)'" }
+  }
+}
+
 $oversharing = Read-Text (Join-Path $docs '05-security-compliance-responsible-ai/sharepoint-oversharing-controls.md')
-if (-not $oversharing) { Fail 'SharePoint O3: sharepoint-oversharing-controls.md is missing' }
+if (-not $oversharing) { Fail 'SharePoint O1-O3: sharepoint-oversharing-controls.md is missing' }
 else {
+  $lifecycle = @('Site ownership', 'Inactive sites', 'Site attestation')
+  $controls = $lifecycle + @(
+    'Restricted Content Discovery', 'Restricted SharePoint Search', 'Restricted Access Control',
+    'Data access governance reports', 'Site access review', 'Block download', 'Content management assessment',
+    'SharePoint agent insights', 'Authentication context', 'DSPM oversharing assessment'
+  )
+  $defaults = @('Default link type', 'Default link permission', 'SharePoint external sharing',
+                'OneDrive external sharing', 'Anyone link expiration', 'Guest expiration')
+  $settings = $controls + $defaults
+  $requiredKeys = @{
+    'Control register' = $controls
+    'Tenant sharing defaults' = $defaults
+    'Lifecycle policy plan' = $lifecycle
+    'Rationale and deviations' = $settings + 'RCD delegation'
+  }
+  $columns = [ordered]@{
+    'Control register' = @('Control', 'Wave step', 'Path', 'PowerShell', 'North Star use', 'Removal', 'License', 'Status', 'Sources')
+    'Tenant sharing defaults' = @('Setting', 'Path', 'PowerShell', 'Microsoft default', 'North Star value', 'Site override', 'Sources')
+    'Lifecycle policy plan' = @('Control', 'Foundation', 'Controlled pilot', 'Production', 'Scale', 'Threshold', 'Active action', 'Simulation reviewers')
+    'Rationale and deviations' = @('Setting', 'Why', 'Trade-off', 'Deviate when', 'Approver')
+    'Branch controls' = @('ID', 'Control or command', 'Runbook step')
+  }
+  foreach ($heading in $columns.Keys) {
+    $table = Get-CsrTable $oversharing $heading
+    if ($heading -eq 'Branch controls') { $branches = $table }
+    $want = $columns[$heading]
+    if (-not $table -or ($table.Header -join '|') -cne ($want -join '|')) {
+      Fail "SharePoint O1: '$heading' requires columns '$($want -join ' | ')'"
+      continue
+    }
+    if ($requiredKeys.ContainsKey($heading)) {
+      $rule = if ($heading -eq 'Rationale and deviations') { 'O2' } else { 'O1' }
+      Test-OversharingKeySet "SharePoint $rule $heading" $requiredKeys[$heading] @($table.Rows | ForEach-Object { $_[0] })
+    }
+    foreach ($row in $table.Rows) {
+      $key = $row[0]
+      if ($row.Count -ne $want.Count) {
+        Fail "SharePoint O1: '$heading' row '$key' has $($row.Count) cells; expected $($want.Count)"
+        continue
+      }
+      for ($i = 0; $i -lt $want.Count; $i++) {
+        if (-not $row[$i]) { Fail "SharePoint O1: '$heading' row '$key' has an empty '$($want[$i])' cell" }
+      }
+      if ($heading -eq 'Lifecycle policy plan') {
+        for ($i = 1; $i -le 4; $i++) {
+          $mode = if ($i -le 2) { 'Simulat(e|ion)' } else { 'Active' }
+          if ($row[$i] -notmatch "^$mode\b") { Fail "SharePoint O2: '$key' has an invalid mode at $($want[$i]): '$($row[$i])'" }
+        }
+      }
+      if ($heading -eq 'Control register') {
+        $verified = [datetime]::MinValue
+        if ($row[$want.IndexOf('Status')] -notmatch '\S\s+(\d{4}-\d{2}-\d{2})$' -or
+            -not [datetime]::TryParseExact($Matches[1], 'yyyy-MM-dd', [cultureinfo]::InvariantCulture, 'None', [ref]$verified)) {
+          Fail "SharePoint O2: '$key' requires a status and YYYY-MM-DD verification date"
+        }
+      }
+      if ($want[-1] -eq 'Sources') {
+        foreach ($citation in ($row[-1] -split ',\s*')) {
+          if ($citation -cnotmatch '^\[(S-\d{3,})\]$' -or -not $sourceIds.ContainsKey($Matches[1])) {
+            Fail "SharePoint O2: '$key' requires a registered [S-nnn] source, got '$citation'"
+          }
+        }
+      }
+    }
+  }
+  # Delegation is revalidated with RCD, not a separate register row.
+  $checklist = Read-Text (Join-Path $appendix 'revalidation-checklist.md')
+  $section = [regex]::Match([string]$checklist, '(?ms)^## SharePoint oversharing controls[ \t]*\r?\n(.*?)(?=^#{1,2} |\z)')
+  if (-not $section.Success) { Fail "SharePoint O2: missing '## SharePoint oversharing controls' in revalidation-checklist.md" }
+  else {
+    $names = @([regex]::Matches($section.Groups[1].Value, '(?m)^- \[[ xX]\] ([^:\r\n]+):') | ForEach-Object { $_.Groups[1].Value })
+    Test-OversharingKeySet 'SharePoint O2 revalidation' $settings $names
+  }
+
   # O3: compare only the decision tree immediately preceding the branch table.
   $tree = [regex]::Match($oversharing, '(?m)^```mermaid\s+flowchart TD\b([^`]*)^```\s+^### Branch controls\s*$')
-  $branches = Get-CsrTable $oversharing 'Branch controls'
   $edges = @{}
   $mappings = @{}
   foreach ($edge in [regex]::Matches($tree.Groups[1].Value, '-->[ \t]*(?:\|([^|\r\n]*)\|)?')) {

@@ -56,6 +56,30 @@ Pages to update: [Security, compliance, and responsible AI](../05-security-compl
 - [ ] ISO/IEC 42001 scope (Copilot Cowork listed or not) and Compliance Manager templates [S-234], [S-235].
 - [ ] Built-in prompt injection and jailbreak protections [S-117].
 
+## SharePoint oversharing controls
+
+Update the [control register, sharing defaults and lifecycle plan](../05-security-compliance-responsible-ai/sharepoint-oversharing-controls.md). For each row, recheck the path, PowerShell, license, status, verification date and rollback against Microsoft guidance. Check the rationale and runbook when a value changes.
+
+- [ ] Restricted Content Discovery: confirm delegation stays off, check OneDrive exclusion, propagation time and recently accessed files against both articles [S-092], [S-593].
+- [ ] Restricted SharePoint Search: check retirement dates, migration and the disable command [S-595], [S-596].
+- [ ] Restricted Access Control: verify group and permission requirements, individual OneDrive scope and removal of temporary controls [S-594], [S-597], [S-598].
+- [ ] Data access governance reports: check report windows, rerun limits and E5 label coverage [S-599], [S-600], [S-601].
+- [ ] Site access review: check eligible reports, request limits, completion evidence and any new product deadlines [S-600], [S-602].
+- [ ] Site ownership: check the two-owner threshold and recipients in simulation; confirm active enforcement locks only ownerless sites [S-603].
+- [ ] Inactive sites: verify the inactivity selector, certification interval, read-only duration, Archive prerequisite and reactivation [S-604].
+- [ ] Site attestation: check annual eligibility, three monthly notices, read-only enforcement and unlock [S-605].
+- [ ] Block download: check browser restrictions, exclusions and client impact [S-606].
+- [ ] Content management assessment: check collection time, report contents and rerun guidance [S-607].
+- [ ] SharePoint agent insights: confirm supported reports and prerequisites [S-092], [S-608].
+- [ ] Authentication context: check label assignment, extra licensing, root site and client limitations [S-609].
+- [ ] DSPM oversharing assessment: check weekly coverage, custom scan timing and export before expiry [S-106].
+- [ ] Default link type: verify Specific people in both services and the site scope override [S-613], [S-615], [S-616].
+- [ ] Default link permission: verify View, the Microsoft default and site role overrides [S-614], [S-615], [S-616].
+- [ ] SharePoint external sharing: confirm authenticated guest invitations and site limits [S-613], [S-614], [S-615].
+- [ ] OneDrive external sharing: confirm the existing-guest limit and SharePoint ceiling [S-613], [S-615].
+- [ ] Anyone link expiration: verify neither service permits anonymous links and no expiry value is needed [S-613], [S-615].
+- [ ] Guest expiration: verify the 90-day setting, site overrides, extension scope and pre-existing access [S-615], [S-616], [S-617].
+
 ## Copilot settings register items
 
 Pages to update: [Copilot settings baseline](../05-security-compliance-responsible-ai/copilot-settings-baseline.md). One item per register row: re-check what it names on Microsoft Learn, then update the row's values, status, and verification date.
