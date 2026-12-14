@@ -58,3 +58,4 @@ on the human's behalf.
 - 2026-12-14 — analyze passed after 2 pass(es); waiting for approval
 - 2026-12-14 — approved for implementation by @marvinbuss
 - 2026-12-14 — implement session: T001–T001 (Phase 1: Setup)
+- 2026-12-14 — paused after T001: Phase 1: Setup done
