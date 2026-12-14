@@ -1,13 +1,13 @@
 ---
 feature: 024-agent-365-settings-baseline
 issue: 24
-awaiting: agent
+awaiting: human
 clarify: passed
 clarify_rounds: 2
 plan: done
 tasks: done
-analyze: pending
-analyze_passes: 1
+analyze: in-progress
+analyze_passes: 2
 accepted_risks: 0
 approval: pending
 approved_by:
@@ -54,3 +54,4 @@ on the human's behalf.
 - 2026-12-14 — analyze pass 1: 5 finding(s) posted as questions
 - 2026-12-14 — analyze pass 1: @marvinbuss chose A for Q1–Q5 on PR #51 (comment 7717932354); resolved I1, I2, A1, I3 and I4 in the spec and design
 - 2026-12-14 — tasks created or updated; rerun analysis after pass 1 decisions
+- 2026-12-14 — analyze pass 2: 1 finding posted as a question (I5: weekly rejection and pending tier decisions)
