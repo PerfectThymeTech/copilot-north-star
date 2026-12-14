@@ -12,7 +12,7 @@ length-justification: Keeping the control paths, evidence rules and rollback ste
 
 ## Summary
 
-Use this page before each [oversharing wave](./oversharing-remediation.md#oversharing-wave-process). Start with the [site remediation runbook](#site-remediation-runbook) and use the [control register](#control-register) for the exact action. Fix the grant whenever possible. Hiding a site from search doesn't stop someone opening a file they can already reach.
+Set the [tenant sharing defaults](#tenant-sharing-defaults) before the first wave. For each [oversharing wave](./oversharing-remediation.md#oversharing-wave-process), follow the [site remediation runbook](#site-remediation-runbook) and use the [control register](#control-register) for the exact action. Fix the grant whenever possible. Hiding a site from search doesn't stop someone opening a file they can already reach.
 
 ## Purpose and audience
 
@@ -48,6 +48,23 @@ The platform owner simulates all three policies across eligible sites tenant-wid
 
 Don't confuse per-site RAC with **Policies > Access control > Restrict OneDrive access**, which limits OneDrive use across the tenant. The individual OneDrive policy uses the RAC commands with the personal site's URL and requires the owner in an allowed group. Neither is the response to a broad link [S-597], [S-598].
 
+### Tenant sharing defaults
+
+At Foundation the platform owner records current settings, then applies these values through Controlled pilot, Production and Scale. Paths start at **Policies > Sharing**. Select **Save** after editing. Use the workload-specific parameters below: `Set-SPOTenant -SharingCapability` affects both services. The scope and role parameters replace `-DefaultSharingLinkType` and `-DefaultLinkPermission` [S-613], [S-615].
+
+| Setting | Path | PowerShell | Microsoft default | North Star value | Site override | Sources |
+|---|---|---|---|---|---|---|
+| Default link type | File and folder links > link type | `Set-SPOTenant -CoreDefaultShareLinkScope SpecificPeople -OneDriveDefaultShareLinkScope SpecificPeople` | `Uninitialized`; effective link type not documented on Learn | Specific people | `-DefaultShareLinkScope` within permitted sharing levels | [S-613], [S-614], [S-615], [S-616] |
+| Default link permission | File and folder links > permission | `Set-SPOTenant -CoreDefaultShareLinkRole View -OneDriveDefaultShareLinkRole View` | Edit | View | `-DefaultShareLinkRole` changes the offered permission, not existing grants | [S-614], [S-615], [S-616] |
+| SharePoint external sharing | External sharing > SharePoint | `Set-SPOTenant -CoreSharingCapability ExternalUserSharingOnly` | Anyone | New and existing guests | `-SharingCapability` can be equally or more restrictive | [S-613], [S-614], [S-615], [S-616] |
+| OneDrive external sharing | External sharing > OneDrive | `Set-SPOTenant -OneDriveSharingCapability ExistingExternalUserSharingOnly` | Anyone | Existing guests | Never more permissive than SharePoint; an individual OneDrive can restrict further | [S-613], [S-614], [S-615], [S-616] |
+| Anyone link expiration | Advanced settings for Anyone links > Link expiration | `Set-SPOTenant -RequireAnonymousLinksExpireInDays` (not run) | Expiration period not documented on Learn | Anyone links off in both services; no value to set | A site expiration override cannot enable Anyone links | [S-613], [S-615], [S-616] |
+| Guest expiration | More external sharing settings > Guest access to a site or OneDrive will expire automatically | `Set-SPOTenant -ExternalUserExpirationRequired $true -ExternalUserExpireInDays 90` | Off | 90 days; site owners can extend | `-OverrideTenantExternalUserExpirationPolicy $true` allows a different `-ExternalUserExpirationInDays` | [S-613], [S-614], [S-615], [S-616], [S-617] |
+
+Check **Sites > Active sites > select site > Settings > More sharing settings**. Keep **Same as organization-level setting** unless a deviation is approved. Site parameters above follow `Set-SPOSite -Identity <site-url>`. Test the proposed link and permission in both services. These defaults don't prevent a user choosing a different permitted link or remove old grants. Before relaxing a restriction, review existing shares: restoring sharing can restore guest access [S-613], [S-614], [S-616].
+
+Guest expiration applies to new direct and link-based access, not earlier grants or separate group membership. To extend, the site owner with site admin rights checks **all** access for that guest on the site, removes unneeded grants, then selects **Settings > Site permissions > Guest Expiration > Manage > select guest > Extend > Yes, extend**. This renews site access for the configured period, not just one file [S-617].
+
 ### Rationale and deviations
 
 These approvers decide deviations from the recommendation. They cannot waive licensing or product limits. The AI council separately approves every temporary exception.
@@ -68,6 +85,12 @@ These approvers decide deviations from the recommendation. They cannot waive lic
 | SharePoint agent insights | Helps prioritize large reports | Suggestions need validation | The report doesn't support insights; inspect it manually | Security and compliance reviewer |
 | Authentication context | The site label consistently triggers stronger checks | Some client apps can't comply | An unsupported client needs an equivalent approved control | AI council |
 | DSPM oversharing assessment | Custom scans cover sites outside the usage ranking | Extra scan time and E5 cost | Without E5, use SAM reports and owner evidence | Security and compliance reviewer |
+| Default link type | Named recipients limit accidental disclosure | Senders must identify recipients | An internal publishing site needs organization-wide distribution | Security and compliance reviewer |
+| Default link permission | Readers don't need write access | Authors must request editing explicitly | A dedicated coauthoring site requires editing by default | Security and compliance reviewer |
+| SharePoint external sharing | Partners must authenticate before collaborating | New invitations need oversight | A regulated site must exclude guests | Security and compliance reviewer |
+| OneDrive external sharing | Personal storage cannot introduce new guests | Partners must be onboarded first | A business unit must prohibit external sharing altogether | Security and compliance reviewer |
+| Anyone link expiration | Disabling anonymous links removes the forwarding risk rather than timing it | OneDrive file requests are unavailable | A public intake process requires anonymous uploads and a separately approved expiry | AI council |
+| Guest expiration | Quarterly renewal checks continuing need | Owners must review access to avoid disruption | A shorter engagement requires earlier expiry | Security and compliance reviewer |
 
 ## Recommendations
 
@@ -298,3 +321,4 @@ Authentication context doesn't apply on the root site. Test affected clients bef
 - [S-603] [Ownership](https://learn.microsoft.com/en-us/sharepoint/site-ownership-policy); [S-604] [inactivity](https://learn.microsoft.com/en-us/sharepoint/inactive-site-policy); [S-605] [attestation](https://learn.microsoft.com/en-us/sharepoint/request-site-attestations).
 - [S-606] [Block download](https://learn.microsoft.com/en-us/sharepoint/block-download-from-sites); [S-607] [content management assessment](https://learn.microsoft.com/en-us/sharepoint/content-management-assessment); [S-608] [agent insights](https://learn.microsoft.com/en-us/sharepoint/ai-insights); [S-609] [authentication context](https://learn.microsoft.com/en-us/sharepoint/authentication-context-example).
 - [S-611] [OneDrive administrators](https://learn.microsoft.com/en-us/sharepoint/manage-user-profiles); [S-612] [remove a sharing link](https://support.microsoft.com/en-gb/onedrive/sharepoint/manage-sharing-and-permissions-in-onedrive-and-sharepoint).
+- [S-613] [Tenant sharing](https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off); [S-614] [site overrides](https://learn.microsoft.com/en-us/sharepoint/change-external-sharing-site); [S-615] [Set-SPOTenant](https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps); [S-616] [Set-SPOSite](https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps); [S-617] [guest extensions](https://support.microsoft.com/en-au/sharepoint/admin/manage-guest-expiration-for-a-site).
