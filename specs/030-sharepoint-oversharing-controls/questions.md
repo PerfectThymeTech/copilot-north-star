@@ -2,7 +2,7 @@
 feature: 030-sharepoint-oversharing-controls
 gate: clarify
 round: 2
-status: open
+status: answered
 ---
 
 # Open questions: clarify round 2

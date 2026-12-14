@@ -1,9 +1,9 @@
 ---
 feature: 030-sharepoint-oversharing-controls
 issue: 30
-awaiting: human
+awaiting: agent
 clarify: in-progress
-clarify_rounds: 1
+clarify_rounds: 2
 plan: pending
 tasks: pending
 analyze: pending
@@ -47,3 +47,4 @@ on the human's behalf.
 - 2026-12-13 — clarify round 1: 5 question(s) posted
 - 2026-12-14 — clarify round 1: 5 answered, 0 deferred
 - 2026-12-14 — clarify round 2: 5 question(s) posted
+- 2026-12-14 — clarify round 2: 5 answered, 0 deferred (C, A, A, A, B)
