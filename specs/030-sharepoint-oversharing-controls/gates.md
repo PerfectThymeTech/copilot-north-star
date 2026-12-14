@@ -1,13 +1,13 @@
 ---
 feature: 030-sharepoint-oversharing-controls
 issue: 30
-awaiting: agent
+awaiting: human
 clarify: passed
 clarify_rounds: 3
 plan: done
 tasks: done
-analyze: in-progress
-analyze_passes: 1
+analyze: passed
+analyze_passes: 2
 accepted_risks: 0
 approval: pending
 approved_by:
@@ -55,3 +55,4 @@ on the human's behalf.
 - 2026-12-14 — tasks created or updated
 - 2026-12-14 — analyze pass 1: 3 finding(s) posted as questions
 - 2026-12-14 — analyze pass 1: @marvinbuss chose Q1 A, Q2 A, Q3 A (PR #54 comment 7714406208); publish diagrams with the page, cite all record fields and verify RCD propagation per the feature article with the S-092 caveat
+- 2026-12-14 — analyze passed after 2 pass(es); waiting for approval

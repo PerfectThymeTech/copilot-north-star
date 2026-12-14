@@ -1,53 +1,27 @@
 ---
 feature: 030-sharepoint-oversharing-controls
 gate: analyze
-round: 1
-status: answered
+round: 2
+status: open
 ---
 
-# Answered questions: analysis pass 1
+# Implementation approval
 
-[Pass 1 answers](https://github.com/PerfectThymeTech/copilot-north-star/pull/54#issuecomment-7714406208):
-Q1: A, Q2: A, Q3: A. See [tasks](tasks.md) and [clarifications](spec.md#clarifications).
+Analysis pass 2 found no unresolved findings after the
+[pass 1 decisions](https://github.com/PerfectThymeTech/copilot-north-star/pull/54#issuecomment-7714406208).
+All 16 [requirements checklist](checklists/requirements.md) items are complete.
+Review the [spec](spec.md), [plan](plan.md) and [tasks](tasks.md).
 
-## Q1: Publishing a complete page
+## Q1: Approval to implement
 
-**Question:** How should the tasks ensure the new page passes validation from its first commit, before the later diagram tasks? (I1, HIGH)
+**Question:** Do you approve the spec, plan, and tasks for implementation?
 
-Why it matters: T004 creates the page but T007–T008 supply its diagrams and index rows, so [the validator](../../tools/validate-docs.ps1#L249-L250) would reject the intervening commits.
-
-**Recommended:** Option A: Publish both valid diagrams and their index entries with the page. Later tasks can refine the examples and test branch coverage without leaving the branch broken.
-
-| Option | Description |
-| --- | --- |
-| A | Move the tree, mapping, numbered product flow and diagram registrations into T004 in `tasks.md`. Keep T007 for O3 checks and T008 for visual and traceability checks. |
-| B | Prepare the complete page and diagrams in the feature directory in T004–T007. In T008 publish them together, register sources and diagrams, enable O3 and remove the drafts. |
-| Short | Your own resolution (10 words or fewer) |
-
-## Q2: Required record fields
-
-**Question:** How should the tasks identify exactly which evidence and approval fields each example must include? (C1, HIGH)
-
-Why it matters: [The record definitions](data-model.md#documented-records-and-decisions) require fields such as the exception register ID, compensating controls, permanent restriction's annex ID, approver and site owner that T005–T007 don't explicitly map to the examples.
-
-**Recommended:** Option A: Add the missing field references to the implementing tasks so the author can verify completeness without copying the rules into a second place.
+Why it matters: implementation starts automatically once you approve.
 
 | Option | Description |
 | --- | --- |
-| A | Add explicit `data-model.md` record and field citations for all remaining keys, required fields and relationships in T004–T007 and T013–T015, retaining the existing records. |
-| B | Give the same fields short canonical names in `data-model.md` and use those names in each implementing task. Keep every constraint and example. |
-| Short | Your own resolution (10 words or fewer) |
+| A | Approve: start implementation |
+| B | Request changes (describe them) |
 
-## Q3: Recently accessed files
-
-**Question:** How should the baseline describe recently accessed files when Microsoft's two sources disagree about Restricted Content Discovery? (A1, HIGH)
-
-Why it matters: [The spec's edge case](spec.md#edge-cases) follows the [license summary](https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-features-copilot-license), but the [feature article](https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery) includes recently interacted files in the restriction and distinguishes documents already in use.
-
-**Recommended:** Option A: Distinguish organization-wide discovery from work in an open document. Neither source says this control revokes permissions.
-
-| Option | Description |
-| --- | --- |
-| A | Align the spec's facts and edge case with the feature article for discovery, note the conflicting S-092 caveat and require checking actual propagation before counting coverage. |
-| B | Limit the spec to the common facts: discovery is restricted, direct access and open documents are unaffected. Label recent-file behavior unverified, cite both sources and require a tenant check before relying on it. |
-| Short | Your own resolution (10 words or fewer) |
+Comment `@copilot approve` on [PR #54](https://github.com/PerfectThymeTech/copilot-north-star/pull/54)
+to start, or `@copilot Q1: B` followed by the changes you want.
