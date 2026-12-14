@@ -1,13 +1,13 @@
 ---
 feature: 028-identity-baseline
 issue: 28
-awaiting: agent
+awaiting: human
 clarify: passed
 clarify_rounds: 3
 plan: done
 tasks: done
-analyze: pending
-analyze_passes: 1
+analyze: passed
+analyze_passes: 2
 accepted_risks: 0
 approval: pending
 approved_by:
@@ -55,3 +55,4 @@ on the human's behalf.
 - 2026-12-14 — tasks created or updated
 - 2026-12-14 — analyze pass 1: 1 finding(s) posted as questions
 - 2026-12-14 — analyze pass 1: @marvinbuss chose Q1 A (PR #53, comment 7715521044); resolved I1 and refreshed the design and T003 before reanalysis
+- 2026-12-14 — analyze passed after 2 pass(es); waiting for approval
