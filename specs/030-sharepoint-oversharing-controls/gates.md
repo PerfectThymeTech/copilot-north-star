@@ -11,7 +11,7 @@ analyze_passes: 2
 accepted_risks: 0
 approval: approved
 approved_by: marvinbuss
-implement: in-progress
+implement: done
 converge: pending
 converge_passes: 0
 converge_gap_passes: 0
@@ -77,3 +77,4 @@ on the human's behalf.
 - 2026-12-14 — T016 quickstart 1–2: W1 distinguishes high, medium, unlabeled and unknown; missing assignments block. Day 30 needs current checks, day 31 needs fresh evidence. Custom DSPM export and RSS migration precede expiry and switch-off respectively.
 - 2026-12-14 — T016 quickstart 3–4: ownerless escalation and 20/10/5 timing checked. Ineffective restrictions and pending reviews block. P1 is annual; E1 and EX-003 meet both deadlines. Day 91 fails; lapse retains protection. OneDrive cleanup follows direct link remediation.
 - 2026-12-14 — T016 quickstart 5–6: six defaults and three lifecycle transitions match, including ownerless enforcement and Archive fallback. Verified 56 links, 21 neutral mappings, both grayscale renders and eight embedded icons. Synthetic data only; no tenant actions.
+- 2026-12-14 — implementation complete
