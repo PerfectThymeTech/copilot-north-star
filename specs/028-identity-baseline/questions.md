@@ -1,11 +1,11 @@
 ---
 feature: 028-identity-baseline
 gate: clarify
-round: 1
-status: answered
+round: 2
+status: open
 ---
 
-# Open questions: clarify round 1
+# Open questions: clarify round 2
 
 The agent paused because these decisions need a human. Answer them from any
 device (GitHub web, GitHub Mobile, VS Code, Copilot CLI, or the Copilot app):
@@ -18,83 +18,81 @@ device (GitHub web, GitHub Mobile, VS Code, Copilot CLI, or the Copilot app):
 your own words in five words or fewer for short-answer questions. Write
 `defer Qn: <reason>` to defer a low-impact clarify question.
 
-Facts behind these questions were checked on Microsoft Learn on 2026-12-13
-(see the spec's *Facts checked during specify* table). Later rounds will cover
-the admin policy's authentication strength, the stage at which the app-only
-agent block is enforced, the consent reviewers and request expiry, and the
-deviation approvers.
+Round 1 answers (Q1 A, Q2 B, Q3 A, Q4 A, Q5 A) are recorded in the spec's
+`## Clarifications` section. Facts behind these questions were checked on
+Microsoft Learn on 2026-12-14.
 
-## Q1: Home of the identity baseline
+## Q1: Admin policy grant controls
 
-**Question:** Where should the reference Conditional Access policies, the task-to-role matrix with Privileged Identity Management settings, and the consent configuration live? (FR-001)
+**Question:** Which grant controls and enforcement stage should the admin Conditional Access policy use for the roles in the task-to-role matrix? (FR-003 (c))
 
-Why it matters: it decides which pages the change creates or grows, where the section 06 and section 08 links point, and how the length rule applies.
+Why it matters: admin accounts can change every other control in the baseline; the grant control decides whether a phished admin password plus a phone prompt is enough to get in.
 
-**Recommended:** Option A: the identity and access page is already over 900 words with a length justification, and these three tables would roughly double it. A new page follows the precedent of the Copilot settings baseline (`copilot-settings-baseline.md`), and identity and access keeps its summary defaults and links to it.
+**Recommended:** Option A: Microsoft recommends the *Phishing-resistant MFA* authentication strength for admin roles (Learn, updated 2026-03-25), it needs only Entra ID P1 so E5 and E3 tenants get the same policy, and enforcing at Controlled pilot gives admins Foundation to register passkeys.
 
 | Option | Description |
 | --- | --- |
-| A | A new section 05 page, `docs/05-security-compliance-responsible-ai/identity-baseline.md`, linked from identity and access and from the control baseline. Identity and access keeps its defaults in summary form, and its role table moves to the new page. |
-| B | New subsections inside `identity-and-access.md`: one longer page, and the existing role table grows in place. |
-| C | Split: the Conditional Access policies on a new page; the role matrix, Privileged Identity Management, and consent stay in identity and access. |
+| A | `<prefix>-Admins-AllResources-PhishResistantMFA-Device`: include the roles in the role matrix plus Microsoft's recommended admin role list, exclude `<emergency-access-accounts>`, all resources, grant authentication strength *Phishing-resistant MFA* **and** require a compliant device. Report-only at Foundation (admins register passkeys), On from Controlled pilot. Same on E5 and E3. |
+| B | Keep the runbook's current row: any multifactor authentication method and a compliant device, report-only then On from Controlled pilot. |
+| C | Option A, but enforced only from Production, to give admins two stages to register passkeys. |
 | Short | Provide a different short answer (<=5 words) |
 
-## Q2: Structure of the two diagrams
+## Q2: App-only agent policies
 
-**Question:** Should both diagrams (generic and product-specific) use the three lanes the issue describes, Delegated (on-behalf-of), App-only, and Agent user, each read left to right as token subject, then the Conditional Access policy that targets it, then the resource? (FR-016)
+**Question:** At which agent risk level and from which stage should the two app-only agent policies (block unapproved agent identities, and block risky agent identities) be enforced? (FR-003 (d), (e))
 
-Why it matters: a reader must see at a glance which policy covers which agent; the structure decides what the diagrams show and how the review checks them.
+Why it matters: the unapproved-agent block is the main control on autonomous agents and doesn't depend on preview features, while the risk policy depends on agent risk, which is preview.
 
-**Recommended:** Option A: it's the issue's expected reading, and the two "doesn't apply" markers show the two mistakes reviewers most need to catch (an agent identity policy doesn't cover a delegated agent, and an all-users policy doesn't cover an agent user).
+**Recommended:** Option A: it enforces the GA control early, uses Microsoft's documented threshold for agent identities (High), and keeps the preview risk policy in report-only until Production, the same as the agent-user policy you chose in round 1.
 
 | Option | Description |
 | --- | --- |
-| A | Three horizontal lanes (Delegated, App-only, Agent user). Each lane: token subject → the policy name pattern(s) that target it → the resource (Copilot, Cowork host app, Microsoft 365 data, MCP server). Two "doesn't apply" markers (dashed line with a cross and a text label, not color alone): agent identity policy → delegated lane, and all-users policy → agent user lane. Legend for the line and marker styles. |
-| B | The same three lanes plus a fourth lane for admins (admin policy and Privileged Identity Management activation). |
-| C | One small diagram per access pattern (three per tier) instead of one diagram with three lanes. |
+| A | `<prefix>-Agents-AllResources-BlockUnapproved` (all agent identities, exclude `<approved-agents-or-blueprints>`, Block): report-only at Foundation, On from Controlled pilot. `<prefix>-Agents-AllResources-BlockHighRisk` (all agent identities, agent risk High (preview), Block): report-only at Foundation and Controlled pilot, On from Production. |
+| B | Option A, but the risk policy blocks agent risk Medium and High, to match the agent-user policy. |
+| C | Both policies On from Controlled pilot (risk policy at High). |
 | Short | Provide a different short answer (<=5 words) |
 
-## Q3: Agent-user access pattern
+## Q3: Admin consent workflow
 
-**Question:** What should the North Star recommend for agents that sign in with their own agent user account (agent user targeting and agent risk are preview on Learn, policies for all users don't include agent users, and the only grant control is Block)? (FR-003 (f))
+**Question:** Who should review admin consent requests, and how long should a request stay valid before it expires? (FR-011)
 
-Why it matters: without a policy, agent users have no Conditional Access at all, because user policies don't apply to them; with one, the baseline depends on two preview features.
+Why it matters: MCP servers and connectors need tenant-wide admin consent, so the reviewers and the expiry decide how fast a maker gets an answer and who is accountable for the permissions granted.
 
-**Recommended:** Option A: it's Microsoft's documented example, it fills the gap user policies leave, and report-only until Production keeps two preview features from blocking agents before the pilot has shown their effect.
+**Recommended:** Option A: a named group keeps reviewers accountable and auditable (being a reviewer grants no rights on Learn), 14 days fits the approval tiers without leaving stale requests, and sending Microsoft Graph application permissions to the AI council matches the High tier.
 
 | Option | Description |
 | --- | --- |
-| A | A reference policy `<prefix>-AgentUsers-AllResources-BlockRisk`: include *All agent users* (preview), all resources, agent risk Medium and High (preview), grant Block. Report-only at Foundation and Controlled pilot, On from Production. License: Microsoft 365 E7, or Agent 365 with Entra ID P2 or Microsoft 365 E5; without it, the North Star doesn't create agent users. |
-| B | "Not used": the North Star doesn't create agent users until agent user targeting is GA; an agent user is a deviation the AI council approves. |
-| C | Option A plus a second policy that blocks all agent users except approved ones, selected by a custom security attribute `<approved-agent-attribute>`. |
+| A | Workflow on. Reviewers: a `<consent-reviewers>` group with the platform owner and the security and compliance reviewer, who approve with an eligible least-privileged consent role (the plan verifies it, for example Cloud Application Administrator) through Privileged Identity Management. Microsoft Graph application permissions: the AI council approves, then a Global Administrator grants them (Learn: only Global Administrators can approve these). Email notifications and expiry reminders on; requests expire after 14 days. |
+| B | Option A, but requests expire after 30 days. |
+| C | Option A, but reviewers are everyone who holds the consent role, instead of a named group. |
 | Short | Provide a different short answer (<=5 words) |
 
-## Q4: Risk-based policies for users
+## Q4: Target resources of the Copilot and Cowork user policy
 
-**Question:** Which sign-in risk and user risk policies should the baseline recommend, and whom should they cover? (FR-003 (b))
+**Question:** Which target resources should the Copilot and Cowork user policy (multifactor authentication plus a compliant device) use, given that Learn doesn't say whether the Cowork host app (*Weave / M365 Host App*) is in the Office 365 app group? (FR-003 (a))
 
-Why it matters: risk policies are the main defence against a stolen session reaching Copilot and Cowork, and the scope decides whether the baseline touches policies beyond Copilot users.
+Why it matters: if Cowork isn't in the targeted resources, Cowork users can reach Microsoft 365 data without the device check, and the control baseline's "MFA plus compliant device for Copilot and Cowork" isn't met.
 
-**Recommended:** Option A: these are the thresholds Microsoft recommends, risk is a property of the account rather than the app, so scoping it to Copilot users only would leave the same stolen account open elsewhere; a tenant that already has equivalent policies maps them instead of creating duplicates.
+**Recommended:** Option A: it keeps the existing North Star default (DR-095) where the product allows it and still covers Cowork by construction when it doesn't; the plan verifies selectability on Learn.
 
 | Option | Description |
 | --- | --- |
-| A | Two policies for all users (Copilot users included), all resources, excluding `<emergency-access-accounts>`: sign-in risk Medium and High → require multifactor authentication with sign-in frequency *Every time*; user risk High → require a secure password change (or the risk remediation control where the plan finds it available) with sign-in frequency *Every time*. Report-only at Foundation, On from Controlled pilot. E5 (Entra ID P2). E3 fallback: no risk policies; a weekly manual review of risky sign-ins by the security and compliance reviewer. |
-| B | The same thresholds, but scoped to `<copilot-users>` and the Office 365 app group and Cowork host app only. |
-| C | Stricter: sign-in risk High → Block, Medium → multifactor authentication; user risk Medium and High → secure password change. |
+| A | The Office 365 app group plus *Weave / M365 Host App* selected by its application ID. If the plan finds the app can't be selected, the policy targets All resources for the same users instead, and the change is recorded in the decision log. |
+| B | All resources from the start for the same users: simplest and covers Cowork for certain, but extends the device requirement to every app those users reach. |
+| C | The Office 365 app group plus *Weave / M365 Host App* if selectable; otherwise the Office 365 app group only, with Cowork recorded as a known limitation and checked in the sign-in logs. |
 | Short | Provide a different short answer (<=5 words) |
 
-## Q5: Privileged Identity Management settings
+## Q5: Session controls of the Copilot and Cowork user policy
 
-**Question:** Which Privileged Identity Management settings should apply to the privileged roles in the task-to-role matrix? (FR-010)
+**Question:** Which session controls should the Copilot and Cowork user policy apply? (FR-008)
 
-Why it matters: these settings decide how long an admin holds Copilot, agent, and Conditional Access rights and who must approve the most powerful roles.
+Why it matters: session controls decide how often users must sign in again; too short adds prompts without security gain on managed devices, too long keeps a stolen session alive.
 
-**Recommended:** Option A: no standing access and short activations limit the blast radius of a stolen admin session, while approval only for the two roles that can grant every other role avoids slowing routine Copilot administration.
+**Recommended:** Option A: the policy already requires a compliant device, so the main risk that sign-in frequency addresses (an unmanaged device) is blocked, and the sign-in risk policy from round 1 already forces reauthentication when a session looks risky.
 
 | Option | Description |
 | --- | --- |
-| A | Eligible assignments only (no standing active assignment except the two `<emergency-access-accounts>`); every activation needs multifactor authentication and a justification; maximum activation 4 hours, or 1 hour for Global Administrator and Privileged Role Administrator, which also need approval by `<pim-approvers>` (not the requester); eligible assignments expire after 12 months, with quarterly access reviews. E3 fallback (no Privileged Identity Management): named active assignments only, Global Administrator only through the emergency accounts, and a quarterly manual review. |
-| B | The same, but the Microsoft default maximum activation (8 hours) for every role and approval only for Global Administrator. |
-| C | Option A, plus approval for every privileged role in the matrix. |
+| A | None: keep Microsoft's default session lifetime. The compliant-device grant excludes unmanaged devices, and the sign-in risk policy forces reauthentication on Medium and High risk. Token protection isn't used because Learn doesn't list Copilot resources (FR-008). |
+| B | Sign-in frequency every 12 hours. |
+| C | Sign-in frequency every 24 hours and persistent browser session *Never persistent*. |
 | Short | Provide a different short answer (<=5 words) |
