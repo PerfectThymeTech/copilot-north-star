@@ -68,3 +68,4 @@ on the human's behalf.
 - 2026-12-14 — paused after T010: Phase 3: User Story 1 – Remediate before a wave (P1, MVP) done
 - 2026-12-14 — resumed: T011 (Phase 4: Complete the owner review)
 - 2026-12-14 — implement session: T011–T012 (Phase 4: User Story 2 – Complete the owner review)
+- 2026-12-14 — paused after T012: Phase 4: User Story 2 – Complete the owner review (P2) done
