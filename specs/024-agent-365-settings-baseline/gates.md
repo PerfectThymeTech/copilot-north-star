@@ -1,9 +1,9 @@
 ---
 feature: 024-agent-365-settings-baseline
 issue: 24
-awaiting: human
+awaiting: agent
 clarify: in-progress
-clarify_rounds: 0
+clarify_rounds: 1
 plan: pending
 tasks: pending
 analyze: pending
@@ -16,7 +16,7 @@ converge: pending
 converge_passes: 0
 converge_gap_passes: 0
 review_rounds: 0
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # Gate ledger: 024-agent-365-settings-baseline
@@ -45,3 +45,4 @@ on the human's behalf.
 
 - 2026-12-13 — specified from issue #24; facts checked on Microsoft Learn 2026-12-13
 - 2026-12-13 — clarify round 1: 5 question(s) posted
+- 2026-12-14 — clarify round 1: 5 answered, 0 deferred (Q1–Q5: A, PR #51 comment 7714364254)
