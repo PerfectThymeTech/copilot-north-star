@@ -2,7 +2,7 @@
 
 **Branch**: `copilot/feature-microsoft-agent-365-settings-baseline` | **Date**: 2026-12-14 | **Spec**: [Issue #24](./spec.md)
 
-**Input**: [Two rounds of decisions](./spec.md#clarifications) and [Microsoft Learn research](./research.md).
+**Input**: [Clarification and analysis decisions](./spec.md#clarifications) and [Microsoft Learn research](./research.md).
 
 ## Summary
 
@@ -18,7 +18,7 @@ page as the policy home. This is guidance, not a tenant change.
   and editable draw.io SVG. No tenant data or new dependencies.
 - **Scale:** four stage columns (Agentic enterprise inherits Scale), three
   tiers, seven entries expanded to 13 rows, 15 policies, four request states,
-  registry actions and nine management roles plus specialists.
+  ten registry actions and nine management roles plus specialists.
 - **Testing:** PowerShell 7, `pwsh -File tools/validate-docs.ps1`. Reuse
   structure, links, source IDs, icon and diagram metadata checks, engineering
   portfolio checks and section 05 checks R1–R7. Add the [register checks](./contracts/baseline.md#mechanical-checks)
@@ -35,10 +35,10 @@ exception requested. Analysis must settle discrepancies before implementation.
 
 | Principle | Design and verification |
 | --- | --- |
-| I. Implementation-grounded | Tie each decision to a path, source, effective scope and license. Run the platform-owner walkthrough. |
+| I. Implementation-grounded | Tie each decision to a path, source, effective scope and license. Pair unverified fields with a dated tenant check and safe fallback. Run the platform-owner walkthrough. |
 | II. Visual first | Pair a neutral flow with an official-icon reference diagram, grayscale markers and equivalent text. Check both against the [diagram contract](./contracts/baseline.md#diagrams). |
 | III. Layered and traceable | Link tier, lifecycle, rollout and catalog owners rather than duplicating decisions. Trace register keys to sources, revalidation and tasks. |
-| IV. Secure by design | Separate decision from execution and verify permissions, data boundaries, evidence and exceptions. No preview-only High control. Run the security walkthrough. |
+| IV. Secure by design | Test that unreviewed external agents remain inaccessible before granting an exception. Hold High publication until licenses and runtime controls are verified. Run the security walkthrough. |
 | V. Phased and measurable | Show each stage change and trade-off. Test day-30 follow-up and monthly reconciliation across license boundaries. |
 
 **Engineering projects:** yes. Retire the writing task and update EP-06's
@@ -61,7 +61,7 @@ and [validation guide](./quickstart.md). Phase 2 derives `tasks.md` here.
 | `docs/04-governance-operating-model/` | Add `agent-365-settings.md` and `diagrams/agent-365-settings.drawio.svg`. Link from `index.md` (correct the lifecycle rule license), `agent-and-extension-lifecycle.md` (replace only the runbook deferral) and `risk-tiers.md`. |
 | `docs/05-security-compliance-responsible-ai/` | Link both Agents rows of `copilot-settings-baseline.md` to the new home without changing the linked class. |
 | `docs/06-extensibility/` | Link `maker-enablement.md` and `publishing-and-catalog.md`; correct publisher labels there, in `extension-threat-model.md` and in section 04 risk tiers. |
-| `docs/10-roadmap-maturity/` | Link `capabilities-and-controls.md`; align Foundation enforcement and its negative test with the human analysis decision. |
+| `docs/10-roadmap-maturity/` | Link `capabilities-and-controls.md`; preserve the Foundation test group, including designated maker testers only, and both outside-group negative tests. |
 | `docs/12-appendix/` | Update `source-register.md`, `revalidation-checklist.md`, `diagram-index.md`, `glossary.md`, `traceability.md`, `decision-log.md` and `engineering-projects.md`. Reuse `icon-register.md` entries; add only missing labels or icons. |
 | `tools/validate-docs.ps1` | Reuse `Get-CsrTable` for the new register without changing the section 05 contract. |
 

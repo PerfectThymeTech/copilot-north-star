@@ -25,11 +25,13 @@ policy. [S-485](https://learn.microsoft.com/en-us/copilot/manage/manage-agents-c
 describes agent use and billing, not administration rights.
 
 **Alternative rejected.** Opening the category at Production would expose
-unreviewed publishers. Keep it off; an exception keeps group scope even at
-Scale. Flag the separate Foundation audience conflict with
+unreviewed publishers. Keep it off unless the council verifies that the
+exception group cannot install or use unreviewed agents. Group scope remains
+mandatory even at Scale; weekly checks detect drift, not initial access.
+At Foundation, only designated maker testers in the platform test group
+qualify under
 [section 10](../../docs/10-roadmap-maturity/capabilities-and-controls.md#capabilities-and-controls-foundation-agent-access-enforcement)
-for analysis: its negative test currently permits only the platform test group,
-whereas FR-008 also names makers.
+and FR-008.
 
 ## Licenses, templates and roles (FR-009, FR-011, FR-016, FR-021)
 

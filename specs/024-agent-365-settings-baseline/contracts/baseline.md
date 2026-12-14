@@ -24,8 +24,13 @@ Use `Agent 365: ` as the heading prefix. No raw pipes in cell text.
   for a field with no product meaning (for example an action default), not
   for missing facts. Date “not stated on Learn”. Cite `[S-nnn]` sources
   and date the availability status. Never infer GA from silence.
+- For each unsupported or disputed License or Status field, use
+  `Unverified (YYYY-MM-DD); Check: …; Fallback: …` in that cell. Give the
+  tenant verification step and safe alternative, cite the sources checked
+  in Sources and name the field in the key's revalidation item.
 - Start with an explicit Foundation value. *Same* repeats only the preceding
-  stage. *Linked* in all four slots requires a link to the decision's home.
+  stage. *Linked* points to the applicable home for each stage (S05: section
+  10 at Foundation, section 06 thereafter).
   *Tier* gives the scope or unambiguous tier overrides. A rule value names
   its trigger, eligibility and cadence. Show license fallbacks beside the row
   or reference them by key. Don't treat an inaccessible control as Off.
@@ -35,6 +40,8 @@ Use `Agent 365: ` as the heading prefix. No raw pipes in cell text.
 - Under the tables include the timed ownerless procedure and monthly export,
   comparison, discrepancy handling and escalation in the [review model](../data-model.md#registry-review).
   Link to monitoring, section 06 catalog and section 05 data protections.
+  Limit Actions to A01–A10. Describe related operations affecting scope or
+  reversibility in the relevant decision's Effect, not as additional rows.
 
 ## Diagrams
 
@@ -60,13 +67,16 @@ offending heading or key:
 
 1. **A1**: page and tables exist; headers and cell counts match; no empty
    cells. Required keys in the model exist exactly once in their table.
+   Reject action keys outside A01–A10.
 2. **A2**: rationale keys match the union of values keys, prerequisites match
    policies, decisions match requests and actions, permissions match roles.
    No duplicate or orphan keys.
-3. **A3**: no initial *Same*; linked values are consistent and have a link.
+3. **A3**: no initial *Same*; each *Linked* value has a link.
    Require a dated status, source ID and one checkbox starting `KEY:` per
    values key under `## Agent 365 settings register items` in the appendix
-   revalidation checklist. Reject missing, extra and duplicate keys.
+   revalidation checklist. Reject missing, extra and duplicate keys. For each
+   *Unverified* cell require a date, nonempty Check and Fallback, and the
+   affected field name in the corresponding checklist item.
 
 Check semantic completeness, authority and product accuracy using the
 [walkthroughs](../quickstart.md); a nonempty cell isn't proof of a correct value.

@@ -12,20 +12,31 @@ Expect exit 0 after implementation. In a disposable copy of the documentation
 and validator under a temporary directory, use the validator's `-Root` option.
 Revert each mutation before the next. Remove a policy row (A1), duplicate a
 rationale key (A2), then remove a date and a revalidation checkbox separately
-(A3). Each run must fail with the relevant key. The untouched copy must pass.
+(A3). Add an extra action A11 (A1). Try an *Unverified* license and status
+on one key with the evidence required by the contract. Expect a pass, then
+remove the tenant check, fallback or one field's checklist mention separately
+(A3). Each failure must identify the key. The untouched copy must pass.
 
 ## Platform owner — US1 (SC-001, SC-002, SC-004, SC-005, SC-007)
 
 1. Compare all seven S-087 entries with the 13 settings rows, including all
    five rules. For each key across **all** tables check date, status, source,
    license, path, Microsoft default, role, stage and tier. Follow its rationale
-   and revalidation entry. Reject option lists without a decision.
-2. Trace Foundation through Scale. Match Foundation to section 10's test;
-   confirm pilot and wave groups, then All users at Scale. With the external
-   exception active, expect groups even at Scale and weekly vendor checks.
+   and revalidation entry. For an unconfirmed license or status, trace the
+   dated sources, tenant check and safe fallback. Reject guesses and option
+   lists without a decision.
+2. At Foundation, include a designated maker in the platform test group.
+   Neither a licensed nor an unlicensed maker outside it can open or create
+   agents. Confirm pilot and wave groups, then All users at Scale.
+3. For an external-publisher exception, compare a vetted agent with an
+   unreviewed one. Require evidence that the group can install and use the
+   former but cannot install or use the latter. Missing or failed evidence
+   keeps the category off. If the test passes, check council approval, expiry,
+   group access even at Scale, weekly review and blocking of unreviewed agents.
    Never use a blocked Microsoft agent request as a third-party bypass.
-3. Verify feedback goes to no developers at Foundation, then only reviewed
-   internal agents by default. Sharing links to maker enablement and names
+4. Verify feedback goes to no developers at Foundation, then only reviewed
+   internal agents by default. Sharing links to section 10 at Foundation,
+   then maker enablement in section 06, and names
    the direct-sharing limitation. With 42 units verify the tag budget and
    the exact unit in the catalog after grouping and remapping.
 
@@ -36,13 +47,18 @@ prerequisite. Check portal, role, license, status, tier and fallback. Try
 Low, Medium and High with E7, Agent 365 plus Entra P1, and neither advanced
 license. Verify setup before Medium/High publication, independent Entra
 controls at High and monthly manual review plus section 05 safeguards without
-premium licensing. Fail a High path relying only on preview, a template edit
-assumed retroactive, or enforcement assumed without Entra authentication.
+premium licensing. For High, remove a required license, omit Entra
+authentication, then omit runtime evidence for Conditional Access or access
+packages in separate examples. Each must hold publication, even after a
+manual review. Reject reliance solely on preview or unverified capabilities
+and any assumption that a template edit applies retroactively.
 
 ## AI council — US3 (SC-001, SC-004, SC-006, SC-007)
 
-1. Walk all four requests and each action against S-082, S-086 and the
-   requests page. Compare role permissions to S-089. Trace a routine pin,
+1. Walk all four requests and exactly A01–A10 against S-082, S-086 and the
+   requests page. Check export is in the procedure, not an eleventh action,
+   and distinguish soft deletion from permanent deletion when checking
+   restore. Compare role permissions to S-089. Trace a routine pin,
    a scope change, an immediate incident block and subsequent restore. Verify
    distinct approver and executor, AI Reader activation and specialist access.
 2. Simulate loss on day 0, temporary assignment on day 7, reviews on days 28
