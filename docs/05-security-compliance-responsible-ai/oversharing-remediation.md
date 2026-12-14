@@ -28,9 +28,9 @@ Use the [SharePoint control register](./sharepoint-oversharing-controls.md#contr
 | 1. Scope | List sites and users in the wave | Wave plan | business-unit governance lead | Site list |
 | 2. Assess | Weekly top 100 sites by usage, first results after about 4 days. For other sites allow at least 48 hours and export custom results before 30-day expiry. | Purview DSPM [S-106], [S-112] | security and compliance reviewer | Candidate findings |
 | 3. Report | Compare permissions, sharing links and "Everyone except external users" grants with file labels | SharePoint Advanced Management [S-092] | operations and support | Evidence for rating |
-| 4. Review | Start site access reviews at least 20 business days before the decision | SharePoint Advanced Management [S-092] | site owners | Review done |
+| 4. Review | Start [owner reviews](./sharepoint-oversharing-controls.md#sharepoint-owner-review) at least 20 business days before the decision | SharePoint Advanced Management [S-092] | site owners | Review done |
 | 5. Fix | Permissions, labels, inactive sites, site ownership | Site settings, labels, SharePoint Advanced Management policies | site owners | Findings fixed |
-| 6. Temporary control | Verify Restricted Content Discovery (RCD) or stopgap Restricted Access Control under an [exception](../04-governance-operating-model/approvals-and-exceptions.md) | SharePoint Advanced Management [S-092] | platform owner | Expiry and test results |
+| 6. Temporary control | Verify Restricted Content Discovery (RCD) or stopgap Restricted Access Control (RAC) under an [exception](../04-governance-operating-model/approvals-and-exceptions.md) | SharePoint Advanced Management [S-092] | platform owner | Expiry and test results |
 | 7. Record | Apply the closure criterion | Wave decision record | security and compliance reviewer | Closed or blocked |
 
 The reviewer [rates each grant](./sharepoint-oversharing-controls.md#rate-the-grant). Only unintended access to a file labeled Confidential or higher puts a site in remediation scope on report evidence. A missing label report doesn't prove a file is unlabeled.
@@ -58,16 +58,16 @@ If any condition fails, the wave is blocked.
 
 ### Worked wave example (sample data only)
 
-Sample wave: 10 sites, 4 findings, 9 of 10 site access reviews done.
+29 April 2026: 10 sites, 4 findings, 9 completed reviews.
 
-| Finding | Risk | State | Met? |
+| Finding | Risk | State | Finding covered? |
 |---|---|---|---|
 | Finance: Confidential file exposed to Everyone except external users | High | Grant removed and fix verified | Yes |
-| HR archive: Highly Confidential file exposed by an organization-wide link | High | Discovery-only risk; RCD verified under an active 60-day council exception owned by the governance lead | Yes |
+| HR archive: Highly Confidential file exposed by an organization-wide link | High | [Stopgap RAC verified](./sharepoint-oversharing-controls.md#escalation-example-hr-archive); governance lead owns EX-003, expiring 22 June | Yes |
 | Project: Confidential file shared with an unintended named group | Medium | Owner and due date set | Yes |
 | Team: Anyone link to a confirmed unlabeled file | Low | Due date set, no owner | No |
 
-Decision: **blocked**. Assign the low finding and complete the outstanding review. Recheck evidence and exception status before closing.
+Decision: **blocked**. HR's review is pending despite effective protection. Complete it, assign the low finding and recheck the closure criterion.
 
 ### Oversharing reference blueprint
 
@@ -103,7 +103,7 @@ flowchart LR
 
 **Caption**: Supports deciding whether a wave can start or stays blocked.
 
-**Description**: A wave is scoped, assessed, and then remediated. Findings that cannot be fixed in time get a temporary control recorded as an exception of at most 90 days. The closure criterion is applied: if met, the wave closes and starts; if not, it is blocked and returns to remediation.
+**Description**: After scoping and assessment, owners remediate findings. A verified temporary control under active approval can cover a high finding, but it cannot complete an owner review. If any closure check fails, the wave returns to remediation.
 
 **Sources**: Facts only: [S-092], [S-106].
 
@@ -118,7 +118,7 @@ flowchart LR
 1. Assess: the DSPM data risk assessment gives findings to the security and compliance reviewer.
 2. Report: data access governance reports show overshared sites.
 3. Site owner review: site access review is delegated to the site owners.
-4. Fix or temporary control: owners fix grants. The example shows the platform owner applying approved Restricted Content Discovery (RCD) for discovery alone.
+4. Fix or temporary control: owners fix grants. This discovery-only example shows the platform owner applying approved RCD, as in [W1-B](./sharepoint-oversharing-controls.md#worked-wave-synthetic).
 5. Record exception: each temporary control is recorded in the exception register with an expiry; the dashed line shows the reviewer reading it.
 6. Close wave: the reviewer applies the closure criterion and records the wave decision.
 

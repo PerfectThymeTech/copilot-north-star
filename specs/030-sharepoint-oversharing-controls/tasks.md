@@ -40,7 +40,7 @@ the sample decision against SC-001 through SC-007.
 late propagation, an unverified group and a completed fix.
 
 - [X] T011 [US2] Detail how to initiate, complete and track a supported SharePoint site review in `docs/05-security-compliance-responsible-ai/sharepoint-oversharing-controls.md`. Show the 20/10/5 business-day sequence, absent owners, governance lead ownership, decision deadline and pending reviews blocking closure per `data-model.md` Wave finding.review status. Cite report limits and distinguish the local deadline from Microsoft behavior. (FR-003, FR-010, FR-012)
-- [ ] T012 [US2] Check the worked wave, escalation and exceptions against `docs/05-security-compliance-responsible-ai/oversharing-remediation.md` and `docs/04-governance-operating-model/approvals-and-exceptions.md`; reconcile any mismatched examples in the section 05 pages. (FR-009–010, SC-003–004)
+- [X] T012 [US2] Check the worked wave, escalation and exceptions against `docs/05-security-compliance-responsible-ai/oversharing-remediation.md` and `docs/04-governance-operating-model/approvals-and-exceptions.md`; reconcile any mismatched examples in the section 05 pages. (FR-009–010, SC-003–004)
 
 ## Phase 5: User Story 3 – Configure Foundation (P3)
 

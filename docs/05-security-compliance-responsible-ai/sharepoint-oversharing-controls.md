@@ -116,17 +116,25 @@ If the review is incomplete after 10 business days, escalate to the business-uni
 
 ### Worked wave (synthetic)
 
-Wave W1 decides on 30 April. Both SAM snapshots are from 1 April. The reviewer checks 30 April activity and logs each item below with its report, grant and follow-up in the annex. The intended audience in each case is the item's project team.
+Wave W1 decides on 30 April 2026. Both SAM snapshots are from 1 April. The reviewer sends requests for A, B and C that day and checks fresh activity on 30 April. Each item's intended audience is its project team. These examples count business days Monday to Friday, excluding the start date and assuming no holidays.
 
 | Finding: site / item | Report and actual grant | Label evidence and rating | Owner, due date and review | Action and dated verification | Next reconciliation |
 |---|---|---|---|---|---|
-| W1-A: site A / budget | 1 April permissions: Everyone | File report: Confidential, high | Site owner A, 25 April; complete | Removed grant; 25 April check confirms only the team has access | 1 May snapshot: matches |
-| W1-B: site B / forecast | 30 April links: organization-wide | Owner confirms Highly Confidential, high | Site owner B, 20 June; review complete | Fix pending; see the temporary record below for the 30 April discovery test | 1 May snapshot: broad grant still open |
-| W1-C: site C / draft | 1 April permissions: extra named group | Owner confirms Confidential, medium | Site owner C, 6 May; review complete | 30 April check confirms extra group; removal scheduled | 1 May snapshot: retain task until verified |
+| W1-A: site A / budget | 1 April permissions: Everyone | File report: Confidential, high | Site owner A, 15 April; review complete 14 April | Removed grant; 14 April check confirms only the team has access | 1 May snapshot: matches |
+| W1-B: site B / forecast | 1 April links: organization-wide | Owner confirms Highly Confidential, high | Site owner B, fix due 20 June; review complete 15 April | Owner reported the link still open. On 30 April the reviewer confirms the grant and tests [temporary RCD under E1](#review-and-remove-temporary-controls). | 1 May snapshot: broad grant still open |
+| W1-C: site C / draft | 1 April permissions: extra named group | Owner confirms Confidential, medium | Site owner C, fix due 6 May; review complete 15 April | 30 April check confirms extra group; removal scheduled | 1 May snapshot: retain task until verified |
 | W1-D: site D / notes | 30 April links: Anyone | Owner confirms unlabeled, low | Site owner D, 5 May; no pending review | 30 April check confirms link; classify next | 1 May activity: compare with link inventory |
 | W1-E: site E / plan | 30 April activity: Everyone except external users | No file report or owner confirmation, medium gap | Site owner E, 4 May; no pending review | 30 April permissions confirmed; request classification | 1 May snapshot: reconcile grant, still need label |
 
 At decision time W1-A is fixed. W1-B needs effective, approved protection; otherwise block. W1-C through W1-E have owners and dates. A pending owner review would independently block W1. The May checks are follow-up, not April evidence.
+
+### Escalation example: HR archive
+
+In the separate [blocked wave](./oversharing-remediation.md#worked-wave-example-sample-data-only), the decision is due on 29 April 2026. The reviewer sends the HR request on 1 April. With no completed review on 15 April, the reviewer escalates. By 22 April the business-unit governance lead has neither named a replacement nor secured a fix. Five business days remain.
+
+The archive has more than 500,000 items. RCD may take over a week [S-593], so the reviewer verifies the allowed group before requesting stopgap RAC. The governance lead owns **exception EX-003** for the unresolved HR link, freezes new sharing and checks membership daily. The AI council approves it on 23 April, with review on 18 May and expiry on 22 June (60 days).
+
+On 29 April the platform owner confirms permitted member access and nonmember denial. EX-003 is active and RAC is effective, but the owner review is still pending: **block**. Without a verified group the high finding would also be uncovered. Follow the [temporary control procedure](#review-and-remove-temporary-controls). If still unfixed at expiry without a new approval, retain RAC and block the next wave until the fix is verified.
 
 ### Choose and test a restriction
 
@@ -148,7 +156,7 @@ Before configuring a temporary limit, the reviewer assesses the risk and submits
 
 ### Review and remove temporary controls
 
-**Sample register E1:** W1-B, site B, temporary RCD. Site owner B needs time to replace the broad link without disrupting a scheduled handover. Direct access can continue during the handover. The owner freezes new sharing and checks links daily. AI council approval: 20 April; review: 18 May; expiry: 30 June. **Approval: active. Effect: verified** on 30 April in both discovery tests, including the recently accessed file. Successor: none. With all other checks met, W1 can close. Keep the grant on the remediation list.
+**Sample register E1:** W1-B, site B, temporary RCD. Site owner B owns the exception and needs time to replace the broad link without disrupting a scheduled handover. Direct access can continue during the handover. The owner freezes new sharing and checks links daily. AI council approval: 20 April; review: 18 May; expiry: 30 June. **Approval: active. Effect: verified** on 30 April in both discovery tests, including the recently accessed file. Successor: none. With all other checks met, W1 can close. Keep the grant on the remediation list.
 
 The security and compliance reviewer returns to the AI council **at least 20 business days before expiry**. Keep the approval status separate from the latest effectiveness check.
 
