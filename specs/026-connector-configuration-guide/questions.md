@@ -1,85 +1,27 @@
 ---
 feature: 026-connector-configuration-guide
 gate: clarify
-round: 1
-status: answered
+round: 2
+status: open
 ---
 
-# Answered questions: clarify round 1
+# Open questions: clarify round 2
 
-[Answered on PR #52](https://github.com/PerfectThymeTech/copilot-north-star/pull/52#issuecomment-7694217328):
-Q1–Q5: A. See the [clarified requirements](./spec.md#clarifications).
+The [five round 1 decisions](./spec.md#clarifications) are recorded. This
+question concerns the evidence needed for rollout, not who approves access.
+Reply on PR #52 with `@copilot Q1: A` or `@copilot Q1: B`, or answer in a
+live session. This security decision can't be deferred.
 
-## Q1: Diagram structure and reading
+## Q1: Testing an approved "Everyone" connection
 
-**Question:** Should both diagrams (generic and product-specific) show one left-to-right flow from the source system and its service account, to the connector created in the Microsoft 365 admin center, to the Microsoft Graph index that stores each item's access control list (ACL), to Copilot answers trimmed per user, with a validation gate drawn between each step? (FR-014)
+**Question:** When every employee may read every indexed item, what should the reviewer require instead of testing that one employee can find an item and another cannot? (FR-006, FR-009, SC-004)
 
-Why it matters: the diagram is what a reader sees first; it decides whether they take away "permissions flow from the source to the answer" or a different message.
+Why it matters: ["Visible to everyone" grants organization-wide access](https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/manage-access-permissions) [S-331], so two successful searches cannot prove that the connector checks each user's source permissions.
 
-**Recommended:** Option A: it is the issue's expected visual, and a single flow with gates shows at a glance where permissions come from and where each pre-rollout check sits. Synced and federated differences fit in the legend and the setting rows.
-
-| Option | Description |
-| --- | --- |
-| A | One left-to-right flow: source and service account → connector (admin center) → Graph index with ACLs → Copilot answer trimmed per user, with a gate (identity mapping, permission-trimmed query, crawl success, oversharing check) between steps; generic tier uses neutral labels, product-specific tier uses official icons |
-| B | Two lanes: the synced connector flow (with the Graph index) above, the federated connector flow (live lookup, no index) below, sharing the gates |
-| C | Swimlanes by role (platform owner, security and compliance reviewer, operations) with the setup steps placed in each owner's lane |
-| Short | Provide a different short answer (<=5 words) |
-
-## Q2: Home of the guide
-
-**Question:** Should the guide be a new page, `docs/06-extensibility/connector-configuration-guide.md`, linked from connectors and actions, or a new section inside `docs/06-extensibility/connectors-and-actions.md`? (FR-001)
-
-Why it matters: it sets where readers and links land, and how long the existing section 06 page grows.
-
-**Recommended:** Option A: connectors and actions is already a long page with a length justification; a separate page keeps the pattern decision and the configuration procedure apart and gives sections 05, 08, 10, and 11 one stable link target.
+**Recommended:** Option A: test what the connection includes. Keep the two-user permission test mandatory for connections that enforce source permissions, and never record a skipped test as passed.
 
 | Option | Description |
 | --- | --- |
-| A | New page `docs/06-extensibility/connector-configuration-guide.md`, linked from connectors and actions and from the section 06 index |
-| B | New section inside `docs/06-extensibility/connectors-and-actions.md` |
-| Short | Provide a different short answer (<=5 words) |
-
-## Q3: Who approves "Everyone" visibility
-
-**Question:** Who approves setting a connection's access permissions to "Everyone", given that it can't be changed after creation? (FR-006)
-
-Why it matters: "Everyone" makes every indexed item visible to every user in the audience, regardless of source permissions, so the approver owns the oversharing risk.
-
-**Recommended:** Option A: it matches the section 04 approvals rule that the security and compliance reviewer approves access for sensitive connectors, and the data owner is the only person who can confirm the content is already readable by every employee.
-
-| Option | Description |
-| --- | --- |
-| A | Security and compliance reviewer, after the source's data owner confirms in writing that every employee may already read the content; recorded in the governance record |
-| B | AI council (or its delegate), as for other cross-cutting governance decisions |
-| C | Platform owner, as an operational setting |
-| Short | Provide a different short answer (<=5 words) |
-
-## Q4: Full-crawl cadence
-
-**Question:** What full-crawl cadence should the North Star recommend for synced connectors, given that incremental crawls don't carry permission changes, so a revoked permission can still show in Copilot until the next full crawl? (FR-007)
-
-Why it matters: the cadence is the longest time a user who lost access in the source can still get that content in a Copilot answer.
-
-**Recommended:** Option A: daily bounds the stale-permission window to about 24 hours, which an enterprise can defend; the trade-off is more load on the source and more API calls, so a source owner who can't sustain it deviates to weekly with the security and compliance reviewer's approval.
-
-| Option | Description |
-| --- | --- |
-| A | Daily full crawl for every synced connector; weekly only as an approved deviation for large or rate-limited sources |
-| B | Weekly full crawl for every synced connector (stale-permission window up to 7 days) |
-| C | Set per connector from how often the source's permissions change (no single default) |
-| Short | Provide a different short answer (<=5 words) |
-
-## Q5: Federated and Cowork connector scope
-
-**Question:** How much of the guide should cover federated connectors and Cowork connectors, given that Microsoft's admin setup steps for them weren't verified at triage? (Assumptions, FR-002, FR-013)
-
-Why it matters: it sets the scope of the setting rows and checklist, and whether the guide can be finished with what Microsoft documents today.
-
-**Recommended:** Option A: synced connectors are the issue's focus; federated connectors still need the same validation, permission-trimmed query, rollout, and operations steps, and their setup is checked on Microsoft Learn at plan; Cowork connectors get only what Microsoft documents, with a link to [S-126].
-
-| Option | Description |
-| --- | --- |
-| A | Synced connectors get every row; federated connectors share the validation, query test, rollout, and operations steps, with crawl, schema, and identity mapping rows marked not applicable; Cowork connectors covered only as far as their admin setup is documented, linked to [S-126] |
-| B | Synced connectors only; federated and Cowork connectors go to Deferred detail |
-| C | Full parity: every row and check written for synced, federated, and Cowork connectors |
-| Short | Provide a different short answer (<=5 words) |
+| A | Check the indexed scope against the data owner's written confirmation and the reviewer's approval. Verify an included public item is returned and a known, non-sensitive test item outside that scope is neither indexed nor returned. Mark source identity mapping and per-user trimming not applicable for this exception. Block rollout if the scope cannot be verified. |
+| B | Require the two-user permission test for every pilot connection. If it cannot be demonstrated, hold the connection out of the pilot even with an approved "Everyone" decision. |
+| Short | Provide a different test in five words or fewer. |
