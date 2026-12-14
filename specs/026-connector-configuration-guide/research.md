@@ -1,6 +1,20 @@
 # Connector configuration decisions
 
-Checked Microsoft Learn on 2026-12-14. Existing IDs refer to the [source register](../../docs/12-appendix/source-register.md). The linked pages without IDs need registration before citation in the guide. Recheck the specific connector's deployment page and availability at publication.
+Checked Microsoft Learn on 2026-12-14. Existing IDs refer to the [source register](../../docs/12-appendix/source-register.md). Recheck the specific connector's deployment page and availability at publication.
+
+## ID reservations (T001)
+
+Reserve DR-145 for the setup decision and D-06-19 and D-06-20 for the generic and product diagrams. Recheck availability against main before use. Register each page below with its first citation and add section 06 to existing entries when the guide cites them.
+
+| Reserved ID | Learn page linked below | Page updated |
+|---|---|---|
+| S-593 | Manage connectors | 2026-11-13 |
+| S-594 | Enhance Copilot discovery | 2026-09-22 |
+| S-595 | Manage federated connector availability | 2026-10-16 |
+| S-596 | Search and validate indexed connector content | 2026-11-06 |
+| S-597 | Staged rollout for connectors | 2026-09-22 |
+| S-598 | View connection details | 2026-09-25 |
+| S-599 | Monitor connector errors | 2026-09-25 |
 
 ## Choose the first sources (FR-001–005, FR-013)
 

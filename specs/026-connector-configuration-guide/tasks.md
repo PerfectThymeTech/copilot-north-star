@@ -4,7 +4,7 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 Recheck the Learn pages in `specs/026-connector-configuration-guide/research.md` and update existing entries in `docs/12-appendix/source-register.md`, including S-274 and S-331 dates, Custom setup and delete/re-create. Verify roles, licensing, availability and section coverage. Reserve free source, diagram and decision IDs; add new sources only with their first citation. Surface material differences before changing a recommended value. (FR-005, FR-016)
+- [X] T001 Recheck the Learn pages in `specs/026-connector-configuration-guide/research.md` and update existing entries in `docs/12-appendix/source-register.md`, including S-274 and S-331 dates, Custom setup and delete/re-create. Verify roles, licensing, availability and section coverage. Reserve free source, diagram and decision IDs; add new sources only with their first citation. Surface material differences before changing a recommended value. (FR-005, FR-016)
 
 ## Phase 2: Foundational
 
