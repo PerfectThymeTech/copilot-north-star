@@ -75,9 +75,9 @@ These approvers decide deviations from the recommendation. They cannot waive lic
 
 1. **Assess and report.** Start with the wave's site list. Collect the [evidence](#evidence-window) before reviews begin. Compare each file's intended audience with its current links, inherited permissions, direct grants and group membership. Use the E5 file report where available and have the owner confirm the affected file's label. A label and a broad link on the same site need not concern the same file [S-599].
 2. **Review.** Apply the [ratings](#rate-the-grant). Start SharePoint reviews at least 20 business days before the decision. In Site reviews, the owner uses **Manage Access** to remove unintended links or correct permissions at their source, then records completion [S-602]. For personal files follow the [OneDrive procedure](#onedrive-link-removal) instead.
-3. **Fix or restrict.** Verify a correction first. Use permanent RAC for a required group boundary. Otherwise, if a fix must wait, get AI council approval for a named owner and expiry within 90 days. Use RCD for discovery alone if effective in time, or RAC with a verified group when access must narrow or RCD will be late.
-4. **Decide.** Record the [wave closure checks](./oversharing-remediation.md#wave-closure-criterion). Block if a review is pending, a high finding lacks a verified fix or effective approved protection, or a medium or low finding lacks an owner or due date.
-5. **Follow up.** Remove temporary protection after verifying the fix. If still unfixed, obtain a new approval or retain protection, record the lapse as high and block the next wave. Review permanent groups annually.
+3. **Fix or restrict.** Verify the correction first. If access must stay limited by design, apply permanent RAC. If a fix must wait, [choose and test the temporary control](#choose-and-test-a-restriction) under an AI council exception.
+4. **Decide.** Record the [wave closure checks](./oversharing-remediation.md#wave-closure-criterion). Block for stale evidence, any pending owner review, any unresolved lapse, a high finding without a verified fix or effective approved protection, or a medium or low finding without an owner and due date.
+5. **Follow up.** Reconcile reports and [review each exception](#review-and-remove-temporary-controls) before expiry. Review permanent groups every 12 months.
 
 ### Evidence window
 
@@ -111,6 +111,36 @@ Wave W1 decides on 30 April. Both SAM snapshots are from 1 April. The reviewer c
 | W1-E: site E / plan | 30 April activity: Everyone except external users | No file report or owner confirmation, medium gap | Site owner E, 4 May; no pending review | 30 April permissions confirmed; request classification | 1 May snapshot: reconcile grant, still need label |
 
 At decision time W1-A is fixed. W1-B needs effective, approved protection; otherwise block. W1-C through W1-E have owners and dates. A pending owner review would independently block W1. The May checks are follow-up, not April evidence.
+
+### Choose and test a restriction
+
+Before configuring a temporary limit, the reviewer assesses the risk and submits the [exception](../04-governance-operating-model/approvals-and-exceptions.md#exception-process) to the AI council. Name the owner, rationale, compensating controls, review date and expiry **at most 90 days after approval**. Reject 91 days. After an unresolved escalation the business-unit governance lead owns the exception. Neither an approval nor a restriction completes an owner review.
+
+**Discovery only, with time to propagate:** prefer temporary RCD. It removes on-site AI entry points and limits organization-wide discovery, not indexing, permissions or direct access. It isn't available for OneDrive [S-593]. Above 500,000 items an update can take more than a week. Don't assume smaller sites update instantly.
+
+- Before applying RCD, identify a permitted test user's discoverable files, including one recently accessed. After applying it, check `Get-SPOSite -Identity <site-url> | Select-Object RestrictContentOrgWideSearch`. Inventory affected sites with `Start-SPORestrictedContentDiscoverabilityReport` and `Get-SPORestrictedContentDiscoverabilityReport` [S-593].
+- Retest the same files in organization-wide search and a fresh Copilot discovery query, without attaching or opening the files. Confirm a comparable unrestricted result still appears. Record time, scope and results. The detailed feature guidance includes recently accessed files [S-593]; the SAM license summary describes a recent-interaction exception [S-092]. Follow the feature guidance, but **don't count coverage** if either surface still finds a restricted file or the test is inconclusive. Summarizing an already open document doesn't test discovery.
+
+**Access must narrow, or discovery protection will be late:** use stopgap RAC only if the reviewer has verified the allowed group against the intended audience. Allow up to an hour for tenant enablement. In **Restricted site access > Edit**, select the restriction, set the verified group and save. Check the default group on a group-connected site; don't leave an unintended group in the list. Review private and shared channel sites separately [S-594].
+
+- Check `Get-SPOSite -Identity <site-url> | Select-Object RestrictedAccessControl, RestrictedAccessControlGroups`. Inspect membership as well as the IDs. Microsoft supports up to ten groups. Membership doesn't grant access: users need both membership and an existing permission [S-594].
+- Test the same file with an authorized member and a previously permissioned nonmember. Require success for the first and denial for the second. Record the outcomes. An unverified group, a failed test or a restriction still propagating leaves the high finding uncovered. Block rather than rely on it.
+
+**Permanent by design:** for a site that must stay limited to one group, the security and compliance reviewer approves permanent RAC and the site owner maintains it. Use the same membership and access tests. Correct unintended grants and verify the intended audience before recording a fix. Never treat an outstanding high finding as closed just because a permanent policy exists.
+
+**Sample annex record P1:** site P; approved group `<group-id>`; approved by the security and compliance reviewer on 30 April 2026; accountable site owner P. That day the reviewer checked membership, confirmed authorized member access and verified nonmember denial. Next group review: 30 April 2027. No exception expiry.
+
+### Review and remove temporary controls
+
+**Sample register E1:** W1-B, site B, temporary RCD. Site owner B needs time to replace the broad link without disrupting a scheduled handover. Direct access can continue during the handover. The owner freezes new sharing and checks links daily. AI council approval: 20 April; review: 18 May; expiry: 30 June. **Approval: active. Effect: verified** on 30 April in both discovery tests, including the recently accessed file. Successor: none. With all other checks met, W1 can close. Keep the grant on the remediation list.
+
+The security and compliance reviewer returns to the AI council **at least 20 business days before expiry**. Keep the approval status separate from the latest effectiveness check.
+
+| Outcome | Action |
+|---|---|
+| Underlying fix verified | Check the corrected grants and links independently of the restriction. Only then remove the temporary setting using the register. If a group alone was temporary, use `Set-SPOSite -Identity <site-url> -RemoveRestrictedAccessControlGroups <group-id>` without clearing permanent protection [S-594]. Retest discovery and intended access, record the date and close the exception. |
+| Still unfixed, renewal approved by expiry | Keep the restriction. Link E1 to a **new** council-approved record E2 with its own owner, rationale, controls, review and expiry within 90 days of approval. Reverify effectiveness before counting coverage. |
+| Still unfixed at expiry without renewal | Keep the restriction on, mark E1 **lapsed** and open a high finding regardless of label. Block the next wave until the site is fixed. Continued protection doesn't extend approval. |
 
 ### OneDrive link removal
 
