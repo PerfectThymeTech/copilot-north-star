@@ -31,7 +31,7 @@ Fixed recommendations apply from Foundation through Scale. **Site settings** mea
 | Control | Wave step | Path | PowerShell | North Star use | Removal | License | Status | Sources |
 |---|---|---|---|---|---|---|---|---|
 | Restricted Content Discovery | Temporary control | Site settings > Restrict content from Microsoft Copilot > Save | `Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true`; `Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $false` | RCD off unless discovery alone needs temporary protection. Keep delegation off; only SharePoint administrators apply it. | After a verified fix, set `-RestrictContentOrgWideSearch $false` on that site. Leave delegation off. | SAM with Copilot | Available 2026-12-14 | [S-092], [S-593] |
-| Restricted SharePoint Search | Scope | PowerShell only; inspect the allow list (up to 100 sites) | `Get-SPOTenantRestrictedSearchMode`; `Get-SPOTenantRestrictedSearchAllowedList` | Don't enable RSS. New enablement blocked since 2026-07-31. Fix affected sites or verify temporary RCD before switching off. | `Set-SPOTenantRestrictedSearchMode -Mode Disabled`; recheck mode. No re-enablement plan. | Existing tenants; SAM prerequisites | Retiring 2026-12-14 | [S-595], [S-596] |
+| Restricted SharePoint Search | Scope | PowerShell only; inspect the allow list (up to 100 sites) | `Get-SPOTenantRestrictedSearchMode`; `Get-SPOTenantRestrictedSearchAllowedList` | Don't enable RSS or extend its allow list. New enablement blocked since 2026-07-31. Fix affected sites or verify temporary RCD before switching off. | `Set-SPOTenantRestrictedSearchMode -Mode Disabled`; recheck mode. No re-enablement plan. | Existing tenants; SAM prerequisites | Retiring 2026-12-14 | [S-595], [S-596] |
 | Restricted Access Control | Fix or temporary control | Policies > Access control > Site-level access restriction > Allow access restriction; Site settings > Restricted site access > Edit | `Set-SPOTenant -EnableRestrictedAccessControl $true`; then `Set-SPOSite -Identity <site-url> -RestrictedAccessControl $true` and `Set-SPOSite -Identity <site-url> -AddRestrictedAccessControlGroups <group-id>` | RAC for a verified group only: permanent by design or temporary under the [decision rule](#site-remediation-runbook). No RAC for OneDrive link remediation. | After verifying a temporary fix, `Set-SPOSite -Identity <site-url> -ClearRestrictedAccessControl` only for a wholly temporary policy. Never clear a permanent boundary on expiry. | SAM | Available 2026-12-14 | [S-092], [S-594], [S-597], [S-598] |
 | Data access governance reports | Report | Reports > Site permissions across your organization, Sharing links, Shared with "Everyone except external users", Sensitivity label applied to files | `Start-SPODataAccessGovernanceInsight -ReportEntity PermissionedUsers -ReportType Snapshot -Workload SharePoint -CountOfUsersMoreThan 0 -Name "<wave>"` | Before every wave, compare permissions and link audiences with actual file labels. See [report commands](#report-commands). | No access change. Reconcile with the next report. | SAM; file label report also needs E5 | Available 2026-12-14 | [S-092], [S-599], [S-600], [S-601] |
 | Site access review | Review | Reports > View reports > select report and sites > Initiate site access review > Send | `Start-SPOSiteReview -ReportID <report-id> -SiteID <site-id> -Comment "<scope and due date>"` | [Start at least 20 business days before the decision](#sharepoint-owner-review). Owners have 10 business days, then the business-unit governance lead has 5 business days to act. | Owner: Site reviews > Complete review with comments > Submit. Check My review requests. Pending reviews block closure. | SAM | Available 2026-12-14 | [S-600], [S-602] |
@@ -166,7 +166,7 @@ Wave W1 decides on 30 April 2026. Both SAM snapshots are from 1 April. The revie
 | W1-A: site A / budget | 1 April permissions: Everyone | File report: Confidential, high | Site owner A, 15 April; review complete 14 April | Removed grant; 14 April check confirms only the team has access | 1 May snapshot: matches |
 | W1-B: site B / forecast | 1 April links: organization-wide | Owner confirms Highly Confidential, high | Site owner B, fix due 20 June; review complete 15 April | Owner reported the link still open. On 30 April the reviewer confirms the grant and tests [temporary RCD under E1](#review-and-remove-temporary-controls). | 1 May snapshot: broad grant still open |
 | W1-C: site C / draft | 1 April permissions: extra named group | Owner confirms Confidential, medium | Site owner C, fix due 6 May; review complete 15 April | 30 April check confirms extra group; removal scheduled | 1 May snapshot: retain task until verified |
-| W1-D: site D / notes | 30 April links: Anyone | Owner confirms unlabeled, low | Site owner D, 5 May; no pending review | 30 April check confirms link; classify next | 1 May activity: compare with link inventory |
+| W1-D: site D / notes | 30 April links: organization-wide | Owner confirms unlabeled, low | Site owner D, 5 May; no pending review | 30 April check confirms link; classify next | 1 May activity: compare with link inventory |
 | W1-E: site E / plan | 30 April activity: Everyone except external users | No file report or owner confirmation, medium gap | Site owner E, 4 May; no pending review | 30 April permissions confirmed; request classification | 1 May snapshot: reconcile grant, still need label |
 
 At decision time W1-A is fixed. W1-B needs effective, approved protection; otherwise block. W1-C through W1-E have owners and dates. A pending owner review would independently block W1. The May checks are follow-up, not April evidence.
@@ -214,10 +214,10 @@ The security and compliance reviewer returns to the AI council **at least 20 bus
 The reviewer asks the OneDrive owner to remove each affected broad link within **10 business days**. On silence escalate to the owner's manager. The platform owner then removes the links directly. Don't start a site access review, apply RCD or RAC, or open an exception for this path.
 
 1. If authorized access is needed, have a SharePoint Administrator open **More features > User profiles > Open > People > Manage User Profiles**. Find the owner, right-click > **Manage site collection owners**. Record existing administrators. Add the authorized operator temporarily for this OneDrive only. Never replace or remove the owner [S-611].
-2. Select the file or folder > **Details > Has Access > Manage access**. Check the audience under **Links**. For each affected sharing link choose **X > Remove link** and confirm. Don't stop all sharing or remove unrelated grants [S-612].
-3. Record the item, removed links, operator, date and remaining permissions. Verify the unintended audience no longer has access, including through parent folders. If access persists, leave the finding open. Remove only the temporary assignment through **Manage site collection owners**, even if the fix failed. Verify and record cleanup [S-611].
+2. Select the file or folder > **Share**. For a broad main link, under **File link settings** select the current audience > **Only people added**. This removes the broad grant without deleting the URL. Under **Other links**, select **X > Remove link** for each affected additional link. In the older interface, use **Details > Has Access > Manage access > Links > X > Remove link**. Don't stop all sharing or remove unrelated grants [S-612].
+3. Record the item, changed links, operator, date and remaining permissions. Verify the unintended audience no longer has access, including through parent folders. If access persists, leave the finding open. Remove only the temporary assignment through **Manage site collection owners**, even if the fix failed. Verify and record cleanup [S-611].
 
-For example, if the owner of W1-F doesn't answer about an *Anyone* link to a Confidential workbook, the high finding stays open until the platform owner removes the link and the reviewer verifies the fix. A manager notification isn't a fix.
+**Separate OneDrive example:** On 1 April 2026 the reviewer checks the OneDrive permissions snapshot (`-Workload OneDriveForBusiness` in the register's permissions command [S-600]). An organization-wide link exposes a Confidential workbook intended for the finance team (high). The reviewer requests removal that day. The owner hasn't responded by 15 April, so the reviewer escalates to the manager. On 16 April the platform owner removes the link, the reviewer confirms only the intended team can open the workbook, and the operator verifies cleanup. Reconcile the dated check with the next permissions snapshot. A manager notification alone isn't a fix.
 
 ### Report commands
 
@@ -241,7 +241,9 @@ flowchart TD
     F -->|B04 Yes| V["Correct and verify permissions"]
     F -->|B05 No| P{"Must access stay limited to a group?"}
     P -->|B06 Yes| A["Verify permanent restriction and review annually"]
-    P -->|B07 No| D{"Is timely discovery protection sufficient?"}
+    P -->|B07 No| Q{"Is the finding high risk?"}
+    Q -->|B20 No| M["Assign an owner and a due date for the fix"]
+    Q -->|B21 Yes| D{"Is timely discovery protection sufficient?"}
     D -->|B08 Yes| H["Approve temporary discovery limit"]
     D -->|B09 No| G{"Allowed group verified?"}
     G -->|B10 No| X["Block uncovered high risk"]
@@ -264,21 +266,23 @@ flowchart TD
 | B02 | Compare the file label with grants in Manage Access; record follow-up | 1 |
 | B03 | Initiate site access review | 2 |
 | B04 | Site reviews > Manage Access > Complete review; verify the grant | 2–3 |
-| B05 | Check site permissions against the intended audience | 3 |
+| B05 | Check **Manage Access** against the intended audience and any permanent group requirement | 3 |
 | B06 | Restricted site access; verify approved permanent RAC and log the annual group review | 3, 5 |
-| B07 | Check RCD propagation time and direct access needs | 3 |
-| B08 | Approve the RCD exception | 3 |
-| B09 | Check allowed group membership for RAC | 3 |
+| B07 | [Rate the grant](#rate-the-grant) using the file label and **Manage Access** | 1, 3 |
+| B08 | Obtain council approval before enabling **Restrict content from Microsoft Copilot** | 3 |
+| B09 | Check **Restricted site access > Edit** and verify the group's membership | 3 |
 | B10 | Withhold RAC; record uncovered high risk | 4 |
 | B11 | Approve stopgap RAC for the verified group | 3 |
-| B12 | `Set-SPOSite -RestrictContentOrgWideSearch $true` with site identity | 3 |
+| B12 | `Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true` | 3 |
 | B13 | Restricted site access > Edit; apply approved group | 3 |
-| B14 | Check RCD or RAC effect; withhold coverage | 4 |
-| B15 | Check current SharePoint permissions and links | 4–5 |
-| B16 | Turn off RCD or remove only the temporary RAC policy | 5 |
+| B14 | Withhold coverage if approval or the [RCD or RAC tests](#choose-and-test-a-restriction) fail | 4 |
+| B15 | Check current permissions and links in **Manage Access** | 4–5 |
+| B16 | Use the [register's removal command](#control-register) for RCD or temporary RAC; preserve permanent restrictions | 5 |
 | B17 | Review RCD or RAC in the exception register | 5 |
 | B18 | Link the new approval and repeat the RCD or RAC checks | 5 |
 | B19 | Keep RCD or RAC on; mark approval lapsed and block | 5 |
+| B20 | Record the site access review outcome and assign the medium finding, as in W1-C. A pending review still blocks closure. | 2, 4 |
+| B21 | For an unfixed high finding, [check RCD timing and direct access needs](#choose-and-test-a-restriction) | 3 |
 
 **OneDrive**: use the [direct link procedure](#onedrive-link-removal), not this SharePoint site tree.
 

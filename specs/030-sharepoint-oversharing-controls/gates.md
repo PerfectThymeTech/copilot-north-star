@@ -72,3 +72,8 @@ on the human's behalf.
 - 2026-12-14 — resumed: T013 (Phase 5: Configure Foundation)
 - 2026-12-14 — implement session: T013–T015 (Phase 5: User Story 3 – Configure Foundation)
 - 2026-12-14 — paused after T015: Phase 5: User Story 3 – Configure Foundation (P3) done
+- 2026-12-14 — resumed: T016 (Phase 6: Polish and cross-cutting checks)
+- 2026-12-14 — implement session: T016–T016 (Phase 6: Polish and cross-cutting checks)
+- 2026-12-14 — T016 quickstart 1–2: W1 distinguishes high, medium, unlabeled and unknown; missing assignments block. Day 30 needs current checks, day 31 needs fresh evidence. Custom DSPM export and RSS migration precede expiry and switch-off respectively.
+- 2026-12-14 — T016 quickstart 3–4: ownerless escalation and 20/10/5 timing checked. Ineffective restrictions and pending reviews block. P1 is annual; E1 and EX-003 meet both deadlines. Day 91 fails; lapse retains protection. OneDrive cleanup follows direct link remediation.
+- 2026-12-14 — T016 quickstart 5–6: six defaults and three lifecycle transitions match, including ownerless enforcement and Archive fallback. Verified 56 links, 21 neutral mappings, both grayscale renders and eight embedded icons. Synthetic data only; no tenant actions.

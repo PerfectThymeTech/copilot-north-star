@@ -87,7 +87,7 @@ Every active project once, in id order; the id links to its entry.
 
 | Field | Value |
 |---|---|
-| Gaps | [Data governance oversight](../04-governance-operating-model/data-governance-oversight.md): assessment results expire after 30 days; [Oversharing remediation](../05-security-compliance-responsible-ai/oversharing-remediation.md): custom assessments beyond the top 100 sites; [Evidence packs](../10-roadmap-maturity/evidence-packs.md): DSPM export before expiry; [Maturity assessment](../10-roadmap-maturity/maturity-assessment.md): assessment results expire after 30 days; [Stage criteria](../10-roadmap-maturity/stage-criteria.md): oversharing assessment, pilot oversharing remediated, including the sources of pilot connectors |
+| Gaps | [Data governance oversight](../04-governance-operating-model/data-governance-oversight.md): custom assessment results expire after 30 days; [Oversharing remediation](../05-security-compliance-responsible-ai/oversharing-remediation.md): custom assessments beyond the top 100 sites; [Evidence packs](../10-roadmap-maturity/evidence-packs.md): DSPM export before expiry; [Maturity assessment](../10-roadmap-maturity/maturity-assessment.md): custom assessment results expire after 30 days; [Stage criteria](../10-roadmap-maturity/stage-criteria.md): oversharing assessment, pilot oversharing remediated, including the sources of pilot connectors |
 | Outcome | Every wave site is assessed for oversharing and remediated, with progress tracked per site. |
 | Component | Control plane |
 | Workstream | Security and compliance |
@@ -102,7 +102,7 @@ Every active project once, in id order; the id links to its entry.
 
 **Work steps**:
 
-1. Tool: Purview DSPM runs the default top-100 assessment plus custom assessments for other wave SharePoint sites, exported before results expire after 30 days [S-106].
+1. Tool: Purview DSPM assesses the top 100 sites by usage weekly. Run custom assessments for other wave SharePoint sites and export their results before the 30-day expiry [S-106].
 2. Copilot or Cowork: Copilot in Excel ranks sites for investigation from exported counts only [S-569]. The reviewer checks file labels and actual grants before assigning risk.
 3. Copilot or Cowork: Copilot Cowork drafts each site owner's remediation request from the plan, and the security and compliance reviewer approves every send [S-021].
 4. Person: Site owners fix permissions. The reviewer follows the [site remediation runbook](../05-security-compliance-responsible-ai/sharepoint-oversharing-controls.md#site-remediation-runbook) to verify fixes or temporary protection, record the wave decision and reconcile the next reports.

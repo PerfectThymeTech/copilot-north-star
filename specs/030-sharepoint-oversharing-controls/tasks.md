@@ -54,7 +54,7 @@ transition, Archive fallback and every supplementary SAM recommendation.
 
 ## Phase 6: Polish and cross-cutting checks
 
-- [ ] T016 Exercise `specs/030-sharepoint-oversharing-controls/quickstart.md` end to end, verify no real tenant data, check links and diagram rendering, and run `pwsh -File tools/validate-docs.ps1` with no failures or new warnings. Correct feature-specific discrepancies before convergence. (FR-017–018, SC-001–007)
+- [X] T016 Exercise `specs/030-sharepoint-oversharing-controls/quickstart.md` end to end, verify no real tenant data, check links and diagram rendering, and run `pwsh -File tools/validate-docs.ps1` with no failures or new warnings. Correct feature-specific discrepancies before convergence. (FR-017–018, SC-001–007)
 
 ## Dependencies and implementation strategy
 
