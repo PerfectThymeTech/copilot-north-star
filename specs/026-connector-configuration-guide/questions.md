@@ -2,22 +2,13 @@
 feature: 026-connector-configuration-guide
 gate: clarify
 round: 1
-status: open
+status: answered
 ---
 
-# Open questions: clarify round 1
+# Answered questions: clarify round 1
 
-The agent paused because these decisions need a human. Answer them from any
-device (GitHub web, GitHub Mobile, VS Code, Copilot CLI, or the Copilot app):
-
-- **On the pull request**, add one comment that starts with `@copilot`, for
-  example: `@copilot Q1: A, Q2: A, Q3: B, Q4: A, Q5: A`.
-- **In a live agent session**, answer in chat when the agent asks.
-
-`yes` or `recommended` accepts the recommended option. You can also answer in
-your own words in five words or fewer for short-answer questions. Write
-`defer Qn: <reason>` to defer a low-impact clarify question. Q1 (visual
-structure) and the scope questions (Q2, Q5) can't be deferred.
+[Answered on PR #52](https://github.com/PerfectThymeTech/copilot-north-star/pull/52#issuecomment-7694217328):
+Q1–Q5: A. See the [clarified requirements](./spec.md#clarifications).
 
 ## Q1: Diagram structure and reading
 
