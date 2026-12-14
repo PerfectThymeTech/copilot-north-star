@@ -1,7 +1,7 @@
 ---
 feature: 026-connector-configuration-guide
 issue: 26
-awaiting: human
+awaiting: agent
 clarify: passed
 clarify_rounds: 2
 plan: done
@@ -9,8 +9,8 @@ tasks: done
 analyze: passed
 analyze_passes: 2
 accepted_risks: 0
-approval: pending
-approved_by:
+approval: approved
+approved_by: marvinbuss
 implement: pending
 converge: pending
 converge_passes: 0
@@ -54,3 +54,4 @@ on the human's behalf.
 - 2026-12-14 — analyze pass 1: 3 finding(s) posted as questions (A1 sensitive retrieval, I1 roles, I2 licensing)
 - 2026-12-14 — analyze pass 1: Q1–Q3 answered A by @marvinbuss (PR #52 comment 7715509602); resolved A1, I1 and I2 in requirements and V1. Q4 and Q5 had no matching findings. Implementation approval remains pending.
 - 2026-12-14 — analyze passed after 2 pass(es); waiting for approval
+- 2026-12-14 — approved for implementation by @marvinbuss (PR #52 comment 7717940183)
