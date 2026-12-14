@@ -11,7 +11,8 @@
   'How this repository is built' process section; specs/013-main-readme), and
   the icon register and icon checks (specs/014-icon-coverage), and the engineering projects
   page, checked like a section page plus its portfolio rules (specs/015-engineering-projects),
-  and the Copilot settings register checks R1 to R7 (specs/023-copilot-settings-baseline).
+  the Copilot settings register checks R1 to R7 (specs/023-copilot-settings-baseline),
+  and SharePoint branch mappings (specs/030-sharepoint-oversharing-controls).
 .DESCRIPTION
   Failures make the script exit with code 1. Warnings are reported but do not fail the run.
   Requires PowerShell 7+. No external dependencies.
@@ -809,6 +810,41 @@ else {
         if ($c7 -ne 1) { Fail "Copilot settings register R7: '$n' has $c7 checkboxes starting with '${n}:' under '## Copilot settings register items' (exactly one)" }
       }
     }
+  }
+}
+
+# ---------- SharePoint oversharing controls (specs/030-sharepoint-oversharing-controls) ----------
+$oversharing = Read-Text (Join-Path $docs '05-security-compliance-responsible-ai/sharepoint-oversharing-controls.md')
+if (-not $oversharing) { Fail 'SharePoint O3: sharepoint-oversharing-controls.md is missing' }
+else {
+  # O3: compare only the decision tree immediately preceding the branch table.
+  $tree = [regex]::Match($oversharing, '(?m)^```mermaid\s+flowchart TD\b([^`]*)^```\s+^### Branch controls\s*$')
+  $branches = Get-CsrTable $oversharing 'Branch controls'
+  $edges = @{}
+  $mappings = @{}
+  foreach ($edge in [regex]::Matches($tree.Groups[1].Value, '-->[ \t]*(?:\|([^|\r\n]*)\|)?')) {
+    $label = $edge.Groups[1].Value.Trim()
+    if ($label -cnotmatch '^(B[0-9]{2,})\s+\S') {
+      Fail "SharePoint O3: missing branch ID or action on '$label'"
+      continue
+    }
+    $key = $Matches[1]
+    if ($edges.ContainsKey($key)) { Fail "SharePoint O3: duplicate tree branch '$key'" }
+    $edges[$key] = $true
+  }
+  if (-not $edges.Count) { Fail 'SharePoint O3: expected a decision tree with branch IDs immediately before Branch controls' }
+  if (-not $branches -or -not $branches.Rows.Count) { Fail 'SharePoint O3: missing Branch controls table or mappings' }
+  else {
+    foreach ($row in $branches.Rows) {
+      $key = $row[0]
+      if ($key -cnotmatch '^B[0-9]{2,}$') { Fail "SharePoint O3: invalid branch ID '$key'"; continue }
+      if ($mappings.ContainsKey($key)) { Fail "SharePoint O3: duplicate mapping for '$key'" }
+      if (-not $edges.ContainsKey($key)) { Fail "SharePoint O3: no tree branch for '$key'" }
+      $mappings[$key] = $true
+    }
+  }
+  foreach ($key in $edges.Keys) {
+    if (-not $mappings.ContainsKey($key)) { Fail "SharePoint O3: no control mapping for '$key'" }
   }
 }
 
