@@ -166,18 +166,20 @@ For each relevant label, run `Start-SPODataAccessGovernanceInsight -ReportEntity
 
 ```mermaid
 flowchart TD
+    accTitle: Choose a response for each site
+    accDescr: Verify a fix first. Review permanent boundaries annually. Temporary limits need approval and verification. Remove after a fix, renew with approval, or keep the limit and block on lapse.
     S["In wave scope"] -->|B01 Check exposure| T{"Above the remediation threshold?"}
-    T -->|B02 No| L["Assign lower risks and evidence gaps"]
+    T -->|B02 No| L["Track any lower risks and evidence gaps"]
     T -->|B03 Yes| F{"Can the owner fix it in time?"}
     F -->|B04 Yes| V["Correct and verify permissions"]
     F -->|B05 No| P{"Must access stay limited to a group?"}
-    P -->|B06 Yes| A["Approve permanent restriction and review annually"]
+    P -->|B06 Yes| A["Verify permanent restriction and review annually"]
     P -->|B07 No| D{"Is timely discovery protection sufficient?"}
     D -->|B08 Yes| H["Approve temporary discovery limit"]
     D -->|B09 No| G{"Allowed group verified?"}
     G -->|B10 No| X["Block uncovered high risk"]
     G -->|B11 Yes| R["Approve temporary access limit"]
-    H -->|B12 Apply| E{"Owner, approval, expiry within 90 days and effect verified?"}
+    H -->|B12 Apply| E{"Owner, approval, 90-day cap and effect verified?"}
     R -->|B13 Apply| E
     E -->|B14 No| X
     E -->|B15 Yes| C{"Underlying fix verified?"}
@@ -192,11 +194,11 @@ flowchart TD
 | ID | Control or command | Runbook step |
 |---|---|---|
 | B01 | DSPM and Data access governance reports | 1 |
-| B02 | Check label evidence in Manage Access review and record follow-up | 1 |
+| B02 | Compare the file label with grants in Manage Access; record follow-up | 1 |
 | B03 | Initiate site access review | 2 |
 | B04 | Site reviews > Manage Access > Complete review; verify the grant | 2–3 |
 | B05 | Check site permissions against the intended audience | 3 |
-| B06 | Restricted site access; record permanent RAC in the annex | 3, 5 |
+| B06 | Restricted site access; verify approved permanent RAC and log the annual group review | 3, 5 |
 | B07 | Check RCD propagation time and direct access needs | 3 |
 | B08 | Approve the RCD exception | 3 |
 | B09 | Check allowed group membership for RAC | 3 |
@@ -235,7 +237,7 @@ flowchart TD
 4. Verify the outcome and record the wave decision.
 5. Check the exception register for removal, renewal or lapse.
 
-**Legend**: Numbered boxes show the runbook steps from left to right. Icons use the [icon register](../12-appendix/icon-register.md) [S-002], [S-559].
+**Legend**: Numbered boxes show the runbook steps from left to right. The locked document means temporary discovery protection (RCD); the shield means group access control (RAC). See the [icon register](../12-appendix/icon-register.md) [S-002], [S-559].
 
 **Caption**: Decide when a site has enough evidence for rollout and who must follow up.
 
