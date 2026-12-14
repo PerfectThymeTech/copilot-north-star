@@ -2,7 +2,7 @@
 feature: 024-agent-365-settings-baseline
 gate: clarify
 round: 2
-status: open
+status: answered
 ---
 
 # Open questions: clarify round 2

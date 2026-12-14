@@ -1,9 +1,9 @@
 ---
 feature: 024-agent-365-settings-baseline
 issue: 24
-awaiting: human
-clarify: in-progress
-clarify_rounds: 1
+awaiting: agent
+clarify: passed
+clarify_rounds: 2
 plan: pending
 tasks: pending
 analyze: pending
@@ -47,3 +47,5 @@ on the human's behalf.
 - 2026-12-13 — clarify round 1: 5 question(s) posted
 - 2026-12-14 — clarify round 1: 5 answered, 0 deferred (Q1–Q5: A, PR #51 comment 7714364254)
 - 2026-12-14 — clarify round 2: 5 question(s) posted
+- 2026-12-14 — clarify round 2: 5 answered, 0 deferred (Q1–Q5: A, PR #51 comment 7715499647)
+- 2026-12-14 — clarify passed after 2 round(s); fresh scan found no remaining questions
