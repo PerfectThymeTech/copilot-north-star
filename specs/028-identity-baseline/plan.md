@@ -13,7 +13,7 @@ Give platform owners one section 05 page to configure Conditional Access, assign
 - **Format and storage**: GitHub Markdown, inline Mermaid and editable draw.io SVG with uncompressed XML. Reuse registered icons; never commit standalone assets.
 - **Dependencies**: [contributing conventions](../../docs/contributing.md), Microsoft Learn and appendix registers. No new packages or services.
 - **Testing**: PowerShell 7 `pwsh -File tools/validate-docs.ps1` and [named review checks](quickstart.md). A reviewer must identify an agent's policy in under five minutes.
-- **Scope**: commercial cloud; eight minimum policy rows across four maturity stages, three agent patterns, one admin lane, one task matrix and one workflow. Keep group IDs and ranges outside the docs. No tenant restrictions design, Intune rules, agent lifecycle templates or Copilot Studio.
+- **Scope**: commercial cloud; at least nine policy rows across four maturity stages, three agent patterns, one admin lane, one task matrix and one workflow. Keep sign-in risk independent of the two High user risk rows: internal remediation and a guest/external block. Keep group IDs and ranges outside the docs. No tenant restrictions design, Intune rules, agent lifecycle templates or Copilot Studio.
 
 ## Constitution Check
 

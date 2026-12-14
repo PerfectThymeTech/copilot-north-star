@@ -17,7 +17,9 @@ Apply license checks before stage states. `Report-only` records impact but does 
 
 | Policy family | Foundation | Controlled pilot | Production | Scale |
 | --- | --- | --- | --- | --- |
-| User device, admin, sign-in risk, user risk (separate rows) | Report-only | On | On | On |
+| User device, admin, all-user sign-in risk (separate rows) | Report-only | On | On | On |
+| High user risk: internal users only → Require risk remediation (MFA strength, Every time) | Report-only | On | On | On |
+| High user risk: all guests and external users → Block (no session control) | Report-only | On | On | On |
 | App-only approval and High risk (separate rows) | Report-only | On | On | On |
 | Agent user, Medium and High | Report-only | Report-only | On | On |
 | Time-limited exception | Not created | Not created | Not created | Not created |

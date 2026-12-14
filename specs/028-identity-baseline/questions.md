@@ -2,15 +2,13 @@
 feature: 028-identity-baseline
 gate: analyze
 round: 1
-status: open
+status: answered
 ---
 
-# Open questions: analyze pass 1
+# Answered questions: analyze pass 1
 
-Answer on [PR #53](https://github.com/PerfectThymeTech/copilot-north-star/pull/53)
-with one comment such as `@copilot Q1: A`, or answer in a live session.
-This resolves a finding, not approval to implement. The [three rounds of
-clarification](spec.md#clarifications) are recorded in the spec.
+[Q1: A](https://github.com/PerfectThymeTech/copilot-north-star/pull/53#issuecomment-7715521044)
+resolves I1 in the [spec](spec.md#clarifications). Implementation approval is separate.
 
 ## Q1: High user risk for passwordless and external users
 
