@@ -3,7 +3,7 @@ title: Engineering projects
 section: 12-appendix
 status: foundation
 audience: [enterprise architect, platform owner, program lead, cost owner, security and compliance reviewer, business-unit governance lead]
-last-reviewed: 2026-12-05
+last-reviewed: 2026-12-14
 diagram-style: reference
 length-justification: The portfolio keeps every project's gaps, roadmap fields, work steps, and Copilot and Cowork answer on one page, so the program lead can turn assessment gaps into roadmap items from one reading.
 owner: enterprise architect
@@ -94,7 +94,7 @@ Every active project once, in id order; the id links to its entry.
 | Owner | security and compliance reviewer |
 | Stage | Foundation |
 | Gate criteria | Foundation mandatory controls: oversharing assessment; also Controlled pilot governance: pilot oversharing remediated, including the sources of pilot connectors |
-| Dependencies | [section 05 control baseline](../05-security-compliance-responsible-ai/control-baseline.md) |
+| Dependencies | [Section 05 control baseline](../05-security-compliance-responsible-ai/control-baseline.md); [SharePoint oversharing controls](../05-security-compliance-responsible-ai/sharepoint-oversharing-controls.md) |
 | Effort | L |
 | Success measure | [SEC-L](../09-measurement-kpis/kpi-catalog.md) (2) wave sites remediated |
 | Class | Combined |
@@ -103,9 +103,9 @@ Every active project once, in id order; the id links to its entry.
 **Work steps**:
 
 1. Tool: Purview DSPM runs the default top-100 assessment plus custom assessments for other wave SharePoint sites, exported before results expire after 30 days [S-106].
-2. Copilot or Cowork: Copilot in Excel ranks the exported sites into a remediation plan per wave, from site-level counts only; the security and compliance reviewer reviews it before use [S-569].
+2. Copilot or Cowork: Copilot in Excel ranks sites for investigation from exported counts only [S-569]. The reviewer checks file labels and actual grants before assigning risk.
 3. Copilot or Cowork: Copilot Cowork drafts each site owner's remediation request from the plan, and the security and compliance reviewer approves every send [S-021].
-4. Person: Each [site owner](../05-security-compliance-responsible-ai/oversharing-remediation.md) fixes permissions; the security and compliance reviewer re-runs the assessment and records the result.
+4. Person: Site owners fix permissions. The reviewer follows the [site remediation runbook](../05-security-compliance-responsible-ai/sharepoint-oversharing-controls.md#site-remediation-runbook) to verify fixes or temporary protection, record the wave decision and reconcile the next reports.
 
 **Cost consideration**: Cowork credits fall under the spending policy that already covers each person; no figures (section 03 forecast).
 
@@ -481,7 +481,7 @@ Content-only gaps that Copilot or Cowork can draft for a named reviewer; they ar
 | Policy texts and attestation records ([Policy framework](../04-governance-operating-model/policy-framework.md)) | Copilot in Word drafts the policy texts and the attestation form from the policy framework; each policy area's owner reviews its text [S-570] | AI council |
 | Framework-specific control mappings and evidence templates ([Data governance oversight](../04-governance-operating-model/data-governance-oversight.md), [Compliance and privacy](../05-security-compliance-responsible-ai/compliance-and-privacy.md), [Data protection](../05-security-compliance-responsible-ai/data-protection.md)) | Researcher agent drafts a cited mapping and evidence template per framework [S-566] | security and compliance reviewer |
 | Incident runbooks and admin contact lists ([Incident response](../05-security-compliance-responsible-ai/incident-response.md)) | Copilot in Word drafts the runbooks from the incident response page; contact lists stay manual [S-570] | security and compliance reviewer |
-| Site remediation runbook ([Oversharing remediation](../05-security-compliance-responsible-ai/oversharing-remediation.md)) | Copilot in Word drafts the runbook from the oversharing remediation page [S-570] | security and compliance reviewer |
+| Local evidence annex for the [site remediation runbook](../05-security-compliance-responsible-ai/sharepoint-oversharing-controls.md#site-remediation-runbook) | Copilot in Word drafts a blank evidence template [S-570]. The reviewer records actual sites, groups and verification results only in the restricted annex. | security and compliance reviewer |
 | Responsible AI assessment templates ([Responsible AI](../05-security-compliance-responsible-ai/responsible-ai.md)) | Copilot Notebooks drafts the templates and a worked example per scenario, grounded in the responsible AI page [S-568] | security and compliance reviewer |
 
 ### Engineering projects: Microsoft product gaps
