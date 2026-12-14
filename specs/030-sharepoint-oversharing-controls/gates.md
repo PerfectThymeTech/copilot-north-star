@@ -1,9 +1,9 @@
 ---
 feature: 030-sharepoint-oversharing-controls
 issue: 30
-awaiting: human
+awaiting: agent
 clarify: in-progress
-clarify_rounds: 0
+clarify_rounds: 1
 plan: pending
 tasks: pending
 analyze: pending
@@ -16,7 +16,7 @@ converge: pending
 converge_passes: 0
 converge_gap_passes: 0
 review_rounds: 0
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # Gate ledger: 030-sharepoint-oversharing-controls
@@ -45,3 +45,4 @@ on the human's behalf.
 
 - 2026-12-13 — specified from issue #30; facts checked on Microsoft Learn 2026-12-13
 - 2026-12-13 — clarify round 1: 5 question(s) posted
+- 2026-12-14 — clarify round 1: 5 answered, 0 deferred
