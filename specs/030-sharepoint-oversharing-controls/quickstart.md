@@ -7,10 +7,10 @@ with Mermaid and SVG support. From the repository root run:
 pwsh -File tools/validate-docs.ps1
 ```
 
-Expect exit 0, no failures or new warnings. During implementation, before
-adding the corresponding data, show O1 fails for a missing control, O2 for
-a missing rationale or revalidation entry, and O3 for a branch without a
-mapping. Restore valid content and rerun. No tenant, credentials or live
+Expect exit 0, no failures or new warnings. During implementation, test
+each check locally by omitting an entry: a control for O1, a rationale or
+revalidation entry for O2, and a branch mapping for O3. Confirm each check
+fails, restore the entry and rerun before committing. No tenant, credentials or live
 PowerShell administration commands are needed.
 
 ## Acceptance walkthrough
@@ -30,7 +30,10 @@ Use only sample data. Record the observed outcome against each scenario.
    after fixes or effective RCD; never recommend enabling RSS.
 3. **Site owner and platform owner (US2, SC-003–004).** Start at least 20
    business days ahead. At 10 unanswered days escalate for five; escalate
-   ownerless sites immediately. For discovery only, verify RCD in time.
+   ownerless sites immediately. For discovery only, check the runbook cites
+   both RCD sources. A recently accessed file still found in organization-wide
+   search or Copilot discovery means no coverage, even with RCD enabled.
+   Summarizing an already open file doesn't test propagation.
    For a delayed large site or actual access restriction, verify the group
    and stopgap RAC. No verified group or no effect means no coverage.
    A restriction doesn't complete the review.

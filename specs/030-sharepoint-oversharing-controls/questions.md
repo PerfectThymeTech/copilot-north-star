@@ -2,17 +2,13 @@
 feature: 030-sharepoint-oversharing-controls
 gate: analyze
 round: 1
-status: open
+status: answered
 ---
 
-# Open questions: analysis pass 1
+# Answered questions: analysis pass 1
 
-All [three clarification rounds](spec.md#clarifications) are integrated.
-These questions concern the [plan](plan.md) and [tasks](tasks.md), not
-approval to implement. Reply on PR #54 in one comment starting with
-`@copilot`, for example `@copilot Q1: A, Q2: B, Q3: A`, or answer in a
-live session. Use a letter, `yes` for the recommendation, or your own
-resolution in at most ten words. High findings require a fix.
+[Pass 1 answers](https://github.com/PerfectThymeTech/copilot-north-star/pull/54#issuecomment-7714406208):
+Q1: A, Q2: A, Q3: A. See [tasks](tasks.md) and [clarifications](spec.md#clarifications).
 
 ## Q1: Publishing a complete page
 
