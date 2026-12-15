@@ -1657,3 +1657,14 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Some changes require multiple operators. Approval delays and licensing gaps can postpone work; neither manual review nor an emergency account substitutes for activation.
 - **Affects**: 05-security-compliance-responsible-ai (D-05-06, D-05-25, D-05-26), 12-appendix (engineering projects)
 - **Sources**: [S-064], [S-084], [S-095], [S-101], [S-591], [S-635], [S-638], [S-639], [S-640], [S-641], [S-642], [S-643], [S-644], [S-649]
+
+## DR-147 – Consent for MCP servers and connectors
+
+- **Status**: accepted
+- **Date**: 2026-12-15
+- **Context**: The built-in low-impact option includes tenant-registered apps. MCP registration approval doesn't grant tenant-wide consent, and a reviewer isn't necessarily authorized to grant permissions.
+- **Options considered**: Use the built-in policy; require admin consent for everything; restrict self-consent with a custom policy and review requests centrally.
+- **Decision**: Section 05 owns [consent and evidence](../05-security-compliance-responsible-ai/identity-baseline.md#consent-and-evidence). Require both a verified publisher and low-impact delegated permissions. Enable the admin consent workflow with the platform owner and security and compliance reviewer, notifications, reminders and 14-day expiry. Apply DR-146 to grants. Microsoft Graph application permissions require AI council approval before a designated Global Administrator grants them in the workflow.
+- **Consequences**: Internal apps may need review. Missing evidence or approval prevents a grant. Expired requests need resubmission, even if tier review is still underway.
+- **Affects**: 05-security-compliance-responsible-ai, 06-extensibility
+- **Sources**: [S-084], [S-109], [S-643], [S-644], [S-645], [S-651], [S-652]

@@ -11,7 +11,7 @@ length-justification: Keeping policy definitions, licensing gates, sign-in tests
 
 ## Summary
 
-Start with the identity in the token, not the name of the app. A delegated request is a user's request. A background agent using its own identity needs two independent checks: approval and risk. An agent with a user account needs a separate policy. Check licenses first, observe sign-ins in report-only mode and enforce only after confirming the intended resource and subject.
+Start with the identity in the token, not the name of the app. A delegated request is a user's request. A background agent using its own identity needs two independent checks: approval and risk. An agent with a user account needs a separate policy. Check licenses first, observe sign-ins in report-only mode and enforce only after confirming the intended resource and subject. For MCP servers and connectors, check [consent and evidence](#consent-and-evidence) before deployment.
 
 ## Purpose and audience
 
@@ -135,11 +135,41 @@ License eligible holders, approvers, people under review and reviewers. Microsof
 - For **Group**, assign a dedicated cloud security group to the Purview role group in the commercial cloud. Make membership eligible through PIM for Groups, not by direct Purview assignment. Use a separate group with just the view-only role for DLP readers. Exclude dynamic, synchronized and restricted management administrative unit groups. Remove overlapping grants that would retain access after expiry [S-635], [S-636], [S-649], [S-656].
 - Quarterly, the security and compliance reviewer reconciles active and eligible assignments with the AI council's approved list. Record removals and require a fresh decision before renewal. Review group membership manually; automated PIM for Groups reviews are preview and require ID Governance or Entra Suite, not P2 alone (verified 2026-12-15) [S-640], [S-641], [S-650].
 
+### Consent and evidence
+
+Use these settings at every stage ([DR-147](../12-appendix/decision-log.md#dr-147--consent-for-mcp-servers-and-connectors)). The platform owner coordinates setup. Look up each operation separately in [Admin tasks](#admin-tasks). The setting names also identify the [rationale](#recommendation-rationale).
+
+| Setting | North Star value | Admin task | Sources |
+|---|---|---|---|
+| Permission classification | Low only for reviewed delegated permissions that don't require admin consent | Classify eligible delegated permissions as low impact | [S-652] |
+| User consent | Verified publisher AND low-impact delegated permissions only | Configure and assign the user consent policy via Microsoft Graph | [S-109], [S-651] |
+| Admin consent workflow | On | Enable the admin consent workflow | [S-643] |
+| Reviewers | `<consent-reviewers>`: platform owner and security and compliance reviewer | Enable the admin consent workflow | [S-643] |
+| Email notifications | On | Enable the admin consent workflow | [S-643] |
+| Expiry reminders | On | Enable the admin consent workflow | [S-643] |
+| Request expiry | 14 days | Enable the admin consent workflow | [S-643] |
+| Ordinary grant | Designated Cloud Application Administrator after tier approval | Grant ordinary admin consent in the workflow | [S-644], [S-645] |
+| Graph application grant | Designated Global Administrator after prior AI council approval | Grant Microsoft Graph application permissions in the workflow | [S-643], [S-644] |
+
+1. **Set the user boundary.** The built-in low-impact option also admits tenant-registered apps. Use a custom permission grant policy with one include condition set: `permissionType` = `delegated`, `permissionClassification` = `low`, `clientApplicationsFromVerifiedPublisherOnly` = `true`. Read the current authorization policy first. Assign the custom policy for user self-consent, remove broader self-consent allowances and preserve unrelated assignments. Test that an unverified tenant app can't obtain user consent [S-109], [S-651].
+2. **Configure requests.** As Global Administrator, open **Entra ID → Enterprise apps → Consent and permissions → Admin consent settings**. Apply the workflow rows above, save and verify with a test request. Assign reviewers before intake: new reviewers can't act on earlier requests. Reviewer membership alone grants no consent rights [S-643].
+3. **Separate registration from consent.** For an MCP server, record the AI Administrator's registration decision in **Agents → Tools → Requests** (preview, verified 2026-12-15). Approval doesn't replace the required tenant-wide Entra consent [S-084]. For a connector, check the actual permissions requested. When admin consent is needed, submit the request from the app's consent prompt. Don't deploy while a required grant is missing [S-643].
+4. **Decide before granting.** The security and compliance reviewer checks the evidence below and approves access for sensitive connectors. Observe [separation of duties](../04-governance-operating-model/approvals-and-exceptions.md#approval-separation-of-duties) and obtain the [tier owner's decision](../04-governance-operating-model/approvals-and-exceptions.md#approval-workflow-by-tier). If **any Microsoft Graph application permission** is requested, obtain prior AI council approval regardless of tier. A designated reviewer opens **Enterprise apps → Activity → Admin consent requests → My Pending** and compares the full permission list with the approved scope. Deny incomplete or mismatched requests with a reason. Never grant on missing approval or expiry; submit a new request after expiry [S-643], [S-644].
+5. **Grant only the approved scope.** The designated reviewer activates the grant role above using its [PIM profile](#privileged-identity-management). On E3 without PIM, use the named, quarterly reviewed assignment for ordinary grants in an existing workflow. Workflow setup and Graph application grants are **blocked**. Don't substitute direct tenant consent or recovery accounts [S-643], [S-644], [S-645].
+
+**Evidence checklist** — keep one record per request. Complete the first four checks before granting; close the record even for denial or expiry.
+
+- [ ] **Request**: request owner, app and publisher, verification status, connector or MCP registration, business purpose and intended audience.
+- [ ] **Permissions**: target API, delegated versus application permissions, need for each scope and least privilege review against narrower alternatives.
+- [ ] **Data**: data classification and residency, Purview DLP and oversharing review, responsible AI assessment and risk tier.
+- [ ] **Decision**: reviewer, tier decision owner, dated approval or rejection and reason, prior AI council approval for Graph application permissions, request expiry and revocation owner.
+- [ ] **Outcome**: grant evidence (actor, active role, time and actual permissions) or no-grant reason, and audit location. Request expiry isn't a revocation plan for an existing grant.
+
 ### Recommendation rationale
 
-Each row covers the named policy's scope, controls and timing. **Operational** changes to existing group membership or timing within a stage need the platform owner and security and compliance reviewer. **Exception** means an AI council decision under the process above, including any weaker grant, wider exclusion or unmanaged access. Neither route substitutes for licensing.
+Each key identifies a policy, admin task group, activation profile or consent setting. **Operational** changes to existing group membership or timing within a stage need the platform owner and security and compliance reviewer. **Exception** means an AI council decision under the process above, including any weaker grant, wider exclusion or unmanaged access. Neither route substitutes for licensing.
 
-| Policy key | Enterprise reason | Trade-off | When to deviate and who approves |
+| Key | Enterprise reason | Trade-off | When to deviate and who approves |
 |---|---|---|---|
 | Copilot-MFA-Device | Cover both audiences without extra session prompts. | Unmanaged devices lose access; the fallback affects other apps. | A critical unmanaged workflow requires an exception. |
 | Users-SignInRisk | Challenge suspicious attempts across services. | Repeated prompts can interrupt guests. | Adjust rollout timing for failed trust tests: operational. |
@@ -150,9 +180,6 @@ Each row covers the named policy's scope, controls and timing. **Operational** c
 | BlockHighRisk | Stop compromised identities even after approval. | A false positive interrupts automation. | Adjust activation timing for impact testing: operational; keep approval exclusions empty. |
 | BlockRisk | Test account-specific targeting through pilot before blocking. | Risk is observed, not blocked, during pilot. | Accelerate testing after an incident: operational. |
 | Exception | Bound exposure to the approved location and time. | Requires monitoring and removal. | Renew only for a continuing documented need: new exception. |
-
-| Task or profile key | Enterprise reason | Trade-off | When to deviate and who approves |
-|---|---|---|---|
 | Review | Inspect evidence without changing the control. | Some views are incomplete. | If a required view is missing, the AI council approves a documented broader reader. |
 | AI | Keep AI operations with the AI service owner. | The role spans multiple AI services. | When Learn supports a narrower task role, the AI council approves the switch. |
 | Workload | Delegate to the service that owns the control. | Cross-service changes need handoffs. | Where a documented scoped role covers the operation, the AI council approves narrower delegation. |
@@ -163,6 +190,15 @@ Each row covers the named policy's scope, controls and timing. **Operational** c
 | Restricted | Independent approval and a short window limit tenant-wide exposure. | An unavailable approver delays work. | For coverage gaps, change approver membership through operational approval; never self-approve. |
 | Quarterly review and Named fallback | Remove stale grants even without PIM. | Manual review leaves standing privilege between checks. | After a role change, the platform owner and security and compliance reviewer bring the review forward. |
 | Recovery accounts | Keep an independent recovery path if activation fails. | Standing privilege needs separate monitoring. | If recovery testing fails, the AI council approves replacement, never routine use. |
+| Permission classification | Limit self-service to reviewed scopes. | Each new scope needs review. | After a data-use change, the AI council approves removing a low classification. |
+| User consent | Require publisher assurance as well as limited access. | Even internal apps may need review. | For regulated workloads the AI council can require admin consent for all apps. |
+| Admin consent workflow | Keep decisions and grants traceable. | Requests can delay deployment. | If intake fails, the AI council can pause onboarding, not bypass approval. |
+| Reviewers | Combine operational and data protection expertise. | Both functions need cover. | For absence or turnover, replace members through operational approval. |
+| Email notifications | Alert reviewers when work arrives. | Adds mail volume. | If delivery fails, the platform owner and security and compliance reviewer add queue checks. |
+| Expiry reminders | Surface requests at risk of lapsing. | Reminders can duplicate follow-up. | For time-critical releases the platform owner and security and compliance reviewer add earlier follow-up. |
+| Request expiry | Limit decisions based on stale evidence. | Longer tier reviews may require resubmission. | For rapidly changing scopes the AI council can shorten the window. |
+| Ordinary grant | Keep routine grants out of the most privileged role. | Delegated permissions still need scope review. | For unusually broad access the AI council can require its own prior approval. |
+| Graph application grant | Separate business approval from the tenant-wide grant. | Two decisions can delay deployment. | If a delegated scope suffices, the AI council can return the request for redesign, never waive approval. |
 
 ## Diagrams
 

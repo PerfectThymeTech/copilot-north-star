@@ -41,7 +41,7 @@
 
 **Goal and independent test**: Follow either procedure to one consent decision and evidence checklist; run V5.
 
-- [ ] T012 [US4] Add user consent, workflow, reviewer and grant responsibilities, reminders, expiry, E3 restrictions, evidence and rationale to `docs/05-security-compliance-responsible-ai/identity-baseline.md` per [data-model.md](data-model.md) `Consent setting.setting name`, `Consent setting.value`, `Consent setting.reviewers`, `Consent setting.decision owner` and `Consent setting.grant role`. Register sources and link the decision in `docs/12-appendix/source-register.md` and `docs/12-appendix/decision-log.md`. (FR-005/006/011/019)
+- [X] T012 [US4] Add user consent, workflow, reviewer and grant responsibilities, reminders, expiry, E3 restrictions, evidence and rationale to `docs/05-security-compliance-responsible-ai/identity-baseline.md` per [data-model.md](data-model.md) `Consent setting.setting name`, `Consent setting.value`, `Consent setting.reviewers`, `Consent setting.decision owner` and `Consent setting.grant role`. Register sources and link the decision in `docs/12-appendix/source-register.md` and `docs/12-appendix/decision-log.md`. (FR-005/006/011/019)
 - [ ] T013 [P] [US4] Link both MCP hosting and connector recommendations in `docs/06-extensibility/connectors-and-actions.md` to `#consent-and-evidence` on the baseline. Check each rendered link independently. (FR-012)
 - [ ] T014 [P] [US4] Add I3 coverage to `tools/validate-docs.ps1` for role/profile relationships, consent evidence and recommendation keys. Verify the negative fixtures in `specs/028-identity-baseline/contracts/baseline.md`, then restore. (FR-005/006/009–011)
 

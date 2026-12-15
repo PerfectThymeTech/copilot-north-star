@@ -74,3 +74,5 @@ on the human's behalf.
 - 2026-12-15 — implement session: T009–T011 (Phase 5: User Story 3 — Approve roles and activation (P3))
 - 2026-12-15 — T009–T011: V4 document walkthrough checked 33 operations, profile and rationale links, independent one-hour approvals and six blocked Global Administrator tasks on E3 without PIM. Validator clean. No tenant test.
 - 2026-12-15 — paused after T011: Phase 5: User Story 3 — Approve roles and activation (P3) done
+- 2026-12-15 — resumed: T012
+- 2026-12-15 — implement session: T012–T014 (Phase 6: User Story 4 — Route consent requests (P3))
