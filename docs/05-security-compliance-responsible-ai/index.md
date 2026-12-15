@@ -56,7 +56,7 @@ Microsoft's Zero Trust guidance for Copilot uses seven layers [S-107]; the secur
 
 ### Defaults at a glance
 
-North Star defaults, adjustable: multifactor authentication plus a compliant device for Copilot and Cowork; web search, Anthropic models, OpenAI-operated models, and Cowork browsing on with documented controls (Microsoft's own defaults differ for Cowork browsing and in the EU, EFTA, and UK) [S-115], [S-231], [S-549]; SpaceXAI models off until evaluated [S-550]; incident containment within 4 hours for Critical incidents; and responsible AI assessment depth scaled by risk tier.
+North Star defaults, adjustable: multifactor authentication plus a compliant device for Copilot and Cowork; web search, Anthropic models, OpenAI-operated models, and Cowork browsing on with documented controls; SpaceXAI models off until evaluated [S-550]; incident containment within 4 hours for Critical incidents; and responsible AI assessment depth scaled by risk tier. Microsoft documents Cowork browsing as off by default in GCC and does not state a worldwide tenant default [S-115], [S-657]. See [Compliance and privacy](./compliance-and-privacy.md) for Microsoft's model defaults [S-231], [S-549].
 
 ## Recommendations
 
@@ -156,6 +156,7 @@ Decision rights, risk tiers, exceptions, and the AI incident response role alloc
 - [S-114] Plan your Microsoft Entra Conditional Access deployment: https://learn.microsoft.com/en-us/entra/identity/conditional-access/plan-conditional-access
 - [S-117] Microsoft Copilot prompt defense in depth: https://learn.microsoft.com/en-us/copilot/plan/copilot-prompt-defense-in-depth
 - [S-115] Copilot Cowork local browser tasks: https://learn.microsoft.com/en-us/copilot/cowork/cowork-local-browser
+- [S-657] Manage local browser use for Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-manage-local-browser
 - [S-100] Use Microsoft Purview to manage data security & compliance for Microsoft 365 Copilot Cowork: https://learn.microsoft.com/en-us/purview/ai-copilot-cowork
 - [S-101] Microsoft Purview DLP for Microsoft 365 Copilot and Cowork: https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about
 - [S-102] Copilot controls security and governance: https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-controls/copilot-controls-security-governance
