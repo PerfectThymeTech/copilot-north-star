@@ -13,6 +13,10 @@ revalidation entry for O2, and a branch mapping for O3. Confirm each check
 fails, restore the entry and rerun before committing. No tenant, credentials or live
 PowerShell administration commands are needed.
 
+For O3, also insert `T -.-> F` on a new line in D-05-23 while leaving all
+existing branches and mappings intact. Expect an unsupported-statement failure.
+Use one labeled `-->` edge per line; remove the test edge before committing.
+
 ## Acceptance walkthrough
 
 Use only sample data. Record the observed outcome against each scenario.

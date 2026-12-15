@@ -905,8 +905,17 @@ else {
   $tree = [regex]::Match($oversharing, '(?m)^```mermaid\s+flowchart TD\b([^`]*)^```\s+^### Branch controls\s*$')
   $edges = @{}
   $mappings = @{}
-  foreach ($edge in [regex]::Matches($tree.Groups[1].Value, '-->[ \t]*(?:\|([^|\r\n]*)\|)?')) {
-    $label = $edge.Groups[1].Value.Trim()
+  # Match complete statements so alternate, chained or grouped edges cannot go uncounted.
+  $node = '[A-Za-z][A-Za-z0-9_]*(?:\["[^"]*"\]|\{"[^"]*"\})?'
+  $branchPattern = '^' + $node + '\s*-->\s*(?:\|([^|]*)\|\s*)?' + $node + '$'
+  foreach ($line in ($tree.Groups[1].Value -split '\r?\n')) {
+    $statement = $line.Trim()
+    if (-not $statement -or $statement -cmatch '^acc(?:Title|Descr):[^;]*$') { continue }
+    if ($statement -cnotmatch $branchPattern) {
+      Fail "SharePoint O3: unsupported decision tree statement '$statement'; use one --> branch per line"
+      continue
+    }
+    $label = if ($Matches.ContainsKey(1)) { $Matches[1].Trim() } else { '' }
     if ($label -cnotmatch '^(B[0-9]{2,})\s+\S') {
       Fail "SharePoint O3: missing branch ID or action on '$label'"
       continue
