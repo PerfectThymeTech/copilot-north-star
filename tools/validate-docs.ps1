@@ -850,11 +850,16 @@ else {
   $emergency = '`<emergency-access-accounts>`'
   $external = 'All guests and external users'
   # Compare the six configuration fields, not explanatory prose or citations.
+  $deviceScopes = @{
+    'Copilot-MFA-Device' = '`<copilot-and-cowork-users>` by wave', $emergency, 'Office 365 app group plus Weave / M365 Host App by ID', 'Any platform and location', 'MFA and compliant device', 'None (default lifetime)'
+    'Admins-AllResources-PhishResistantMFA-Device' = 'Matrix and recommended roles plus `<admins>`', $emergency, 'All resources', 'Any', 'Phishing-resistant MFA strength and compliant device', 'None (default lifetime)'
+  }
   $riskScopes = @{
     'Users-SignInRisk' = 'All users', $emergency, 'All resources', 'Medium and High sign-in risk', 'MFA strength', 'Every time'
     'Internal-UserRisk' = 'All users', "$emergency; $external", 'All resources', 'High user risk', 'Require risk remediation (MFA strength)', 'Every time (automatic)'
     'External-UserRisk' = $external, $emergency, 'All resources', 'High user risk', 'Block', 'None (blocked)'
   }
+  $humanScopes = $deviceScopes + $riskScopes
   $approvalBlock = 'Agents-AllResources-BlockUnapproved'
   $riskBlock = 'Agents-AllResources-BlockHighRisk'
   $accountBlock = 'AgentUsers-AllResources-BlockRisk'
@@ -863,13 +868,25 @@ else {
     $riskBlock = 'All agent identities including approved'
     $accountBlock = 'All agent users'
   }
-  $requiredPolicies = 'Copilot-MFA-Device', 'Admins-AllResources-PhishResistantMFA-Device', 'Exception-<name>'
-  foreach ($name in ($requiredPolicies + $riskScopes.Keys + $agentSubjects.Keys)) {
+  foreach ($name in (@('Exception-<name>') + $humanScopes.Keys + $agentSubjects.Keys)) {
     if (-not $byPolicy.ContainsKey($name)) { Fail "Identity I1: missing policy $name"; continue }
     $policy = $byPolicy[$name]
-    if ($riskScopes.ContainsKey($name)) {
+    if ($humanScopes.ContainsKey($name)) {
+      $isRisk = $riskScopes.ContainsKey($name)
       foreach ($i in 1..6) {
-        if ($policy[$i] -ne $riskScopes[$name][$i - 1]) { Fail "Identity I1: $name has incorrect $($policyColumns[$i])" }
+        $value = $policy[$i]
+        if ($i -eq 3 -and $name -eq 'Copilot-MFA-Device') {
+          $value = $value -replace '; \[[^\]]+\]\(#verify-the-resource-and-impact\)$', ''
+        }
+        if (!$isRisk -and $i -eq 6 -and $value -match '^None \((?:retain )?default lifetime\b[^)]*\)$') {
+          $value = 'None (default lifetime)'
+        }
+        if ($value -ne $humanScopes[$name][$i - 1]) { Fail "Identity I1: $name has incorrect $($policyColumns[$i])" }
+      }
+      $license = if ($isRisk) { 'P2 (E5)' } else { 'P1 (E3/E5)' }
+      $fallback = if ($isRisk) { 'Not created; weekly review' } else { 'Same' }
+      if ($policy[11] -ne $license -or $policy[12] -ne $fallback) {
+        Fail "Identity I1: $name requires License '$license' and E3 fallback '$fallback'"
       }
     }
 
