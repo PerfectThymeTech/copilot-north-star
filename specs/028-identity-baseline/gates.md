@@ -68,3 +68,5 @@ on the human's behalf.
 - 2026-12-15 — paused after T006: Phase 3: User Story 1 — Configure the policies (P1, MVP) done
 - 2026-12-15 — resumed: T007
 - 2026-12-15 — implement session: T007–T008 (Phase 4: User Story 2 — Check access patterns (P2))
+- 2026-12-15 — T007–T008: V2/V3 document walkthroughs checked subject, audience, policy and license cases. Both diagrams rendered in color and grayscale; editable labels match the SVG. No timed human review or tenant test.
+- 2026-12-15 — paused after T008: Phase 4: User Story 2 — Check access patterns (P2) done
