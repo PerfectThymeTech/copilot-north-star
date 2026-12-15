@@ -1649,18 +1649,23 @@ Architecture and policy decisions, including differences found between the resea
 - **Affects**: 04-governance-operating-model, 05-security-compliance-responsible-ai, 06-extensibility, 08-integration-workflows, 10-roadmap-maturity, 11-continuous-evaluation
 - **Sources**: [S-163], [S-164], [S-274], [S-331] (verified 2026-12-14)
 
-## DR-146 – Admin roles and activation limits
+## DR-146 – Evidence and controls for SharePoint oversharing waves
 
 - **Status**: accepted
-- **Date**: 2026-12-15
-- **Context**: A single admin role per product overgrants access. An AI Administrator can change who requests a spending policy but can't create one. Designating a consent reviewer doesn't authorize a grant. E3 without Privileged Identity Management (PIM) can't enforce activation limits.
-- **Options considered**: Standing product administrators; one activation window for every role; task-specific roles with shorter, independently approved activation for the two most privileged roles.
-- **Decision**: The AI council approves holders against the section 05 [admin task matrix](../05-security-compliance-responsible-ai/identity-baseline.md#admin-tasks). Use readers for inspection and Global Administrator only where Learn requires it. Separate spending policy creation from edits, registration from consent, and workflow setup from grants.
-  - With PIM, make assignments eligible for 12 months. Require MFA and justification on activation. Limit activation to four hours, except Global Administrator and Privileged Role Administrator: one hour with independent approval from `<pim-approvers>`. Activate Purview DLP access through group membership. Review access quarterly.
-  - Without PIM, review named active non-Global Administrator assignments manually each quarter. Block routine Global Administrator work until licensed, including enabling the consent workflow and granting Microsoft Graph application permissions in it. Reserve both emergency accounts for recovery.
-- **Consequences**: Some changes require multiple operators. Approval delays and licensing gaps can postpone work; neither manual review nor an emergency account substitutes for activation.
-- **Affects**: 05-security-compliance-responsible-ai (D-05-06, D-05-25, D-05-26), 12-appendix (engineering projects)
-- **Sources**: [S-064], [S-084], [S-095], [S-101], [S-591], [S-635], [S-638], [S-639], [S-640], [S-641], [S-642], [S-643], [S-644], [S-649]
+- **Date**: 2026-12-14
+- **Context**: The [oversharing wave](../05-security-compliance-responsible-ai/oversharing-remediation.md#oversharing-wave-process) needs a consistent way to distinguish exposure from a broad grant, verify a fix between reports and decide when an interim restriction counts toward closure (DR-062, [S-096]).
+- **Options considered**: Restrict every broadly shared site, wait for a new report after every fix, or match each grant to the affected file and verify changes directly. The first disrupts legitimate collaboration; the second ties wave timing to report availability.
+- **Decision**: Keep the seven-step wave and its closure criterion. Put operator instructions in a linked section 05 baseline. The following thresholds and deadlines are North Star decisions, not Microsoft defaults.
+  - **Rate the grant.** Only unintended access to files labeled Confidential or higher triggers remediation on report evidence. Broad exposure is high; exposure to unintended named users or groups is medium. Broad access to confirmed unlabeled files is low. If the label report is unavailable and the owner can't confirm a broadly shared file's label, record a medium evidence gap, not confirmed exposure. Assign an owner and due date to all medium and low findings.
+  - **Verify the fix.** Between runs, use a content management assessment and permissions snapshot each at most 30 days old, plus fresh activity reports. A pre-fix snapshot can't verify a fix. Check current permissions and links, date the evidence and reconcile it at the first eligible rerun. Separately, export custom Purview DSPM results before their 30-day expiry [S-106].
+  - **Limit discovery.** Prefer fixing permissions. For discovery alone, use temporary Restricted Content Discovery (RCD) if it takes effect in time. The feature article includes recently accessed files [S-658], unlike the license summary [S-092]. Verify actual organization-wide search and Copilot results, not the setting or use of an open document.
+  - **Limit access.** If access must narrow or RCD will be late, use temporary Restricted Access Control (RAC) only with a reviewer-verified group. Membership doesn't grant permission [S-659]. For a site restricted by design, the security and compliance reviewer approves permanent RAC and the site owner records it in the annex and reviews the group annually. For OneDrive, remove broad links directly, without a temporary exception.
+  - **Retire Restricted SharePoint Search.** New enablement has been blocked since 2026-07-31 [S-660]. Fix affected sites or verify interim RCD before turning it off.
+  - **Track approval separately from protection.** Require an owner, compensating controls and an [AI council exception](../04-governance-operating-model/approvals-and-exceptions.md#exception-process) of at most 90 days for RCD or stopgap RAC. Bring it back at least 20 business days before expiry. Renewal needs a new approval. If approval lapses before the fix, keep the restriction, record an open high finding and block the next wave until fixed. Remove temporary restrictions only after verifying the fix.
+  - **Stage enforcement.** Start with Specific people and View at Foundation to limit unintended grants. Simulate ownership, inactivity and attestation policies at Foundation and before each Controlled pilot wave. Review the impact before activating all three at Production and keeping them active at Scale [S-092].
+- **Consequences**: The label threshold can miss sensitive but unlabeled files. Tracking lower-rated findings keeps that risk visible. Simulation delays enforcement but reduces unintended site locks. A restriction never completes an owner review: pending reviews and high findings without a verified fix or effective, actively approved coverage each block closure.
+- **Affects**: 04-governance-operating-model (exceptions), 05-security-compliance-responsible-ai (oversharing remediation, D-05-11, D-05-12), 10-roadmap-maturity (Foundation evidence), 12-appendix (EP-01)
+- **Sources**: [S-092], [S-096], [S-106], [S-658], [S-659], [S-660]
 
 ## DR-147 – Consent for MCP servers and connectors
 
@@ -1668,7 +1673,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Date**: 2026-12-15
 - **Context**: The built-in low-impact option includes tenant-registered apps. MCP registration approval doesn't grant tenant-wide consent, and a reviewer isn't necessarily authorized to grant permissions.
 - **Options considered**: Use the built-in policy; require admin consent for everything; restrict self-consent with a custom policy and review requests centrally.
-- **Decision**: Section 05 owns [consent and evidence](../05-security-compliance-responsible-ai/identity-baseline.md#consent-and-evidence). Require both a verified publisher and low-impact delegated permissions. Enable the admin consent workflow with the platform owner and security and compliance reviewer, notifications, reminders and 14-day expiry. Apply DR-146 to grants. Microsoft Graph application permissions require AI council approval before a designated Global Administrator grants them in the workflow.
+- **Decision**: Section 05 owns [consent and evidence](../05-security-compliance-responsible-ai/identity-baseline.md#consent-and-evidence). Require both a verified publisher and low-impact delegated permissions. Enable the admin consent workflow with the platform owner and security and compliance reviewer, notifications, reminders and 14-day expiry. Apply DR-149 to grants. Microsoft Graph application permissions require AI council approval before a designated Global Administrator grants them in the workflow.
 - **Consequences**: Internal apps may need review. Missing evidence or approval prevents a grant. Expired requests need resubmission, even if tier review is still underway.
 - **Affects**: 05-security-compliance-responsible-ai, 06-extensibility
 - **Sources**: [S-084], [S-109], [S-643], [S-644], [S-645], [S-651], [S-652]
@@ -1685,3 +1690,16 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Other apps can require compliant devices under the fallback. Weekly E3 review cannot enforce risk policies. E3 plus Agent 365 without P2 blocks even approved app-only agents from pilot and admits no agent users.
 - **Affects**: 05-security-compliance-responsible-ai (D-05-25, D-05-26), 08-integration-workflows
 - **Sources**: [S-113], [S-114], [S-244], [S-312], [S-322], [S-618], [S-619], [S-622], [S-623], [S-627], [S-629], [S-630], [S-637]
+
+## DR-149 – Admin roles and activation limits
+
+- **Status**: accepted
+- **Date**: 2026-12-15
+- **Context**: A single admin role per product overgrants access. An AI Administrator can change who requests a spending policy but can't create one. Designating a consent reviewer doesn't authorize a grant. E3 without Privileged Identity Management (PIM) can't enforce activation limits.
+- **Options considered**: Standing product administrators; one activation window for every role; task-specific roles with shorter, independently approved activation for the two most privileged roles.
+- **Decision**: The AI council approves holders against the section 05 [admin task matrix](../05-security-compliance-responsible-ai/identity-baseline.md#admin-tasks). Use readers for inspection and Global Administrator only where Learn requires it. Separate spending policy creation from edits, registration from consent, and workflow setup from grants.
+  - With PIM, make assignments eligible for 12 months. Require MFA and justification on activation. Limit activation to four hours, except Global Administrator and Privileged Role Administrator: one hour with independent approval from `<pim-approvers>`. Activate Purview DLP access through group membership. Review access quarterly.
+  - Without PIM, review named active non-Global Administrator assignments manually each quarter. Block routine Global Administrator work until licensed, including enabling the consent workflow and granting Microsoft Graph application permissions in it. Reserve both emergency accounts for recovery.
+- **Consequences**: Some changes require multiple operators. Approval delays and licensing gaps can postpone work; neither manual review nor an emergency account substitutes for activation.
+- **Affects**: 05-security-compliance-responsible-ai (D-05-06, D-05-25, D-05-26), 12-appendix (engineering projects)
+- **Sources**: [S-064], [S-084], [S-095], [S-101], [S-591], [S-635], [S-638], [S-639], [S-640], [S-641], [S-642], [S-643], [S-644], [S-649]

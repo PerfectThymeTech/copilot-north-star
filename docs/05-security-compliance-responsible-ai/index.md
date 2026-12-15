@@ -32,10 +32,11 @@ Routes security, compliance, and responsible AI questions to the page that answe
 | Which controls must be on before the pilot, and which does each tier add? | [Control baseline](./control-baseline.md) |
 | Which value does each Copilot > Settings entry get, and who approves a change? | [Copilot settings baseline](./copilot-settings-baseline.md) |
 | Which devices, consent settings, and admin roles apply? | [Identity and access](./identity-and-access.md) |
-| Which Conditional Access policies do we configure and when do we enforce them? | [Identity baseline](./identity-baseline.md#reference-conditional-access-policies) |
+| Which Conditional Access policies apply when? | [Identity baseline](./identity-baseline.md#reference-conditional-access-policies) |
 | How are agents, plugins, and MCP servers checked and governed? | [Agent and extension security](./agent-and-extension-security.md) |
 | How are labels, encryption, and DLP applied, and what are the Cowork gaps? | [Data protection](./data-protection.md) |
 | How do we fix oversharing before each rollout wave? | [Oversharing remediation](./oversharing-remediation.md) |
+| Which SharePoint control applies, and how do we verify and remove it? | [SharePoint oversharing controls](./sharepoint-oversharing-controls.md) |
 | Which AI threats exist, and how are they detected? | [Threat protection](./threat-protection.md) |
 | What do we do if an agent is compromised or data leaks? | [Incident response](./incident-response.md) |
 | How are audit, retention, residency, and regulations covered? | [Compliance and privacy](./compliance-and-privacy.md) |
@@ -62,7 +63,7 @@ North Star defaults, adjustable: multifactor authentication plus a compliant dev
 
 1. Put the Low-tier controls of the [control baseline](./control-baseline.md) in place before the controlled pilot.
 2. Close each rollout wave with the oversharing closure criterion.
-3. Follow the [identity baseline](./identity-baseline.md) for report-only testing and enforcement. Cover the pilot group first and all Copilot and Cowork users before Production.
+3. Apply the [identity baseline](./identity-baseline.md) in report-only mode before enforcement: pilot first, all Copilot and Cowork users before Production.
 4. Test incident containment (block an agent, remove Cowork access, revoke sessions) before production.
 5. Scale responsible AI assessment and security evidence by [risk tier](../04-governance-operating-model/risk-tiers.md).
 

@@ -87,14 +87,14 @@ Every active project once, in id order; the id links to its entry.
 
 | Field | Value |
 |---|---|
-| Gaps | [Data governance oversight](../04-governance-operating-model/data-governance-oversight.md): assessment results expire after 30 days; [Oversharing remediation](../05-security-compliance-responsible-ai/oversharing-remediation.md): custom assessments beyond the top 100 sites; [Evidence packs](../10-roadmap-maturity/evidence-packs.md): DSPM export before expiry; [Maturity assessment](../10-roadmap-maturity/maturity-assessment.md): assessment results expire after 30 days; [Stage criteria](../10-roadmap-maturity/stage-criteria.md): oversharing assessment, pilot oversharing remediated, including the [sources of pilot connectors](../06-extensibility/connector-configuration-guide.md#pre-rollout-checks) |
+| Gaps | [Data governance oversight](../04-governance-operating-model/data-governance-oversight.md): custom assessment results expire after 30 days; [Oversharing remediation](../05-security-compliance-responsible-ai/oversharing-remediation.md): custom assessments beyond the top 100 sites; [Evidence packs](../10-roadmap-maturity/evidence-packs.md): DSPM export before expiry; [Maturity assessment](../10-roadmap-maturity/maturity-assessment.md): custom assessment results expire after 30 days; [Stage criteria](../10-roadmap-maturity/stage-criteria.md): oversharing assessment, pilot oversharing remediated, including the [sources of pilot connectors](../06-extensibility/connector-configuration-guide.md#pre-rollout-checks) |
 | Outcome | Every wave site is assessed for oversharing and remediated, with progress tracked per site. |
 | Component | Control plane |
 | Workstream | Security and compliance |
 | Owner | security and compliance reviewer |
 | Stage | Foundation |
 | Gate criteria | Foundation mandatory controls: oversharing assessment; also Controlled pilot governance: pilot oversharing remediated, including the sources of pilot connectors |
-| Dependencies | [section 05 control baseline](../05-security-compliance-responsible-ai/control-baseline.md) |
+| Dependencies | [Section 05 control baseline](../05-security-compliance-responsible-ai/control-baseline.md); [SharePoint oversharing controls](../05-security-compliance-responsible-ai/sharepoint-oversharing-controls.md) |
 | Effort | L |
 | Success measure | [SEC-L](../09-measurement-kpis/kpi-catalog.md) (2) wave sites remediated |
 | Class | Combined |
@@ -102,10 +102,10 @@ Every active project once, in id order; the id links to its entry.
 
 **Work steps**:
 
-1. Tool: Purview DSPM runs the default top-100 assessment plus custom assessments for other wave SharePoint sites, exported before results expire after 30 days [S-106].
-2. Copilot or Cowork: Copilot in Excel ranks the exported sites into a remediation plan per wave, from site-level counts only; the security and compliance reviewer reviews it before use [S-569].
+1. Tool: Purview DSPM assesses the top 100 sites by usage weekly. Run custom assessments for other wave SharePoint sites and export their results before the 30-day expiry [S-106].
+2. Copilot or Cowork: Copilot in Excel ranks sites for investigation from exported counts only [S-569]. The reviewer checks file labels and actual grants before assigning risk.
 3. Copilot or Cowork: Copilot Cowork drafts each site owner's remediation request from the plan, and the security and compliance reviewer approves every send [S-021].
-4. Person: Each [site owner](../05-security-compliance-responsible-ai/oversharing-remediation.md) fixes permissions; the security and compliance reviewer re-runs the assessment and records the result.
+4. Person: Site owners fix permissions. The reviewer follows the [site remediation runbook](../05-security-compliance-responsible-ai/sharepoint-oversharing-controls.md#site-remediation-runbook) to verify fixes or temporary protection, record the wave decision and reconcile the next reports.
 
 **Cost consideration**: Cowork credits fall under the spending policy that already covers each person; no figures (section 03 forecast).
 
@@ -462,7 +462,7 @@ The page assumes the enterprise already runs common automation, such as identity
 | Security log ingestion ([Threat protection](../05-security-compliance-responsible-ai/threat-protection.md), [Stage criteria](../10-roadmap-maturity/stage-criteria.md), [Detection rules](../11-continuous-evaluation/detection-rules.md)) | The SIEM's connectors ingest Purview and Defender alerts and audit events; the SIEM is the organization's choice | none | relevance to be judged |
 | Automatic labeling ([Security control baseline](../05-security-compliance-responsible-ai/control-baseline.md), [Data protection](../05-security-compliance-responsible-ai/data-protection.md)) | Purview auto-labeling policies for sensitive information types (E5) [S-102], or a default label and manual labeling (E3) | none | relevance to be judged |
 | Access reviews of licensing and spending-policy groups ([Data governance oversight](../04-governance-operating-model/data-governance-oversight.md), [Monitoring and improvement](../04-governance-operating-model/monitoring-and-improvement.md)) | Microsoft Entra ID Governance access reviews of the groups [S-202], run quarterly by the security and compliance reviewer | none | relevance to be judged |
-| Identity protection and privileged role reviews ([Identity baseline](../05-security-compliance-responsible-ai/identity-baseline.md)) | E5 includes Entra ID P2 [S-107], [S-114]. On E3 without P2, review [risky sign-ins](../05-security-compliance-responsible-ai/identity-baseline.md#resolve-human-risk) weekly. Review [privileged access](../05-security-compliance-responsible-ai/identity-baseline.md#privileged-identity-management) quarterly. Without Privileged Identity Management, manually review named active assignments and keep routine [Global Administrator tasks](../05-security-compliance-responsible-ai/identity-baseline.md#admin-tasks) blocked until licensed (DR-146). | none | relevance to be judged |
+| Identity protection and privileged role reviews ([Identity baseline](../05-security-compliance-responsible-ai/identity-baseline.md)) | E5 includes Entra ID P2 [S-107], [S-114]. On E3 without P2, review [risky sign-ins](../05-security-compliance-responsible-ai/identity-baseline.md#resolve-human-risk) weekly. Review [privileged access](../05-security-compliance-responsible-ai/identity-baseline.md#privileged-identity-management) quarterly. Without Privileged Identity Management, manually review named active assignments and keep routine [Global Administrator tasks](../05-security-compliance-responsible-ai/identity-baseline.md#admin-tasks) blocked until licensed (DR-149). | none | relevance to be judged |
 | Gate comparison of tenant Copilot settings with the register ([Copilot settings baseline](../05-security-compliance-responsible-ai/copilot-settings-baseline.md), [Gate reviews](../10-roadmap-maturity/gate-reviews.md)) | A tenant configuration drift tool that exports these settings, if the organization runs one; otherwise the AI Administrator walks each row's Verify step by hand at each gate | none | relevance to be judged |
 
 ### Engineering projects: content work
@@ -481,7 +481,7 @@ Content-only gaps that Copilot or Cowork can draft for a named reviewer; they ar
 | Policy texts and attestation records ([Policy framework](../04-governance-operating-model/policy-framework.md)) | Copilot in Word drafts the policy texts and the attestation form from the policy framework; each policy area's owner reviews its text [S-570] | AI council |
 | Framework-specific control mappings and evidence templates ([Data governance oversight](../04-governance-operating-model/data-governance-oversight.md), [Compliance and privacy](../05-security-compliance-responsible-ai/compliance-and-privacy.md), [Data protection](../05-security-compliance-responsible-ai/data-protection.md)) | Researcher agent drafts a cited mapping and evidence template per framework [S-566] | security and compliance reviewer |
 | Incident runbooks and admin contact lists ([Incident response](../05-security-compliance-responsible-ai/incident-response.md)) | Copilot in Word drafts the runbooks from the incident response page; contact lists stay manual [S-570] | security and compliance reviewer |
-| Site remediation runbook ([Oversharing remediation](../05-security-compliance-responsible-ai/oversharing-remediation.md)) | Copilot in Word drafts the runbook from the oversharing remediation page [S-570] | security and compliance reviewer |
+| Local evidence annex for the [site remediation runbook](../05-security-compliance-responsible-ai/sharepoint-oversharing-controls.md#site-remediation-runbook) | Copilot in Word drafts a blank evidence template [S-570]. The reviewer records actual sites, groups and verification results only in the restricted annex. | security and compliance reviewer |
 | Responsible AI assessment templates ([Responsible AI](../05-security-compliance-responsible-ai/responsible-ai.md)) | Copilot Notebooks drafts the templates and a worked example per scenario, grounded in the responsible AI page [S-568] | security and compliance reviewer |
 
 ### Engineering projects: Microsoft product gaps

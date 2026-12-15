@@ -79,6 +79,8 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-05-20 | Responsible AI practice with Copilot Cowork | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/responsible-ai.drawio.svg |
 | D-05-21 | Copilot settings map | generic | 05 | inline |
 | D-05-22 | Copilot settings in Microsoft products | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/copilot-settings-baseline.drawio.svg |
+| D-05-23 | Choose a response for each site | generic | 05 | inline |
+| D-05-24 | SharePoint remediation and exception review | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/sharepoint-oversharing-controls.drawio.svg |
 | D-05-25 | Policy selection by token subject | generic | 05 | inline |
 | D-05-26 | Microsoft Entra policy targets | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/identity-baseline.drawio.svg |
 | D-06-01 | Extensibility at a glance | generic | 06 | inline |

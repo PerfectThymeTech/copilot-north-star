@@ -44,6 +44,7 @@ A change that adds, renames, or removes a building block, realizing product, or 
 | Security checks for agents, plugins, and MCP servers | [05 Agent and extension security](./05-security-compliance-responsible-ai/agent-and-extension-security.md) |
 | Sensitivity labels, DLP, Cowork Purview gaps, shadow AI | [05 Data protection](./05-security-compliance-responsible-ai/data-protection.md) |
 | Oversharing remediation per rollout wave | [05 Oversharing remediation](./05-security-compliance-responsible-ai/oversharing-remediation.md) |
+| SharePoint controls and site remediation runbook | [05 SharePoint oversharing controls](./05-security-compliance-responsible-ai/sharepoint-oversharing-controls.md#site-remediation-runbook) |
 | Prompt injection, jailbreak, and AI threat detection | [05 Threat protection](./05-security-compliance-responsible-ai/threat-protection.md) |
 | AI incident severity, targets, and containment | [05 Incident response](./05-security-compliance-responsible-ai/incident-response.md) |
 | Audit, retention, residency, and regulatory mapping | [05 Compliance and privacy](./05-security-compliance-responsible-ai/compliance-and-privacy.md) |
@@ -168,7 +169,8 @@ Consolidated from each section's `Deferred detail` entries.
 | 05 | Tenant-specific label taxonomy and DLP policy catalog | 12-appendix |
 | 05 | Framework-specific control mappings and evidence templates for regulated industries | 12-appendix |
 | 05 | Tenant group IDs, application selections, sign-in evidence and named location ranges | organization-specific annex (outside the North Star) |
-| 05 | Tenant-specific incident runbooks, site remediation runbook, and responsible AI assessment templates | 12-appendix |
+| 05 | Tenant-specific incident runbooks and responsible AI assessment templates | 12-appendix |
+| 05 | Site identifiers, approved groups and oversharing wave evidence | Organization-specific annex |
 | 05 | Organization-specific test cases for agents and extensions | organization-specific annex (outside the North Star) |
 | 05 | Tenant-specific Defender and Purview alert policy configuration | organization-specific annex (outside the North Star) |
 | 06 | Certification evidence templates per tier | 04-governance-operating-model |
