@@ -12,7 +12,7 @@ length-justification: The capability unlock, controls by stage, and release audi
 
 ## Summary
 
-This page answers "when can we turn this on, and which controls must be on first?". Copilot Chat opens to all employees at Foundation, with agent access off and tested. Agents, skills-only plugins, Microsoft 365 Copilot, Copilot Cowork, connectors, custom integrations, and pay-as-you-go agents open for named pilot groups in the Controlled pilot and for waves from Production; unattended work waits for Agentic enterprise. Microsoft settings are mapped to each stage's mandatory controls and clauses, adding no gate criteria, with Agent 365 licensing and release audiences by stage.
+This page answers "when can we turn this on, and which controls must be on first?". Copilot Chat opens to all employees at Foundation, with agent access limited to the platform test group. Agents, skills-only plugins, Microsoft 365 Copilot, Copilot Cowork, connectors, custom integrations, and pay-as-you-go agents open for named pilot groups in the Controlled pilot and for waves from Production; unattended work waits for Agentic enterprise. Microsoft settings are mapped to each stage's mandatory controls and clauses, adding no gate criteria, with Agent 365 licensing and release audiences by stage.
 
 ## Purpose and audience
 
@@ -42,15 +42,15 @@ A request to enable a capability before its stage goes through a section 04 exce
 
 ### Capabilities and controls: Copilot Chat and agent access
 
-North Star default, adjustable: Copilot Chat is open to all employees from Foundation, as Microsoft's default, once audit is on and the Copilot settings are reviewed against the [Copilot settings baseline](../05-security-compliance-responsible-ai/copilot-settings-baseline.md); promotion and the light track follow [Adoption strategy](../07-adoption-change/adoption-strategy.md). Agent access stays off at Foundation and opens as in the table, within the section 06 sharing limits; personal Agent Builder agents arrive with it, because creation can't be turned off while agents are on [S-265]. Researcher and Analyst sit outside agent settings and need a Microsoft 365 Copilot license [S-083].
+North Star default, adjustable: Copilot Chat is open to all employees from Foundation, as Microsoft's default, once audit is on and the Copilot settings are reviewed against the [Copilot settings baseline](../05-security-compliance-responsible-ai/copilot-settings-baseline.md); promotion and the light track follow [Adoption strategy](../07-adoption-change/adoption-strategy.md). For agent access, follow the [Agent 365 settings baseline](../04-governance-operating-model/agent-365-settings.md#agent-365-settings) from the Foundation test group through Scale. User access doesn't control Agent Builder creation independently [S-265]. Researcher and Analyst sit outside agent settings and need a Microsoft 365 Copilot license [S-083].
 
 ### Capabilities and controls: Foundation agent access enforcement
 
 North Star default, adjustable:
 
-1. User access: "Specific users or groups", with only the platform team's test group [S-087].
+1. User access: "Specific users or groups", with only the platform test group, including designated maker testers [S-087]. Maker status alone doesn't grant access.
 2. Agent Builder sharing: "No users" [S-265]; pay-as-you-go billing stays off, its default [S-066].
-3. Tenant test with an unlicensed and a licensed test account outside the test group; it passes when neither can open or create an agent. The record (date, placeholder accounts, result) evidences the security clause "agent access test recorded" at the Foundation gate, from Foundation to Controlled pilot ([Evidence packs](./evidence-packs.md)).
+3. Test an unlicensed maker account and a licensed maker account outside the test group. Try opening and creating an agent with each. The test passes only if neither can open or create an agent. The record (date, placeholder accounts, result) evidences the security clause "agent access test recorded" at the Foundation gate, from Foundation to Controlled pilot ([Evidence packs](./evidence-packs.md)).
 4. A failed test becomes a section 04 exception with an expiry and two compensating controls: no org-wide sharing and a weekly registry review [S-082].
 
 Reason: Microsoft doesn't document what these settings cover (see Known limitations).
