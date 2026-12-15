@@ -76,3 +76,5 @@ on the human's behalf.
 - 2026-12-15 — paused after T011: Phase 4: User Story 2 — Apply tier controls (P2) done
 - 2026-12-15 — resumed: T012 (PR #51 comment 7732816437)
 - 2026-12-15 — implement session: T012–T018 (Phase 5: User Story 3 — Operate the registry)
+- 2026-12-15 — US3 documentation walkthrough: four requests, ten actions, nine Agents roles plus eleven specialist roles. Checked mixed and unanimous S13 batches, pin scope, incident block and fresh recovery decisions. Temporary cover did not defer day 30; day-29 acceptance resolved the case; day-25 block gave day-55 deletion. Separate publisher records, missing owner and catalog counterpart, unknown usage and tag drift traced to findings. Both diagrams rendered in grayscale. Draft: only 73 A3 diagnostics (58 Status, 13 License, missing section and key list); disposable 62-key checklist passed with zero warnings. T019: include Status on Q01–Q04, A01–A10 and R01–R20, plus License on Q02, Q03, A04, A06 and A08.
+- 2026-12-15 — paused after T018: Phase 5: User Story 3 — Operate the registry (P3) done
