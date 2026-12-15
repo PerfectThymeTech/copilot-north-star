@@ -104,6 +104,27 @@ For each connection and wave, keep all six rows in the [Controlled pilot evidenc
 
 **Wave closure.** Attach source-native permission and owner-review evidence for external content to the [section 04 wave decision](../04-governance-operating-model/data-governance-oversight.md#oversharing-remediation-decisions-per-wave). SharePoint reports alone don't establish external permissions. Apply the [same closure criterion](../05-security-compliance-responsible-ai/oversharing-remediation.md#wave-closure-criterion): high-risk findings fixed or temporarily controlled by recorded exceptions of at most 90 days, medium and low findings assigned with due dates, and owner reviews complete. This is the evidence for [section 10's Controlled pilot governance criterion](../10-roadmap-maturity/stage-criteria.md#stage-criteria-controlled-pilot), not a substitute for the other checks.
 
+### Roll out by audience
+
+Follow [section 10 capability limits](../10-roadmap-maturity/capabilities-and-controls.md#capabilities-and-controls-capability-unlock) and [section 11 scoping controls](../11-continuous-evaluation/pilots-and-release-timing.md#pilots-and-release-timing-scoping-controls). No deployment in Foundation. For each connection and step, record the actual audience, stage, owner, entry evidence and exit decision. **Changing the audience never changes item permissions or authorizes "Everyone".**
+
+| Step and earliest stage | Audience | Owner | Entry | Exit |
+|---|---|---|---|---|
+| Validation group · Controlled pilot | `<validation-group>` only | Platform owner | Verify eligibility, source review, tier and access approvals, and a working audience control. | The security and compliance reviewer confirms all applicable [pre-rollout checks](#pre-rollout-checks), including closure for the proposed pilot wave. |
+| Pilot wave · Controlled pilot | Named `<pilot-group>` | Platform owner | Record reviewer clearance, pilot dates, targets and rollback plan. Verify effective access after adding the group. | Require a [passing pilot result](../11-continuous-evaluation/pilots-and-release-timing.md#pilots-and-release-timing-pilot-result) and recorded adoption decision. A mixed result holds the audience; a failure triggers rollback. |
+| Broad rollout · Production | One approved business unit and geography at a time | Platform owner | Review pilot results and conditions. Before each wave, repeat the checks for its scope, obtain reviewer confirmation of closure and verify Production readiness. | Confirm the intended audience, retest access and review measures and incidents before closing the wave or adding another. |
+
+**Set targets before the pilot.** In the [pilot plan](../11-continuous-evaluation/pilots-and-release-timing.md#pilots-and-release-timing-pilot-plan), baseline group participation, useful answers and task time, permission failures and crawl cost against budget. Compare each wave with its baseline and [section 09 targets](../09-measurement-kpis/targets-and-thresholds.md). No unauthorized result is acceptable. Require targets met, no Critical or High incident caused by the connector, no failed blocking criterion and no unresolved support blocker. Keep preview use within the Frontier subset until general availability.
+
+**Change only the approved scope.**
+
+- For synced Search and Copilot, use **Your connections > Staged Rollout > Edit**, change membership and **Save**. Staging supports up to 100 users and 15 Microsoft 365 groups [S-597]. If the audience won't fit, hold the wave. **End Staging > Remove** opens results to all users with access. Use it only when that entire audience has cleared broad rollout, never to bypass the limit.
+- For federation, adjust individual staging within **User access** [S-595]. For Cowork, keep plugin availability and installation aligned with the approved group [S-126]. Use the [corresponding controls](#stage-live-lookups-and-cowork-plugins).
+
+After each scoped change, verify availability with users inside and outside the group. If the intended experience lacks an enforceable audience control, stop.
+
+**Rollback.** On failure, stop expansion and return to the validation group only if safe. For unauthorized exposure, invoke [incident response](../05-security-compliance-responsible-ai/incident-response.md) immediately. Restrict access at the source and verify containment in the target experience. Neither a source edit nor pausing a synced connection proves indexed results are gone [S-593], [S-596]. Record the decision, fix the cause and repeat validation before release. After permission changes, require a successful full crawl for synced content and retest live lookups directly.
+
 ## Diagrams
 
 ### D-06-19 – Verify source permissions before releasing indexed content
