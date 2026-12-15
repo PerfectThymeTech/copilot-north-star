@@ -15,7 +15,7 @@ implement: done
 converge: converged
 converge_passes: 2
 converge_gap_passes: 1
-review_rounds: 3
+review_rounds: 4
 updated: 2026-12-15
 ---
 
@@ -97,3 +97,4 @@ on the human's behalf.
 - 2026-12-15 — Review verification: A1 previously accepted a complete R16 omission; it now rejects R15, R16, R17 and R20 omissions with their joined records removed and accepts an optional R21 with complete joins. Documentation validation and four validator-entry tests passed. Checked Mermaid and both SVG layers against the day-25 block/day-55 deletion walkthrough and confirmed publisher origin wording against S-087.
 - 2026-12-15 — review round 3: 2 applied, 0 rejected, 0 escalated
 - 2026-12-15 — Review verification: documentation validator passed with 0 failures and 0 warnings. Walked the Production billing success, exclusion and fallback cases with synthetic accounts, not a live tenant. Rendered both SVGs and checked D-04-12 and D-04-19/D-04-20 for day-29 reassignment, day-25 block/day-55 conditional deletion and the separate retirement path.
+- 2026-12-15 — review round 4: 0 applied, 0 rejected, 2 escalated
