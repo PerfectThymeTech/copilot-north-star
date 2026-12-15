@@ -3,7 +3,7 @@ title: Security, compliance, and responsible AI
 section: 05-security-compliance-responsible-ai
 status: foundation
 audience: [security and compliance reviewer, platform owner, AI council, enterprise architect, operations and support, business owner]
-last-reviewed: 2026-11-26
+last-reviewed: 2026-12-14
 diagram-style: reference
 ---
 
@@ -35,6 +35,7 @@ Routes security, compliance, and responsible AI questions to the page that answe
 | How are agents, plugins, and MCP servers checked and governed? | [Agent and extension security](./agent-and-extension-security.md) |
 | How are labels, encryption, and DLP applied, and what are the Cowork gaps? | [Data protection](./data-protection.md) |
 | How do we fix oversharing before each rollout wave? | [Oversharing remediation](./oversharing-remediation.md) |
+| Which SharePoint control applies, and how do we verify and remove it? | [SharePoint oversharing controls](./sharepoint-oversharing-controls.md) |
 | Which AI threats exist, and how are they detected? | [Threat protection](./threat-protection.md) |
 | What do we do if an agent is compromised or data leaks? | [Incident response](./incident-response.md) |
 | How are audit, retention, residency, and regulations covered? | [Compliance and privacy](./compliance-and-privacy.md) |
