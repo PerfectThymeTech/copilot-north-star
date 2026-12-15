@@ -28,7 +28,7 @@ North Star default, adjustable, including the rules for skills, prebuilt connect
 |---|---|---|---|---|---|---|
 | Copilot Chat prompts | – | Foundation, all employees | Audit on ([control baseline](../05-security-compliance-responsible-ai/control-baseline.md)), Copilot settings reviewed ([Copilot settings baseline](../05-security-compliance-responsible-ai/copilot-settings-baseline.md)) | Outside the rule | Microsoft 365 license | GA; pinned, can't be unpinned since January 2026 [S-493], [S-486] |
 | Agents in Copilot Chat (prebuilt, custom, Agent Builder) | Controlled pilot | Production | User access group; sharing limits ([maker enablement](../06-extensibility/maker-enablement.md)); tier approval ([approvals](../04-governance-operating-model/approvals-and-exceptions.md)) | Per agent tier | Public-data agents included; tenant-data agents pay-as-you-go [S-485] | GA; creation can't be turned off separately [S-087], [S-265] |
-| Pay-as-you-go Copilot Chat agents | Controlled pilot | Production, all users | Billing policy, budget, alerts ([credit budgeting](../03-licensing-and-cost/credit-budgeting-and-forecasting.md)); agent approved; all users once showback and reclamation run ([showback](../03-licensing-and-cost/usage-tracking-and-showback.md)) | Per agent tier | Azure subscription billing policy [S-066] | No preview label (only Copilot Retrieval API billing is preview); off by default; all users or one group; budget not enforced, alerts are [S-492], [S-066] |
+| Pay-as-you-go Copilot Chat agents | Controlled pilot | Production, approved wave groups | Billing policy, budget, alerts ([credit budgeting](../03-licensing-and-cost/credit-budgeting-and-forecasting.md)); agent approved and scoped by [S04 User access](../04-governance-operating-model/agent-365-settings.md#agent-365-settings). Billing may cover all users once [showback and reclamation](../03-licensing-and-cost/usage-tracking-and-showback.md) run; it doesn't widen agent access. | Per agent tier | Azure subscription billing policy [S-066] | No preview label (only Copilot Retrieval API billing is preview); off by default; billing can cover all users or one group; budget not enforced, alerts are [S-492], [S-066] |
 | Microsoft 365 Copilot | Controlled pilot | Production, by wave | License groups ([license lifecycle](../03-licensing-and-cost/license-lifecycle.md)); section 05 Controlled pilot controls | Prompts outside the rule | Add-on license [S-061] | GA |
 | Skills-only plugins (catalog, Low tier) | Controlled pilot | Production | Catalog approval ([publishing and catalog](../06-extensibility/publishing-and-catalog.md)) | Low | Host license or credits [S-269] | GA [S-042] |
 | Personal skills | With Copilot Chat (Foundation) and Cowork access (Controlled pilot) | Same | Outside the catalog ([publishing and catalog](../06-extensibility/publishing-and-catalog.md)) | Low | Host license or credits [S-269] | GA in Copilot Chat [S-133] and Cowork [S-021] |
@@ -135,7 +135,7 @@ flowchart LR
   subgraph P["Production"]
     direction TB
     P1["Waves: pilot capabilities widened"]
-    P2["All users: metered agents"]
+    P2["Approved waves: metered agents"]
     P3["Waves: custom integrations once the pipeline is live"]
   end
   subgraph S["Scale"]
@@ -157,7 +157,7 @@ flowchart LR
 
 **Caption**: Supports deciding the earliest stage at which a capability may open, and for which audience.
 
-**Description**: At Foundation, all employees get chat prompts and personal skills, and only the platform test group gets agents. In the Controlled pilot, named pilot groups get the licensed assistant, agents, skills-only plugins, the agentic workspace, metered agents, prebuilt connectors, custom integrations, and multi-step work with approval. At Production, waves get the pilot capabilities, all users get metered agents, and waves get custom integrations once the release pipeline is live. At Scale, agent sharing opens organization-wide and business units deliver their own scenarios. Unattended work opens only at Agentic enterprise, as High tier.
+**Description**: At Foundation, all employees get chat prompts and personal skills, and only the platform test group gets agents. In the Controlled pilot, named pilot groups get the licensed assistant, agents, skills-only plugins, the agentic workspace, metered agents, prebuilt connectors, custom integrations, and multi-step work with approval. At Production, approved waves get the pilot capabilities, including metered agents, and get custom integrations once the release pipeline is live. Billing eligibility doesn't widen agent access. At Scale, agent sharing opens organization-wide and business units deliver their own scenarios. Unattended work opens only at Agentic enterprise, as High tier.
 
 **Sources**: North Star design; no product facts.
 
