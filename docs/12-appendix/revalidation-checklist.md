@@ -69,7 +69,7 @@ Compare all locked and custom policies with [S-088], and premium coverage with [
 - [ ] P02: Status of sensitive-data detection. Trace a synthetic classification to DSPM [S-596], [S-449].
 - [ ] P03: Status of automatic AI assessment inclusion. Confirm the agent is in scope [S-596], [S-597].
 - [ ] P04: Status of the preview risky agents report. Recheck E7 versus Agent 365 with Entra ID P2 or Microsoft 365 E5 [S-527].
-- [ ] P05: License and Status of network visibility. Resolve the E7 wording and verify supported forwarded traffic [S-081], [S-598].
+- [ ] P05: License and Status of network visibility for the in-scope agent type and traffic. Verify documented coverage and trace a test destination, or prove the unverified path is blocked [S-081], [S-088], [S-598].
 - [ ] P06: Status of preview lifecycle policies. Verify sponsor notifications and agent identity licensing [S-245], [S-599].
 - [ ] P07: Status of agent access insights. Check tenant Copilot licensing and manual report creation [S-086], [S-088].
 - [ ] P08: Status of site restrictions. Test external sharing separately from content discovery [S-086], [S-088].
