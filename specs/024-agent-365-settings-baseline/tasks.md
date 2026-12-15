@@ -46,7 +46,7 @@ to trace approval, incident containment, recovery and the monthly review.
 - [X] T015 [US3] Write the monthly export, field list, reconciliation and escalation procedure in `docs/04-governance-operating-model/agent-365-settings.md` per `data-model.md` `Review.record`, `Setting.tags`. Link monitoring and catalog, test ambiguous entries and run the US3 walkthrough (FR-013, FR-017; SC-006).
 - [X] T016 [US3] Replace the runbook deferral with a link in `docs/04-governance-operating-model/agent-and-extension-lifecycle.md`. Remove only the completed writing row from `docs/12-appendix/engineering-projects.md` and point EP-06 to the procedure (FR-001, FR-017; SC-006, SC-007).
 - [X] T017 [P] [US3] Create the editable, uncompressed `docs/04-governance-operating-model/diagrams/agent-365-settings.drawio.svg` using the [diagram contract](./contracts/baseline.md#diagrams), official icons and approved controls. Verify the ownerless branch, return path and grayscale license markers (FR-018; SC-008).
-- [ ] T018 [US3] Add the neutral Mermaid flow and embed T017 in `docs/04-governance-operating-model/agent-365-settings.md`. Supply metadata, alt text, numbered Steps, decision captions and sources, and index each once in `docs/12-appendix/diagram-index.md` (FR-018; SC-008).
+- [X] T018 [US3] Add the neutral Mermaid flow and embed T017 in `docs/04-governance-operating-model/agent-365-settings.md`. Supply metadata, alt text, numbered Steps, decision captions and sources, and index each once in `docs/12-appendix/diagram-index.md` (FR-018; SC-008).
 
 ## Phase 6: Polish and cross-cutting verification
 

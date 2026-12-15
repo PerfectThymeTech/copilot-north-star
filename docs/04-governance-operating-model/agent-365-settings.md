@@ -333,7 +333,51 @@ Record the owner, rationale, compensating controls, approval and expiry in the [
 
 ## Diagrams
 
-See the [lifecycle states and approval gates](./agent-and-extension-lifecycle.md#diagrams) for the policy behind the controls.
+### D-04-19 – Agent lifecycle decisions and licensing
+
+**Tier**: generic
+
+```mermaid
+flowchart LR
+    R["1. Requested<br/>Tier approver<br/>○ Review submission<br/>Reject: stop"] -->|Accept| A["2. Approved<br/>Tier approver<br/>○ Record decision<br/>Check consent"]
+    A --> P["3. Published<br/>Platform owner<br/>○ Release to<br/>approved audience"]
+    P --> O["4. Operating<br/>Platform owner<br/>○ Manual review<br/>◆ Policy template"]
+    O -->|Owner lost| L["5. Ownerless<br/>Platform owner<br/>○ Assign owner<br/>◆ Transfer rule"]
+    L -->|Unresolved by day 30| B["6. Retired or blocked<br/>Platform owner<br/>○ Block or delete<br/>◆ Inactivity rule"]
+    L -->|New owner accepts| O
+    O -->|Retire after notice| B
+```
+
+**Legend**: ○ Core action or manual check. ◆ Advanced license required. Arrows show decisions, not elapsed time.
+
+**Caption**: Decide whether to publish, return an agent to operation or contain it when ownership lapses.
+
+**Description**: Rejection ends the request. Approval permits a scoped release after control checks. A permanent successor resolves ownership loss. Otherwise block on day 30, including active agents. Planned retirement doesn't require ownership loss.
+
+**Sources**: North Star [lifecycle and approval gates](./agent-and-extension-lifecycle.md#diagrams), [S-081], [S-082], [S-086], [S-087].
+
+### D-04-20 – Agent 365 lifecycle decisions
+
+**Tier**: product-specific
+
+![Microsoft 365 admin center: tier review gates publication. The platform owner reviews the Agent 365 registry, reassigns ownership or authorizes blocking and retirement.](./diagrams/agent-365-settings.drawio.svg)
+
+**Legend**: ○ Microsoft 365 core action. ◆ Microsoft Agent 365 or Microsoft 365 E7 required for the marked feature. The AI Administrator executes the recorded decision. The platform owner remains accountable for follow-up.
+
+**Steps**:
+
+1. **Requested.** The [tier approver](./risk-tiers.md#risk-tier-requirements) reviews Q01 under **Agents > All agents > Requests**. Reject submission stops the release.
+2. **Approved.** Record the tier decision and check consent. At activation select S06 under **Agents > Settings**. Complete the [policy checks](#agent-365-policies) before Medium or High publication.
+3. **Published.** With platform owner approval use **Publish to store** for the agreed audience. Deployment is separate.
+4. **Operating.** The platform owner runs the [monthly registry review](#agent-365-monthly-registry-review) and verifies effective controls. Follow the notice route for planned retirement.
+5. **Ownerless.** The platform owner schedules day 30 and authorizes **Assign new owner**. S10 helps with eligible transfers. Permanent acceptance before blocking returns the case to operation.
+6. **Retired or blocked.** The platform owner authorizes **Block** on day 30 if unresolved. S11 covers only unused agents. Authorize **Delete** after a further 30 days from the actual block if unresolved, or after notice for planned retirement.
+
+**Caption**: Choose the administrative action and approval needed at each transition, distinguishing licensed automation from manual intervention.
+
+**Description**: The request and registry controls share one administrative boundary. The return arrow is reassignment, not permission to unblock. A blocked or deleted agent needs a fresh tier decision before recovery. Manual review never replaces High-tier enforcement.
+
+**Sources**: [S-081], [S-082], [S-086], [S-087], [S-088], [S-089], [S-593]. Icons: [S-073], [S-559].
 
 ## Security, governance, and measurement implications
 
@@ -359,6 +403,7 @@ Date each availability claim. When sources are silent or disagree, mark only the
 
 ## References
 
+- [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
 - [S-081] Microsoft Agent 365 service description: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
 - [S-082] Agent registry: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview
 - [S-083] Manage agents: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-copilot-agents-integrated-apps
@@ -376,6 +421,7 @@ Date each availability claim. When sources are silent or disagree, mark only the
 - [S-488] Search the audit log: https://learn.microsoft.com/en-us/purview/audit-search
 - [S-526] Investigate agent threats in Defender: https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-detection-protection
 - [S-527] Risky agents: https://learn.microsoft.com/en-us/entra/id-protection/concept-risky-agents
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
 - [S-593] Agent requests: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-requests
 - [S-594] Create an access package in entitlement management: https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-create
 - [S-595] Custom security attributes in Microsoft Entra ID: https://learn.microsoft.com/en-us/entra/fundamentals/custom-security-attributes-overview
