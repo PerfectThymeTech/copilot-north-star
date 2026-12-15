@@ -106,6 +106,8 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-06-16 | Testing and operations in Microsoft 365 | product-specific | 06 | docs/06-extensibility/diagrams/testing-and-operations.drawio.svg |
 | D-06-17 | Maker personas to extension types and tiers | generic | 06 | inline |
 | D-06-18 | Maker enablement in Microsoft 365 | product-specific | 06 | docs/06-extensibility/diagrams/maker-enablement.drawio.svg |
+| D-06-19 | Verify source permissions before releasing indexed content | generic | 06 | inline |
+| D-06-20 | Synced connector setup and permission trimming | product-specific | 06 | docs/06-extensibility/diagrams/connector-configuration-guide.drawio.svg |
 | D-07-01 | Adoption at a glance | generic | 07 | inline |
 | D-07-02 | Adoption with Microsoft products | product-specific | 07 | docs/07-adoption-change/diagrams/adoption-overview.drawio.svg |
 | D-07-03 | Wave lifecycle and organization-wide launch | generic | 07 | inline |

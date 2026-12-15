@@ -23,7 +23,7 @@ The security and compliance reviewer decides whether a wave can start; business-
 
 | Step | Activity | Capability | Owner | Output |
 |---|---|---|---|---|
-| 1. Scope | List sites and users in the wave | Wave plan | business-unit governance lead | Site list |
+| 1. Scope | List wave sites, users and [connector sources](../06-extensibility/connector-configuration-guide.md#pre-rollout-checks) | Wave plan | business-unit governance lead | Scope list |
 | 2. Assess | Default assessment: weekly, top 100 sites by usage, first results after about 4 days; custom assessment of wave sites: about 48 hours, expires after 30 days | Purview DSPM [S-106], [S-112] | security and compliance reviewer | Findings rated high, medium, low |
 | 3. Report | Data access governance reports, "Everyone except external users" insights | SharePoint Advanced Management [S-092] | operations and support | Overshared sites |
 | 4. Review | Site access review by owners of overshared sites | SharePoint Advanced Management [S-092] | site owners | Review done |
