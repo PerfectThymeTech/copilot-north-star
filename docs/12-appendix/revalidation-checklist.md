@@ -41,6 +41,90 @@ Pages to update: [Governance operating model](../04-governance-operating-model/i
 - [ ] SharePoint Advanced Management features included with a Microsoft Copilot license [S-092].
 - [ ] Administrative roles: AI Administrator, AI Reader, Global Reader, and their limits [S-095], [S-089].
 - [ ] Message center screening scope for governance features (Copilot, Cowork, Agent 365, Purview, SharePoint Advanced Management) [S-222].
+## Agent 365 settings register items
+
+Review the [Agent 365 settings baseline](../04-governance-operating-model/agent-365-settings.md) by key. Starting evidence: 2026-12-15. For each item compare the cited Learn pages with the tenant, including the path, options, default, role, license and release status. Record the new verification date in the register and refresh the sources. Keep the row's tenant check and safe fallback for each unresolved field. Never infer general availability from a missing preview label.
+
+### Settings and rules
+
+- [ ] S01: License and Status of Microsoft-built access. Verify visibility versus installation when disabled [S-081], [S-087].
+- [ ] S02: License and Status of organization-built access. Check store visibility and existing deployments [S-083], [S-087].
+- [ ] S03: License and Status of external publisher access. Retest isolation of vetted and unreviewed agents, including at Scale [S-083], [S-087], [S-593].
+- [ ] S04: License and Status of User access. Check the default and test opening and creation by licensed and unlicensed makers outside the group [S-087], [S-265].
+- [ ] S05: License and Status of Agent Builder sharing. Check named recipients and existing shares under No users [S-087], [S-265].
+- [ ] S06: Status of Security templates by agent type. Compare template names, Frontier restrictions and effective policies at activation [S-087], [S-088].
+- [ ] S07: License and Status of developer feedback sharing. Check supported agents, recipients and the Microsoft feedback distinction [S-087].
+- [ ] S08: License and Status of tags. Verify the tenant limit, who can tag and what deletion removes [S-087].
+- [ ] S09: Status of Microsoft agent installation. Check organization-wide scope and preinstallation eligibility [S-086], [S-087].
+- [ ] S10: Status of manager reassignment. Test the previous owner's directory manager and Agent Builder scope [S-087].
+- [ ] S11: Status of unused-ownerless blocking. Check usage evidence and eligibility against the separate ownership deadline [S-082], [S-087].
+- [ ] S12: Status of the one-time template rule. Compare existing identities with new activations and verify exclusions and effective controls [S-087], [S-088].
+- [ ] S13: Status of bulk rejection. Check the strict age threshold and exclude mixed decisions from bulk execution [S-087], [S-593].
+
+### Policies
+
+Compare all locked and custom policies with [S-088], and premium coverage with [S-081]. Verify each prerequisite and fallback, not just template membership.
+
+- [ ] P01: Status of automatic audit. Find a test interaction and verify core audit coverage [S-596], [S-488].
+- [ ] P02: Status of sensitive-data detection. Trace a synthetic classification to DSPM [S-596], [S-449].
+- [ ] P03: Status of automatic AI assessment inclusion. Confirm the agent is in scope [S-596], [S-597].
+- [ ] P04: Status of the preview risky agents report. Recheck E7 versus Agent 365 with Entra ID P2 or Microsoft 365 E5 [S-527].
+- [ ] P05: License and Status of network visibility. Resolve the E7 wording and verify supported forwarded traffic [S-081], [S-598].
+- [ ] P06: Status of preview lifecycle policies. Verify sponsor notifications and agent identity licensing [S-245], [S-599].
+- [ ] P07: Status of agent access insights. Check tenant Copilot licensing and manual report creation [S-086], [S-088].
+- [ ] P08: Status of site restrictions. Test external sharing separately from content discovery [S-086], [S-088].
+- [ ] P09: Status of site and OneDrive access controls. Test direct access by an excluded identity [S-086], [S-088].
+- [ ] P10: Status of content permissions insights. Verify the administrator can report a known grant [S-086], [S-088].
+- [ ] P11: Status of real-time protection per agent and tool type. Compare preview scope with supported runtime blocking [S-086], [S-227], [S-600].
+- [ ] P12: Status of preview agent investigation. Check telemetry collection and permitted hunting tables [S-526], [S-601].
+- [ ] P13: Status of Conditional Access for agents. Verify license, identity targeting, Entra authentication and enforced denial [S-322], [S-088].
+- [ ] P14: Status of agent access packages. Resolve operator rights, test grant removal and check general availability with P13 before moving either into a High template [S-086], [S-088], [S-093], [S-594].
+- [ ] P15: Status of custom attributes. Verify pre-existing definitions, scoped assignments and template support [S-088], [S-595].
+
+### Requests and registry actions
+
+Recheck the core action boundary [S-081], publisher records, export scope, format and available columns [S-082]. Confirm the action works for the specific agent type and host.
+
+- [ ] Q01: Status of Pending review. Check audience, template, consent and rejection steps [S-593].
+- [ ] Q02: License and Status of Pending update. Verify Update in store and prior-version access [S-593].
+- [ ] Q03: License and Status of Pending activate. Check who can create instances after activation [S-086], [S-593].
+- [ ] Q04: Status of Allow user to install. Check Microsoft-only eligibility, unblocking and higher-level restrictions [S-593].
+- [ ] A01: Status of publishing. Verify store discovery without preinstallation [S-593].
+- [ ] A02: Status of Install. Check targeting, consent and uninstall effects per host [S-086].
+- [ ] A03: Status of Block. Verify host coverage and residual connected-service access [S-086].
+- [ ] A04: License and Status of Unblock. Confirm tenant scope and remaining restrictions [S-086].
+- [ ] A05: Status of Delete. Compare Remove, soft deletion and permanent deletion by publisher record [S-082], [S-086].
+- [ ] A06: License and Status of Restore agent. Verify recovery window and restored configuration [S-086].
+- [ ] A07: Status of approval. Match each state to the available command and audience [S-593].
+- [ ] A08: License and Status of rejection. Check individual and bulk behavior against recorded decisions [S-593], [S-087].
+- [ ] A09: Status of owner transfer. Confirm supported shared agents and successor eligibility [S-086].
+- [ ] A10: Status of pinning. Check slots, deployment scope and propagation time [S-082].
+
+### Roles
+
+Compare Agents permissions with [S-089]. Verify PIM licensing, activation and removal for each assignment [S-599], including group-based service access.
+
+- [ ] R01: Status of Global Administrator management rights and emergency-only use [S-089].
+- [ ] R02: Status of AI Administrator writes and limits on service policies [S-089], [S-086].
+- [ ] R03: Status of Global Reader read-only tools and settings [S-089].
+- [ ] R04: Status of AI Reader per-review access and denied changes [S-089].
+- [ ] R05: Status of Security Administrator registry visibility versus risk remediation and onboarding [S-089], [S-527], [S-600].
+- [ ] R06: Status of Security Reader visibility and investigation scope [S-089], [S-527], [S-601].
+- [ ] R07: Status of Reports Reader insights and registry access [S-089].
+- [ ] R08: Status of User Experience Success Manager visibility without management [S-089].
+- [ ] R09: Status of User Account Administrator insights without registry access [S-089].
+- [ ] R10: Status of View-Only Audit Logs search permissions [S-488].
+- [ ] R11: Status of Purview Data Security AI Viewer metrics versus content access [S-449].
+- [ ] R12: Status of Compliance Manager Reader assessment access [S-597].
+- [ ] R13: Status of Global Secure Access Administrator network scope [S-095], [S-598].
+- [ ] R14: Status of Lifecycle Workflows Administrator agent policy rights [S-245].
+- [ ] R15: Status of SharePoint Administrator report and site configuration rights [S-088].
+- [ ] R16: Status of Conditional Access Administrator agent targeting [S-095], [S-322].
+- [ ] R17: Status of access package manager rights within an existing catalog [S-594].
+- [ ] R18: Status of Identity Governance Administrator rights versus AI Administrator permissions [S-594], [S-086], [S-088].
+- [ ] R19: Status of Attribute Definition Administrator set and definition management [S-595].
+- [ ] R20: Status of Attribute Assignment Administrator value assignment, including AI and Global Administrator prerequisites [S-595], [S-088].
+
 ## Security items
 
 Pages to update: [Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md) and its subpages.
@@ -71,7 +155,7 @@ Pages to update: [Copilot settings baseline](../05-security-compliance-responsib
 - [ ] Copilot pay-as-you-go billing: the Billing & usage path, the Off default, the AI Administrator and Billing Administrator roles, and whether #36 has published the value [S-066], [S-486].
 - [ ] Access to usage-based billing experiences: the path under All settings, the request audiences (All users, Specific users and groups, No users), the All users default, whether a role narrower than Global Administrator is documented, the 24-hour propagation, whether the entry now appears on the Learn settings page, and whether #27 has published the value [S-063], [S-486], [S-591].
 - [ ] Microsoft Security Copilot: whether the entry still appears and still opens the Security Copilot portal [S-486], [S-555].
-- [ ] Agents: the Data access path, and whether #24 has published the value [S-486].
+- [ ] Agents: verify the Data access path [S-486] and the link to the [Agent 365 settings baseline](../04-governance-operating-model/agent-365-settings.md).
 - [ ] AI providers operating as Microsoft subprocessors: the path, the AI Administrator role, and the provider list against the control baseline default settings [S-486].
 - [ ] AI providers operating as independent processors: the path, the AI Administrator role, and the provider list against the control baseline default settings [S-486].
 - [ ] Web search for Microsoft Copilot and Microsoft Copilot Chat: the Cloud Policy name, the default in commercial tenants, the Office Apps Administrator role, and a documented propagation time [S-230], [S-486].
