@@ -48,7 +48,7 @@
 ## Phase 7: Polish and cross-cutting checks
 
 - [X] T015 Add I4 in `tools/validate-docs.ps1` for inbound links and duplicate tables. Demonstrate failure with a missing procedure link, then restore. (FR-012–015)
-- [ ] T016 Complete changed-fact tracking in `docs/12-appendix/revalidation-checklist.md` and run `specs/028-identity-baseline/quickstart.md` V1–V6 plus `pwsh -File tools/validate-docs.ps1`. Record evidence and outstanding human checks on the PR; do not claim a live tenant test. (FR-017–020, SC-001–007)
+- [X] T016 Complete changed-fact tracking in `docs/12-appendix/revalidation-checklist.md` and run `specs/028-identity-baseline/quickstart.md` V1–V6 plus `pwsh -File tools/validate-docs.ps1`. Record evidence and outstanding human checks on the PR; do not claim a live tenant test. (FR-017–020, SC-001–007)
 
 ## Dependencies and implementation strategy
 
