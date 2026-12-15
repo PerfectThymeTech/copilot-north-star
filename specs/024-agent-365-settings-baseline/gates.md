@@ -72,3 +72,5 @@ on the human's behalf.
 - 2026-12-15 — paused after T008: Phase 3: User Story 1 — Configure settings (P1, MVP) done
 - 2026-12-15 — resumed: T009 (PR #51 comment 7732533883)
 - 2026-12-15 — implement session: T009–T011 (Phase 4: User Story 2 — Apply tier controls)
+- 2026-12-15 — US2 documentation walkthrough: all 15 policy names match S-088 in order, with rationale and prerequisites. Checked Low, Medium and High with E7, Agent 365 plus P1 (P04 needs P2 or E5), and neither. Missing license, Entra authentication, P13 evidence or P14 evidence each holds High. Draft: 8 later table diagnostics, 2 diagrams and 34 checklist diagnostics. Disposable checklist cleared A3. T019: recheck Status for P01–P03, P05, P07–P10 and P13–P15, plus License for P05.
+- 2026-12-15 — paused after T011: Phase 4: User Story 2 — Apply tier controls (P2) done
