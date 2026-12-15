@@ -31,5 +31,5 @@
 
 ## Notes
 
-- Three [NEEDS CLARIFICATION] markers remain (FR-001 home page, FR-006 approver of "Everyone" visibility, FR-007 full-crawl cadence). They are the first questions of clarify round 1 (`questions.md`), not answered here.
+- Clarify round 1 resolved FR-001 (guide location), FR-006 (approval for "Everyone" visibility), and FR-007 (full-crawl cadence). See the [recorded answers](../spec.md#clarifications) and [gate ledger](../gates.md#history).
 - Product names (Microsoft 365 admin center, Copilot connectors, Microsoft Graph index, Microsoft Entra ID) and admin center paths are the subject of the feature, not implementation choices.
