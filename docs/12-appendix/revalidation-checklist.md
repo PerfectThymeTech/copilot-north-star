@@ -118,7 +118,7 @@ Compare Agents permissions with [S-089]. Verify PIM licensing, activation and re
 - [ ] R12: Status of Compliance Manager Reader assessment access [S-597].
 - [ ] R13: Status of Global Secure Access Administrator network scope [S-095], [S-598].
 - [ ] R14: Status of Lifecycle Workflows Administrator agent policy rights [S-245].
-- [ ] R15: Status of SharePoint Administrator report and site configuration rights [S-088].
+- [ ] R15: Status of SharePoint Administrator report and site configuration rights [S-088], [S-095].
 - [ ] R16: Status of Conditional Access Administrator agent targeting [S-095], [S-322].
 - [ ] R17: Status of access package manager rights within an existing catalog [S-594].
 - [ ] R18: Status of Identity Governance Administrator rights versus AI Administrator permissions [S-594], [S-086], [S-088].
