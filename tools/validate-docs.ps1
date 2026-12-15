@@ -842,8 +842,8 @@ function Test-AgentDate([string]$text) {
 $agentPage = Read-Text (Join-Path $docs '04-governance-operating-model/agent-365-settings.md')
 if (-not $agentPage) { Fail 'Agent 365 A1: docs/04-governance-operating-model/agent-365-settings.md is missing' }
 else {
-  # A1: each values table owns a key range. Specialist roles follow the nine built-in roles.
-  $ranges = [ordered]@{ Settings = 'S', 13; Policies = 'P', 15; Requests = 'Q', 4; Actions = 'A', 10; Roles = 'R', 9 }
+  # A1: require the nine built-in roles and all specialists named by the baseline prerequisites.
+  $ranges = [ordered]@{ Settings = 'S', 13; Policies = 'P', 15; Requests = 'Q', 4; Actions = 'A', 10; Roles = 'R', 20 }
   $stages = 'Foundation', 'Controlled pilot', 'Production', 'Scale'
   $columns = @('Key', 'Name', 'Path', 'Options', 'Microsoft default') + $stages + @('Tier', 'Role', 'License', 'Status', 'Sources')
   $schemas = [ordered]@{}
@@ -884,7 +884,6 @@ else {
       $prefix, $count = $ranges[$name]
       $required = @(1..$count | ForEach-Object { '{0}{1:00}' -f $prefix, $_ })
       if ($name -eq 'Roles') {
-        $required += 'R15', 'R20'
         $required += @($keys[$name] -cmatch '^R[1-9][0-9]$' | Where-Object { $_ -cnotin $required })
       }
       Test-AgentRegisterKeys $keys[$name] $required A1 $heading
