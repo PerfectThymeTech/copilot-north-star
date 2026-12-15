@@ -75,7 +75,7 @@ Update the [control register, sharing defaults and lifecycle plan](../05-securit
 - [ ] DSPM oversharing assessment: check weekly coverage, custom scan timing and export before expiry [S-106].
 - [ ] Default link type: verify Specific people in both services and the site scope override [S-613], [S-615], [S-616].
 - [ ] Default link permission: verify View, the Microsoft default and site role overrides [S-614], [S-615], [S-616].
-- [ ] SharePoint external sharing: confirm authenticated guest invitations and site limits [S-613], [S-614], [S-615].
+- [ ] SharePoint external sharing: confirm authenticated guest invitations, inventory site overrides and retest affected sites for blocked Anyone links [S-613], [S-614], [S-615], [S-616].
 - [ ] OneDrive external sharing: confirm the existing-guest limit and SharePoint ceiling [S-613], [S-615].
 - [ ] Anyone link expiration: verify neither service permits anonymous links and no expiry value is needed [S-613], [S-615].
 - [ ] Guest expiration: verify the 90-day setting, site overrides, extension scope and pre-existing access [S-615], [S-616], [S-617].

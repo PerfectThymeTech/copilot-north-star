@@ -3,7 +3,7 @@ title: SharePoint oversharing controls
 section: 05-security-compliance-responsible-ai
 status: foundation
 audience: [security and compliance reviewer, platform owner, business-unit governance lead, operations and support]
-last-reviewed: 2026-12-14
+last-reviewed: 2026-12-15
 diagram-style: reference
 length-justification: Keeping the control paths, evidence rules and rollback steps together lets a reviewer follow a finding to a wave decision without switching runbooks.
 ---
@@ -56,16 +56,20 @@ This policy limits who can open content in one personal library. It does not gra
 
 At Foundation the platform owner records current settings, then applies these values through Controlled pilot, Production and Scale. Paths start at **Policies > Sharing**. Select **Save** after editing. Use the workload-specific parameters below: `Set-SPOTenant -SharingCapability` affects both services. The scope and role parameters replace `-DefaultSharingLinkType` and `-DefaultLinkPermission` [S-613], [S-615].
 
+**Foundation preflight.** Inventory all SharePoint sites, not just the wave. Record each site's `SharingCapability` and `OverrideSharingCapability` alongside the tenant and SharePoint limits. A `$true` override skips the SharePoint partition limit, leaving only the tenant and site limits. On each site where that could allow more than **New and existing guests**, run `Set-SPOSite -Identity <site-url> -OverrideSharingCapability $false`. Preserve stricter site settings [S-616].
+
 | Setting | Path | PowerShell | Microsoft default | North Star value | Site override | Sources |
 |---|---|---|---|---|---|---|
 | Default link type | File and folder links > link type | `Set-SPOTenant -CoreDefaultLinkToExistingAccess $false -OneDriveDefaultLinkToExistingAccess $false -CoreDefaultShareLinkScope SpecificPeople -OneDriveDefaultShareLinkScope SpecificPeople` | `Uninitialized`; effective link type not documented on Learn | Specific people | `-DefaultShareLinkScope` within permitted sharing levels | [S-613], [S-614], [S-615], [S-616] |
 | Default link permission | File and folder links > permission | `Set-SPOTenant -CoreDefaultShareLinkRole View -OneDriveDefaultShareLinkRole View` | Edit | View | `-DefaultShareLinkRole` changes the offered permission, not existing grants | [S-614], [S-615], [S-616] |
-| SharePoint external sharing | External sharing > SharePoint | `Set-SPOTenant -CoreSharingCapability ExternalUserSharingOnly` | Anyone | New and existing guests | `-SharingCapability` can be equally or more restrictive | [S-613], [S-614], [S-615], [S-616] |
+| SharePoint external sharing | External sharing > SharePoint | `Set-SPOTenant -CoreSharingCapability ExternalUserSharingOnly` | Anyone | New and existing guests | Keep `-SharingCapability` at or below this limit; check `-OverrideSharingCapability` in preflight | [S-613], [S-614], [S-615], [S-616] |
 | OneDrive external sharing | External sharing > OneDrive | `Set-SPOTenant -OneDriveSharingCapability ExistingExternalUserSharingOnly` | Anyone | Existing guests | Never more permissive than SharePoint; an individual OneDrive can restrict further | [S-613], [S-614], [S-615], [S-616] |
 | Anyone link expiration | Advanced settings for Anyone links > Link expiration | `Set-SPOTenant -RequireAnonymousLinksExpireInDays` (not run) | Expiration period not documented on Learn | Anyone links off in both services; no value to set | A site expiration override cannot enable Anyone links | [S-613], [S-615], [S-616] |
 | Guest expiration | More external sharing settings > Guest access to a site or OneDrive will expire automatically | `Set-SPOTenant -ExternalUserExpirationRequired $true -ExternalUserExpireInDays 90` | Off | 90 days; site owners can extend | `-OverrideTenantExternalUserExpirationPolicy $true` allows a different `-ExternalUserExpirationInDays` | [S-613], [S-614], [S-615], [S-616], [S-617] |
 
 The two `DefaultLinkToExistingAccess` switches must be off: either one set to `$true` overrides its workload's scope with **People with existing access** [S-615].
+
+**Verify before rollout.** Read back both workload settings and retest every affected site. Confirm effective sharing allows at most **New and existing guests** on SharePoint and **Existing guests** on OneDrive. Check that **Anyone** is unavailable when creating a link in both services and on every affected site. Record the results in the annex. Don't sign off with an incomplete inventory or a failed check [S-613], [S-616].
 
 Check **Sites > Active sites > select site > Settings > More sharing settings**. Keep **Same as organization-level setting** unless a deviation is approved. Site parameters above follow `Set-SPOSite -Identity <site-url>`. Test the proposed link and permission in both services. These defaults don't prevent a user choosing a different permitted link or remove old grants. Before relaxing a restriction, review existing shares: restoring sharing can restore guest access [S-613], [S-614], [S-616].
 
