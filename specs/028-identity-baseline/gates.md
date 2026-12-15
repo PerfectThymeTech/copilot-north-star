@@ -64,3 +64,5 @@ on the human's behalf.
 - 2026-12-15 — paused after T002: Phase 2: Foundational prerequisites done
 - 2026-12-15 — resumed: T003
 - 2026-12-15 — implement session: T003–T006 (Phase 3: User Story 1 — Configure the policies (P1, MVP))
+- 2026-12-15 — T003–T006: V1 and V3 document walkthroughs complete; I1 and I2 negative cases failed as expected, restored validator clean. No tenant test. DR-145 follows DR-144 on main; check parallel decision IDs on merge.
+- 2026-12-15 — paused after T006: Phase 3: User Story 1 — Configure the policies (P1, MVP) done
