@@ -3,7 +3,7 @@ title: KPI catalog
 section: 09-measurement-kpis
 status: foundation
 audience: [program lead, platform owner, business owner, cost owner, security and compliance reviewer]
-last-reviewed: 2026-11-24
+last-reviewed: 2026-12-15
 diagram-style: reference
 length-justification: The 16 KPI ids, their measures, sources of record, and producing pages must stay together as the single home of KPI definitions.
 ---
@@ -113,7 +113,7 @@ Budget variance, showback, and credits per Cowork task stay on cost management. 
 
 | Id (type) | Measure | Calculation | Source of record (status) | Secondary sources | Cadence | Coverage gap | Stages | Producing pages |
 |---|---|---|---|---|---|---|---|---|
-| GOV-L (leading) | (1) Owned and reviewed assets<br>(2) Ownerless agents resolved<br>(3) Recertifications on time | (1) With a named owner and current review ÷ assets<br>(2) Resolved within 30 days ÷ ownerless agents<br>(3) On time ÷ due | (1–2) Agent registry [S-082]<br>(3) Approval records (owner) | Tools registry [S-255] | M | Agents only in the agent registry | Foundation, Scale | 04: [risk tiers](../04-governance-operating-model/risk-tiers.md), [monitoring](../04-governance-operating-model/monitoring-and-improvement.md), [approvals](../04-governance-operating-model/approvals-and-exceptions.md), [overview](../04-governance-operating-model/index.md) |
+| GOV-L (leading) | (1) Owned and reviewed assets<br>(2) Ownerless agents resolved<br>(3) Recertifications on time | (1) With a named owner and current review ÷ assets<br>(2) Agents with permanent-owner acceptance within 30 calendar days of actual ownership loss ÷ ownerless agents<br>(3) On time ÷ due | (1) Agent registry [S-082]<br>(2) [Ownership record](../04-governance-operating-model/agent-365-settings.md#agent-365-ownerless-agents) with loss date and dated catalog acceptance (owner)<br>(3) Approval records (owner) | Tools registry [S-255]; (2) agent registry [S-082] | M | (1) Agents only in the agent registry<br>(2) Registry discovery doesn't set the deadline. Temporary cover, blocking and deletion don't count as acceptance. | Foundation, Scale | 04: [risk tiers](../04-governance-operating-model/risk-tiers.md), [monitoring](../04-governance-operating-model/monitoring-and-improvement.md), [approvals](../04-governance-operating-model/approvals-and-exceptions.md), [overview](../04-governance-operating-model/index.md) |
 | GOV-O (outcome) | (1) Orphaned assets<br>(2) Overdue exceptions<br>(3) Approvals in time<br>(4) Unmanaged agents<br>(5) Changes announced ahead decided before they reach users | (1) Ownerless beyond 30 days<br>(2, 4) Count<br>(3) Within target time ÷ decisions<br>(5) Decided before reaching users ÷ changes announced ahead that needed evaluation (features, not posts) | (1, 4) Agent registry [S-082]<br>(2–3) Exception and approval records (owner)<br>(5) Evaluation records (owner) | – | Q; (5) M | Exceptions and approvals owner-supplied | Production (5), Scale, Agentic enterprise | As GOV-L; 11: [process](../11-continuous-evaluation/process-and-currency.md) |
 
 ### KPI catalog: COS-O cost per task
