@@ -62,7 +62,7 @@ Use S01–S03 together with S04. The publisher switches govern catalog visibilit
 **S09–S13: running the rules.** Start at the first licensed stage, subject to S09's Scale restriction. These are administrator review intervals, not assumed product schedules. Before each run, the AI Administrator reviews the affected list, eligibility, approved scope and recorded decisions. Skip a run if the affected set can't be verified. Confirm the result for each agent [S-087].
 
 - **S09:** Obtain the platform owner's deployment approval within the tier decision. The rule installs for everyone, so don't use it while an S03 exception restricts S04 to groups. Without the rule, deploy approved agents individually to the authorized audience [S-086].
-- **S10–S11:** At ownership loss the platform owner books the [day-30 follow-up](./agent-and-extension-lifecycle.md#lifecycle-ownerless-and-unmanaged-agents) and takes temporary responsibility for cases S10 can't transfer, including non-Agent Builder agents. Confirm permanent acceptance; temporary ownership never resets the clock. Without a permanent owner, manually block on day 30 **even with usage**. Don't wait for S11 or the next review. Delete unresolved cases 30 days after the actual block. Obtain platform owner approval for assignments, blocks and deletion; escalate unsupported actions [S-086].
+- **S10–S11:** Follow the [ownerless procedure](#agent-365-ownerless-agents). Weekly rules don't replace the day-30 intervention.
 - **S12:** A template edit affects new activations, not existing approvals [S-088]. The separate *Apply template* operation is one-time, not scheduled [S-087]. Compare the run results with the eligible identities. For each affected agent, check the effective policies in the service portals and repeat the runtime tests below. Record failures and exclusions, verify controls manually and hold or block agents with protection gaps. A completed run isn't proof of enforcement.
 - **S13:** Exactly 30 days is outside the batch. If even one request lacks a recorded rejection, skip the bulk run. Apply recorded rejections individually and refer undecided requests to their [tier approvers](./risk-tiers.md#risk-tier-requirements). Don't change the High-tier decision time in business days.
 
@@ -299,6 +299,17 @@ The first four columns after Key describe **Agents** access, not permissions in 
 | R18 | — | — | — | — | Identity governance operator | PIM eligible per escalated change |
 | R19 | — | — | — | — | Attribute steward | PIM eligible per approved definition |
 | R20 | — | — | — | — | Attribute assigner | PIM eligible per approved assignment |
+
+### Agent 365: Ownerless agents
+
+Use the [lifecycle resolution target](./agent-and-extension-lifecycle.md#lifecycle-ownerless-and-unmanaged-agents) even without management rules. The platform owner approves assignments, routine blocks and deletion. The AI Administrator performs and verifies [A09, A03 and A05](#agent-365-decisions).
+
+1. **At departure**, check all publisher records and remaining owners. A hard-deleted account can surface on **Agents > All agents > Registry > Agents without owners** [S-082]. Don't wait for that card. When accountability is lost, record the actual loss date, temporary cover and a follow-up due 30 calendar days later. If discovered late, investigate the date and act immediately on overdue cases.
+2. **Find a successor.** The platform owner takes temporary responsibility. Weekly, check the previous owner's Entra manager for eligible Agent Builder agents before running S10 [S-087]. If there's no eligible manager, the agent is another type or rules aren't licensed, arrange an individual transfer where supported. Record the permanent owner's acceptance and date in the catalog and verify the product owner separately. A temporary transfer never resets the deadline, even if the card clears.
+3. **At loss + 30 days**, manually block every unresolved agent not already blocked, **even with usage**. Schedule approval in advance. S11 is only a weekly backstop for confirmed unused ownerless agents. Never wait for a later inventory review. Record the actual block date and confirm containment across hosts.
+4. **At actual block + 30 days**, delete unresolved cases with platform owner approval. Record deletion separately. If a permanent owner accepts while blocked, require fresh tier approval before unblocking. Microsoft's separate 30-day recovery window starts at supported soft deletion, not at ownership loss or block [S-086].
+
+If transfer, blocking or deletion isn't available, record the failed action and escalate immediately to the platform owner and originating service administrator. Restrict access at the source, track the named resolver and due date, and report the open case at [governance reviews](./monitoring-and-improvement.md#governance-reviews). Don't invent a block date or treat temporary cover as resolution.
 
 ## Recommendations
 
