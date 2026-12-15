@@ -667,13 +667,19 @@ if ($ep) {
   if ($price.Success) { Fail "engineering-projects.md P9: price pattern '$($price.Value)'" }
 }
 
-# Unlike Get-TableRows, keep the header and never borrow a table from a later heading.
-function Get-SectionTable([string]$text, [string]$heading) {
-  $hm = [regex]::Match($text, "(?m)^###\s+$([regex]::Escape($heading))\s*\r?$")
+function Get-SectionBody([string]$text, [string]$heading, [string]$level = '###') {
+  $hm = [regex]::Match($text, "(?m)^$level\s+$([regex]::Escape($heading))\s*\r?$")
   if (-not $hm.Success) { return $null }
   $rest = $text.Substring($hm.Index + $hm.Length)
   $nx = [regex]::Match($rest, '(?m)^#{1,6} ')
-  $body = if ($nx.Success) { $rest.Substring(0, $nx.Index) } else { $rest }
+  if ($nx.Success) { return $rest.Substring(0, $nx.Index) }
+  return $rest
+}
+
+# Unlike Get-TableRows, keep the header and never borrow a table from a later heading.
+function Get-SectionTable([string]$text, [string]$heading) {
+  $body = Get-SectionBody $text $heading
+  if ($null -eq $body) { return $null }
   $header = $null; $rows = [System.Collections.Generic.List[object]]::new(); $inTable = $false
   foreach ($l in ($body -split "`r?`n")) {
     if ($l -match '^\s*\|') {
@@ -1007,6 +1013,53 @@ foreach ($key in ($requiredKeys | Sort-Object -Unique)) {
   if ($rationale.Count -and !$rationale.ContainsKey($key)) { Fail "Identity I3: missing recommendation rationale for '$key'" }
 }
 
+# I4: require navigation at the point of use, not just in the page's related links.
+function Assert-IdentityLink([string]$text, [string]$location, [string]$target) {
+  if ($text -cnotmatch "(?<!!)\[[^\]\r\n]+\]\($([regex]::Escape($target))\)") {
+    Fail "Identity I4: missing link to $target in $location"
+  }
+}
+$securitySection = '05-security-compliance-responsible-ai'
+$overview = Read-Text (Join-Path $docs "$securitySection/identity-and-access.md")
+$securityIndex = Read-Text (Join-Path $docs "$securitySection/index.md")
+$controls = Read-Text (Join-Path $docs "$securitySection/control-baseline.md")
+$extensions = Read-Text (Join-Path $docs '06-extensibility/connectors-and-actions.md')
+$runbook = Read-Text (Join-Path $docs '08-integration-workflows/identity-runbook.md')
+$policyLink = 'identity-baseline.md#reference-conditional-access-policies'
+$consentLink = "../$securitySection/identity-baseline.md#consent-and-evidence"
+Assert-IdentityLink (Get-SectionBody $securityIndex 'Security reading path') 'Security reading path' "./$policyLink"
+Assert-IdentityLink (Get-SectionBody $overview 'Conditional Access default for Copilot and Cowork') 'Identity overview policies' "./$policyLink"
+Assert-IdentityLink (Get-SectionBody $overview 'Least-privileged administrative roles') 'Identity overview roles' './identity-baseline.md#admin-tasks'
+Assert-IdentityLink (Get-SectionBody $extensions 'North Star MCP server hosting') 'MCP hosting' $consentLink
+$connectorSteps = (Get-SectionBody $extensions 'Recommendations' '##') -split "`r?`n" -match '^\d+\. .*connector'
+Assert-IdentityLink ($connectorSteps -join "`n") 'Connector recommendations' $consentLink
+Assert-IdentityLink (Get-SectionBody $runbook 'Identity runbook: reference Conditional Access policies') 'Runbook policies' "../$securitySection/$policyLink"
+
+$controlTable = Get-SectionTable $controls 'Control baseline table'
+$readiness = Get-SectionTable $runbook 'Identity runbook: readiness checklist'
+foreach ($check in 'Multifactor authentication', 'User consent') {
+  $row = if ($controlTable) { foreach ($r in $controlTable.Rows) {
+    if ($r.Count -ge 3 -and $r[0] -eq 'Identity and access' -and $r[1].StartsWith($check)) { $r[2] }
+  } }
+  $link = if ($check -eq 'User consent') { './identity-baseline.md' } else { "./$policyLink" }
+  Assert-IdentityLink ($row -join ' ') "Identity control: $check" $link
+}
+foreach ($check in 'Human and admin policies', 'Cowork task', 'Delegated, app-only') {
+  $row = if ($readiness) { foreach ($r in $readiness.Rows) {
+    if ($r.Count -ge 5 -and $r[1].StartsWith($check)) { $r[4] }
+  } }
+  Assert-IdentityLink ($row -join ' ') "Runbook readiness: $check" "../$securitySection/$policyLink"
+}
+if ($overview -match '(?m)^\s*\|\s*(Task|Operation)\s*\|\s*Least-privileged role\s*\|') {
+  Fail 'Identity I4: keep the role matrix out of identity-and-access.md'
+}
+if ($runbook -match '(?m)^\s*\|\s*Policy( name)?\s*\|\s*(Users or groups|Assignments)\s*\|') {
+  Fail 'Identity I4: keep the policy table out of identity-runbook.md'
+}
+$identityAnchors = foreach ($match in [regex]::Matches([string]$identity, '(?m)^#{1,6} (.+)$')) {
+  $match.Groups[1].Value.Trim().ToLowerInvariant() -replace '[^\w -]', '' -replace ' ', '-'
+}
+
 # ---------- Links, source ids, content safety (all pages) ----------
 $guid = '\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b'
 $secret = '(?i)(password|passwd|secret|api[_-]?key|token)\s*[:=]\s*["'']?[A-Za-z0-9/+_\-]{12,}|-----BEGIN [A-Z ]*PRIVATE KEY|AKIA[0-9A-Z]{16}|eyJ[A-Za-z0-9_\-]{20,}\.'
@@ -1024,6 +1077,9 @@ foreach ($f in $mdFiles) {
       $target = $m.Groups[1].Value
       if ($target -match '^(https?:|mailto:|#)') { continue }
       $path = ($target -split '#')[0]
+      if ($path -match '(^|/)identity-baseline\.md$' -and $target.Contains('#') -and ($target -split '#', 2)[1] -cnotin $identityAnchors) {
+        Fail "Identity I4: ${rel}:$ln unknown baseline anchor '$target'"
+      }
       if (-not $path) { continue }
       $resolved = Join-Path (Split-Path $f.FullName) $path
       if (-not (Test-Path -LiteralPath $resolved)) { Fail "${rel}:$ln broken link '$target'" }

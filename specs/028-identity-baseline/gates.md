@@ -78,3 +78,5 @@ on the human's behalf.
 - 2026-12-15 — implement session: T012–T014 (Phase 6: User Story 4 — Route consent requests (P3))
 - 2026-12-15 — T012–T014: V5 document walkthrough verified both rendered section 06 links, section 08 policy and readiness references, ordinary and Graph grant roles, and no grant on missing approval or expiry. I3 rejected broken profiles, missing rationale, incorrect consent settings and incomplete evidence. Restored validator clean. No tenant test.
 - 2026-12-15 — paused after T014: Phase 6: User Story 4 — Route consent requests (P3) done
+- 2026-12-15 — resumed: T015
+- 2026-12-15 — implement session: T015–T016 (Phase 7: Polish and cross-cutting checks)
