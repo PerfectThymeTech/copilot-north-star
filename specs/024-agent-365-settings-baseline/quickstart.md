@@ -52,8 +52,13 @@ controls at High and monthly manual review plus section 05 safeguards without
 premium licensing. For High, remove a required license, omit Entra
 authentication, then omit runtime evidence for Conditional Access or access
 packages in separate examples. Each must hold publication, even after a
-manual review. Reject reliance solely on preview or unverified capabilities
-and any assumption that a template edit applies retroactively.
+manual review. Then let P13 and P14 both pass for a licensed High agent, but
+leave the preview P04 report as the only identity-risk safeguard. Repeat
+with only preview P12 hunting evidence. Both cases must still hold. For P05,
+use an in-scope agent with an unverified external path: require a verified
+denial and record the narrower scope, or hold Medium/High if that path is
+required or the denial can't be demonstrated. Reject any assumption that a
+template edit applies retroactively.
 
 ## AI council — US3 (SC-001, SC-004, SC-006, SC-007)
 
