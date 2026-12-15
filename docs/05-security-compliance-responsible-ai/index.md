@@ -3,7 +3,7 @@ title: Security, compliance, and responsible AI
 section: 05-security-compliance-responsible-ai
 status: foundation
 audience: [security and compliance reviewer, platform owner, AI council, enterprise architect, operations and support, business owner]
-last-reviewed: 2026-11-26
+last-reviewed: 2026-12-15
 diagram-style: reference
 ---
 
@@ -31,7 +31,8 @@ Routes security, compliance, and responsible AI questions to the page that answe
 |---|---|
 | Which controls must be on before the pilot, and which does each tier add? | [Control baseline](./control-baseline.md) |
 | Which value does each Copilot > Settings entry get, and who approves a change? | [Copilot settings baseline](./copilot-settings-baseline.md) |
-| Which access policies, devices, consent settings, and admin roles apply? | [Identity and access](./identity-and-access.md) |
+| Which devices, consent settings, and admin roles apply? | [Identity and access](./identity-and-access.md) |
+| Which Conditional Access policies do we configure and when do we enforce them? | [Identity baseline](./identity-baseline.md#reference-conditional-access-policies) |
 | How are agents, plugins, and MCP servers checked and governed? | [Agent and extension security](./agent-and-extension-security.md) |
 | How are labels, encryption, and DLP applied, and what are the Cowork gaps? | [Data protection](./data-protection.md) |
 | How do we fix oversharing before each rollout wave? | [Oversharing remediation](./oversharing-remediation.md) |
@@ -55,13 +56,13 @@ Microsoft's Zero Trust guidance for Copilot uses seven layers [S-107]; the secur
 
 ### Defaults at a glance
 
-North Star defaults, adjustable: multifactor authentication plus a managed or compliant device for Copilot and Cowork; web search, Anthropic models, OpenAI-operated models, and Cowork browsing on with documented controls (Microsoft's own defaults differ for Cowork browsing and in the EU, EFTA, and UK) [S-115], [S-231], [S-549]; SpaceXAI models off until evaluated [S-550]; incident containment within 4 hours for Critical incidents; and responsible AI assessment depth scaled by risk tier.
+North Star defaults, adjustable: multifactor authentication plus a compliant device for Copilot and Cowork; web search, Anthropic models, OpenAI-operated models, and Cowork browsing on with documented controls (Microsoft's own defaults differ for Cowork browsing and in the EU, EFTA, and UK) [S-115], [S-231], [S-549]; SpaceXAI models off until evaluated [S-550]; incident containment within 4 hours for Critical incidents; and responsible AI assessment depth scaled by risk tier.
 
 ## Recommendations
 
 1. Put the Low-tier controls of the [control baseline](./control-baseline.md) in place before the controlled pilot.
 2. Close each rollout wave with the oversharing closure criterion.
-3. Enforce Conditional Access with compliant devices for the pilot group, then for all users before production.
+3. Follow the [identity baseline](./identity-baseline.md) for report-only testing and enforcement. Cover the pilot group first and all Copilot and Cowork users before Production.
 4. Test incident containment (block an agent, remove Cowork access, revoke sessions) before production.
 5. Scale responsible AI assessment and security evidence by [risk tier](../04-governance-operating-model/risk-tiers.md).
 
@@ -124,7 +125,7 @@ Decision rights, risk tiers, exceptions, and the AI incident response role alloc
 ## Known limitations and status
 
 - Copilot Cowork has documented Microsoft Purview gaps (verified 2026-11-18) [S-100]; see [Data protection](./data-protection.md).
-- Targeting Copilot Cowork as a separate Conditional Access resource is not documented by Microsoft (verified 2026-11-18) [S-113].
+- The Office 365 app list doesn't establish Cowork coverage. [Verify the host app audience](./identity-baseline.md#verify-the-resource-and-impact) in tenant sign-ins [S-113], [S-312].
 - Several DLP controls for Copilot are preview (verified 2026-11-18) [S-101].
 - Anthropic models are outside the EU Data Boundary until they join starting December 2026 (verified 2026-11-18) [S-231].
 - Government and sovereign clouds are not covered; commercial cloud is assumed.

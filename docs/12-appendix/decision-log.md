@@ -1052,6 +1052,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Cowork sign-ins meet the same multifactor authentication and compliant device policy; revalidate the host app's relation to the Office 365 app group.
 - **Affects**: 05-security-compliance-responsible-ai, 08-integration-workflows
 - **Sources**: [S-312], [S-113]
+- **Amended by**: DR-145 (2026-12-15)
 
 ## DR-096 – KPI catalog: measures, owners, and source of record
 
@@ -1630,3 +1631,16 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: An AI Administrator configures a new tenant from one page, and a reviewer compares a tenant with it at each gate, a manual procedure listed on the engineering projects page. The validator checks the register's tables and its revalidation checklist entries, and every row is re-checked with the revalidation checklist.
 - **Affects**: 05-security-compliance-responsible-ai (Copilot settings baseline, control baseline), 12-appendix (revalidation checklist, engineering projects)
 - **Sources**: [S-223], [S-486], [S-573], [S-575], [S-576], [S-577], [S-580], [S-581], [S-582], [S-584], [S-587]
+
+## DR-145 – Conditional Access by token subject
+
+- **Status**: accepted
+- **Date**: 2026-12-15
+- **Context**: DR-095 requires Cowork coverage but the Office 365 app list doesn't prove it. A human policy misses agent users, and a single agent block with approved exclusions cannot stop an approved identity at High risk.
+- **Options considered**: Keep the section 08 examples; rely on suite membership and one agent block; publish one section 05 reference set with explicit resource and subject checks.
+- **Decision**: Section 05 owns the [reference policies](../05-security-compliance-responsible-ai/identity-baseline.md#reference-conditional-access-policies); section 08 owns operational readiness. Keep DR-095's two targets. If the worldwide host app can't be selected by ID, require All resources for the same cohort, record the expanded scope and verify impact and audience before enforcement.
+  - Require MFA and compliance for users, phishing-resistant MFA and compliance for admins. Separate sign-in risk from internal user remediation and the external user block. Exclude recovery accounts. Exceptions expire.
+  - After Foundation report-only review, enforce from Controlled pilot. Keep agent approval and High risk independent: no approval exclusions without active risk enforcement. Agent users have a separate block from Production. Agent risk and agent-user targeting are preview (verified 2026-12-15).
+- **Consequences**: Other apps can require compliant devices under the fallback. Weekly E3 review cannot enforce risk policies. E3 plus Agent 365 without P2 blocks even approved app-only agents from pilot and admits no agent users.
+- **Affects**: 05-security-compliance-responsible-ai (D-05-25, D-05-26), 08-integration-workflows
+- **Sources**: [S-113], [S-114], [S-244], [S-312], [S-322], [S-618], [S-619], [S-622], [S-623], [S-627], [S-629], [S-630], [S-637]

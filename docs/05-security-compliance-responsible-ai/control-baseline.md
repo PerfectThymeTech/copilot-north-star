@@ -3,7 +3,7 @@ title: Security control baseline
 section: 05-security-compliance-responsible-ai
 status: foundation
 audience: [security and compliance reviewer, platform owner, cost owner]
-last-reviewed: 2026-11-26
+last-reviewed: 2026-12-15
 diagram-style: reference
 length-justification: The baseline, tier, and settings tables must stay together to build the pilot baseline from one page.
 ---
@@ -26,8 +26,8 @@ Licenses: Microsoft 365 E5 and Microsoft 365 Copilot, plus Microsoft Agent 365 f
 
 | Layer | Control | Enforcing capability | Owner | Min tier | Stage | License (E3 fallback) | Status |
 |---|---|---|---|---|---|---|---|
-| Identity and access | Multifactor authentication (MFA) plus compliant device for Copilot and Cowork | Conditional Access, Office 365 app group and the Cowork host app [S-113], [S-114], [S-312] | platform owner | Low | Controlled pilot | E5 baseline | GA |
-| Identity and access | User consent limited to verified publishers | User consent settings [S-109] | platform owner | Low | Foundation | E5 baseline | GA |
+| Identity and access | Multifactor authentication (MFA) plus compliant device for Copilot and Cowork | [Conditional Access policies](./identity-baseline.md#reference-conditional-access-policies) and [Cowork audience check](./identity-baseline.md#verify-the-resource-and-impact) [S-113], [S-114], [S-312] | platform owner | Low | Controlled pilot | E3 and E5 | GA |
+| Identity and access | User consent limited to verified publishers | [Identity baseline](./identity-baseline.md) and user consent settings [S-109] | platform owner | Low | Foundation | E5 baseline | GA |
 | Devices and endpoints | Compliant devices | Intune compliance policies [S-107] | platform owner | Low | Controlled pilot | E5 baseline | GA |
 | Devices and endpoints | Browsing policies for Cowork browser tasks | Edge allow and block lists [S-115] | platform owner | Low | Controlled pilot | E5 baseline | GA |
 | Data protection | Default sensitivity label and auto-labeling | Purview sensitivity labels [S-102] | security and compliance reviewer | Low | Controlled pilot | E5 (E3: default label, manual labeling) | GA |
@@ -35,7 +35,7 @@ Licenses: Microsoft 365 E5 and Microsoft 365 Copilot, plus Microsoft Agent 365 f
 | Data protection | Oversharing assessment before each wave | Data Security Posture Management (DSPM) assessment [S-106] | security and compliance reviewer | Low | Foundation | E5 (E3: SharePoint Advanced Management reports [S-092]) | GA |
 | Apps, agents, and extensions | Cowork access limited to users in a spending policy that selects Cowork | Spending policy [S-006] | cost owner | Low | Foundation | E5 baseline | GA |
 | Apps, agents, and extensions | Blocking an unapproved plugin or MCP server | Agents > Tools [S-084] | platform owner | Low | Foundation | Included with Microsoft 365, including tenant-wide tool control [S-081] | GA |
-| Apps, agents, and extensions | Agent identities with sponsors; runtime protection | Microsoft Entra Agent ID; Defender real-time protection [S-116], [S-227] | platform owner | High | Production | Microsoft Agent 365 (manual registry review) | GA; lifecycle policies preview (2026-11-18) |
+| Apps, agents, and extensions | Agent identities with sponsors; runtime protection | Microsoft Entra Agent ID; Defender real-time protection [S-116], [S-227]. Check [Conditional Access by subject](./identity-baseline.md#reference-conditional-access-policies) separately from Controlled pilot. | platform owner | High | Production | Microsoft Agent 365 (manual registry review) | GA; lifecycle policies preview (2026-11-18) |
 | Threat protection | Built-in prompt injection and jailbreak protections | Copilot prompt defense [S-117] | operations and support | Low | Controlled pilot | E5 baseline | GA |
 | Threat protection | Insider Risk Management risky AI usage policy | "Risky AI usage" template [S-225] | security and compliance reviewer | Medium | Production | E5 (E3: monthly audit review) | GA |
 | Compliance and audit | Audit of Copilot and Cowork interactions | Purview Audit [S-103] | security and compliance reviewer | Low | Foundation | E5 (E3: Audit (Standard), 180 days [S-229]) | GA |
@@ -62,7 +62,7 @@ Cumulative; criteria and approvers: [risk tiers](../04-governance-operating-mode
 | SpaceXAI models | Off until evaluated in [section 11](../11-continuous-evaluation/model-evaluation.md). Microsoft default: off, opt-in for Cowork; outside the DPA and residency commitments [S-550] | AI council, after the section 11 evaluation |
 | Cowork browsing | On, under device and Edge policies. Microsoft default: off [S-115] | Same rule |
 | In-product feedback to Microsoft | Feedback and in-product surveys on; screenshots and attachments, log files and content samples, and Microsoft follow-up off; feedback portal access at Microsoft's default. Microsoft default: Not Configured behaves as Enabled; Microsoft recommends enabling feedback and content samples [S-162]. Feedback loop: [Support and feedback](../07-adoption-change/support-and-feedback.md) | Same rule; a regulated business unit may turn feedback and surveys off with a documented reason |
-| Device access | MFA plus managed or compliant device for Copilot and Cowork; no unmanaged access | Exception only ([approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md)) |
+| Device access | [MFA plus compliant device](./identity-baseline.md#reference-conditional-access-policies) for Copilot and Cowork; no unmanaged access | Exception only ([approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md)) |
 | Cowork action approvals | Cowork asks before sensitive actions; "Don't ask again" lasts only for the current conversation [S-119]; no tiered pre-authorization rule | No admin setting; High tier relies on DLP, spending policy and audience scope, plugin and MCP tool blocking, audit review |
 | Sensitivity labeling | Default label for new documents and email; auto-labeling (E5); encryption on highest labels; mandatory labeling only for regulated business units | [Decision rights](../04-governance-operating-model/decision-rights-and-forums.md) |
 

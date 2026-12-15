@@ -15,7 +15,7 @@ Start with the identity in the token, not the name of the app. A delegated reque
 
 ## Purpose and audience
 
-The platform owner configures Microsoft Entra Conditional Access as Conditional Access Administrator. The security and compliance reviewer checks coverage before each wave. These are North Star recommendations for the commercial cloud, not Microsoft defaults [S-114], [S-244].
+The platform owner configures Microsoft Entra Conditional Access as Conditional Access Administrator. The security and compliance reviewer checks coverage before each wave. These are [North Star recommendations for the commercial cloud (DR-145)](../12-appendix/decision-log.md#dr-145--conditional-access-by-token-subject), not Microsoft defaults [S-114], [S-244].
 
 ## Key considerations
 
