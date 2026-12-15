@@ -116,7 +116,7 @@ flowchart LR
 
 **Tier**: product-specific
 
-![Diagram of the agent lifecycle: a maker's request reaches the Requests tab under Agents > Tools in the Microsoft 365 admin center, approval places the agent in the Microsoft Agent 365 registry, the agent is published to Microsoft Entra ID groups, the registry cards show ownerless agents when an owner account is removed, and agent actions reassign, block, or delete the agent.](./diagrams/agent-lifecycle.drawio.svg)
+![Microsoft 365 admin center agent lifecycle: approval, scoped publication and monitoring. Permanent reassignment before blocking returns an ownerless agent to monitoring. If unresolved on day 30, block it; delete only if still unresolved 30 days after the actual block. Planned retirement follows a separate notice path.](./diagrams/agent-lifecycle.drawio.svg)
 
 **Steps**:
 
@@ -125,14 +125,14 @@ flowchart LR
 3. The agent is published to an audience of Microsoft Entra ID groups; dashed lines show approved plugins listed under Tools and Cowork access by spending policy scope.
 4. The platform owner monitors owners and usage in the registry cards.
 5. A removed owner account surfaces the agent under Agents without owners.
-6. The platform owner arranges reassignment or authorizes a manual block on day 30 if ownership is unresolved, even if the agent is in use.
+6. The platform owner arranges reassignment. A permanent owner who accepts before a block returns the agent to monitoring. Otherwise, if still unresolved and not already blocked on day 30, manually block it that day, even if it's in use.
 7. The platform owner approves deletion for an agent still ownerless 30 days after the actual block, or follows the separate retirement path after notice.
 
 **Legend**: Boundary boxes show scopes and admin center pages; numbered markers match the Steps list; dashed lines are unnumbered parallel flows. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows which admin center page and approver act at each lifecycle step, including the ownerless path.
 
-**Description**: A maker raises a request in Agents > Tools. After approval, the asset appears in the agent registry or the plugin catalog and is published to Microsoft Entra ID groups; Cowork access comes from spending policy scope under Copilot > Cost management. The registry cards show agents without owners when an owner account is removed. Agent actions assign a permanent owner or manually block the agent on day 30 if ownership remains unresolved; deletion is a separate action a further 30 days after the actual block if still unresolved.
+**Description**: A maker raises a request in Agents > Tools. After approval, the asset appears in the agent registry or the plugin catalog and is published to Microsoft Entra ID groups; Cowork access comes from spending policy scope under Copilot > Cost management. The registry cards show agents without owners when an owner account is removed. Permanent reassignment before blocking returns the agent to monitoring. If the case is still unresolved on day 30, manually block the agent if not already blocked. Delete only if still unresolved 30 days after the actual block. Planned retirement follows a separate route from the registry after notice.
 
 **Sources**: [S-002], [S-003], [S-073], [S-558], [S-559], [S-045], [S-082], [S-084], [S-086], [S-090].
 

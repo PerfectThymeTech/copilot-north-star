@@ -83,7 +83,10 @@ template edit applies retroactively.
    and 35. An active unresolved agent must be manually blocked on day 30,
    not day 35. Repeat without rules. A permanent assignment on day 29 avoids
    the block. A case actually blocked on day 25 reaches its deletion decision
-   on day 55, not day 60. Check unsupported actions are escalated.
+   on day 55, not day 60, and only if it remains unresolved. Trace both examples
+   in D-04-12 (rendered and editable) and the D-04-19/D-04-20 pair. Check that
+   pre-block reassignment returns to operation, planned retirement follows
+   notice without ownership loss, and unsupported actions are escalated.
 3. Follow the monthly procedure without another page. Compare an unfiltered
    export containing two publisher records with the same name, a missing
    owner and a mismatched tag against a catalog with one missing registry
