@@ -11,7 +11,7 @@ analyze_passes: 3
 accepted_risks: 0
 approval: approved
 approved_by: marvinbuss
-implement: in-progress
+implement: done
 converge: pending
 converge_passes: 0
 converge_gap_passes: 0
@@ -82,3 +82,4 @@ on the human's behalf.
 - 2026-12-15 — implement session: T019–T021 (Phase 6: Polish and cross-cutting verification)
 - 2026-12-15 — T021: Project checks at 1863194 and local validation both reported 73 A3 failures. After T019–T021 the validator passes (0 warnings), as do four validator-entry tests and git diff --check. Clean and dual-Unverified fixtures passed. A1 rejected missing P01 and extra A11; A2 duplicate S02; A3 undated P04, missing R03, and separately missing Check, Fallback, License mention or Status mention on S01.
 - 2026-12-15 — T021: Walked US1–US3 with synthetic cases, not a live tenant. Compared the nine tables against 26 Learn sources, cited S-095 for R15, checked 62 rationales and checklist joins, group isolation and 42-unit grouping. Checked all nine tier/license combinations and the four independent High holds. Mixed 31-day decisions skip bulk rejection; unanimous rejections qualify; day 30 excluded. Temporary cover on day 7 still requires day-30 action between reviews; day-29 acceptance avoids it; block on day 25 gives day 55. Verified publisher separation, two-way reconciliation, unknown usage, tag correction and incident/recovery approvals. Checked links, EP-06, DR-145–147, both grayscale renders, six steps, eight editable connectors and two registered icons. No tenant data.
+- 2026-12-15 — implementation complete
