@@ -78,4 +78,4 @@ partial register. Run convergence only after all tasks are complete.
 
 ## Phase 7: Convergence
 
-- [ ] T022 In `docs/04-governance-operating-model/agent-365-settings.md`, state beside S01–S04 that both publisher access and User access apply to agents and plugins, cite [S-087], and point plugin-specific controls to issue #25 without duplicating them. Check the scope at Foundation and Scale and rerun `pwsh -File tools/validate-docs.ps1` per spec Edge Cases (shared agent and plugin access), FR-008 (partial).
+- [X] T022 In `docs/04-governance-operating-model/agent-365-settings.md`, state beside S01–S04 that both publisher access and User access apply to agents and plugins, cite [S-087], and point plugin-specific controls to issue #25 without duplicating them. Check the scope at Foundation and Scale and rerun `pwsh -File tools/validate-docs.ps1` per spec Edge Cases (shared agent and plugin access), FR-008 (partial).

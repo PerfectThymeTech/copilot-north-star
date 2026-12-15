@@ -29,7 +29,9 @@ The platform owner selects the configuration for each rollout wave. The security
 
 ### Agent 365: Settings
 
-Use S01–S03 together with S04. The publisher switches govern catalog visibility and installation, not individual approval. Turning a category off hides its items in the Agent store, except that Microsoft items remain visible but can't be installed [S-087]. Check existing assignments separately.
+Both **Agent and plugin access** (S01–S03) and **User access** (S04) apply to agents and plugins [S-087]. The publisher switches control which items users can see and install. S04 sets the audience for each stage. For plugin-specific controls, see [issue #25](https://github.com/PerfectThymeTech/copilot-north-star/issues/25).
+
+Enabling a publisher category doesn't approve individual items. Turning a category off hides its items in the Agent store, except that Microsoft items remain visible but can't be installed [S-087]. Check existing assignments separately.
 
 | Key | Name | Path | Options | Microsoft default | Foundation | Controlled pilot | Production | Scale | Tier | Role | License | Status | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
