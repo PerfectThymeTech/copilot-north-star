@@ -16,7 +16,7 @@ converge: pending
 converge_passes: 0
 converge_gap_passes: 0
 review_rounds: 0
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # Gate ledger: 026-connector-configuration-guide
@@ -57,3 +57,5 @@ on the human's behalf.
 - 2026-12-14 — approved for implementation by @marvinbuss (PR #52 comment 7717940183)
 - 2026-12-14 — implement session: T001 (Phase 1: Setup)
 - 2026-12-14 — paused after T001: Phase 1: Setup done
+- 2026-12-15 — resumed: T002 (PR #52 comment 7718081430)
+- 2026-12-15 — implement session: T002 (Phase 2: Foundational)

@@ -8,7 +8,7 @@
 
 ## Phase 2: Foundational
 
-- [ ] T002 Record the rationale, rejected alternatives and consequences of the setup, access, exception, crawl and staged-release decisions in `docs/12-appendix/decision-log.md`. Link the section 04 tier and exception process. Define the connection evidence to retain per `data-model.md`: `Decision.connection`, `Decision.source`, `Decision.owners`, `Decision.pattern`, `Decision.tier`, `Decision.region`, `Decision.classification`, `Decision.scope`, `Decision.access`, `Decision.mapping`, `Decision.properties`, `Decision.cadence`, `Decision.audience`, `Decision.wave`, `Decision.exception`. Use no tenant data. (FR-004, FR-006, FR-007, FR-017, FR-018)
+- [X] T002 Record the rationale, rejected alternatives and consequences of the setup, access, exception, crawl and staged-release decisions in `docs/12-appendix/decision-log.md`. Link the section 04 tier and exception process. Define the connection evidence to retain per `data-model.md`: `Decision.connection`, `Decision.source`, `Decision.owners`, `Decision.pattern`, `Decision.tier`, `Decision.region`, `Decision.classification`, `Decision.scope`, `Decision.access`, `Decision.mapping`, `Decision.properties`, `Decision.cadence`, `Decision.audience`, `Decision.wave`, `Decision.exception`. Use no tenant data. (FR-004, FR-006, FR-007, FR-017, FR-018)
 
 ## Phase 3: User Story 1 — Set up the first connectors (P1, MVP)
 
