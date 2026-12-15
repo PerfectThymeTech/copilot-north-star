@@ -104,13 +104,31 @@ Without Agent 365 or Microsoft 365 E7, the platform owner reviews **Agents > All
 
 ### Agent 365: Requests
 
+Open **Agents > All agents > Requests**. Match the entry, publisher, version and requested audience to the review record. In [Decisions](#agent-365-decisions), **tier approver** means the authority in [risk tier requirements](./risk-tiers.md#risk-tier-requirements), including the security and compliance review before the AI council decides High cases. Record the decision, evidence, scope, approver and date. A separate AI Administrator acts on that record, never on the request alone. Keep the audience within S04 at every stage.
+
 | Key | Name | Path | Options | Microsoft default | Foundation | Controlled pilot | Production | Scale | Tier | Role | License | Status | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Q01 | Pending review | Requests > agent | Publish to store, Reject submission | Not applicable | Apply the recorded submission decision | Same | Same | Same | All | AI Administrator | Microsoft 365 for publication and approval; S06 separate | Unverified (2026-12-15); Check: open a test submission; Fallback: keep unpublished | [S-593], [S-081], [S-089] |
+| Q02 | Pending update | Requests > agent | Update in store, reject submission | Not applicable | Require a new decision on the version | Same | Same | Same | All | AI Administrator | Unverified (2026-12-15); Check: verify update entitlement; Fallback: withhold update | Unverified (2026-12-15); Check: confirm update controls; Fallback: retain only a safe prior version | [S-593], [S-081], [S-089] |
+| Q03 | Pending activate | Requests > agent | Activate, reject | Not applicable | Activate only for the approved creators | Same | Same | Same | All | AI Administrator | Unverified (2026-12-15); Check: verify activation and instance licenses; Fallback: withhold activation | Unverified (2026-12-15); Check: test creator scope; Fallback: keep inactive | [S-593], [S-086], [S-081], [S-089] |
+| Q04 | Allow user to install | Requests > agent > Requests | Approve, Reject | Not applicable | Require fresh review before unblocking a Microsoft-built agent | Same | Same | Same | All; Microsoft only | AI Administrator | Microsoft 365 for approval; check usage separately | Unverified (2026-12-15); Check: verify the requester and available actions; Fallback: keep blocked | [S-593], [S-081], [S-089] |
 
 ### Agent 365: Actions
 
+Paths start at **Agents > All agents**. Confirm that the selected publisher record offers the action. A user-shared copy and an organization-published copy can coexist; changing one doesn't change the other [S-082]. Check the result in each affected host with an in-scope and an excluded account. Record the executor, time, observed result and outstanding work. If an action fails or is unavailable, escalate to the platform owner and service administrator. Don't mark it complete or widen access to make it work.
+
 | Key | Name | Path | Options | Microsoft default | Foundation | Controlled pilot | Production | Scale | Tier | Role | License | Status | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A01 | Publish | Requests > Publish to store | Publish audience, optional deployment | Not applicable | Publish only to the approved audience without preinstall | Same | Same | Same | All | AI Administrator | Microsoft 365; S06 separate | Unverified (2026-12-15); Check: verify store visibility; Fallback: withhold release | [S-593], [S-082], [S-081] |
+| A02 | Deploy (Install) | Registry > Available > Install | Everyone, users or groups | Not applicable | Preinstall only for approved deployment targets | Same | Same | Same | All | AI Administrator | Microsoft 365 | Unverified (2026-12-15); Check: verify host installation; Fallback: leave undeployed | [S-086], [S-081] |
+| A03 | Block | Registry > agent > Block | Organization-wide block | Not applicable | Block the affected entry on approval or immediately in an incident | Same | Same | Same | All | AI Administrator | Microsoft 365 | Unverified (2026-12-15); Check: verify denial per host; Fallback: contain at source | [S-086], [S-081] |
+| A04 | Unblock | Registry > agent > Unblock | Lift organization-wide block | Not applicable | Keep blocked until fresh tier approval | Same | Same | Same | All | AI Administrator | Unverified (2026-12-15); Check: confirm unblock entitlement; Fallback: keep blocked | Unverified (2026-12-15); Check: verify effective audience on a test entry; Fallback: retain block | [S-086], [S-081] |
+| A05 | Delete | Registry > agent > Delete | Delete where supported | Not applicable | Delete after the applicable waiting period | Same | Same | Same | All | AI Administrator | Microsoft 365 | Unverified (2026-12-15); Check: confirm deletion type and retention; Fallback: maintain containment | [S-082], [S-086], [S-081] |
+| A06 | Restore | Deleted > agent > Restore agent | Restore during retention | Not applicable | Restore only after fresh tier approval | Same | Same | Same | All | AI Administrator | Unverified (2026-12-15); Check: confirm restore entitlement; Fallback: keep unavailable | Unverified (2026-12-15); Check: verify recovery eligibility; Fallback: require new submission if unrecoverable | [S-086], [S-081] |
+| A07 | Approve | Requests > agent | State-specific approval (Q01–Q04) | Not applicable | Apply only the recorded tier approval | Same | Same | Same | All | AI Administrator | Microsoft 365 for approval; check Q02–Q03 separately | Unverified (2026-12-15); Check: confirm workflow and scope; Fallback: leave pending | [S-593], [S-081] |
+| A08 | Reject | Requests > agent | Reject submission, Reject | Not applicable | Require a recorded tier rejection per request | Same | Same | Same | All | AI Administrator | Unverified (2026-12-15); Check: confirm individual rejection rights; Fallback: withhold release and escalate | Unverified (2026-12-15); Check: verify rejection state; Fallback: track unresolved requests | [S-593], [S-081], [S-087] |
+| A09 | Assign new owner | Registry > agent > Assign new owner | Individual in the organization | Not applicable | Assign a named, accountable successor | Same | Same | Same | All | AI Administrator | Microsoft 365 | Unverified (2026-12-15); Check: confirm transfer and acceptance; Fallback: track manual cover and block on deadline | [S-086], [S-081] |
+| A10 | Pin | … > Manage pinned agents > Pin agent | All deployed users or a subset, priority | Not applicable | Pin only for the approved deployed audience | Same | Same | Same | All | AI Administrator | Microsoft 365 | Unverified (2026-12-15); Check: verify visibility after propagation; Fallback: leave unpinned | [S-082], [S-081] |
 
 ### Agent 365: Roles
 
@@ -149,6 +167,20 @@ Without Agent 365 or Microsoft 365 E7, the platform owner reviews **Agents > All
 | P13 | Enforces access conditions independently of template availability. | Each protected path needs an Entra identity test. | A lower tier needs equivalent protection for a sensitive resource. | AI council |
 | P14 | Limits standing access to approved resource roles. | Catalog owners must maintain package contents. | A lower tier needs the same governed access lifecycle. | AI council |
 | P15 | Explicit identity scope avoids dependence on unmaintained metadata. | More identities must be scoped individually. | A supported policy needs an authoritative attribute with a named steward. | AI council |
+| Q01 | Ties publication to reviewed evidence. | Incomplete submissions wait. | A wave needs earlier review without skipping approval. | Platform owner |
+| Q02 | Catches new permissions before an update. | Users may stay on the previous release. | An urgent fix needs expedited tier review. | Platform owner |
+| Q03 | Limits who can create instances. | New creators must wait. | A new business unit needs a separate activation cohort. | AI council |
+| Q04 | Prevents a personal request lifting a tenant restriction unnoticed. | Legitimate installs can be delayed. | A stricter policy excludes the agent entirely. | AI council |
+| A01 | Makes discovery possible without forcing deployment. | Users must install it themselves. | Preinstallation has separate A02 approval. | Platform owner |
+| A02 | Targets users who need the agent. | Deployment groups need maintenance. | A smaller group must go first within scope. | Platform owner |
+| A03 | Contains unsafe use quickly. | A block disrupts all affected users. | An uncovered host needs additional containment. | AI council |
+| A04 | Prevents reintroducing the original exposure. | Service recovery takes longer. | A host needs extra tests before release. | AI council |
+| A05 | Preserves the agreed migration or recovery period. | Blocked records remain in inventory. | A legal hold requires delayed deletion. | AI council |
+| A06 | Rechecks access before old settings return. | Review must fit the recovery window. | A changed configuration requires a new submission instead. | AI council |
+| A07 | Keeps execution separate from the decision. | The operator must check the record. | A sensitive case needs additional sign-off. | AI council |
+| A08 | Prevents age alone deciding a case. | Pending cases need follow-up. | A backlog needs an extra individual review. | Platform owner |
+| A09 | Keeps one person accountable for continuity. | Teams must maintain succession cover. | A supported agent needs additional owners. | Platform owner |
+| A10 | Highlights relevant agents without granting access. | Admin pin slots are scarce. | A different priority is needed within the same audience. | Platform owner |
 
 ### Agent 365: Prerequisites
 
@@ -178,8 +210,24 @@ For Agent 365 instances, Purview starts P01–P03 automatically [S-596]. Verify 
 
 ### Agent 365: Decisions
 
+The decision approver authorizes the change; the **AI Administrator** executes it [S-089]. Any scope change goes back to the [tier approver](./risk-tiers.md#risk-tier-requirements) before operational approval. Review requested permissions and obtain any required admin consent from an authorized administrator before publishing, installing or activating [S-593], [S-086]. Neither tier approval nor a pin supplies that consent.
+
 | Key | Preconditions | Decision approver | Effect |
 | --- | --- | --- | --- |
+| Q01 | Review owner, tier evidence, audience, S06 and permissions. | Tier approver for Publish to store or Reject submission | Follow A01 after approval or A08 after rejection. |
+| Q02 | Compare version, data, permissions and rollback plan. | Tier approver for the update | *Update pending* leaves the previous version accessible. Apply Update in store only after approval [S-593]. |
+| Q03 | Check owner, data, tools, creators and effective policies. | Tier approver for activation | *Allow activation* permits instance creation for the approved audience, not general publication [S-086]. |
+| Q04 | Confirm Microsoft publisher, requester and reason for the block. | Tier approver for installation and any A04 | Unblock before approval. Higher-level restrictions still apply. Even Global Administrators can't approve third-party access through this route [S-593]. |
+| A01 | Approved submission and audience, tier checks complete. | Platform owner after tier approval | Publish to store makes the agent discoverable for installation, not preinstalled. |
+| A02 | Available agent, approved deployment subset and permissions. | Platform owner after tier approval | Install preinstalls for targets. Sign-in may still be necessary. Uninstall reverses deployment, not publication [S-086]. |
+| A03 | Record the reason and affected hosts. In an [incident](../05-security-compliance-responsible-ai/incident-response.md#incident-containment-actions), block immediately. | Platform owner beforehand; record the incident decision afterward | Tenant block affects Agent Builder and Copilot Studio across hosts, but SharePoint and Foundry only in Copilot Chat. Check connected permissions and other hosts separately [S-086]. |
+| A04 | Verify remediation and resulting tenant-wide exposure before lifting the block. | Fresh tier decision | Removes the block, not other access restrictions. Recheck each affected host. |
+| A05 | Confirm [retirement notice](../06-extensibility/publishing-and-catalog.md#catalog-retirement) completed or unresolved for 30 days since actual ownerless block. | Platform owner | Supported soft deletion starts 30 days of recovery. Remove or Block alone isn't deletion. Permanent deletion is irreversible [S-082], [S-086]. |
+| A06 | Still soft-deleted within 30 days. Check prior ownership, connections and audience first. | Fresh tier decision | Returns the agent to active use with its previous configuration. No restore after permanent deletion [S-086]. |
+| A07 | Match the exact request, version, audience and tier decision. | Tier approver | Use the corresponding Q01–Q04 action, not a blanket grant. |
+| A08 | Match each request to its recorded rejection, including S13. | Tier approver for each rejection | Stops the requested change. If a batch mixes decisions, skip bulk rejection, reject decided cases individually and refer pending cases. |
+| A09 | Confirm successor eligibility and acceptance. | Platform owner within tier-approved scope | Transfer supported shared Agent Builder or Copilot Studio agents only, not Microsoft-built agents. Adding a co-owner isn't reassignment [S-086]. |
+| A10 | Deployed, discoverable and unblocked; confirm an available slot. | Platform owner within tier-approved scope | Up to three administrator pins in Copilot. Allow up to six hours for visibility. Unpinning doesn't uninstall [S-082]. |
 
 ### Agent 365: Permissions
 
