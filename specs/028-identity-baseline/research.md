@@ -62,3 +62,14 @@ Reuse the [icon register](../../docs/12-appendix/icon-register.md) and its [numb
 | Policy and risk checks | 43 Conditional Access and 42 Microsoft Entra ID Protection [S-005]. |
 
 [S-002] is a limited, archived Microsoft 365 glyph source (checked 2026-12-15). [S-559] supplies Fluent glyphs, not product logos.
+
+## I3 review evidence (2026-12-15)
+
+In a disposable copy of `fa01a00`, `pwsh -NoProfile -File tooling/ci/run-validate-docs.ps1 -Root <copy>` passed after each of the two isolated deletions below. With the updated validator, each deletion left all policy and profile rows intact and produced exactly one failure (exit 1, no warnings):
+
+| Only rationale row removed | Diagnostic |
+| --- | --- |
+| Copilot and admin device grant | `Identity I3: missing recommendation rationale for 'Copilot and admin device grant'` |
+| PIM: MFA on every activation | `Identity I3: missing recommendation rationale for 'PIM: MFA on every activation'` |
+
+Restoring the original page byte for byte gave exit 0, no failures and no warnings. I3 checks key coverage and row structure; [V6](quickstart.md) still assesses the prose.

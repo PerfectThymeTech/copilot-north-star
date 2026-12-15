@@ -1025,7 +1025,31 @@ $keys = foreach ($name in $byPolicy.Keys) {
   $name -replace '^(Agents|AgentUsers)-AllResources-', '' -replace '^(Admins|Exception)-.*$', '$1'
 }
 $taskKeys = foreach ($row in $operations.Values) { $row[6] }
-$requiredKeys = @($keys) + @($taskKeys) + $profiles.Keys + $settings.Keys + 'Quarterly review and Named fallback' + 'Recovery accounts'
+# Shared and standalone settings have no policy or profile row of their own.
+$settingRationaleKeys = @(
+  'Copilot-MFA-Device: MFA grant'
+  'Admins: phishing-resistant MFA grant'
+  'Copilot and admin device grant'
+  'Copilot and admin sessions'
+  'Copilot, admin and exception policies: E3 fallback'
+  'Human emergency exclusions'
+  'Users-SignInRisk: Every time'
+  'Internal-UserRisk: automatic Every time'
+  'Human risk policies: E3 without P2'
+  'Agent approval and risk blocks: E3 fallback'
+  'Block policies: sessions'
+  'Human and app-only policies: rollout'
+  'Agent-user policy: rollout'
+  'Restricted: independent approval'
+  'PIM: eligible only'
+  'PIM: 12-month eligibility'
+  'PIM: MFA on every activation'
+  'PIM: justification on every activation'
+  'Quarterly review and Named fallback'
+  'E3 without PIM: blocked Global Administrator tasks'
+  'Recovery accounts'
+)
+$requiredKeys = @($keys) + @($taskKeys) + $profiles.Keys + $settings.Keys + $settingRationaleKeys
 foreach ($key in ($requiredKeys | Sort-Object -Unique)) {
   if ($rationale.Count -and !$rationale.ContainsKey($key)) { Fail "Identity I3: missing recommendation rationale for '$key'" }
 }
