@@ -79,7 +79,7 @@ Applies to vendor-hosted MCP servers, external APIs, and partner extensions, whi
 | Change notification | How are material changes (data handling, permissions, model or subprocessor, actions, tools, versions) announced, and how far ahead? | Versioning policy; notice clause: material changes announced at least 30 days ahead ([Change intake](../11-continuous-evaluation/change-intake.md)) | No commitment to announce material changes at least 30 days ahead, unless an active [section 04 exception](../04-governance-operating-model/approvals-and-exceptions.md) covers the gap |
 | Exit and data deletion | How is data returned and deleted at exit? | Deletion commitment and timeline | No deletion commitment |
 
-The "certified external publishers" category in admin access settings is not defined on Learn (verified 2026-11-19) [S-084].
+The *built by external publishers* option under Agents > Settings > Agent and plugin access (verified 2026-12-15) [S-087] isn't evidence of certification. Check publisher identity separately in the vendor review.
 
 ## Recommendations
 
@@ -168,6 +168,7 @@ Threat model results and the vendor review are approval evidence ([Approvals and
 - [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
 - [S-081] Microsoft Agent 365 - Service Descriptions: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
 - [S-084] Manage plugins, skills, and MCP servers in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
+- [S-087] Agent settings in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-settings
 - [S-101] Microsoft Purview DLP for Microsoft 365 Copilot and Cowork: https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about
 - [S-103] Audit logs for Copilot and AI applications: https://learn.microsoft.com/en-us/purview/audit-copilot
 - [S-119] Application card: Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/responsible-ai/copilot-cowork-application-card

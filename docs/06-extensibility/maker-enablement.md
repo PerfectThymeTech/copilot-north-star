@@ -40,7 +40,7 @@ A skill adds no connector, but the host carries out its instructions with the us
 ### Documented enablers
 
 - **Agent Builder sharing**: Agents > Settings > Sharing offers All users (default), Specific users or groups, or No users. It controls who can share agents with the whole organization; direct sharing with specific people stays possible, and changes apply only to new sharing actions [S-265]. License: not listed in [S-081] (verified 2026-11-19). Direct shares are user-managed ([Publishing and catalog](./publishing-and-catalog.md)).
-- **North Star default, adjustable (Agent Builder sharing)**: set Specific users or groups to the business makers who completed maker training; expand to All users at the Scale stage.
+- **North Star default, adjustable (Agent Builder sharing)**: follow [Foundation enforcement](../10-roadmap-maturity/capabilities-and-controls.md#capabilities-and-controls-foundation-agent-access-enforcement) first. From Controlled pilot, set Specific users or groups to the business makers who completed maker training; expand to All users at the Scale stage. Check the effective audience against [Agent 365 settings S04–S05](../04-governance-operating-model/agent-365-settings.md#agent-365-settings).
 - **Upload custom apps**: the Teams setup policy that allows sideloading for testing [S-270]; turn it on only for pro developers and the platform team (North Star practice).
 - **Work IQ Dev Tools** is the recommended pro-code tool [S-129]; its status conflicts on Learn: "generally available" [S-267] versus preview [S-125], [S-164] (verified 2026-11-19). One Cowork page says "Plugin Builder (formerly Agent Builder)"; the North Star keeps Agent Builder [S-125].
 

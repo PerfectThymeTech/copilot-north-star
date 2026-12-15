@@ -29,7 +29,7 @@ Apply [scope decision rules](./policy-framework.md) first; Copilot Studio reques
 | Audience | Personal | Team or department; organization-wide or external | – | – |
 | Data sensitivity | The user's own or public data | Internal business data | Confidential or regulated data | – |
 | Actions | Read-only, or drafts presented to the user | Writes to the user's own files, mail, or calendar | Sends externally, or writes to shared or business systems | – |
-| External connectivity | Microsoft 365 data only | Approved connectors or a certified external publisher | Non-certified external services, or a write-capable MCP server | – |
+| External connectivity | Microsoft 365 data only | Approved connectors or an external publisher whose certification is evidenced in vendor review | Non-certified external services, or a write-capable MCP server | – |
 | Autonomy | User-initiated, output reviewed by the user | Multi-step or scheduled, with approval before sensitive actions (Cowork default) | Unattended actions without approval | Consequential automated decisions about people without human review |
 
 Classification rule: "the highest tier triggered by any criterion wins; any Prohibited criterion makes the request Prohibited". An organization-wide audience alone gives Medium; another criterion must raise it to High. Cowork asks the user for approval before an automated task sends email, posts a message, or changes a shared system [S-006], which is the Medium autonomy baseline.
@@ -50,7 +50,7 @@ When separation of duties blocks the normal approver, the Copilot center of exce
 ### Risk tier rules for preview and third parties
 
 - **Preview rule**: a High-tier request must not rely solely on a preview or cloud-limited governance feature, such as the MCP server Requests tab (preview, verified 2026-11-16) [S-084]. At least one generally available control or a documented manual control must also apply.
-- **Third-party rule**: partner and third-party agents are classified with the same criteria and are never below Medium. Before availability, a vendor review covers data handling, permissions, publisher verification, and support. Admins can limit access to Microsoft, your organization, or certified external publishers [S-084], and partner agents appear in the registry [S-097]. Publisher verification beyond the "certified external publishers" category is not documented by Microsoft (verified 2026-11-16).
+- **Third-party rule**: partner and third-party agents are classified with the same criteria and are never below Medium. Before availability, a vendor review covers data handling, permissions, publisher verification, and support. Partner agents appear in the registry [S-097]. The *built by external publishers* option (verified 2026-12-15) [S-087] identifies origin only. Use vendor-review evidence, not this setting, for any certification or publisher verification used in tiering. Apply [Agent 365 settings S03–S04](./agent-365-settings.md#agent-365-settings) before granting access.
 
 ### Risk tier mapping from certification tiers
 
@@ -132,7 +132,7 @@ Control configuration per tier: [Security, compliance, and responsible AI](../05
 ## Known limitations and status
 
 - Risk tiers are a North Star design, not a Microsoft classification.
-- Publisher verification for third-party agents beyond the certified external publisher category: not documented by Microsoft (verified 2026-11-16).
+- The external-publisher setting doesn't verify publishers. See the [third-party rule](#risk-tier-rules-for-preview-and-third-parties) for the current label and required evidence.
 - Tool-level MCP control is rolling out and supports only some MCP servers (verified 2026-11-16) [S-084].
 
 ## Deferred detail
@@ -155,6 +155,7 @@ Control configuration per tier: [Security, compliance, and responsible AI](../05
 - [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
 - [S-082] Agent Registry in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview
 - [S-084] Manage plugins, skills, and MCP servers in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
+- [S-087] Agent settings in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-settings
 - [S-090] Agents admin guide for Microsoft 365: https://learn.microsoft.com/en-us/microsoft-365/copilot/agent-essentials/m365-agents-admin-guide
 - [S-097] Ecosystem partner agents available in Agent 365: https://learn.microsoft.com/en-us/microsoft-agent-365/third-party-agents
 - [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

@@ -3,7 +3,7 @@ title: Engineering projects
 section: 12-appendix
 status: foundation
 audience: [enterprise architect, platform owner, program lead, cost owner, security and compliance reviewer, business-unit governance lead]
-last-reviewed: 2026-12-14
+last-reviewed: 2026-12-15
 diagram-style: reference
 length-justification: The portfolio keeps every project's gaps, roadmap fields, work steps, and Copilot and Cowork answer on one page, so the program lead can turn assessment gaps into roadmap items from one reading.
 owner: enterprise architect
@@ -234,7 +234,7 @@ Every active project once, in id order; the id links to its entry.
 **Work steps**:
 
 1. Tool: A scheduled export reads the Agent 365 registry through the Microsoft Graph registry API as a managed identity where Agent 365 or E7 is licensed [S-081], or a monthly snapshot otherwise [S-082]; the package list comes from the Package Management API (beta, delegated only, verified 2026-11-24) under the platform owner's sign-in, with the admin center as the fallback [S-378].
-2. Tool: A reconciliation job compares the export with the integration inventory and governance records, flagging ownerless, unregistered, or changed items, including vendor tool lists.
+2. Tool: A reconciliation job automates the [monthly registry review](../04-governance-operating-model/agent-365-settings.md#agent-365-monthly-registry-review) comparison. It checks the export against the integration inventory and governance records, flagging ownerless, unregistered, or changed items, including vendor tool lists.
 3. Copilot or Cowork: Copilot Cowork drafts each owner's recertification request from the results, and the platform owner approves every send [S-021].
 4. Person: Owners recertify or retire; the platform owner runs retirements through the section 06 route.
 
@@ -472,7 +472,6 @@ Content-only gaps that Copilot or Cowork can draft for a named reviewer; they ar
 | Item | Drafting capability | Reviewer and owner |
 |---|---|---|
 | Certification evidence templates per tier ([Agent and extension lifecycle](../04-governance-operating-model/agent-and-extension-lifecycle.md), [Approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md), [Governance and operating model](../04-governance-operating-model/index.md), [Risk tiers](../04-governance-operating-model/risk-tiers.md), [Build standard for skills and plugins](../06-extensibility/build-standard.md), [Extension threat model](../06-extensibility/extension-threat-model.md), [Extensibility](../06-extensibility/index.md), [Release pipeline for extensions](../06-extensibility/release-pipeline.md), [Testing and operations](../06-extensibility/testing-and-operations.md)) | Copilot Notebooks drafts one template per tier, grounded only in the pages that defer it [S-568] | platform owner |
-| Registry review runbook ([Agent and extension lifecycle](../04-governance-operating-model/agent-and-extension-lifecycle.md)) | Copilot in Word drafts the runbook from the lifecycle page [S-570] | platform owner |
 | Label taxonomy and DLP policy catalog ([Data governance oversight](../04-governance-operating-model/data-governance-oversight.md), [Compliance and privacy](../05-security-compliance-responsible-ai/compliance-and-privacy.md), [Security control baseline](../05-security-compliance-responsible-ai/control-baseline.md), [Data protection](../05-security-compliance-responsible-ai/data-protection.md), [Security, compliance, and responsible AI](../05-security-compliance-responsible-ai/index.md)) | Researcher agent drafts a cited first version from the data protection pages and Microsoft Purview guidance [S-566] | security and compliance reviewer |
 | Forum agenda and minutes templates ([Decision rights and forums](../04-governance-operating-model/decision-rights-and-forums.md)) | Copilot in Word drafts the templates [S-570]; Facilitator then drafts each meeting's notes [S-571] | program lead |
 | Governance review agendas and evidence pack templates ([Monitoring and improvement](../04-governance-operating-model/monitoring-and-improvement.md)) | Copilot in Word drafts them from the review calendar and the evidence steps [S-570] | program lead |

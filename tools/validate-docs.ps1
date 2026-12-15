@@ -12,6 +12,7 @@
   the icon register and icon checks (specs/014-icon-coverage), and the engineering projects
   page, checked like a section page plus its portfolio rules (specs/015-engineering-projects),
   the Copilot settings register checks R1 to R7 (specs/023-copilot-settings-baseline),
+  the Agent 365 register checks A1 to A3 (specs/024-agent-365-settings-baseline),
   connector settings and pre-rollout checks (specs/026-connector-configuration-guide),
   and SharePoint controls, revalidation and branch mappings (specs/030-sharepoint-oversharing-controls).
 .DESCRIPTION
@@ -673,25 +674,37 @@ if ($ep) {
 # Reads the register's two tables and the revalidation checklist; each failure names its check (R1 to R7) and the setting.
 $csrPath = Join-Path $docs '05-security-compliance-responsible-ai/copilot-settings-baseline.md'
 $csr = Read-Text $csrPath
-function Get-CsrTable([string]$text, [string]$heading) {
-  $hm = [regex]::Match($text, "(?m)^###\s+$([regex]::Escape($heading))\s*\r?$")
-  if (-not $hm.Success) { return $null }
+function Get-CsrTable([string]$text, [string]$heading, [switch]$SingleTable) {
+  $headings = [regex]::Matches($text, "(?m)^###\s+$([regex]::Escape($heading))\s*\r?$")
+  if (-not $headings.Count -or ($SingleTable -and $headings.Count -ne 1)) { return $null }
+  $hm = $headings[0]
   $rest = $text.Substring($hm.Index + $hm.Length)
   $nx = [regex]::Match($rest, '(?m)^#{1,6} ')
   $body = if ($nx.Success) { $rest.Substring(0, $nx.Index) } else { $rest }
   $header = $null; $rows = [System.Collections.Generic.List[object]]::new(); $inTable = $false
+  $needsSeparator = $false
   foreach ($l in ($body -split "`r?`n")) {
     if ($l -match '^\s*\|') {
+      if (-not $inTable -and $null -ne $header) { return $null }
       $inTable = $true
-      if ($l -match '^\s*\|\s*:?-{2,}') { continue }
+      if (-not $SingleTable -and $l -match '^\s*\|\s*:?-{2,}') { continue }
       $s = $l.Trim()
       if ($s.StartsWith('|')) { $s = $s.Substring(1) }
       if ($s.EndsWith('|') -and -not $s.EndsWith('\|')) { $s = $s.Substring(0, $s.Length - 1) }
       $cells = @(($s -split '(?<!\\)\|') | ForEach-Object { $_.Trim() })
-      if ($null -eq $header) { $header = $cells } else { $rows.Add($cells) }
+      if ($null -eq $header) { $header = $cells; $needsSeparator = $SingleTable }
+      elseif ($needsSeparator) {
+        if ($cells.Count -ne $header.Count -or @($cells -notmatch '^:?-{2,}:?$').Count -gt 0) { return $null }
+        $needsSeparator = $false
+      }
+      else { $rows.Add($cells) }
     }
-    elseif ($inTable) { break }
+    elseif ($inTable) {
+      if (-not $SingleTable) { break }
+      $inTable = $false
+    }
   }
+  if ($needsSeparator) { return $null }
   return @{ Header = $header; Rows = @($rows) }
 }
 if (-not $csr) { Fail 'Copilot settings register R1: docs/05-security-compliance-responsible-ai/copilot-settings-baseline.md is missing' }
@@ -810,6 +823,123 @@ else {
         $c7 = @($boxes | Where-Object { $_.StartsWith("${n}:", [System.StringComparison]::Ordinal) }).Count
         if ($c7 -ne 1) { Fail "Copilot settings register R7: '$n' has $c7 checkboxes starting with '${n}:' under '## Copilot settings register items' (exactly one)" }
       }
+    }
+  }
+}
+
+# ---------- Agent 365 settings register (specs/024-agent-365-settings-baseline) ----------
+function Test-AgentRegisterKeys($actual, $expected, $check, $heading) {
+  $missing = @($expected | Where-Object { $_ -cnotin $actual })
+  $extra = @($actual | Where-Object { $_ -cnotin $expected })
+  if ($missing.Count) { Fail "Agent 365 ${check}: $heading missing keys: $($missing -join ', ')" }
+  if ($extra.Count) { Fail "Agent 365 ${check}: $heading unexpected keys: $($extra -join ', ')" }
+}
+
+function Test-AgentDate([string]$text) {
+  $date = [regex]::Match($text, '\b\d{4}-\d{2}-\d{2}\b').Value
+  $parsed = [datetime]::MinValue
+  return [datetime]::TryParseExact($date, 'yyyy-MM-dd', [cultureinfo]::InvariantCulture, 'None', [ref]$parsed)
+}
+
+$agentPage = Read-Text (Join-Path $docs '04-governance-operating-model/agent-365-settings.md')
+if (-not $agentPage) { Fail 'Agent 365 A1: docs/04-governance-operating-model/agent-365-settings.md is missing' }
+else {
+  # A1: require the nine built-in roles and all specialists named by the baseline prerequisites.
+  $ranges = [ordered]@{ Settings = 'S', 13; Policies = 'P', 15; Requests = 'Q', 4; Actions = 'A', 10; Roles = 'R', 20 }
+  $stages = 'Foundation', 'Controlled pilot', 'Production', 'Scale'
+  $columns = @('Key', 'Name', 'Path', 'Options', 'Microsoft default') + $stages + @('Tier', 'Role', 'License', 'Status', 'Sources')
+  $schemas = [ordered]@{}
+  foreach ($name in $ranges.Keys) { $schemas[$name] = $columns }
+  $schemas['Rationale'] = 'Key', 'Why', 'Trade-off', 'Deviate when', 'Deviation approver'
+  $schemas['Prerequisites'] = 'Key', 'Portal', 'Prerequisite role', 'Setup', 'Lowest tier', 'Fallback'
+  $schemas['Decisions'] = 'Key', 'Preconditions', 'Decision approver', 'Effect'
+  $schemas['Permissions'] = 'Key', 'Insights', 'Registry', 'Settings', 'Manage', 'Holder', 'Assignment'
+
+  $keys = @{}
+  $values = @{}
+  foreach ($name in $schemas.Keys) {
+    $heading = "Agent 365: $name"
+    $keys[$name] = @()
+    $tb = Get-CsrTable $agentPage $heading -SingleTable
+    $want = $schemas[$name]
+    if (-not $tb -or -not $tb.Header) { Fail "Agent 365 A1: expected one Markdown table under '### $heading'"; continue }
+    if (($tb.Header -join '|') -cne ($want -join '|')) { Fail "Agent 365 A1: '$heading' requires columns '$($want -join ' | ')'"; continue }
+    if (-not $tb.Rows.Count) { Fail "Agent 365 A1: '$heading' has no rows" }
+    $isValues = $ranges.Contains($name)
+    foreach ($cells in $tb.Rows) {
+      $key = $cells[0]
+      if ($cells.Count -ne $want.Count) { Fail "Agent 365 A1: '$heading' $key has $($cells.Count) cells, expected $($want.Count)"; continue }
+      $row = @{}
+      for ($i = 0; $i -lt $want.Count; $i++) {
+        if (-not $cells[$i]) { Fail "Agent 365 A1: '$heading' $key has an empty '$($want[$i])' cell" }
+        $row[$want[$i]] = $cells[$i]
+      }
+      if ($key -cin $keys[$name]) {
+        $check = if ($isValues) { 'A1' } else { 'A2' }
+        Fail "Agent 365 ${check}: duplicate key '$key' in '$heading'"
+        continue
+      }
+      $keys[$name] += $key
+      if ($isValues) { $values[$key] = $row }
+    }
+    if ($isValues) {
+      $prefix, $count = $ranges[$name]
+      $required = @(1..$count | ForEach-Object { '{0}{1:00}' -f $prefix, $_ })
+      if ($name -eq 'Roles') {
+        $required += @($keys[$name] -cmatch '^R[1-9][0-9]$' | Where-Object { $_ -cnotin $required })
+      }
+      Test-AgentRegisterKeys $keys[$name] $required A1 $heading
+    }
+  }
+
+  # A2: compare both directions so an orphan cannot replace a missing record.
+  Test-AgentRegisterKeys $keys.Rationale $values.Keys A2 Rationale
+  Test-AgentRegisterKeys $keys.Prerequisites $keys.Policies A2 Prerequisites
+  Test-AgentRegisterKeys $keys.Decisions ($keys.Requests + $keys.Actions) A2 Decisions
+  Test-AgentRegisterKeys $keys.Permissions $keys.Roles A2 Permissions
+
+  # A3: only checkboxes in the Agent 365 section count.
+  $checklist = Read-Text (Join-Path $appendix 'revalidation-checklist.md')
+  $section = 'Agent 365 settings register items'
+  $lines = $checklist -split "`r?`n"
+  if (@($lines -ceq "## $section").Count -ne 1) { Fail "Agent 365 A3: revalidation-checklist.md needs one '## $section'" }
+  $items = Get-Block $lines $section
+  $boxes = @{}
+  foreach ($line in ($items -split "`n")) {
+    if ($line -notmatch '^- \[[ xX]\] (.*)$') { continue }
+    if ($Matches[1] -cnotmatch '^([A-Z][0-9]{2}):\s*(.*)$') { Fail "Agent 365 A3: expected KEY: under '$section': $line"; continue }
+    $key = $Matches[1]
+    if ($boxes.ContainsKey($key)) { Fail "Agent 365 A3: duplicate checkbox for $key under '$section'" }
+    $boxes[$key] = $Matches[2]
+  }
+  Test-AgentRegisterKeys $boxes.Keys $values.Keys A3 $section
+  foreach ($key in $values.Keys) {
+    $row = $values[$key]
+    foreach ($stage in $stages) {
+      $value = $row[$stage] -replace '[*_`]', ''
+      if ($stage -eq 'Foundation' -and $value -match '^\[?Same\b') { Fail "Agent 365 A3: $key cannot start with Same at Foundation" }
+      if ($value -match '^\[?Linked\b' -and $value -notmatch '(?<!!)\[[^]]+\]\([^\s)]+\)') {
+        Fail "Agent 365 A3: $key needs a link for Linked at $stage"
+      }
+    }
+    $citations = [regex]::Matches($row.Sources, '\[(S-\d{3,})\]')
+    if (-not $citations.Count) { Fail "Agent 365 A3: $key needs a [S-nnn] source" }
+    foreach ($citation in $citations) {
+      if (-not $sourceIds.ContainsKey($citation.Groups[1].Value)) { Fail "Agent 365 A3: $key cites unknown source $citation" }
+    }
+    if ($row.Status -notmatch '\b(GA|generally available|preview|Frontier|rolling out|Unverified)\b' -or -not (Test-AgentDate $row.Status)) {
+      Fail "Agent 365 A3: $key needs a dated Status"
+    }
+    if ($row['Microsoft default'] -match 'not stated on Learn' -and -not (Test-AgentDate $row['Microsoft default'])) {
+      Fail "Agent 365 A3: $key needs a date for 'not stated on Learn'"
+    }
+    foreach ($field in 'License', 'Status') {
+      $cell = $row[$field] -replace '[*_`]', ''
+      if ($cell -notmatch '\bUnverified\b') { continue }
+      if ($cell -notmatch '^Unverified \(\d{4}-\d{2}-\d{2}\);\s*Check:\s*[^;\s].*?;\s*Fallback:\s*[^;\s]' -or -not (Test-AgentDate $cell)) {
+        Fail "Agent 365 A3: $key $field needs 'Unverified (YYYY-MM-DD); Check: …; Fallback: …'"
+      }
+      if ($boxes[$key] -notmatch "\b$field\b") { Fail "Agent 365 A3: $key checkbox must name the unverified $field" }
     }
   }
 }
