@@ -15,7 +15,7 @@ implement: done
 converge: converged
 converge_passes: 1
 converge_gap_passes: 0
-review_rounds: 0
+review_rounds: 1
 updated: 2026-12-15
 ---
 
@@ -84,3 +84,5 @@ on the human's behalf.
 - 2026-12-15 — implementation complete
 - 2026-12-15 — converged after 1 pass(es); tests green
 - 2026-12-15 — T001 evidence, moved from the approved task in tasks.md: on 2026-12-14 at `5e9cd1c` the validator passed (0 failures, 0 warnings); #24 (PR #51) and #25 (PR #52) did not change the topic lookup (section 04 owns agent lifecycle, 05 identity and consent, 06 connector and MCP procedures, 08 the identity runbook). The registers ended at S-592, D-05-22 and DR-144, and PR #54 already used S-593–617, D-05-23/24 and DR-145, so this feature planned S-618+, D-05-25 (generic), D-05-26 (product-specific) and DR-146/147/148 (unreserved; rechecked before each register).
+- 2026-12-15 — review round 1: 4 applied, 0 rejected, 0 escalated
+- 2026-12-15 — review evidence: checked S-115 and S-657 on Microsoft Learn; traced V6 rationale by policy setting, role task, PIM setting and consent setting against DR-145/146/147 and revalidation. I1 rejected a weakened admin grant, incorrect human-risk E3 fallbacks and altered scope, exclusions, grant and session fields; I2 rejected narrowed agent coverage. Restored docs validator passed with 0 failures and 0 warnings. No tenant test.
