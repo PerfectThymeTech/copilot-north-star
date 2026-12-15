@@ -112,6 +112,22 @@ Pages to update: [Extensibility](../06-extensibility/index.md) and its subpages.
 - [ ] Cowork API key authentication for MCP connectors (not available versus `ApiKeyPluginVault` listed) and whether Cowork still needs the MCP tool description file at manifest 1.29 or later [S-125], [S-126], [S-137].
 - [ ] `wiqd plugin validate` mode names (`--mode package` versus the older `--mode deep`) [S-135], [S-125].
 - [ ] Plugin guidance moving to `/en-us/plugins/` URLs; update register URLs when the old ones stop redirecting [S-135], [S-268].
+## Connector configuration items
+
+For each step in the section 06 connector configuration guide, compare Microsoft Learn and the connector's deployment page with the admin center. Update the path, role, Microsoft default, North Star rationale, status, verification date and sources when they change.
+
+- [ ] Prerequisites: verify licensing by audience and experience, effective admin roles for synced deployment, federated availability and Cowork plugins, and source privileges.
+- [ ] Selection: check gallery support, regional availability, source ownership, sensitivity, oversharing remediation and freshness requirements.
+- [ ] Create: verify authentication options, service account ownership and rotation, validation group targeting, staging limits and the Cowork installation audience.
+- [ ] Access: confirm source permissions, delete-and-re-create recovery, both "Everyone" approvals and independent evidence of included and excluded items in the index and results.
+- [ ] Identity mapping: recheck the default email match, custom formula support and permitted and denied users in the same group.
+- [ ] Content and aliases: verify the content property, aliases and exclusions against the approved source scope.
+- [ ] Semantic labels: confirm title and URL mappings and the supported author, date and file labels.
+- [ ] Schema attributes: review SEARCH, QUERY, RETRIEVE and REFINE against the current classification. Exclude sensitive properties from retrieval.
+- [ ] Full crawl: recheck available schedules, daily completion, weekly exception expiry and permission retests after remediation.
+- [ ] Incremental crawl: confirm connector support, default frequency and whether permission changes still require a full crawl.
+- [ ] Discovery: verify the name and description against current content and use cases, including how to update on-premises descriptions.
+
 ## Adoption items
 
 Pages to update: [Adoption and change management](../07-adoption-change/index.md) and its subpages.
