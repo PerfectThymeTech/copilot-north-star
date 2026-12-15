@@ -1,0 +1,147 @@
+---
+title: Initial Copilot connector configuration guide
+section: 06-extensibility
+status: foundation
+audience: [platform owner, security and compliance reviewer, operations and support]
+last-reviewed: 2026-12-15
+diagram-style: reference
+length-justification: Keeping setup values, their approval rules and recovery steps together lets an administrator configure a pilot without switching between pages.
+---
+
+# Initial Copilot connector configuration guide
+
+## Summary
+
+Start with two or three sources that solve a recurring problem for the pilot group. Use a synced connector for searchable content and a federated connector for live lookups. Limit the audience before deployment. **Audience and item access are separate decisions**: a small pilot can still expose a restricted item to the wrong person.
+
+## Purpose and audience
+
+The platform owner selects the connections, verifies the administrator's rights and records each decision. The security and compliance reviewer checks access independently. Operations and support verifies that permission changes reach the index. These are the North Star defaults in [DR-145](../12-appendix/decision-log.md#dr-145--prove-connector-access-before-widening-the-audience), not Microsoft defaults.
+
+## Key considerations
+
+**Check eligibility before ranking sources.** For each intended user, verify the [entitlement](../03-licensing-and-cost/entitlements-and-license-planning.md) for the target experience. Microsoft 365 alone supports Microsoft Search over synced content. Copilot pay-as-you-go also supports synced agent use, **not** Copilot grounding or federation. The Microsoft 365 Copilot add-on or Microsoft 365 E7 supports all four [S-330] (verified 2026-12-15). Stop if the audience is ineligible.
+
+Reject sources without an application owner, a data owner, remediated permissions or a controllable audience. Check classification, region, residency and [tier approval](../04-governance-operating-model/approvals-and-exceptions.md). Rank the rest by business value, preferring lower sensitivity at equal value. For example, index an approved knowledge base if scheduled refresh is sufficient. Use a live lookup for current case status. Exclude an ownerless archive even if it ranks first by demand.
+
+Open the [gallery](https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/connectors-gallery) [S-329]. For each choice, follow the source link in the [Microsoft-built catalog](https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/connectors-gallery-microsoft) to its deployment instructions [S-600]. For a partner connector, use the publisher's instructions after [vendor review](./extension-threat-model.md); the admin center doesn't offer the same creation controls [S-593]. The connector's page takes precedence for supported settings, not for approval or validation. If a required safeguard is unavailable, stop. For on-premises indexing, check the [connector agent design](../08-integration-workflows/reference-designs.md#reference-design-for-on-premises-systems) and [network readiness](../08-integration-workflows/network-runbook.md).
+
+### Connector settings
+
+In Foundation, assess only. From Controlled pilot, use the following values for every new connection, including in Production and Scale. Verify effective rights before each action; stop if missing. Paths start in the Microsoft 365 admin center. **Gallery** and **Your connections** are under **Copilot > Connectors**; **Users**, **Content** and **Sync** below are tabs in **Custom setup** [S-274]. A synced-only row is **not applicable** to federation: no synced mapping, indexed schema or crawls [S-163], [S-164].
+
+| Step | Applies to | Path | Role | Microsoft default | North Star value | Status | Sources |
+|---|---|---|---|---|---|---|---|
+| Prerequisites | All | Copilot > Connectors; Agents > Tools for Cowork | Platform owner | Not stated by Microsoft | Verify synced Search, synced agent, Copilot grounding and federated eligibility as above. Confirm source admin access for prebuilt sync and the action-specific rights below, including Copilot administrator for Cowork plugin deployment. | Verified 2026-12-15 | [S-330], [S-126] |
+| Selection | Synced and federated | Gallery | Platform owner | Not stated by Microsoft | Choose the first two or three eligible Microsoft-built connectors: sync for search, federate when the answer must be live. | Verified 2026-12-14 | [S-329], [S-163] |
+| Create | Synced; stage prebuilt federation instead | Gallery > source; Your connections > Staged rollout for federation | AI Administrator for sync; Search Administrator for federation | Suggested name for sync; federated availability depends on policy | Name the source, enter its URL, authenticate as below and target only `<validation-group>`. Finish Custom setup **before** Create. | Verified 2026-12-15 | [S-274], [S-595], [S-597] |
+| Access | Synced; live rights for federation | Users > Access Permissions; Your connections for federation | AI Administrator for sync; Search Administrator for federated availability | Connector-specific for sync; user's rights for live queries | Select **Only people with access to this data source**. You can't change this after creation. For live queries require each user's own identity. | Verified 2026-12-14 | [S-331], [S-164] |
+| Identity mapping | Synced with source permissions | Users > Map Identities | AI Administrator | Email to Microsoft Entra ID `UserPrincipalName` or `Mail` | Keep the default match. Verify both an allowed and a denied user. | Verified 2026-12-15 | [S-274] |
+| Content and aliases | Synced only | Content > Manage properties | AI Administrator | Connector-specific content property; aliases not stated by Microsoft | Index the approved body text as Content property. Give equivalent fields the same alias across sources. | Verified 2026-12-15 | [S-274] |
+| Semantic labels | Synced only | Content > Manage properties | AI Administrator | Connector-specific | Map `title` to the display name and `url` to the original item. Add only verified metadata matches below. | Verified 2026-12-15 | [S-274] |
+| Schema attributes | Synced only | Content > Manage properties | AI Administrator | Connector-specific | SEARCH approved text, QUERY approved lookup keys, RETRIEVE only non-sensitive display fields and REFINE approved filters. Never RETRIEVE sensitive fields, even by exception. | Verified 2026-12-15 | [S-274] |
+| Full crawl | Synced only | Sync > Full crawl | AI Administrator | Connector-specific | Schedule daily off-peak. Incrementals skip permissions: allow up to one day to the next scheduled full crawl (seven by exception), plus processing, delays and retries. | Verified 2026-12-15 | [S-274] |
+| Incremental crawl | Synced only, where supported | Sync > Incremental crawl | AI Administrator | Connector-specific | Keep the connector's default schedule for content changes. Never substitute it for a full crawl. | Verified 2026-12-15 | [S-274] |
+| Discovery | Synced only | Gallery > source > Name; success screen > description | AI Administrator | Suggested name; description not stated by Microsoft | Use the familiar source name and the description template below. | Verified 2026-12-15 | [S-274], [S-594] |
+
+### Setting rationale
+
+These approvers sign off on the stated deviation, not on a change to licensing or product limits. Nobody approves their own work. The security and compliance reviewer must approve any access or mapping change that widens visibility. Policy exceptions also require the [section 04 exception process](../04-governance-operating-model/approvals-and-exceptions.md#exception-process), including AI council approval, compensating controls and expiry within 90 days.
+
+| Step | Why | Trade-off | Deviate when | Approver |
+|---|---|---|---|---|
+| Prerequisites | Prevent unsupported pilots and excessive privilege | More checks before setup | A different administrator must perform the action with the same verified rights | Platform owner |
+| Selection | Prove value with a supported, manageable set | Less initial coverage | A required source has only a reviewed partner connector | Platform owner after vendor review |
+| Create | Contain configuration errors | Slower reach | The validation group needs a different representative cohort, never broad release | Security and compliance reviewer |
+| Access | Preserve source restrictions | Unmapped content may be unavailable | Only the employee-wide exception below qualifies | Security and compliance reviewer after written data owner confirmation |
+| Identity mapping | Reuse existing identities | Email mismatches can hide results | Verified mismatches require a tested custom formula | Security and compliance reviewer |
+| Content and aliases | Keep snippets relevant and queries consistent | Requires field review | A different approved text field better represents the item | Platform owner |
+| Semantic labels | Make citations recognizable and usable | Metadata needs maintenance | The source uses another verified field for the same meaning; keep title and URL | Platform owner |
+| Schema attributes | Limit field disclosure | Fewer filters and displayed details | A pilot query needs an additional reviewed, non-sensitive property | Security and compliance reviewer |
+| Full crawl | Refresh revoked rights regularly | Higher source load | Only a large or rate-limited source unable to sustain daily crawls may use weekly | Security and compliance reviewer |
+| Incremental crawl | Use the connector's supported refresh pattern | Content may lag | Measured freshness needs justify a timing change within supported limits | Platform owner |
+| Discovery | Match users' terms to the right content | Descriptions need upkeep | Local terminology makes the standard wording ambiguous | Platform owner |
+
+## Recommendations
+
+### Configure a synced connection
+
+1. **Authenticate.** Use the deployment page's least-privileged supported authentication method. Where a service account is needed, name an application owner who keeps the credential in a vault and rotates it. Grant only required source permissions; don't reuse the setup administrator for ingestion [S-274], [S-330].
+2. **Set access before Create.** In Custom setup > Users, choose source permissions. **You cannot edit this choice after creation** [S-331]. If identities don't match, test a custom mapping formula with both users. A missing match is not proof of denial.
+3. **Check scope.** Never use "Everyone" to fix a failed test. Only when permissions cannot be mapped and no High-sensitivity content is included may the data owner confirm **in writing** that every employee already has access to every included item. The security and compliance reviewer must then approve that exact scope before creation. Retain both decisions. A change of scope invalidates the evidence. Otherwise use an approved live lookup or omit the source.
+4. **Check fields.** Map Created By, Last modified by, Authors, Created date time, Last modified date time, File name and File extension only to matching source fields. SEARCH indexes strings, QUERY enables property-specific queries, RETRIEVE exposes values in results and REFINE enables filters [S-274]. Substitute a non-sensitive field or omit it from retrieval. Exclude sensitive text from the body used for snippets too.
+5. **Set Sync.** Recurrence runs from daily to monthly; the within-day repeat interval is 15 minutes to 12 hours [S-274]. Revoked access may persist until the full crawl succeeds. The platform owner may adjust timing within the cadence. After a permission fix, verify a successful full crawl and repeat the access or scope test.
+6. **Limit and create.** Turn on **Rollout to limited audience**, add only `<validation-group>`, verify the audience and select **Create** [S-597]. On success, describe the connection: "`<source>` (also called `<alias>`) contains `<content type and scope>`. Use it when `<task>` to find `<keywords or distinguishing details>`." For on-premises description changes, follow Microsoft's [discovery guidance](https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/enhance-copilot-discovery), not the portal editing path [S-594].
+
+**Wrong access choice:** Restrict exposure immediately. In **Copilot > Connectors > Your connections**, inspect **Permissions**, delete the connection and verify deletion. Pausing or a failed deletion can leave indexed content searchable [S-593]. Re-create via **Custom setup** with explicit access and only the validation group [S-331]. Link the replacement to the retired record, wait for its first successful full crawl and rerun all pre-rollout checks. Do not reuse earlier results.
+
+### Stage live lookups and Cowork plugins
+
+- **Prebuilt federated connector:** The Search Administrator checks **Agents > Settings > Agent and plugin access** for publisher policy and **User access** for the maximum audience. An allowed publisher's connectors may already be available to all eligible users. Under **Your connections**, check individual enablement and select **Staged rollout > Add staging** for `<validation-group>` only. Individual settings can override publisher policy but cannot widen User access [S-595], [S-164]. Verify the effective audience. Test the same item live with both users and repeat after permission fixes.
+- **Cowork plugin:** The Copilot administrator opens **Agents > Tools**, selects the containing plugin and limits availability on **Users** to `<validation-group>`. Target that same group under **Installed for**. Each user must enable the plugin and complete required connector sign-in [S-126]. Installation neither grants Cowork entitlement nor approves actions. Follow [section 06 publishing controls](./publishing-and-catalog.md#publishing-controls-and-licenses).
+
+## Diagrams
+
+### D-06-19 – Verify source permissions before releasing indexed content
+
+**Tier**: generic
+
+```mermaid
+flowchart LR
+    A["Source system and service account"] -->|Check scope and oversharing| B["Content connector"]
+    B -->|Verify identity mapping| C["Index with per-item access lists"]
+    C -->|Confirm full crawl and test both users| D["Answer limited to the reader"]
+```
+
+**Legend**: Arrows show synced content flow; labels are required checks. Live lookups bypass the index.
+
+**Caption**: Widen the audience only after proving the source restrictions survive indexing.
+
+**Description**: Review the source boundary, resolve both identities, then confirm only the authorized reader receives the test item. For approved employee-wide access, verify included and excluded scope instead.
+
+**Sources**: [S-163], [S-164], [S-274], [S-331].
+
+### D-06-20 – Synced connector setup and permission trimming
+
+**Tier**: product-specific
+
+![A service account reads the approved source. The admin center connector maps identities to item access lists in Microsoft Graph. Only the permitted test user receives the Copilot result.](./diagrams/connector-configuration-guide.drawio.svg)
+
+**Legend**: Numbered boxes show the synced path. Arrow labels mark checks, not automatic enforcement. Federated lookups query the source live without this index.
+
+**Caption**: Keep the connection in validation until the full crawl and both query outcomes are verified.
+
+**Description**: The ingestion account's ability to read content must not become every user's access. The "Everyone" exception replaces the two-user test with proof of indexed scope and results.
+
+**Steps**:
+
+1. Review the line-of-business source for oversharing and restrict the service account.
+2. Configure Copilot connectors in the Microsoft 365 admin center and verify identity mapping.
+3. Confirm a successful full crawl and check item access control lists (ACLs) in the Microsoft Graph index.
+4. Query the same item in Microsoft 365 Copilot as two validation users. Only the user with source access should see it.
+
+**Sources**: [S-002], [S-163], [S-164], [S-274], [S-331], [S-558], [S-559].
+
+## Security, governance, and measurement implications
+
+Record the approved content boundary, classification, mapping, retrievable fields, crawl schedule and audience with the connection in the [integration inventory](../08-integration-workflows/integration-operations.md#integration-operations-one-inventory). Link approvals and evidence, never credentials. Track failed access tests and time since the last successful full crawl. Missing evidence blocks expansion.
+
+## Known limitations and status
+
+Commercial cloud. Verify availability in the target tenant and region. "Verified" dates describe the documented mechanism, not a guarantee for every gallery entry. Dates below apply to all citations outside the tables. Recheck [each setting quarterly](../12-appendix/revalidation-checklist.md#connector-configuration-items).
+
+## Deferred detail
+
+- Deferred: vendor-specific configuration steps (deepen in the organization's connector annex).
+
+## Related sections
+
+- [Extensibility](./index.md) and [Connectors and actions](./connectors-and-actions.md)
+- [Oversharing remediation](../05-security-compliance-responsible-ai/oversharing-remediation.md) and [stage criteria](../10-roadmap-maturity/stage-criteria.md)
+- [Reference designs](../08-integration-workflows/reference-designs.md) and [pilots and release timing](../11-continuous-evaluation/pilots-and-release-timing.md)
+
+## References
+
+- Verified 2026-12-14: [S-126] Cowork plugin management, [S-163] connector overview, [S-331] access permissions.
+- Verified 2026-12-15: [S-164] federated connectors, [S-274] deployment, [S-329] gallery, [S-330] licensing prerequisites, [S-593] connection management, [S-594] discovery, [S-595] federated availability, [S-597] staged rollout, [S-600] Microsoft-built connector catalog.
+- Diagram assets: [S-002] (limited, archived page checked 2026-11-13), [S-558] (verified 2026-11-28), [S-559] (verified 2026-12-01). See the [source register](../12-appendix/source-register.md) for URLs and the [icon register](../12-appendix/icon-register.md) for assignments.

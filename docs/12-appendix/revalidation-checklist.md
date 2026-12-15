@@ -114,7 +114,7 @@ Pages to update: [Extensibility](../06-extensibility/index.md) and its subpages.
 - [ ] Plugin guidance moving to `/en-us/plugins/` URLs; update register URLs when the old ones stop redirecting [S-135], [S-268].
 ## Connector configuration items
 
-For each step in the section 06 connector configuration guide, compare Microsoft Learn and the connector's deployment page with the admin center. Update the path, role, Microsoft default, North Star rationale, status, verification date and sources when they change.
+For each step in the [connector configuration guide](../06-extensibility/connector-configuration-guide.md), compare Microsoft Learn and the connector's deployment page with the admin center. Update the path, role, Microsoft default, North Star rationale, status, verification date and sources when they change.
 
 - [ ] Prerequisites: verify licensing by audience and experience, effective admin roles for synced deployment, federated availability and Cowork plugins, and source privileges.
 - [ ] Selection: check gallery support, regional availability, source ownership, sensitivity, oversharing remediation and freshness requirements.
