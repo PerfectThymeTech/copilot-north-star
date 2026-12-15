@@ -15,7 +15,7 @@ implement: done
 converge: converged
 converge_passes: 1
 converge_gap_passes: 0
-review_rounds: 1
+review_rounds: 2
 updated: 2026-12-15
 ---
 
@@ -81,3 +81,4 @@ on the human's behalf.
 - 2026-12-14 — converged after 1 pass(es); tests green
 - 2026-12-15 — review round 1: 6 applied, 0 rejected, 0 escalated
 - 2026-12-15 — O3 regression: an unmapped dotted edge passed before the fix and failed O3 after it; restoring the approved tree passed pwsh -NoProfile -File tooling/ci/run-validate-docs.ps1 with 0 failures and 0 warnings.
+- 2026-12-15 — review round 2: 0 applied, 0 rejected, 1 escalated
