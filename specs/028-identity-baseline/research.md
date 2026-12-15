@@ -81,3 +81,15 @@ In a disposable copy, the old validator passed without the guide link. I4 now fa
 ## FR-009 task coverage review evidence (2026-12-15)
 
 Removing only `Set Copilot in Teams meeting policies` in a disposable copy left the Standard profile, Workload rationale and other operations intact. The previous validator passed. The updated I3 returned exit 1 with one failure: `Identity I3: missing admin task area: Teams policies for Copilot`. Renaming the operation to `Manage Teams meeting policies for Copilot` passed, as did restoring the original page byte for byte (exit 0, no warnings). [V4](quickstart.md) checks that the matched operations actually cover each area.
+
+## SC-006 timed review (2026-12-15)
+
+The security and compliance reviewer reported **4 minutes 50 seconds total** for the three V2 mappings using the identity baseline at `9e290ede91faac0c9beba8d3c5cac7e56f56544f`, under the five-minute target. This is separate from the earlier untimed walkthrough.
+
+| Request | Token subject | Policies identified | Resource |
+| --- | --- | --- | --- |
+| Delegated mailbox | Signed-in user | `Copilot-MFA-Device` where in scope, `Users-SignInRisk` and the applicable `Internal-UserRisk` or `External-UserRisk`. Agent identity policies do not apply. | Mailbox data |
+| Approved High-risk app-only | Agent identity | Approval exempts the identity from `Agents-AllResources-BlockUnapproved`, but `Agents-AllResources-BlockHighRisk` still denies access from Controlled pilot. | Protected API |
+| Agent user | Agent's own user account | `AgentUsers-AllResources-BlockRisk` is report-only through Controlled pilot and enforced from Production. Neither All users nor the blueprint covers this account. | SharePoint file |
+
+This result covers the timed mapping exercise only, not diagram checks or tenant tests.
