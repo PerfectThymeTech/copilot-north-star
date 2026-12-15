@@ -12,7 +12,9 @@ Expect exit 0 after implementation. In a disposable copy of the documentation
 and validator under a temporary directory, use the validator's `-Root` option.
 Revert each mutation before the next. Remove a policy row (A1), duplicate a
 rationale key (A2), then remove a date and a revalidation checkbox separately
-(A3). Add an extra action A11 (A1). Remove R20 from Roles, Rationale and
+(A3). Leave one separator cell blank in the Settings table without changing
+the column count (A1 must flag the Settings heading). Add an extra action
+A11 (A1). Remove R20 from Roles, Rationale and
 Permissions and remove its checklist entry in the same mutation: A1 must
 still report R20 missing. Repeat separately with R15, R16 and R17. Add an
 optional specialist R21 by copying a specialist's entries at all four locations

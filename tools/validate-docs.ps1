@@ -694,7 +694,7 @@ function Get-CsrTable([string]$text, [string]$heading, [switch]$SingleTable) {
       $cells = @(($s -split '(?<!\\)\|') | ForEach-Object { $_.Trim() })
       if ($null -eq $header) { $header = $cells; $needsSeparator = $SingleTable }
       elseif ($needsSeparator) {
-        if ($cells.Count -ne $header.Count -or ($cells -notmatch '^:?-{2,}:?$')) { return $null }
+        if ($cells.Count -ne $header.Count -or @($cells -notmatch '^:?-{2,}:?$').Count -gt 0) { return $null }
         $needsSeparator = $false
       }
       else { $rows.Add($cells) }
