@@ -73,3 +73,7 @@ In a disposable copy of `fa01a00`, `pwsh -NoProfile -File tooling/ci/run-validat
 | PIM: MFA on every activation | `Identity I3: missing recommendation rationale for 'PIM: MFA on every activation'` |
 
 Restoring the original page byte for byte gave exit 0, no failures and no warnings. I3 checks key coverage and row structure; [V6](quickstart.md) still assesses the prose.
+
+## Connector setup review evidence (2026-12-15)
+
+In a disposable copy, the old validator passed without the guide link. I4 now fails once if only the shared consent link is removed or moved into synced setup. Restoring it before both paths passed with no warnings. For [V5](quickstart.md), the rendered MCP, connector overview and shared setup links all reached the same section 05 workflow and checklist. The walkthrough confirmed the ordinary grant role, prior AI council approval and Global Administrator for Graph application grants, and no grant for missing evidence, missing approval or a request expired after 14 days. The section 08 procedure and readiness rows still link to the policy table.

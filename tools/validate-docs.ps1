@@ -1107,6 +1107,8 @@ $guidePath = '06-extensibility/connector-configuration-guide.md'
 $guide = Read-Text (Join-Path $docs $guidePath)
 if (-not $guide) { Fail 'Connector configuration: docs/06-extensibility/connector-configuration-guide.md is missing or empty' }
 else {
+  $sharedSetup = (Get-SectionBody $guide 'Recommendations' '##') -replace '(?s)```.*?```|<!--.*?-->', ''
+  Assert-IdentityLink $sharedSetup 'Connector guide before synced or live setup' $consentLink
   $stageCriteria = '10-roadmap-maturity/stage-criteria.md'
   $inboundPages = @(
     '05-security-compliance-responsible-ai/oversharing-remediation.md'

@@ -64,6 +64,8 @@ These approvers sign off on the stated deviation, not on a change to licensing o
 
 ## Recommendations
 
+**Before synced or live setup**, check the permissions the connector requests against [Consent and evidence](../05-security-compliance-responsible-ai/identity-baseline.md#consent-and-evidence). Follow that workflow and checklist for any required admin consent before deployment.
+
 ### Configure a synced connection
 
 1. **Authenticate.** Use the deployment page's least-privileged supported authentication method. Where a service account is needed, name an application owner who keeps the credential in a vault and rotates it. Grant only required source permissions; don't reuse the setup administrator for ingestion [S-274], [S-330].
