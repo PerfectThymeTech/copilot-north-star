@@ -142,7 +142,9 @@ Compare discovered and indexed counts with the previous review. Investigate part
 
 **Retire.** Follow [catalog retirement](./publishing-and-catalog.md#catalog-retirement) for notice and immediate security removals. In **Your connections**, the AI Administrator deletes the synced connection. On **Delete failed**, retry and escalate if unresolved: indexing may continue [S-593]. For prebuilt federation, the Search Administrator disables the individual connector instead [S-595].
 
-Operations and support verifies deletion or disablement and confirms that former users no longer receive results from that connection. A search miss alone is insufficient. The application owner revokes dedicated access without disrupting shared resources. Only then does the platform owner mark the [integration governance record](../08-integration-workflows/integration-operations.md#integration-operations-one-inventory) retired, record the date and evidence, and verify that the linked registry entry, where one exists, reflects the removal or block. Resolve any discrepancy before closing retirement.
+Operations and support verifies deletion or disablement and confirms that former users no longer receive results from that connection. A search miss alone is insufficient. The application owner revokes dedicated access without disrupting shared resources. Only then does the platform owner mark the [integration governance record](../08-integration-workflows/integration-operations.md#integration-operations-one-inventory) retired and record the date and evidence.
+
+If the linked registry entry, where one exists, does not reflect the removal or block, the platform owner directs the authorized administrator to retire or block it using the [section 04 lifecycle controls](../04-governance-operating-model/agent-and-extension-lifecycle.md#lifecycle-stages-and-enforcing-controls). Operations and support verifies that the registry reflects the removal or block before closing retirement.
 
 ## Diagrams
 
