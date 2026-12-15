@@ -15,8 +15,8 @@ implement: done
 converge: converged
 converge_passes: 1
 converge_gap_passes: 0
-review_rounds: 0
-updated: 2026-12-14
+review_rounds: 1
+updated: 2026-12-15
 ---
 
 # Gate ledger: 030-sharepoint-oversharing-controls
@@ -79,3 +79,5 @@ on the human's behalf.
 - 2026-12-14 — T016 quickstart 5–6: six defaults and three lifecycle transitions match, including ownerless enforcement and Archive fallback. Verified 56 links, 21 neutral mappings, both grayscale renders and eight embedded icons. Synthetic data only; no tenant actions.
 - 2026-12-14 — implementation complete
 - 2026-12-14 — converged after 1 pass(es); tests green
+- 2026-12-15 — review round 1: 6 applied, 0 rejected, 0 escalated
+- 2026-12-15 — O3 regression: an unmapped dotted edge passed before the fix and failed O3 after it; restoring the approved tree passed pwsh -NoProfile -File tooling/ci/run-validate-docs.ps1 with 0 failures and 0 warnings.
