@@ -132,8 +132,32 @@ Paths start at **Agents > All agents**. Confirm that the selected publisher reco
 
 ### Agent 365: Roles
 
+Use the [permissions matrix](#agent-365-permissions) to choose a holder. **Path** is where the person works, **Role** is the executor for that work, and **Options** describes assignment, not a switch in Agents. R01–R09 follow [S-089] in order. R10 onward are separate specialist permissions, not additional Agents roles.
+
+Make read and write access eligible through Microsoft Entra Privileged Identity Management (PIM), not permanent. Activate AI Reader for each review and AI Administrator only for an authorized change by a non-maker. PIM requires Entra ID P2, Entra ID Governance, Entra Suite or Microsoft 365 E7, not standalone Agent 365 [S-599]. **PIM** in License refers to activation, not the underlying service. Check the action or policy license separately. For service roles, verify eligible group membership actually confers and removes the scoped access; don't assume direct PIM support. Without activation licensing use the [section 05 quarterly manual assignment review](../05-security-compliance-responsible-ai/identity-and-access.md#least-privileged-administrative-roles), grant only for the task and verify removal. Policy design belongs to [issue #28](https://github.com/PerfectThymeTech/copilot-north-star/issues/28).
+
 | Key | Name | Path | Options | Microsoft default | Foundation | Controlled pilot | Production | Scale | Tier | Role | License | Status | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| R01 | Global Administrator | Agents | Tenant-wide management | Not applicable | No routine assignment | Same | Same | Same | All | Global Administrator | PIM | Unverified (2026-12-15); Check: review emergency access records; Fallback: use R02 for routine work | [S-089], [S-599] |
+| R02 | AI Administrator | Agents | Read and manage | Not applicable | Activate for approved work only | Same | Same | Same | All | AI Administrator | PIM | Unverified (2026-12-15); Check: test an approved change and removal; Fallback: suspend writes | [S-089], [S-599] |
+| R03 | Global Reader | Agents | Tenant-wide read | Not applicable | Don't assign for agent reviews | Same | Same | Same | All | Global Reader | PIM | Unverified (2026-12-15); Check: verify read-only scope; Fallback: use R04 | [S-089], [S-599] |
+| R04 | AI Reader | Agents | Read only | Not applicable | Activate per review | Same | Same | Same | All | AI Reader | PIM | Unverified (2026-12-15); Check: verify read access and denied writes; Fallback: supervised evidence review | [S-089], [S-599] |
+| R05 | Security Administrator | Agents; Entra; Defender | View Agents, service administration | Not applicable | Activate for P04 remediation and P11 setup only | Same | Same | Same | All | Security Administrator | PIM + P04 or P11 as applicable | Unverified (2026-12-15); Check: confirm service scope and no Agents writes; Fallback: hold change | [S-089], [S-527], [S-600], [S-599] |
+| R06 | Security Reader | Agents; Entra; Defender | View | Not applicable | Activate for P04 and P12 investigation | Same | Same | Same | All | Security Reader | PIM + applicable P04 or P12 license | Unverified (2026-12-15); Check: verify report and query access; Fallback: request scoped evidence | [S-089], [S-527], [S-601], [S-599] |
+| R07 | Reports Reader | Agents | View | Not applicable | Don't grant for registry review | Same | Same | Same | All | Reports Reader | PIM | Unverified (2026-12-15); Check: verify reporting scope; Fallback: restrict to approved reports | [S-089], [S-599] |
+| R08 | User Experience Success Manager | Agents | View | Not applicable | Don't grant for registry review | Same | Same | Same | All | User Experience Success Manager | PIM | Unverified (2026-12-15); Check: confirm visible data; Fallback: share aggregates only | [S-089], [S-599] |
+| R09 | User Account Administrator | Agents | Insights only | Not applicable | Don't grant for agent operations | Same | Same | Same | All | User Account Administrator | PIM | Unverified (2026-12-15); Check: verify registry denial; Fallback: refer review to R04 | [S-089], [S-599] |
+| R10 | View-Only Audit Logs | Purview > Audit | Search | Not applicable | Limit to P01 evidence | Same | Same | Same | All | View-Only Audit Logs | PIM + P01 | Unverified (2026-12-15); Check: verify scoped search; Fallback: request audit evidence | [S-488], [S-599] |
+| R11 | Purview Data Security AI Viewer | Purview > DSPM | View AI data security | Not applicable | Limit to P02 verification | Same | Same | Same | All | Purview Data Security AI Viewer | PIM + P02 | Unverified (2026-12-15); Check: verify view-only metrics; Fallback: exclude sensitive sources | [S-449], [S-599] |
+| R12 | Compliance Manager Reader | Purview > Compliance Manager | Read assessments | Not applicable | Limit to P03 verification | Same | Same | Same | All | Compliance Manager Reader | PIM + P03 | Unverified (2026-12-15); Check: verify assessment access; Fallback: request assessment evidence | [S-597], [S-599] |
+| R13 | Global Secure Access Administrator | Entra > Global Secure Access | Network administration | Not applicable | Limit to P05 setup | Same | Same | Same | All | Global Secure Access Administrator | PIM + check P05 | Unverified (2026-12-15); Check: confirm forwarding scope; Fallback: deny unmonitored traffic | [S-095], [S-598], [S-599] |
+| R14 | Lifecycle Workflows Administrator | Entra > Lifecycle Workflows | Lifecycle administration | Not applicable | Limit to P06 setup | Same | Same | Same | All | Lifecycle Workflows Administrator | PIM + P06 | Unverified (2026-12-15); Check: test scoped policy access; Fallback: manual sponsor review | [S-245], [S-599] |
+| R15 | SharePoint Administrator | SharePoint admin center | Reports and site controls | Not applicable | Activate for P07–P10 setup | Same | Same | Same | All | SharePoint Administrator | PIM + P07–P10 | Unverified (2026-12-15); Check: verify report and site actions; Fallback: exclude unchecked sites | [S-088], [S-599] |
+| R16 | Conditional Access Administrator | Entra > Conditional Access | Policy administration | Not applicable | Activate for P13 enforcement | Same | Same | Same | High | Conditional Access Administrator | PIM + P13 | Unverified (2026-12-15); Check: verify agent targeting rights; Fallback: hold High | [S-095], [S-322], [S-599] |
+| R17 | Access package manager | Entra > Entitlement management | Existing catalog resources | Not applicable | Scope P14 to one catalog | Same | Same | Same | High | Access package manager | PIM + P14 | Unverified (2026-12-15); Check: verify catalog boundary; Fallback: hold assignment | [S-594], [S-599] |
+| R18 | Identity Governance Administrator | Entra > ID Governance | Tenant governance | Not applicable | Reserve for P14 work beyond catalog delegation | Same | Same | Same | High | Identity Governance Administrator | PIM + P14 | Unverified (2026-12-15); Check: verify policy rights; Fallback: hold High | [S-594], [S-086], [S-088], [S-599] |
+| R19 | Attribute Definition Administrator | Entra > Custom security attributes | Define sets and attributes | Not applicable | No assignment without P15 exception | Same | Same | Same | None required | Attribute Definition Administrator | PIM + P15 for templates | Unverified (2026-12-15); Check: verify definition scope; Fallback: omit P15 | [S-595], [S-599] |
+| R20 | Attribute Assignment Administrator | Entra > Custom security attributes | Assign values | Not applicable | No assignment without P15 exception | Same | Same | Same | None required | Attribute Assignment Administrator | PIM + P15 for templates | Unverified (2026-12-15); Check: test set-scoped rights; Fallback: omit P15 | [S-088], [S-595], [S-599] |
 
 ### Agent 365: Rationale
 
@@ -181,6 +205,26 @@ Paths start at **Agents > All agents**. Confirm that the selected publisher reco
 | A08 | Prevents age alone deciding a case. | Pending cases need follow-up. | A backlog needs an extra individual review. | Platform owner |
 | A09 | Keeps one person accountable for continuity. | Teams must maintain succession cover. | A supported agent needs additional owners. | Platform owner |
 | A10 | Highlights relevant agents without granting access. | Admin pin slots are scarce. | A different priority is needed within the same audience. | Platform owner |
+| R01 | Avoids tenant-wide privilege for daily work. | Emergency recovery needs a separate process. | A documented emergency requires tenant recovery. | AI council |
+| R02 | Separates makers from operators. | Changes wait for activation. | Sensitive actions require a second operator. | AI council |
+| R03 | Avoids tenant-wide reads for narrow reviews. | Cross-service checks need coordination. | An authorized tenant audit spans multiple services. | AI council |
+| R04 | Keeps reviewers independent of execution. | Each review needs activation. | An investigation needs narrower service evidence instead. | AI council |
+| R05 | Keeps security writes out of routine reviews. | Remediation needs a specialist. | An incident needs additional service containment. | AI council |
+| R06 | Gives investigators read access without write authority. | Remediation needs handoff. | An investigation needs a narrower dataset. | AI council |
+| R07 | Avoids unrelated reporting access. | Reports require a separate request. | A reporting duty independently requires the role. | AI council |
+| R08 | Limits unnecessary exposure of registry details. | Adoption teams rely on aggregates. | An approved adoption review needs direct insights. | AI council |
+| R09 | Avoids account privileges for inventory work. | Departures need coordination with identity staff. | A separate account duty requires access. | AI council |
+| R10 | Keeps audit searches read-only. | Readers can't change logging. | Restricted records need a separate evidence custodian. | AI council |
+| R11 | Limits exposure of interaction content. | Findings can need specialist follow-up. | A privacy review requires narrower metrics. | AI council |
+| R12 | Protects assessment integrity. | Remediation requires a separate owner. | An auditor needs assessment-specific access. | AI council |
+| R13 | Limits network changes to qualified operators. | Setup depends on network staff. | A separate network boundary needs its own operator. | AI council |
+| R14 | Separates identity automation from registry changes. | Sponsor changes need coordination. | A sensitive population needs separate lifecycle administration. | AI council |
+| R15 | Avoids tenant-wide administration for site work. | Site checks need a specialist. | A restricted site requires additional owner validation. | AI council |
+| R16 | Keeps access enforcement independent of publication. | Policy changes require coordination. | A lower tier needs P13 under an approved exception. | AI council |
+| R17 | Contains grants within a catalog. | New resources need catalog-owner involvement. | A separate catalog needs its own delegate. | AI council |
+| R18 | Avoids tenant rights for routine package work. | Escalated changes take longer. | A tenant-wide policy needs a second specialist. | AI council |
+| R19 | Separates definition from assignment. | Schema changes need coordination. | A new approved attribute set needs a steward. | AI council |
+| R20 | Limits who can affect attribute-based access. | Assignments require separate activation. | A new approved set needs its own assigner. | AI council |
 
 ### Agent 365: Prerequisites
 
@@ -231,8 +275,30 @@ The decision approver authorizes the change; the **AI Administrator** executes i
 
 ### Agent 365: Permissions
 
+The first four columns after Key describe **Agents** access, not permissions in the specialist portal. *Not listed* means [S-089] gives no separate settings entitlement; don't assume one. A dash means no Agents grant is inferred from a specialist role. Holder and Assignment are North Star recommendations. Don't grant R05–R09 just to read the registry. Use R17 rather than R18 where delegated scope suffices; the [P14 permission difference](#agent-365-prerequisites) doesn't authorize R02 alone.
+
 | Key | Insights | Registry | Settings | Manage | Holder | Assignment |
 | --- | --- | --- | --- | --- | --- | --- |
+| R01 | Yes | Yes | Manage | Yes | Emergency access custodian | No routine assignment |
+| R02 | Yes | Yes | Manage | Yes | Non-maker platform operator | PIM eligible per change |
+| R03 | Yes | Yes | Read-only tools and settings | No | Tenant auditor | PIM eligible for separate audit only |
+| R04 | Yes | Yes | Read-only tools and settings | No | Security and compliance reviewer | PIM eligible per review |
+| R05 | Yes | Yes | Not listed | No | Security operator | PIM eligible per service change |
+| R06 | Yes | Yes | Not listed | No | Security investigator | PIM eligible per investigation |
+| R07 | Yes | Yes | Not listed | No | Reporting analyst | PIM eligible for separate reporting duty only |
+| R08 | Yes | Yes | Not listed | No | Adoption lead | PIM eligible for separate adoption duty only |
+| R09 | Yes | No | Not listed | No | Account administrator | PIM eligible for account work only |
+| R10 | — | — | — | — | Audit reviewer | PIM eligible per search |
+| R11 | — | — | — | — | Data security reviewer | PIM eligible per review |
+| R12 | — | — | — | — | Compliance reviewer | PIM eligible per assessment |
+| R13 | — | — | — | — | Network administrator | PIM eligible per change |
+| R14 | — | — | — | — | Identity lifecycle operator | PIM eligible per change |
+| R15 | — | — | — | — | SharePoint operator | PIM eligible per report or change |
+| R16 | — | — | — | — | Identity policy operator | PIM eligible per change |
+| R17 | — | — | — | — | Catalog delegate | PIM eligible per package change |
+| R18 | — | — | — | — | Identity governance operator | PIM eligible per escalated change |
+| R19 | — | — | — | — | Attribute steward | PIM eligible per approved definition |
+| R20 | — | — | — | — | Attribute assigner | PIM eligible per approved assignment |
 
 ## Recommendations
 
