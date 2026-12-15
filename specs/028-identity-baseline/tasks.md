@@ -27,7 +27,7 @@
 **Goal and independent test**: Identify each subject, policy and resource in under five minutes; run V2 and V3.
 
 - [X] T007 [US2] Add the adjacent coverage guide in `docs/05-security-compliance-responsible-ai/identity-baseline.md` including multi-pattern agents, API keys, blueprint provisioning and compensating controls. Reconcile both diagrams and `docs/05-security-compliance-responsible-ai/diagrams/identity-baseline.drawio.svg` with [data-model.md](data-model.md) `Access pattern.lane`, `Access pattern.applicable policy keys` and the Admins profile. Verify crossed markers, labels, grayscale, editability and sources. (FR-004/016)
-- [ ] T008 [P] [US2] Update `docs/12-appendix/revalidation-checklist.md` for subject coverage, host app, agent-user targeting, risk, session limitations and changed product facts. Distinguish overview status from preview conditions. (FR-017/020)
+- [X] T008 [P] [US2] Update `docs/12-appendix/revalidation-checklist.md` for subject coverage, host app, agent-user targeting, risk, session limitations and changed product facts. Distinguish overview status from preview conditions. (FR-017/020)
 
 ## Phase 5: User Story 3 — Approve roles and activation (P3)
 

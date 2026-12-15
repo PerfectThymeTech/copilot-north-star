@@ -47,7 +47,6 @@ Pages to update: [Security, compliance, and responsible AI](../05-security-compl
 
 - [ ] Microsoft Purview support matrix for Cowork and Cowork label inheritance limits [S-100].
 - [ ] DLP for Copilot, Copilot Chat, and Cowork: status of prompt processing and external email blocking, and Cowork coverage [S-101].
-- [ ] Conditional Access: Copilot apps in the Office 365 app group, and whether Cowork can be targeted separately [S-113].
 - [ ] Anthropic models: default per region and EU Data Boundary status (joins starting December 2026) [S-231], [S-238].
 - [ ] Web search data handling and the "Allow web search in Copilot" policy [S-230].
 - [ ] Cowork browsing default and settings [S-006], [S-115].
@@ -55,6 +54,19 @@ Pages to update: [Security, compliance, and responsible AI](../05-security-compl
 - [ ] E3 versus E5 split for Purview capabilities used by Copilot [S-236], [S-102].
 - [ ] ISO/IEC 42001 scope (Copilot Cowork listed or not) and Compliance Manager templates [S-234], [S-235].
 - [ ] Built-in prompt injection and jailbreak protections [S-117].
+
+## Identity baseline items
+
+Pages to update: [Identity baseline](../05-security-compliance-responsible-ai/identity-baseline.md), including both diagrams, and [Identity runbook](../08-integration-workflows/identity-runbook.md).
+
+- [ ] Resource scope: confirm Enterprise Copilot Platform and Copilot Data Platform in the Office 365 app group. Check Weave / M365 Host App's worldwide audience, group membership and separate availability in the tenant picker. If unavailable, retest the same cohort on All resources [S-113], [S-312], [S-618].
+- [ ] Coverage evidence: compare **Resource → Audience**, policy matches and report-only results for Copilot and Cowork separately on compliant and unmanaged devices. Check What If limitations for service dependencies [S-619], [S-490], [S-620].
+- [ ] Sessions: recheck default session lifetime for ordinary access and whether Token Protection explicitly supports Copilot or Cowork, not just a client they use [S-621].
+- [ ] Human risk: verify the P2 requirement and P1 report limits, MFA and *Every time* at Medium and High sign-in risk, and automatic session controls for High internal user risk remediation. Recheck passwordless recovery and the separate external block, including external members and home-tenant recovery [S-625], [S-622], [S-623], [S-628], [S-629].
+- [ ] Agent status: the overview had no blanket preview notice on 2026-12-15 [S-322]. Check agent-user targeting, agent risk and execution environments separately (preview, verified 2026-12-15) [S-322], [S-646], [S-527].
+- [ ] Subjects: trace each access pattern for the same agent. Check delegated user coverage, app-only identity and blueprint scope, and the limits for API keys, blueprint provisioning and intermediate token exchanges [S-322].
+- [ ] App-only blocks: recheck E7 or Agent 365 with P1/E3 for targeting, P2/E5 with Agent 365 for risk outside E7, and E7 for dynamic risk. Verify approved identities remain subject to High risk and no approval exclusions apply on E3 without risk enforcement [S-244], [S-527] (risk preview, verified 2026-12-15).
+- [ ] Agent users: confirm *All users* still excludes them. Verify *All agent users*, supported grants and the separate Medium and High risk block before Production enforcement [S-630], [S-646] (preview, verified 2026-12-15).
 
 ## Copilot settings register items
 
@@ -139,8 +151,7 @@ Pages to update: [Integration and workflows](../08-integration-workflows/index.m
 - [ ] Cowork network endpoints and streaming timeouts [S-312].
 - [ ] Multi-Geo and EU Data Boundary scope [S-318], [S-314].
 - [ ] Tenant restrictions v2 data-plane protection, still preview [S-319].
-- [ ] Conditional Access for agents licensing [S-322].
-- [ ] Cowork host app as a Conditional Access target and its relation to the Office 365 app group; app-specific personal-account blocking for Copilot (public cloud only) [S-312], [S-319].
+- [ ] Check the runbook against the [identity baseline items](#identity-baseline-items) for agent licensing and Cowork targeting. Recheck app-specific personal-account blocking for Copilot (public cloud only) [S-319].
 - [ ] API Management MCP server support and the tiers that offer it [S-350].
 - [ ] App Service built-in MCP, Container Apps dynamic-sessions MCP, protected resource metadata, and Azure Functions self-hosted MCP servers built with the official MCP SDKs, all preview; Azure Functions MCP extension status [S-354], [S-353], [S-356], [S-401], [S-352].
 - [ ] Beta Microsoft Graph APIs: agent identity update, package block, and cost management [S-375], [S-378], [S-380].
