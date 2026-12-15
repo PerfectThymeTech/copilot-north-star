@@ -3,7 +3,7 @@ title: Data governance oversight
 section: 04-governance-operating-model
 status: foundation
 audience: [security and compliance reviewer, platform owner, business-unit governance lead, operations and support, AI council]
-last-reviewed: 2026-11-18
+last-reviewed: 2026-12-14
 diagram-style: reference
 ---
 
@@ -11,7 +11,7 @@ diagram-style: reference
 
 ## Summary
 
-Microsoft 365 Copilot and Copilot Cowork surface content users can already reach, so oversharing decides the risk of every rollout wave. The security and compliance reviewer is accountable for remediation decisions, site owners remediate, and the decision is recorded before the wave enters the controlled pilot. Forums review Microsoft Purview, SharePoint Advanced Management, and Entra access review evidence on a fixed cadence. Cowork Purview gaps each have a compensating control.
+Before each rollout wave, site owners correct oversharing and the security and compliance reviewer records the decision. Governance forums review Microsoft Purview, SharePoint Advanced Management and Entra evidence on a fixed schedule. Each Cowork Purview gap has a compensating control.
 
 ## Purpose and audience
 
@@ -25,19 +25,19 @@ Microsoft's deployment guidance is organized around remediating oversharing, set
 
 - **Accountable**: security and compliance reviewer.
 - **Responsible**: SharePoint site owners for their sites, through site access review [S-092]; the platform owner for tenant-level controls.
-- **Timing**: before the wave enters the controlled pilot; open high-risk findings block the wave or need an [exception](./approvals-and-exceptions.md); see the closure criterion in [Oversharing remediation](../05-security-compliance-responsible-ai/oversharing-remediation.md).
+- **Timing**: start reviews at least 20 business days before the decision. Apply the [wave closure criterion](../05-security-compliance-responsible-ai/oversharing-remediation.md#wave-closure-criterion) before rollout.
 - **Record**: wave decision record with the sites reviewed, the findings, remediation owners, and deadlines.
-- Restricted content discovery is a temporary control [S-092]; record each use as an exception of at most 90 days (North Star default, adjustable).
+- **Temporary controls**: follow the [SharePoint site remediation runbook](../05-security-compliance-responsible-ai/sharepoint-oversharing-controls.md#site-remediation-runbook). Restricted Content Discovery and stopgap Restricted Access Control [S-092] require verified effectiveness and an active AI council [exception](./approvals-and-exceptions.md) of at most 90 days. Neither closes a pending owner review.
 
 ### Data governance evidence and forums
 
 | Evidence | Producing capability | Forum | Cadence |
 |---|---|---|---|
-| Oversharing assessment of the top 100 SharePoint sites; custom assessments (verified 2026-11-18) | Purview DSPM [S-106] | business-unit governance review | Runs weekly; reviewed monthly and before each wave |
+| Oversharing assessment of the top 100 SharePoint sites by usage; custom assessments (verified 2026-12-14) | Purview DSPM [S-106] | business-unit governance review | Weekly default; review monthly and before each wave. Export custom results before expiry. |
 | Copilot and Cowork interactions and audit events | Activity explorer and Audit [S-100], [S-103] | operations review; trends to quarterly governance review | Weekly in pilots, monthly in production |
 | Risky AI usage; prompt and response policy matches | Insider Risk Management, Communication Compliance [S-044], [S-100] | quarterly governance review (trends only) | Quarterly; cases stay with investigators |
 | Data access governance reports; site access review results | SharePoint Advanced Management [S-092] | business-unit governance review | Monthly and before each wave |
-| Restricted content discovery list | SharePoint Advanced Management [S-092] | quarterly governance review | Quarterly; each entry has an expiry |
+| Temporary restriction list | SharePoint Advanced Management [S-092] | quarterly governance review | Quarterly, plus AI council review at least 20 business days before each expiry |
 | Inactive site and site ownership policy results | SharePoint Advanced Management [S-092] | business-unit governance review | Monthly |
 | Access review results for licensing and policy groups | Microsoft Entra access reviews [S-202] | quarterly governance review | Quarterly |
 
@@ -124,7 +124,7 @@ Configuration of DSPM, labels, DLP, insider risk, and SharePoint controls belong
 
 ## Known limitations and status
 
-- Custom DSPM data risk assessments are not labeled preview on Microsoft Learn (verified 2026-11-18); results expire after 30 days [S-106].
+- Custom DSPM data risk assessments are not labeled preview on Microsoft Learn (verified 2026-12-14); results expire after 30 days [S-106].
 - Cowork lists fewer one-click DSPM policies than Microsoft 365 Copilot (verified 2026-11-16) [S-044], [S-100].
 - Access reviews for Copilot licensing or spending-policy groups: not documented by Microsoft (verified 2026-11-16).
 

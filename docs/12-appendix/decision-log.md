@@ -1631,7 +1631,42 @@ Architecture and policy decisions, including differences found between the resea
 - **Affects**: 05-security-compliance-responsible-ai (Copilot settings baseline, control baseline), 12-appendix (revalidation checklist, engineering projects)
 - **Sources**: [S-223], [S-486], [S-573], [S-575], [S-576], [S-577], [S-580], [S-581], [S-582], [S-584], [S-587]
 
-## DR-145 – Agent access and feedback by stage
+## DR-145 – Prove connector access before widening the audience
+
+- **Status**: accepted
+- **Date**: 2026-12-15
+- **Context**: DR-085 sets the pattern, but limiting a pilot audience does not prove which items each user can read. A synced connection's access mode cannot be edited after creation [S-331], and incremental crawls miss permission changes [S-274].
+- **Options considered**: Accept setup defaults and release to everyone, rely on incremental crawls alone, or verify access in stages and refresh permissions on a schedule. The first risks oversharing before detection; the second can leave revoked access in the index.
+- **Decision**: Apply these North Star defaults to the first connections:
+  - **Setup**: Check licensing, source ownership and [risk tier](../04-governance-operating-model/risk-tiers.md) before deployment. Use synced connections for searchable content and federated lookups for live data under the user's identity [S-163], [S-164]. Give any ingestion account only the permissions it needs. Its application owner rotates the credential and keeps it in a vault.
+  - **Access**: In Custom setup, select "Only users with access to the content" [S-274]. After creation, verify that Your connections > Permissions shows "Only people with access to this data source" [S-331], and test the default identity mapping. The security and compliance reviewer must approve access or mapping changes that widen visibility, in addition to [tier approval](../04-governance-operating-model/approvals-and-exceptions.md#approval-workflow-by-tier). Never make sensitive properties retrievable, even by exception.
+  - **Everyone**: If permissions cannot be mapped, consider this exception only for content below High sensitivity. Before creation, the source data owner must confirm in writing that every employee can already read every included item. The security and compliance reviewer must then approve that scope. Record both decisions. If the conditions fail, use an approved live lookup or omit the source. A scope change invalidates the evidence; widening the audience never grants this exception.
+  - **Crawls**: Run a daily full crawl for synced connections to limit the delay after access revocation. Keep Microsoft's default incremental schedule where supported. Only the security and compliance reviewer can sign off on a weekly exception, and only when a large or rate-limited source cannot sustain daily crawls. The platform owner approves timing changes within the cadence. After a permission fix, verify a successful full crawl and retest. For live lookups, retest directly.
+  - **Release**: Start with a validation group in Controlled pilot. Have two group members query the same item: only the one with source access may receive it. For approved "Everyone" connections, instead prove that an included item is returned and a harmless excluded item is neither indexed nor returned. The reviewer must confirm all applicable checks and [wave closure](../05-security-compliance-responsible-ai/oversharing-remediation.md#wave-closure-criterion) covering the source before the pilot wave. From Production, the platform owner reviews pilot results and repeats checks before each wider release. Missing evidence blocks expansion.
+  - **Evidence**: Keep one decision per connection in the organization's governance record, not in Git. Record the source, application and data owners, pattern, tier and approval, region, classification, approved content scope, access mode, identity mapping, retrievable properties, crawl schedule, audience and wave. Link test evidence and approvals, never credentials. For each [exception](../04-governance-operating-model/approvals-and-exceptions.md#exception-process), record the owner, rationale, compensating controls, approver and expiry (at most 90 days). Reviewer sign-off does not replace the AI council's exception approval.
+- **Consequences**: Staging adds review time and daily full crawls increase source load. Permission changes can wait up to one day for the next scheduled full crawl (seven days with the exception), plus processing, delays and retries. For the wrong access mode, restrict exposure, delete and verify deletion, then re-create with explicit permissions in Custom setup [S-331]. Start again with the validation group, a full crawl and fresh evidence.
+- **Affects**: 04-governance-operating-model, 05-security-compliance-responsible-ai, 06-extensibility, 08-integration-workflows, 10-roadmap-maturity, 11-continuous-evaluation
+- **Sources**: [S-163], [S-164], [S-274], [S-331] (verified 2026-12-14)
+
+## DR-146 – Evidence and controls for SharePoint oversharing waves
+
+- **Status**: accepted
+- **Date**: 2026-12-14
+- **Context**: The [oversharing wave](../05-security-compliance-responsible-ai/oversharing-remediation.md#oversharing-wave-process) needs a consistent way to distinguish exposure from a broad grant, verify a fix between reports and decide when an interim restriction counts toward closure (DR-062, [S-096]).
+- **Options considered**: Restrict every broadly shared site, wait for a new report after every fix, or match each grant to the affected file and verify changes directly. The first disrupts legitimate collaboration; the second ties wave timing to report availability.
+- **Decision**: Keep the seven-step wave and its closure criterion. Put operator instructions in a linked section 05 baseline. The following thresholds and deadlines are North Star decisions, not Microsoft defaults.
+  - **Rate the grant.** Only unintended access to files labeled Confidential or higher triggers remediation on report evidence. Broad exposure is high; exposure to unintended named users or groups is medium. Broad access to confirmed unlabeled files is low. If the label report is unavailable and the owner can't confirm a broadly shared file's label, record a medium evidence gap, not confirmed exposure. Assign an owner and due date to all medium and low findings.
+  - **Verify the fix.** Between runs, use a content management assessment and permissions snapshot each at most 30 days old, plus fresh activity reports. A pre-fix snapshot can't verify a fix. Check current permissions and links, date the evidence and reconcile it at the first eligible rerun. Separately, export custom Purview DSPM results before their 30-day expiry [S-106].
+  - **Limit discovery.** Prefer fixing permissions. For discovery alone, use temporary Restricted Content Discovery (RCD) if it takes effect in time. The feature article includes recently accessed files [S-658], unlike the license summary [S-092]. Verify actual organization-wide search and Copilot results, not the setting or use of an open document.
+  - **Limit access.** If access must narrow or RCD will be late, use temporary Restricted Access Control (RAC) only with a reviewer-verified group. Membership doesn't grant permission [S-659]. For a site restricted by design, the security and compliance reviewer approves permanent RAC and the site owner records it in the annex and reviews the group annually. For OneDrive, remove broad links directly, without a temporary exception.
+  - **Retire Restricted SharePoint Search.** New enablement has been blocked since 2026-07-31 [S-660]. Fix affected sites or verify interim RCD before turning it off.
+  - **Track approval separately from protection.** Require an owner, compensating controls and an [AI council exception](../04-governance-operating-model/approvals-and-exceptions.md#exception-process) of at most 90 days for RCD or stopgap RAC. Bring it back at least 20 business days before expiry. Renewal needs a new approval. If approval lapses before the fix, keep the restriction, record an open high finding and block the next wave until fixed. Remove temporary restrictions only after verifying the fix.
+  - **Stage enforcement.** Start with Specific people and View at Foundation to limit unintended grants. Simulate ownership, inactivity and attestation policies at Foundation and before each Controlled pilot wave. Review the impact before activating all three at Production and keeping them active at Scale [S-092].
+- **Consequences**: The label threshold can miss sensitive but unlabeled files. Tracking lower-rated findings keeps that risk visible. Simulation delays enforcement but reduces unintended site locks. A restriction never completes an owner review: pending reviews and high findings without a verified fix or effective, actively approved coverage each block closure.
+- **Affects**: 04-governance-operating-model (exceptions), 05-security-compliance-responsible-ai (oversharing remediation, D-05-11, D-05-12), 10-roadmap-maturity (Foundation evidence), 12-appendix (EP-01)
+- **Sources**: [S-092], [S-096], [S-106], [S-658], [S-659], [S-660]
+
+## DR-147 – Agent access and feedback by stage
 
 - **Status**: accepted
 - **Date**: 2026-12-15
@@ -1640,9 +1675,9 @@ Architecture and policy decisions, including differences found between the resea
 - **Decision**: Keep Microsoft and organization categories on and *built by external publishers* off. Require proof of isolation and AI council approval before any category exception. Follow DR-106 at Foundation, then pilot and wave groups. Use all users at Scale only without an active category exception. Keep developer feedback off at Foundation, then limit it to selected reviewed internal agents. External feedback requires separate approval. Keep sharing decisions in sections 06 and 10.
 - **Consequences**: Rollout and partner onboarding take longer. Existing shares need separate checks. The [settings register](../04-governance-operating-model/agent-365-settings.md#agent-365-settings) links each choice to its rationale and revalidation key rather than duplicating values in DR-144's register.
 - **Affects**: 04-governance-operating-model, 05-security-compliance-responsible-ai, 06-extensibility, 10-roadmap-maturity
-- **Sources**: [S-083], [S-087], [S-265], [S-486], [S-593]
+- **Sources**: [S-083], [S-087], [S-265], [S-486], [S-667]
 
-## DR-146 – Enforce agent protections independently of template selection
+## DR-148 – Enforce agent protections independently of template selection
 
 - **Status**: accepted
 - **Date**: 2026-12-15
@@ -1651,9 +1686,9 @@ Architecture and policy decisions, including differences found between the resea
 - **Decision**: Use the default for every tier. Complete setup before Medium and High publication. Require verified licensing, Entra authentication and runtime evidence at High, including direct Conditional Access and access packages. Use separate specialists, not AI Administrator alone. Move both additions into a High template at revalidation only after general availability is confirmed. Verify existing identities after each one-time bulk run.
 - **Consequences**: Specialists must validate each service. Without advanced licensing, use monthly manual review and section 05 safeguards, but hold High publication. An inventory check can't prove enforcement.
 - **Affects**: 04-governance-operating-model, 05-security-compliance-responsible-ai, D-04-19, D-04-20
-- **Sources**: [S-081], [S-086], [S-087], [S-088], [S-093], [S-322], [S-594]
+- **Sources**: [S-081], [S-086], [S-087], [S-088], [S-093], [S-322], [S-668]
 
-## DR-147 – Registry decisions and ownership deadlines
+## DR-149 – Registry decisions and ownership deadlines
 
 - **Status**: accepted
 - **Date**: 2026-12-15
@@ -1662,4 +1697,4 @@ Architecture and policy decisions, including differences found between the resea
 - **Decision**: Tier approvers decide each request, scope expansion, unblock and restore. The platform owner authorizes routine actions within scope. A non-maker AI Administrator executes them, blocking immediately in an incident and recording the decision afterward. Review manager transfers, unused ownerless agents and stale publish requests weekly. Reject a batch only when every match has a recorded rejection. At ownership loss schedule day 30. Block unresolved cases then regardless of usage and delete if unresolved 30 days after actual block. Reconcile publisher records and tags monthly against DR-068's catalog.
 - **Consequences**: Operators track separate dates for ownership loss, block and soft deletion. Manual follow-up remains necessary even with premium automation. The runbook is available now; EP-06 still owns automation.
 - **Affects**: 04-governance-operating-model, 06-extensibility, 12-appendix, D-04-19, D-04-20
-- **Sources**: [S-081], [S-082], [S-086], [S-087], [S-089], [S-593]
+- **Sources**: [S-081], [S-082], [S-086], [S-087], [S-089], [S-667]

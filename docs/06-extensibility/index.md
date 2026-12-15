@@ -48,7 +48,7 @@ Cowork is an agentic system, not an agent [S-006].
 | Skill, plugin, connector, or agent? Which host? | [Extension types](./extension-types.md) |
 | How do we author a skill, plugin, or declarative agent? | [Build standard](./build-standard.md) |
 | How do we release a plugin, and how do we roll back? | [Release pipeline](./release-pipeline.md) |
-| How do we connect a line-of-business system or an MCP server? | [Connectors and actions](./connectors-and-actions.md) |
+| How do we connect a business system or MCP server? | [Connectors and actions](./connectors-and-actions.md), [Initial connector setup](./connector-configuration-guide.md) |
 | Which threats apply, and how is a vendor reviewed? | [Extension threat model](./extension-threat-model.md) |
 | Where do users find approved extensions, and how is one retired? | [Publishing and catalog](./publishing-and-catalog.md) |
 | What do we test, monitor, and when must an extension be recertified? | [Testing and operations](./testing-and-operations.md) |

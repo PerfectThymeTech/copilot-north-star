@@ -3,7 +3,7 @@ title: Stage criteria
 section: 10-roadmap-maturity
 status: foundation
 audience: [program lead, AI council, enterprise architect, platform owner, security and compliance reviewer]
-last-reviewed: 2026-11-24
+last-reviewed: 2026-12-14
 diagram-style: reference
 length-justification: The five stage tables with one evidence clause per dimension must stay together as the single home of gate criteria.
 ---
@@ -32,7 +32,7 @@ Objectives: agree taxonomy, risk tiers, architecture, and operating model; make 
 
 | Dimension | Exit criterion (evidence clause) | Level | Class | Producing page |
 |---|---|---|---|---|
-| Mandatory controls | Section 05 baseline controls for this stage in place, for the risk tiers in use, including audit enabled, oversharing assessment, and Cowork access limited by spending policy; agent access off outside the platform test group (both evidenced by the security clause); AI council and platform owner named (evidenced by the governance clause); Copilot settings reviewed; asset inventory schema; incident path | Organization | Mandatory control | [05 baseline](../05-security-compliance-responsible-ai/control-baseline.md); [capabilities](./capabilities-and-controls.md) |
+| Mandatory controls | Section 05 baseline controls for this stage in place, for the risk tiers in use, including audit enabled, oversharing assessment, and Cowork access limited by spending policy; agent access off outside the platform test group (both evidenced by the security clause); AI council and platform owner named (evidenced by the governance clause); Copilot settings reviewed; asset inventory schema; incident path | Organization | Mandatory control | [05 baseline](../05-security-compliance-responsible-ai/control-baseline.md); [05 oversharing assessment evidence](../05-security-compliance-responsible-ai/sharepoint-oversharing-controls.md#site-remediation-runbook); [capabilities](./capabilities-and-controls.md) |
 | Cross-cutting | Architecture and policies approved; pilot scope risk-assessed; SEC-L and COS-L meet thresholds; audit and cost controls tested | Organization | Control criterion (COS-L part: other) | [04 tiers](../04-governance-operating-model/risk-tiers.md); [05 baseline](../05-security-compliance-responsible-ai/control-baseline.md); [09 targets](../09-measurement-kpis/targets-and-thresholds.md) |
 | Cost | persona entitlement plan, cost owners named | Organization | Other | [03 entitlements](../03-licensing-and-cost/entitlements-and-license-planning.md) |
 | Governance | bodies, charter, and risk tiers approved | Organization | Control criterion | [04 monitoring](../04-governance-operating-model/monitoring-and-improvement.md) |
@@ -51,7 +51,7 @@ Objectives: validate scenarios with named groups: built-in capabilities, skills-
 | Mandatory controls | Section 05 baseline controls for this stage in place, for the risk tiers in use; Conditional Access (MFA, compliant device) for pilot group and labeling baseline (both evidenced by the security clause); DLP; audit review; ring-scoped rollout; human approval of actions; weekly review; support channel; baseline test sets | Business unit (tenant-wide controls: organization's evidence) | Mandatory control | [05 baseline](../05-security-compliance-responsible-ai/control-baseline.md); [capabilities](./capabilities-and-controls.md) |
 | Cross-cutting | Outcome targets met (VAL-O); no unresolved critical findings (SEC-O); cost forecast validated (COS-O); owners accept risk | Business unit | Control criterion (VAL-O and COS-O parts: other) | [09 targets](../09-measurement-kpis/targets-and-thresholds.md); [05 overview](../05-security-compliance-responsible-ai/index.md); [03 forecasting](../03-licensing-and-cost/credit-budgeting-and-forecasting.md) |
 | Cost | pilot spending policy with alerts, forecast; pay-as-you-go billing policy with budget and alerts where pilot groups use metered agents | Business unit | Other | [03 spending](../03-licensing-and-cost/spending-policy-patterns.md) |
-| Governance | approvals within target times, pilot oversharing remediated, including the sources of pilot connectors | Business unit | Control criterion | [04 monitoring](../04-governance-operating-model/monitoring-and-improvement.md) |
+| Governance | approvals within target times, pilot oversharing remediated, including the sources of pilot connectors | Business unit | Control criterion | [04 monitoring](../04-governance-operating-model/monitoring-and-improvement.md); [06 connector pre-rollout checks](../06-extensibility/connector-configuration-guide.md#pre-rollout-checks) |
 | Security | Conditional Access enforced for the pilot group, pilot wave closed, labeling baseline on | Business unit | Control criterion | [05 baseline](../05-security-compliance-responsible-ai/control-baseline.md); [05 oversharing](../05-security-compliance-responsible-ai/oversharing-remediation.md) |
 | Extensibility | catalog live, pilot extensions recorded with tier | Business unit (catalog part: organization's evidence) | Other | [06 enablement](../06-extensibility/maker-enablement.md) |
 | Adoption | pilot wave closed, an active champion in every pilot team | Business unit | Other | [07 measuring](../07-adoption-change/measuring-adoption.md) |

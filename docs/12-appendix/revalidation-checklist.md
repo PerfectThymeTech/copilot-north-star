@@ -49,7 +49,7 @@ Review the [Agent 365 settings baseline](../04-governance-operating-model/agent-
 
 - [ ] S01: License and Status of Microsoft-built access. Verify visibility versus installation when disabled [S-081], [S-087].
 - [ ] S02: License and Status of organization-built access. Check store visibility and existing deployments [S-083], [S-087].
-- [ ] S03: License and Status of external publisher access. Retest isolation of vetted and unreviewed agents, including at Scale [S-083], [S-087], [S-593].
+- [ ] S03: License and Status of external publisher access. Retest isolation of vetted and unreviewed agents, including at Scale [S-083], [S-087], [S-667].
 - [ ] S04: License and Status of User access. Check the default and test opening and creation by licensed and unlicensed makers outside the group [S-087], [S-265].
 - [ ] S05: License and Status of Agent Builder sharing. Check named recipients and existing shares under No users [S-087], [S-265].
 - [ ] S06: Status of Security templates by agent type. Compare template names, Frontier restrictions and effective policies at activation [S-087], [S-088].
@@ -59,71 +59,71 @@ Review the [Agent 365 settings baseline](../04-governance-operating-model/agent-
 - [ ] S10: Status of manager reassignment. Test the previous owner's directory manager and Agent Builder scope [S-087].
 - [ ] S11: Status of unused-ownerless blocking. Check usage evidence and eligibility against the separate ownership deadline [S-082], [S-087].
 - [ ] S12: Status of the one-time template rule. Compare existing identities with new activations and verify exclusions and effective controls [S-087], [S-088].
-- [ ] S13: Status of bulk rejection. Check the strict age threshold and exclude mixed decisions from bulk execution [S-087], [S-593].
+- [ ] S13: Status of bulk rejection. Check the strict age threshold and exclude mixed decisions from bulk execution [S-087], [S-667].
 
 ### Policies
 
 Compare all locked and custom policies with [S-088], and premium coverage with [S-081]. Verify each prerequisite and fallback, not just template membership.
 
-- [ ] P01: Status of automatic audit. Find a test interaction and verify core audit coverage [S-596], [S-488].
-- [ ] P02: Status of sensitive-data detection. Trace a synthetic classification to DSPM [S-596], [S-449].
-- [ ] P03: Status of automatic AI assessment inclusion. Confirm the agent is in scope [S-596], [S-597].
+- [ ] P01: Status of automatic audit. Find a test interaction and verify core audit coverage [S-670], [S-488].
+- [ ] P02: Status of sensitive-data detection. Trace a synthetic classification to DSPM [S-670], [S-449].
+- [ ] P03: Status of automatic AI assessment inclusion. Confirm the agent is in scope [S-670], [S-671].
 - [ ] P04: Status of the preview risky agents report. Recheck E7 versus Agent 365 with Entra ID P2 or Microsoft 365 E5 [S-527].
-- [ ] P05: License and Status of network visibility for the in-scope agent type and traffic. Verify documented coverage and trace a test destination, or prove the unverified path is blocked [S-081], [S-088], [S-598].
-- [ ] P06: Status of preview lifecycle policies. Verify sponsor notifications and agent identity licensing [S-245], [S-599].
+- [ ] P05: License and Status of network visibility for the in-scope agent type and traffic. Verify documented coverage and trace a test destination, or prove the unverified path is blocked [S-081], [S-088], [S-672].
+- [ ] P06: Status of preview lifecycle policies. Verify sponsor notifications and agent identity licensing [S-245], [S-641].
 - [ ] P07: Status of agent access insights. Check tenant Copilot licensing and manual report creation [S-086], [S-088].
 - [ ] P08: Status of site restrictions. Test external sharing separately from content discovery [S-086], [S-088].
 - [ ] P09: Status of site and OneDrive access controls. Test direct access by an excluded identity [S-086], [S-088].
 - [ ] P10: Status of content permissions insights. Verify the administrator can report a known grant [S-086], [S-088].
-- [ ] P11: Status of real-time protection per agent and tool type. Compare preview scope with supported runtime blocking [S-086], [S-227], [S-600].
+- [ ] P11: Status of real-time protection per agent and tool type. Compare preview scope with supported runtime blocking [S-086], [S-227], [S-673].
 - [ ] P12: Status of preview agent investigation. Check telemetry collection and permitted hunting tables [S-526], [S-601].
 - [ ] P13: Status of Conditional Access for agents. Verify license, identity targeting, Entra authentication and enforced denial [S-322], [S-088].
-- [ ] P14: Status of agent access packages. Resolve operator rights, test grant removal and check general availability with P13 before moving either into a High template [S-086], [S-088], [S-093], [S-594].
-- [ ] P15: Status of custom attributes. Verify pre-existing definitions, scoped assignments and template support [S-088], [S-595].
+- [ ] P14: Status of agent access packages. Resolve operator rights, test grant removal and check general availability with P13 before moving either into a High template [S-086], [S-088], [S-093], [S-668].
+- [ ] P15: Status of custom attributes. Verify pre-existing definitions, scoped assignments and template support [S-088], [S-669].
 
 ### Requests and registry actions
 
 Recheck the core action boundary [S-081], publisher records, export scope, format and available columns [S-082]. Confirm the action works for the specific agent type and host.
 
-- [ ] Q01: Status of Pending review. Check audience, template, consent and rejection steps [S-593].
-- [ ] Q02: License and Status of Pending update. Verify Update in store and prior-version access [S-593].
-- [ ] Q03: License and Status of Pending activate. Check who can create instances after activation [S-086], [S-593].
-- [ ] Q04: Status of Allow user to install. Check Microsoft-only eligibility, unblocking and higher-level restrictions [S-593].
-- [ ] A01: Status of publishing. Verify store discovery without preinstallation [S-593].
+- [ ] Q01: Status of Pending review. Check audience, template, consent and rejection steps [S-667].
+- [ ] Q02: License and Status of Pending update. Verify Update in store and prior-version access [S-667].
+- [ ] Q03: License and Status of Pending activate. Check who can create instances after activation [S-086], [S-667].
+- [ ] Q04: Status of Allow user to install. Check Microsoft-only eligibility, unblocking and higher-level restrictions [S-667].
+- [ ] A01: Status of publishing. Verify store discovery without preinstallation [S-667].
 - [ ] A02: Status of Install. Check targeting, consent and uninstall effects per host [S-086].
 - [ ] A03: Status of Block. Verify host coverage and residual connected-service access [S-086].
 - [ ] A04: License and Status of Unblock. Confirm tenant scope and remaining restrictions [S-086].
 - [ ] A05: Status of Delete. Compare Remove, soft deletion and permanent deletion by publisher record [S-082], [S-086].
 - [ ] A06: License and Status of Restore agent. Verify recovery window and restored configuration [S-086].
-- [ ] A07: Status of approval. Match each state to the available command and audience [S-593].
-- [ ] A08: License and Status of rejection. Check individual and bulk behavior against recorded decisions [S-593], [S-087].
+- [ ] A07: Status of approval. Match each state to the available command and audience [S-667].
+- [ ] A08: License and Status of rejection. Check individual and bulk behavior against recorded decisions [S-667], [S-087].
 - [ ] A09: Status of owner transfer. Confirm supported shared agents and successor eligibility [S-086].
 - [ ] A10: Status of pinning. Check slots, deployment scope and propagation time [S-082].
 
 ### Roles
 
-Compare Agents permissions with [S-089]. Verify PIM licensing, activation and removal for each assignment [S-599], including group-based service access.
+Compare Agents permissions with [S-089]. Verify PIM licensing, activation and removal for each assignment [S-641], including group-based service access.
 
 - [ ] R01: Status of Global Administrator management rights and emergency-only use [S-089].
 - [ ] R02: Status of AI Administrator writes and limits on service policies [S-089], [S-086].
 - [ ] R03: Status of Global Reader read-only tools and settings [S-089].
 - [ ] R04: Status of AI Reader per-review access and denied changes [S-089].
-- [ ] R05: Status of Security Administrator registry visibility versus risk remediation and onboarding [S-089], [S-527], [S-600].
+- [ ] R05: Status of Security Administrator registry visibility versus risk remediation and onboarding [S-089], [S-527], [S-673].
 - [ ] R06: Status of Security Reader visibility and investigation scope [S-089], [S-527], [S-601].
 - [ ] R07: Status of Reports Reader insights and registry access [S-089].
 - [ ] R08: Status of User Experience Success Manager visibility without management [S-089].
 - [ ] R09: Status of User Account Administrator insights without registry access [S-089].
 - [ ] R10: Status of View-Only Audit Logs search permissions [S-488].
 - [ ] R11: Status of Purview Data Security AI Viewer metrics versus content access [S-449].
-- [ ] R12: Status of Compliance Manager Reader assessment access [S-597].
-- [ ] R13: Status of Global Secure Access Administrator network scope [S-095], [S-598].
+- [ ] R12: Status of Compliance Manager Reader assessment access [S-671].
+- [ ] R13: Status of Global Secure Access Administrator network scope [S-095], [S-672].
 - [ ] R14: Status of Lifecycle Workflows Administrator agent policy rights [S-245].
 - [ ] R15: Status of SharePoint Administrator report and site configuration rights [S-088], [S-095].
 - [ ] R16: Status of Conditional Access Administrator agent targeting [S-095], [S-322].
-- [ ] R17: Status of access package manager rights within an existing catalog [S-594].
-- [ ] R18: Status of Identity Governance Administrator rights versus AI Administrator permissions [S-594], [S-086], [S-088].
-- [ ] R19: Status of Attribute Definition Administrator set and definition management [S-595].
-- [ ] R20: Status of Attribute Assignment Administrator value assignment, including AI and Global Administrator prerequisites [S-595], [S-088].
+- [ ] R17: Status of access package manager rights within an existing catalog [S-668].
+- [ ] R18: Status of Identity Governance Administrator rights versus AI Administrator permissions [S-668], [S-086], [S-088].
+- [ ] R19: Status of Attribute Definition Administrator set and definition management [S-669].
+- [ ] R20: Status of Attribute Assignment Administrator value assignment, including AI and Global Administrator prerequisites [S-669], [S-088].
 
 ## Security items
 
@@ -139,6 +139,30 @@ Pages to update: [Security, compliance, and responsible AI](../05-security-compl
 - [ ] E3 versus E5 split for Purview capabilities used by Copilot [S-236], [S-102].
 - [ ] ISO/IEC 42001 scope (Copilot Cowork listed or not) and Compliance Manager templates [S-234], [S-235].
 - [ ] Built-in prompt injection and jailbreak protections [S-117].
+
+## SharePoint oversharing controls
+
+Update the [control register, sharing defaults and lifecycle plan](../05-security-compliance-responsible-ai/sharepoint-oversharing-controls.md). For each row, recheck the path, PowerShell, license, status, verification date and rollback against Microsoft guidance. Check the rationale and runbook when a value changes.
+
+- [ ] Restricted Content Discovery: confirm delegation stays off, check OneDrive exclusion, propagation time and recently accessed files against both articles [S-092], [S-658].
+- [ ] Restricted SharePoint Search: check retirement dates, migration and the disable command [S-660], [S-661].
+- [ ] Restricted Access Control: verify groups and permissions, external shared-channel access tests independent of RAC, individual OneDrive scope, temporary removal and approved permanent retirement with pre- and post-removal checks [S-659], [S-662], [S-663].
+- [ ] Data access governance reports: check report windows, rerun limits and E5 label coverage [S-664], [S-665], [S-666].
+- [ ] Site access review: check eligible reports, request limits, completion evidence and any new product deadlines [S-665], [S-602].
+- [ ] Site ownership: check the two-owner threshold and recipients in simulation; confirm active enforcement locks only ownerless sites [S-603].
+- [ ] Inactive sites: verify the inactivity selector, certification interval, read-only duration, Archive prerequisite and reactivation [S-604].
+- [ ] Site attestation: check annual eligibility, three monthly notices, read-only enforcement and unlock [S-605].
+- [ ] Block download: check browser restrictions, exclusions and client impact [S-606].
+- [ ] Content management assessment: check collection time, report contents and rerun guidance [S-607].
+- [ ] SharePoint agent insights: confirm supported reports and prerequisites [S-092], [S-608].
+- [ ] Authentication context: check label assignment, extra licensing, root site and client limitations [S-609].
+- [ ] DSPM oversharing assessment: check weekly coverage, custom scan timing and export before expiry [S-106].
+- [ ] Default link type: verify Specific people in both services and the site scope override [S-613], [S-615], [S-616].
+- [ ] Default link permission: verify View, the Microsoft default and site role overrides [S-614], [S-615], [S-616].
+- [ ] SharePoint external sharing: confirm authenticated guest invitations, inventory site overrides and retest affected sites for blocked Anyone links [S-613], [S-614], [S-615], [S-616].
+- [ ] OneDrive external sharing: confirm the existing-guest limit and SharePoint ceiling [S-613], [S-615].
+- [ ] Anyone link expiration: verify neither service permits anonymous links and no expiry value is needed [S-613], [S-615].
+- [ ] Guest expiration: verify the 90-day setting, site overrides, extension scope and pre-existing access [S-615], [S-616], [S-617].
 
 ## Copilot settings register items
 
@@ -196,6 +220,22 @@ Pages to update: [Extensibility](../06-extensibility/index.md) and its subpages.
 - [ ] Cowork API key authentication for MCP connectors (not available versus `ApiKeyPluginVault` listed) and whether Cowork still needs the MCP tool description file at manifest 1.29 or later [S-125], [S-126], [S-137].
 - [ ] `wiqd plugin validate` mode names (`--mode package` versus the older `--mode deep`) [S-135], [S-125].
 - [ ] Plugin guidance moving to `/en-us/plugins/` URLs; update register URLs when the old ones stop redirecting [S-135], [S-268].
+## Connector configuration items
+
+For each step in the [connector configuration guide](../06-extensibility/connector-configuration-guide.md), compare Microsoft Learn and the connector's deployment page with the admin center. Update the path, role, Microsoft default, North Star rationale, status, verification date and sources when they change.
+
+- [ ] Prerequisites: verify licensing by audience and experience, effective admin roles for synced deployment, federated availability and Cowork plugins, and source privileges.
+- [ ] Selection: check gallery support, regional availability, source ownership, sensitivity, oversharing remediation and freshness requirements.
+- [ ] Create: verify authentication options, service account ownership and rotation, validation group targeting, staging limits and the Cowork installation audience.
+- [ ] Access: confirm source permissions, delete-and-re-create recovery, both "Everyone" approvals and independent evidence of included and excluded items in the index and results.
+- [ ] Identity mapping: recheck the default email match, custom formula support and permitted and denied users in the same group.
+- [ ] Content and aliases: verify the content property, aliases and exclusions against the approved source scope.
+- [ ] Semantic labels: confirm title and URL mappings and the supported author, date and file labels.
+- [ ] Schema attributes: review SEARCH, QUERY, RETRIEVE and REFINE against the current classification. Exclude sensitive properties from retrieval.
+- [ ] Full crawl: recheck available schedules, daily completion, weekly exception expiry and permission retests after remediation.
+- [ ] Incremental crawl: confirm connector support, default frequency and whether permission changes still require a full crawl.
+- [ ] Discovery: verify the name and description against current content and use cases, including how to update on-premises descriptions.
+
 ## Adoption items
 
 Pages to update: [Adoption and change management](../07-adoption-change/index.md) and its subpages.

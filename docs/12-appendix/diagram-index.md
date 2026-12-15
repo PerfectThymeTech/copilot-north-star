@@ -81,6 +81,8 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-05-20 | Responsible AI practice with Copilot Cowork | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/responsible-ai.drawio.svg |
 | D-05-21 | Copilot settings map | generic | 05 | inline |
 | D-05-22 | Copilot settings in Microsoft products | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/copilot-settings-baseline.drawio.svg |
+| D-05-23 | Choose a response for each site | generic | 05 | inline |
+| D-05-24 | SharePoint remediation and exception review | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/sharepoint-oversharing-controls.drawio.svg |
 | D-06-01 | Extensibility at a glance | generic | 06 | inline |
 | D-06-02 | Extensibility with Microsoft products | product-specific | 06 | docs/06-extensibility/diagrams/extensibility-overview.drawio.svg |
 | D-08-01 | Integration architecture at a glance | generic | 08 | inline |
@@ -108,6 +110,8 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-06-16 | Testing and operations in Microsoft 365 | product-specific | 06 | docs/06-extensibility/diagrams/testing-and-operations.drawio.svg |
 | D-06-17 | Maker personas to extension types and tiers | generic | 06 | inline |
 | D-06-18 | Maker enablement in Microsoft 365 | product-specific | 06 | docs/06-extensibility/diagrams/maker-enablement.drawio.svg |
+| D-06-19 | Verify source permissions before releasing indexed content | generic | 06 | inline |
+| D-06-20 | Synced connector setup and permission trimming | product-specific | 06 | docs/06-extensibility/diagrams/connector-configuration-guide.drawio.svg |
 | D-07-01 | Adoption at a glance | generic | 07 | inline |
 | D-07-02 | Adoption with Microsoft products | product-specific | 07 | docs/07-adoption-change/diagrams/adoption-overview.drawio.svg |
 | D-07-03 | Wave lifecycle and organization-wide launch | generic | 07 | inline |

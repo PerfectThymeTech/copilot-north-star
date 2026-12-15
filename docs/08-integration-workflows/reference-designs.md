@@ -39,6 +39,8 @@ Section 04 tiers: third parties at least Medium; business-system writes and conf
 
 The connectors gallery separates connectors built and supported by Microsoft from partner-built connectors, whose support models vary [S-329]. A Microsoft-built connector is option 2 of the preference order; a partner-built connector is a vendor connector (option 3), needing the vendor review and a support contact in its integration record ([one inventory](./integration-operations.md)). Classify by who builds and supports a connector, not by its gallery list.
 
+For setup and validation, see the [connector configuration guide](../06-extensibility/connector-configuration-guide.md).
+
 ### Reference design for on-premises systems
 
 On-premises systems are never exposed directly to the internet ([on-premises access](./hosting-architecture.md)).
@@ -122,7 +124,7 @@ flowchart LR
 
 ## Deferred detail
 
-- Deferred: Vendor-specific connector and MCP configurations (deepen in an organization-specific annex, outside the North Star)
+- Deferred: Vendor-specific connector setup and MCP configurations (deepen in the organization's annex).
 - Integration usage dashboards: [Reporting views](../09-measurement-kpis/reporting-views.md).
 
 ## Related sections
