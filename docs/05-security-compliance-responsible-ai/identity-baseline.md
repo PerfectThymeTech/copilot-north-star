@@ -41,9 +41,23 @@ Read **License** and **E3 fallback** before the four stage columns. P1 and P2 ar
 | `<prefix>-AgentUsers-AllResources-BlockRisk` | All agent users | None (all accounts in scope) | All resources | Medium and High agent risk | Block | None (blocked) | Report-only | Report-only | On | On | E7 or Agent 365 with P2 (E5) | Not created; no agent users | Preview 2026-12-15 | [S-630], [S-646], [S-527] |
 | `<prefix>-Exception-<name>` | `<exception-group>` | `<emergency-access-accounts>` | `<approved-resource>` | Outside `<approved-named-location>` | Block | None (blocked) | Not created | Not created | Not created | Not created | P1 (E3/E5) | Same | Verified 2026-12-15 | [S-114], [S-618], [S-626] |
 
-**Match the subject.** For delegated (on-behalf-of) access, the signed-in user is the subject. Apply the relevant human policies, not the agent identity blocks. For app-only access, target the agent identity; a blueprint exclusion affects only BlockUnapproved. For an agent's own user account use BlockRisk: *All users* doesn't include agent users [S-322], [S-630] (agent-user targeting and agent risk in preview, verified 2026-12-15).
+### Which policy covers the request?
 
-**Check licenses.** Without E7 or Microsoft Agent 365, create none of the three agent policies, even on E5. Require [registry approval and sponsor review](./agent-and-extension-security.md); neither enforces a sign-in decision. With Agent 365 on E3 without P2, enforce BlockUnapproved without exclusions from Controlled pilot. Don't create agent users. With risk licensing, turn on BlockHighRisk **before** excluding approved identities from BlockUnapproved. Withdraw those exclusions before disabling risk enforcement or losing the license. Approval never lets a High-risk agent through [S-244], [S-527] (risk preview, verified 2026-12-15).
+Match each request to a lane in the [diagrams](#diagrams). Policy names below omit `<prefix>-`. An agent that reads a mailbox for a user and later calls an API as itself uses **both** the delegated and app-only lanes. Record the subject, audience and matching policies for each call separately [S-322].
+
+| Lane and example resource | Token subject | Policies to check |
+|---|---|---|
+| Delegated (on-behalf-of): mailbox read through Copilot or Cowork | Signed-in user | `Copilot-MFA-Device` for the targeted cohort and audience; `Users-SignInRisk` and the applicable `Internal-UserRisk` or `External-UserRisk`. Agent identity policies don't apply [S-322]. |
+| App-only: protected API | Agent identity, targeted individually or through its blueprint | `Agents-AllResources-BlockUnapproved` and `Agents-AllResources-BlockHighRisk`. Approval excludes an identity only from the first block. The second still blocks it at High risk from Controlled pilot [S-244], [S-527] (risk preview, verified 2026-12-15). |
+| Agent user: SharePoint file | Agent's own user account | `AgentUsers-AllResources-BlockRisk` is report-only through Controlled pilot and On from Production. Neither *All users* nor the identity's blueprint covers this account [S-322], [S-630] (targeting and risk preview, verified 2026-12-15). |
+| Admins: Microsoft 365 admin center | Administrator | Activate the eligible role through Privileged Identity Management (PIM), then check `Admins-AllResources-PhishResistantMFA-Device` alongside applicable user policies. On E3 without PIM, block routine Global Administrator work; review other named active assignments quarterly [S-637], [S-638]. |
+
+**Where Conditional Access doesn't apply** [S-322]:
+
+- For a service using an API key without an Entra token, verify the [section 06 controls](../06-extensibility/connectors-and-actions.md#authentication-and-authorization-patterns): named owner, least privilege, vault storage and rotation. Don't count the caller's sign-in as coverage of the service.
+- A blueprint's Microsoft Graph token for creating an agent identity or agent user isn't a downstream access check. Verify [lifecycle approval and registration](../04-governance-operating-model/agent-and-extension-lifecycle.md#lifecycle-stages-and-enforcing-controls) and the [identity sponsor](./agent-and-extension-security.md#agent-identities-with-microsoft-entra-agent-id) before use. For an intermediate exchange at the public token exchange endpoint, verify the final resource request instead.
+
+**Check licenses.** Without E7 or Microsoft Agent 365, create none of the three agent policies, even on E5. Require [registry approval and sponsor review](./agent-and-extension-security.md); neither enforces a sign-in decision. Without agent risk licensing, don't create agent users. With Agent 365 on E3 without P2, enforce BlockUnapproved without exclusions from Controlled pilot. With risk licensing, turn on BlockHighRisk **before** excluding approved identities or blueprints from BlockUnapproved. Withdraw those exclusions before disabling risk enforcement or losing the license [S-244], [S-527] (risk preview, verified 2026-12-15).
 
 ### Verify the resource and impact
 
@@ -87,21 +101,21 @@ Each row covers the named policy's scope, controls and timing. **Operational** c
 
 ```mermaid
 flowchart LR
-    D["Delegated · signed-in person"] --> U["Device + sign-in risk<br/>Internal or external user risk"] --> Data["Requested work data"]
+    D["Delegated<br/>Signed-in person"] --> U["MFA-Device + SignInRisk<br/>Internal or external UserRisk"] --> Data["Mailbox data"]
     I["Agent identity policy"] -. "× doesn't apply" .-> D
-    A["App-only · autonomous identity"] --> B["BlockUnapproved + BlockHighRisk"] --> API["Protected service"]
-    G["Agent user · own account"] --> R["BlockRisk"] --> File["Requested file"]
+    A["App-only<br/>Autonomous identity"] --> B["BlockUnapproved<br/>+ BlockHighRisk"] --> API["Protected API"]
+    G["Agent user<br/>Own account"] --> R["BlockRisk<br/>On from Production"] --> File["Requested file"]
     H["All users policy"] -. "× doesn't apply" .-> G
-    P["Admins · administrator"] --> J["Activate privilege"] --> C["Admins · strong authentication + device"] --> Portal["Admin portal"]
+    P["Admins<br/>Administrator"] --> J["Activate eligible role"] --> C["Admins · phishing-resistant<br/>MFA + compliant device"] --> Portal["Admin portal"]
 ```
 
-**Legend**: Solid arrows trace applicable checks toward the resource. Dashed arrows with × mark policies that don't apply.
+**Legend**: Solid arrows trace applicable checks toward the resource. Dashed arrows with × mark policies that don't apply. Short keys match the policy names above. MFA means multifactor authentication.
 
 **Caption**: Choose the subject before deciding what to enforce.
 
-**Description**: A delegated request follows the person, not an autonomous identity. App-only access needs both blocks. An agent account needs its own check, not All users. Administrators activate privilege and meet the admin policy.
+**Description**: A delegated request follows the person, not an autonomous identity. App-only approval never waives the risk check. An agent account needs its own check, not All users. Administrators activate privilege and meet the admin policy. Without eligible activation on E3, routine Global Administrator work stays blocked.
 
-**Sources**: [S-322], [S-244], [S-630] (preview, verified 2026-12-15), [S-637], [S-638].
+**Sources**: [S-322], [S-626], [S-622], [S-623], [S-629], [S-244], [S-630] (agent risk and agent-user targeting preview, verified 2026-12-15), [S-637], [S-638].
 
 ### D-05-26 – Microsoft Entra policy targets
 
@@ -115,7 +129,7 @@ flowchart LR
 
 **Description**: Human policies protect delegated Microsoft 365 data access. Approval never exempts an app-only agent from High risk. Only agent-user targeting covers the agent's own account. Privileged Identity Management (PIM) activates admin roles before portal work; without PIM, routine Global Administrator work is blocked by this baseline [S-638].
 
-**Sources**: [S-113], [S-312], [S-322], [S-527], [S-630] (agent risk and agent-user targeting preview, verified 2026-12-15), [S-637], [S-638]. Icons: [S-002] (limited, verified 2026-12-15), [S-003], [S-005], [S-558], [S-559].
+**Sources**: [S-113], [S-312], [S-322], [S-622], [S-623], [S-629], [S-244], [S-527], [S-630] (agent risk and agent-user targeting preview, verified 2026-12-15), [S-637], [S-638]. Icons: [S-002] (limited, verified 2026-12-15), [S-003], [S-005], [S-558], [S-559].
 
 ## Security, governance, and measurement implications
 
