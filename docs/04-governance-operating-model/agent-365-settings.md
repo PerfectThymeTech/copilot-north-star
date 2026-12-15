@@ -360,7 +360,7 @@ flowchart LR
     A -->|Medium or High: verify controls| P["3. Published<br/>Platform owner<br/>○ Release to<br/>approved audience"]
     P --> O["4. Operating<br/>Platform owner<br/>○ Review inventory and<br/>recheck effective controls"]
     O -->|Owner lost| L["5. Ownerless<br/>Platform owner<br/>○ Assign owner<br/>◆ Transfer rule"]
-    L -->|Unresolved by day 30| B["6. Retired or blocked<br/>Platform owner<br/>○ Block or delete<br/>◆ Inactivity rule"]
+    L -->|If unresolved: Manually block on day 30| B["6. Retired or blocked<br/>Platform owner<br/>○ Manual block<br/>○ Delete after notice or if unresolved<br/>30 days after actual block<br/>◆ Unused-agent backstop"]
     L -->|New owner accepts| O
     O -->|Retire after notice| B
 ```
@@ -369,7 +369,7 @@ flowchart LR
 
 **Caption**: Decide whether to publish, return an agent to operation or contain it when ownership lapses.
 
-**Description**: Rejection ends the request. After approval, select the licensed default template at activation and verify controls before Medium or High publication. During operation, review inventory and recheck effective controls; don't wait for this review to select a template. A permanent successor resolves ownership loss. Otherwise block on day 30, including active agents. Planned retirement doesn't require ownership loss.
+**Description**: Rejection ends the request. After approval, select the licensed default template at activation and verify controls before Medium or High publication. During operation, review inventory and recheck effective controls; don't wait for this review to select a template. A permanent successor resolves ownership loss. Otherwise, if not already blocked, manually block on day 30 even with usage. Delete only if still unresolved 30 days after the actual block. Planned retirement follows a separate notice path and doesn't require ownership loss.
 
 **Sources**: DR-146, DR-147, North Star [lifecycle and approval gates](./agent-and-extension-lifecycle.md#diagrams), [S-081], [S-082], [S-086], [S-087].
 
@@ -377,7 +377,7 @@ flowchart LR
 
 **Tier**: product-specific
 
-![Microsoft 365 admin center: tier review, template selection at activation, and pre-publication control checks precede operation. The platform owner reviews the registry, reassigns ownership or authorizes blocking and retirement.](./diagrams/agent-365-settings.drawio.svg)
+![Microsoft 365 admin center: tier review, template selection at activation, and pre-publication control checks precede operation. Unresolved ownerless agents not yet blocked are manually blocked on day 30. Delete only if still unresolved 30 days after the actual block. Planned retirement follows notice.](./diagrams/agent-365-settings.drawio.svg)
 
 **Legend**: ○ Microsoft 365 core action. ◆ Microsoft Agent 365 or Microsoft 365 E7 required for the marked feature. The AI Administrator executes the recorded decision. The platform owner remains accountable for follow-up.
 
@@ -388,7 +388,7 @@ flowchart LR
 3. **Published.** With platform owner approval use **Publish to store** for the agreed audience. Deployment is separate.
 4. **Operating.** The platform owner runs the [monthly registry review](#agent-365-monthly-registry-review) and rechecks effective controls. This is separate from selecting the initial template at activation. Follow the notice route for planned retirement.
 5. **Ownerless.** The platform owner schedules day 30 and authorizes **Assign new owner**. S10 helps with eligible transfers. Permanent acceptance before blocking returns the case to operation.
-6. **Retired or blocked.** The platform owner authorizes **Block** on day 30 if unresolved. S11 covers only unused agents. Authorize **Delete** after a further 30 days from the actual block if unresolved, or after notice for planned retirement.
+6. **Retired or blocked.** If still unresolved and not already blocked, the AI Administrator manually uses **Block** on day 30 with platform owner approval, even with usage. S11 is a backstop only for unused agents. The platform owner authorizes **Delete** if still unresolved 30 days after the actual block. Planned retirement follows a separate path: authorize **Delete** after notice.
 
 **Caption**: Choose the administrative action and approval needed at each transition, distinguishing licensed automation from manual intervention.
 
