@@ -11,7 +11,7 @@ analyze_passes: 2
 accepted_risks: 0
 approval: approved
 approved_by: marvinbuss
-implement: in-progress
+implement: done
 converge: pending
 converge_passes: 0
 converge_gap_passes: 0
@@ -80,3 +80,5 @@ on the human's behalf.
 - 2026-12-15 — paused after T014: Phase 6: User Story 4 — Route consent requests (P3) done
 - 2026-12-15 — resumed: T015
 - 2026-12-15 — implement session: T015–T016 (Phase 7: Polish and cross-cutting checks)
+- 2026-12-15 — T015–T016: I4 caught the missing connector link independently, bad anchors and both legacy tables. V1–V6 document walkthroughs covered 9 policies, 4 license cases, 33 operations, 9 consent settings and 28 rationale keys. Both diagrams legible in grayscale; 35 SVG labels match the editable source. Rechecked Learn evidence. Validator passed without warnings. Timed human review and tenant sign-ins not tested.
+- 2026-12-15 — implementation complete
