@@ -87,31 +87,31 @@ Owners who still need an inactive site select **Certify site** in the email; thi
 
 ### Rationale and deviations
 
-These approvers decide deviations from the recommendation. They cannot waive licensing or product limits. The AI council separately approves every temporary exception.
+The security and compliance reviewer approves deviations to oversharing controls and thresholds. The platform owner approves operational deviations, including lifecycle policy settings. Neither can waive licensing or product limits. The AI council separately approves formal [exceptions](../04-governance-operating-model/approvals-and-exceptions.md#exception-process), including every temporary RCD or stopgap RAC exception.
 
 For all three lifecycle policies, simulation avoids unintended pilot locks but delays enforcement. Monthly active runs catch new gaps at scale but can interrupt work if notices go unanswered. If simulations show incorrect targeting, the approver in the corresponding row must agree to defer activation.
 
 | Setting | Why | Trade-off | Deviate when | Approver |
 |---|---|---|---|---|
-| Restricted Content Discovery | Limits discovery while owners fix grants | Search misses useful files | Access itself must narrow; use verified RAC | AI council |
-| RCD delegation | Central admins track every expiry | Slower response | A delegated team can enforce the same register and reviews | AI council |
-| Restricted SharePoint Search | Avoids a retiring allow list | Migration takes site reviews | Delay switch-off only until replacement protection works | AI council |
+| Restricted Content Discovery | Limits discovery while owners fix grants | Search misses useful files | Access itself must narrow; use verified RAC | Security and compliance reviewer |
+| RCD delegation | Central admins track every expiry | Slower response | A delegated team can enforce the same register and reviews | Security and compliance reviewer |
+| Restricted SharePoint Search | Avoids a retiring allow list | Migration takes site reviews | Delay switch-off only until replacement protection works | Security and compliance reviewer |
 | Restricted Access Control | Group membership adds a boundary to permissions | Wrong membership locks people out | A verified permission fix removes the business need | Security and compliance reviewer |
 | Data access governance reports | Finds broad grants before rollout | Large snapshots take days | A rerun isn't eligible; require current checks | Security and compliance reviewer |
-| Site access review | Owners know intended recipients | Review takes lead time | No owner is available; appoint a replacement immediately | Business-unit governance lead |
-| Site ownership | Two owners cover absences; locking only ownerless sites preserves work | Backup assignments and escalation take time | A managed site has a documented backup process | Business-unit governance lead |
-| Inactive sites | Simulation catches false positives; read-only gives seasonal teams time to recover before archiving | Stale content persists longer, indefinitely without Archive | The selector is unavailable or a business cycle exceeds six months | Business-unit governance lead |
-| Site attestation | Annual confirmation and a lock after unanswered reminders limit stale permissions | Changes can occur between reviews; missed notices interrupt work | A regulated site needs more frequent confirmation | Security and compliance reviewer |
+| Site access review | Owners know intended recipients | Review takes lead time | No owner is available; follow the [ownerless escalation](#sharepoint-owner-review) and move the decision if needed, not the review deadline | Security and compliance reviewer |
+| Site ownership | Two owners cover absences; locking only ownerless sites preserves work | Backup assignments and escalation take time | A managed site has a documented backup process | Platform owner |
+| Inactive sites | Simulation catches false positives; read-only gives seasonal teams time to recover before archiving | Stale content persists longer, indefinitely without Archive | The selector is unavailable or a business cycle exceeds six months | Platform owner |
+| Site attestation | Annual confirmation and a lock after unanswered reminders limit stale permissions | Changes can occur between reviews; missed notices interrupt work | A regulated site needs more frequent confirmation | Platform owner |
 | Block download | Reduces local copies without denying browser use | No download, print or sync | An approved process needs managed offline copies | Security and compliance reviewer |
 | Content management assessment | Finds ownership and sharing issues together | A snapshot ages | Collection is delayed; postpone the decision if evidence expires | Security and compliance reviewer |
 | SharePoint agent insights | Helps prioritize large reports | Suggestions need validation | The report doesn't support insights; inspect it manually | Security and compliance reviewer |
-| Authentication context | The site label consistently triggers stronger checks | Some client apps can't comply | An unsupported client needs an equivalent approved control | AI council |
+| Authentication context | The site label consistently triggers stronger checks | Some client apps can't comply | An unsupported client needs an equivalent approved control | Security and compliance reviewer |
 | DSPM oversharing assessment | Custom scans cover sites outside the usage ranking | Extra scan time and E5 cost | Without E5, use SAM reports and owner evidence | Security and compliance reviewer |
 | Default link type | Named recipients limit accidental disclosure | Senders must identify recipients | An internal publishing site needs organization-wide distribution | Security and compliance reviewer |
 | Default link permission | Readers don't need write access | Authors must request editing explicitly | A dedicated coauthoring site requires editing by default | Security and compliance reviewer |
 | SharePoint external sharing | Partners must authenticate before collaborating | New invitations need oversight | A regulated site must exclude guests | Security and compliance reviewer |
 | OneDrive external sharing | Personal storage cannot introduce new guests | Partners must be onboarded first | A business unit must prohibit external sharing altogether | Security and compliance reviewer |
-| Anyone link expiration | Disabling anonymous links removes the forwarding risk rather than timing it | OneDrive file requests are unavailable | A public intake process requires anonymous uploads and a separately approved expiry | AI council |
+| Anyone link expiration | Disabling anonymous links removes the forwarding risk rather than timing it | OneDrive file requests are unavailable | A public intake process requires anonymous uploads and a separately approved expiry | Security and compliance reviewer |
 | Guest expiration | Quarterly renewal checks continuing need | Owners must review access to avoid disruption | A shorter engagement requires earlier expiry | Security and compliance reviewer |
 
 ## Recommendations
