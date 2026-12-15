@@ -36,7 +36,7 @@
 
 ## Phase 6: Polish and cross-cutting checks
 
-- [ ] T012 Run V1–V6 and negative checks in `specs/026-connector-configuration-guide/quickstart.md`. Check every claim, placeholder, decision and link, inspect both diagrams, and verify labels against `docs/12-appendix/glossary.md`, `docs/12-appendix/icon-register.md` and `docs/12-appendix/traceability.md`, updating only for new terms or variants. Run `pwsh -File tools/validate-docs.ps1` with zero failures. (FR-014–018, SC-001–006)
+- [X] T012 Run V1–V6 and negative checks in `specs/026-connector-configuration-guide/quickstart.md`. Check every claim, placeholder, decision and link, inspect both diagrams, and verify labels against `docs/12-appendix/glossary.md`, `docs/12-appendix/icon-register.md` and `docs/12-appendix/traceability.md`, updating only for new terms or variants. Run `pwsh -File tools/validate-docs.ps1` with zero failures. (FR-014–018, SC-001–006)
 
 ## Dependencies and implementation strategy
 

@@ -33,9 +33,9 @@ In Foundation, assess only. From Controlled pilot, use the following values for 
 | Step | Applies to | Path | Role | Microsoft default | North Star value | Status | Sources |
 |---|---|---|---|---|---|---|---|
 | Prerequisites | All | Copilot > Connectors; Agents > Tools for Cowork | Platform owner | Not stated by Microsoft | Verify synced Search, synced agent, Copilot grounding and federated eligibility as above. Confirm source admin access for prebuilt sync and the action-specific rights below, including Copilot administrator for Cowork plugin deployment. | Verified 2026-12-15 | [S-330], [S-126] |
-| Selection | Synced and federated | Gallery | Platform owner | Not stated by Microsoft | Choose the first two or three eligible Microsoft-built connectors: sync for search, federate when the answer must be live. | Verified 2026-12-14 | [S-329], [S-163] |
+| Selection | Synced and federated | Gallery | Platform owner | Not stated by Microsoft | Choose the first two or three eligible Microsoft-built connectors: sync for search, federate when the answer must be live. | Verified 2026-12-15 | [S-329], [S-163] |
 | Create | Synced; stage prebuilt federation instead | Gallery > source; Your connections > Staged rollout for federation | AI Administrator for sync; Search Administrator for federation | Suggested name for sync; federated availability depends on policy | Name the source, enter its URL, authenticate as below and target only `<validation-group>`. Finish Custom setup **before** Create. | Verified 2026-12-15 | [S-274], [S-595], [S-597] |
-| Access | Synced; live rights for federation | Users > Access Permissions; Your connections for federation | AI Administrator for sync; Search Administrator for federated availability | Connector-specific for sync; user's rights for live queries | Select **Only people with access to this data source**. You can't change this after creation. For live queries require each user's own identity. | Verified 2026-12-14 | [S-331], [S-164] |
+| Access | Synced; live rights for federation | Users > Access Permissions; Your connections for federation | AI Administrator for sync; Search Administrator for federated availability | Connector-specific for sync; user's rights for live queries | Select **Only people with access to this data source**. You can't change this after creation. For live queries require each user's own identity. | Verified 2026-12-15 | [S-331], [S-164] |
 | Identity mapping | Synced with source permissions | Users > Map Identities | AI Administrator | Email to Microsoft Entra ID `UserPrincipalName` or `Mail` | Keep the default match. Verify both an allowed and a denied user. | Verified 2026-12-15 | [S-274] |
 | Content and aliases | Synced only | Content > Manage properties | AI Administrator | Connector-specific content property; aliases not stated by Microsoft | Index the approved body text as Content property. Give equivalent fields the same alias across sources. | Verified 2026-12-15 | [S-274] |
 | Semantic labels | Synced only | Content > Manage properties | AI Administrator | Connector-specific | Map `title` to the display name and `url` to the original item. Add only verified metadata matches below. | Verified 2026-12-15 | [S-274] |
@@ -94,6 +94,8 @@ For each connection and wave, keep all six rows in the [Controlled pilot evidenc
 | Query | Security and compliance reviewer | Run the applicable test below in the intended experience. | Only the permitted user receives the item, or the approved "Everyone" scope test passes. | Both query results and, for "Everyone", both index checks and scope comparison |
 | Semantic labels | Platform owner | Compare the indexed `title` and `url` mappings [S-274], [S-596] with a permitted user's result. Open its link. | The correct title and URL appear and the link opens the original item. | Source item reference, rendered result and link test |
 | Oversharing | Security and compliance reviewer | Include the source in the [section 05 wave process](../05-security-compliance-responsible-ai/oversharing-remediation.md#oversharing-wave-process) for every wave the connector reaches. | The recorded closure decision covers this source and wave. | Source permission review, findings, fixes, exceptions and closure record |
+
+For generated answers, trace each claim about the test item to a source the user can open. Fail the Query check if the answer misrepresents the source or includes unattributed content.
 
 **Source permissions (synced or live).** Choose a restricted test item. Confirm at the source that one user can read it and the other cannot. Both must be in the same validation group with the connector available. Have each run the same query under their own identity. For federation query the source live; mark Identity mapping, Crawl and Semantic labels not applicable because there is no index [S-164]. Fail if the permitted user gets no match or the denied user sees any item text, snippet, link or citation.
 
@@ -186,6 +188,8 @@ flowchart LR
 
 ## Security, governance, and measurement implications
 
+Before deployment, the security and compliance reviewer checks regulatory and residency requirements for the source, any indexed copy and the results. Verify where [Microsoft Purview sensitivity labels and data loss prevention (DLP)](../05-security-compliance-responsible-ai/data-protection.md) apply. Record audit evidence for each required control, including source-side controls where coverage differs. Stop if a required control is missing.
+
 Record the approved content boundary, classification, mapping, retrievable fields, crawl schedule and audience with the connection in the [integration inventory](../08-integration-workflows/integration-operations.md#integration-operations-one-inventory). Link approvals and evidence, never credentials. Track failed access tests and time since the last successful full crawl. Missing evidence blocks expansion.
 
 ## Known limitations and status
@@ -204,6 +208,6 @@ Commercial cloud. Verify availability in the target tenant and region. "Verified
 
 ## References
 
-- Verified 2026-12-14: [S-126] Cowork plugin management, [S-163] connector overview, [S-331] access permissions.
-- Verified 2026-12-15: [S-164] federated connectors, [S-274] deployment, [S-329] gallery, [S-330] licensing prerequisites, [S-593] connection management, [S-594] discovery, [S-595] federated availability, [S-596] Index browser, [S-597] staged rollout, [S-598] connection details, [S-599] connector errors, [S-600] Microsoft-built connector catalog.
+- Verified 2026-12-15: [S-126] Cowork plugin management, [S-163] connector overview, [S-164] federated connectors, [S-274] deployment, [S-329] gallery, [S-330] licensing prerequisites, [S-331] access permissions.
+- Verified 2026-12-15: [S-593] connection management, [S-594] discovery, [S-595] federated availability, [S-596] Index browser, [S-597] staged rollout, [S-598] connection details, [S-599] connector errors, [S-600] Microsoft-built connector catalog.
 - Diagram assets: [S-002] (limited, archived page checked 2026-11-13), [S-558] (verified 2026-11-28), [S-559] (verified 2026-12-01). See the [source register](../12-appendix/source-register.md) for URLs and the [icon register](../12-appendix/icon-register.md) for assignments.
