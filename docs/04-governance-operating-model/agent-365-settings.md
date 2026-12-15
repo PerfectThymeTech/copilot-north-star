@@ -70,8 +70,24 @@ Without Agent 365 or Microsoft 365 E7, the platform owner reviews **Agents > All
 
 ### Agent 365: Policies
 
+**S06** means **Agents > Settings > Security templates** (*Templates* in [S-088]). The AI Administrator selects Microsoft's default at activation for Low, Medium and High. Use the default for all agents except AI teammates, which have a separate Frontier-only default (preview, 2026-12-15) [S-087], [S-088]. P01–P12 are locked inclusions, not switches. **Role** below identifies the specialist for the [prerequisite](#agent-365-prerequisites), not the template operator.
+
+**Low** is the first tier covered by the default. **Before Medium or High publication**, the security and compliance reviewer must confirm all twelve setup steps against the agent's actual resources. Record the scope, test result and evidence for each key. Don't count unsupported traffic as protected. Without Agent 365 or Microsoft 365 E7, use each key's fallback at every tier: monthly manual registry review plus the linked section 05 safeguard. Verify equivalent protection before Medium publication. **Hold High**.
+
 | Key | Name | Path | Options | Microsoft default | Foundation | Controlled pilot | Production | Scale | Tier | Role | License | Status | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| P01 | Purview audit enabled | S06 > Default | Locked | Automatic for Agent 365 instances | Verify an agent audit event | Same | Same | Same | All | View-Only Audit Logs | Microsoft 365 audit; Agent 365 or E7 for template | Unverified (2026-12-15); Check: find a test interaction in Audit; Fallback: restrict use until logged | [S-088], [S-081], [S-596], [S-488] |
+| P02 | Detect sensitive information (DSPM) in AI interaction | S06 > Default | Locked | Automatic classification for Agent 365 instances | Verify sensitive-data detection | Same | Same | Same | All | Purview Data Security AI Viewer | Agent 365 or E7 | Unverified (2026-12-15); Check: confirm a synthetic match in DSPM; Fallback: exclude sensitive sources | [S-088], [S-081], [S-596], [S-449] |
+| P03 | Purview AI compliance assessment | S06 > Default | Locked | Agent 365 instances included automatically | Verify assessment coverage | Same | Same | Same | All | Compliance Manager Reader | Agent 365 or E7 | Unverified (2026-12-15); Check: confirm agent scope in the AI assessment; Fallback: assess gaps manually | [S-088], [S-081], [S-596], [S-597] |
+| P04 | Identity protection | S06 > Default | Locked | Included | Monitor agent identity risk | Same | Same | Same | All | Security Reader | E7 or Agent 365 with Entra ID P2 or Microsoft 365 E5 | Risky agents report: preview (2026-12-15) | [S-088], [S-527] |
+| P05 | Network visibility | S06 > Default | Locked | Included | Verify visibility of external destinations | Same | Same | Same | All | Global Secure Access Administrator | Unverified (2026-12-15); Check: confirm gateway entitlement with Agent 365 versus E7; Fallback: deny unmonitored connections | Unverified (2026-12-15); Check: trace a test request in the tenant; Fallback: restrict outbound access | [S-088], [S-081], [S-598], [S-095] |
+| P06 | Lifecycle management for agents | S06 > Default | Locked | Included | Require sponsor reconfirmation | Same | Same | Same | All | Lifecycle Workflows Administrator | E7 or Agent 365 with Entra P1 or Microsoft 365 E3 | Agent ID lifecycle policies: preview (2026-12-15) | [S-088], [S-245], [S-599] |
+| P07 | Agent access insights | S06 > Default | Locked | Included; report manual | Review agent access to sites | Same | Same | Same | All | SharePoint Administrator | Agent 365 or E7 plus tenant Microsoft 365 Copilot license | Unverified (2026-12-15); Check: generate an agent access report; Fallback: review site access with owners | [S-088], [S-086], [S-081] |
+| P08 | Restrict external sharing of sites and its content | S06 > Default | Locked | Included; site setup manual | Restrict external sharing on in-scope sites | Same | Same | Same | All | SharePoint Administrator | Agent 365 or E7 plus tenant Microsoft 365 Copilot license | Unverified (2026-12-15); Check: verify denied external sharing and restricted discovery separately; Fallback: exclude exposed sites | [S-088], [S-086], [S-081] |
+| P09 | Access control for sites and OneDrive | S06 > Default | Locked | Included | Limit access to approved identities | Same | Same | Same | All | SharePoint Administrator | Agent 365 or E7 plus tenant Microsoft 365 Copilot license | Unverified (2026-12-15); Check: test an excluded identity on a direct link; Fallback: remove broad grants | [S-088], [S-086], [S-081] |
+| P10 | Content permissions insights | S06 > Default | Locked | Included; report manual | Review effective content permissions | Same | Same | Same | All | SharePoint Administrator | Agent 365 or E7 plus tenant Microsoft 365 Copilot license | Unverified (2026-12-15); Check: find a known grant in the report; Fallback: inspect permissions directly | [S-088], [S-086], [S-081] |
+| P11 | AI real time protection and investigation | S06 > Default | Locked | Included | Verify runtime blocking on covered tools | Same | Same | Same | All | Security Administrator | Agent 365 or E7 | Template protection: preview (2026-12-15); Agent 365 tooling servers GA, Copilot Studio and Foundry preview | [S-088], [S-086], [S-081], [S-227], [S-600] |
+| P12 | Advanced hunting | S06 > Default | Locked | Included | Verify agent events are searchable | Same | Same | Same | All | Security Reader | Agent 365 or E7 | Agent investigation: public preview (2026-12-15) | [S-088], [S-081], [S-526], [S-601] |
 
 ### Agent 365: Requests
 
@@ -105,11 +121,39 @@ Without Agent 365 or Microsoft 365 E7, the platform owner reviews **Agents > All
 | S11 | Catches unused agents missed at the deadline. | It won't catch active or temporarily owned cases. | A backlog warrants more frequent checks, never a later block. | Platform owner |
 | S12 | Brings existing identities under changed protections. | Each change needs a separate run and verification. | A policy needs stricter direct enforcement rather than a bulk update. | AI council |
 | S13 | Clears stale submissions without overruling approvers. | Mixed batches need individual handling. | A backlog calls for more frequent review, with the same threshold and decision evidence. | Platform owner |
+| P01 | Ties actions to an agent for investigations. | Audit access needs oversight. | A regulator requires additional audit evidence. | AI council |
+| P02 | Surfaces sensitive data in interactions. | Reviewers must triage false positives. | Regulated data requires stricter source exclusions. | AI council |
+| P03 | Exposes gaps before launch. | Owners must document remediation. | A jurisdiction requires an additional assessment. | AI council |
+| P04 | Flags suspicious use of an identity. | Risk signals need investigation. | A critical identity needs tighter monitoring. | AI council |
+| P05 | Reveals unexpected external destinations. | Unobservable integrations lose access. | A workload needs a separately monitored network path. | AI council |
+| P06 | Keeps a sponsor accountable for access. | Sponsors must reconfirm continuing need. | A short engagement requires earlier review. | AI council |
+| P07 | Shows which sites agents actually use. | Reports need site-owner review. | Sensitive sites need more frequent reports. | Platform owner |
+| P08 | Reduces disclosure outside the tenant. | Partner collaboration is harder. | Approved partner work requires a separately controlled site. | AI council |
+| P09 | Prevents broad grants from exposing files. | Access changes need group maintenance. | A restricted project needs a narrower group. | AI council |
+| P10 | Finds excess permissions even before first use. | Owners must inspect and correct grants. | A migration requires additional report runs. | Platform owner |
+| P11 | Stops unsafe tool actions during execution. | Legitimate calls may be interrupted. | An unsupported tool needs independently enforced restrictions. | AI council |
+| P12 | Lets investigators correlate activity across services. | Queries require scoped access to telemetry. | A regulated workload needs a separate investigation boundary. | AI council |
 
 ### Agent 365: Prerequisites
 
+For each key check **License** in [Policies](#agent-365-policies) first. *Monthly review* means the platform owner's manual review of **Agents > All agents** at every tier. The fallbacks supplement that review; they don't unlock a product feature or waive a publication gate.
+
+For Agent 365 instances, Purview starts P01–P03 automatically [S-596]. Verify the results rather than granting policy administration to readers. For P05, [S-081] lists premium network controls but the Copilot Studio gateway guidance calls out E7 [S-598]. Confirm coverage for the actual traffic. For P07–P10, after template selection the SharePoint Administrator must create the reports and apply **Restrict Content** discovery where required [S-088]. Test external sharing separately [S-086]: hiding a site from discovery doesn't revoke access.
+
 | Key | Portal | Prerequisite role | Setup | Lowest tier | Fallback |
 | --- | --- | --- | --- | --- | --- |
+| P01 | Microsoft Purview > Audit | View-Only Audit Logs | Search by test activity and time. Confirm the record identifies the agent. | Low | Monthly review + [audit](../05-security-compliance-responsible-ai/compliance-and-privacy.md) of source activity |
+| P02 | Microsoft Purview > Data Security Posture Management (DSPM) | Purview Data Security AI Viewer | Check classification results for a synthetic interaction without reading user prompts. | Low | Monthly review + [labels and encryption](../05-security-compliance-responsible-ai/data-protection.md) |
+| P03 | Microsoft Purview > Compliance Manager | Compliance Manager Reader | Confirm AI assessment coverage and send gaps to accountable owners. | Low | Monthly review + [documented compliance assessment](../05-security-compliance-responsible-ai/compliance-and-privacy.md) |
+| P04 | Microsoft Entra > ID Protection | Security Reader; Security Administrator for remediation | Verify report access and identity coverage. Route risk decisions to the administrator. | Low | Monthly review + [identity and access checks](../05-security-compliance-responsible-ai/identity-and-access.md) |
+| P05 | Microsoft Entra > Global Secure Access | Global Secure Access Administrator | Verify forwarding for supported Copilot Studio traffic and reconcile observed destinations with approved ones. | Low | Monthly review + [restrict unapproved connections](../05-security-compliance-responsible-ai/agent-and-extension-security.md) |
+| P06 | Microsoft Entra > ID Governance > Lifecycle Workflows > Lifecycle Policies > Agent ID | Lifecycle Workflows Administrator | Scope the policy to the identity. Test sponsor notification and reconfirmation separately from S10–S11. | Low | Monthly review + [manual sponsor checks](../05-security-compliance-responsible-ai/agent-and-extension-security.md) |
+| P07 | SharePoint admin center | SharePoint Administrator | Create the agent access insights report. Check accessed SharePoint and OneDrive sites against approved scope. | Low | Monthly review + [site-owner review](../05-security-compliance-responsible-ai/oversharing-remediation.md) |
+| P08 | SharePoint admin center | SharePoint Administrator | Restrict external sharing and apply discovery restrictions on excluded sites. Test each boundary. | Low | Monthly review + [remove external links](../05-security-compliance-responsible-ai/oversharing-remediation.md) |
+| P09 | SharePoint admin center | SharePoint Administrator | Apply site and OneDrive access controls. Test approved and excluded identities. | Low | Monthly review + [correct group membership](../05-security-compliance-responsible-ai/oversharing-remediation.md) |
+| P10 | SharePoint admin center | SharePoint Administrator | Create the content permissions report. Have owners reconcile grants with intended access. | Low | Monthly review + [manual permissions review](../05-security-compliance-responsible-ai/oversharing-remediation.md) |
+| P11 | Microsoft Defender | Security Administrator | Onboard cloud agents, connect the Microsoft 365 app connector and verify a blocked test action. Check coverage per tool. | Low | Monthly review + [restrict tools and require approval](../05-security-compliance-responsible-ai/agent-and-extension-security.md) |
+| P12 | Microsoft Defender > Advanced hunting | Security Administrator for P11 onboarding; Security Reader for queries | Confirm the agent sends observability data. Find a test event in the permitted tables. | Low | Monthly review + [correlate audit records and alerts](../05-security-compliance-responsible-ai/threat-protection.md) |
 
 ### Agent 365: Decisions
 
@@ -167,8 +211,20 @@ Date each availability claim. When sources are silent or disagree, mark only the
 - [S-088] Policy templates: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/policy-template
 - [S-089] Agent management roles and permissions: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-roles-perms
 - [S-095] Microsoft Entra built-in roles: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference
+- [S-227] Real-time protection for AI agents: https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-real-time-protection
+- [S-245] Entra Agent ID lifecycle policies: https://learn.microsoft.com/en-us/entra/id-governance/agent-lifecycle-policies
 - [S-265] Share and manage agents built in Agent Builder: https://learn.microsoft.com/en-us/plugins/agent-builder-share-manage-agents
 - [S-322] Conditional Access for Agents in Microsoft Entra: https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id
+- [S-449] DSPM permissions: https://learn.microsoft.com/en-us/purview/data-security-posture-management-permissions
+- [S-488] Search the audit log: https://learn.microsoft.com/en-us/purview/audit-search
+- [S-526] Investigate agent threats in Defender: https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-detection-protection
+- [S-527] Risky agents: https://learn.microsoft.com/en-us/entra/id-protection/concept-risky-agents
 - [S-593] Agent requests: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-requests
 - [S-594] Create an access package in entitlement management: https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-create
 - [S-595] Custom security attributes in Microsoft Entra ID: https://learn.microsoft.com/en-us/entra/fundamentals/custom-security-attributes-overview
+- [S-596] Purview for Agent 365: https://learn.microsoft.com/en-us/purview/ai-agent-365
+- [S-597] Compliance Manager roles: https://learn.microsoft.com/en-us/purview/compliance-manager-setup
+- [S-598] Secure Web and AI Gateway for Copilot Studio agents: https://learn.microsoft.com/en-us/entra/global-secure-access/concept-secure-web-ai-gateway-agents
+- [S-599] Entra ID Governance licensing: https://learn.microsoft.com/en-us/entra/id-governance/licensing-fundamentals
+- [S-600] Enable security for AI agents: https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/get-started-defender-security-for-ai
+- [S-601] Advanced hunting permissions: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview
