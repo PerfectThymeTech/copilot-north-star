@@ -3,9 +3,8 @@ title: Identity and access
 section: 05-security-compliance-responsible-ai
 status: foundation
 audience: [platform owner, security and compliance reviewer, enterprise architect, operations and support]
-last-reviewed: 2026-11-18
+last-reviewed: 2026-12-15
 diagram-style: reference
-length-justification: The access defaults, Cowork host app requirement, and role table stay together with the pointers to the section 08 network and identity runbooks so a reviewer can verify identity controls from one page.
 ---
 
 # Identity and access
@@ -41,26 +40,14 @@ By default, users can consent to apps for permissions that don't need admin cons
 
 ### Least-privileged administrative roles
 
-Verified 2026-11-18. Global Administrator can do every task but is for emergencies [S-089].
-
-| Task | Least-privileged role | Needs a more privileged role when |
-|---|---|---|
-| Copilot settings | AI Administrator [S-095] | Web search policy (Cloud Policy service): role not documented by Microsoft (verified 2026-11-18) [S-230] |
-| AI providers (Anthropic) | AI Administrator [S-231] | None documented |
-| Agents (approve, block, owner) | AI Administrator; AI Reader to view [S-089] | Conditional Access or access package policies for agents [S-086] |
-| Plugins, skills, MCP servers | AI Administrator [S-084] | None documented |
-| Spending policies (scope, limits) | AI Administrator or License Administrator [S-064] | Creating a policy or setting billing methods: Billing Administrator [S-064] |
-| Conditional Access, including agents | Conditional Access Administrator [S-095], [S-244] | Entra ID Protection settings: Security Administrator [S-095] |
-| User consent settings | Privileged Role Administrator (Microsoft Graph) [S-109] | Using the Entra admin center: Global Administrator [S-109] |
-| Agent identities | AI Administrator [S-095] | Access packages: Identity Governance Administrator [S-095] |
-| Purview policies | DLP for Copilot and Cowork: Data Security AI Admins role group [S-101] | Other Purview policies: Compliance Administrator [S-095] |
+Use the [admin task matrix](./identity-baseline.md#admin-tasks) to separate readers from operators. Check the activation profile and licensing outcome before assigning a role. Emergency accounts are for recovery only [S-642].
 
 ## Recommendations
 
 1. Require multifactor authentication and a compliant device for the Office 365 app group; run the policy in report-only mode for the pilot group, then enforce before the controlled pilot.
 2. Before each wave, test Copilot, Cowork, and a browser task from compliant and non-compliant devices.
 3. Allow user consent only for verified publishers and low-impact permissions, with the admin consent workflow on.
-4. Assign these roles through Privileged Identity Management (E5; E3 fallback: quarterly manual review of assignments) [S-107].
+4. Follow the [Privileged Identity Management profiles](./identity-baseline.md#privileged-identity-management). Manual review doesn't authorize blocked tasks.
 5. Grant unmanaged-device access only as a time-limited exception.
 
 ## Diagrams
@@ -143,12 +130,8 @@ These are identity-layer controls in the [Control baseline](./control-baseline.m
 - [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
 - [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
 - [S-006] Manage Copilot Cowork for your organization: https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance
-- [S-064] Set up usage-based billing for Copilot Credits: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-copilot-credits-setup
-- [S-084] Manage plugins, skills, and MCP servers in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
-- [S-086] Governance and Lifecycle actions for agents available in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-actions
 - [S-089] Agent management roles and permissions in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-roles-perms
 - [S-095] Microsoft Entra built-in roles: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference
-- [S-101] Microsoft Purview DLP for Microsoft 365 Copilot and Cowork: https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about
 - [S-107] How do I apply Zero Trust principles to Microsoft Copilot?: https://learn.microsoft.com/en-us/security/zero-trust/copilots/zero-trust-microsoft-365-copilot
 - [S-108] Microsoft Entra Conditional Access: Zero Trust policy engine: https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview
 - [S-109] Configure how users consent to applications: https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent
@@ -156,8 +139,7 @@ These are identity-layer controls in the [Control baseline](./control-baseline.m
 - [S-312] Cowork network endpoints: https://learn.microsoft.com/en-us/copilot/cowork/cowork-network-endpoints
 - [S-114] Plan your Microsoft Entra Conditional Access deployment: https://learn.microsoft.com/en-us/entra/identity/conditional-access/plan-conditional-access
 - [S-115] Copilot Cowork local browser tasks: https://learn.microsoft.com/en-us/copilot/cowork/cowork-local-browser
-- [S-230] Data, privacy, and security for web search in Microsoft Copilot: https://learn.microsoft.com/en-us/microsoft-365/copilot/manage-public-web-access
-- [S-231] Claude models from Anthropic in Microsoft Online Services: https://learn.microsoft.com/en-us/microsoft-365/copilot/connect-to-ai-subprocessor
+- [S-642] Manage emergency access admin accounts: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access
 - [S-244] Secure autonomous agents with Conditional Access: https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-autonomous-agents
 - [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
 - [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

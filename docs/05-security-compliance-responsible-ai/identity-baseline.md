@@ -2,9 +2,9 @@
 title: Identity baseline for Copilot, Cowork, and agents
 section: 05-security-compliance-responsible-ai
 status: foundation
-audience: [platform owner, security and compliance reviewer, enterprise architect]
+audience: [platform owner, security and compliance reviewer, enterprise architect, AI council]
 last-reviewed: 2026-12-15
-length-justification: Keeping the policy definitions, licensing gates, sign-in tests and exception rules together lets an operator reconstruct the rollout without guessing which controls apply.
+length-justification: Keeping policy definitions, licensing gates, sign-in tests and role activation together lets reviewers trace each operation to its controls and fallback.
 ---
 
 # Identity baseline for Copilot, Cowork, and agents
@@ -20,8 +20,8 @@ The platform owner configures Microsoft Entra Conditional Access as Conditional 
 ## Key considerations
 
 - Use an owner-specific `<prefix>`. Map equivalent existing policies instead of duplicating them. Keep stronger existing enforcement in place during testing [S-114], [S-624].
-- Protect recovery access. Test at least two cloud-only emergency accounts independently and exclude them from every human policy. Never use them for routine administration [S-642].
-- For administrators, include every [identity and access role](./identity-and-access.md) and every role in [Microsoft's recommended set](https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-admin-phish-resistant-mfa). Use `<admins>` to cover holders not matched by directory role targeting, including custom and administrative-unit-scoped assignments. Register passkeys during Foundation and test before and after role activation [S-628], [S-637].
+- Protect recovery access. Test the two cloud-only `<emergency-access-accounts>` independently and exclude them from every human policy. Never use them for routine administration [S-642].
+- For administrators, include every [matrix role](#admin-tasks) and every role in [Microsoft's recommended set](https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-admin-phish-resistant-mfa). Use `<admins>` to cover holders not matched by directory role targeting, including custom and administrative-unit-scoped assignments. Register passkeys during Foundation and test before and after role activation [S-628], [S-637].
 
 ## Recommendations
 
@@ -77,6 +77,64 @@ Register MFA before rollout, enable password writeback for hybrid remediation an
 
 Leave the exception pattern absent. If a business-critical task needs a location restriction as compensation, follow [Approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md#exception-process). Record owner, rationale, scope, residual risk, compensating controls and expiry (at most 90 days). After AI council approval, test the restriction in report-only mode, then enforce it before applying the exact approved scope change. Keep other grants in force. An extra grant can't override a block [S-626], [S-627]. At expiry restore baseline coverage first, remove the exception and verify sign-ins.
 
+### Admin tasks
+
+The AI council approves roles and named holders. Choose **one row per operation**, not the union of a team's permissions. Apply its [activation profile](#privileged-identity-management) and [rationale key](#recommendation-rationale) at every stage. On E3 without PIM, **Named** means a named active assignment with quarterly manual review. **Blocked** means wait for PIM, not a Microsoft product restriction. Neither fallback supplies a missing workload license.
+
+For review alone use the reader column, never the change role. **Evidence** means no dedicated reader for that step was identified in the cited guidance (verified 2026-12-15); have the operator supply the change record. A reader can't grant consent. For Copilot controls managed elsewhere, follow the specific operation below rather than the general [Copilot settings](./copilot-settings-baseline.md) row [S-095].
+
+| Operation | Least-privileged role | Read-only scope | Escalation or boundary | Profile | E3 without PIM | Rationale | Sources |
+|---|---|---|---|---|---|---|---|
+| Review Copilot and agent inventory | AI Reader | Settings and registry | For cross-service configuration review use the next row, not write access. | Standard | Named | Review | [S-095], [S-089] |
+| Review configuration across Microsoft 365 | Global Reader | Supported settings only | No changes; use the workload reader for unsupported pages. | Standard | Named | Review | [S-095], [S-486] |
+| Change Copilot settings in Microsoft 365 | AI Administrator | AI Reader: Copilot settings | Cloud Policy and Teams have separate owners below. | Standard | Named | AI | [S-095], [S-486] |
+| Enable or disable the Anthropic provider | AI Administrator | AI Reader: Copilot settings | No elevation for the provider switch. | Standard | Named | AI | [S-231], [S-095] |
+| Set who may request usage-based billing | AI Administrator | AI Reader: Copilot settings | Requests don't grant access or create a policy. | Standard | Named | AI | [S-591], [S-095] |
+| Edit Cowork spending policy scope, alerts and limits | AI Administrator | AI Reader: consumption only | Including users grants access; creation is separate. | Standard | Named | AI | [S-045], [S-064] |
+| Create a spending policy and set its billing method | Billing Administrator | AI Reader: consumption only | AI Administrator can't create policies. Use an existing subscription. | Standard | Named | Workload | [S-064] |
+| Set Copilot self-service purchases via MSCommerce | Billing Administrator | Evidence | No portal elevation needed for this route. | Standard | Named | Workload | [S-587] |
+| Submit Copilot diagnostic logs for an approved support case | Global Administrator | Evidence | The submission procedure requires Global Administrator and names no narrower role. | Restricted | Blocked | Required | [S-584] |
+| Manage Microsoft Search settings | Search Administrator | Evidence | Item insights privacy is separate. | Standard | Named | Workload | [S-095] |
+| Change item insights privacy in the admin center | Global Administrator | Evidence | Learn specifies Global Administrator only for these toggles. | Restricted | Blocked | Required | [S-589] |
+| Configure Agent 365 settings and management rules | AI Administrator | AI Reader: agent inventory | Access packages and Conditional Access require separate roles. | Standard | Named | AI | [S-087], [S-089], [S-086] |
+| Approve, block or assign an agent owner | AI Administrator | AI Reader: registry | Check supported actions for that agent type; don't elevate for an unavailable action. | Standard | Named | AI | [S-089], [S-086] |
+| Manage Entra agent identities and blueprints | AI Administrator | AI Reader: identity properties | No authority to change Conditional Access. | Standard | Named | AI | [S-095], [S-086] |
+| Configure tenant-wide access package policies for agents | Identity Governance Administrator | Security Reader: entitlement management | AI administration doesn't cover access packages. | Standard | Named | Workload | [S-086], [S-095] |
+| Manage plugins, skills and MCP servers, including registration requests | AI Administrator | AI Reader: extensibility inventory | Registration isn't tenant consent. Requests: preview, verified 2026-12-15. | Standard | Named | AI | [S-084], [S-095] |
+| Connect Azure AI Gateway | Global Administrator | Evidence | The connection explicitly excludes AI Administrator. | Restricted | Blocked | Required | [S-653] |
+| Connect LiteLLM Gateway | Global Administrator | Evidence | The Microsoft 365 connection requires this role, not a LiteLLM role. | Restricted | Blocked | Required | [S-654] |
+| Connect Databricks Unity Gateway | AI Administrator | Evidence | Separate Databricks permissions still apply. | Standard | Named | AI | [S-655] |
+| Deploy and manage Copilot connectors | AI Administrator | AI Reader: extensibility inventory only | Verify source permissions and separate Entra single sign-on registration for custom federated setup. | Standard | Named | AI | [S-631], [S-260], [S-330], [S-095] |
+| Edit Copilot and Cowork DLP in Purview | Data Security AI Admin via Data Security AI Admins | View-Only DLP Compliance Management: settings and reports | No prompt or response access; other locations need a separate permissions review. | Group | Named | Workload | [S-101], [S-635], [S-656] |
+| Set Copilot in Teams meeting policies | Teams Communications Administrator | Teams Reader: policies, not user meeting details | Full Teams administration isn't needed. | Standard | Named | Workload | [S-632], [S-633] |
+| Set Cloud Policy, including web search | Office Apps Administrator | Global Reader: supported Apps admin center views | Use the Apps admin center, not the Copilot shortcut for authority. | Standard | Named | Workload | [S-634], [S-230] |
+| Configure Conditional Access, including agent and risk policies | Conditional Access Administrator | Security Reader: standard policy properties | Disposing of agent risk is separate. | Standard | Named | Workload | [S-095], [S-244], [S-527] |
+| Update ID Protection settings | Security Administrator | Security Reader: ID Protection | Change Conditional Access rules through the preceding row. | Standard | Named | Workload | [S-095] |
+| Investigate the Risky agents report | Security Reader | Report only | Disposition requires the next row. | Standard | Named | Review | [S-527] |
+| Confirm compromise, confirm safe or dismiss agent risk | Security Administrator | Security Reader: report | Report access cannot change the risk decision. | Standard | Named | Workload | [S-527] |
+| Classify eligible delegated permissions as low impact | Cloud Application Administrator | Evidence | Classification doesn't assign a consent policy. | Standard | Named | Workload | [S-652] |
+| Configure and assign the user consent policy via Microsoft Graph | Privileged Role Administrator | Global Reader: standard policy properties | Use Graph rather than elevating for the portal. | Restricted | Named | Directory | [S-109], [S-651], [S-095] |
+| Enable the admin consent workflow | Global Administrator | AI Reader: request policy | Only Global Administrator can turn it on. | Restricted | Blocked | Required | [S-643], [S-095] |
+| Grant ordinary admin consent in the workflow | Cloud Application Administrator | Evidence | Must be a designated reviewer. Use the next row if any Microsoft Graph application permission is requested. | Standard | Named | Workload | [S-644], [S-645] |
+| Grant Microsoft Graph application permissions in the workflow | Global Administrator | Evidence | Only a designated Global Administrator reviewer can grant these. Require prior AI council approval. | Restricted | Blocked | Required | [S-643], [S-644] |
+| Configure Entra role settings and create role reviews in PIM | Privileged Role Administrator | Security Reader: PIM properties | Without PIM, review assignments manually; the feature itself is unavailable. | Restricted | Named; manual review only | Directory | [S-638], [S-640], [S-095] |
+
+Gateway connections are preview and requirements vary by integration [S-648], [S-653], [S-654], [S-655]. Agent risk is preview [S-527]. Both checked 2026-12-15. The role column covers Microsoft 365, not permissions on the connected service.
+
+### Privileged Identity Management
+
+License eligible holders, approvers, people under review and reviewers. Microsoft Entra ID P2 (included in E5) covers PIM and PIM for Groups; check ID Governance entitlements separately on E3 [S-641]. Configure these North Star limits per role, not per person. Require MFA and a business justification **on every activation**; an existing MFA claim may suffice. Test the admin Conditional Access policy separately [S-638], [S-649].
+
+| Profile | Assignment and expiry | Maximum activation | Approval | Access review | E3 without PIM |
+|---|---|---|---|---|---|
+| Standard | Eligible only, 12 months | 4 hours | None | Quarterly | Named |
+| Group | Eligible membership only, 12 months | 4 hours | None | Quarterly | Named membership |
+| Restricted | Eligible only, 12 months | 1 hour | Independent member of `<pim-approvers>`, never the requester | Quarterly | Privileged Role Administrator: Named; Global Administrator: Blocked |
+
+- Apply **Standard** to Entra readers too. Apply **Restricted** only to Global Administrator and Privileged Role Administrator. Test independent approval before removing standing access [S-639]. With PIM, the only standing active assignments are the two recovery-only Global Administrator accounts [S-642]. Without it, never substitute recovery access or a manual grant for a blocked task.
+- For **Group**, assign a dedicated cloud security group to the Purview role group in the commercial cloud. Make membership eligible through PIM for Groups, not by direct Purview assignment. Use a separate group with just the view-only role for DLP readers. Exclude dynamic, synchronized and restricted management administrative unit groups. Remove overlapping grants that would retain access after expiry [S-635], [S-636], [S-649], [S-656].
+- Quarterly, the security and compliance reviewer reconciles active and eligible assignments with the AI council's approved list. Record removals and require a fresh decision before renewal. Review group membership manually; automated PIM for Groups reviews are preview and require ID Governance or Entra Suite, not P2 alone (verified 2026-12-15) [S-640], [S-641], [S-650].
+
 ### Recommendation rationale
 
 Each row covers the named policy's scope, controls and timing. **Operational** changes to existing group membership or timing within a stage need the platform owner and security and compliance reviewer. **Exception** means an AI council decision under the process above, including any weaker grant, wider exclusion or unmanaged access. Neither route substitutes for licensing.
@@ -92,6 +150,19 @@ Each row covers the named policy's scope, controls and timing. **Operational** c
 | BlockHighRisk | Stop compromised identities even after approval. | A false positive interrupts automation. | Adjust activation timing for impact testing: operational; keep approval exclusions empty. |
 | BlockRisk | Test account-specific targeting through pilot before blocking. | Risk is observed, not blocked, during pilot. | Accelerate testing after an incident: operational. |
 | Exception | Bound exposure to the approved location and time. | Requires monitoring and removal. | Renew only for a continuing documented need: new exception. |
+
+| Task or profile key | Enterprise reason | Trade-off | When to deviate and who approves |
+|---|---|---|---|
+| Review | Inspect evidence without changing the control. | Some views are incomplete. | If a required view is missing, the AI council approves a documented broader reader. |
+| AI | Keep AI operations with the AI service owner. | The role spans multiple AI services. | When Learn supports a narrower task role, the AI council approves the switch. |
+| Workload | Delegate to the service that owns the control. | Cross-service changes need handoffs. | Where a documented scoped role covers the operation, the AI council approves narrower delegation. |
+| Directory | Keep tenant policy changes with the privileged role owner. | Even a short activation has directory-wide impact. | If a supported narrower role becomes available, the AI council approves reassignment. |
+| Required | Reserve tenant-wide privilege for documented prerequisites. | Work waits for approval and licensing. | Replace the role only when Learn documents a narrower route and the AI council approves. |
+| Standard | Expiring eligibility, MFA and logged reasons bound routine access to a work window. | Administrators must reactivate for long changes. | For sensitive changes the AI council can shorten the window. |
+| Group | Time-limit access where direct role activation isn't available. | Group changes can delay access. | If native activation becomes supported, the AI council approves migration. |
+| Restricted | Independent approval and a short window limit tenant-wide exposure. | An unavailable approver delays work. | For coverage gaps, change approver membership through operational approval; never self-approve. |
+| Quarterly review and Named fallback | Remove stale grants even without PIM. | Manual review leaves standing privilege between checks. | After a role change, the platform owner and security and compliance reviewer bring the review forward. |
+| Recovery accounts | Keep an independent recovery path if activation fails. | Standing privilege needs separate monitoring. | If recovery testing fails, the AI council approves replacement, never routine use. |
 
 ## Diagrams
 

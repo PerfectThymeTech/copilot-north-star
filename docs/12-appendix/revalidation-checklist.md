@@ -81,7 +81,7 @@ Pages to update: [Copilot settings baseline](../05-security-compliance-responsib
 - [ ] Copilot in Bing, Edge, and Windows: the entry is still information only, with no control on this page [S-486].
 - [ ] Copilot in Edge: the Edge configuration policy path, and whether #34 has published the value; then replace the deferral with a link [S-486].
 - [ ] Copilot pay-as-you-go billing: the Billing & usage path, the Off default, the AI Administrator and Billing Administrator roles, and whether #36 has published the value [S-066], [S-486].
-- [ ] Access to usage-based billing experiences: the path under All settings, the request audiences (All users, Specific users and groups, No users), the All users default, whether a role narrower than Global Administrator is documented, the 24-hour propagation, whether the entry now appears on the Learn settings page, and whether #27 has published the value [S-063], [S-486], [S-591].
+- [ ] Access to usage-based billing experiences: the path under All settings, the request audiences (All users, Specific users and groups, No users), the All users default, AI Administrator authority, the 24-hour propagation, whether the entry now appears on the Learn settings page, and whether #27 has published the value [S-063], [S-486], [S-591].
 - [ ] Microsoft Security Copilot: whether the entry still appears and still opens the Security Copilot portal [S-486], [S-555].
 - [ ] Agents: the Data access path, and whether #24 has published the value [S-486].
 - [ ] AI providers operating as Microsoft subprocessors: the path, the AI Administrator role, and the provider list against the control baseline default settings [S-486].
