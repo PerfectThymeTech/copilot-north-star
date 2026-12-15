@@ -31,7 +31,16 @@ remove the tenant check, fallback or one field's checklist mention separately
    lists without a decision.
 2. At Foundation, include a designated maker in the platform test group.
    Neither a licensed nor an unlicensed maker outside it can open or create
-   agents. Confirm pilot and wave groups, then All users at Scale.
+   agents. Check the roadmap overview and capability table against S04:
+   pilot groups, approved Production wave groups, then All users at Scale
+   unless an external-publisher exception is active. Simulate the
+   [Production billing scope test](../../docs/10-roadmap-maturity/capabilities-and-controls.md#capabilities-and-controls-pay-as-you-go-billing-scope):
+   with showback and reclamation running, give billing-eligible test accounts
+   the same test-agent assignment. An approved wave user can run the metered
+   agent and out-of-wave users, including one without the Copilot add-on,
+   cannot. If an excluded user succeeds, the approved user fails, or evidence
+   is missing, retain wave-scoped billing or hold expansion if that scope
+   can't be enforced.
 3. For an external-publisher exception, compare a vetted agent with an
    unreviewed one. Require evidence that the group can install and use the
    former but cannot install or use the latter. Missing or failed evidence
