@@ -96,3 +96,12 @@ approval workflows. Register the requests page under the next free ID.
 **Alternative rejected.** A filtered count or a join on display name can
 conceal missing records. A Graph integration would add a premium dependency
 and duplicate EP-06's automation scope.
+
+## Sources for first citation (T004)
+
+Checked 2026-12-15. Register [Agent requests](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-requests)
+for the submission and Microsoft-only install workflows. For the prerequisites
+linked from S-088, add [Create an access package](https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-create)
+for catalog permissions and [Custom security attributes](https://learn.microsoft.com/en-us/entra/fundamentals/custom-security-attributes-overview)
+for assignment versus definition roles. Allocate free IDs with the first
+citations; the Entra role reference already has S-095.

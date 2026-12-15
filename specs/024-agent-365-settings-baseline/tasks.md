@@ -8,7 +8,7 @@ the ledger records approval. Write each register entry with its rationale.
 
 ## Phase 1: Setup
 
-- [ ] T001 Recheck the [research](./research.md) against Learn in `docs/12-appendix/source-register.md`: update S-081, S-082, S-083, S-086, S-087, S-088, S-089, S-322 and S-485 with dates and notes, identify missing sources for T004 and qualify the older S-259 label without misquoting it. Record dates and sources checked for unverified licenses or release status, unresolved defaults and role limitations rather than guessing (FR-003, FR-020, FR-021, FR-022).
+- [X] T001 Recheck the [research](./research.md) against Learn in `docs/12-appendix/source-register.md`: update S-081, S-082, S-083, S-086, S-087, S-088, S-089, S-322 and S-485 with dates and notes, identify missing sources for T004 and qualify the older S-259 label without misquoting it. Record dates and sources checked for unverified licenses or release status, unresolved defaults and role limitations rather than guessing (FR-003, FR-020, FR-021, FR-022).
 - [ ] T002 [P] Confirm free section 04 diagram IDs in `docs/12-appendix/diagram-index.md` and check `docs/12-appendix/icon-register.md` for the admin center and Agent 365 labels. Register only missing mappings and prepare unmodified icons in ignored `docs/assets/icons/` (FR-018).
 
 ## Phase 2: Foundational checks

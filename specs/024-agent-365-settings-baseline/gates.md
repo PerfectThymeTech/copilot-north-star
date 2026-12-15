@@ -11,7 +11,7 @@ analyze_passes: 3
 accepted_risks: 0
 approval: approved
 approved_by: marvinbuss
-implement: pending
+implement: in-progress
 converge: pending
 converge_passes: 0
 converge_gap_passes: 0
@@ -59,3 +59,4 @@ on the human's behalf.
 - 2026-12-15 — tasks created or updated: T006 and T012 aligned with FR-009 and FR-014; rerun analysis
 - 2026-12-15 — analyze passed after 3 pass(es); waiting for approval
 - 2026-12-15 — approved for implementation by @marvinbuss (PR #51 comment 7731198874; 16/16 checklist items checked)
+- 2026-12-15 — implement session: T001–T002 (Phase 1: Setup)
