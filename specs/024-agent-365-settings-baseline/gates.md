@@ -11,7 +11,7 @@ analyze_passes: 3
 accepted_risks: 0
 approval: approved
 approved_by: marvinbuss
-implement: in-progress
+implement: done
 converge: in-progress
 converge_passes: 1
 converge_gap_passes: 1
@@ -87,3 +87,5 @@ on the human's behalf.
 - 2026-12-15 — paused in converge after pass 1: Phase 6 done; T022 awaits a fresh implementation session
 - 2026-12-15 — resumed: T022 (PR #51 comment 7733471733)
 - 2026-12-15 — implement session: T022 (Phase 7: Convergence)
+- 2026-12-15 — T022: S-087 confirms S01–S04 apply to agents and plugins. Walked both at Foundation (platform test group only) and Scale (all users except approved groups only under an active S03 exception). Plugin-specific controls stay with #25. Documentation validation: 0 failures, 0 warnings.
+- 2026-12-15 — implementation complete
