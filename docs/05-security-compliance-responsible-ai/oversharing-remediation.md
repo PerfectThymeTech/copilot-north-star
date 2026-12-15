@@ -25,7 +25,7 @@ Use the [SharePoint control register](./sharepoint-oversharing-controls.md#contr
 
 | Step | Activity | Capability | Owner | Output |
 |---|---|---|---|---|
-| 1. Scope | List sites and users in the wave | Wave plan | business-unit governance lead | Site list |
+| 1. Scope | List wave sites, users and [connector sources](../06-extensibility/connector-configuration-guide.md#pre-rollout-checks) | Wave plan | business-unit governance lead | Scope list |
 | 2. Assess | Weekly top 100 sites by usage, first results after about 4 days. For other sites allow at least 48 hours and export custom results before 30-day expiry. | Purview DSPM [S-106], [S-112] | security and compliance reviewer | Candidate findings |
 | 3. Report | Compare permissions, sharing links and "Everyone except external users" grants with file labels | SharePoint Advanced Management [S-092] | operations and support | Evidence for rating |
 | 4. Review | Start [owner reviews](./sharepoint-oversharing-controls.md#sharepoint-owner-review) at least 20 business days before the decision | SharePoint Advanced Management [S-092] | site owners | Review done |
@@ -137,7 +137,7 @@ Sites remediated per the closure criterion feed SEC-L in [Measurement](../09-mea
 ## Known limitations and status
 
 - The weekly default isn't a tenant-wide inventory [S-106].
-- RCD doesn't fix permissions. The feature article includes recently accessed files [S-593], unlike the license summary [S-092]. [Verify discovery](./sharepoint-oversharing-controls.md#choose-and-test-a-restriction) in organization-wide search and Copilot before counting coverage.
+- RCD doesn't fix permissions. The feature article includes recently accessed files [S-658], unlike the license summary [S-092]. [Verify discovery](./sharepoint-oversharing-controls.md#choose-and-test-a-restriction) in organization-wide search and Copilot before counting coverage.
 
 ## Deferred detail
 
@@ -162,4 +162,4 @@ The [site remediation runbook](./sharepoint-oversharing-controls.md#site-remedia
 - [S-106] Prevent oversharing with data risk assessments from Microsoft Purview Data Security Posture Management: https://learn.microsoft.com/en-us/purview/data-security-posture-management-oversharing
 - [S-112] Learn about Microsoft Purview Data Security Posture Management: https://learn.microsoft.com/en-us/purview/data-security-posture-management-learn-about
 - [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
-- [S-593] Restrict discovery of SharePoint sites and content: https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery
+- [S-658] Restrict discovery of SharePoint sites and content: https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery

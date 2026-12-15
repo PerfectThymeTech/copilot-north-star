@@ -24,7 +24,7 @@ Makers and developers choose a pattern and authentication; enterprise architects
 
 | Pattern | Permissions | Freshness | Data processed | Runtime owner | Status |
 |---|---|---|---|---|---|
-| Synced Copilot connector | Item access lists [S-163]; incremental crawls skip permission updates [S-274] | Crawls every 15 minutes to 12 hours [S-274] | Microsoft Graph index, tenant region [S-275] | AI Administrator deploys [S-274] | No preview label |
+| Synced Copilot connector | Item access lists [S-163]; incremental crawls skip permission updates [S-274] | Scheduled crawls; within-day repeat interval of 15 minutes to 12 hours [S-274] | Microsoft Graph index, tenant region [S-275] | AI Administrator deploys [S-274] | No preview label |
 | Federated Copilot connector | User's own credentials [S-164] | Live [S-164] | Source system; location not documented by Microsoft | Source owner; Global or AI Administrator adds custom ones [S-260] | Write tools "Needs approval" [S-164] |
 | Cowork connector (remote MCP server) | Server's scheme [S-137] | Live; under 30 seconds per call [S-125] | Server's host [S-137] | Service owner [S-137] | Confirmation rolling out for non-Microsoft servers [S-125] |
 | API action in a declarative agent | Per scheme [S-138] | Live | API's host | API owner | Agent action only [S-267] |
@@ -78,7 +78,7 @@ Externally hosted services remain responsible for their own identity, permission
 2. Host MCP servers with the platform team or a named application owner; vendor-hosted servers only at Medium or High after the vendor review.
 3. Authenticate with Entra SSO or OAuth 2.0 and vault-stored credentials; justify every application identity.
 4. Annotate every MCP tool and test confirmation in each target host.
-5. Schedule periodic full crawls so permission changes reach the index.
+5. Schedule daily full crawls to refresh permissions. The [initial Copilot connector configuration guide](./connector-configuration-guide.md) covers the weekly exception for large or rate-limited sources that cannot sustain daily crawls.
 
 ## Diagrams
 
@@ -146,7 +146,8 @@ Pattern, hosting, and authentication choices are approval evidence ([Approvals a
 
 - Azure hosting architecture for custom-engine agents and MCP servers: [Hosting architecture](../08-integration-workflows/hosting-architecture.md)
 - Worked connector examples: [Reference designs](../08-integration-workflows/reference-designs.md) and [Worked examples](../08-integration-workflows/worked-examples.md)
-- Deferred: Vendor-specific connector configurations (deepen in an organization-specific annex, outside the North Star)
+- Initial setup and access checks: [Connector configuration guide](./connector-configuration-guide.md)
+- Deferred: Only vendor-specific connector steps (deepen in the organization's connector annex)
 
 ## Related sections
 
