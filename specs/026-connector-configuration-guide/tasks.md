@@ -32,7 +32,7 @@
 **Independent test**: V5. Show who acts on a failed crawl, when a permission fix is effective and when retirement can be closed.
 
 - [X] T010 [US3] In `docs/06-extensibility/connector-configuration-guide.md` add daily operations review, state, last sync, counts and errors, retry, containment and escalation, on-demand full crawl and applicable retest after remediation, live failures and verified retirement including registry updates per `data-model.md`: `Decision.retirement`. Cite and register any remaining operational sources in `docs/12-appendix/source-register.md`. Run V5. (FR-007, FR-008, FR-012, FR-016)
-- [ ] T011 [P] [US3] Link `docs/08-integration-workflows/reference-designs.md` to the guide, aligning Deferred detail with the vendor annex. Confirm the guide points back to the reference designs, agent and network guidance. (FR-013, FR-015, SC-005)
+- [X] T011 [P] [US3] Link `docs/08-integration-workflows/reference-designs.md` to the guide, aligning Deferred detail with the vendor annex. Confirm the guide points back to the reference designs, agent and network guidance. (FR-013, FR-015, SC-005)
 
 ## Phase 6: Polish and cross-cutting checks
 
