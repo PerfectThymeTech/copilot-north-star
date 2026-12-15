@@ -814,9 +814,35 @@ else {
 }
 
 # ---------- Connector configuration guide (specs/026-connector-configuration-guide) ----------
-$guide = Read-Text (Join-Path $docs '06-extensibility/connector-configuration-guide.md')
+$guidePath = '06-extensibility/connector-configuration-guide.md'
+$guide = Read-Text (Join-Path $docs $guidePath)
 if (-not $guide) { Fail 'Connector configuration: docs/06-extensibility/connector-configuration-guide.md is missing or empty' }
 else {
+  $stageCriteria = '10-roadmap-maturity/stage-criteria.md'
+  $inboundPages = @(
+    '05-security-compliance-responsible-ai/oversharing-remediation.md'
+    '06-extensibility/index.md'
+    '06-extensibility/connectors-and-actions.md'
+    '08-integration-workflows/reference-designs.md'
+    $stageCriteria
+  )
+  foreach ($path in $inboundPages) {
+    $content = [string](Read-Text (Join-Path $docs $path)) -replace '(?s)```.*?```|<!--.*?-->', ''
+    $location = ''
+    if ($path -ceq $stageCriteria) {
+      $location = ' in the Controlled pilot Governance row'
+      $pilot = Get-CsrTable $content 'Stage criteria: Controlled pilot'
+      $content = if ($pilot) {
+        ($pilot.Rows | Where-Object { $_[0] -ceq 'Governance' } | ForEach-Object { $_ -join '|' }) -join "`n"
+      }
+    }
+    $target = if ($path.StartsWith('06-extensibility/', [System.StringComparison]::Ordinal)) {
+      './connector-configuration-guide.md'
+    } else { "../$guidePath" }
+    if ($content -cnotmatch ('(?<!!)\[[^\]\r\n]+\]\(' + [regex]::Escape($target) + '(#[^)\s]+)?\)')) {
+      Fail "Connector configuration: docs/$path is missing the guide link$location"
+    }
+  }
   $steps = 'Prerequisites', 'Selection', 'Create', 'Access', 'Identity mapping', 'Content and aliases',
            'Semantic labels', 'Schema attributes', 'Full crawl', 'Incremental crawl', 'Discovery'
   $checks = 'Identity mapping', 'Query', 'Semantic labels', 'Crawl', 'Access', 'Oversharing'

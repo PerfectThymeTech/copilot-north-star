@@ -15,3 +15,5 @@ Use a local checkout with PowerShell 7, a Markdown viewer that renders Mermaid a
 | V6 — Documentation (SC-005–006) | Follow all inbound and return links, compare both diagrams in grayscale, inspect register and decision links, and check for tenant details. | Both flows match, text explains each gate, each diagram is indexed once, official icons are legible, product claims have dated sources, and only placeholders appear. |
 
 For negative validator checks, use a disposable copy outside the working tree. Remove a setting, duplicate a check, blank a reason, remove a status date and remove one revalidation entry separately. Each run must fail for the affected item; the unchanged checkout must pass.
+
+For SC-005, remove the guide link from the Controlled pilot Governance row in `docs/10-roadmap-maturity/stage-criteria.md`. The validator must report the missing guide link in that row. Move the link to the Security row instead and verify that it still fails; restore it to Governance and expect zero failures.
