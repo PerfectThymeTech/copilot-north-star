@@ -62,7 +62,7 @@ Update the [control register, sharing defaults and lifecycle plan](../05-securit
 
 - [ ] Restricted Content Discovery: confirm delegation stays off, check OneDrive exclusion, propagation time and recently accessed files against both articles [S-092], [S-593].
 - [ ] Restricted SharePoint Search: check retirement dates, migration and the disable command [S-595], [S-596].
-- [ ] Restricted Access Control: verify groups and permissions, individual OneDrive scope, temporary removal and approved permanent retirement with pre- and post-removal checks [S-594], [S-597], [S-598].
+- [ ] Restricted Access Control: verify groups and permissions, external shared-channel access tests independent of RAC, individual OneDrive scope, temporary removal and approved permanent retirement with pre- and post-removal checks [S-594], [S-597], [S-598].
 - [ ] Data access governance reports: check report windows, rerun limits and E5 label coverage [S-599], [S-600], [S-601].
 - [ ] Site access review: check eligible reports, request limits, completion evidence and any new product deadlines [S-600], [S-602].
 - [ ] Site ownership: check the two-owner threshold and recipients in simulation; confirm active enforcement locks only ownerless sites [S-603].
