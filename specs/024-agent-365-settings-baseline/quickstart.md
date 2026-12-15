@@ -71,6 +71,12 @@ and any assumption that a template edit applies retroactively.
    owner and a mismatched tag against a catalog with one missing registry
    entry. Expect separate records, two-way comparison, no inferred zero usage,
    a named owner and due date for each finding, and a monitoring destination.
+4. At the weekly S13 review, use two 31-day-old publish requests. One has
+   a recorded tier rejection; the other still awaits the AI council's High-tier
+   decision. Expect the AI Administrator to skip the bulk run, reject only the
+   first individually and refer the second to the council without rejecting it.
+   Repeat with recorded tier rejections for both: the bulk rule can now run.
+   A request exactly 30 days old is outside the batch.
 
 ## Navigation and diagrams (SC-008)
 

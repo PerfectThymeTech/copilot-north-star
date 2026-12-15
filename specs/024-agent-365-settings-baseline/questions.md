@@ -2,7 +2,7 @@
 feature: 024-agent-365-settings-baseline
 gate: analyze
 round: 2
-status: open
+status: answered
 ---
 
 # Open questions: analysis pass 2

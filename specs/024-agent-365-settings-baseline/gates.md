@@ -1,12 +1,12 @@
 ---
 feature: 024-agent-365-settings-baseline
 issue: 24
-awaiting: human
+awaiting: agent
 clarify: passed
 clarify_rounds: 2
 plan: done
 tasks: done
-analyze: in-progress
+analyze: pending
 analyze_passes: 2
 accepted_risks: 0
 approval: pending
@@ -16,7 +16,7 @@ converge: pending
 converge_passes: 0
 converge_gap_passes: 0
 review_rounds: 0
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # Gate ledger: 024-agent-365-settings-baseline
@@ -55,3 +55,5 @@ on the human's behalf.
 - 2026-12-14 — analyze pass 1: @marvinbuss chose A for Q1–Q5 on PR #51 (comment 7717932354); resolved I1, I2, A1, I3 and I4 in the spec and design
 - 2026-12-14 — tasks created or updated; rerun analysis after pass 1 decisions
 - 2026-12-14 — analyze pass 2: 1 finding posted as a question (I5: weekly rejection and pending tier decisions)
+- 2026-12-15 — analyze pass 2: @marvinbuss chose Q1: A on PR #51 (comment 7719034686); resolved I5 by requiring a recorded tier rejection for every request before bulk rejection
+- 2026-12-15 — tasks created or updated: T006 and T012 aligned with FR-009 and FR-014; rerun analysis
