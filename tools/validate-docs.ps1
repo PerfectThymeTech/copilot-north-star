@@ -687,7 +687,7 @@ function Get-SectionTable([string]$text, [string]$heading) {
     }
     elseif ($inTable) { break }
   }
-  return @{ Header = $header; Rows = @($rows) }
+  return @{ Header = $header; Rows = @($rows); Body = $body }
 }
 
 # ---------- Copilot settings register (specs/023-copilot-settings-baseline) ----------
@@ -817,6 +817,7 @@ else {
 # ---------- Identity baseline (specs/028-identity-baseline) ----------
 $identity = Read-Text (Join-Path $docs '05-security-compliance-responsible-ai/identity-baseline.md')
 $policies = Get-SectionTable $identity 'Reference Conditional Access policies'
+$byPolicy = @{}
 $policyColumns = 'Policy', 'Assignments', 'Exclusions', 'Resources', 'Conditions', 'Grant', 'Session',
   'Foundation', 'Controlled pilot', 'Production', 'Scale', 'License', 'E3 fallback', 'Status and date', 'Sources'
 if (-not $identity) { Fail 'Identity I1: identity-baseline.md is missing' }
@@ -825,7 +826,6 @@ elseif (-not $policies -or ($policies.Header -join '|') -cne ($policyColumns -jo
 }
 else {
   if ($identity -notmatch '(?m)^### Recommendation rationale\s*$') { Fail 'Identity I1: missing Recommendation rationale' }
-  $byPolicy = @{}
   foreach ($row in $policies.Rows) {
     $name = $row[0].Trim('`') -replace '^<prefix>-', ''
     if ($row.Count -ne $policyColumns.Count -or ($row -contains '')) { Fail "Identity I1: $name has missing or extra fields"; continue }
@@ -898,6 +898,113 @@ else {
       }
     }
   }
+}
+
+# I3: resolve references only against complete, uniquely keyed rows in the owning section.
+function Get-IdentityRows($table, [string]$heading, [string]$columns) {
+  $index = @{}
+  if (-not $table -or ($table.Header -join '|') -cne $columns -or !$table.Rows.Count) {
+    Fail "Identity I3: missing or invalid table under '$heading'"
+    return $index
+  }
+  foreach ($row in $table.Rows) {
+    $key = $row[0]
+    if ($row.Count -ne $table.Header.Count -or $row -contains '') {
+      Fail "Identity I3: incomplete or malformed '$key' row in $heading"; continue
+    }
+    if ($index.ContainsKey($key)) { Fail "Identity I3: duplicate '$key' in $heading" }
+    if ($table.Header[-1] -eq 'Sources' -and $row[-1] -notmatch '\[S-\d{3,}\]') {
+      Fail "Identity I3: '$key' needs a source in $heading"
+    }
+    $index[$key] = $row
+  }
+  return $index
+}
+
+$pim = Get-SectionTable $identity 'Privileged Identity Management'
+$consent = Get-SectionTable $identity 'Consent and evidence'
+$profiles = Get-IdentityRows $pim 'Privileged Identity Management' 'Profile|Assignment and expiry|Maximum activation|Approval|Access review|E3 without PIM'
+$settings = Get-IdentityRows $consent 'Consent and evidence' 'Setting|North Star value|Admin task|Sources'
+$operations = Get-IdentityRows (Get-SectionTable $identity 'Admin tasks') 'Admin tasks' 'Operation|Least-privileged role|Read-only scope|Escalation or boundary|Profile|E3 without PIM|Rationale|Sources'
+$rationale = Get-IdentityRows (Get-SectionTable $identity 'Recommendation rationale') 'Recommendation rationale' 'Key|Enterprise reason|Trade-off|When to deviate and who approves'
+
+foreach ($key in 'Standard', 'Group', 'Restricted') {
+  if (!$profiles.ContainsKey($key)) { Fail "Identity I3: missing PIM profile '$key'"; continue }
+  $profile = $profiles[$key]
+  $assignment = if ($key -eq 'Group') { 'Eligible membership only, 12 months' } else { 'Eligible only, 12 months' }
+  if ($profile[1] -ne $assignment -or $profile[4] -ne 'Quarterly') { Fail "Identity I3: check eligibility and review for $key" }
+  if ($key -eq 'Restricted') {
+    if ($profile[2] -ne '1 hour' -or $profile[3] -notmatch 'Independent.*<pim-approvers>.*never the requester' -or
+        $profile[5] -ne 'Privileged Role Administrator: Named; Global Administrator: Blocked') {
+      Fail 'Identity I3: Restricted needs independent approval, one hour and the split E3 fallback'
+    }
+  }
+  elseif ($profile[2] -ne '4 hours' -or $profile[3] -ne 'None' -or $profile[5] -notmatch '^Named( membership)?$') {
+    Fail "Identity I3: check activation and E3 fallback for $key"
+  }
+}
+if ($pim -and ($pim.Body -notmatch '\bMFA\b' -or $pim.Body -notmatch '\bjustification\b')) {
+  Fail 'Identity I3: missing MFA or justification for activation'
+}
+foreach ($row in $operations.Values) {
+  $expected = switch ($row[1]) {
+    'Global Administrator' { 'Restricted' }
+    'Privileged Role Administrator' { 'Restricted' }
+    'Data Security AI Admin via Data Security AI Admins' { 'Group' }
+    default { 'Standard' }
+  }
+  if ($row[4] -ne $expected -or ($profiles.Count -and !$profiles.ContainsKey($row[4]))) {
+    Fail "Identity I3: '$($row[0])' references profile '$($row[4])', expected $expected"
+  }
+  $fallback = if ($row[1] -eq 'Global Administrator') { '^Blocked$' } else { '^Named(; manual review only)?$' }
+  if ($row[5] -notmatch $fallback) { Fail "Identity I3: incorrect E3 fallback for '$($row[0])'" }
+}
+
+$consentValues = @{
+  'Permission classification' = '^Low only.*delegated'
+  'User consent' = '^Verified publisher AND low-impact delegated permissions only$'
+  'Admin consent workflow' = '^On$'
+  'Reviewers' = '<consent-reviewers>.*platform owner and security and compliance reviewer'
+  'Email notifications' = '^On$'
+  'Expiry reminders' = '^On$'
+  'Request expiry' = '^14 days$'
+  'Ordinary grant' = '^Designated Cloud Application Administrator after tier approval$'
+  'Graph application grant' = '^Designated Global Administrator after prior AI council approval$'
+}
+foreach ($key in $consentValues.Keys) {
+  if ($settings.Count -and (!$settings.ContainsKey($key) -or $settings[$key][1] -notmatch $consentValues[$key])) {
+    Fail "Identity I3: missing or incorrect consent setting '$key'"
+  }
+}
+foreach ($row in $settings.Values) {
+  if (!$operations.ContainsKey($row[2])) { Fail "Identity I3: '$($row[0])' references unknown admin task '$($row[2])'"; continue }
+  $role = switch ($row[0]) {
+    'Permission classification' { 'Cloud Application Administrator' }
+    'User consent' { 'Privileged Role Administrator' }
+    'Ordinary grant' { 'Cloud Application Administrator' }
+    default { 'Global Administrator' }
+  }
+  if ($operations[$row[2]][1] -ne $role -or ($row[0] -match ' grant$') -ne ($row[2] -match '^Grant ')) {
+    Fail "Identity I3: '$($row[0])' needs the corresponding $role task"
+  }
+}
+if ($consent) {
+  $evidence = ($consent.Body -split "`r?`n" -match '^- \[ \] ') -join ' '
+  foreach ($field in 'request owner', 'publisher', 'verification status', 'delegated', 'application permissions',
+    'need for each scope', 'least privilege', 'data classification', 'residency', 'DLP', 'oversharing', 'responsible AI',
+    'risk tier', 'decision owner', 'prior AI council approval', 'grant evidence', 'audit location', 'revocation owner') {
+    if ($evidence -notmatch "\b$field\b") { Fail "Identity I3: consent checklist missing '$field'" }
+  }
+}
+
+# Policy diagrams and rationale use short keys; task rows name their shared rationale explicitly.
+$keys = foreach ($name in $byPolicy.Keys) {
+  $name -replace '^(Agents|AgentUsers)-AllResources-', '' -replace '^(Admins|Exception)-.*$', '$1'
+}
+$taskKeys = foreach ($row in $operations.Values) { $row[6] }
+$requiredKeys = @($keys) + @($taskKeys) + $profiles.Keys + $settings.Keys + 'Quarterly review and Named fallback' + 'Recovery accounts'
+foreach ($key in ($requiredKeys | Sort-Object -Unique)) {
+  if ($rationale.Count -and !$rationale.ContainsKey($key)) { Fail "Identity I3: missing recommendation rationale for '$key'" }
 }
 
 # ---------- Links, source ids, content safety (all pages) ----------
