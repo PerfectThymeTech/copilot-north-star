@@ -11,7 +11,7 @@
 
 ## Phase 2: Foundational prerequisites
 
-- [ ] T002 Recheck `specs/028-identity-baseline/research.md` against Learn, including analysis decisions, Cowork targeting, role scopes, licensing and preview dates. Map citations to existing or next free IDs and verify official icon assignments in `docs/12-appendix/icon-register.md`. Record changes to evidence in the research artifact; stop for a gate reset if intent changes. Do not commit uncited register rows or loose icons. (FR-017/018)
+- [X] T002 Recheck `specs/028-identity-baseline/research.md` against Learn, including analysis decisions, Cowork targeting, role scopes, licensing and preview dates. Map citations to existing or next free IDs and verify official icon assignments in `docs/12-appendix/icon-register.md`. Record changes to evidence in the research artifact; stop for a gate reset if intent changes. Do not commit uncited register rows or loose icons. (FR-017/018)
 
 ## Phase 3: User Story 1 — Configure the policies (P1, MVP)
 

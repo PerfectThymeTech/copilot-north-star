@@ -16,7 +16,7 @@ converge: pending
 converge_passes: 0
 converge_gap_passes: 0
 review_rounds: 0
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # Gate ledger: 028-identity-baseline
@@ -59,3 +59,5 @@ on the human's behalf.
 - 2026-12-14 — approved for implementation by @marvinbuss
 - 2026-12-14 — implement session: T001–T001 (Phase 1: Setup)
 - 2026-12-14 — paused after T001: Phase 1: Setup done
+- 2026-12-15 — resumed: T002
+- 2026-12-15 — implement session: T002–T002 (Phase 2: Foundational prerequisites)
