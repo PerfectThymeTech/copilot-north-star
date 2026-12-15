@@ -12,7 +12,7 @@
   the icon register and icon checks (specs/014-icon-coverage), and the engineering projects
   page, checked like a section page plus its portfolio rules (specs/015-engineering-projects),
   the Copilot settings register checks R1 to R7 (specs/023-copilot-settings-baseline),
-  and connector configuration settings (specs/026-connector-configuration-guide).
+  and connector settings and pre-rollout checks (specs/026-connector-configuration-guide).
 .DESCRIPTION
   Failures make the script exit with code 1. Warnings are reported but do not fail the run.
   Requires PowerShell 7+. No external dependencies.
@@ -819,9 +819,11 @@ if (-not $guide) { Fail 'Connector configuration: docs/06-extensibility/connecto
 else {
   $steps = 'Prerequisites', 'Selection', 'Create', 'Access', 'Identity mapping', 'Content and aliases',
            'Semantic labels', 'Schema attributes', 'Full crawl', 'Incremental crawl', 'Discovery'
+  $checks = 'Identity mapping', 'Query', 'Semantic labels', 'Crawl', 'Access', 'Oversharing'
   $tables = [ordered]@{
     'Connector settings' = 'Step', 'Applies to', 'Path', 'Role', 'Microsoft default', 'North Star value', 'Status', 'Sources'
     'Setting rationale'  = 'Step', 'Why', 'Trade-off', 'Deviate when', 'Approver'
+    'Pre-rollout checks' = 'Check', 'Owner', 'Method', 'Pass condition', 'Evidence'
   }
   foreach ($heading in $tables.Keys) {
     $table = Get-CsrTable $guide $heading
@@ -830,31 +832,33 @@ else {
       Fail "Connector configuration: '### $heading' needs a table with columns '$($columns -join ' | ')'"
       continue
     }
+    $kind = $columns[0].ToLowerInvariant()
+    $expected = if ($kind -eq 'check') { $checks } else { $steps }
     $seen = @{}
     foreach ($row in $table.Rows) {
-      $step = $row[0]
-      if ($step -cnotin $steps) { Fail "${heading}: unknown step '$step'"; continue }
-      if ($seen.ContainsKey($step)) { Fail "${heading}: duplicate step '$step'" }
-      $seen[$step] = $true
-      if ($row.Count -ne $columns.Count) { Fail "${heading}: '$step' needs $($columns.Count) cells"; continue }
+      $key = $row[0]
+      if ($key -cnotin $expected) { Fail "${heading}: unknown $kind '$key'"; continue }
+      if ($seen.ContainsKey($key)) { Fail "${heading}: duplicate $kind '$key'" }
+      $seen[$key] = $true
+      if ($row.Count -ne $columns.Count) { Fail "${heading}: '$key' needs $($columns.Count) cells"; continue }
       for ($i = 1; $i -lt $columns.Count; $i++) {
-        if (-not $row[$i]) { Fail "${heading}: '$step' has an empty '$($columns[$i])' cell" }
+        if (-not $row[$i]) { Fail "${heading}: '$key' has an empty '$($columns[$i])' cell" }
       }
       if ($heading -eq 'Connector settings') {
         $date = [datetime]::MinValue
         if ($row[6] -notmatch '[A-Za-z].*?\b(\d{4}-\d{2}-\d{2})\b' -or
             -not [datetime]::TryParseExact($Matches[1], 'yyyy-MM-dd', [cultureinfo]::InvariantCulture, 'None', [ref]$date)) {
-          Fail "Connector settings: '$step' needs a status and valid YYYY-MM-DD verification date"
+          Fail "Connector settings: '$key' needs a status and valid YYYY-MM-DD verification date"
         }
         $ids = [regex]::Matches($row[7], '\[(S-\d{3,})\]')
-        if (-not $ids.Count) { Fail "Connector settings: '$step' cites no [S-nnn] source" }
+        if (-not $ids.Count) { Fail "Connector settings: '$key' cites no [S-nnn] source" }
         foreach ($id in $ids) {
-          if (-not $sourceIds.ContainsKey($id.Groups[1].Value)) { Fail "Connector settings: '$step' cites unknown source $($id.Value)" }
+          if (-not $sourceIds.ContainsKey($id.Groups[1].Value)) { Fail "Connector settings: '$key' cites unknown source $($id.Value)" }
         }
       }
     }
-    foreach ($step in $steps) {
-      if (-not $seen.ContainsKey($step)) { Fail "${heading}: missing step '$step'" }
+    foreach ($key in $expected) {
+      if (-not $seen.ContainsKey($key)) { Fail "${heading}: missing $kind '$key'" }
     }
   }
   $checklist = Read-Text (Join-Path $appendix 'revalidation-checklist.md')

@@ -80,6 +80,30 @@ These approvers sign off on the stated deviation, not on a change to licensing o
 - **Prebuilt federated connector:** The Search Administrator checks **Agents > Settings > Agent and plugin access** for publisher policy and **User access** for the maximum audience. An allowed publisher's connectors may already be available to all eligible users. Under **Your connections**, check individual enablement and select **Staged rollout > Add staging** for `<validation-group>` only. Individual settings can override publisher policy but cannot widen User access [S-595], [S-164]. Verify the effective audience. Test the same item live with both users and repeat after permission fixes.
 - **Cowork plugin:** The Copilot administrator opens **Agents > Tools**, selects the containing plugin and limits availability on **Users** to `<validation-group>`. Target that same group under **Installed for**. Each user must enable the plugin and complete required connector sign-in [S-126]. Installation neither grants Cowork entitlement nor approves actions. Follow [section 06 publishing controls](./publishing-and-catalog.md#publishing-controls-and-licenses).
 
+### Pre-rollout checks
+
+**Synced access permissions cannot be changed after creation** [S-331]. Check Access first. If the mode is wrong or either "Everyone" approval is missing, restrict exposure and [delete and re-create with source permissions](#configure-a-synced-connection). Wait for a successful full crawl and start all six checks again.
+
+For each connection and wave, keep all six rows in the [Controlled pilot evidence pack](../10-roadmap-maturity/evidence-packs.md#evidence-packs-controlled-pilot-gate). Record the owner, method, expected and actual results, date, evidence reference and outcome: **pass**, **fail** or **not applicable** with reason. Missing or inconclusive evidence blocks rollout.
+
+| Check | Owner | Method | Pass condition | Evidence |
+|---|---|---|---|---|
+| Access | Security and compliance reviewer | Compare **Your connections > Permissions** [S-331] and the staged audience with the decision. For federation check live source rights and effective availability [S-164], [S-595]. | Audience and access match. For "Everyone", both approvals cover the exact scope. | Decision, approvals and observed settings |
+| Crawl | Operations and support | Match the full crawl run to **Your connections** state, last sync and item and mapping errors [S-593], [S-598]. | Full crawl succeeded after the latest fix. No unresolved errors affect the test. An incremental sync alone fails. | Run type, completion time and error review |
+| Identity mapping | Platform owner | For both test users, compare source identities with mapped Entra accounts. Inspect the item's permissions and **Check user access** in Index browser [S-596]. | Both resolve correctly. A missing user is not a denial. | Mapping and effective access for each user |
+| Query | Security and compliance reviewer | Run the applicable test below in the intended experience. | Only the permitted user receives the item, or the approved "Everyone" scope test passes. | Both query results and, for "Everyone", both index checks and scope comparison |
+| Semantic labels | Platform owner | Compare the indexed `title` and `url` mappings [S-274], [S-596] with a permitted user's result. Open its link. | The correct title and URL appear and the link opens the original item. | Source item reference, rendered result and link test |
+| Oversharing | Security and compliance reviewer | Include the source in the [section 05 wave process](../05-security-compliance-responsible-ai/oversharing-remediation.md#oversharing-wave-process) for every wave the connector reaches. | The recorded closure decision covers this source and wave. | Source permission review, findings, fixes, exceptions and closure record |
+
+**Source permissions (synced or live).** Choose a restricted test item. Confirm at the source that one user can read it and the other cannot. Both must be in the same validation group with the connector available. Have each run the same query under their own identity. For federation query the source live; mark Identity mapping, Crawl and Semantic labels not applicable because there is no index [S-164]. Fail if the permitted user gets no match or the denied user sees any item text, snippet, link or citation.
+
+**Approved "Everyone" only.** Mark Identity mapping and per-user trimming not applicable, not passed. For Query, compare the configured source selection and actual indexed scope with the data owner's written confirmation and the reviewer's approval. After the full crawl, use connector-specific item IDs in **Index browser** [S-596] and separately query as a validation user. Attach both results for each ID to the Query row:
+
+- An included employee-public item must be indexed **and** returned.
+- A known harmless item outside the boundary must be **neither indexed nor returned**. Require item-level evidence of exclusion for this connection. A blank lookup, an indexing error, cumulative counts [S-598] or a search miss alone prove nothing. Even **Deny all** means the item is indexed [S-596]. If exclusion cannot be verified, stop.
+
+**Wave closure.** Attach source-native permission and owner-review evidence for external content to the [section 04 wave decision](../04-governance-operating-model/data-governance-oversight.md#oversharing-remediation-decisions-per-wave). SharePoint reports alone don't establish external permissions. Apply the [same closure criterion](../05-security-compliance-responsible-ai/oversharing-remediation.md#wave-closure-criterion): high-risk findings fixed or temporarily controlled by recorded exceptions of at most 90 days, medium and low findings assigned with due dates, and owner reviews complete. This is the evidence for [section 10's Controlled pilot governance criterion](../10-roadmap-maturity/stage-criteria.md#stage-criteria-controlled-pilot), not a substitute for the other checks.
+
 ## Diagrams
 
 ### D-06-19 – Verify source permissions before releasing indexed content
@@ -143,5 +167,5 @@ Commercial cloud. Verify availability in the target tenant and region. "Verified
 ## References
 
 - Verified 2026-12-14: [S-126] Cowork plugin management, [S-163] connector overview, [S-331] access permissions.
-- Verified 2026-12-15: [S-164] federated connectors, [S-274] deployment, [S-329] gallery, [S-330] licensing prerequisites, [S-593] connection management, [S-594] discovery, [S-595] federated availability, [S-597] staged rollout, [S-600] Microsoft-built connector catalog.
+- Verified 2026-12-15: [S-164] federated connectors, [S-274] deployment, [S-329] gallery, [S-330] licensing prerequisites, [S-593] connection management, [S-594] discovery, [S-595] federated availability, [S-596] Index browser, [S-597] staged rollout, [S-598] connection details, [S-600] Microsoft-built connector catalog.
 - Diagram assets: [S-002] (limited, archived page checked 2026-11-13), [S-558] (verified 2026-11-28), [S-559] (verified 2026-12-01). See the [source register](../12-appendix/source-register.md) for URLs and the [icon register](../12-appendix/icon-register.md) for assignments.
