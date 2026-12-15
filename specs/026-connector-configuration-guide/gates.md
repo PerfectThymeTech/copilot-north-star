@@ -65,3 +65,4 @@ on the human's behalf.
 - 2026-12-15 — paused after T006: Phase 3: User Story 1 done
 - 2026-12-15 — resumed: T007 (PR #52 comment 7718477681)
 - 2026-12-15 — implement session: T007–T009 (Phase 4: User Story 2)
+- 2026-12-15 — paused after T009: Phase 4: User Story 2 done
