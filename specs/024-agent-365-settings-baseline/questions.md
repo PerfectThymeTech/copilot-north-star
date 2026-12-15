@@ -2,10 +2,10 @@
 feature: 024-agent-365-settings-baseline
 gate: analyze
 round: 3
-status: open
+status: answered
 ---
 
-# Open question: implementation approval
+# Implementation approval
 
 Analysis pass 3 found no unresolved findings. The [spec](./spec.md#clarifications)
 records all six analysis decisions. The [plan](./plan.md) and [21 tasks](./tasks.md)
@@ -23,6 +23,4 @@ Why it matters: Approval starts implementation automatically with T001 and T002.
 | A | Approve: start implementation. |
 | B | Request changes: describe what should change. |
 
-Reply on [PR #51](https://github.com/PerfectThymeTech/copilot-north-star/pull/51)
-with `@copilot approve` or `@copilot Q1: B` followed by the requested changes.
-To answer in a live session, run `/speckit-agentic-start 24`.
+**Answer:** [@marvinbuss approved implementation on PR #51](https://github.com/PerfectThymeTech/copilot-north-star/pull/51#issuecomment-7731198874) on 2026-12-15.
