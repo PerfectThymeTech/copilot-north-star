@@ -49,7 +49,7 @@ Pages to update: [Security, compliance, and responsible AI](../05-security-compl
 - [ ] DLP for Copilot, Copilot Chat, and Cowork: status of prompt processing and external email blocking, and Cowork coverage [S-101].
 - [ ] Anthropic models: default per region and EU Data Boundary status (joins starting December 2026) [S-231], [S-238].
 - [ ] Web search data handling and the "Allow web search in Copilot" policy [S-230].
-- [ ] Cowork browsing default and settings [S-006], [S-115].
+- [ ] Cowork browsing: verify the worldwide tenant default separately from GCC, the Edge profile permission and site restrictions [S-006], [S-115], [S-657].
 - [ ] Microsoft Entra Agent ID preview items and Agent 365 licensing for agent security [S-116], [S-227].
 - [ ] E3 versus E5 split for Purview capabilities used by Copilot [S-236], [S-102].
 - [ ] ISO/IEC 42001 scope (Copilot Cowork listed or not) and Compliance Manager templates [S-234], [S-235].

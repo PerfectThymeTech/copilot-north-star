@@ -39,7 +39,8 @@ A change that adds, renames, or removes a building block, realizing product, or 
 | Approval workflow, separation of duties, and exceptions | [04 Approvals and exceptions](./04-governance-operating-model/approvals-and-exceptions.md) |
 | Governance reviews and recertification | [04 Monitoring and improvement](./04-governance-operating-model/monitoring-and-improvement.md) |
 | Security controls required before the pilot, per risk tier | [05 Control baseline](./05-security-compliance-responsible-ai/control-baseline.md) |
-| Conditional Access, devices, consent, and admin roles | [05 Identity and access](./05-security-compliance-responsible-ai/identity-and-access.md) |
+| Access defaults, devices and Cowork browser tasks | [05 Identity and access](./05-security-compliance-responsible-ai/identity-and-access.md) |
+| Conditional Access policies, agent coverage, admin roles, Privileged Identity Management and consent | [05 Identity baseline](./05-security-compliance-responsible-ai/identity-baseline.md) |
 | Security checks for agents, plugins, and MCP servers | [05 Agent and extension security](./05-security-compliance-responsible-ai/agent-and-extension-security.md) |
 | Sensitivity labels, DLP, Cowork Purview gaps, shadow AI | [05 Data protection](./05-security-compliance-responsible-ai/data-protection.md) |
 | Oversharing remediation per rollout wave | [05 Oversharing remediation](./05-security-compliance-responsible-ai/oversharing-remediation.md) |
@@ -70,7 +71,7 @@ A change that adds, renames, or removes a building block, realizing product, or 
 | Multi-Geo, data residency, and test environments | [08 Tenant and environments](./08-integration-workflows/tenant-and-environments.md) |
 | Multi-Geo add-on licensing | [03 Purchasing and bundles](./03-licensing-and-cost/purchasing-and-bundles.md) |
 | Proxy, endpoints, and blocking unapproved AI apps | [08 Network runbook](./08-integration-workflows/network-runbook.md) |
-| Tenant restrictions and Conditional Access reference | [08 Identity runbook](./08-integration-workflows/identity-runbook.md) |
+| Tenant restrictions, named locations and identity readiness checks | [08 Identity runbook](./08-integration-workflows/identity-runbook.md) |
 | Workflow design and approvals | [08 Workflow design](./08-integration-workflows/workflow-design.md) |
 | Hosting MCP servers and custom-engine agents | [08 Hosting architecture](./08-integration-workflows/hosting-architecture.md) |
 | Integration inventory and service levels | [08 Integration operations](./08-integration-workflows/integration-operations.md) |
@@ -166,7 +167,7 @@ Consolidated from each section's `Deferred detail` entries.
 | 04 | Registry review and governance operations runbooks | 04-governance-operating-model |
 | 05 | Tenant-specific label taxonomy and DLP policy catalog | 12-appendix |
 | 05 | Framework-specific control mappings and evidence templates for regulated industries | 12-appendix |
-| 05 | Tenant-specific Conditional Access values and named location ranges | organization-specific annex (outside the North Star) |
+| 05 | Tenant group IDs, application selections, sign-in evidence and named location ranges | organization-specific annex (outside the North Star) |
 | 05 | Tenant-specific incident runbooks, site remediation runbook, and responsible AI assessment templates | 12-appendix |
 | 05 | Organization-specific test cases for agents and extensions | organization-specific annex (outside the North Star) |
 | 05 | Tenant-specific Defender and Purview alert policy configuration | organization-specific annex (outside the North Star) |
@@ -182,7 +183,7 @@ Consolidated from each section's `Deferred detail` entries.
 | 07 | Localized notice texts and sending tool configuration | organization-specific annex (outside the North Star) |
 | 07 | Re-enablement record store configuration | organization-specific annex (outside the North Star) |
 | 08 | Vendor-specific connector, MCP, and ITSM configurations | organization-specific annex (outside the North Star) |
-| 08 | Tenant-specific Multi-Geo and residency configuration, Conditional Access values, and named location ranges | organization-specific annex (outside the North Star) |
+| 08 | Tenant-specific Multi-Geo and residency configuration, group IDs, named location ranges and sign-in evidence | organization-specific annex (outside the North Star) |
 | 08 | Full industry scenario and persona catalogs | organization-specific annex (outside the North Star) |
 | 08 | Workflow designs for the organization's own processes and systems | organization-specific annex (outside the North Star) |
 | 08 | Service level agreements and support contracts for custom integration components, and proxy and firewall configurations | organization-specific annex (outside the North Star) |

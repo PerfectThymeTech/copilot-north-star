@@ -3,7 +3,7 @@ title: Logical architecture
 section: 02-target-architecture
 status: foundation
 audience: [enterprise architect, platform owner, security and compliance reviewer, maker/developer]
-last-reviewed: 2026-11-26
+last-reviewed: 2026-12-15
 diagram-style: reference
 length-justification: The catalog keeps all 44 building blocks with their products, status, stage, and owning page on one page, so every architecture question starts from one table set.
 ---
@@ -70,7 +70,7 @@ Use this page to place any part of the platform: the component it belongs to, th
 | Spending policies | Access grant and budget for Cowork ([spending policy](../12-appendix/glossary.md)) | Spending policies in Microsoft 365 admin center cost management [S-045], [S-063] | GA (2026-11-24) | Controlled pilot | [Spending policy patterns](../03-licensing-and-cost/spending-policy-patterns.md); also [04](../04-governance-operating-model/policy-framework.md), [05](../05-security-compliance-responsible-ai/control-baseline.md), [10](../10-roadmap-maturity/capabilities-and-controls.md) |
 | Cowork model templates | Which models a spending policy allows ([model template](../12-appendix/glossary.md)) | Customized model templates on spending policies [S-063], [S-317] | GA (2026-11-24) | Controlled pilot | [Pilots and release timing](../11-continuous-evaluation/pilots-and-release-timing.md) |
 | Cowork plugins and skills | Plugins, custom [skills](../12-appendix/glossary.md), and Cowork connectors | Cowork plugins and skills [S-007], [S-125] | GA; MCP Requests tab preview (2026-11-19) | Controlled pilot | [Connectors and actions](../06-extensibility/connectors-and-actions.md) |
-| Cowork browsing and files | Browsing in the user's local Edge and file handling in tasks | Cowork browsing (off by default) [S-115]; Cowork file processing [S-119] | GA; labels inconsistent (2026-11-26) | Controlled pilot | [Compliance and privacy](../05-security-compliance-responsible-ai/compliance-and-privacy.md) |
+| Cowork browsing and files | Browsing in the user's local Edge and file handling in tasks | Cowork browsing [S-115]; Cowork file processing [S-119] | GA; labels inconsistent (2026-11-26) | Controlled pilot | [Compliance and privacy](../05-security-compliance-responsible-ai/compliance-and-privacy.md) |
 
 ### Logical architecture: Extensibility plane
 
