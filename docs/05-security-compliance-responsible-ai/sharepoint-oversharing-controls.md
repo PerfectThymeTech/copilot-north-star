@@ -147,7 +147,7 @@ Only unintended access to a **Confidential or higher** file puts a site in remed
 
 The **20/10/5 business-day schedule is North Star policy**. Microsoft documents no deadline or automatic expiry. A sent review stays pending until the owner completes it [S-602].
 
-**Before sending.** Check the site ownership policy report for missing owners [S-603]. If there is no owner, the security and compliance reviewer escalates immediately to the business-unit governance lead. The lead has five business days to name a new owner. Assign the owner before sending. Start this check early enough to preserve the full 20-business-day lead time; move the decision if necessary.
+**Before sending.** Check the site ownership policy report for missing owners [S-603]. If there is no owner, the security and compliance reviewer escalates immediately to the business-unit governance lead. The lead has five business days to name a new owner or have the site fixed. Assign an owner before sending. Start this check early enough to preserve the full 20-business-day lead time; move the decision if necessary. The fallback below applies even if no review could be sent.
 
 **Send at least 20 business days before the wave decision.** In the SharePoint admin center, open **Reports > Data access governance > View reports**. Choose the relevant sharing links report, *Content shared with "Everyone except external users"* or the permissions baseline. Select the affected sites > **Initiate site access review > Customize and preview email**. Give the owner the grant to check, intended audience, completion deadline and wave decision date. Confirm the dates before each **Send**: saved customizations carry over by report type [S-602].
 
@@ -157,7 +157,9 @@ The web view supports up to 100 sites at a time. For larger batches, use `Start-
 
 **Reviewer: track and escalate.** Check **Data access governance > My review requests**. For the permissions report, match the review ID in `Get-SPOSiteReview -ReportEntity PermissionedUsers` [S-600]. Record the status against each wave finding. For completed reviews capture the owner's name, completion time and comments. If delivery failed, correct the contact and resend; a failed request isn't completion [S-602].
 
-If the review is incomplete after 10 business days, escalate to the business-unit governance lead. The lead has **five business days** to name a replacement owner or have the site fixed. Keep tracking the review through escalation. If the site remains unfixed, the lead owns any temporary exception. After AI council approval, the platform owner must [apply and verify RCD or stopgap RAC](#choose-and-test-a-restriction) by the decision. The minimum schedule leaves only five business days after the lead's deadline. **Block the wave if any required review is incomplete**, even when the control works.
+If the review is incomplete after 10 business days, escalate to the business-unit governance lead. The lead has **five business days** to name a replacement owner or have the site fixed. Keep tracking the review through escalation. On the minimum schedule for a sent review, only five business days remain after the lead's deadline.
+
+**Fallback after either escalation.** If a high finding is still unfixed when the lead's five business days end, the lead owns any temporary exception. After AI council approval, the platform owner must [apply and verify timely RCD or stopgap RAC with a verified group](#choose-and-test-a-restriction) by the decision. **Block the wave until every required owner review is complete**, including a review not yet sent because the site has no owner. Effective temporary protection does not complete the review.
 
 ### Worked wave (synthetic)
 
