@@ -141,6 +141,8 @@ Sites remediated per the closure criterion feed SEC-L in [Measurement](../09-mea
 
 ## Deferred detail
 
+The [site remediation runbook](./sharepoint-oversharing-controls.md#site-remediation-runbook) is now published.
+
 - Deferred: actual site identifiers, approved groups and wave evidence (deepen in the organization-specific annex)
 
 ## Related sections
