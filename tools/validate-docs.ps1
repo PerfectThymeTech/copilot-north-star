@@ -667,11 +667,8 @@ if ($ep) {
   if ($price.Success) { Fail "engineering-projects.md P9: price pattern '$($price.Value)'" }
 }
 
-# ---------- Copilot settings register (specs/023-copilot-settings-baseline) ----------
-# Reads the register's two tables and the revalidation checklist; each failure names its check (R1 to R7) and the setting.
-$csrPath = Join-Path $docs '05-security-compliance-responsible-ai/copilot-settings-baseline.md'
-$csr = Read-Text $csrPath
-function Get-CsrTable([string]$text, [string]$heading) {
+# Unlike Get-TableRows, keep the header and never borrow a table from a later heading.
+function Get-SectionTable([string]$text, [string]$heading) {
   $hm = [regex]::Match($text, "(?m)^###\s+$([regex]::Escape($heading))\s*\r?$")
   if (-not $hm.Success) { return $null }
   $rest = $text.Substring($hm.Index + $hm.Length)
@@ -692,6 +689,11 @@ function Get-CsrTable([string]$text, [string]$heading) {
   }
   return @{ Header = $header; Rows = @($rows) }
 }
+
+# ---------- Copilot settings register (specs/023-copilot-settings-baseline) ----------
+# Reads the register's two tables and the revalidation checklist; each failure names its check (R1 to R7) and the setting.
+$csrPath = Join-Path $docs '05-security-compliance-responsible-ai/copilot-settings-baseline.md'
+$csr = Read-Text $csrPath
 if (-not $csr) { Fail 'Copilot settings register R1: docs/05-security-compliance-responsible-ai/copilot-settings-baseline.md is missing' }
 else {
   $csrStages = @('Foundation', 'Controlled pilot', 'Production', 'Scale')
@@ -705,7 +707,7 @@ else {
   }
   $csrTables = @{}
   foreach ($h in $csrSpecs.Keys) {
-    $tb = Get-CsrTable $csr $h
+    $tb = Get-SectionTable $csr $h
     $want = $csrSpecs[$h]
     if ($null -eq $tb -or $null -eq $tb.Header) { Fail "Copilot settings register R1: the page has no table under '### $h'"; continue }
     if (($tb.Header -join '|') -cne ($want -join '|')) { Fail "Copilot settings register R1: the table under '### $h' has the columns '$($tb.Header -join ' | ')' (required: '$($want -join ' | ')')"; continue }
@@ -807,6 +809,53 @@ else {
       foreach ($n in $csrNames) {
         $c7 = @($boxes | Where-Object { $_.StartsWith("${n}:", [System.StringComparison]::Ordinal) }).Count
         if ($c7 -ne 1) { Fail "Copilot settings register R7: '$n' has $c7 checkboxes starting with '${n}:' under '## Copilot settings register items' (exactly one)" }
+      }
+    }
+  }
+}
+
+# ---------- Identity baseline (specs/028-identity-baseline) ----------
+$identity = Read-Text (Join-Path $docs '05-security-compliance-responsible-ai/identity-baseline.md')
+$policies = Get-SectionTable $identity 'Reference Conditional Access policies'
+$policyColumns = 'Policy', 'Assignments', 'Exclusions', 'Resources', 'Conditions', 'Grant', 'Session',
+  'Foundation', 'Controlled pilot', 'Production', 'Scale', 'License', 'E3 fallback', 'Status and date', 'Sources'
+if (-not $identity) { Fail 'Identity I1: identity-baseline.md is missing' }
+elseif (-not $policies -or ($policies.Header -join '|') -cne ($policyColumns -join '|')) {
+  Fail 'Identity I1: missing Reference Conditional Access policies heading or incorrect table header'
+}
+else {
+  if ($identity -notmatch '(?m)^### Recommendation rationale\s*$') { Fail 'Identity I1: missing Recommendation rationale' }
+  $byPolicy = @{}
+  foreach ($row in $policies.Rows) {
+    $name = $row[0].Trim('`') -replace '^<prefix>-', ''
+    if ($row.Count -ne $policyColumns.Count -or ($row -contains '')) { Fail "Identity I1: $name has missing or extra fields"; continue }
+    if ($row[0] -cnotmatch '^`<prefix>-[^`]+`$') { Fail "Identity I1: invalid policy name $($row[0])" }
+    if ($byPolicy.ContainsKey($name)) { Fail "Identity I1: duplicate policy $name" }
+    $byPolicy[$name] = $row
+    foreach ($state in $row[7..10]) {
+      if ($state -cnotin 'Report-only', 'On', 'Not created') { Fail "Identity I1: $name has invalid stage state '$state'" }
+    }
+    $date = [datetime]::MinValue
+    if ($row[13] -notmatch '^(Verified|Preview|Limited) (\d{4}-\d\d-\d\d)$' -or
+        -not [datetime]::TryParseExact($Matches[2], 'yyyy-MM-dd', $null, 'None', [ref]$date)) { Fail "Identity I1: $name needs dated status" }
+    if ($row[14] -notmatch '\[(S-\d{3,})\]' -or -not $sourceIds.ContainsKey($Matches[1])) { Fail "Identity I1: $name needs a registered source" }
+  }
+
+  $emergency = '`<emergency-access-accounts>`'
+  $external = 'All guests and external users'
+  # Compare the six configuration fields, not explanatory prose or citations.
+  $riskScopes = @{
+    'Users-SignInRisk' = 'All users', $emergency, 'All resources', 'Medium and High sign-in risk', 'MFA strength', 'Every time'
+    'Internal-UserRisk' = 'All users', "$emergency; $external", 'All resources', 'High user risk', 'Require risk remediation (MFA strength)', 'Every time (automatic)'
+    'External-UserRisk' = $external, $emergency, 'All resources', 'High user risk', 'Block', 'None (blocked)'
+  }
+  $requiredPolicies = 'Copilot-MFA-Device', 'Admins-AllResources-PhishResistantMFA-Device', 'Agents-AllResources-BlockUnapproved',
+    'Agents-AllResources-BlockHighRisk', 'AgentUsers-AllResources-BlockRisk', 'Exception-<name>'
+  foreach ($name in ($requiredPolicies + $riskScopes.Keys)) {
+    if (-not $byPolicy.ContainsKey($name)) { Fail "Identity I1: missing policy $name"; continue }
+    if ($riskScopes.ContainsKey($name)) {
+      foreach ($i in 1..6) {
+        if ($byPolicy[$name][$i] -ne $riskScopes[$name][$i - 1]) { Fail "Identity I1: $name has incorrect $($policyColumns[$i])" }
       }
     }
   }

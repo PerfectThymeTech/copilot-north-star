@@ -62,3 +62,5 @@ on the human's behalf.
 - 2026-12-15 — resumed: T002
 - 2026-12-15 — implement session: T002–T002 (Phase 2: Foundational prerequisites)
 - 2026-12-15 — paused after T002: Phase 2: Foundational prerequisites done
+- 2026-12-15 — resumed: T003
+- 2026-12-15 — implement session: T003–T006 (Phase 3: User Story 1 — Configure the policies (P1, MVP))
