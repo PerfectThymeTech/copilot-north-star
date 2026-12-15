@@ -1644,3 +1644,16 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Other apps can require compliant devices under the fallback. Weekly E3 review cannot enforce risk policies. E3 plus Agent 365 without P2 blocks even approved app-only agents from pilot and admits no agent users.
 - **Affects**: 05-security-compliance-responsible-ai (D-05-25, D-05-26), 08-integration-workflows
 - **Sources**: [S-113], [S-114], [S-244], [S-312], [S-322], [S-618], [S-619], [S-622], [S-623], [S-627], [S-629], [S-630], [S-637]
+
+## DR-146 – Admin roles and activation limits
+
+- **Status**: accepted
+- **Date**: 2026-12-15
+- **Context**: A single admin role per product overgrants access. An AI Administrator can change who requests a spending policy but can't create one. Designating a consent reviewer doesn't authorize a grant. E3 without Privileged Identity Management (PIM) can't enforce activation limits.
+- **Options considered**: Standing product administrators; one activation window for every role; task-specific roles with shorter, independently approved activation for the two most privileged roles.
+- **Decision**: The AI council approves holders against the section 05 [admin task matrix](../05-security-compliance-responsible-ai/identity-baseline.md#admin-tasks). Use readers for inspection and Global Administrator only where Learn requires it. Separate spending policy creation from edits, registration from consent, and workflow setup from grants.
+  - With PIM, make assignments eligible for 12 months. Require MFA and justification on activation. Limit activation to four hours, except Global Administrator and Privileged Role Administrator: one hour with independent approval from `<pim-approvers>`. Activate Purview DLP access through group membership. Review access quarterly.
+  - Without PIM, review named active non-Global Administrator assignments manually each quarter. Block routine Global Administrator work until licensed, including enabling the consent workflow and granting Microsoft Graph application permissions in it. Reserve both emergency accounts for recovery.
+- **Consequences**: Some changes require multiple operators. Approval delays and licensing gaps can postpone work; neither manual review nor an emergency account substitutes for activation.
+- **Affects**: 05-security-compliance-responsible-ai (D-05-06, D-05-25, D-05-26), 12-appendix (engineering projects)
+- **Sources**: [S-064], [S-084], [S-095], [S-101], [S-591], [S-635], [S-638], [S-639], [S-640], [S-641], [S-642], [S-643], [S-644], [S-649]

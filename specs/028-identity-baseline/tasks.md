@@ -35,7 +35,7 @@
 
 - [X] T009 [US3] Move the role table from `docs/05-security-compliance-responsible-ai/identity-and-access.md` to `docs/05-security-compliance-responsible-ai/identity-baseline.md` and cover every FR-009 task, read scope, escalation reason, profiles and rationale. Apply [data-model.md](data-model.md) `Admin task.operation`, `Admin task.activation profile`, `Admin task.E3 outcome`, `Activation profile.profile name`, `Activation profile.assignment type and expiry`, `Activation profile.maximum activation`, `Activation profile.approvers` and `Activation profile.review cadence`. Include blocked Global Administrator tasks, recovery-only accounts and PIM prerequisites. Register new citations in `docs/12-appendix/source-register.md`. (FR-005/006/009/010)
 - [X] T010 [P] [US3] Keep overview defaults and device guidance, correct preview labels and narrow Deferred detail in `docs/05-security-compliance-responsible-ai/identity-and-access.md`. Link the baseline and align the 05/08 lookup and follow-up rows in `docs/contributing.md`. (FR-013/017)
-- [ ] T011 [P] [US3] Record role and activation decisions in `docs/12-appendix/decision-log.md` and link them in `docs/05-security-compliance-responsible-ai/identity-baseline.md`. Align manual reviews and blocked tasks in `docs/12-appendix/engineering-projects.md`. (FR-010/019)
+- [X] T011 [P] [US3] Record role and activation decisions in `docs/12-appendix/decision-log.md` and link them in `docs/05-security-compliance-responsible-ai/identity-baseline.md`. Align manual reviews and blocked tasks in `docs/12-appendix/engineering-projects.md`. (FR-010/019)
 
 ## Phase 6: User Story 4 — Route consent requests (P3)
 
