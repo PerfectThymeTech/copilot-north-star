@@ -12,7 +12,9 @@ Expect exit 0 after implementation. In a disposable copy of the documentation
 and validator under a temporary directory, use the validator's `-Root` option.
 Revert each mutation before the next. Remove a policy row (A1), duplicate a
 rationale key (A2), then remove a date and a revalidation checkbox separately
-(A3). Add an extra action A11 (A1). Try an *Unverified* license and status
+(A3). Add an extra action A11 (A1). Remove R20 from Roles, Rationale and
+Permissions and remove its checklist entry in the same mutation: A1 must
+still report R20 missing. Repeat with R15. Try an *Unverified* license and status
 on one key with the evidence required by the contract. Expect a pass, then
 remove the tenant check, fallback or one field's checklist mention separately
 (A3). Each failure must identify the key. The untouched copy must pass.

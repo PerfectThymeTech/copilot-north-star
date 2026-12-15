@@ -883,7 +883,10 @@ else {
     if ($isValues) {
       $prefix, $count = $ranges[$name]
       $required = @(1..$count | ForEach-Object { '{0}{1:00}' -f $prefix, $_ })
-      if ($name -eq 'Roles') { $required += @($keys[$name] -cmatch '^R[1-9][0-9]$') }
+      if ($name -eq 'Roles') {
+        $required += 'R15', 'R20'
+        $required += @($keys[$name] -cmatch '^R[1-9][0-9]$' | Where-Object { $_ -cnotin $required })
+      }
       Test-AgentRegisterKeys $keys[$name] $required A1 $heading
     }
   }
