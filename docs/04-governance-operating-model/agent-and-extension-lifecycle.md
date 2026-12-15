@@ -43,7 +43,7 @@ Agent 365 governance moves from visibility to accountability (an owner per agent
 
 ### Lifecycle: third-party and partner agents
 
-They use the same criteria, are never below Medium, and pass a vendor review before the platform owner makes them available ([risk tiers](./risk-tiers.md)). Partner agents are registered and observable in Agent 365 [S-097]. Publisher verification beyond the "certified external publishers" category is not documented by Microsoft (verified 2026-11-16) [S-084].
+They use the same criteria, are never below Medium, and pass a vendor review before the platform owner makes them available ([risk tiers](./risk-tiers.md)). Partner agents are registered and observable in Agent 365 [S-097]. The *built by external publishers* option (verified 2026-12-15) [S-087] doesn't replace publisher verification. See [Agent 365 settings S03–S04](./agent-365-settings.md#agent-365-settings).
 
 ### Lifecycle: licensing boundary
 

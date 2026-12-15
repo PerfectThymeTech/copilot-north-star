@@ -50,7 +50,7 @@ When separation of duties blocks the normal approver, the Copilot center of exce
 ### Risk tier rules for preview and third parties
 
 - **Preview rule**: a High-tier request must not rely solely on a preview or cloud-limited governance feature, such as the MCP server Requests tab (preview, verified 2026-11-16) [S-084]. At least one generally available control or a documented manual control must also apply.
-- **Third-party rule**: partner and third-party agents are classified with the same criteria and are never below Medium. Before availability, a vendor review covers data handling, permissions, publisher verification, and support. Admins can limit access to Microsoft, your organization, or certified external publishers [S-084], and partner agents appear in the registry [S-097]. Publisher verification beyond the "certified external publishers" category is not documented by Microsoft (verified 2026-11-16).
+- **Third-party rule**: partner and third-party agents are classified with the same criteria and are never below Medium. Before availability, a vendor review covers data handling, permissions, publisher verification, and support. Partner agents appear in the registry [S-097]. The *built by external publishers* option (verified 2026-12-15) [S-087] identifies origin, not evidence of vendor review. Apply [Agent 365 settings S03–S04](./agent-365-settings.md#agent-365-settings) before granting access.
 
 ### Risk tier mapping from certification tiers
 
@@ -155,6 +155,7 @@ Control configuration per tier: [Security, compliance, and responsible AI](../05
 - [S-073] Microsoft Power Platform icons: https://learn.microsoft.com/en-us/power-platform/guidance/icons
 - [S-082] Agent Registry in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview
 - [S-084] Manage plugins, skills, and MCP servers in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
+- [S-087] Agent settings in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-settings
 - [S-090] Agents admin guide for Microsoft 365: https://learn.microsoft.com/en-us/microsoft-365/copilot/agent-essentials/m365-agents-admin-guide
 - [S-097] Ecosystem partner agents available in Agent 365: https://learn.microsoft.com/en-us/microsoft-agent-365/third-party-agents
 - [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
