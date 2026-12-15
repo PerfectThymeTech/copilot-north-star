@@ -77,3 +77,7 @@ Restoring the original page byte for byte gave exit 0, no failures and no warnin
 ## Connector setup review evidence (2026-12-15)
 
 In a disposable copy, the old validator passed without the guide link. I4 now fails once if only the shared consent link is removed or moved into synced setup. Restoring it before both paths passed with no warnings. For [V5](quickstart.md), the rendered MCP, connector overview and shared setup links all reached the same section 05 workflow and checklist. The walkthrough confirmed the ordinary grant role, prior AI council approval and Global Administrator for Graph application grants, and no grant for missing evidence, missing approval or a request expired after 14 days. The section 08 procedure and readiness rows still link to the policy table.
+
+## FR-009 task coverage review evidence (2026-12-15)
+
+Removing only `Set Copilot in Teams meeting policies` in a disposable copy left the Standard profile, Workload rationale and other operations intact. The previous validator passed. The updated I3 returned exit 1 with one failure: `Identity I3: missing admin task area: Teams policies for Copilot`. Renaming the operation to `Manage Teams meeting policies for Copilot` passed, as did restoring the original page byte for byte (exit 0, no warnings). [V4](quickstart.md) checks that the matched operations actually cover each area.

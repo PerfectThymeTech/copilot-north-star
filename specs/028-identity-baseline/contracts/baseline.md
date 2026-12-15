@@ -35,7 +35,7 @@ Add scoped failures alongside the existing register checks. Reuse `Read-Text`, `
 
 - **I1**: page, headings, policy schema, nine required policy patterns, unique names, populated cells, valid stage states, dated status and registered source per row. Require separate all-user sign-in risk, internal High user risk remediation and guest/external High user risk block rows. Reject missing or overlapping user risk scopes, swapped grants or incorrect session controls (remove the block, omit the internal row's guest/external exclusion or swap the grants).
 - **I2**: enforce separate app-only rows On from Controlled pilot, High-risk scope includes approved agents, no unlicensed approval exclusions, and agent-user enforcement only from Production (move High risk to Production or drop the fallback).
-- **I3**: task and profile keys resolve, required settings and consent evidence exist, and recommendation keys cover the rows (break a profile reference or remove a rationale).
-- **I4**: required inbound links and anchors exist in the correct sections; reject the old runbook policy table and old identity role table (remove just the connector link). Keep global identifier, citation, diagram and icon checks intact.
+- **I3**: every FR-009 area has an operation, task and profile keys resolve, required settings and consent evidence exist, and recommendation keys cover the rows (remove only the Teams policy operation, break a profile reference or remove a rationale).
+- **I4**: required inbound links and anchors exist in the correct sections; reject the old runbook policy table and old identity role table (remove just the connector overview link or just the guide's shared consent link before synced and live setup). Keep global identifier, citation, diagram and icon checks intact.
 
 Manual checks in [quickstart](../quickstart.md) cover factual accuracy, diagram meaning, readability and decision quality; do not match whole prose sentences in the validator.

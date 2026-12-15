@@ -970,6 +970,35 @@ foreach ($key in 'Standard', 'Group', 'Restricted') {
 if ($pim -and ($pim.Body -notmatch '\bMFA\b' -or $pim.Body -notmatch '\bjustification\b')) {
   Fail 'Identity I3: missing MFA or justification for activation'
 }
+
+# FR-009: check operation subjects, not incidental mentions in the other columns.
+$taskAreas = [ordered]@{
+  'Copilot settings' = '^(?=.*\bCopilot\b).*\bsettings\b'
+  'Cowork spending policies' = '^(?=.*\bCowork\b).*\bspending polic(?:y|ies)\b'
+  'Agent 365 settings' = '^(?=.*\bAgent 365\b).*\bsettings\b'
+  'Agent management' = '\bagent owners?\b|\b(?:approve|block|assign|manage)\b.*\bagents?\b(?! 365)'
+  'Plugins' = '\bplugins?\b'
+  'Skills' = '\bskills?\b'
+  'MCP servers' = '\bMCP servers?\b'
+  'Copilot connectors' = '\bconnectors?\b'
+  'Copilot DLP' = '^(?=.*\bCopilot\b).*\b(?:DLP|data loss prevention)\b'
+  'Teams policies for Copilot' = '^(?=.*\bTeams\b)(?=.*\bCopilot\b).*\bpolic(?:y|ies)\b'
+  'Cloud Policy' = '\bCloud Polic(?:y|ies)\b'
+  'Conditional Access including agents' = '^(?=.*\bagents?\b).*\bConditional Access\b'
+  'ID Protection' = '\bID Protection\b'
+  'Agent risk' = '\bagent risk\b|\brisky agents?\b'
+  'User consent' = '\buser consent\b'
+  'Admin consent workflow' = '^(?=.*\bworkflow\b).*\badmin consent\b'
+}
+foreach ($area in $taskAreas.Keys) {
+  if ($operations.Count -and -not ($operations.Keys -match $taskAreas[$area])) {
+    Fail "Identity I3: missing admin task area: $area"
+  }
+}
+if ($operations.Count -and -not ($operations.Values | Where-Object { $_[1] -match '\bReader$' -and $_[0] -match '\b(review|inspect|audit|read[- ]only)\b' })) {
+  Fail 'Identity I3: missing admin task area: Read-only review'
+}
+
 foreach ($row in $operations.Values) {
   $expected = switch ($row[1]) {
     'Global Administrator' { 'Restricted' }
