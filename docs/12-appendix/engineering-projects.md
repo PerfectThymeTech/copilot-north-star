@@ -87,7 +87,7 @@ Every active project once, in id order; the id links to its entry.
 
 | Field | Value |
 |---|---|
-| Gaps | [Data governance oversight](../04-governance-operating-model/data-governance-oversight.md): assessment results expire after 30 days; [Oversharing remediation](../05-security-compliance-responsible-ai/oversharing-remediation.md): custom assessments beyond the top 100 sites; [Evidence packs](../10-roadmap-maturity/evidence-packs.md): DSPM export before expiry; [Maturity assessment](../10-roadmap-maturity/maturity-assessment.md): assessment results expire after 30 days; [Stage criteria](../10-roadmap-maturity/stage-criteria.md): oversharing assessment, pilot oversharing remediated, including the sources of pilot connectors |
+| Gaps | [Data governance oversight](../04-governance-operating-model/data-governance-oversight.md): assessment results expire after 30 days; [Oversharing remediation](../05-security-compliance-responsible-ai/oversharing-remediation.md): custom assessments beyond the top 100 sites; [Evidence packs](../10-roadmap-maturity/evidence-packs.md): DSPM export before expiry; [Maturity assessment](../10-roadmap-maturity/maturity-assessment.md): assessment results expire after 30 days; [Stage criteria](../10-roadmap-maturity/stage-criteria.md): oversharing assessment, pilot oversharing remediated, including the [sources of pilot connectors](../06-extensibility/connector-configuration-guide.md#pre-rollout-checks) |
 | Outcome | Every wave site is assessed for oversharing and remediated, with progress tracked per site. |
 | Component | Control plane |
 | Workstream | Security and compliance |

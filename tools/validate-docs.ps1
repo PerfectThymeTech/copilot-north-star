@@ -11,7 +11,8 @@
   'How this repository is built' process section; specs/013-main-readme), and
   the icon register and icon checks (specs/014-icon-coverage), and the engineering projects
   page, checked like a section page plus its portfolio rules (specs/015-engineering-projects),
-  and the Copilot settings register checks R1 to R7 (specs/023-copilot-settings-baseline).
+  the Copilot settings register checks R1 to R7 (specs/023-copilot-settings-baseline),
+  and connector settings and pre-rollout checks (specs/026-connector-configuration-guide).
 .DESCRIPTION
   Failures make the script exit with code 1. Warnings are reported but do not fail the run.
   Requires PowerShell 7+. No external dependencies.
@@ -1099,6 +1100,88 @@ if ($runbook -match '(?m)^\s*\|\s*Policy( name)?\s*\|\s*(Users or groups|Assignm
 }
 $identityAnchors = foreach ($match in [regex]::Matches([string]$identity, '(?m)^#{1,6} (.+)$')) {
   $match.Groups[1].Value.Trim().ToLowerInvariant() -replace '[^\w -]', '' -replace ' ', '-'
+}
+
+# ---------- Connector configuration guide (specs/026-connector-configuration-guide) ----------
+$guidePath = '06-extensibility/connector-configuration-guide.md'
+$guide = Read-Text (Join-Path $docs $guidePath)
+if (-not $guide) { Fail 'Connector configuration: docs/06-extensibility/connector-configuration-guide.md is missing or empty' }
+else {
+  $stageCriteria = '10-roadmap-maturity/stage-criteria.md'
+  $inboundPages = @(
+    '05-security-compliance-responsible-ai/oversharing-remediation.md'
+    '06-extensibility/index.md'
+    '06-extensibility/connectors-and-actions.md'
+    '08-integration-workflows/reference-designs.md'
+    $stageCriteria
+  )
+  foreach ($path in $inboundPages) {
+    $content = [string](Read-Text (Join-Path $docs $path)) -replace '(?s)```.*?```|<!--.*?-->', ''
+    $location = ''
+    if ($path -ceq $stageCriteria) {
+      $location = ' in the Controlled pilot Governance row'
+      $pilot = Get-SectionTable $content 'Stage criteria: Controlled pilot'
+      $content = if ($pilot) {
+        ($pilot.Rows | Where-Object { $_[0] -ceq 'Governance' } | ForEach-Object { $_ -join '|' }) -join "`n"
+      }
+    }
+    $target = if ($path.StartsWith('06-extensibility/', [System.StringComparison]::Ordinal)) {
+      './connector-configuration-guide.md'
+    } else { "../$guidePath" }
+    if ($content -cnotmatch ('(?<!!)\[[^\]\r\n]+\]\(' + [regex]::Escape($target) + '(#[^)\s]+)?\)')) {
+      Fail "Connector configuration: docs/$path is missing the guide link$location"
+    }
+  }
+  $steps = 'Prerequisites', 'Selection', 'Create', 'Access', 'Identity mapping', 'Content and aliases',
+           'Semantic labels', 'Schema attributes', 'Full crawl', 'Incremental crawl', 'Discovery'
+  $checks = 'Identity mapping', 'Query', 'Semantic labels', 'Crawl', 'Access', 'Oversharing'
+  $tables = [ordered]@{
+    'Connector settings' = 'Step', 'Applies to', 'Path', 'Role', 'Microsoft default', 'North Star value', 'Status', 'Sources'
+    'Setting rationale'  = 'Step', 'Why', 'Trade-off', 'Deviate when', 'Approver'
+    'Pre-rollout checks' = 'Check', 'Owner', 'Method', 'Pass condition', 'Evidence'
+  }
+  foreach ($heading in $tables.Keys) {
+    $table = Get-SectionTable $guide $heading
+    $columns = $tables[$heading]
+    if (-not $table -or ($table.Header -join '|') -cne ($columns -join '|')) {
+      Fail "Connector configuration: '### $heading' needs a table with columns '$($columns -join ' | ')'"
+      continue
+    }
+    $kind = $columns[0].ToLowerInvariant()
+    $expected = if ($kind -eq 'check') { $checks } else { $steps }
+    $seen = @{}
+    foreach ($row in $table.Rows) {
+      $key = $row[0]
+      if ($key -cnotin $expected) { Fail "${heading}: unknown $kind '$key'"; continue }
+      if ($seen.ContainsKey($key)) { Fail "${heading}: duplicate $kind '$key'" }
+      $seen[$key] = $true
+      if ($row.Count -ne $columns.Count) { Fail "${heading}: '$key' needs $($columns.Count) cells"; continue }
+      for ($i = 1; $i -lt $columns.Count; $i++) {
+        if (-not $row[$i]) { Fail "${heading}: '$key' has an empty '$($columns[$i])' cell" }
+      }
+      if ($heading -eq 'Connector settings') {
+        $date = [datetime]::MinValue
+        if ($row[6] -notmatch '[A-Za-z].*?\b(\d{4}-\d{2}-\d{2})\b' -or
+            -not [datetime]::TryParseExact($Matches[1], 'yyyy-MM-dd', [cultureinfo]::InvariantCulture, 'None', [ref]$date)) {
+          Fail "Connector settings: '$key' needs a status and valid YYYY-MM-DD verification date"
+        }
+        $ids = [regex]::Matches($row[7], '\[(S-\d{3,})\]')
+        if (-not $ids.Count) { Fail "Connector settings: '$key' cites no [S-nnn] source" }
+        foreach ($id in $ids) {
+          if (-not $sourceIds.ContainsKey($id.Groups[1].Value)) { Fail "Connector settings: '$key' cites unknown source $($id.Value)" }
+        }
+      }
+    }
+    foreach ($key in $expected) {
+      if (-not $seen.ContainsKey($key)) { Fail "${heading}: missing $kind '$key'" }
+    }
+  }
+  $checklist = Read-Text (Join-Path $appendix 'revalidation-checklist.md')
+  $section = Get-Block ($checklist -split "`r?`n") 'Connector configuration items'
+  foreach ($step in $steps) {
+    $count = [regex]::Matches($section, "(?m)^- \[[ xX]\] $([regex]::Escape($step)):[ \t]+\S").Count
+    if ($count -ne 1) { Fail "Connector configuration items: '$step' has $count revalidation checkboxes (expected one)" }
+  }
 }
 
 # ---------- Links, source ids, content safety (all pages) ----------

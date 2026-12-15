@@ -1052,7 +1052,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Cowork sign-ins meet the same multifactor authentication and compliant device policy; revalidate the host app's relation to the Office 365 app group.
 - **Affects**: 05-security-compliance-responsible-ai, 08-integration-workflows
 - **Sources**: [S-312], [S-113]
-- **Amended by**: DR-145 (2026-12-15)
+- **Amended by**: DR-148 (2026-12-15)
 
 ## DR-096 – KPI catalog: measures, owners, and source of record
 
@@ -1632,18 +1632,22 @@ Architecture and policy decisions, including differences found between the resea
 - **Affects**: 05-security-compliance-responsible-ai (Copilot settings baseline, control baseline), 12-appendix (revalidation checklist, engineering projects)
 - **Sources**: [S-223], [S-486], [S-573], [S-575], [S-576], [S-577], [S-580], [S-581], [S-582], [S-584], [S-587]
 
-## DR-145 – Conditional Access by token subject
+## DR-145 – Prove connector access before widening the audience
 
 - **Status**: accepted
 - **Date**: 2026-12-15
-- **Context**: DR-095 requires Cowork coverage but the Office 365 app list doesn't prove it. A human policy misses agent users, and a single agent block with approved exclusions cannot stop an approved identity at High risk.
-- **Options considered**: Keep the section 08 examples; rely on suite membership and one agent block; publish one section 05 reference set with explicit resource and subject checks.
-- **Decision**: Section 05 owns the [reference policies](../05-security-compliance-responsible-ai/identity-baseline.md#reference-conditional-access-policies); section 08 owns operational readiness. Keep DR-095's two targets. If the worldwide host app can't be selected by ID, require All resources for the same cohort, record the expanded scope and verify impact and audience before enforcement.
-  - Require MFA and compliance for users, phishing-resistant MFA and compliance for admins. Separate sign-in risk from internal user remediation and the external user block. Exclude recovery accounts. Exceptions expire.
-  - After Foundation report-only review, enforce from Controlled pilot. Keep agent approval and High risk independent: no approval exclusions without active risk enforcement. Agent users have a separate block from Production. Agent risk and agent-user targeting are preview (verified 2026-12-15).
-- **Consequences**: Other apps can require compliant devices under the fallback. Weekly E3 review cannot enforce risk policies. E3 plus Agent 365 without P2 blocks even approved app-only agents from pilot and admits no agent users.
-- **Affects**: 05-security-compliance-responsible-ai (D-05-25, D-05-26), 08-integration-workflows
-- **Sources**: [S-113], [S-114], [S-244], [S-312], [S-322], [S-618], [S-619], [S-622], [S-623], [S-627], [S-629], [S-630], [S-637]
+- **Context**: DR-085 sets the pattern, but limiting a pilot audience does not prove which items each user can read. A synced connection's access mode cannot be edited after creation [S-331], and incremental crawls miss permission changes [S-274].
+- **Options considered**: Accept setup defaults and release to everyone, rely on incremental crawls alone, or verify access in stages and refresh permissions on a schedule. The first risks oversharing before detection; the second can leave revoked access in the index.
+- **Decision**: Apply these North Star defaults to the first connections:
+  - **Setup**: Check licensing, source ownership and [risk tier](../04-governance-operating-model/risk-tiers.md) before deployment. Use synced connections for searchable content and federated lookups for live data under the user's identity [S-163], [S-164]. Give any ingestion account only the permissions it needs. Its application owner rotates the credential and keeps it in a vault.
+  - **Access**: In Custom setup, select "Only users with access to the content" [S-274]. After creation, verify that Your connections > Permissions shows "Only people with access to this data source" [S-331], and test the default identity mapping. The security and compliance reviewer must approve access or mapping changes that widen visibility, in addition to [tier approval](../04-governance-operating-model/approvals-and-exceptions.md#approval-workflow-by-tier). Never make sensitive properties retrievable, even by exception.
+  - **Everyone**: If permissions cannot be mapped, consider this exception only for content below High sensitivity. Before creation, the source data owner must confirm in writing that every employee can already read every included item. The security and compliance reviewer must then approve that scope. Record both decisions. If the conditions fail, use an approved live lookup or omit the source. A scope change invalidates the evidence; widening the audience never grants this exception.
+  - **Crawls**: Run a daily full crawl for synced connections to limit the delay after access revocation. Keep Microsoft's default incremental schedule where supported. Only the security and compliance reviewer can sign off on a weekly exception, and only when a large or rate-limited source cannot sustain daily crawls. The platform owner approves timing changes within the cadence. After a permission fix, verify a successful full crawl and retest. For live lookups, retest directly.
+  - **Release**: Start with a validation group in Controlled pilot. Have two group members query the same item: only the one with source access may receive it. For approved "Everyone" connections, instead prove that an included item is returned and a harmless excluded item is neither indexed nor returned. The reviewer must confirm all applicable checks and [wave closure](../05-security-compliance-responsible-ai/oversharing-remediation.md#wave-closure-criterion) covering the source before the pilot wave. From Production, the platform owner reviews pilot results and repeats checks before each wider release. Missing evidence blocks expansion.
+  - **Evidence**: Keep one decision per connection in the organization's governance record, not in Git. Record the source, application and data owners, pattern, tier and approval, region, classification, approved content scope, access mode, identity mapping, retrievable properties, crawl schedule, audience and wave. Link test evidence and approvals, never credentials. For each [exception](../04-governance-operating-model/approvals-and-exceptions.md#exception-process), record the owner, rationale, compensating controls, approver and expiry (at most 90 days). Reviewer sign-off does not replace the AI council's exception approval.
+- **Consequences**: Staging adds review time and daily full crawls increase source load. Permission changes can wait up to one day for the next scheduled full crawl (seven days with the exception), plus processing, delays and retries. For the wrong access mode, restrict exposure, delete and verify deletion, then re-create with explicit permissions in Custom setup [S-331]. Start again with the validation group, a full crawl and fresh evidence.
+- **Affects**: 04-governance-operating-model, 05-security-compliance-responsible-ai, 06-extensibility, 08-integration-workflows, 10-roadmap-maturity, 11-continuous-evaluation
+- **Sources**: [S-163], [S-164], [S-274], [S-331] (verified 2026-12-14)
 
 ## DR-146 – Admin roles and activation limits
 
@@ -1668,3 +1672,16 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Internal apps may need review. Missing evidence or approval prevents a grant. Expired requests need resubmission, even if tier review is still underway.
 - **Affects**: 05-security-compliance-responsible-ai, 06-extensibility
 - **Sources**: [S-084], [S-109], [S-643], [S-644], [S-645], [S-651], [S-652]
+
+## DR-148 – Conditional Access by token subject
+
+- **Status**: accepted
+- **Date**: 2026-12-15
+- **Context**: DR-095 requires Cowork coverage but the Office 365 app list doesn't prove it. A human policy misses agent users, and a single agent block with approved exclusions cannot stop an approved identity at High risk.
+- **Options considered**: Keep the section 08 examples; rely on suite membership and one agent block; publish one section 05 reference set with explicit resource and subject checks.
+- **Decision**: Section 05 owns the [reference policies](../05-security-compliance-responsible-ai/identity-baseline.md#reference-conditional-access-policies); section 08 owns operational readiness. Keep DR-095's two targets. If the worldwide host app can't be selected by ID, require All resources for the same cohort, record the expanded scope and verify impact and audience before enforcement.
+  - Require MFA and compliance for users, phishing-resistant MFA and compliance for admins. Separate sign-in risk from internal user remediation and the external user block. Exclude recovery accounts. Exceptions expire.
+  - After Foundation report-only review, enforce from Controlled pilot. Keep agent approval and High risk independent: no approval exclusions without active risk enforcement. Agent users have a separate block from Production. Agent risk and agent-user targeting are preview (verified 2026-12-15).
+- **Consequences**: Other apps can require compliant devices under the fallback. Weekly E3 review cannot enforce risk policies. E3 plus Agent 365 without P2 blocks even approved app-only agents from pilot and admits no agent users.
+- **Affects**: 05-security-compliance-responsible-ai (D-05-25, D-05-26), 08-integration-workflows
+- **Sources**: [S-113], [S-114], [S-244], [S-312], [S-322], [S-618], [S-619], [S-622], [S-623], [S-627], [S-629], [S-630], [S-637]
