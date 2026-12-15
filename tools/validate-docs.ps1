@@ -849,13 +849,52 @@ else {
     'Internal-UserRisk' = 'All users', "$emergency; $external", 'All resources', 'High user risk', 'Require risk remediation (MFA strength)', 'Every time (automatic)'
     'External-UserRisk' = $external, $emergency, 'All resources', 'High user risk', 'Block', 'None (blocked)'
   }
-  $requiredPolicies = 'Copilot-MFA-Device', 'Admins-AllResources-PhishResistantMFA-Device', 'Agents-AllResources-BlockUnapproved',
-    'Agents-AllResources-BlockHighRisk', 'AgentUsers-AllResources-BlockRisk', 'Exception-<name>'
-  foreach ($name in ($requiredPolicies + $riskScopes.Keys)) {
+  $approvalBlock = 'Agents-AllResources-BlockUnapproved'
+  $riskBlock = 'Agents-AllResources-BlockHighRisk'
+  $accountBlock = 'AgentUsers-AllResources-BlockRisk'
+  $agentSubjects = @{
+    $approvalBlock = 'All agent identities'
+    $riskBlock = 'All agent identities including approved'
+    $accountBlock = 'All agent users'
+  }
+  $requiredPolicies = 'Copilot-MFA-Device', 'Admins-AllResources-PhishResistantMFA-Device', 'Exception-<name>'
+  foreach ($name in ($requiredPolicies + $riskScopes.Keys + $agentSubjects.Keys)) {
     if (-not $byPolicy.ContainsKey($name)) { Fail "Identity I1: missing policy $name"; continue }
+    $policy = $byPolicy[$name]
     if ($riskScopes.ContainsKey($name)) {
       foreach ($i in 1..6) {
-        if ($byPolicy[$name][$i] -ne $riskScopes[$name][$i - 1]) { Fail "Identity I1: $name has incorrect $($policyColumns[$i])" }
+        if ($policy[$i] -ne $riskScopes[$name][$i - 1]) { Fail "Identity I1: $name has incorrect $($policyColumns[$i])" }
+      }
+    }
+
+    # I2: stage columns describe licensed tenants; the fallback takes precedence.
+    $stages = 'Report-only', 'On', 'On', 'On'
+    if ($name -eq $accountBlock) { $stages[1] = 'Report-only' }
+    if ($name -eq 'Exception-<name>') { $stages = @('Not created') * 4 }
+    foreach ($i in 7..10) {
+      if ($policy[$i] -ne $stages[$i - 7]) { Fail "Identity I2: $name must be $($stages[$i - 7]) at $($policyColumns[$i])" }
+    }
+    if (-not $agentSubjects.ContainsKey($name)) { continue }
+    if ($policy[1] -ne $agentSubjects[$name] -or $policy[3] -ne 'All resources' -or $policy[5] -ne 'Block') {
+      Fail "Identity I2: $name must block $($agentSubjects[$name]) on all resources"
+    }
+    if ($name -eq $approvalBlock) {
+      if ($policy[2] -ne '`<approved-agents-or-blueprints>` only while BlockHighRisk is On' -or $policy[4] -ne 'Any risk') {
+        Fail "Identity I2: $name must block at any risk and allow exclusions only while BlockHighRisk is On"
+      }
+      if ($policy[11] -ne 'E7 or Agent 365 with P1 (E3/E5)' -or
+          $policy[12] -ne 'Not created without Agent 365; with Agent 365 but no P2: no exclusions') {
+        Fail "Identity I2: $name needs Agent 365 on E3 and no exclusions without risk licensing"
+      }
+    }
+    else {
+      $condition = if ($name -eq $riskBlock) { 'High agent risk' } else { 'Medium and High agent risk' }
+      $fallback = if ($name -eq $riskBlock) { 'Not created; no approval exclusions' } else { 'Not created; no agent users' }
+      if ($policy[2] -notmatch '^None \([^)]+\)$' -or $policy[4] -ne $condition) {
+        Fail "Identity I2: $name must cover $condition without exclusions"
+      }
+      if ($policy[11] -ne 'E7 or Agent 365 with P2 (E5)' -or $policy[12] -ne $fallback) {
+        Fail "Identity I2: $name needs agent risk licensing and E3 fallback '$fallback'"
       }
     }
   }
