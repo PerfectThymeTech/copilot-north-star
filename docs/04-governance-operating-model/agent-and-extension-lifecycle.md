@@ -3,7 +3,7 @@ title: Agent and extension lifecycle
 section: 04-governance-operating-model
 status: foundation
 audience: [platform owner, security and compliance reviewer, business-unit governance lead, maker/developer, AI council]
-last-reviewed: 2026-11-19
+last-reviewed: 2026-12-15
 diagram-style: reference
 length-justification: Keeps the stage, licensing, and Cowork tables on one page so a platform owner can trace any asset end to end.
 ---
@@ -78,7 +78,7 @@ Labeled preview in the Agent 365 documentation (verified 2026-11-16) [S-024]: Sh
 1. Run every asset through the seven stages; the tier approver decides and an AI Administrator enforces.
 2. Publish to the narrowest audience that fits the tier; allow only reviewed publisher categories.
 3. Review ownerless and unmanaged cards at each operations review; resolve ownerless agents within 30 days (North Star default).
-4. Turn on ownerless-agent rules; without Agent 365 or E7, add the monthly manual registry review.
+4. Follow the [ownerless procedure](./agent-365-settings.md#agent-365-ownerless-agents) and review the registry monthly. Use management rules where licensed.
 5. Decide Cowork access only in spending policies; record organization-wide plugin approvals.
 
 ## Diagrams
@@ -148,7 +148,7 @@ Separation of duties follows [Approvals and exceptions](./approvals-and-exceptio
 ## Deferred detail
 
 - Deferred: certification evidence templates per tier (deepen in 04-governance-operating-model)
-- Deferred: registry review runbook (deepen in 04-governance-operating-model)
+- For the registry review runbook, follow the [monthly registry review](./agent-365-settings.md#agent-365-monthly-registry-review).
 
 ## Related sections
 
