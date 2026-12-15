@@ -64,3 +64,5 @@ on the human's behalf.
 - 2026-12-15 — paused after T002: Phase 1: Setup done
 - 2026-12-15 — resumed: T003 (PR #51 comment 7731412067)
 - 2026-12-15 — implement session: T003–T004 (Phase 2: Foundational checks)
+- 2026-12-15 — T003–T004: A1 failed on the absent page. Complete disposable register passed; 17 isolated mutations failed by check and key. Draft validation reports only missing rows, diagrams and revalidation (17 failures, 0 warnings).
+- 2026-12-15 — paused after T004: Phase 2: Foundational checks done
