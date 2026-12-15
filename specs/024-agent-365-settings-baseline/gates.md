@@ -60,3 +60,4 @@ on the human's behalf.
 - 2026-12-15 — analyze passed after 3 pass(es); waiting for approval
 - 2026-12-15 — approved for implementation by @marvinbuss (PR #51 comment 7731198874; 16/16 checklist items checked)
 - 2026-12-15 — implement session: T001–T002 (Phase 1: Setup)
+- 2026-12-15 — T002: D-04-19 and D-04-20 free; recheck at T018. T017 can reuse icon-sheet.drawio.svg rows 7 (Microsoft Agent 365, c28) and 23 (Microsoft 365 admin center, c92). Local SVGs match section 04 and remain ignored.
