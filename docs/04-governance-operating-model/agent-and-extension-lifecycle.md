@@ -12,7 +12,7 @@ length-justification: Keeps the stage, licensing, and Cowork tables on one page 
 
 ## Summary
 
-Every agent, plugin, skill, and MCP server published to the organization moves through seven stages, each with a gate, evidence, one approver, and a Microsoft 365 admin center control that enforces it. Ownerless agents get the platform owner as temporary owner and are resolved within 30 days; third-party agents are never below Medium. The registry, basic actions, and tenant-wide tool control come with Microsoft 365 plans; policy templates, observability, and conditions-based rules need Microsoft Agent 365 or Microsoft 365 E7 [S-081], otherwise add a monthly manual registry review. Copilot Cowork access is decided in spending policies [S-006]. Preview features never stand alone as a High-tier control. Personal skills and plugins or Agent Builder agents shared with specific people are user-managed extensions: no tenant control prevents them, so they are controlled after sharing (see [Publishing and catalog](../06-extensibility/publishing-and-catalog.md)).
+Every agent, plugin, skill, and MCP server published to the organization moves through seven stages, each with a gate, evidence, one approver, and a Microsoft 365 admin center control that enforces it. Ownerless agents get temporary cover from the platform owner and are blocked on day 30 if unresolved; third-party agents are never below Medium. The registry, basic actions, and tenant-wide tool control come with Microsoft 365 plans; policy templates, observability, and conditions-based rules need Microsoft Agent 365 or Microsoft 365 E7 [S-081], otherwise add a monthly manual registry review. Copilot Cowork access is decided in spending policies [S-006]. Preview features never stand alone as a High-tier control. Personal skills and plugins or Agent Builder agents shared with specific people are user-managed extensions: no tenant control prevents them, so they are controlled after sharing (see [Publishing and catalog](../06-extensibility/publishing-and-catalog.md)).
 
 ## Purpose and audience
 
@@ -37,7 +37,7 @@ Agent 365 governance moves from visibility to accountability (an owner per agent
 ### Lifecycle: ownerless and unmanaged agents
 
 - Registry cards show **Agents without owners** and **Unmanaged agents** (outside Agent 365 risk protection and observability) [S-082].
-- The platform owner becomes temporary owner and, within 30 days, assigns a new owner, blocks, or deletes the agent (North Star default, adjustable) [S-086].
+- The platform owner takes temporary responsibility and seeks a permanent owner. If the case is unresolved on day 30 after ownership loss, block the agent manually that day, even if it's in use. If it remains unresolved 30 days after the actual block, the platform owner approves deletion [S-086]. Follow the [ownerless runbook](./agent-365-settings.md#agent-365-ownerless-agents) for timing, evidence and escalation.
 - Management rules can reassign ownerless Agent Builder agents to a manager and block unused ownerless agents [S-087].
 - Unmanaged agents get an owner and a risk tier, then are onboarded or blocked.
 
@@ -77,7 +77,7 @@ Labeled preview in the Agent 365 documentation (verified 2026-11-16) [S-024]: Sh
 
 1. Run every asset through the seven stages; the tier approver decides and an AI Administrator enforces.
 2. Publish to the narrowest audience that fits the tier; allow only reviewed publisher categories.
-3. Review ownerless and unmanaged cards at each operations review; resolve ownerless agents within 30 days (North Star default).
+3. Review ownerless and unmanaged cards at each operations review; don't wait for the next review to block an unresolved ownerless agent on day 30.
 4. Follow the [ownerless procedure](./agent-365-settings.md#agent-365-ownerless-agents) and review the registry monthly. Use management rules where licensed.
 5. Decide Cowork access only in spending policies; record organization-wide plugin approvals.
 
@@ -100,14 +100,15 @@ flowchart LR
     C -- "not renewed" --> X["Retired or blocked"]
     M -- "owner leaves" --> O["Ownerless: temporary owner"]
     O -- "new owner" --> M
-    O -- "unresolved in 30 days" --> X
+    O -- "unresolved on day 30" --> B["Manually blocked"]
+    B -- "still unresolved 30 days after block" --> D["Deleted"]
 ```
 
 **Legend**: Rectangles are states, the diamond is the approval decision, arrows are transitions; labeled arrows are exception paths.
 
 **Caption**: Supports deciding the next state of any asset, including ownerless ones.
 
-**Description**: A request is reviewed and assigned a risk tier. Prohibited or rejected requests stop. Approved assets are published to an audience and monitored, and recertification returns them to monitoring or retires them. When an owner leaves, the asset becomes ownerless with a temporary owner; a new owner returns it to monitoring, otherwise it is retired or blocked within 30 days.
+**Description**: A request is reviewed and assigned a risk tier. Prohibited or rejected requests stop. Approved assets are published to an audience and monitored, and recertification returns them to monitoring or retires them. When an agent's owner leaves, a permanent successor returns it to monitoring. If no successor accepts by day 30, block it manually even if it's in use. Delete it only if the case is still unresolved after a further 30 days from the actual block.
 
 **Sources**: Facts only: [S-082], [S-086], [S-087].
 
@@ -124,14 +125,14 @@ flowchart LR
 3. The agent is published to an audience of Microsoft Entra ID groups; dashed lines show approved plugins listed under Tools and Cowork access by spending policy scope.
 4. The platform owner monitors owners and usage in the registry cards.
 5. A removed owner account surfaces the agent under Agents without owners.
-6. The platform owner reassigns the owner or blocks the agent.
-7. An agent that stays unowned, unused, or risky is retired by deletion.
+6. The platform owner arranges reassignment or authorizes a manual block on day 30 if ownership is unresolved, even if the agent is in use.
+7. The platform owner approves deletion for an agent still ownerless 30 days after the actual block, or follows the separate retirement path after notice.
 
 **Legend**: Boundary boxes show scopes and admin center pages; numbered markers match the Steps list; dashed lines are unnumbered parallel flows. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Power Platform [S-073]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows which admin center page and approver act at each lifecycle step, including the ownerless path.
 
-**Description**: A maker raises a request in Agents > Tools. After approval, the asset appears in the agent registry or the plugin catalog and is published to Microsoft Entra ID groups; Cowork access comes from spending policy scope under Copilot > Cost management. The registry cards show agents without owners when an owner account is removed. Agent actions assign a new owner, block, or delete the agent.
+**Description**: A maker raises a request in Agents > Tools. After approval, the asset appears in the agent registry or the plugin catalog and is published to Microsoft Entra ID groups; Cowork access comes from spending policy scope under Copilot > Cost management. The registry cards show agents without owners when an owner account is removed. Agent actions assign a permanent owner or manually block the agent on day 30 if ownership remains unresolved; deletion is a separate action a further 30 days after the actual block if still unresolved.
 
 **Sources**: [S-002], [S-003], [S-073], [S-558], [S-559], [S-045], [S-082], [S-084], [S-086], [S-090].
 
