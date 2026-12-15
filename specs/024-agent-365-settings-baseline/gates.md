@@ -1,13 +1,13 @@
 ---
 feature: 024-agent-365-settings-baseline
 issue: 24
-awaiting: agent
+awaiting: human
 clarify: passed
 clarify_rounds: 2
 plan: done
 tasks: done
-analyze: pending
-analyze_passes: 2
+analyze: passed
+analyze_passes: 3
 accepted_risks: 0
 approval: pending
 approved_by:
@@ -57,3 +57,4 @@ on the human's behalf.
 - 2026-12-14 — analyze pass 2: 1 finding posted as a question (I5: weekly rejection and pending tier decisions)
 - 2026-12-15 — analyze pass 2: @marvinbuss chose Q1: A on PR #51 (comment 7719034686); resolved I5 by requiring a recorded tier rejection for every request before bulk rejection
 - 2026-12-15 — tasks created or updated: T006 and T012 aligned with FR-009 and FR-014; rerun analysis
+- 2026-12-15 — analyze passed after 3 pass(es); waiting for approval
