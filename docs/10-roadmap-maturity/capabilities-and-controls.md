@@ -3,7 +3,7 @@ title: Capabilities and controls
 section: 10-roadmap-maturity
 status: foundation
 audience: [platform owner, security and compliance reviewer, enterprise architect, program lead, cost owner]
-last-reviewed: 2026-11-24
+last-reviewed: 2026-12-15
 diagram-style: reference
 length-justification: The capability unlock, controls by stage, and release audience tables must stay together to answer "when can we turn this on" in one place.
 ---
@@ -75,7 +75,7 @@ North Star default, adjustable (the controls mapping). Tags name what a setting 
 |---|---|---|---|---|
 | Foundation | Security groups for test, pilot, and wave scopes (MC); user consent limited to verified publishers (05) [S-109]; Conditional Access in report-only (security clause) [S-490] | Audit on (MC, 05) [S-103]; DSPM data risk assessment (MC, 05) [S-106] | Registry visible (MC: asset inventory) [S-082]; unapproved plugins and MCP servers blocked (05) [S-084]; ownership rules (recommended, not a gate criterion; Agent 365) [S-087], [S-081] | User access for the test group only, Agent Builder sharing "No users", pay-as-you-go off (MC, security clause) [S-087], [S-265]; Copilot settings reviewed against the [Copilot settings baseline](../05-security-compliance-responsible-ai/copilot-settings-baseline.md) (MC) [S-486]; spending policies customized (MC, 05) [S-064] |
 | Controlled pilot | Conditional Access (MFA, compliant device) enforced for pilot groups (MC, 05, security clause) [S-114] | Default label and auto-labeling (MC, 05, security clause) [S-102]; DLP for Copilot in simulation, then on (MC, 05) [S-101]; retention for Copilot experiences (05) [S-104]; audit review (MC) [S-488] | Pilot agents registered with owners (extensibility and integration clauses) [S-082]; per-agent availability for pilot groups (MC: ring-scoped rollout) [S-382] | User access and Cowork spending policy for pilot groups, with alerts (MC, cost clause) [S-087], [S-045]; pay-as-you-go billing policy for one pilot group (cost clause) [S-492]; Frontier for the Frontier subset (recommended, not a gate criterion) [S-223] |
-| Production | Conditional Access for all users (MC, security clause) [S-114]; Microsoft Entra Agent ID sponsors for High-tier agents (05) [S-116] | Audit retention policy verified (security clause) [S-454]; Insider Risk Management risky AI usage policy for Medium tier (05) [S-225] | No agents without owners (governance clause) [S-082]; High-tier Agent 365 controls, fallback manual registry review (05) | User access and spending policy groups widened per wave (MC: ring-scoped rollout); showback and license reclamation (cost clause) |
+| Production | Conditional Access for all users (MC, security clause) [S-114]; Microsoft Entra Agent ID sponsors for High-tier agents (05) [S-116] | Audit retention policy verified (security clause) [S-454]; Insider Risk Management risky AI usage policy for Medium tier (05) [S-225] | No agents without owners (governance clause) [S-082]. Hold High-tier publication until the reviewer verifies required licenses, Entra authentication and runtime enforcement against the [Agent 365 baseline](../04-governance-operating-model/agent-365-settings.md#agent-365-policies). Manual registry review is for inventory and follow-up only. | User access and spending policy groups widened per wave (MC: ring-scoped rollout); showback and license reclamation (cost clause) |
 | Scale | Access reviews of license and spending policy groups (MC: quarterly access review) [S-202] | DSPM assessment before each business unit's wave (05) [S-106]; enforced DLP for regulated units (security clause) [S-101] | Registry reconciled with the inventory (MC, cross-cutting) [S-082] | Agent Builder sharing widened (extensibility clause) [S-265] |
 | Agentic enterprise | Agent identity disabled in the block test (MC) [S-374]; Conditional Access for agents (recommended, not a gate criterion) [S-116] | Audit and DSPM findings feed continuous evaluation (MC) | Risk signals (MC: runtime risk monitoring) [S-082]; tested block (MC) [S-086] | Cowork access removal tested (MC) [S-045]; release preferences reviewed (recommended, not a gate criterion) [S-224] |
 
@@ -91,7 +91,7 @@ Section 05 controls outside these four products: compliant devices in Microsoft 
 ### Capabilities and controls: Agent 365 licensing by stage
 
 - **Every stage**: the core registry and governance actions, including block, come with the Microsoft cloud subscription [S-081].
-- **From Production**: the section 05 High-tier agent controls use Agent 365, with manual registry review as the fallback ([control baseline](../05-security-compliance-responsible-ai/control-baseline.md)).
+- **From Production**: the [High-tier agent controls](../05-security-compliance-responsible-ai/control-baseline.md) require Agent 365, standalone or in Microsoft 365 E7 [S-081]. A registry review cannot replace the [High publication checks](../04-governance-operating-model/agent-365-settings.md#agent-365-policies).
 - **Agentic enterprise**: users of unattended agents need Agent 365 (Microsoft 365 E7 or stand-alone; [purchasing and bundles](../03-licensing-and-cost/purchasing-and-bundles.md)), because runtime risk monitoring needs its risk signals and the manual fallback can't provide them [S-082].
 
 ### Capabilities and controls: release audiences

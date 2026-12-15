@@ -3,7 +3,7 @@ title: Security control baseline
 section: 05-security-compliance-responsible-ai
 status: foundation
 audience: [security and compliance reviewer, platform owner, cost owner]
-last-reviewed: 2026-11-26
+last-reviewed: 2026-12-15
 diagram-style: reference
 length-justification: The baseline, tier, and settings tables must stay together to build the pilot baseline from one page.
 ---
@@ -35,7 +35,7 @@ Licenses: Microsoft 365 E5 and Microsoft 365 Copilot, plus Microsoft Agent 365 f
 | Data protection | Oversharing assessment before each wave | Data Security Posture Management (DSPM) assessment [S-106] | security and compliance reviewer | Low | Foundation | E5 (E3: SharePoint Advanced Management reports [S-092]) | GA |
 | Apps, agents, and extensions | Cowork access limited to users in a spending policy that selects Cowork | Spending policy [S-006] | cost owner | Low | Foundation | E5 baseline | GA |
 | Apps, agents, and extensions | Blocking an unapproved plugin or MCP server | Agents > Tools [S-084] | platform owner | Low | Foundation | Included with Microsoft 365, including tenant-wide tool control [S-081] | GA |
-| Apps, agents, and extensions | Agent identities with sponsors; runtime protection | Microsoft Entra Agent ID; Defender real-time protection [S-116], [S-227] | platform owner | High | Production | Microsoft Agent 365 (manual registry review) | GA; lifecycle policies preview (2026-11-18) |
+| Apps, agents, and extensions | Agent identities with sponsors; runtime protection | Microsoft Entra Agent ID; Defender real-time protection [S-116], [S-227] | platform owner | High | Production | Microsoft Agent 365 [S-081] (no E3-only fallback; hold publication until the [High publication checks](../04-governance-operating-model/agent-365-settings.md#agent-365-policies) pass) | GA; lifecycle policies preview (2026-11-18) |
 | Threat protection | Built-in prompt injection and jailbreak protections | Copilot prompt defense [S-117] | operations and support | Low | Controlled pilot | E5 baseline | GA |
 | Threat protection | Insider Risk Management risky AI usage policy | "Risky AI usage" template [S-225] | security and compliance reviewer | Medium | Production | E5 (E3: monthly audit review) | GA |
 | Compliance and audit | Audit of Copilot and Cowork interactions | Purview Audit [S-103] | security and compliance reviewer | Low | Foundation | E5 (E3: Audit (Standard), 180 days [S-229]) | GA |
