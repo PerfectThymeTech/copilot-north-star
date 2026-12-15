@@ -356,9 +356,9 @@ Record the owner, rationale, compensating controls, approval and expiry in the [
 
 ```mermaid
 flowchart LR
-    R["1. Requested<br/>Tier approver<br/>○ Review submission<br/>Reject: stop"] -->|Accept| A["2. Approved<br/>Tier approver<br/>○ Record decision<br/>Check consent"]
-    A --> P["3. Published<br/>Platform owner<br/>○ Release to<br/>approved audience"]
-    P --> O["4. Operating<br/>Platform owner<br/>○ Manual review<br/>◆ Policy template"]
+    R["1. Requested<br/>Tier approver<br/>○ Review submission<br/>Reject: stop"] -->|Accept| A["2. Approved<br/>Tier approver<br/>○ Record decision<br/>Check consent<br/>◆ Select default template"]
+    A -->|Medium or High: verify controls| P["3. Published<br/>Platform owner<br/>○ Release to<br/>approved audience"]
+    P --> O["4. Operating<br/>Platform owner<br/>○ Review inventory and<br/>recheck effective controls"]
     O -->|Owner lost| L["5. Ownerless<br/>Platform owner<br/>○ Assign owner<br/>◆ Transfer rule"]
     L -->|Unresolved by day 30| B["6. Retired or blocked<br/>Platform owner<br/>○ Block or delete<br/>◆ Inactivity rule"]
     L -->|New owner accepts| O
@@ -369,7 +369,7 @@ flowchart LR
 
 **Caption**: Decide whether to publish, return an agent to operation or contain it when ownership lapses.
 
-**Description**: Rejection ends the request. Approval permits a scoped release after control checks. A permanent successor resolves ownership loss. Otherwise block on day 30, including active agents. Planned retirement doesn't require ownership loss.
+**Description**: Rejection ends the request. After approval, select the licensed default template at activation and verify controls before Medium or High publication. During operation, review inventory and recheck effective controls; don't wait for this review to select a template. A permanent successor resolves ownership loss. Otherwise block on day 30, including active agents. Planned retirement doesn't require ownership loss.
 
 **Sources**: DR-146, DR-147, North Star [lifecycle and approval gates](./agent-and-extension-lifecycle.md#diagrams), [S-081], [S-082], [S-086], [S-087].
 
@@ -377,7 +377,7 @@ flowchart LR
 
 **Tier**: product-specific
 
-![Microsoft 365 admin center: tier review gates publication. The platform owner reviews the Agent 365 registry, reassigns ownership or authorizes blocking and retirement.](./diagrams/agent-365-settings.drawio.svg)
+![Microsoft 365 admin center: tier review, template selection at activation, and pre-publication control checks precede operation. The platform owner reviews the registry, reassigns ownership or authorizes blocking and retirement.](./diagrams/agent-365-settings.drawio.svg)
 
 **Legend**: ○ Microsoft 365 core action. ◆ Microsoft Agent 365 or Microsoft 365 E7 required for the marked feature. The AI Administrator executes the recorded decision. The platform owner remains accountable for follow-up.
 
@@ -386,13 +386,13 @@ flowchart LR
 1. **Requested.** The [tier approver](./risk-tiers.md#risk-tier-requirements) reviews Q01 under **Agents > All agents > Requests**. Reject submission stops the release.
 2. **Approved.** Record the tier decision and check consent. At activation select S06 under **Agents > Settings**. Complete the [policy checks](#agent-365-policies) before Medium or High publication.
 3. **Published.** With platform owner approval use **Publish to store** for the agreed audience. Deployment is separate.
-4. **Operating.** The platform owner runs the [monthly registry review](#agent-365-monthly-registry-review) and verifies effective controls. Follow the notice route for planned retirement.
+4. **Operating.** The platform owner runs the [monthly registry review](#agent-365-monthly-registry-review) and rechecks effective controls. This is separate from selecting the initial template at activation. Follow the notice route for planned retirement.
 5. **Ownerless.** The platform owner schedules day 30 and authorizes **Assign new owner**. S10 helps with eligible transfers. Permanent acceptance before blocking returns the case to operation.
 6. **Retired or blocked.** The platform owner authorizes **Block** on day 30 if unresolved. S11 covers only unused agents. Authorize **Delete** after a further 30 days from the actual block if unresolved, or after notice for planned retirement.
 
 **Caption**: Choose the administrative action and approval needed at each transition, distinguishing licensed automation from manual intervention.
 
-**Description**: The request and registry controls share one administrative boundary. The return arrow is reassignment, not permission to unblock. A blocked or deleted agent needs a fresh tier decision before recovery. Manual review never replaces High-tier enforcement.
+**Description**: The request and registry controls share one administrative boundary. The activation callout marks the licensed template selection and verification before Medium or High publication. Operation rechecks effective controls rather than selecting the initial template. The return arrow is reassignment, not permission to unblock. A blocked or deleted agent needs a fresh tier decision before recovery. Manual review never replaces High-tier enforcement.
 
 **Sources**: DR-146, DR-147, [S-081], [S-082], [S-086], [S-087], [S-088], [S-089], [S-593]. Icons: [S-073], [S-559].
 
