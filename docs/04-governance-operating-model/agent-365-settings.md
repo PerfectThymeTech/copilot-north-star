@@ -323,6 +323,8 @@ The **platform owner** runs this review monthly at every stage and tier, includi
 
 ## Recommendations
 
+The design decisions cover [access and feedback by stage](../12-appendix/decision-log.md#dr-145--agent-access-and-feedback-by-stage), [policy enforcement](../12-appendix/decision-log.md#dr-146--enforce-agent-protections-independently-of-template-selection) and [registry decisions and ownership deadlines](../12-appendix/decision-log.md#dr-147--registry-decisions-and-ownership-deadlines).
+
 Check **License** and **Status** before applying a value. Microsoft 365 includes basic registry actions. Conditions-based rules and policy templates require Microsoft Agent 365 or Microsoft 365 E7 [S-081]. An unavailable control isn't an Off setting. Verify the effective result with test accounts before broadening access.
 
 Check permissions in the portal that enforces each policy. For example, an access package manager can use only resources already in the catalog [S-594]. Defining a custom security attribute and assigning its value require different permissions [S-595]. Don't infer those permissions from an agent management role [S-089].
@@ -354,7 +356,7 @@ flowchart LR
 
 **Description**: Rejection ends the request. Approval permits a scoped release after control checks. A permanent successor resolves ownership loss. Otherwise block on day 30, including active agents. Planned retirement doesn't require ownership loss.
 
-**Sources**: North Star [lifecycle and approval gates](./agent-and-extension-lifecycle.md#diagrams), [S-081], [S-082], [S-086], [S-087].
+**Sources**: DR-146, DR-147, North Star [lifecycle and approval gates](./agent-and-extension-lifecycle.md#diagrams), [S-081], [S-082], [S-086], [S-087].
 
 ### D-04-20 – Agent 365 lifecycle decisions
 
@@ -377,7 +379,7 @@ flowchart LR
 
 **Description**: The request and registry controls share one administrative boundary. The return arrow is reassignment, not permission to unblock. A blocked or deleted agent needs a fresh tier decision before recovery. Manual review never replaces High-tier enforcement.
 
-**Sources**: [S-081], [S-082], [S-086], [S-087], [S-088], [S-089], [S-593]. Icons: [S-073], [S-559].
+**Sources**: DR-146, DR-147, [S-081], [S-082], [S-086], [S-087], [S-088], [S-089], [S-593]. Icons: [S-073], [S-559].
 
 ## Security, governance, and measurement implications
 

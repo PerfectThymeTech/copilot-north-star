@@ -51,7 +51,7 @@ to trace approval, incident containment, recovery and the monthly review.
 ## Phase 6: Polish and cross-cutting verification
 
 - [X] T019 [P] Add exactly one dated-source review item per register key in `docs/12-appendix/revalidation-checklist.md` per `data-model.md` `Row.key`, `Row.evidence`. Name each unverified license or status in that item's checks and confirm the row gives the tenant check and safe fallback. Update the existing Copilot Agents item instead of duplicating it (FR-021, FR-022; SC-004).
-- [ ] T020 [P] Update `docs/12-appendix/glossary.md`, `docs/12-appendix/traceability.md` and `docs/12-appendix/decision-log.md` for new terms, component links and decisions with alternatives and consequences. Reference the decisions from `docs/04-governance-operating-model/agent-365-settings.md` (FR-018, FR-022, FR-024; SC-007, SC-008).
+- [X] T020 [P] Update `docs/12-appendix/glossary.md`, `docs/12-appendix/traceability.md` and `docs/12-appendix/decision-log.md` for new terms, component links and decisions with alternatives and consequences. Reference the decisions from `docs/04-governance-operating-model/agent-365-settings.md` (FR-018, FR-022, FR-024; SC-007, SC-008).
 - [ ] T021 Run `pwsh -File tools/validate-docs.ps1`, the negative checks and all walkthroughs in `specs/024-agent-365-settings-baseline/quickstart.md`. Confirm all tables against Learn, one actionable value with reasons, no unsupported claims or tenant data, navigable links, both rendered diagrams and clean diff (FR-001 through FR-024; SC-001 through SC-008).
 
 ## Dependencies and execution order

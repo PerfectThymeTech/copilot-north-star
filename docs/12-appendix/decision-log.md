@@ -1630,3 +1630,36 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: An AI Administrator configures a new tenant from one page, and a reviewer compares a tenant with it at each gate, a manual procedure listed on the engineering projects page. The validator checks the register's tables and its revalidation checklist entries, and every row is re-checked with the revalidation checklist.
 - **Affects**: 05-security-compliance-responsible-ai (Copilot settings baseline, control baseline), 12-appendix (revalidation checklist, engineering projects)
 - **Sources**: [S-223], [S-486], [S-573], [S-575], [S-576], [S-577], [S-580], [S-581], [S-582], [S-584], [S-587]
+
+## DR-145 – Agent access and feedback by stage
+
+- **Status**: accepted
+- **Date**: 2026-12-15
+- **Context**: The Copilot register links agent configuration to section 04. A publisher category describes origin, not certification. Group scoping doesn't isolate individual publishers or independently prevent agent creation.
+- **Options considered**: Open external access at Scale; keep it off with a tested exception. Expand access to everyone at Production; retain wave groups through Production.
+- **Decision**: Keep Microsoft and organization categories on and *built by external publishers* off. Require proof of isolation and AI council approval before any category exception. Follow DR-106 at Foundation, then pilot and wave groups. Use all users at Scale only without an active category exception. Keep developer feedback off at Foundation, then limit it to selected reviewed internal agents. External feedback requires separate approval. Keep sharing decisions in sections 06 and 10.
+- **Consequences**: Rollout and partner onboarding take longer. Existing shares need separate checks. The [settings register](../04-governance-operating-model/agent-365-settings.md#agent-365-settings) links each choice to its rationale and revalidation key rather than duplicating values in DR-144's register.
+- **Affects**: 04-governance-operating-model, 05-security-compliance-responsible-ai, 06-extensibility, 10-roadmap-maturity
+- **Sources**: [S-083], [S-087], [S-265], [S-486], [S-593]
+
+## DR-146 – Enforce agent protections independently of template selection
+
+- **Status**: accepted
+- **Date**: 2026-12-15
+- **Context**: Custom template guidance describes a picker but also states preview, Frontier and support limits. [S-086] and [S-088] disagree about AI Administrator access package rights. Template edits don't establish retroactive enforcement.
+- **Options considered**: Rely on a custom High template now; apply the default to all tiers and enforce High additions directly; substitute manual review for missing controls.
+- **Decision**: Use the default for every tier. Complete setup before Medium and High publication. Require verified licensing, Entra authentication and runtime evidence at High, including direct Conditional Access and access packages. Use separate specialists, not AI Administrator alone. Move both additions into a High template at revalidation only after general availability is confirmed. Verify existing identities after each one-time bulk run.
+- **Consequences**: Specialists must validate each service. Without advanced licensing, use monthly manual review and section 05 safeguards, but hold High publication. An inventory check can't prove enforcement.
+- **Affects**: 04-governance-operating-model, 05-security-compliance-responsible-ai, D-04-19, D-04-20
+- **Sources**: [S-081], [S-086], [S-087], [S-088], [S-093], [S-322], [S-594]
+
+## DR-147 – Registry decisions and ownership deadlines
+
+- **Status**: accepted
+- **Date**: 2026-12-15
+- **Context**: DR-052's ownership deadline can fall between reviews. A temporary transfer can clear the ownerless card. Neither age nor a rule match authorizes a request decision.
+- **Options considered**: Depend on scheduled reviews and automated matches; track event dates and require recorded decisions before acting.
+- **Decision**: Tier approvers decide each request, scope expansion, unblock and restore. The platform owner authorizes routine actions within scope. A non-maker AI Administrator executes them, blocking immediately in an incident and recording the decision afterward. Review manager transfers, unused ownerless agents and stale publish requests weekly. Reject a batch only when every match has a recorded rejection. At ownership loss schedule day 30. Block unresolved cases then regardless of usage and delete if unresolved 30 days after actual block. Reconcile publisher records and tags monthly against DR-068's catalog.
+- **Consequences**: Operators track separate dates for ownership loss, block and soft deletion. Manual follow-up remains necessary even with premium automation. The runbook is available now; EP-06 still owns automation.
+- **Affects**: 04-governance-operating-model, 06-extensibility, 12-appendix, D-04-19, D-04-20
+- **Sources**: [S-081], [S-082], [S-086], [S-087], [S-089], [S-593]
