@@ -125,6 +125,23 @@ After each scoped change, verify availability with users inside and outside the 
 
 **Rollback.** On failure, stop expansion and return to the validation group only if safe. For unauthorized exposure, invoke [incident response](../05-security-compliance-responsible-ai/incident-response.md) immediately. Restrict access at the source and verify containment in the target experience. Neither a source edit nor pausing a synced connection proves indexed results are gone [S-593], [S-596]. Record the decision, fix the cause and repeat validation before release. After permission changes, require a successful full crawl for synced content and retest live lookups directly.
 
+### Operate and retire a connector
+
+**Daily review.** Operations and support opens **Copilot > Connectors > Your connections**. For each synced connection, record **Connection state**, **Last sync time** and the last successful **full** crawl separately. **Ready** means no crawl is running; the last success could be incremental [S-593]. Flag missed full crawls against the daily schedule. Use weekly only for a large or rate-limited source that cannot sustain daily crawls and has the reviewer's [recorded approval](#setting-rationale).
+
+Compare discovered and indexed counts with the previous review. Investigate partial, out-of-sync and failed items and user or group mapping errors. Counts are cumulative [S-598]. Check **Errors** and use the [connector error report](https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/error-responses) when the portal omits details [S-599].
+
+**Recover from failure.**
+
+1. Operations and support logs the affected connection, time, error and impact. Stop expansion. If access or scope is uncertain, [roll back](#roll-out-by-audience) to `<validation-group>` only if safe. Escalate suspected exposure immediately to the security and compliance reviewer through [incident response](../05-security-compliance-responsible-ai/incident-response.md). **Paused** and **Failed** can leave results searchable [S-593].
+2. The application owner fixes source access or availability. The platform owner coordinates configuration fixes and has the authorized administrator retry the failed operation. If the retry fails, the platform owner escalates to the connector's support provider with the error evidence. Keep restrictions in place until validation succeeds.
+3. **Synced:** After a permission fix, the AI Administrator starts an on-demand **full crawl** in the connection pane. This control is disabled while **Syncing**; on-premises it requires Microsoft Graph connector agent 2.1.0.0 or later [S-593]. If unavailable, keep containment until a supported full crawl succeeds. Record completion after the fix. Repeat the [two-user query or approved scope test](#pre-rollout-checks), explicitly checking the revoked user's denial where applicable. An incremental sync or a failed full crawl never closes the issue [S-596].
+4. **Federated:** For a failed live lookup, check effective availability, user sign-in and source permissions [S-595], [S-164]. After repair, repeat the same live query as both users. There is no crawl to wait for.
+
+**Retire.** Follow [catalog retirement](./publishing-and-catalog.md#catalog-retirement) for notice and immediate security removals. In **Your connections**, the AI Administrator deletes the synced connection. On **Delete failed**, retry and escalate if unresolved: indexing may continue [S-593]. For prebuilt federation, the Search Administrator disables the individual connector instead [S-595].
+
+Operations and support verifies deletion or disablement and confirms that former users no longer receive results from that connection. A search miss alone is insufficient. The application owner revokes dedicated access without disrupting shared resources. Only then does the platform owner mark the [integration governance record](../08-integration-workflows/integration-operations.md#integration-operations-one-inventory) retired, record the date and evidence, and verify that the linked registry entry, where one exists, reflects the removal or block. Resolve any discrepancy before closing retirement.
+
 ## Diagrams
 
 ### D-06-19 – Verify source permissions before releasing indexed content
@@ -188,5 +205,5 @@ Commercial cloud. Verify availability in the target tenant and region. "Verified
 ## References
 
 - Verified 2026-12-14: [S-126] Cowork plugin management, [S-163] connector overview, [S-331] access permissions.
-- Verified 2026-12-15: [S-164] federated connectors, [S-274] deployment, [S-329] gallery, [S-330] licensing prerequisites, [S-593] connection management, [S-594] discovery, [S-595] federated availability, [S-596] Index browser, [S-597] staged rollout, [S-598] connection details, [S-600] Microsoft-built connector catalog.
+- Verified 2026-12-15: [S-164] federated connectors, [S-274] deployment, [S-329] gallery, [S-330] licensing prerequisites, [S-593] connection management, [S-594] discovery, [S-595] federated availability, [S-596] Index browser, [S-597] staged rollout, [S-598] connection details, [S-599] connector errors, [S-600] Microsoft-built connector catalog.
 - Diagram assets: [S-002] (limited, archived page checked 2026-11-13), [S-558] (verified 2026-11-28), [S-559] (verified 2026-12-01). See the [source register](../12-appendix/source-register.md) for URLs and the [icon register](../12-appendix/icon-register.md) for assignments.
