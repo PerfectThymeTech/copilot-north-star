@@ -6,9 +6,6 @@
 
 - [X] T001 Verify `tools/validate-docs.ps1` passes on the starting tree. Check current owners and any changes from #24/#25 in `docs/contributing.md`; confirm free source, diagram and decision IDs against `docs/12-appendix/source-register.md`, `docs/12-appendix/diagram-index.md` and `docs/12-appendix/decision-log.md`. Record the starting result and allocations beside this task.
 
-  - 2026-12-14, `5e9cd1c`: validator passed (0 failures, 0 warnings). Neither #24 (PR #51) nor #25 (PR #52) changed the topic lookup. Section 04 owns agent lifecycle, 05 identity and consent, 06 connector and MCP procedures, and 08 the identity runbook.
-  - The registers end at S-592, D-05-22 and DR-144. PR #54 already uses S-593–617, D-05-23/24 and DR-145. Plan for new sources from S-618, D-05-25 (generic), D-05-26 (product-specific) and DR-146/147/148 (policies, roles and activation, consent). Recheck before writing each register; these IDs aren't reserved.
-
 ## Phase 2: Foundational prerequisites
 
 - [X] T002 Recheck `specs/028-identity-baseline/research.md` against Learn, including analysis decisions, Cowork targeting, role scopes, licensing and preview dates. Map citations to existing or next free IDs and verify official icon assignments in `docs/12-appendix/icon-register.md`. Record changes to evidence in the research artifact; stop for a gate reset if intent changes. Do not commit uncited register rows or loose icons. (FR-017/018)
