@@ -68,3 +68,5 @@ on the human's behalf.
 - 2026-12-15 — paused after T004: Phase 2: Foundational checks done
 - 2026-12-15 — resumed: T005 (PR #51 comment 7732261648)
 - 2026-12-15 — implement session: T005–T008 (Phase 3: User Story 1 — Configure settings)
+- 2026-12-15 — US1 settings walkthrough: S01–S13 and rationale checked across stages, outside-group tests, Scale isolation, feedback routing, 42 units and mixed rejection batches. R1–R7 and links passed. Draft: 11 later table failures, 2 diagrams, 22 checklist diagnostics. T019: recheck Status for S01–S13 and License for S01–S05 and S07–S08. A disposable checklist cleared all A3 diagnostics.
+- 2026-12-15 — paused after T008: Phase 3: User Story 1 — Configure settings (P1, MVP) done
