@@ -93,3 +93,7 @@ The security and compliance reviewer reported **4 minutes 50 seconds total** for
 | Agent user | Agent's own user account | `AgentUsers-AllResources-BlockRisk` is report-only through Controlled pilot and enforced from Production. Neither All users nor the blueprint covers this account. | SharePoint file |
 
 This result covers the timed mapping exercise only, not diagram checks or tenant tests.
+
+## Recovery access review (2026-12-17)
+
+In a disposable copy of `e87fd15`, replacing only the `Exception-<name>` policy's Exclusions cell with `None` passed. With the corrected validator the same change produced exactly one I1 failure naming the required `<emergency-access-accounts>` exclusion. Restoring the page byte for byte passed without warnings. The reference policy and the section 08 compliant-versus-unmanaged readiness check are unchanged; the overview now distinguishes compliance from ownership.

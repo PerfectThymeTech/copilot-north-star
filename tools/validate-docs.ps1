@@ -886,6 +886,9 @@ else {
   foreach ($name in (@('Exception-<name>') + $humanScopes.Keys + $agentSubjects.Keys)) {
     if (-not $byPolicy.ContainsKey($name)) { Fail "Identity I1: missing policy $name"; continue }
     $policy = $byPolicy[$name]
+    if ($name -eq 'Exception-<name>' -and $policy[2] -ne $emergency) {
+      Fail "Identity I1: $name must exclude $emergency"
+    }
     if ($humanScopes.ContainsKey($name)) {
       $isRisk = $riskScopes.ContainsKey($name)
       foreach ($i in 1..6) {
