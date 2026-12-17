@@ -37,6 +37,7 @@ Add scoped failures alongside the existing register checks. Reuse `Read-Text`, `
   For each device policy, check the combination as well as the control names (change only `all` to `one` in one Grant cell at a time).
 - **I2**: enforce separate app-only rows On from Controlled pilot, High-risk scope includes approved agents, no unlicensed approval exclusions, and agent-user enforcement only from Production (move High risk to Production or drop the fallback).
 - **I3**: every FR-009 area has an operation, task and profile keys resolve, required settings and consent evidence exist, and recommendation keys cover the rows (remove only the Teams policy operation, break a profile reference or remove a rationale). Check the three FR-011 fields in one include condition set (change only `clientApplicationsFromVerifiedPublisherOnly` to `false` without changing the summary, or split the fields across rows).
+  For Standard, Group and Restricted, check MFA and business justification on every activation (change one `Required` cell to `Optional` at a time).
 - **I4**: required inbound links and anchors exist in the correct sections; reject the old runbook policy table and old identity role table (remove just the connector overview link or just the guide's shared consent link before synced and live setup). Keep global identifier, citation, diagram and icon checks intact.
 
 Manual checks in [quickstart](../quickstart.md) cover factual accuracy, diagram meaning, readability and decision quality; do not match whole prose sentences in the validator.

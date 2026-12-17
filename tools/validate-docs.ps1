@@ -964,7 +964,7 @@ function Get-IdentityRows($table, [string]$heading, [string]$columns) {
 
 $pim = Get-SectionTable $identity 'Privileged Identity Management'
 $consent = Get-SectionTable $identity 'Consent and evidence'
-$profiles = Get-IdentityRows $pim 'Privileged Identity Management' 'Profile|Assignment and expiry|Maximum activation|Approval|Access review|E3 without PIM'
+$profiles = Get-IdentityRows $pim 'Privileged Identity Management' 'Profile|Assignment and expiry|Maximum activation|MFA on every activation|Business justification on every activation|Approval|Access review|E3 without PIM'
 $settings = Get-IdentityRows $consent 'Consent and evidence' 'Setting|North Star value|Admin task|Sources'
 $operations = Get-IdentityRows (Get-SectionTable $identity 'Admin tasks') 'Admin tasks' 'Operation|Least-privileged role|Read-only scope|Escalation or boundary|Profile|E3 without PIM|Rationale|Sources'
 $rationale = Get-IdentityRows (Get-SectionTable $identity 'Recommendation rationale') 'Recommendation rationale' 'Key|Enterprise reason|Trade-off|When to deviate and who approves'
@@ -973,19 +973,18 @@ foreach ($key in 'Standard', 'Group', 'Restricted') {
   if (!$profiles.ContainsKey($key)) { Fail "Identity I3: missing PIM profile '$key'"; continue }
   $profile = $profiles[$key]
   $assignment = if ($key -eq 'Group') { 'Eligible membership only, 12 months' } else { 'Eligible only, 12 months' }
-  if ($profile[1] -ne $assignment -or $profile[4] -ne 'Quarterly') { Fail "Identity I3: check eligibility and review for $key" }
+  if ($profile[1] -ne $assignment -or $profile[6] -ne 'Quarterly') { Fail "Identity I3: check eligibility and review for $key" }
+  if ($profile[3] -ne 'Required') { Fail "Identity I3: $key must require MFA on every activation" }
+  if ($profile[4] -ne 'Required') { Fail "Identity I3: $key must require business justification on every activation" }
   if ($key -eq 'Restricted') {
-    if ($profile[2] -ne '1 hour' -or $profile[3] -notmatch 'Independent.*<pim-approvers>.*never the requester' -or
-        $profile[5] -ne 'Privileged Role Administrator: Named; Global Administrator: Blocked') {
+    if ($profile[2] -ne '1 hour' -or $profile[5] -notmatch 'Independent.*<pim-approvers>.*never the requester' -or
+        $profile[7] -ne 'Privileged Role Administrator: Named; Global Administrator: Blocked') {
       Fail 'Identity I3: Restricted needs independent approval, one hour and the split E3 fallback'
     }
   }
-  elseif ($profile[2] -ne '4 hours' -or $profile[3] -ne 'None' -or $profile[5] -notmatch '^Named( membership)?$') {
+  elseif ($profile[2] -ne '4 hours' -or $profile[5] -ne 'None' -or $profile[7] -notmatch '^Named( membership)?$') {
     Fail "Identity I3: check activation and E3 fallback for $key"
   }
-}
-if ($pim -and ($pim.Body -notmatch '\bMFA\b' -or $pim.Body -notmatch '\bjustification\b')) {
-  Fail 'Identity I3: missing MFA or justification for activation'
 }
 
 # FR-009: check operation subjects, not incidental mentions in the other columns.

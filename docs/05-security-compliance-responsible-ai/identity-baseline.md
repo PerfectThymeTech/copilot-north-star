@@ -124,13 +124,13 @@ Gateway connections are preview and requirements vary by integration [S-648], [S
 
 ### Privileged Identity Management
 
-License eligible holders, approvers, people under review and reviewers. Microsoft Entra ID P2 (included in E5) covers PIM and PIM for Groups; check ID Governance entitlements separately on E3 [S-641]. Configure these North Star limits per role, not per person. Require MFA and a business justification **on every activation**; an existing MFA claim may suffice. Test the admin Conditional Access policy separately [S-638], [S-649].
+License eligible holders, approvers, people under review and reviewers. Microsoft Entra ID P2 (included in E5) covers PIM and PIM for Groups; check ID Governance entitlements separately on E3 [S-641]. Configure these North Star limits per role, not per person. An existing MFA claim may satisfy the activation requirement. Test the admin Conditional Access policy separately [S-638], [S-649].
 
-| Profile | Assignment and expiry | Maximum activation | Approval | Access review | E3 without PIM |
-|---|---|---|---|---|---|
-| Standard | Eligible only, 12 months | 4 hours | None | Quarterly | Named |
-| Group | Eligible membership only, 12 months | 4 hours | None | Quarterly | Named membership |
-| Restricted | Eligible only, 12 months | 1 hour | Independent member of `<pim-approvers>`, never the requester | Quarterly | Privileged Role Administrator: Named; Global Administrator: Blocked |
+| Profile | Assignment and expiry | Maximum activation | MFA on every activation | Business justification on every activation | Approval | Access review | E3 without PIM |
+|---|---|---|---|---|---|---|---|
+| Standard | Eligible only, 12 months | 4 hours | Required | Required | None | Quarterly | Named |
+| Group | Eligible membership only, 12 months | 4 hours | Required | Required | None | Quarterly | Named membership |
+| Restricted | Eligible only, 12 months | 1 hour | Required | Required | Independent member of `<pim-approvers>`, never the requester | Quarterly | Privileged Role Administrator: Named; Global Administrator: Blocked |
 
 - Apply **Standard** to Entra readers too. Apply **Restricted** only to Global Administrator and Privileged Role Administrator. Test independent approval before removing standing access [S-639]. With PIM, the only standing active assignments are the two recovery-only Global Administrator accounts [S-642]. Without it, never substitute recovery access or a manual grant for a blocked task.
 - For **Group**, assign a dedicated cloud security group to the Purview role group in the commercial cloud. Make membership eligible through PIM for Groups, not by direct Purview assignment. Use a separate group with just the view-only role for DLP readers. Exclude dynamic, synchronized and restricted management administrative unit groups. Remove overlapping grants that would retain access after expiry [S-635], [S-636], [S-649], [S-656].

@@ -105,3 +105,7 @@ With the summary unchanged, setting only `clientApplicationsFromVerifiedPublishe
 ## Grant combination review (2026-12-17)
 
 At `abad4bf`, changing the shared instruction from all to one selected control passed. In a disposable copy of the correction, changing only the combination to `Require one of the selected controls` failed I1 separately for `Copilot-MFA-Device` and `Admins-AllResources-PhishResistantMFA-Device`. Each run reported one incorrect Grant for that policy and no warnings. Both control names stayed intact. Restoring the page byte for byte passed without warnings.
+
+## PIM activation review (2026-12-17)
+
+At `abad4bf`, making only MFA or only business justification optional in the activation instructions passed. In a disposable copy of the correction, changing one activation setting from `Required` to `Optional` at a time failed I3 for both fields independently in each of Standard, Group and Restricted. All six runs exited 1 with exactly one failure naming the profile and setting. Restoring the original page byte for byte passed with no warnings. The existing MFA claim caveat, approval rules, activation limits and E3 fallback remain unchanged.
