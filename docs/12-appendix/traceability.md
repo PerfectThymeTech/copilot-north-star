@@ -14,6 +14,8 @@ Maps each architecture component to the capability it realizes, the Microsoft pr
 
 In [SharePoint oversharing controls](../05-security-compliance-responsible-ai/sharepoint-oversharing-controls.md#diagrams) (D-05-23 and D-05-24), the **Control plane** combines Purview DSPM assessments [S-106] with SharePoint Advanced Management reports, site access reviews [S-092], Restricted Content Discovery [S-658] and Restricted Access Control [S-659]. Under **Operating model and forums**, site owners correct grants, the reviewer records the wave decision and the AI council approves temporary exceptions.
 
+In the [identity baseline](../05-security-compliance-responsible-ai/identity-baseline.md#reference-conditional-access-policies) (D-05-25/26), Users and personas and the Extensibility plane supply the token subjects. The Control plane checks Conditional Access and role activation [S-322], [S-638] before access to the Copilot and Cowork experiences, the Data and action plane or the admin center.
+
 ## Program functions
 
 | Program function | Capability | Realizing product | Sections | Requirements |

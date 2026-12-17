@@ -3,16 +3,16 @@ title: Identity runbook
 section: 08-integration-workflows
 status: foundation
 audience: [security and compliance reviewer, platform owner]
-last-reviewed: 2026-11-23
+last-reviewed: 2026-12-15
 diagram-style: reference
-length-justification: Keeping the tenant restrictions options, policy table, identity table, and readiness checklist together lets a reviewer configure and verify identity in one pass.
+length-justification: Keeping tenant restrictions, named locations, identity ownership and the readiness checklist together lets a reviewer verify each wave in one pass.
 ---
 
 # Identity runbook
 
 ## Summary
 
-This runbook configures Microsoft Entra ID for Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork and implements the section 05 identity and access controls without redefining them. It covers tenant restrictions v2 for personal and foreign-tenant accounts (the enforcement option is the organization's choice), a reference Conditional Access policy set with placeholders, named locations, and identities for agents and custom integration components. Its readiness checklist is the third platform checklist on the [overview](./index.md). Tenant-specific values stay in an organization-specific annex.
+Use this runbook to verify Microsoft Entra ID readiness for Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork. Section 05 defines the [reference Conditional Access policies](../05-security-compliance-responsible-ai/identity-baseline.md#reference-conditional-access-policies). This runbook covers tenant restrictions v2 for personal and foreign-tenant accounts, named locations, and identities for agents and custom integration components. Its readiness checklist is the third platform checklist on the [overview](./index.md). Only tenant-specific values belong in the organization annex.
 
 ## Purpose and audience
 
@@ -36,19 +36,7 @@ Tenant restrictions v2 stops users on the organization's devices or networks fro
 
 ### Identity runbook: reference Conditional Access policies
 
-These policies implement the multifactor authentication and compliant device default in [Identity and access](../05-security-compliance-responsible-ai/identity-and-access.md) and the agent identity control in [Control baseline](../05-security-compliance-responsible-ai/control-baseline.md). Exclude `<emergency access accounts>` from every policy and encode the owner in the name [S-114].
-
-| Policy name | Users or groups | Target apps | Conditions | Grant controls | Rollout |
-|---|---|---|---|---|---|
-| `<prefix>-Copilot-MFA-Device` | `<pilot group>`, then all users | Office 365 app group [S-113]; Cowork host app [S-312] | Any platform and location | MFA and compliant device | Report-only for the pilot group, then On; all users by wave |
-| `<prefix>-Admins-MFA-Device` | Roles in the section 05 role table | All resources | Any | MFA and compliant device | Report-only, then On |
-| `<prefix>-Agents-BlockUnapproved` | All agent identities; exclude `<approved agents or blueprints>` | All resources | Optional agent risk (preview, verified 2026-11-20) | Block | Report-only, then On [S-244] |
-| `<prefix>-Exception-<name>` | `<exception group>` | Per the exception record | `<named location>` | Per the exception | Time-limited; report-only first |
-
-- The Office 365 app group includes Enterprise Copilot Platform and related Copilot resources, and its contents can change [S-113]. The Cowork host app (Weave / M365 Host App) is Cowork's token audience, and policies must permit it [S-312].
-- Agents acting on behalf of a user meet the user's policies; agent identity policies cover only the agent's own tokens; agents using API keys bypass Conditional Access [S-322].
-- Conditional Access for agents needs Microsoft 365 E7, or Agent 365 with Entra ID P1 or Microsoft 365 E3; agent risk needs Entra ID P2 or Microsoft 365 E5 [S-322], [S-244].
-- Changes follow the test environments default on [Tenant and environments](./tenant-and-environments.md).
+Use the [section 05 policy table](../05-security-compliance-responsible-ai/identity-baseline.md#reference-conditional-access-policies) for assignments, exclusions, licenses and stage states. Map existing policies to it and fill placeholders from the annex. Follow the test environment rules in [Tenant and environments](./tenant-and-environments.md). Check the token subject for each access pattern, not just the agent's registry entry [S-322].
 
 ### Identity runbook: named locations
 
@@ -58,8 +46,8 @@ Named locations hold public IP ranges, countries or regions, or the Global Secur
 
 | Identity type | Used for | Lifecycle owner | Source (status) |
 |---|---|---|---|
-| Agent identity (Microsoft Entra Agent ID) with a sponsor | Agents with their own identity (High-tier control) | Sponsor, with the platform owner | [S-116]; lifecycle policies and agent risk preview (verified 2026-11-20) |
-| Conditional Access for agents | Blocking unapproved agent identities | platform owner | [S-322]; agent risk and execution environments preview (verified 2026-11-20) |
+| Agent identity (Microsoft Entra Agent ID) with a sponsor | App-only access; test both approval and risk checks | Sponsor, with the platform owner | [S-116]; lifecycle policies preview (verified 2026-11-20); agent risk preview [S-244] (verified 2026-12-15) |
+| Agent user | Agent signs in with its own user account | platform owner | [S-630]; targeting and agent risk preview (verified 2026-12-15) |
 | Disabled agent identity | Containment ([ITSM integration](./itsm-integration.md)) | operations and support | Entra admin center [S-374] |
 | Managed identity | Azure-hosted custom integration components and automation workflows | Application owner | [S-357] |
 | Delegated on-behalf-of access | A custom integration component calling a downstream API as the user | Application owner | [S-359]; delegated scopes and user principals only |
@@ -69,18 +57,18 @@ Named locations hold public IP ranges, countries or regions, or the Global Secur
 | Area | Check | Evidence | Owner | Single home |
 |---|---|---|---|---|
 | Identity | Tenant restrictions option recorded; personal-account Copilot sign-in blocked | Decision record; test sign-in | platform owner | [Data protection](../05-security-compliance-responsible-ai/data-protection.md) |
-| Identity | Reference policies report-only, then enforced | Report-only results | security and compliance reviewer | [Identity and access](../05-security-compliance-responsible-ai/identity-and-access.md) |
-| Identity | Named locations or remote network cover the new office | Annex values | platform owner | [Identity and access](../05-security-compliance-responsible-ai/identity-and-access.md) |
-| Identity | Cowork host app permitted; Cowork task succeeds on a compliant device | Sign-in log | operations and support | [Identity and access](../05-security-compliance-responsible-ai/identity-and-access.md) |
-| Identity | Unapproved agent identities blocked; sponsors assigned | Policy; sponsor list | platform owner | [Agent and extension security](../05-security-compliance-responsible-ai/agent-and-extension-security.md) |
+| Identity | Human and admin policies match the stage; recovery access tested | License check, report-only results and enforced sign-ins where due | security and compliance reviewer | [Reference policies](../05-security-compliance-responsible-ai/identity-baseline.md#reference-conditional-access-policies) |
+| Identity | Named locations or remote network cover the new office | Annex values | platform owner | [Named locations](#identity-runbook-named-locations) |
+| Identity | Cowork task succeeds on a compliant device; unmanaged test matches the expected denial when enforced | Sign-in audience and policy result | operations and support | [Reference policies](../05-security-compliance-responsible-ai/identity-baseline.md#reference-conditional-access-policies) |
+| Identity | Delegated, app-only and agent-user tests match their subjects, stage and license; sponsors assigned | Sign-ins, exclusions, sponsor list and unlicensed gaps | platform owner | [Reference policies](../05-security-compliance-responsible-ai/identity-baseline.md#reference-conditional-access-policies); [agent security](../05-security-compliance-responsible-ai/agent-and-extension-security.md) |
 | Identity | Custom integration components use managed identity and on-behalf-of | Integration record | maker/developer | [Connectors and actions](../06-extensibility/connectors-and-actions.md) |
 
 ## Recommendations
 
 1. Choose the tenant restrictions option with the security and compliance reviewer, record it, and block personal-account Copilot access through tenant restrictions v2, never by blocking `copilot.cloud.microsoft`.
-2. Create the reference policies with values from the annex, run them report-only, then enforce for the pilot group and extend by wave.
-3. Include the Cowork host app in every Copilot policy and test a Cowork task from a compliant device.
-4. Where licensed, block all agent identities except approved ones, and give each approved agent a sponsor.
+2. Review report-only impact with the security and compliance reviewer before enabling each licensed policy at its [baseline stage](../05-security-compliance-responsible-ai/identity-baseline.md#reference-conditional-access-policies). Record missing licenses and compensating controls, not a successful enforcement result [S-114], [S-490].
+3. [Verify the Cowork audience](../05-security-compliance-responsible-ai/identity-baseline.md#verify-the-resource-and-impact) under the chosen scope. Don't infer coverage from the suite name [S-113], [S-312].
+4. Check sponsors and test that approval never exempts an app-only agent from risk enforcement. Verify delegated access as the user and agent-user access separately [S-244], [S-322], [S-630] (agent risk and agent-user targeting preview, verified 2026-12-15).
 5. Give each custom integration component a managed identity, use on-behalf-of for user data, and record both in its integration record ([Integration operations](./integration-operations.md)).
 
 ## Diagrams
@@ -94,43 +82,46 @@ flowchart LR
     R["Sign-in or token request"] --> T{"Account from an allowed tenant? (tenant restrictions)"}
     T -- "No" --> B["Blocked"]
     T -- "Yes" --> S{"Token subject"}
-    S -- "Agent's own identity" --> A{"Approved agent?"}
+    S -- "App-only identity" --> A{"Passes approval and risk checks?"}
     A -- "No" --> B
     A -- "Yes" --> G["Token issued"]
-    S -- "User, or agent on behalf of a user" --> C{"Access policy met? (MFA, compliant device)"}
+    S -- "Agent user" --> AU{"Passes agent account policy?"}
+    AU -- "No" --> B
+    AU -- "Yes" --> G
+    S -- "User, or agent on behalf of a user" --> C{"Applicable user policies met?"}
     C -- "No" --> B
     C -- "Yes" --> L{"Location condition met? (named location, where used)"}
     L -- "No" --> B
     L -- "Yes" --> G
 ```
 
-**Legend**: Diamonds are checks in evaluation order; rectangles are outcomes.
+**Legend**: Diamonds are logical checks, rectangles are requests and outcomes. Paths assume licensed, enforced controls.
 
 **Caption**: Supports the decision on which identity checks a sign-in passes before Copilot, Cowork, or an agent gets a token.
 
-**Description**: A sign-in or token request first meets tenant restrictions: an account from a tenant that isn't allowed is blocked. The token subject then decides the path. An agent using its own identity is blocked unless it is approved. A user, or an agent acting on behalf of a user, must meet the access policy (multifactor authentication and a compliant device), and, where a policy uses one, the named location condition. Requests that pass get a token.
+**Description**: After tenant restrictions, app-only requests must pass both approval and risk checks. An agent user meets its own account policy. A person or delegated request meets the applicable human policies, including named location conditions where used.
 
-**Sources**: Facts only: [S-319], [S-320], [S-322].
+**Sources**: [S-319], [S-320], [S-322], [S-244], [S-630] (agent risk and agent-user targeting preview, verified 2026-12-15).
 
 ### D-08-12 – Identity controls for Copilot, Cowork, agents, and custom integration components
 
 **Tier**: product-specific
 
-![Diagram of the identity runbook: a personal or foreign-tenant account is blocked by the tenant restrictions v2 policy, signaled through Global Secure Access or a corporate proxy; a user on a compliant device passes Conditional Access, which permits Microsoft 365 Copilot and the Cowork host app; an agent identity is blocked by Conditional Access unless approved; a custom integration component on Azure Container Apps uses a managed identity and exchanges tokens with Microsoft Entra ID on behalf of the user](./diagrams/identity-runbook.drawio.svg)
+![Tenant restrictions block a personal or foreign account. Conditional Access checks the user for Copilot and Cowork and evaluates approval and risk for an app-only agent. A component on Azure Container Apps uses a managed identity and acts on behalf of a user.](./diagrams/identity-runbook.drawio.svg)
 
 **Steps**:
 
 1. A personal or foreign-tenant account signs in; Global Secure Access or the corporate proxy (the organization's choice) signals tenant restrictions, and the tenant restrictions v2 policy blocks the sign-in (dashed).
-2. The user on a compliant device passes Conditional Access (multifactor authentication and compliant device, named locations where used).
+2. The user on a compliant device passes the applicable human policies, including named locations where used.
 3. Conditional Access permits the Cowork host app, and Microsoft 365 Copilot through the Office 365 app group (dashed).
-4. An agent identity is blocked by Conditional Access unless it is approved.
+4. Conditional Access evaluates app-only approval and risk separately. Approval alone doesn't grant access [S-244] (agent risk preview, verified 2026-12-15).
 5. A custom integration component on Azure Container Apps uses its managed identity (dashed) and exchanges the user's token with Microsoft Entra ID on behalf of the user.
 
 **Legend**: Boundary boxes show scopes; numbered markers match the Steps list; dashed connectors are unnumbered supporting flows. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Entra [S-003], Azure [S-005]; Microsoft 365 glyphs [S-002]; Fluent UI System Icons [S-559]; logos under DR-142: Copilot [S-558].
 
 **Caption**: Shows where each identity check acts and which identity agents and custom integration components use.
 
-**Description**: In users and agents, a personal or foreign-tenant account, a user on a compliant device, and an agent sign in. Global Secure Access or a corporate proxy, the organization's choice, signals tenant restrictions, and the tenant restrictions v2 policy in Microsoft Entra ID blocks the personal account. Conditional Access checks the user and permits the Cowork host app and Microsoft 365 Copilot in the Microsoft 365 service boundary. Conditional Access blocks the agent identity unless it is approved. In the organization's Azure subscription, a custom integration component on Container Apps uses a managed identity and exchanges tokens with Microsoft Entra ID on behalf of the user.
+**Description**: Global Secure Access or a corporate proxy, the organization's choice, signals tenant restrictions. Microsoft Entra ID blocks the personal account. Conditional Access checks the user for the Cowork host app and Microsoft 365 Copilot, and checks approval and risk for the app-only agent. In the organization's Azure subscription, a custom integration component on Container Apps uses a managed identity and exchanges tokens with Microsoft Entra ID on behalf of the user.
 
 **Sources**: [S-002], [S-003], [S-005], [S-113], [S-312], [S-319], [S-322], [S-357], [S-359], [S-389], [S-558], [S-559].
 
@@ -140,14 +131,15 @@ Each policy implements a control from the [Control baseline](../05-security-comp
 
 ## Known limitations and status
 
-- Not documented by Microsoft (verified 2026-11-20): whether the Cowork host app is part of the Office 365 app group [S-113], [S-312]; whether Cowork runs as an agent identity.
-- Preview (verified 2026-11-20): tenant restrictions v2 data plane and Windows enforcement [S-319]; agent risk and agent execution environment conditions [S-322].
+- The Office 365 app list doesn't establish coverage for Weave / M365 Host App (verified 2026-12-15) [S-113], [S-312].
+- Preview (verified 2026-11-20): tenant restrictions v2 data plane and Windows enforcement [S-319].
+- The Conditional Access for agents overview doesn't label the whole feature preview. Agent-user targeting, agent risk and execution environment conditions are preview (verified 2026-12-15) [S-322], [S-630].
 - Conditional Access doesn't apply to agents that use API keys [S-322].
 - Government clouds: Cowork uses a different application ID in GCC [S-312]; app-specific personal-account blocking is limited to the Entra public cloud [S-319].
 
 ## Deferred detail
 
-- Deferred: Tenant-specific Conditional Access values and named location ranges (deepen in an organization-specific annex, outside the North Star)
+- Deferred: Tenant group IDs, named location ranges and sign-in evidence (deepen in the organization-specific annex).
 
 ## Related sections
 
@@ -180,5 +172,7 @@ Each policy implements a control from the [Control baseline](../05-security-comp
 - [S-359] Microsoft identity platform and OAuth 2.0 On-Behalf-Of flow: https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow
 - [S-374] Manage agent identities in your organization: https://learn.microsoft.com/en-us/entra/agent-id/manage-agent-identities-admin
 - [S-389] Global Secure Access and Universal Tenant Restrictions: https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-universal-tenant-restrictions
+- [S-490] Conditional Access report-only mode: https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only
 - [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
 - [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
+- [S-630] Secure agent users with Conditional Access (preview, verified 2026-12-15): https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-agent-user

@@ -670,17 +670,20 @@ if ($ep) {
   if ($price.Success) { Fail "engineering-projects.md P9: price pattern '$($price.Value)'" }
 }
 
-# ---------- Copilot settings register (specs/023-copilot-settings-baseline) ----------
-# Reads the register's two tables and the revalidation checklist; each failure names its check (R1 to R7) and the setting.
-$csrPath = Join-Path $docs '05-security-compliance-responsible-ai/copilot-settings-baseline.md'
-$csr = Read-Text $csrPath
-function Get-CsrTable([string]$text, [string]$heading, [switch]$SingleTable) {
-  $headings = [regex]::Matches($text, "(?m)^###\s+$([regex]::Escape($heading))\s*\r?$")
-  if (-not $headings.Count -or ($SingleTable -and $headings.Count -ne 1)) { return $null }
+function Get-SectionBody([string]$text, [string]$heading, [string]$level = '###', [switch]$Unique) {
+  $headings = [regex]::Matches($text, "(?m)^$level\s+$([regex]::Escape($heading))\s*\r?$")
+  if (-not $headings.Count -or ($Unique -and $headings.Count -ne 1)) { return $null }
   $hm = $headings[0]
   $rest = $text.Substring($hm.Index + $hm.Length)
   $nx = [regex]::Match($rest, '(?m)^#{1,6} ')
-  $body = if ($nx.Success) { $rest.Substring(0, $nx.Index) } else { $rest }
+  if ($nx.Success) { return $rest.Substring(0, $nx.Index) }
+  return $rest
+}
+
+# Unlike Get-TableRows, keep the header and never borrow a table from a later heading.
+function Get-SectionTable([string]$text, [string]$heading, [switch]$SingleTable) {
+  $body = Get-SectionBody $text $heading -Unique:$SingleTable
+  if ($null -eq $body) { return $null }
   $header = $null; $rows = [System.Collections.Generic.List[object]]::new(); $inTable = $false
   $needsSeparator = $false
   foreach ($l in ($body -split "`r?`n")) {
@@ -705,8 +708,13 @@ function Get-CsrTable([string]$text, [string]$heading, [switch]$SingleTable) {
     }
   }
   if ($needsSeparator) { return $null }
-  return @{ Header = $header; Rows = @($rows) }
+  return @{ Header = $header; Rows = @($rows); Body = $body }
 }
+
+# ---------- Copilot settings register (specs/023-copilot-settings-baseline) ----------
+# Reads the register's two tables and the revalidation checklist; each failure names its check (R1 to R7) and the setting.
+$csrPath = Join-Path $docs '05-security-compliance-responsible-ai/copilot-settings-baseline.md'
+$csr = Read-Text $csrPath
 if (-not $csr) { Fail 'Copilot settings register R1: docs/05-security-compliance-responsible-ai/copilot-settings-baseline.md is missing' }
 else {
   $csrStages = @('Foundation', 'Controlled pilot', 'Production', 'Scale')
@@ -720,7 +728,7 @@ else {
   }
   $csrTables = @{}
   foreach ($h in $csrSpecs.Keys) {
-    $tb = Get-CsrTable $csr $h
+    $tb = Get-SectionTable $csr $h
     $want = $csrSpecs[$h]
     if ($null -eq $tb -or $null -eq $tb.Header) { Fail "Copilot settings register R1: the page has no table under '### $h'"; continue }
     if (($tb.Header -join '|') -cne ($want -join '|')) { Fail "Copilot settings register R1: the table under '### $h' has the columns '$($tb.Header -join ' | ')' (required: '$($want -join ' | ')')"; continue }
@@ -827,6 +835,324 @@ else {
   }
 }
 
+# ---------- Identity baseline (specs/028-identity-baseline) ----------
+$identity = Read-Text (Join-Path $docs '05-security-compliance-responsible-ai/identity-baseline.md')
+$policies = Get-SectionTable $identity 'Reference Conditional Access policies'
+$byPolicy = @{}
+$policyColumns = 'Policy', 'Assignments', 'Exclusions', 'Resources', 'Conditions', 'Grant', 'Session',
+  'Foundation', 'Controlled pilot', 'Production', 'Scale', 'License', 'E3 fallback', 'Status and date', 'Sources'
+if (-not $identity) { Fail 'Identity I1: identity-baseline.md is missing' }
+elseif (-not $policies -or ($policies.Header -join '|') -cne ($policyColumns -join '|')) {
+  Fail 'Identity I1: missing Reference Conditional Access policies heading or incorrect table header'
+}
+else {
+  if ($identity -notmatch '(?m)^### Recommendation rationale\s*$') { Fail 'Identity I1: missing Recommendation rationale' }
+  foreach ($row in $policies.Rows) {
+    $name = $row[0].Trim('`') -replace '^<prefix>-', ''
+    if ($row.Count -ne $policyColumns.Count -or ($row -contains '')) { Fail "Identity I1: $name has missing or extra fields"; continue }
+    if ($row[0] -cnotmatch '^`<prefix>-[^`]+`$') { Fail "Identity I1: invalid policy name $($row[0])" }
+    if ($byPolicy.ContainsKey($name)) { Fail "Identity I1: duplicate policy $name" }
+    $byPolicy[$name] = $row
+    foreach ($state in $row[7..10]) {
+      if ($state -cnotin 'Report-only', 'On', 'Not created') { Fail "Identity I1: $name has invalid stage state '$state'" }
+    }
+    $date = [datetime]::MinValue
+    if ($row[13] -notmatch '^(Verified|Preview|Limited) (\d{4}-\d\d-\d\d)$' -or
+        -not [datetime]::TryParseExact($Matches[2], 'yyyy-MM-dd', $null, 'None', [ref]$date)) { Fail "Identity I1: $name needs dated status" }
+    if ($row[14] -notmatch '\[(S-\d{3,})\]' -or -not $sourceIds.ContainsKey($Matches[1])) { Fail "Identity I1: $name needs a registered source" }
+  }
+
+  $emergency = '`<emergency-access-accounts>`'
+  $external = 'All guests and external users'
+  # Compare the six configuration fields, not explanatory prose or citations.
+  $deviceScopes = @{
+    'Copilot-MFA-Device' = '`<copilot-and-cowork-users>` by wave', $emergency, 'Office 365 app group plus Weave / M365 Host App by ID', 'Any platform and location', 'Require all the selected controls: MFA and compliant device', 'None (default lifetime)'
+    'Admins-AllResources-PhishResistantMFA-Device' = 'Matrix and recommended roles plus `<admins>`', $emergency, 'All resources', 'Any', 'Require all the selected controls: phishing-resistant MFA strength and compliant device', 'None (default lifetime)'
+  }
+  $riskScopes = @{
+    'Users-SignInRisk' = 'All users', $emergency, 'All resources', 'Medium and High sign-in risk', 'MFA strength', 'Every time'
+    'Internal-UserRisk' = 'All users', "$emergency; $external", 'All resources', 'High user risk', 'Require risk remediation (MFA strength)', 'Every time (automatic)'
+    'External-UserRisk' = $external, $emergency, 'All resources', 'High user risk', 'Block', 'None (blocked)'
+  }
+  $humanScopes = $deviceScopes + $riskScopes
+  $approvalBlock = 'Agents-AllResources-BlockUnapproved'
+  $riskBlock = 'Agents-AllResources-BlockHighRisk'
+  $accountBlock = 'AgentUsers-AllResources-BlockRisk'
+  $agentSubjects = @{
+    $approvalBlock = 'All agent identities'
+    $riskBlock = 'All agent identities including approved'
+    $accountBlock = 'All agent users'
+  }
+  foreach ($name in (@('Exception-<name>') + $humanScopes.Keys + $agentSubjects.Keys)) {
+    if (-not $byPolicy.ContainsKey($name)) { Fail "Identity I1: missing policy $name"; continue }
+    $policy = $byPolicy[$name]
+    if ($name -eq 'Exception-<name>' -and $policy[2] -ne $emergency) {
+      Fail "Identity I1: $name must exclude $emergency"
+    }
+    if ($humanScopes.ContainsKey($name)) {
+      $isRisk = $riskScopes.ContainsKey($name)
+      foreach ($i in 1..6) {
+        $value = $policy[$i]
+        if ($i -eq 3 -and $name -eq 'Copilot-MFA-Device') {
+          $value = $value -replace '; \[[^\]]+\]\(#verify-the-resource-and-impact\)$', ''
+        }
+        if (!$isRisk -and $i -eq 6 -and $value -match '^None \((?:retain )?default lifetime\b[^)]*\)$') {
+          $value = 'None (default lifetime)'
+        }
+        if ($value -ne $humanScopes[$name][$i - 1]) { Fail "Identity I1: $name has incorrect $($policyColumns[$i])" }
+      }
+      $license = if ($isRisk) { 'P2 (E5)' } else { 'P1 (E3/E5)' }
+      $fallback = if ($isRisk) { 'Not created; weekly review' } else { 'Same' }
+      if ($policy[11] -ne $license -or $policy[12] -ne $fallback) {
+        Fail "Identity I1: $name requires License '$license' and E3 fallback '$fallback'"
+      }
+    }
+
+    # I2: stage columns describe licensed tenants; the fallback takes precedence.
+    $stages = 'Report-only', 'On', 'On', 'On'
+    if ($name -eq $accountBlock) { $stages[1] = 'Report-only' }
+    if ($name -eq 'Exception-<name>') { $stages = @('Not created') * 4 }
+    foreach ($i in 7..10) {
+      if ($policy[$i] -ne $stages[$i - 7]) { Fail "Identity I2: $name must be $($stages[$i - 7]) at $($policyColumns[$i])" }
+    }
+    if (-not $agentSubjects.ContainsKey($name)) { continue }
+    if ($policy[1] -ne $agentSubjects[$name] -or $policy[3] -ne 'All resources' -or $policy[5] -ne 'Block') {
+      Fail "Identity I2: $name must block $($agentSubjects[$name]) on all resources"
+    }
+    if ($name -eq $approvalBlock) {
+      if ($policy[2] -ne '`<approved-agents-or-blueprints>` only while BlockHighRisk is On' -or $policy[4] -ne 'Any risk') {
+        Fail "Identity I2: $name must block at any risk and allow exclusions only while BlockHighRisk is On"
+      }
+      if ($policy[11] -ne 'E7 or Agent 365 with P1 (E3/E5)' -or
+          $policy[12] -ne 'Not created without Agent 365; with Agent 365 but no P2: no exclusions') {
+        Fail "Identity I2: $name needs Agent 365 on E3 and no exclusions without risk licensing"
+      }
+    }
+    else {
+      $condition = if ($name -eq $riskBlock) { 'High agent risk' } else { 'Medium and High agent risk' }
+      $fallback = if ($name -eq $riskBlock) { 'Not created; no approval exclusions' } else { 'Not created; no agent users' }
+      if ($policy[2] -notmatch '^None \([^)]+\)$' -or $policy[4] -ne $condition) {
+        Fail "Identity I2: $name must cover $condition without exclusions"
+      }
+      if ($policy[11] -ne 'E7 or Agent 365 with P2 (E5)' -or $policy[12] -ne $fallback) {
+        Fail "Identity I2: $name needs agent risk licensing and E3 fallback '$fallback'"
+      }
+    }
+  }
+}
+
+# I3: resolve references only against complete, uniquely keyed rows in the owning section.
+function Get-IdentityRows($table, [string]$heading, [string]$columns) {
+  $index = @{}
+  if (-not $table -or ($table.Header -join '|') -cne $columns -or !$table.Rows.Count) {
+    Fail "Identity I3: missing or invalid table under '$heading'"
+    return $index
+  }
+  foreach ($row in $table.Rows) {
+    $key = $row[0]
+    if ($row.Count -ne $table.Header.Count -or $row -contains '') {
+      Fail "Identity I3: incomplete or malformed '$key' row in $heading"; continue
+    }
+    if ($index.ContainsKey($key)) { Fail "Identity I3: duplicate '$key' in $heading" }
+    if ($table.Header[-1] -eq 'Sources' -and $row[-1] -notmatch '\[S-\d{3,}\]') {
+      Fail "Identity I3: '$key' needs a source in $heading"
+    }
+    $index[$key] = $row
+  }
+  return $index
+}
+
+$pim = Get-SectionTable $identity 'Privileged Identity Management'
+$consent = Get-SectionTable $identity 'Consent and evidence'
+$profiles = Get-IdentityRows $pim 'Privileged Identity Management' 'Profile|Assignment and expiry|Maximum activation|MFA on every activation|Business justification on every activation|Approval|Access review|E3 without PIM'
+$settings = Get-IdentityRows $consent 'Consent and evidence' 'Setting|North Star value|Admin task|Sources'
+$operations = Get-IdentityRows (Get-SectionTable $identity 'Admin tasks') 'Admin tasks' 'Operation|Least-privileged role|Read-only scope|Escalation or boundary|Profile|E3 without PIM|Rationale|Sources'
+$rationale = Get-IdentityRows (Get-SectionTable $identity 'Recommendation rationale') 'Recommendation rationale' 'Key|Enterprise reason|Trade-off|When to deviate and who approves'
+
+foreach ($key in 'Standard', 'Group', 'Restricted') {
+  if (!$profiles.ContainsKey($key)) { Fail "Identity I3: missing PIM profile '$key'"; continue }
+  $profile = $profiles[$key]
+  $assignment = if ($key -eq 'Group') { 'Eligible membership only, 12 months' } else { 'Eligible only, 12 months' }
+  if ($profile[1] -ne $assignment -or $profile[6] -ne 'Quarterly') { Fail "Identity I3: check eligibility and review for $key" }
+  if ($profile[3] -ne 'Required') { Fail "Identity I3: $key must require MFA on every activation" }
+  if ($profile[4] -ne 'Required') { Fail "Identity I3: $key must require business justification on every activation" }
+  if ($key -eq 'Restricted') {
+    if ($profile[2] -ne '1 hour' -or $profile[5] -notmatch 'Independent.*<pim-approvers>.*never the requester' -or
+        $profile[7] -ne 'Privileged Role Administrator: Named; Global Administrator: Blocked') {
+      Fail 'Identity I3: Restricted needs independent approval, one hour and the split E3 fallback'
+    }
+  }
+  elseif ($profile[2] -ne '4 hours' -or $profile[5] -ne 'None' -or $profile[7] -notmatch '^Named( membership)?$') {
+    Fail "Identity I3: check activation and E3 fallback for $key"
+  }
+}
+
+# FR-009: check operation subjects, not incidental mentions in the other columns.
+$taskAreas = [ordered]@{
+  'Copilot settings' = '^(?=.*\bCopilot\b).*\bsettings\b'
+  'Cowork spending policies' = '^(?=.*\bCowork\b).*\bspending polic(?:y|ies)\b'
+  'Agent 365 settings' = '^(?=.*\bAgent 365\b).*\bsettings\b'
+  'Agent management' = '\bagent owners?\b|\b(?:approve|block|assign|manage)\b.*\bagents?\b(?! 365)'
+  'Plugins' = '\bplugins?\b'
+  'Skills' = '\bskills?\b'
+  'MCP servers' = '\bMCP servers?\b'
+  'Copilot connectors' = '\bconnectors?\b'
+  'Copilot DLP' = '^(?=.*\bCopilot\b).*\b(?:DLP|data loss prevention)\b'
+  'Teams policies for Copilot' = '^(?=.*\bTeams\b)(?=.*\bCopilot\b).*\bpolic(?:y|ies)\b'
+  'Cloud Policy' = '\bCloud Polic(?:y|ies)\b'
+  'Conditional Access including agents' = '^(?=.*\bagents?\b).*\bConditional Access\b'
+  'ID Protection' = '\bID Protection\b'
+  'Agent risk' = '\bagent risk\b|\brisky agents?\b'
+  'User consent' = '\buser consent\b'
+  'Admin consent workflow' = '^(?=.*\bworkflow\b).*\badmin consent\b'
+}
+foreach ($area in $taskAreas.Keys) {
+  if ($operations.Count -and -not ($operations.Keys -match $taskAreas[$area])) {
+    Fail "Identity I3: missing admin task area: $area"
+  }
+}
+if ($operations.Count -and -not ($operations.Values | Where-Object { $_[1] -match '\bReader$' -and $_[0] -match '\b(review|inspect|audit|read[- ]only)\b' })) {
+  Fail 'Identity I3: missing admin task area: Read-only review'
+}
+
+foreach ($row in $operations.Values) {
+  $expected = switch ($row[1]) {
+    'Global Administrator' { 'Restricted' }
+    'Privileged Role Administrator' { 'Restricted' }
+    'Data Security AI Admin via Data Security AI Admins' { 'Group' }
+    default { 'Standard' }
+  }
+  if ($row[4] -ne $expected -or ($profiles.Count -and !$profiles.ContainsKey($row[4]))) {
+    Fail "Identity I3: '$($row[0])' references profile '$($row[4])', expected $expected"
+  }
+  $fallback = if ($row[1] -eq 'Global Administrator') { '^Blocked$' } else { '^Named(; manual review only)?$' }
+  if ($row[5] -notmatch $fallback) { Fail "Identity I3: incorrect E3 fallback for '$($row[0])'" }
+}
+
+$includeSet = Get-SectionTable $identity 'User consent include condition set' -SingleTable
+if (!$includeSet -or ($includeSet.Header -join '|') -cne 'permissionType|permissionClassification|clientApplicationsFromVerifiedPublisherOnly' -or
+    $includeSet.Rows.Count -ne 1 -or ($includeSet.Rows[0] -join '|') -cne 'delegated|low|true') {
+  Fail 'Identity I3: user consent requires one include condition set with permissionType=delegated, permissionClassification=low and clientApplicationsFromVerifiedPublisherOnly=true'
+}
+
+$consentValues = @{
+  'Permission classification' = '^Low only.*delegated'
+  'User consent' = '^Verified publisher AND low-impact delegated permissions only$'
+  'Admin consent workflow' = '^On$'
+  'Reviewers' = '<consent-reviewers>.*platform owner and security and compliance reviewer'
+  'Email notifications' = '^On$'
+  'Expiry reminders' = '^On$'
+  'Request expiry' = '^14 days$'
+  'Ordinary grant' = '^Designated Cloud Application Administrator after tier approval$'
+  'Graph application grant' = '^Designated Global Administrator after prior AI council approval$'
+}
+foreach ($key in $consentValues.Keys) {
+  if ($settings.Count -and (!$settings.ContainsKey($key) -or $settings[$key][1] -notmatch $consentValues[$key])) {
+    Fail "Identity I3: missing or incorrect consent setting '$key'"
+  }
+}
+foreach ($row in $settings.Values) {
+  if (!$operations.ContainsKey($row[2])) { Fail "Identity I3: '$($row[0])' references unknown admin task '$($row[2])'"; continue }
+  $role = switch ($row[0]) {
+    'Permission classification' { 'Cloud Application Administrator' }
+    'User consent' { 'Privileged Role Administrator' }
+    'Ordinary grant' { 'Cloud Application Administrator' }
+    default { 'Global Administrator' }
+  }
+  if ($operations[$row[2]][1] -ne $role -or ($row[0] -match ' grant$') -ne ($row[2] -match '^Grant ')) {
+    Fail "Identity I3: '$($row[0])' needs the corresponding $role task"
+  }
+}
+if ($consent) {
+  $evidence = ($consent.Body -split "`r?`n" -match '^- \[ \] ') -join ' '
+  foreach ($field in 'request owner', 'publisher', 'verification status', 'delegated', 'application permissions',
+    'need for each scope', 'least privilege', 'data classification', 'residency', 'DLP', 'oversharing', 'responsible AI',
+    'risk tier', 'decision owner', 'prior AI council approval', 'grant evidence', 'audit location', 'revocation owner') {
+    if ($evidence -notmatch "\b$field\b") { Fail "Identity I3: consent checklist missing '$field'" }
+  }
+}
+
+# Policy diagrams and rationale use short keys; task rows name their shared rationale explicitly.
+$keys = foreach ($name in $byPolicy.Keys) {
+  $name -replace '^(Agents|AgentUsers)-AllResources-', '' -replace '^(Admins|Exception)-.*$', '$1'
+}
+$taskKeys = foreach ($row in $operations.Values) { $row[6] }
+# Shared and standalone settings have no policy or profile row of their own.
+$settingRationaleKeys = @(
+  'Copilot-MFA-Device: MFA grant'
+  'Admins: phishing-resistant MFA grant'
+  'Copilot and admin device grant'
+  'Copilot and admin sessions'
+  'Copilot, admin and exception policies: E3 fallback'
+  'Human emergency exclusions'
+  'Users-SignInRisk: Every time'
+  'Internal-UserRisk: automatic Every time'
+  'Human risk policies: E3 without P2'
+  'Agent approval and risk blocks: E3 fallback'
+  'Block policies: sessions'
+  'Human and app-only policies: rollout'
+  'Agent-user policy: rollout'
+  'Restricted: independent approval'
+  'PIM: eligible only'
+  'PIM: 12-month eligibility'
+  'PIM: MFA on every activation'
+  'PIM: justification on every activation'
+  'Quarterly review and Named fallback'
+  'E3 without PIM: blocked Global Administrator tasks'
+  'Recovery accounts'
+)
+$requiredKeys = @($keys) + @($taskKeys) + $profiles.Keys + $settings.Keys + $settingRationaleKeys
+foreach ($key in ($requiredKeys | Sort-Object -Unique)) {
+  if ($rationale.Count -and !$rationale.ContainsKey($key)) { Fail "Identity I3: missing recommendation rationale for '$key'" }
+}
+
+# I4: require navigation at the point of use, not just in the page's related links.
+function Assert-IdentityLink([string]$text, [string]$location, [string]$target) {
+  if ($text -cnotmatch "(?<!!)\[[^\]\r\n]+\]\($([regex]::Escape($target))\)") {
+    Fail "Identity I4: missing link to $target in $location"
+  }
+}
+$securitySection = '05-security-compliance-responsible-ai'
+$overview = Read-Text (Join-Path $docs "$securitySection/identity-and-access.md")
+$securityIndex = Read-Text (Join-Path $docs "$securitySection/index.md")
+$controls = Read-Text (Join-Path $docs "$securitySection/control-baseline.md")
+$extensions = Read-Text (Join-Path $docs '06-extensibility/connectors-and-actions.md')
+$runbook = Read-Text (Join-Path $docs '08-integration-workflows/identity-runbook.md')
+$policyLink = 'identity-baseline.md#reference-conditional-access-policies'
+$consentLink = "../$securitySection/identity-baseline.md#consent-and-evidence"
+Assert-IdentityLink (Get-SectionBody $securityIndex 'Security reading path') 'Security reading path' "./$policyLink"
+Assert-IdentityLink (Get-SectionBody $overview 'Conditional Access default for Copilot and Cowork') 'Identity overview policies' "./$policyLink"
+Assert-IdentityLink (Get-SectionBody $overview 'Least-privileged administrative roles') 'Identity overview roles' './identity-baseline.md#admin-tasks'
+Assert-IdentityLink (Get-SectionBody $extensions 'North Star MCP server hosting') 'MCP hosting' $consentLink
+$connectorSteps = (Get-SectionBody $extensions 'Recommendations' '##') -split "`r?`n" -match '^\d+\. .*connector'
+Assert-IdentityLink ($connectorSteps -join "`n") 'Connector recommendations' $consentLink
+Assert-IdentityLink (Get-SectionBody $runbook 'Identity runbook: reference Conditional Access policies') 'Runbook policies' "../$securitySection/$policyLink"
+
+$controlTable = Get-SectionTable $controls 'Control baseline table'
+$readiness = Get-SectionTable $runbook 'Identity runbook: readiness checklist'
+foreach ($check in 'Multifactor authentication', 'User consent') {
+  $row = if ($controlTable) { foreach ($r in $controlTable.Rows) {
+    if ($r.Count -ge 3 -and $r[0] -eq 'Identity and access' -and $r[1].StartsWith($check)) { $r[2] }
+  } }
+  $link = if ($check -eq 'User consent') { './identity-baseline.md' } else { "./$policyLink" }
+  Assert-IdentityLink ($row -join ' ') "Identity control: $check" $link
+}
+foreach ($check in 'Human and admin policies', 'Cowork task', 'Delegated, app-only') {
+  $row = if ($readiness) { foreach ($r in $readiness.Rows) {
+    if ($r.Count -ge 5 -and $r[1].StartsWith($check)) { $r[4] }
+  } }
+  Assert-IdentityLink ($row -join ' ') "Runbook readiness: $check" "../$securitySection/$policyLink"
+}
+if ($overview -match '(?m)^\s*\|\s*(Task|Operation)\s*\|\s*Least-privileged role\s*\|') {
+  Fail 'Identity I4: keep the role matrix out of identity-and-access.md'
+}
+if ($runbook -match '(?m)^\s*\|\s*Policy( name)?\s*\|\s*(Users or groups|Assignments)\s*\|') {
+  Fail 'Identity I4: keep the policy table out of identity-runbook.md'
+}
+$identityAnchors = foreach ($match in [regex]::Matches([string]$identity, '(?m)^#{1,6} (.+)$')) {
+  $match.Groups[1].Value.Trim().ToLowerInvariant() -replace '[^\w -]', '' -replace ' ', '-'
+}
+
 # ---------- Agent 365 settings register (specs/024-agent-365-settings-baseline) ----------
 function Test-AgentRegisterKeys($actual, $expected, $check, $heading) {
   $missing = @($expected | Where-Object { $_ -cnotin $actual })
@@ -860,7 +1186,7 @@ else {
   foreach ($name in $schemas.Keys) {
     $heading = "Agent 365: $name"
     $keys[$name] = @()
-    $tb = Get-CsrTable $agentPage $heading -SingleTable
+    $tb = Get-SectionTable $agentPage $heading -SingleTable
     $want = $schemas[$name]
     if (-not $tb -or -not $tb.Header) { Fail "Agent 365 A1: expected one Markdown table under '### $heading'"; continue }
     if (($tb.Header -join '|') -cne ($want -join '|')) { Fail "Agent 365 A1: '$heading' requires columns '$($want -join ' | ')'"; continue }
@@ -981,7 +1307,7 @@ else {
     'Branch controls' = @('ID', 'Control or command', 'Runbook step')
   }
   foreach ($heading in $columns.Keys) {
-    $table = Get-CsrTable $oversharing $heading
+    $table = Get-SectionTable $oversharing $heading
     if ($heading -eq 'Branch controls') { $branches = $table }
     $want = $columns[$heading]
     if (-not $table -or ($table.Header -join '|') -cne ($want -join '|')) {
@@ -1076,6 +1402,8 @@ $guidePath = '06-extensibility/connector-configuration-guide.md'
 $guide = Read-Text (Join-Path $docs $guidePath)
 if (-not $guide) { Fail 'Connector configuration: docs/06-extensibility/connector-configuration-guide.md is missing or empty' }
 else {
+  $sharedSetup = (Get-SectionBody $guide 'Recommendations' '##') -replace '(?s)```.*?```|<!--.*?-->', ''
+  Assert-IdentityLink $sharedSetup 'Connector guide before synced or live setup' $consentLink
   $stageCriteria = '10-roadmap-maturity/stage-criteria.md'
   $inboundPages = @(
     '05-security-compliance-responsible-ai/oversharing-remediation.md'
@@ -1089,7 +1417,7 @@ else {
     $location = ''
     if ($path -ceq $stageCriteria) {
       $location = ' in the Controlled pilot Governance row'
-      $pilot = Get-CsrTable $content 'Stage criteria: Controlled pilot'
+      $pilot = Get-SectionTable $content 'Stage criteria: Controlled pilot'
       $content = if ($pilot) {
         ($pilot.Rows | Where-Object { $_[0] -ceq 'Governance' } | ForEach-Object { $_ -join '|' }) -join "`n"
       }
@@ -1110,7 +1438,7 @@ else {
     'Pre-rollout checks' = 'Check', 'Owner', 'Method', 'Pass condition', 'Evidence'
   }
   foreach ($heading in $tables.Keys) {
-    $table = Get-CsrTable $guide $heading
+    $table = Get-SectionTable $guide $heading
     $columns = $tables[$heading]
     if (-not $table -or ($table.Header -join '|') -cne ($columns -join '|')) {
       Fail "Connector configuration: '### $heading' needs a table with columns '$($columns -join ' | ')'"
@@ -1170,6 +1498,9 @@ foreach ($f in $mdFiles) {
       $target = $m.Groups[1].Value
       if ($target -match '^(https?:|mailto:|#)') { continue }
       $path = ($target -split '#')[0]
+      if ($path -match '(^|/)identity-baseline\.md$' -and $target.Contains('#') -and ($target -split '#', 2)[1] -cnotin $identityAnchors) {
+        Fail "Identity I4: ${rel}:$ln unknown baseline anchor '$target'"
+      }
       if (-not $path) { continue }
       $resolved = Join-Path (Split-Path $f.FullName) $path
       if (-not (Test-Path -LiteralPath $resolved)) { Fail "${rel}:$ln broken link '$target'" }

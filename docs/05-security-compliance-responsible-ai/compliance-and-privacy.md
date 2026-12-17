@@ -3,7 +3,7 @@ title: Compliance and privacy
 section: 05-security-compliance-responsible-ai
 status: foundation
 audience: [security and compliance reviewer, platform owner, AI council, enterprise architect]
-last-reviewed: 2026-11-26
+last-reviewed: 2026-12-15
 diagram-style: reference
 length-justification: The obligation, data-handling, and regulatory mapping tables sit on one page so a reviewer can map any obligation to capability, owner, and evidence for Copilot and Cowork without leaving it.
 ---
@@ -50,7 +50,7 @@ Turning a setting off needs a specific documented reason (regulatory, contractua
 | Anthropic models | On in commercial cloud; off in EU, EFTA, and UK [S-231] | On | Microsoft subprocessor; "Anthropic models with Data Retention" is a separate opt-in under Anthropic's terms [S-231] | Documented reason; AI Administrator or Global Administrator changes it; Cowork access stays [S-231], [S-006] |
 | OpenAI-operated models | On unless set to "No users" [S-549] | On | Microsoft subprocessor, inside the EU Data Boundary but excluded from in-country processing commitments; Azure OpenAI models operated by Microsoft are unaffected [S-549] | Documented reason; AI Administrator or Global Administrator changes it [S-549] |
 | SpaceXAI models | Off; opt-in for Copilot Cowork [S-550] | Off until evaluated in [section 11](../11-continuous-evaluation/model-evaluation.md) | Independent processor outside Microsoft-managed environments; Product Terms, DPA, residency commitments, SLA, and Customer Copyright Commitment don't apply [S-550] | Turning it on needs the section 11 evaluation; a Global Administrator enables it [S-550] |
-| Cowork browsing | Off [S-115] | On, under device and browsing policies | Runs in Microsoft Edge on the device; Conditional Access, DLP, and browsing policies apply [S-115] | Documented reason; off stops browser tasks [S-006] |
+| Cowork browsing | Worldwide default not stated (verified 2026-12-15) [S-115], [S-657] | On, under device and browsing policies | Runs in Microsoft Edge on the device; Conditional Access, DLP, and browsing policies apply [S-115] | Documented reason; off stops browser tasks [S-006] |
 
 ### Compliance regulatory mapping
 

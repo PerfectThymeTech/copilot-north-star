@@ -3,7 +3,7 @@ title: Security, compliance, and responsible AI
 section: 05-security-compliance-responsible-ai
 status: foundation
 audience: [security and compliance reviewer, platform owner, AI council, enterprise architect, operations and support, business owner]
-last-reviewed: 2026-12-14
+last-reviewed: 2026-12-15
 diagram-style: reference
 ---
 
@@ -31,7 +31,8 @@ Routes security, compliance, and responsible AI questions to the page that answe
 |---|---|
 | Which controls must be on before the pilot, and which does each tier add? | [Control baseline](./control-baseline.md) |
 | Which value does each Copilot > Settings entry get, and who approves a change? | [Copilot settings baseline](./copilot-settings-baseline.md) |
-| Which access policies, devices, consent settings, and admin roles apply? | [Identity and access](./identity-and-access.md) |
+| Which devices, consent settings, and admin roles apply? | [Identity and access](./identity-and-access.md) |
+| Which Conditional Access policies apply when? | [Identity baseline](./identity-baseline.md#reference-conditional-access-policies) |
 | How are agents, plugins, and MCP servers checked and governed? | [Agent and extension security](./agent-and-extension-security.md) |
 | How are labels, encryption, and DLP applied, and what are the Cowork gaps? | [Data protection](./data-protection.md) |
 | How do we fix oversharing before each rollout wave? | [Oversharing remediation](./oversharing-remediation.md) |
@@ -56,13 +57,13 @@ Microsoft's Zero Trust guidance for Copilot uses seven layers [S-107]; the secur
 
 ### Defaults at a glance
 
-North Star defaults, adjustable: multifactor authentication plus a managed or compliant device for Copilot and Cowork; web search, Anthropic models, OpenAI-operated models, and Cowork browsing on with documented controls (Microsoft's own defaults differ for Cowork browsing and in the EU, EFTA, and UK) [S-115], [S-231], [S-549]; SpaceXAI models off until evaluated [S-550]; incident containment within 4 hours for Critical incidents; and responsible AI assessment depth scaled by risk tier.
+North Star defaults, adjustable: multifactor authentication plus a compliant device for Copilot and Cowork; web search, Anthropic models, OpenAI-operated models, and Cowork browsing on with documented controls; SpaceXAI models off until evaluated [S-550]; incident containment within 4 hours for Critical incidents; and responsible AI assessment depth scaled by risk tier. Microsoft documents Cowork browsing as off by default in GCC and does not state a worldwide tenant default [S-115], [S-657]. See [Compliance and privacy](./compliance-and-privacy.md) for Microsoft's model defaults [S-231], [S-549].
 
 ## Recommendations
 
 1. Put the Low-tier controls of the [control baseline](./control-baseline.md) in place before the controlled pilot.
 2. Close each rollout wave with the oversharing closure criterion.
-3. Enforce Conditional Access with compliant devices for the pilot group, then for all users before production.
+3. Apply the [identity baseline](./identity-baseline.md) in report-only mode before enforcement: pilot first, all Copilot and Cowork users before Production.
 4. Test incident containment (block an agent, remove Cowork access, revoke sessions) before production.
 5. Scale responsible AI assessment and security evidence by [risk tier](../04-governance-operating-model/risk-tiers.md).
 
@@ -125,7 +126,7 @@ Decision rights, risk tiers, exceptions, and the AI incident response role alloc
 ## Known limitations and status
 
 - Copilot Cowork has documented Microsoft Purview gaps (verified 2026-11-18) [S-100]; see [Data protection](./data-protection.md).
-- Targeting Copilot Cowork as a separate Conditional Access resource is not documented by Microsoft (verified 2026-11-18) [S-113].
+- The Office 365 app list doesn't establish Cowork coverage. [Verify the host app audience](./identity-baseline.md#verify-the-resource-and-impact) in tenant sign-ins [S-113], [S-312].
 - Several DLP controls for Copilot are preview (verified 2026-11-18) [S-101].
 - Anthropic models are outside the EU Data Boundary until they join starting December 2026 (verified 2026-11-18) [S-231].
 - Government and sovereign clouds are not covered; commercial cloud is assumed.
@@ -156,6 +157,7 @@ Decision rights, risk tiers, exceptions, and the AI incident response role alloc
 - [S-114] Plan your Microsoft Entra Conditional Access deployment: https://learn.microsoft.com/en-us/entra/identity/conditional-access/plan-conditional-access
 - [S-117] Microsoft Copilot prompt defense in depth: https://learn.microsoft.com/en-us/copilot/plan/copilot-prompt-defense-in-depth
 - [S-115] Copilot Cowork local browser tasks: https://learn.microsoft.com/en-us/copilot/cowork/cowork-local-browser
+- [S-657] Manage local browser use for Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-manage-local-browser
 - [S-100] Use Microsoft Purview to manage data security & compliance for Microsoft 365 Copilot Cowork: https://learn.microsoft.com/en-us/purview/ai-copilot-cowork
 - [S-101] Microsoft Purview DLP for Microsoft 365 Copilot and Cowork: https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about
 - [S-102] Copilot controls security and governance: https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-controls/copilot-controls-security-governance

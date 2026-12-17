@@ -3,7 +3,7 @@ title: Connectors and actions
 section: 06-extensibility
 status: foundation
 audience: [maker/developer, enterprise architect, security and compliance reviewer, platform owner]
-last-reviewed: 2026-11-19
+last-reviewed: 2026-12-15
 diagram-style: reference
 length-justification: The pattern, hosting, and identity tables must sit together so a developer and a reviewer can choose a connection, its authentication, and its runtime owner in one pass.
 ---
@@ -43,6 +43,8 @@ North Star default, adjustable. Tier criteria and approvers: [risk tiers](../04-
 
 A plugin that depends on a personal maker MCP server is not approved until the server moves to an organization-hosted or reviewed vendor-hosted runtime. Servers need public HTTPS with TLS 1.2 or later [S-137]; Cowork needs Streamable HTTP [S-125]. The server owner versions the server and notifies plugin owners before changing tools; a changed tool list triggers recertification ([lifecycle](../04-governance-operating-model/agent-and-extension-lifecycle.md)).
 
+Before deploying an MCP server, use [Consent and evidence](../05-security-compliance-responsible-ai/identity-baseline.md#consent-and-evidence) to verify tenant-wide consent separately from registration [S-084].
+
 ### Authentication and authorization patterns
 
 - Plugin packages (`agentConnectors`): `None`, `OAuthPluginVault`, `ApiKeyPluginVault` (Learn conflict, verified 2026-11-19: not yet in Cowork per [S-125], listed as supported in Cowork per [S-126]), dynamic client registration (Cowork only), `AzureKeyVault` (app manifest 1.29 or later), `ConnectionVault` (developer preview, verified 2026-11-19) [S-137], [S-125]. Credentials sit in a vault referenced by `referenceId`, never in the manifest; Entra-protected servers use static OAuth registration [S-137].
@@ -74,7 +76,7 @@ Externally hosted services remain responsible for their own identity, permission
 
 ## Recommendations
 
-1. Pick the pattern by job: synced connector for searchable content, federated connector for live lookups, Cowork connector or API action to act.
+1. Pick the pattern by job: synced connector for searchable content, federated connector for live lookups, Cowork connector or API action to act. Check the connector's permissions against [Consent and evidence](../05-security-compliance-responsible-ai/identity-baseline.md#consent-and-evidence) and route any admin consent request before deployment.
 2. Host MCP servers with the platform team or a named application owner; vendor-hosted servers only at Medium or High after the vendor review.
 3. Authenticate with Entra SSO or OAuth 2.0 and vault-stored credentials; justify every application identity.
 4. Annotate every MCP tool and test confirmation in each target host.

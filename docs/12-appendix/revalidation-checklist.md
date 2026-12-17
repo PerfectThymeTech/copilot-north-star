@@ -131,14 +131,38 @@ Pages to update: [Security, compliance, and responsible AI](../05-security-compl
 
 - [ ] Microsoft Purview support matrix for Cowork and Cowork label inheritance limits [S-100].
 - [ ] DLP for Copilot, Copilot Chat, and Cowork: status of prompt processing and external email blocking, and Cowork coverage [S-101].
-- [ ] Conditional Access: Copilot apps in the Office 365 app group, and whether Cowork can be targeted separately [S-113].
 - [ ] Anthropic models: default per region and EU Data Boundary status (joins starting December 2026) [S-231], [S-238].
 - [ ] Web search data handling and the "Allow web search in Copilot" policy [S-230].
-- [ ] Cowork browsing default and settings [S-006], [S-115].
+- [ ] Cowork browsing: verify the worldwide tenant default separately from GCC, the Edge profile permission and site restrictions [S-006], [S-115], [S-657].
 - [ ] Microsoft Entra Agent ID preview items and Agent 365 licensing for agent security [S-116], [S-227].
 - [ ] E3 versus E5 split for Purview capabilities used by Copilot [S-236], [S-102].
 - [ ] ISO/IEC 42001 scope (Copilot Cowork listed or not) and Compliance Manager templates [S-234], [S-235].
 - [ ] Built-in prompt injection and jailbreak protections [S-117].
+
+## Identity baseline items
+
+Pages to update: [Identity baseline](../05-security-compliance-responsible-ai/identity-baseline.md), including both diagrams, [Identity and access](../05-security-compliance-responsible-ai/identity-and-access.md), [Identity runbook](../08-integration-workflows/identity-runbook.md) and [Connectors and actions](../06-extensibility/connectors-and-actions.md).
+
+- [ ] Resource scope: confirm Enterprise Copilot Platform and Copilot Data Platform in the Office 365 app group. Check Weave / M365 Host App's worldwide audience, group membership and separate availability in the tenant picker. If unavailable, retest the same cohort on All resources [S-113], [S-312], [S-618].
+- [ ] Rollout: confirm P1 in E3 and P2 in E5, check report-only guidance and verify the recovery account test before enforcement. Compare both diagrams with current Conditional Access terminology and the registered Entra icons [S-107], [S-108], [S-114], [S-003].
+- [ ] Coverage evidence: compare **Resource → Audience**, policy matches and report-only results for Copilot and Cowork separately on compliant and unmanaged devices. Check What If limitations for service dependencies [S-619], [S-490], [S-620].
+- [ ] Sessions: recheck default session lifetime for ordinary access and whether Token Protection explicitly supports Copilot or Cowork, not just a client they use [S-621].
+- [ ] Human risk: verify the P2 requirement and P1 report limits, MFA and *Every time* at Medium and High sign-in risk, and automatic session controls for High internal user risk remediation. Recheck passwordless recovery and the separate external block, including external members and home-tenant recovery [S-625], [S-622], [S-623], [S-628], [S-629].
+- [ ] Recovery prerequisites: retest MFA registration, hybrid password writeback, session revocation and external MFA trust. Check that internal remediation and the external block still target disjoint populations [S-624], [S-627], [S-647].
+- [ ] Agent status: the overview had no blanket preview notice on 2026-12-15 [S-322]. Check agent-user targeting, agent risk and execution environments separately (preview, verified 2026-12-15) [S-322], [S-646], [S-527].
+- [ ] Subjects: trace each access pattern for the same agent. Check delegated user coverage, app-only identity and blueprint scope, and the limits for API keys, blueprint provisioning and intermediate token exchanges [S-322].
+- [ ] App-only blocks: recheck E7 or Agent 365 with P1/E3 for targeting, P2/E5 with Agent 365 for risk outside E7, and E7 for dynamic risk. Verify approved identities remain subject to High risk and no approval exclusions apply on E3 without risk enforcement [S-244], [S-527] (risk preview, verified 2026-12-15).
+- [ ] Agent users: confirm *All users* still excludes them. Verify *All agent users*, supported grants and the separate Medium and High risk block before Production enforcement [S-630], [S-646] (preview, verified 2026-12-15).
+- [ ] Admin coverage: compare the [task matrix](../05-security-compliance-responsible-ai/identity-baseline.md#admin-tasks) with the recommended roles for phishing-resistant MFA. Check custom and scoped assignments, device compliance and recovery account exclusions [S-637], [S-628], [S-626], [S-642].
+- [ ] Copilot and Cowork: distinguish the billing request audience, spending policy edits and billing setup. Recheck AI Administrator and reader permissions, including the provider switch. Look for narrower roles for diagnostic logs and item insights [S-591], [S-045], [S-064], [S-095], [S-231], [S-584], [S-589].
+- [ ] Agent 365: verify supported actions by agent type, access package authority and the separation of risk investigation from disposition [S-087], [S-089], [S-086], [S-527] (agent risk preview, verified 2026-12-15).
+- [ ] Gateway connections (preview, verified 2026-12-15): compare Azure AI and LiteLLM with Databricks Unity. Check the Microsoft 365 role separately from provider permissions [S-648], [S-653], [S-654], [S-655].
+- [ ] Connector roles: verify AI Administrator for synced management and custom federated setup. Recheck source permissions, separate sign-on prerequisites and Search Administrator for prebuilt federated staging, availability and retirement [S-593], [S-330], [S-260], [S-595].
+- [ ] Workload roles: check Teams meeting policies, Cloud Policy and the Purview DLP editor's read limits [S-632], [S-633], [S-634], [S-101], [S-635].
+- [ ] Role activation: verify PIM licensing for holders, approvers and reviewers, eligibility expiry, activation limits, MFA, justification and independent approval. Reconcile quarterly reviews with the E3 manual fallback and tasks still blocked without PIM [S-638], [S-639], [S-640], [S-641].
+- [ ] Group activation: check eligible membership, supported Purview groups and separate licensing for automated PIM for Groups reviews (preview, verified 2026-12-15) [S-636], [S-649], [S-656], [S-650], [S-641].
+- [ ] User consent: test an unverified tenant-registered app and a scope outside the low classification. Confirm the custom policy requires all three conditions together and no broader self-consent assignment applies [S-109], [S-651], [S-652].
+- [ ] Admin consent: follow the MCP hosting, connector overview and shared connector setup links to [Consent and evidence](../05-security-compliance-responsible-ai/identity-baseline.md#consent-and-evidence). Recheck MCP registration in Requests (preview, verified 2026-12-15) separately from tenant consent. Verify setup and grant roles, reviewer designation, prior approval for Graph application permissions, notifications, reminders and 14-day expiry [S-084], [S-643], [S-644], [S-645].
 
 ## SharePoint oversharing controls
 
@@ -177,7 +201,7 @@ Pages to update: [Copilot settings baseline](../05-security-compliance-responsib
 - [ ] Copilot in Bing, Edge, and Windows: the entry is still information only, with no control on this page [S-486].
 - [ ] Copilot in Edge: the Edge configuration policy path, and whether #34 has published the value; then replace the deferral with a link [S-486].
 - [ ] Copilot pay-as-you-go billing: the Billing & usage path, the Off default, the AI Administrator and Billing Administrator roles, and whether #36 has published the value [S-066], [S-486].
-- [ ] Access to usage-based billing experiences: the path under All settings, the request audiences (All users, Specific users and groups, No users), the All users default, whether a role narrower than Global Administrator is documented, the 24-hour propagation, whether the entry now appears on the Learn settings page, and whether #27 has published the value [S-063], [S-486], [S-591].
+- [ ] Access to usage-based billing experiences: the path under All settings, the request audiences (All users, Specific users and groups, No users), the All users default, AI Administrator authority, the 24-hour propagation, whether the entry now appears on the Learn settings page, and whether #27 has published the value [S-063], [S-486], [S-591].
 - [ ] Microsoft Security Copilot: whether the entry still appears and still opens the Security Copilot portal [S-486], [S-555].
 - [ ] Agents: verify the Data access path [S-486] and the link to the [Agent 365 settings baseline](../04-governance-operating-model/agent-365-settings.md).
 - [ ] AI providers operating as Microsoft subprocessors: the path, the AI Administrator role, and the provider list against the control baseline default settings [S-486].
@@ -263,8 +287,7 @@ Pages to update: [Integration and workflows](../08-integration-workflows/index.m
 - [ ] Cowork network endpoints and streaming timeouts [S-312].
 - [ ] Multi-Geo and EU Data Boundary scope [S-318], [S-314].
 - [ ] Tenant restrictions v2 data-plane protection, still preview [S-319].
-- [ ] Conditional Access for agents licensing [S-322].
-- [ ] Cowork host app as a Conditional Access target and its relation to the Office 365 app group; app-specific personal-account blocking for Copilot (public cloud only) [S-312], [S-319].
+- [ ] Check the runbook against the [identity baseline items](#identity-baseline-items) for agent licensing and Cowork targeting. Recheck app-specific personal-account blocking for Copilot (public cloud only) [S-319].
 - [ ] API Management MCP server support and the tiers that offer it [S-350].
 - [ ] App Service built-in MCP, Container Apps dynamic-sessions MCP, protected resource metadata, and Azure Functions self-hosted MCP servers built with the official MCP SDKs, all preview; Azure Functions MCP extension status [S-354], [S-353], [S-356], [S-401], [S-352].
 - [ ] Beta Microsoft Graph APIs: agent identity update, package block, and cost management [S-375], [S-378], [S-380].

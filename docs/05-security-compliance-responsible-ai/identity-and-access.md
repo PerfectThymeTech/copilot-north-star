@@ -3,16 +3,15 @@ title: Identity and access
 section: 05-security-compliance-responsible-ai
 status: foundation
 audience: [platform owner, security and compliance reviewer, enterprise architect, operations and support]
-last-reviewed: 2026-11-18
+last-reviewed: 2026-12-15
 diagram-style: reference
-length-justification: The access defaults, Cowork host app requirement, and role table stay together with the pointers to the section 08 network and identity runbooks so a reviewer can verify identity controls from one page.
 ---
 
 # Identity and access
 
 ## Summary
 
-Microsoft 365 Copilot and Copilot Cowork act with the signed-in user's permissions, so access conditions and admin privileges set the blast radius. The North Star default requires multifactor authentication plus a managed or compliant device for both, with no unmanaged access. Policies target the Office 365 app group, which contains the Copilot platform apps; Microsoft does not document a separate Cowork target. Cowork browser tasks run in Microsoft Edge on the user's device under the same policies. Restrict user consent to verified publishers, and give each admin task the least-privileged documented role.
+Microsoft 365 Copilot and Copilot Cowork act with the signed-in user's permissions. Require multifactor authentication and a compliant device for both. Check Cowork's host separately, including when the user runs a browser task. Use the [identity baseline](./identity-baseline.md) for policy definitions, agent coverage, administrative roles and activation limits.
 
 ## Purpose and audience
 
@@ -22,46 +21,33 @@ Platform owners design access policies and role assignments; security and compli
 
 ### Conditional Access default for Copilot and Cowork
 
-- **North Star default, adjustable**: multifactor authentication plus a managed or compliant device (grant control "Device marked as compliant") for both Microsoft 365 Copilot and Copilot Cowork; no access from unmanaged devices [S-114].
-- **Target**: the Office 365 app group, which includes "Enterprise Copilot Platform" and "Copilot Data Platform"; the list is subject to change [S-113]. Also permit the Cowork host app (verified 2026-11-20) [S-312]; see [DR-095](../12-appendix/decision-log.md).
-- **Rollout**: Conditional Access combines identity, device, and risk signals [S-108]. Start in report-only mode or with policy impact, then enforce [S-114].
-- **License**: multifactor authentication and Intune compliance are E3 capabilities; risk-based Conditional Access needs Microsoft Entra ID P2, included in E5 [S-107], [S-114]. E3 fallback: the same policy without risk conditions, plus manual review of risky sign-ins ([Purchasing and bundles](../03-licensing-and-cost/purchasing-and-bundles.md)).
+Device management alone doesn't establish compliance. Start the [reference policies](./identity-baseline.md#reference-conditional-access-policies) in report-only mode. Check the Office 365 app group and the Cowork host audience in sign-in logs before enforcement. For agents, [match each request to its token subject](./identity-baseline.md#which-policy-covers-the-request) rather than assuming a user policy covers every call [S-108], [S-113], [S-114], [S-312], [S-322].
+
+E3 supports the basic user controls. Risk-based user policies need Microsoft Entra ID P2, included in E5. Without P2, [manual review](./identity-baseline.md#resolve-human-risk) doesn't enforce a sign-in decision. Check agent entitlements separately [S-107], [S-244].
 
 ### Cowork browser tasks and devices
 
-Cowork browser tasks run in a hidden Microsoft Edge tab on the user's device, not in the desktop app or on mobile [S-115]. They inherit your Conditional Access, DLP, and tenant browsing policies and respect Edge allow, block, and view-only lists [S-006]. Microsoft turns Cowork browsing off by default [S-115]; the North Star default turns it on with these controls ([Control baseline](./control-baseline.md)).
+Cowork browser tasks run in a hidden Microsoft Edge tab on the user's device, not in the desktop app or on mobile [S-115]. Conditional Access, DLP and browsing policies still apply [S-006]. The [control baseline](./control-baseline.md) recommends enabling browsing under those controls. Check both tenant permission and the user's Edge profile. Site restrictions can prevent Cowork from acting even when the person can browse the site [S-657].
 
 ### Unmanaged and personal devices
 
-Unmanaged and personal devices are denied (North Star default, adjustable). A business need follows [Approvals and exceptions](../04-governance-operating-model/approvals-and-exceptions.md), is recorded in the [exception template](../12-appendix/exception-template.md), and gets a separate policy scoped to the exception group.
+Copilot and Cowork require both multifactor authentication and a compliant device. This grant checks compliance, not ownership: it doesn't block a compliant device just because it's personal. For a documented need to use an unmanaged device, follow the [time-limited exception process](./identity-baseline.md#time-limited-exceptions).
 
 ### User consent and app permissions
 
-By default, users can consent to apps for permissions that don't need admin consent [S-109]. Set "Allow user consent for apps from verified publishers, for selected permissions" for permissions you classify as low impact, and turn on the admin consent workflow [S-109]. Plugins and connectors that request delegated access depend on this ([Agent and extension security](./agent-and-extension-security.md)).
+Limit user consent to verified publishers requesting low-impact delegated permissions. The built-in selected-permissions option also admits tenant-registered apps, so it doesn't enforce that boundary alone [S-109]. Route requests outside it to admin review. See [Agent and extension security](./agent-and-extension-security.md).
 
 ### Least-privileged administrative roles
 
-Verified 2026-11-18. Global Administrator can do every task but is for emergencies [S-089].
-
-| Task | Least-privileged role | Needs a more privileged role when |
-|---|---|---|
-| Copilot settings | AI Administrator [S-095] | Web search policy (Cloud Policy service): role not documented by Microsoft (verified 2026-11-18) [S-230] |
-| AI providers (Anthropic) | AI Administrator [S-231] | None documented |
-| Agents (approve, block, owner) | AI Administrator; AI Reader to view [S-089] | Conditional Access or access package policies for agents [S-086] |
-| Plugins, skills, MCP servers | AI Administrator [S-084] | None documented |
-| Spending policies (scope, limits) | AI Administrator or License Administrator [S-064] | Creating a policy or setting billing methods: Billing Administrator [S-064] |
-| Conditional Access, including agents | Conditional Access Administrator [S-095], [S-244] | Entra ID Protection settings: Security Administrator [S-095] |
-| User consent settings | Privileged Role Administrator (Microsoft Graph) [S-109] | Using the Entra admin center: Global Administrator [S-109] |
-| Agent identities | AI Administrator [S-095] | Access packages: Identity Governance Administrator [S-095] |
-| Purview policies | DLP for Copilot and Cowork: Data Security AI Admins role group [S-101] | Other Purview policies: Compliance Administrator [S-095] |
+Use the [admin task matrix](./identity-baseline.md#admin-tasks) to separate readers from operators. Check the activation profile and licensing outcome before assigning a role. Emergency accounts are for recovery only [S-642].
 
 ## Recommendations
 
-1. Require multifactor authentication and a compliant device for the Office 365 app group; run the policy in report-only mode for the pilot group, then enforce before the controlled pilot.
+1. Confirm [resource coverage and impact](./identity-baseline.md#verify-the-resource-and-impact) for the intended cohort before enforcing the policies.
 2. Before each wave, test Copilot, Cowork, and a browser task from compliant and non-compliant devices.
-3. Allow user consent only for verified publishers and low-impact permissions, with the admin consent workflow on.
-4. Assign these roles through Privileged Identity Management (E5; E3 fallback: quarterly manual review of assignments) [S-107].
-5. Grant unmanaged-device access only as a time-limited exception.
+3. Verify that a request outside the user consent boundary reaches the admin consent workflow.
+4. Follow the [Privileged Identity Management profiles](./identity-baseline.md#privileged-identity-management). Manual review doesn't authorize blocked tasks.
+5. Use the [identity readiness checklist](../08-integration-workflows/identity-runbook.md#identity-runbook-readiness-checklist) to record results before expanding access.
 
 ## Diagrams
 
@@ -73,21 +59,21 @@ Verified 2026-11-18. Global Administrator can do every task but is for emergenci
 flowchart LR
     U["User signs in"] --> M{"Multifactor authentication passed?"}
     M -- "No" --> B["Access blocked"]
-    M -- "Yes" --> R{"Sign-in risk acceptable? (where licensed)"}
+    M -- "Yes" --> R{"Applicable risk checks satisfied?"}
     R -- "No" --> B
-    R -- "Yes" --> D{"Managed or compliant device?"}
+    R -- "Yes" --> D{"Device marked compliant?"}
     D -- "No" --> E["Blocked; exception process only"]
     D -- "Yes" --> S["Session to the assistant and agentic system"]
     S --> W["Browser tasks run on the same device under the same policies"]
 ```
 
-**Legend**: Diamonds are checks in the order they are evaluated; rectangles are outcomes.
+**Legend**: Diamonds are required checks, not an evaluation order. Rectangles are outcomes.
 
 **Caption**: Supports the decision on which identity, risk, and device checks must pass before a user reaches Copilot or Cowork.
 
-**Description**: A user signs in. Failing multifactor authentication blocks access. Where licensed, an unacceptable sign-in risk also blocks access. An unmanaged or non-compliant device is blocked and can only be allowed through the exception process. A user who passes all checks gets a session to the AI assistant and the agentic system, and browser tasks run on the same device under the same policies.
+**Description**: A user needs multifactor authentication, any applicable risk challenge or remediation, and a compliant device. A failed check prevents access. Browser tasks run on the same device under the same policies.
 
-**Sources**: Facts only: [S-108], [S-114], [S-006].
+**Sources**: [S-108], [S-114], [S-622], [S-623], [S-006].
 
 ### D-05-06 – Conditional Access and admin roles for Copilot and Cowork
 
@@ -99,7 +85,7 @@ flowchart LR
 
 1. The user signs in to Microsoft Entra ID from their device.
 2. Conditional Access evaluates the sign-in, using device compliance reported through Intune and risk from Microsoft Entra ID Protection (dashed signals).
-3. Access is granted to Microsoft 365 Copilot and Copilot Cowork (Office 365 app group).
+3. Check access to Microsoft 365 Copilot and Copilot Cowork against their respective resource audiences, including the Cowork host [S-312].
 4. A Cowork browser task runs in Microsoft Edge on the user's device under the same policies.
 5. The Conditional Access Administrator manages the Conditional Access policies.
 6. The AI Administrator manages Copilot settings, agents, and AI providers.
@@ -118,15 +104,15 @@ These are identity-layer controls in the [Control baseline](./control-baseline.m
 
 ## Known limitations and status
 
-- Cowork host app membership in the Office 365 app group: not documented by Microsoft (verified 2026-11-20) [S-312]; the group can change [S-113].
-- Agent risk in Conditional Access is preview (verified 2026-11-18) [S-244].
+- Don't infer Cowork host membership from the Office 365 app list. Verify the audience in the tenant [S-113], [S-312].
+- The agent Conditional Access overview has no blanket preview label. Agent-user targeting, agent risk and execution environment conditions remain preview (verified 2026-12-15) [S-322], [S-630].
 - Commercial cloud is assumed.
 
 ## Deferred detail
 
 - Network and proxy runbook: [Network runbook](../08-integration-workflows/network-runbook.md)
-- Reference Conditional Access policies and named locations: [Identity runbook](../08-integration-workflows/identity-runbook.md)
-- Deferred: Tenant-specific Conditional Access values and named location ranges (deepen in an organization-specific annex, outside the North Star)
+- Tenant restrictions, named locations and readiness checks: [Identity runbook](../08-integration-workflows/identity-runbook.md)
+- Deferred: Tenant group IDs and named location ranges (deepen in an organization-specific annex, outside the North Star)
 
 ## Related sections
 
@@ -143,21 +129,18 @@ These are identity-layer controls in the [Control baseline](./control-baseline.m
 - [S-003] Microsoft Entra architecture icons: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
 - [S-005] Azure icons – Azure Architecture Center: https://learn.microsoft.com/en-us/azure/architecture/icons/
 - [S-006] Manage Copilot Cowork for your organization: https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance
-- [S-064] Set up usage-based billing for Copilot Credits: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-copilot-credits-setup
-- [S-084] Manage plugins, skills, and MCP servers in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
-- [S-086] Governance and Lifecycle actions for agents available in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-actions
 - [S-089] Agent management roles and permissions in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-roles-perms
 - [S-095] Microsoft Entra built-in roles: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference
-- [S-101] Microsoft Purview DLP for Microsoft 365 Copilot and Cowork: https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about
 - [S-107] How do I apply Zero Trust principles to Microsoft Copilot?: https://learn.microsoft.com/en-us/security/zero-trust/copilots/zero-trust-microsoft-365-copilot
 - [S-108] Microsoft Entra Conditional Access: Zero Trust policy engine: https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview
 - [S-109] Configure how users consent to applications: https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent
 - [S-113] Office 365 App in Conditional Access reference: https://learn.microsoft.com/en-us/entra/identity/conditional-access/reference-office-365-application-contents
 - [S-312] Cowork network endpoints: https://learn.microsoft.com/en-us/copilot/cowork/cowork-network-endpoints
+- [S-322] Conditional Access for agents: https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id
+- [S-657] Manage local browser use for Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-manage-local-browser
 - [S-114] Plan your Microsoft Entra Conditional Access deployment: https://learn.microsoft.com/en-us/entra/identity/conditional-access/plan-conditional-access
 - [S-115] Copilot Cowork local browser tasks: https://learn.microsoft.com/en-us/copilot/cowork/cowork-local-browser
-- [S-230] Data, privacy, and security for web search in Microsoft Copilot: https://learn.microsoft.com/en-us/microsoft-365/copilot/manage-public-web-access
-- [S-231] Claude models from Anthropic in Microsoft Online Services: https://learn.microsoft.com/en-us/microsoft-365/copilot/connect-to-ai-subprocessor
+- [S-642] Manage emergency access admin accounts: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access
 - [S-244] Secure autonomous agents with Conditional Access: https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-autonomous-agents
 - [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
 - [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons

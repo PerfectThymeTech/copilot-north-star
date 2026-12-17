@@ -660,12 +660,12 @@ Architecture and policy decisions, including differences found between the resea
 
 - **Status**: accepted
 - **Date**: 2026-11-18
-- **Context**: Web search grounding, Anthropic models, and Cowork browsing change where data is processed. Microsoft's defaults differ: Cowork browsing is off by default [S-115]; Anthropic models are off by default in the EU, EFTA, and UK and are outside the EU Data Boundary until they join starting December 2026; the DPA and EU Data Boundary do not apply to generated web search queries. Copilot residency commitments are documented separately [S-105].
+- **Context**: Web search grounding, Anthropic models, and Cowork browsing change where data is processed. This record originally cited Cowork browsing as off by default. As of 2026-12-15, Microsoft documents that default for GCC and does not state a worldwide tenant default [S-115], [S-657]. Anthropic models are off by default in the EU, EFTA, and UK and are outside the EU Data Boundary until they join starting December 2026; the DPA and EU Data Boundary do not apply to generated web search queries. Copilot residency commitments are documented separately [S-105].
 - **Options considered**: Off by default; on with controls; no default.
 - **Decision**: The North Star default, adjustable, keeps all three on with documented controls. Turning a setting off, including for regulated business units, needs a specific documented reason (regulatory, contractual, or data residency obligation, or a verified risk) approved by the AI council; preference is not a reason. The EU Data Boundary status of Anthropic models and of web search queries are examples of documented reasons for EU or regulated tenants. Where Microsoft's default differs, the guidance says so.
 - **Consequences**: Capability is kept by default; every deviation is recorded with a reason.
 - **Affects**: 05-security-compliance-responsible-ai
-- **Sources**: [S-006], [S-105], [S-115]
+- **Sources**: [S-006], [S-105], [S-115], [S-657]
 - **Amended by**: DR-134 (2026-11-26)
 
 ## DR-061 – Conditional Access targets the Office 365 app group
@@ -1052,6 +1052,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Cowork sign-ins meet the same multifactor authentication and compliant device policy; revalidate the host app's relation to the Office 365 app group.
 - **Affects**: 05-security-compliance-responsible-ai, 08-integration-workflows
 - **Sources**: [S-312], [S-113]
+- **Amended by**: DR-151 (2026-12-15)
 
 ## DR-096 – KPI catalog: measures, owners, and source of record
 
@@ -1698,3 +1699,40 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Operators track separate dates for ownership loss, block and soft deletion. Manual follow-up remains necessary even with premium automation. The runbook is available now; EP-06 still owns automation.
 - **Affects**: 04-governance-operating-model, 06-extensibility, 12-appendix, D-04-19, D-04-20
 - **Sources**: [S-081], [S-082], [S-086], [S-087], [S-089], [S-667]
+
+## DR-150 – Consent for MCP servers and connectors
+
+- **Status**: accepted
+- **Date**: 2026-12-15
+- **Context**: The built-in low-impact option includes tenant-registered apps. MCP registration approval doesn't grant tenant-wide consent, and a reviewer isn't necessarily authorized to grant permissions.
+- **Options considered**: Use the built-in policy; require admin consent for everything; restrict self-consent with a custom policy and review requests centrally.
+- **Decision**: Section 05 owns [consent and evidence](../05-security-compliance-responsible-ai/identity-baseline.md#consent-and-evidence). Require both a verified publisher and low-impact delegated permissions. Enable the admin consent workflow with the platform owner and security and compliance reviewer, notifications, reminders and 14-day expiry. Apply DR-152 to grants. Microsoft Graph application permissions require AI council approval before a designated Global Administrator grants them in the workflow.
+- **Consequences**: Internal apps may need review. Missing evidence or approval prevents a grant. Expired requests need resubmission, even if tier review is still underway.
+- **Affects**: 05-security-compliance-responsible-ai, 06-extensibility
+- **Sources**: [S-084], [S-109], [S-643], [S-644], [S-645], [S-651], [S-652]
+
+## DR-151 – Conditional Access by token subject
+
+- **Status**: accepted
+- **Date**: 2026-12-15
+- **Context**: DR-095 requires Cowork coverage but the Office 365 app list doesn't prove it. A human policy misses agent users, and a single agent block with approved exclusions cannot stop an approved identity at High risk.
+- **Options considered**: Keep the section 08 examples; rely on suite membership and one agent block; publish one section 05 reference set with explicit resource and subject checks.
+- **Decision**: Section 05 owns the [reference policies](../05-security-compliance-responsible-ai/identity-baseline.md#reference-conditional-access-policies); section 08 owns operational readiness. Keep DR-095's two targets. If the worldwide host app can't be selected by ID, require All resources for the same cohort, record the expanded scope and verify impact and audience before enforcement.
+  - Require MFA and compliance for users, phishing-resistant MFA and compliance for admins. Separate sign-in risk from internal user remediation and the external user block. Exclude recovery accounts. Exceptions expire.
+  - After Foundation report-only review, enforce from Controlled pilot. Keep agent approval and High risk independent: no approval exclusions without active risk enforcement. Agent users have a separate block from Production. Agent risk and agent-user targeting are preview (verified 2026-12-15).
+- **Consequences**: Other apps can require compliant devices under the fallback. Weekly E3 review cannot enforce risk policies. E3 plus Agent 365 without P2 blocks even approved app-only agents from pilot and admits no agent users.
+- **Affects**: 05-security-compliance-responsible-ai (D-05-25, D-05-26), 08-integration-workflows
+- **Sources**: [S-113], [S-114], [S-244], [S-312], [S-322], [S-618], [S-619], [S-622], [S-623], [S-627], [S-629], [S-630], [S-637]
+
+## DR-152 – Admin roles and activation limits
+
+- **Status**: accepted
+- **Date**: 2026-12-15
+- **Context**: A single admin role per product overgrants access. An AI Administrator can change who requests a spending policy but can't create one. Designating a consent reviewer doesn't authorize a grant. E3 without Privileged Identity Management (PIM) can't enforce activation limits.
+- **Options considered**: Standing product administrators; one activation window for every role; task-specific roles with shorter, independently approved activation for the two most privileged roles.
+- **Decision**: The AI council approves holders against the section 05 [admin task matrix](../05-security-compliance-responsible-ai/identity-baseline.md#admin-tasks). Use readers for inspection and Global Administrator only where Learn requires it. Separate spending policy creation from edits, registration from consent, and workflow setup from grants.
+  - With PIM, make assignments eligible for 12 months. Require MFA and justification on activation. Limit activation to four hours, except Global Administrator and Privileged Role Administrator: one hour with independent approval from `<pim-approvers>`. Activate Purview DLP access through group membership. Review access quarterly.
+  - Without PIM, review named active non-Global Administrator assignments manually each quarter. Block routine Global Administrator work until licensed, including enabling the consent workflow and granting Microsoft Graph application permissions in it. Reserve both emergency accounts for recovery.
+- **Consequences**: Some changes require multiple operators. Approval delays and licensing gaps can postpone work; neither manual review nor an emergency account substitutes for activation.
+- **Affects**: 05-security-compliance-responsible-ai (D-05-06, D-05-25, D-05-26), 12-appendix (engineering projects)
+- **Sources**: [S-064], [S-084], [S-095], [S-101], [S-591], [S-635], [S-638], [S-639], [S-640], [S-641], [S-642], [S-643], [S-644], [S-649]
