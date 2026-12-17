@@ -31,7 +31,7 @@ Cowork browser tasks run in a hidden Microsoft Edge tab on the user's device, no
 
 ### Unmanaged and personal devices
 
-The North Star denies unmanaged and personal devices by default. Verify device ownership separately: compliance alone doesn't establish ownership. For a documented business need, use the [time-limited exception process](./identity-baseline.md#time-limited-exceptions).
+Copilot and Cowork require both multifactor authentication and a compliant device. This grant checks compliance, not ownership: it doesn't block a compliant device just because it's personal. For a documented need to use an unmanaged device, follow the [time-limited exception process](./identity-baseline.md#time-limited-exceptions).
 
 ### User consent and app permissions
 
