@@ -3,7 +3,7 @@ title: Governance and operating model
 section: 04-governance-operating-model
 status: foundation
 audience: [AI council, platform owner, security and compliance reviewer, business-unit governance lead, business owner, program lead, enterprise architect]
-last-reviewed: 2026-11-16
+last-reviewed: 2026-12-15
 diagram-style: reference
 ---
 
@@ -36,6 +36,7 @@ Shows the operating model at a glance and routes each governance question to the
 | Which policy applies, and is a request in scope? | [Policy framework](./policy-framework.md) |
 | Which risk tier is this request, and who approves it? | [Risk tiers](./risk-tiers.md) |
 | How do agents and plugins move from request to retirement, including ownerless agents? | [Agent and extension lifecycle](./agent-and-extension-lifecycle.md) |
+| Which agent settings, rules and policy templates apply at each stage and risk tier? | [Agent 365 settings baseline](./agent-365-settings.md) |
 | Who decides on oversharing, and which evidence is reviewed? | [Data governance oversight](./data-governance-oversight.md) |
 | How do approvals, separation of duties, and exceptions work? | [Approvals and exceptions](./approvals-and-exceptions.md) |
 | How is governance monitored and improved? | [Monitoring and improvement](./monitoring-and-improvement.md) |
@@ -52,7 +53,7 @@ Microsoft's framework is Copilot controls (formerly Copilot Control System) [S-0
 
 ### Microsoft Agent 365 as a required control-plane component
 
-Microsoft Agent 365 is the inventory and lifecycle control point for agents, including third-party agents [S-024], [S-081]. Baseline registry inventory, basic actions, and rule-based lifecycle come with Microsoft 365 plans; policy templates, observability, and the Entra, Purview, and Defender extensions need Agent 365 or Microsoft 365 E7 [S-081]. Detail: [Agent and extension lifecycle](./agent-and-extension-lifecycle.md); licensing: [Purchasing and bundles](../03-licensing-and-cost/purchasing-and-bundles.md).
+Microsoft Agent 365 is the inventory and lifecycle control point for agents, including third-party agents [S-024], [S-081]. Microsoft 365 includes registry inventory and individual actions such as publishing, blocking and reassigning an owner. Conditions-based lifecycle rules, policy templates, agent observability and the Entra, Purview and Defender extensions require Agent 365 or Microsoft 365 E7 [S-081]. Check [policy prerequisites](./agent-365-settings.md#agent-365-prerequisites) for additional requirements. Detail: [Agent and extension lifecycle](./agent-and-extension-lifecycle.md); licensing: [Purchasing and bundles](../03-licensing-and-cost/purchasing-and-bundles.md).
 
 ## Recommendations
 

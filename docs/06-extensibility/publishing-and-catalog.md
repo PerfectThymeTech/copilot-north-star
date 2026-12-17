@@ -32,14 +32,14 @@ License per [S-081] ([Licensing and cost](../03-licensing-and-cost/purchasing-an
 
 | Control (admin center) | Behavior | License |
 |---|---|---|
-| Agents > Settings > Agent and plugin access | Microsoft, your organization, certified external publishers (undefined on Learn) [S-259], [S-084] | Not listed in [S-081] |
+| Agents > Settings > Agent and plugin access | Categories: built by Microsoft, built by your organization, built by external publishers (verified 2026-12-15) [S-087]. Apply [Agent 365 settings S01–S04](../04-governance-operating-model/agent-365-settings.md#agent-365-settings). | Not listed in [S-081] |
 | Agents > Tools > Requests | Org-wide publication waits for approval; MCP Requests tab is preview [S-126], [S-084] | Included |
 | Agents > Tools > plugin > Users | All users, No users, Specific users and groups [S-259] | Included |
 | Block, unblock (Tools, Agent registry) | Everyone, including share recipients; new conversations; per package [S-126], [S-086] | Included |
 | Tenant-wide tool control (plugins, skills, connectors, Microsoft MCP servers) | Tool-level control rolling out [S-084] | Included (verified 2026-11-25) [S-081] |
 | Policy templates, agent DLP, Defender tool-invocation blocking | See [section 05](../05-security-compliance-responsible-ai/agent-and-extension-security.md) | Agent 365 or E7; DLP, Defender not in GCC |
 
-Status verified 2026-11-19. A single skill in a package can't be blocked, so package a skill that may need separate control on its own [S-259]. Agent Builder sharing [S-265]: [Maker enablement](./maker-enablement.md).
+Status verified 2026-11-19 unless noted. A single skill in a package can't be blocked, so package a skill that may need separate control on its own [S-259]. Agent Builder sharing [S-265]: [Maker enablement](./maker-enablement.md).
 
 ### Catalog model
 
@@ -174,6 +174,7 @@ Approvals follow [Approvals and exceptions](../04-governance-operating-model/app
 - [S-082] Agent Registry in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview
 - [S-084] Manage plugins, skills, and MCP servers in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
 - [S-086] Governance and Lifecycle actions for agents available in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-actions
+- [S-087] Agent settings in Microsoft 365 admin center: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-settings
 - [S-101] Microsoft Purview DLP for Microsoft 365 Copilot and Cowork: https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about
 - [S-122] Choose capabilities for your Microsoft 365 Copilot plugin: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/choose-plugin-components
 - [S-125] Build plugins for Copilot Cowork: https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugin-development

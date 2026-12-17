@@ -3,7 +3,7 @@ title: Monitoring and improvement
 section: 04-governance-operating-model
 status: foundation
 audience: [program lead, AI council, platform owner, security and compliance reviewer, operations and support, business-unit governance lead]
-last-reviewed: 2026-11-16
+last-reviewed: 2026-12-15
 diagram-style: reference
 length-justification: The review calendar, KPI production steps, and stage gate evidence steps must sit together so the program lead can assemble one complete governance evidence pack from a single page.
 ---
@@ -12,7 +12,7 @@ length-justification: The review calendar, KPI production steps, and stage gate 
 
 ## Summary
 
-Governance for Microsoft 365 Copilot and Copilot Cowork stays effective only if it is checked on a schedule and corrected from evidence. Run seven recurring reviews, from the monthly registry review to revalidation of fast-changing features through Message center. Each review produces the evidence behind the governance KPIs GOV-L and GOV-O and the "Governance evidence" clause at each maturity stage gate; definitions and gate criteria stay in the measurement and roadmap sections. Findings go to the owner of the affected policy layer, and the AI council decides changes to enterprise AI policy and risk tiers. Without advanced Microsoft Agent 365 licensing, manual monthly registry snapshots provide the same evidence.
+Governance for Microsoft 365 Copilot and Copilot Cowork stays effective only if it is checked on a schedule and corrected from evidence. Run seven recurring reviews, from the monthly registry review to revalidation of fast-changing features through Message center. Each review produces the evidence behind the governance KPIs GOV-L and GOV-O and the "Governance evidence" clause at each maturity stage gate; definitions and gate criteria stay in the measurement and roadmap sections. Findings go to the owner of the affected policy layer, and the AI council decides changes to enterprise AI policy and risk tiers. Without advanced Microsoft Agent 365 licensing, reconcile monthly registry snapshots with dated ownership records manually.
 
 ## Purpose and audience
 
@@ -41,13 +41,13 @@ Definitions and thresholds: [KPI catalog](../09-measurement-kpis/kpi-catalog.md)
 | Measure | KPI | How to produce |
 |---|---|---|
 | Assets with owner and current review | GOV-L | Registry owners [S-082] joined with recertification records |
-| Ownerless agents resolved within 30 days | GOV-L | Log when an agent appears under **Agents without owners** and when it is reassigned, blocked, or deleted [S-082], [S-086] |
+| Ownerless agents resolved within 30 days | GOV-L | Match the registry entry [S-082] to the actual ownership loss date and the permanent owner's dated acceptance in the catalog. Count only acceptance within 30 calendar days of loss. Record temporary cover, blocking and deletion separately [S-086]; none resolves ownership. |
 | Recertifications on time | GOV-L | Recertification date against due date |
 | Orphaned assets | GOV-O | Ownerless plus unmanaged counts at quarter end [S-082] |
 | Overdue exceptions | GOV-O | Exception register entries past review date or expiry |
 | Approval decisions within target time | GOV-O | Approval records: complete intake to decision, against 5, 10, and 20 business days |
 
-The registry covers agents; plugins and skills come from approval records. Rule-based lifecycle actions, such as blocking ownerless agents without usage, come with Microsoft 365 plans [S-081], [S-087].
+The registry covers agents; plugins and skills come from approval records. Basic blocking is included with Microsoft 365. Conditions-based rules, such as blocking unused ownerless agents, require Microsoft Agent 365 or Microsoft 365 E7 [S-081], [S-087].
 
 ### Producing stage gate evidence
 
@@ -76,7 +76,7 @@ Message center tracks upcoming changes, feature updates, and required actions [S
 ## Recommendations
 
 1. Schedule the seven reviews, each with a named owner, and keep their records for stage gates.
-2. Snapshot the agent registry monthly and start the 30-day clock for every ownerless agent (North Star default, adjustable).
+2. At ownership loss, schedule the [day-30 follow-up](./agent-365-settings.md#agent-365-ownerless-agents). Monthly discovery never restarts the clock. Investigate late discoveries and act immediately if overdue. On day 30, manually block unresolved agents not already blocked, even if in use. If still unresolved 30 days after the actual block, delete with platform owner approval.
 3. Capture intake, decision, and expiry dates for every approval and exception.
 4. Assemble the governance evidence pack before each stage gate.
 5. Route every incident or audit finding to the owner of the affected policy layer.

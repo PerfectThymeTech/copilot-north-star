@@ -1052,7 +1052,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Cowork sign-ins meet the same multifactor authentication and compliant device policy; revalidate the host app's relation to the Office 365 app group.
 - **Affects**: 05-security-compliance-responsible-ai, 08-integration-workflows
 - **Sources**: [S-312], [S-113]
-- **Amended by**: DR-148 (2026-12-15)
+- **Amended by**: DR-151 (2026-12-15)
 
 ## DR-096 – KPI catalog: measures, owners, and source of record
 
@@ -1667,18 +1667,51 @@ Architecture and policy decisions, including differences found between the resea
 - **Affects**: 04-governance-operating-model (exceptions), 05-security-compliance-responsible-ai (oversharing remediation, D-05-11, D-05-12), 10-roadmap-maturity (Foundation evidence), 12-appendix (EP-01)
 - **Sources**: [S-092], [S-096], [S-106], [S-658], [S-659], [S-660]
 
-## DR-147 – Consent for MCP servers and connectors
+## DR-147 – Agent access and feedback by stage
+
+- **Status**: accepted
+- **Date**: 2026-12-15
+- **Context**: The Copilot register links agent configuration to section 04. A publisher category describes origin, not certification. Group scoping doesn't isolate individual publishers or independently prevent agent creation.
+- **Options considered**: Open external access at Scale; keep it off with a tested exception. Expand access to everyone at Production; retain wave groups through Production.
+- **Decision**: Keep Microsoft and organization categories on and *built by external publishers* off. Require proof of isolation and AI council approval before any category exception. Follow DR-106 at Foundation, then pilot and wave groups. Use all users at Scale only without an active category exception. Keep developer feedback off at Foundation, then limit it to selected reviewed internal agents. External feedback requires separate approval. Keep sharing decisions in sections 06 and 10.
+- **Consequences**: Rollout and partner onboarding take longer. Existing shares need separate checks. The [settings register](../04-governance-operating-model/agent-365-settings.md#agent-365-settings) links each choice to its rationale and revalidation key rather than duplicating values in DR-144's register.
+- **Affects**: 04-governance-operating-model, 05-security-compliance-responsible-ai, 06-extensibility, 10-roadmap-maturity
+- **Sources**: [S-083], [S-087], [S-265], [S-486], [S-667]
+
+## DR-148 – Enforce agent protections independently of template selection
+
+- **Status**: accepted
+- **Date**: 2026-12-15
+- **Context**: Custom template guidance describes a picker but also states preview, Frontier and support limits. [S-086] and [S-088] disagree about AI Administrator access package rights. Template edits don't establish retroactive enforcement.
+- **Options considered**: Rely on a custom High template now; apply the default to all tiers and enforce High additions directly; substitute manual review for missing controls.
+- **Decision**: Use the default for every tier. Complete setup before Medium and High publication. Require verified licensing, Entra authentication and runtime evidence at High, including direct Conditional Access and access packages. Use separate specialists, not AI Administrator alone. Move both additions into a High template at revalidation only after general availability is confirmed. Verify existing identities after each one-time bulk run.
+- **Consequences**: Specialists must validate each service. Without advanced licensing, use monthly manual review and section 05 safeguards, but hold High publication. An inventory check can't prove enforcement.
+- **Affects**: 04-governance-operating-model, 05-security-compliance-responsible-ai, D-04-19, D-04-20
+- **Sources**: [S-081], [S-086], [S-087], [S-088], [S-093], [S-322], [S-668]
+
+## DR-149 – Registry decisions and ownership deadlines
+
+- **Status**: accepted
+- **Date**: 2026-12-15
+- **Context**: DR-052's ownership deadline can fall between reviews. A temporary transfer can clear the ownerless card. Neither age nor a rule match authorizes a request decision.
+- **Options considered**: Depend on scheduled reviews and automated matches; track event dates and require recorded decisions before acting.
+- **Decision**: Tier approvers decide each request, scope expansion, unblock and restore. The platform owner authorizes routine actions within scope. A non-maker AI Administrator executes them, blocking immediately in an incident and recording the decision afterward. Review manager transfers, unused ownerless agents and stale publish requests weekly. Reject a batch only when every match has a recorded rejection. At ownership loss schedule day 30. Block unresolved cases then regardless of usage and delete if unresolved 30 days after actual block. Reconcile publisher records and tags monthly against DR-068's catalog.
+- **Consequences**: Operators track separate dates for ownership loss, block and soft deletion. Manual follow-up remains necessary even with premium automation. The runbook is available now; EP-06 still owns automation.
+- **Affects**: 04-governance-operating-model, 06-extensibility, 12-appendix, D-04-19, D-04-20
+- **Sources**: [S-081], [S-082], [S-086], [S-087], [S-089], [S-667]
+
+## DR-150 – Consent for MCP servers and connectors
 
 - **Status**: accepted
 - **Date**: 2026-12-15
 - **Context**: The built-in low-impact option includes tenant-registered apps. MCP registration approval doesn't grant tenant-wide consent, and a reviewer isn't necessarily authorized to grant permissions.
 - **Options considered**: Use the built-in policy; require admin consent for everything; restrict self-consent with a custom policy and review requests centrally.
-- **Decision**: Section 05 owns [consent and evidence](../05-security-compliance-responsible-ai/identity-baseline.md#consent-and-evidence). Require both a verified publisher and low-impact delegated permissions. Enable the admin consent workflow with the platform owner and security and compliance reviewer, notifications, reminders and 14-day expiry. Apply DR-149 to grants. Microsoft Graph application permissions require AI council approval before a designated Global Administrator grants them in the workflow.
+- **Decision**: Section 05 owns [consent and evidence](../05-security-compliance-responsible-ai/identity-baseline.md#consent-and-evidence). Require both a verified publisher and low-impact delegated permissions. Enable the admin consent workflow with the platform owner and security and compliance reviewer, notifications, reminders and 14-day expiry. Apply DR-152 to grants. Microsoft Graph application permissions require AI council approval before a designated Global Administrator grants them in the workflow.
 - **Consequences**: Internal apps may need review. Missing evidence or approval prevents a grant. Expired requests need resubmission, even if tier review is still underway.
 - **Affects**: 05-security-compliance-responsible-ai, 06-extensibility
 - **Sources**: [S-084], [S-109], [S-643], [S-644], [S-645], [S-651], [S-652]
 
-## DR-148 – Conditional Access by token subject
+## DR-151 – Conditional Access by token subject
 
 - **Status**: accepted
 - **Date**: 2026-12-15
@@ -1691,7 +1724,7 @@ Architecture and policy decisions, including differences found between the resea
 - **Affects**: 05-security-compliance-responsible-ai (D-05-25, D-05-26), 08-integration-workflows
 - **Sources**: [S-113], [S-114], [S-244], [S-312], [S-322], [S-618], [S-619], [S-622], [S-623], [S-627], [S-629], [S-630], [S-637]
 
-## DR-149 – Admin roles and activation limits
+## DR-152 – Admin roles and activation limits
 
 - **Status**: accepted
 - **Date**: 2026-12-15

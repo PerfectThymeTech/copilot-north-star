@@ -15,7 +15,7 @@ Start with the identity in the token, not the name of the app. A delegated reque
 
 ## Purpose and audience
 
-The platform owner configures Microsoft Entra Conditional Access as Conditional Access Administrator. The security and compliance reviewer checks coverage before each wave. These are [North Star recommendations for the commercial cloud (DR-148)](../12-appendix/decision-log.md#dr-148--conditional-access-by-token-subject), not Microsoft defaults [S-114], [S-244].
+The platform owner configures Microsoft Entra Conditional Access as Conditional Access Administrator. The security and compliance reviewer checks coverage before each wave. These are [North Star recommendations for the commercial cloud (DR-151)](../12-appendix/decision-log.md#dr-151--conditional-access-by-token-subject), not Microsoft defaults [S-114], [S-244].
 
 ## Key considerations
 
@@ -79,7 +79,7 @@ Leave the exception pattern absent. If a business-critical task needs a location
 
 ### Admin tasks
 
-The AI council approves [roles and named holders (DR-149)](../12-appendix/decision-log.md#dr-149--admin-roles-and-activation-limits). Choose **one row per operation**, not the union of a team's permissions. Apply its [activation profile](#privileged-identity-management) and [rationale key](#recommendation-rationale) at every stage. On E3 without PIM, **Named** means a named active assignment with quarterly manual review. **Blocked** means wait for PIM, not a Microsoft product restriction. Neither fallback supplies a missing workload license.
+The AI council approves [roles and named holders (DR-152)](../12-appendix/decision-log.md#dr-152--admin-roles-and-activation-limits). Choose **one row per operation**, not the union of a team's permissions. Apply its [activation profile](#privileged-identity-management) and [rationale key](#recommendation-rationale) at every stage. On E3 without PIM, **Named** means a named active assignment with quarterly manual review. **Blocked** means wait for PIM, not a Microsoft product restriction. Neither fallback supplies a missing workload license.
 
 For review alone use the reader column, never the change role. **Evidence** means no dedicated reader for that step was identified in the cited guidance (verified 2026-12-15); have the operator supply the change record. A reader can't grant consent. For Copilot controls managed elsewhere, follow the specific operation below rather than the general [Copilot settings](./copilot-settings-baseline.md) row [S-095].
 
@@ -138,7 +138,7 @@ License eligible holders, approvers, people under review and reviewers. Microsof
 
 ### Consent and evidence
 
-Use these settings at every stage ([DR-147](../12-appendix/decision-log.md#dr-147--consent-for-mcp-servers-and-connectors)). The platform owner coordinates setup. Look up each operation separately in [Admin tasks](#admin-tasks). The setting names also identify the [rationale](#recommendation-rationale).
+Use these settings at every stage ([DR-150](../12-appendix/decision-log.md#dr-150--consent-for-mcp-servers-and-connectors)). The platform owner coordinates setup. Look up each operation separately in [Admin tasks](#admin-tasks). The setting names also identify the [rationale](#recommendation-rationale).
 
 | Setting | North Star value | Admin task | Sources |
 |---|---|---|---|

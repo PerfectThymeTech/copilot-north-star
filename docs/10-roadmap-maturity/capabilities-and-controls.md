@@ -3,7 +3,7 @@ title: Capabilities and controls
 section: 10-roadmap-maturity
 status: foundation
 audience: [platform owner, security and compliance reviewer, enterprise architect, program lead, cost owner]
-last-reviewed: 2026-11-24
+last-reviewed: 2026-12-15
 diagram-style: reference
 length-justification: The capability unlock, controls by stage, and release audience tables must stay together to answer "when can we turn this on" in one place.
 ---
@@ -12,7 +12,7 @@ length-justification: The capability unlock, controls by stage, and release audi
 
 ## Summary
 
-This page answers "when can we turn this on, and which controls must be on first?". Copilot Chat opens to all employees at Foundation, with agent access off and tested. Agents, skills-only plugins, Microsoft 365 Copilot, Copilot Cowork, connectors, custom integrations, and pay-as-you-go agents open for named pilot groups in the Controlled pilot and for waves from Production; unattended work waits for Agentic enterprise. Microsoft settings are mapped to each stage's mandatory controls and clauses, adding no gate criteria, with Agent 365 licensing and release audiences by stage.
+This page answers "when can we turn this on, and which controls must be on first?". Copilot Chat opens to all employees at Foundation, with agent access limited to the platform test group. Agents, skills-only plugins, Microsoft 365 Copilot, Copilot Cowork, connectors, custom integrations, and pay-as-you-go agents open for named pilot groups in the Controlled pilot and for waves from Production; unattended work waits for Agentic enterprise. Microsoft settings are mapped to each stage's mandatory controls and clauses, adding no gate criteria, with Agent 365 licensing and release audiences by stage.
 
 ## Purpose and audience
 
@@ -28,7 +28,7 @@ North Star default, adjustable, including the rules for skills, prebuilt connect
 |---|---|---|---|---|---|---|
 | Copilot Chat prompts | – | Foundation, all employees | Audit on ([control baseline](../05-security-compliance-responsible-ai/control-baseline.md)), Copilot settings reviewed ([Copilot settings baseline](../05-security-compliance-responsible-ai/copilot-settings-baseline.md)) | Outside the rule | Microsoft 365 license | GA; pinned, can't be unpinned since January 2026 [S-493], [S-486] |
 | Agents in Copilot Chat (prebuilt, custom, Agent Builder) | Controlled pilot | Production | User access group; sharing limits ([maker enablement](../06-extensibility/maker-enablement.md)); tier approval ([approvals](../04-governance-operating-model/approvals-and-exceptions.md)) | Per agent tier | Public-data agents included; tenant-data agents pay-as-you-go [S-485] | GA; creation can't be turned off separately [S-087], [S-265] |
-| Pay-as-you-go Copilot Chat agents | Controlled pilot | Production, all users | Billing policy, budget, alerts ([credit budgeting](../03-licensing-and-cost/credit-budgeting-and-forecasting.md)); agent approved; all users once showback and reclamation run ([showback](../03-licensing-and-cost/usage-tracking-and-showback.md)) | Per agent tier | Azure subscription billing policy [S-066] | No preview label (only Copilot Retrieval API billing is preview); off by default; all users or one group; budget not enforced, alerts are [S-492], [S-066] |
+| Pay-as-you-go Copilot Chat agents | Controlled pilot | Production, approved wave groups | Billing policy, budget, alerts ([credit budgeting](../03-licensing-and-cost/credit-budgeting-and-forecasting.md)); agent approved and scoped by [S04 User access](../04-governance-operating-model/agent-365-settings.md#agent-365-settings). Keep billing wave-scoped unless the [billing scope checks](#capabilities-and-controls-pay-as-you-go-billing-scope) pass. | Per agent tier | Azure subscription billing policy [S-066] | No preview label (only Copilot Retrieval API billing is preview); off by default; billing can cover all users or one group; budget not enforced, alerts are [S-492], [S-066] |
 | Microsoft 365 Copilot | Controlled pilot | Production, by wave | License groups ([license lifecycle](../03-licensing-and-cost/license-lifecycle.md)); section 05 Controlled pilot controls | Prompts outside the rule | Add-on license [S-061] | GA |
 | Skills-only plugins (catalog, Low tier) | Controlled pilot | Production | Catalog approval ([publishing and catalog](../06-extensibility/publishing-and-catalog.md)) | Low | Host license or credits [S-269] | GA [S-042] |
 | Personal skills | With Copilot Chat (Foundation) and Cowork access (Controlled pilot) | Same | Outside the catalog ([publishing and catalog](../06-extensibility/publishing-and-catalog.md)) | Low | Host license or credits [S-269] | GA in Copilot Chat [S-133] and Cowork [S-021] |
@@ -42,18 +42,22 @@ A request to enable a capability before its stage goes through a section 04 exce
 
 ### Capabilities and controls: Copilot Chat and agent access
 
-North Star default, adjustable: Copilot Chat is open to all employees from Foundation, as Microsoft's default, once audit is on and the Copilot settings are reviewed against the [Copilot settings baseline](../05-security-compliance-responsible-ai/copilot-settings-baseline.md); promotion and the light track follow [Adoption strategy](../07-adoption-change/adoption-strategy.md). Agent access stays off at Foundation and opens as in the table, within the section 06 sharing limits; personal Agent Builder agents arrive with it, because creation can't be turned off while agents are on [S-265]. Researcher and Analyst sit outside agent settings and need a Microsoft 365 Copilot license [S-083].
+North Star default, adjustable: Copilot Chat is open to all employees from Foundation, as Microsoft's default, once audit is on and the Copilot settings are reviewed against the [Copilot settings baseline](../05-security-compliance-responsible-ai/copilot-settings-baseline.md); promotion and the light track follow [Adoption strategy](../07-adoption-change/adoption-strategy.md). For agent access, follow the [Agent 365 settings baseline](../04-governance-operating-model/agent-365-settings.md#agent-365-settings) from the Foundation test group through Scale. User access doesn't control Agent Builder creation independently [S-265]. Researcher and Analyst sit outside agent settings and need a Microsoft 365 Copilot license [S-083].
 
 ### Capabilities and controls: Foundation agent access enforcement
 
 North Star default, adjustable:
 
-1. User access: "Specific users or groups", with only the platform team's test group [S-087].
+1. User access: "Specific users or groups", with only the platform test group, including designated maker testers [S-087]. Maker status alone doesn't grant access.
 2. Agent Builder sharing: "No users" [S-265]; pay-as-you-go billing stays off, its default [S-066].
-3. Tenant test with an unlicensed and a licensed test account outside the test group; it passes when neither can open or create an agent. The record (date, placeholder accounts, result) evidences the security clause "agent access test recorded" at the Foundation gate, from Foundation to Controlled pilot ([Evidence packs](./evidence-packs.md)).
+3. Test an unlicensed maker account and a licensed maker account outside the test group. Try opening and creating an agent with each. The test passes only if neither can open or create an agent. The record (date, placeholder accounts, result) evidences the security clause "agent access test recorded" at the Foundation gate, from Foundation to Controlled pilot ([Evidence packs](./evidence-packs.md)).
 4. A failed test becomes a section 04 exception with an expiry and two compensating controls: no org-wide sharing and a weekly registry review [S-082].
 
 Reason: Microsoft doesn't document what these settings cover (see Known limitations).
+
+### Capabilities and controls: pay-as-you-go billing scope
+
+At Production, approval and S04 still limit metered-agent access to approved wave groups. Before broadening billing, the platform owner verifies that [showback and reclamation](../03-licensing-and-cost/usage-tracking-and-showback.md) are running and records an isolated tenant test with no production data. Make both in-wave and out-of-wave test accounts billing-eligible and give them the same test-agent assignment, without widening S04. An approved wave account must be able to run the metered agent; out-of-wave accounts, including one without a Microsoft 365 Copilot add-on, must not. If the test is missing, inconclusive, or fails, keep billing wave-scoped; if that scope can't be enforced, hold expansion. Broader billing never authorizes a broader agent audience.
 
 ### Capabilities and controls: autonomy per stage
 
@@ -71,7 +75,7 @@ North Star default, adjustable (the controls mapping). Tags name what a setting 
 |---|---|---|---|---|
 | Foundation | Security groups for test, pilot, and wave scopes (MC); user consent limited to verified publishers (05) [S-109]; Conditional Access in report-only (security clause) [S-490] | Audit on (MC, 05) [S-103]; DSPM data risk assessment (MC, 05) [S-106] | Registry visible (MC: asset inventory) [S-082]; unapproved plugins and MCP servers blocked (05) [S-084]; ownership rules (recommended, not a gate criterion; Agent 365) [S-087], [S-081] | User access for the test group only, Agent Builder sharing "No users", pay-as-you-go off (MC, security clause) [S-087], [S-265]; Copilot settings reviewed against the [Copilot settings baseline](../05-security-compliance-responsible-ai/copilot-settings-baseline.md) (MC) [S-486]; spending policies customized (MC, 05) [S-064] |
 | Controlled pilot | Conditional Access (MFA, compliant device) enforced for pilot groups (MC, 05, security clause) [S-114] | Default label and auto-labeling (MC, 05, security clause) [S-102]; DLP for Copilot in simulation, then on (MC, 05) [S-101]; retention for Copilot experiences (05) [S-104]; audit review (MC) [S-488] | Pilot agents registered with owners (extensibility and integration clauses) [S-082]; per-agent availability for pilot groups (MC: ring-scoped rollout) [S-382] | User access and Cowork spending policy for pilot groups, with alerts (MC, cost clause) [S-087], [S-045]; pay-as-you-go billing policy for one pilot group (cost clause) [S-492]; Frontier for the Frontier subset (recommended, not a gate criterion) [S-223] |
-| Production | Conditional Access for all users (MC, security clause) [S-114]; Microsoft Entra Agent ID sponsors for High-tier agents (05) [S-116] | Audit retention policy verified (security clause) [S-454]; Insider Risk Management risky AI usage policy for Medium tier (05) [S-225] | No agents without owners (governance clause) [S-082]; High-tier Agent 365 controls, fallback manual registry review (05) | User access and spending policy groups widened per wave (MC: ring-scoped rollout); showback and license reclamation (cost clause) |
+| Production | Conditional Access for all users (MC, security clause) [S-114]; Microsoft Entra Agent ID sponsors for High-tier agents (05) [S-116] | Audit retention policy verified (security clause) [S-454]; Insider Risk Management risky AI usage policy for Medium tier (05) [S-225] | No agents without owners (governance clause) [S-082]. Hold High-tier publication until the reviewer verifies required licenses, Entra authentication and runtime enforcement against the [Agent 365 baseline](../04-governance-operating-model/agent-365-settings.md#agent-365-policies). Manual registry review is for inventory and follow-up only. | User access and spending policy groups widened per wave (MC: ring-scoped rollout); showback and license reclamation (cost clause) |
 | Scale | Access reviews of license and spending policy groups (MC: quarterly access review) [S-202] | DSPM assessment before each business unit's wave (05) [S-106]; enforced DLP for regulated units (security clause) [S-101] | Registry reconciled with the inventory (MC, cross-cutting) [S-082] | Agent Builder sharing widened (extensibility clause) [S-265] |
 | Agentic enterprise | Agent identity disabled in the block test (MC) [S-374]; Conditional Access for agents (recommended, not a gate criterion) [S-116] | Audit and DSPM findings feed continuous evaluation (MC) | Risk signals (MC: runtime risk monitoring) [S-082]; tested block (MC) [S-086] | Cowork access removal tested (MC) [S-045]; release preferences reviewed (recommended, not a gate criterion) [S-224] |
 
@@ -87,7 +91,7 @@ Section 05 controls outside these four products: compliant devices in Microsoft 
 ### Capabilities and controls: Agent 365 licensing by stage
 
 - **Every stage**: the core registry and governance actions, including block, come with the Microsoft cloud subscription [S-081].
-- **From Production**: the section 05 High-tier agent controls use Agent 365, with manual registry review as the fallback ([control baseline](../05-security-compliance-responsible-ai/control-baseline.md)).
+- **From Production**: the [High-tier agent controls](../05-security-compliance-responsible-ai/control-baseline.md) require Agent 365, standalone or in Microsoft 365 E7 [S-081]. A registry review cannot replace the [High publication checks](../04-governance-operating-model/agent-365-settings.md#agent-365-policies).
 - **Agentic enterprise**: users of unattended agents need Agent 365 (Microsoft 365 E7 or stand-alone; [purchasing and bundles](../03-licensing-and-cost/purchasing-and-bundles.md)), because runtime risk monitoring needs its risk signals and the manual fallback can't provide them [S-082].
 
 ### Capabilities and controls: release audiences
@@ -135,7 +139,7 @@ flowchart LR
   subgraph P["Production"]
     direction TB
     P1["Waves: pilot capabilities widened"]
-    P2["All users: metered agents"]
+    P2["Approved waves: metered agents"]
     P3["Waves: custom integrations once the pipeline is live"]
   end
   subgraph S["Scale"]
@@ -157,7 +161,7 @@ flowchart LR
 
 **Caption**: Supports deciding the earliest stage at which a capability may open, and for which audience.
 
-**Description**: At Foundation, all employees get chat prompts and personal skills, and only the platform test group gets agents. In the Controlled pilot, named pilot groups get the licensed assistant, agents, skills-only plugins, the agentic workspace, metered agents, prebuilt connectors, custom integrations, and multi-step work with approval. At Production, waves get the pilot capabilities, all users get metered agents, and waves get custom integrations once the release pipeline is live. At Scale, agent sharing opens organization-wide and business units deliver their own scenarios. Unattended work opens only at Agentic enterprise, as High tier.
+**Description**: At Foundation, all employees get chat prompts and personal skills, and only the platform test group gets agents. In the Controlled pilot, named pilot groups get the licensed assistant, agents, skills-only plugins, the agentic workspace, metered agents, prebuilt connectors, custom integrations, and multi-step work with approval. At Production, approved waves get the pilot capabilities, including metered agents, and get custom integrations once the release pipeline is live. Billing eligibility doesn't widen agent access. At Scale, agent sharing opens organization-wide and business units deliver their own scenarios. Unattended work opens only at Agentic enterprise, as High tier.
 
 **Sources**: North Star design; no product facts.
 
