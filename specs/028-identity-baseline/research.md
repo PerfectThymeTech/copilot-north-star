@@ -97,3 +97,7 @@ This result covers the timed mapping exercise only, not diagram checks or tenant
 ## Recovery access review (2026-12-17)
 
 In a disposable copy of `e87fd15`, replacing only the `Exception-<name>` policy's Exclusions cell with `None` passed. With the corrected validator the same change produced exactly one I1 failure naming the required `<emergency-access-accounts>` exclusion. Restoring the page byte for byte passed without warnings. The reference policy and the section 08 compliant-versus-unmanaged readiness check are unchanged; the overview now distinguishes compliance from ownership.
+
+## User consent configuration review (2026-12-17)
+
+With the summary unchanged, setting only `clientApplicationsFromVerifiedPublisherOnly` to `false` passed at `e87fd15` but failed I3 after the correction. The disposable copy also failed I3 independently for `application` instead of `delegated`, `high` instead of `low`, fields split across rows, an additional include row and a duplicate heading. Each case produced one failure. The restored page passed with no warnings. The rendered setup link points to the single three-field configuration; no tenant policy was changed.

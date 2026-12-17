@@ -1030,6 +1030,12 @@ foreach ($row in $operations.Values) {
   if ($row[5] -notmatch $fallback) { Fail "Identity I3: incorrect E3 fallback for '$($row[0])'" }
 }
 
+$includeSet = Get-SectionTable $identity 'User consent include condition set' -SingleTable
+if (!$includeSet -or ($includeSet.Header -join '|') -cne 'permissionType|permissionClassification|clientApplicationsFromVerifiedPublisherOnly' -or
+    $includeSet.Rows.Count -ne 1 -or ($includeSet.Rows[0] -join '|') -cne 'delegated|low|true') {
+  Fail 'Identity I3: user consent requires one include condition set with permissionType=delegated, permissionClassification=low and clientApplicationsFromVerifiedPublisherOnly=true'
+}
+
 $consentValues = @{
   'Permission classification' = '^Low only.*delegated'
   'User consent' = '^Verified publisher AND low-impact delegated permissions only$'

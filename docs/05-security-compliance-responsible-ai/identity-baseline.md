@@ -152,7 +152,7 @@ Use these settings at every stage ([DR-150](../12-appendix/decision-log.md#dr-15
 | Ordinary grant | Designated Cloud Application Administrator after tier approval | Grant ordinary admin consent in the workflow | [S-644], [S-645] |
 | Graph application grant | Designated Global Administrator after prior AI council approval | Grant Microsoft Graph application permissions in the workflow | [S-643], [S-644] |
 
-1. **Set the user boundary.** The built-in low-impact option also admits tenant-registered apps. Use a custom permission grant policy with one include condition set: `permissionType` = `delegated`, `permissionClassification` = `low`, `clientApplicationsFromVerifiedPublisherOnly` = `true`. Read the current authorization policy first. Assign the custom policy for user self-consent, remove broader self-consent allowances and preserve unrelated assignments. Test that an unverified tenant app can't obtain user consent [S-109], [S-651].
+1. **Set the user boundary.** The built-in low-impact option also admits tenant-registered apps. Read the current authorization policy first. Create a custom permission grant policy with the [user consent include condition set](#user-consent-include-condition-set) below. Assign the custom policy for user self-consent, remove broader self-consent allowances and preserve unrelated assignments. Test that an unverified tenant app can't obtain user consent [S-109], [S-651].
 2. **Configure requests.** As Global Administrator, open **Entra ID → Enterprise apps → Consent and permissions → Admin consent settings**. Apply the workflow rows above, save and verify with a test request. Assign reviewers before intake: new reviewers can't act on earlier requests. Reviewer membership alone grants no consent rights [S-643].
 3. **Separate registration from consent.** For an MCP server, record the AI Administrator's registration decision in **Agents → Tools → Requests** (preview, verified 2026-12-15). Approval doesn't replace the required tenant-wide Entra consent [S-084]. For a connector, check the actual permissions requested. When admin consent is needed, submit the request from the app's consent prompt. Don't deploy while a required grant is missing [S-643].
 4. **Decide before granting.** The security and compliance reviewer checks the evidence below and approves access for sensitive connectors. Observe [separation of duties](../04-governance-operating-model/approvals-and-exceptions.md#approval-separation-of-duties) and obtain the [tier owner's decision](../04-governance-operating-model/approvals-and-exceptions.md#approval-workflow-by-tier). If **any Microsoft Graph application permission** is requested, obtain prior AI council approval regardless of tier. A designated reviewer opens **Enterprise apps → Activity → Admin consent requests → My Pending** and compares the full permission list with the approved scope. Deny incomplete or mismatched requests with a reason. Never grant on missing approval or expiry; submit a new request after expiry [S-643], [S-644].
@@ -165,6 +165,14 @@ Use these settings at every stage ([DR-150](../12-appendix/decision-log.md#dr-15
 - [ ] **Data**: data classification and residency, Purview DLP and oversharing review, responsible AI assessment and risk tier.
 - [ ] **Decision**: reviewer, tier decision owner, dated approval or rejection and reason, prior AI council approval for Graph application permissions, request expiry and revocation owner.
 - [ ] **Outcome**: grant evidence (actor, active role, time and actual permissions) or no-grant reason, and audit location. Request expiry isn't a revocation plan for an existing grant.
+
+### User consent include condition set
+
+Apply all three fields in **one** include condition set. Do not split them across sets: a match on just one set can allow consent [S-651].
+
+| permissionType | permissionClassification | clientApplicationsFromVerifiedPublisherOnly |
+|---|---|---|
+| delegated | low | true |
 
 ### Recommendation rationale
 
