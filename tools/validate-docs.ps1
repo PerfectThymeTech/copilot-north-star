@@ -866,8 +866,8 @@ else {
   $external = 'All guests and external users'
   # Compare the six configuration fields, not explanatory prose or citations.
   $deviceScopes = @{
-    'Copilot-MFA-Device' = '`<copilot-and-cowork-users>` by wave', $emergency, 'Office 365 app group plus Weave / M365 Host App by ID', 'Any platform and location', 'MFA and compliant device', 'None (default lifetime)'
-    'Admins-AllResources-PhishResistantMFA-Device' = 'Matrix and recommended roles plus `<admins>`', $emergency, 'All resources', 'Any', 'Phishing-resistant MFA strength and compliant device', 'None (default lifetime)'
+    'Copilot-MFA-Device' = '`<copilot-and-cowork-users>` by wave', $emergency, 'Office 365 app group plus Weave / M365 Host App by ID', 'Any platform and location', 'Require all the selected controls: MFA and compliant device', 'None (default lifetime)'
+    'Admins-AllResources-PhishResistantMFA-Device' = 'Matrix and recommended roles plus `<admins>`', $emergency, 'All resources', 'Any', 'Require all the selected controls: phishing-resistant MFA strength and compliant device', 'None (default lifetime)'
   }
   $riskScopes = @{
     'Users-SignInRisk' = 'All users', $emergency, 'All resources', 'Medium and High sign-in risk', 'MFA strength', 'Every time'

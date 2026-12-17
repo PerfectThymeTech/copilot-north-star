@@ -101,3 +101,7 @@ In a disposable copy of `e87fd15`, replacing only the `Exception-<name>` policy'
 ## User consent configuration review (2026-12-17)
 
 With the summary unchanged, setting only `clientApplicationsFromVerifiedPublisherOnly` to `false` passed at `e87fd15` but failed I3 after the correction. The disposable copy also failed I3 independently for `application` instead of `delegated`, `high` instead of `low`, fields split across rows, an additional include row and a duplicate heading. Each case produced one failure. The restored page passed with no warnings. The rendered setup link points to the single three-field configuration; no tenant policy was changed.
+
+## Grant combination review (2026-12-17)
+
+At `abad4bf`, changing the shared instruction from all to one selected control passed. In a disposable copy of the correction, changing only the combination to `Require one of the selected controls` failed I1 separately for `Copilot-MFA-Device` and `Admins-AllResources-PhishResistantMFA-Device`. Each run reported one incorrect Grant for that policy and no warnings. Both control names stayed intact. Restoring the page byte for byte passed without warnings.
