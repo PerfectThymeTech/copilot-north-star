@@ -55,7 +55,7 @@ the ledger history or on the pull request, never in this file. "The page" is
 **Goal**: one plain-language message states what Copilot does in meetings and calls.
 **Independent test**: quickstart V4 and V7.
 
-- [ ] T010 [US3] Add the "Copilot in your meetings and calls" template to `docs/07-adoption-change/communication-templates.md` per `data-model.md` Employee message.fields, link it to the page, change "eight templates" to nine wherever that page says it, and add the link to T5 in `tools/validate-docs.ps1`. Include the organizer rule and what can be kept without a transcript. (FR-012)
+- [ ] T010 [US3] Add the "Copilot in your meetings and calls" template to `docs/07-adoption-change/communication-templates.md` per `data-model.md` Employee message.fields, link it to the page, change "eight templates" to nine wherever that page says it, and add the link to T5 in `tools/validate-docs.ps1`. Say when Copilot runs, whether a transcript is kept, what can be kept without one, who sees prompts and responses, that the organizer's setting applies to everyone, and how an organizer turns Copilot off. (FR-012)
   Check: removing the link on a throwaway copy fails T5, and "eight" no longer describes the templates.
 - [ ] T011 [US3] Link the template from the works council part of `docs/07-adoption-change/change-management.md`. (FR-012)
   Check: V7 works in one click each way.

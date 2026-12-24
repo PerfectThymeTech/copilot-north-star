@@ -1,71 +1,86 @@
 ---
 feature: 035-teams-meeting-policy-baseline
-gate: clarify
-round: 4
-status: answered
-presentation_id: P60-C4
+gate: analyze
+round: 1
+status: open
+presentation_id: P60-A1
 ---
 
-# Open questions: clarify round 4
+# Open questions: analyze round 1
 
-**Presentation ID: `P60-C4`** (spec revision `11d87af`)
+**Presentation ID: `P60-A1`** (design revision `20c226c`)
 
 The agent paused because these decisions need a human. Answer them from any
 device (GitHub web, GitHub Mobile, VS Code, Copilot CLI, or the Copilot app):
 
 - **On the pull request**, add one comment that starts with `@copilot`, for
-  example: `@copilot P60-C4 Q20: A, Q21: recommended`. Include the
-  presentation ID `P60-C4`.
+  example: `@copilot P60-A1 Q25: A, Q26: recommended`. Include the
+  presentation ID `P60-A1`.
 - **In a live agent session**, answer in chat when the agent asks.
 
-Name one or both ready IDs (Q20, Q21) in one reply. Omitted items stay open.
-`Q20: yes` or `Q20: recommended` accepts the recommendation. Short answers
-allow five words. Both questions decide who gets which privacy setting, so
-they can't be deferred.
+Name one or both ready IDs (Q25, Q26) in one reply. Omitted items stay open.
+`Q25: yes` or `Q25: recommended` accepts the recommendation. Short answers
+allow ten words. Write `accept Q25: <reason>` to accept the findings behind it as
+a known risk instead. This list doesn't ask for approval to implement.
 
-Facts behind these questions are in the spec's
-[facts table](spec.md#facts-checked-during-specify-microsoft-learn-2026-12-24),
-checked on Microsoft Learn on 2026-12-24.
+## Analysis scan
+
+```json
+{"revision": "20c226c", "pass": 1, "finding_ids": ["O1", "O2", "C1"]}
+```
 
 ## Ready
 
-**Group 1 (Q20, Q21)**
+## Q25: Rollout order
 
-## Q20: Who is in the sensitive roles group
+**Question:** In which order should the policies be rolled out? (O1, O2, MEDIUM)
 
-**Question:** Who should belong to the sensitive roles group?
+Why it matters: group assignments can take 24 hours or more to reach a large group. Until
+then, its members get whatever the Global policy says.
 
-Why it matters: People in this group lose meeting transcription, recording and Facilitator, and no North Star page says who they are, so a platform owner can't build the group from the page.
+- **O2**: FR-008 changes Global first. If a tenant's Global policy is stricter today, for
+  example with recording off, people in works council regions and sensitive roles would get
+  the general workforce values until their own policy arrives.
+- **O1**: the spec removes old direct assignments before the group assignment, but the plan
+  does it afterwards.
 
-**Recommended:** Option A: Only people who need the protection lose the features. The cost is that someone must keep a list of names current.
-
-| Option | Description |
-| --- | --- |
-| A | Named people who regularly handle board matters, personnel cases, legal advice or confidential deals, plus their assistants; their business owner nominates them |
-| B | Whole departments: HR, legal and the executive office |
-| C | Each organization decides; the page gives examples only |
-| Short | Provide a different short answer (5 words) |
-
-Depends on: none. Covers: FR-005, FR-008.
-Scope, premises and consequences: spec revision `11d87af`. In every option the platform owner approves and maintains the group, as the Copilot settings register already does for its groups. B can be filled automatically by department, but removes transcription and recording from many people whose meetings aren't sensitive.
-
-## Q21: Who gets the locked meeting template
-
-**Question:** How should organizers get the template that locks Copilot to Only during the meeting?
-
-Why it matters: Your Q4 answer sets the template for sensitive roles and sensitive meeting types, but managers outside the group also hold personnel meetings, and a template nobody picks protects nothing.
-
-**Recommended:** Option A: The group is protected without having to remember anything, and other organizers can still protect a single meeting. The cost is a Teams Premium license for every organizer who uses it.
+**Recommended:** Option A: nobody in a stricter group runs on the general workforce values
+while the change is under way. The cost is that the general workforce waits until the group
+assignments are confirmed, and that the order differs from Microsoft's guidance to set
+Global first.
 
 | Option | Description |
 | --- | --- |
-| A | Applied automatically to new meetings of sensitive roles; other organizers with Teams Premium can choose it |
-| B | Nobody gets it automatically; every organizer with Teams Premium can choose it |
-| C | Applied automatically for sensitive roles; hidden from everyone else |
-| Short | Provide a different short answer (5 words) |
+| A | Groups first: create the policies, assign both groups, remove direct assignments, confirm the effective policies, then change Global. The page says why it differs from Microsoft's order. |
+| B | Global first, as Microsoft recommends: change Global, remove direct assignments, then assign both groups. The page warns about the gap. |
+| Short | Your own resolution (10 words or fewer) |
 
-Depends on: none. Covers: FR-009.
-Scope, premises and consequences: spec revision `11d87af`; Learn facts of 2026-12-24. Completes Q4 and changes none of its values. The template locks the Copilot option but can't turn transcription off, so in A and B an organizer outside the group could still start a transcript in a meeting that uses it; the page would say so. Without Teams Premium the policy-only fallback applies in every option.
+Depends on: none. Covers: [FR-008 and the direct assignment edge case](spec.md#functional-requirements);
+O1 (MEDIUM) in [the plan's rollout](plan.md#risk-rollout-and-recovery) and
+O2 (MEDIUM) in [research R3](research.md#r3-assignment-order-and-limits).
+Scope, premises and consequences: applies to meeting, events, calling and template
+policies. No policy value changes. Either answer updates `spec.md`, `plan.md`,
+`research.md`, `data-model.md` and T003.
+
+## Q26: Revalidation entries
+
+**Question:** Should the revalidation checklist entries ship in the same push as the new page? (C1, MEDIUM)
+
+Why it matters: FR-015 wants every setting on the checklist, but the tasks publish the 16
+settings in T003 and add their entries one push later, in T004.
+
+**Recommended:** Option A: every pushed state is then complete. The cost is a larger T003,
+which is already the biggest task.
+
+| Option | Description |
+| --- | --- |
+| A | Move T004's checklist entries and check into T003, and retire T004. |
+| B | Keep T004 separate. The pull request ends up the same; one commit in between is incomplete. |
+| Short | Your own resolution (10 words or fewer) |
+
+Depends on: none. Covers: [FR-015](spec.md#functional-requirements);
+C1 (MEDIUM) in [T003 and T004](tasks.md).
+Scope, premises and consequences: task order only. No page content changes.
 
 ## Blocked
 
@@ -73,13 +88,7 @@ None.
 
 ## Settled
 
-- Q18 and Q19: option A each, @marvinbuss, [pull request comment](https://github.com/PerfectThymeTech/copilot-north-star/pull/60#issuecomment-8032746267), answered against [the frozen round 3 list](https://github.com/PerfectThymeTech/copilot-north-star/blob/a3f1837d42dfb534e53b8e815dcc1a225f138810/specs/035-teams-meeting-policy-baseline/questions.md) (`P60-C3`, spec revision `044f016`). Recorded in the spec's [Clarifications](spec.md#clarifications).
-- Q12 to Q17: option A each, @marvinbuss, [pull request comment](https://github.com/PerfectThymeTech/copilot-north-star/pull/60#issuecomment-8031545409), answered against [the frozen round 2 list](https://github.com/PerfectThymeTech/copilot-north-star/blob/9714a5af95829ee24f1a0db65eef4c4b55127b5f/specs/035-teams-meeting-policy-baseline/questions.md) (`P60-C2`, spec revision `49f140c`).
-- Q1 to Q5 and Q7 to Q11: option A each, @marvinbuss, [pull request comment](https://github.com/PerfectThymeTech/copilot-north-star/pull/60#issuecomment-8031215513), answered against [the frozen round 1 list](https://github.com/PerfectThymeTech/copilot-north-star/blob/9c8975dfef0f175af2ef87a6a905e825735195ec/specs/035-teams-meeting-policy-baseline/questions.md) (`P60-C1`, spec revision `38a3fc3`). Q19 narrows Q7 for sensitive roles.
-- Q6 (same comment as Q1): replaced by Q17 for meetings and extended by Q16 for calls.
-
-## Presentation record
-
-```json
-{"gate": "clarify", "revision": "11d87af", "presentation_id": "P60-C4", "ready_ids": ["Q20", "Q21"], "prior_ids": ["P60-C1", "P60-C2", "P60-C3"]}
-```
+None in this round. Q1 to Q24 are recorded in the spec's
+[Clarifications](spec.md#clarifications). Q22 to Q24 were decided by @marvinbuss's
+advance acceptance in [comment 8034684471](https://github.com/PerfectThymeTech/copilot-north-star/pull/60#issuecomment-8034684471)
+and can still be changed.
