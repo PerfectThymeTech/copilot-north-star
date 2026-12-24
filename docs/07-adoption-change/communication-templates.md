@@ -151,6 +151,7 @@ Recording and transcripts
 - Most meetings: a transcript is saved once someone starts transcription. The organizer can choose "Only during the meeting" instead.
 - Organized by <works council or regulated regions>: no transcript is saved unless someone starts transcription. Recording is off.
 - Organized by <sensitive roles>: recording and transcription are off.
+- These settings cover our own recordings. If someone from another company joins, that company may have to record the meeting or call for compliance, and our settings can't stop it. Organizers and presenters are notified and can remove that person.
 - You are asked before you are recorded or transcribed. When recording or transcription starts, everyone else is muted. You answer Yes or No when you want to speak, turn on your camera or share content. If you answer No, you can only watch and listen.
 - Meetings organized by another company follow that company's settings.
 
@@ -163,7 +164,7 @@ Who sees what you ask
 - What you ask Facilitator, and its answers, are in the meeting chat for everyone.
 
 Calls
-- One-to-one calls: Copilot can be used, but the call isn't recorded or transcribed, and what you ask Copilot isn't saved after the call.
+- One-to-one calls: Copilot can be used, but you can't record or transcribe the call, and what you ask Copilot isn't saved after it. Someone at another company can still record the call if their company allows it.
 - Group calls: Copilot can be used. Recording and transcription follow the meeting settings, so a group call can be recorded or transcribed.
 
 If you organize a meeting

@@ -894,12 +894,13 @@ else {
       if ($c -ne 1) { Fail "Teams policy register T5: '$n' has $c checkboxes starting with '${n}:' under '## Teams policy register items' (exactly one)" }
     }
   }
-  # T5: pages that depend on the register link to it
+  # T5: pages that depend on the register link to it, and the works council section links to the employee message (exact anchor)
   $tprInboundLinks = @(
     @{ Path = '05-security-compliance-responsible-ai/index.md'; Heading = 'Security reading path'; Target = './teams-meeting-policy-baseline.md' }
     @{ Path = '05-security-compliance-responsible-ai/copilot-settings-baseline.md'; Heading = 'Copilot settings register: values'; Row = 'Copilot in Teams meetings'; Target = './teams-meeting-policy-baseline.md' }
     @{ Path = '05-security-compliance-responsible-ai/compliance-and-privacy.md'; Heading = 'Compliance obligations and evidence'; Target = './teams-meeting-policy-baseline.md' }
     @{ Path = '07-adoption-change/communication-templates.md'; Heading = 'Communication templates: Copilot in meetings and calls'; Target = '../05-security-compliance-responsible-ai/teams-meeting-policy-baseline.md' }
+    @{ Path = '07-adoption-change/change-management.md'; Heading = 'Change management: employee representatives and works councils'; Target = './communication-templates.md#communication-templates-copilot-in-meetings-and-calls'; Exact = $true }
   )
   foreach ($link in $tprInboundLinks) {
     $page = Read-Text (Join-Path $docs $link.Path)
@@ -911,8 +912,9 @@ else {
     else {
       $content = [regex]::Match([string]$page, "(?ms)^### $([regex]::Escape($link.Heading))[^\S\r\n]*\r?\n(.*?)(?=^#{1,3} |\z)").Groups[1].Value
     }
-    if ($content -cnotmatch ('(?<!!)\[[^\]\r\n]+\]\(' + [regex]::Escape($link.Target) + '(#[^)\s]*)?\)')) {
-      Fail "Teams policy register T5: docs/$($link.Path) is missing the register link at '$location'"
+    $fragment = if ($link.ContainsKey('Exact')) { '' } else { '(#[^)\s]*)?' }
+    if ($content -cnotmatch ('(?<!!)\[[^\]\r\n]+\]\(' + [regex]::Escape($link.Target) + $fragment + '\)')) {
+      Fail "Teams policy register T5: docs/$($link.Path) is missing the link to '$($link.Target)' at '$location'"
     }
   }
 }

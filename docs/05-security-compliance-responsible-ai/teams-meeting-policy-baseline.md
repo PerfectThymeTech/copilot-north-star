@@ -16,9 +16,9 @@ Teams policies decide whether Copilot works in meetings, events and calls, and w
 
 - **General workforce**: Copilot works during and after meetings, with a transcript saved by default once transcription starts. Organizers can opt out.
 - **Works council or regulated regions**: Copilot works only during the meeting by default, and recording is off.
-- **Sensitive roles**: Copilot works only during the meeting, and nothing is transcribed or recorded.
+- **Sensitive roles**: Copilot works only during the meeting, and Teams transcription and recording are off.
 
-In 1:1 calls, Copilot is on and nothing is recorded or transcribed. **A meeting takes its organizer's values, not its attendees'.** Assign the two stricter groups and confirm them before you change the Global policy.
+In 1:1 calls, Copilot is on, and our users can't record or transcribe. These values don't bind other organizations: an external participant's organization can still [record a meeting or call](#recordings-by-other-organizations). **A meeting takes its organizer's values, not its attendees'.** Assign the two stricter groups and confirm them before you change the Global policy.
 
 ## Purpose and audience
 
@@ -116,7 +116,7 @@ A deviation follows the [exception process](../04-governance-operating-model/app
 
 | Setting | Why | Trade-off | Deviate when | Approver | Privacy and retention |
 |---|---|---|---|---|---|
-| Meeting Copilot | People get Copilot after the meeting where it's low risk, and no saved transcript is needed where it isn't | General workforce meetings keep more transcripts; the stricter groups lose Copilot after the meeting | A works council agreement or regulator requires another value | AI council | A saved transcript holds what each person said; prompts and responses can be retained even without one [S-633] |
+| Meeting Copilot | People get Copilot after the meeting where it's low risk, and no saved transcript is needed where it isn't | General workforce meetings keep more transcripts. Regulated regions have Copilot after the meeting only if someone starts transcription; sensitive roles don't have it, because transcription is Off | A works council agreement or regulator requires another value | AI council | A saved transcript holds what each person said; prompts and responses can be retained even without one [S-633] |
 | Meeting transcription | Copilot after the meeting needs it, and Off for sensitive roles stops a transcript at the source | Sensitive roles have no transcript for minutes or accessibility review | A person in a sensitive role needs transcripts for accessibility | AI council | Off means no transcript is stored for meetings that sensitive roles organize |
 | Meeting recording | Recordings carry voice and video, which a works council or regulator reviews most closely | Regulated regions and sensitive roles can't replay meetings | A region has a signed agreement that covers recording | AI council | Recordings are stored in the organizer's OneDrive or the channel's SharePoint site [S-677] |
 | Intelligent recap | Without this value, a meeting with no transcript can still save an AI summary | The interim Off value also removes recap from the stricter groups' transcribed meetings | A works council agreement rules out AI summaries: keep Off. Moving from the interim to the target value isn't a deviation | AI council | The summary can name people and what they said; it's a Word file in the organizer's OneDrive [S-684] |
@@ -124,7 +124,7 @@ A deviation follows the [exception process](../04-governance-operating-model/app
 | Meeting participant agreement | The prompt follows the organizer, so only On everywhere protects attendees from stricter regions | Participants are muted until they answer, and *No* gives a view-only meeting | The organization has no works council or regulated regions: it may turn this Off | AI council | Each answer is in the attendance report and the Purview audit log [S-679] |
 | Event recording | Events reach a wide audience, so they follow the organizer's meeting values | Regulated regions and sensitive roles can't publish a replay | A regional event needs a published replay and attendees are told in advance | AI council | Published recordings are visible to the event's audience until they expire |
 | Event transcription | One rule for meetings and events is easier to explain | Sensitive roles' events have no transcript | A public event needs a transcript for accessibility | AI council | The transcript names each speaker |
-| Calling Copilot | Copilot helps during the call, and nothing is retained after it ends | No Copilot after the call, because no transcript exists | A regulator bans AI assistance in calls | AI council | Speech data isn't saved while call transcription is Off [S-674] |
+| Calling Copilot | Copilot helps during the call without needing a saved transcript | No Copilot after a 1:1 call, because our users can't transcribe it. A group call follows the meeting policy, so Copilot can work afterward if it was transcribed | A regulator bans AI assistance in calls | AI council | 1:1 calls: neither speech data nor prompts and responses are saved while call transcription is Off [S-674]. Group calls can leave a transcript and a recording where the meeting policy allows them [S-675] |
 | Call transcription | A 1:1 call is personal, and callers rarely expect a written record | Sales and service teams have no call transcript | A team must document calls by law or contract | AI council | Off means no transcript of a 1:1 call is stored |
 | Call recording | Same expectation of privacy, and it also covers outside callers | No recording for training or disputes | A team must record calls by law or contract | AI council | Off means no recording of a 1:1 call is stored |
 | Call recording consent | It protects the stricter groups if a deviation later turns call recording on | An extra prompt on calls once recording is allowed | A deviation turns on call recording for the general workforce: turn this On too | AI council | Consent is recorded in the Purview audit log [S-675] |
@@ -184,12 +184,21 @@ To set it up:
 - **AI summaries until the new recap controls arrive**: both stricter groups have recap Off. General workforce meetings set to *Only during the meeting* can still save a summary ([known limitations](#teams-policy-known-limitations)).
 - **Expiry isn't deletion**: an expired file moves to the recycle bin, and a Purview retention policy can keep it longer [S-686].
 - **Facilitator notes and labels**: the notes don't inherit the meeting's sensitivity label [S-571]. Apply a label to the notes file if the content needs one.
-- **1:1 calls**: with call transcription Off, neither the speech data nor what a user asks Copilot is saved after the call [S-674].
+- **1:1 calls**: with call transcription Off, neither the speech data nor what a user asks Copilot is saved after the call [S-674]. Group calls follow the meeting policy, so they can leave a transcript and a recording.
 - **End-to-end encryption**: Copilot isn't available in end-to-end encrypted meetings or calls [S-633], [S-674].
 - **Learn gap (2026-12-24)**: the Teams page confirms that prompts and responses can be kept without a transcript [S-633]. The general Purview retention page [S-104] doesn't establish the storage, eDiscovery search, or retention policy location for Teams meeting prompts and responses. Confirm those details with the retention owner before relying on them for compliance evidence.
 - **Voice and face profiles**: Teams allows enrollment by default, and this baseline doesn't set it ([known limitations](#teams-policy-known-limitations)).
 
 This page doesn't set retention periods for Purview. Section 05 has the [retention guidance](./compliance-and-privacy.md#compliance-obligations-and-evidence), and the [audit and retention baseline (#31)](https://github.com/PerfectThymeTech/copilot-north-star/issues/31) will design the policies.
+
+### Recordings by other organizations
+
+Our Teams policies control what our own people can record. They don't stop these two recordings:
+
+- **Compliance recording**: if an external participant's organization requires compliance recording, it records the meeting or call, whatever our Meeting recording value is. Organizers, co-organizers and presenters are notified and can remove that person [S-677].
+- **1:1 calls with a trusted organization**: the other person can record the call if their own organization's calling policy allows it, no matter who called. They can't start a recording in meetings we host, and guests can't start one at all [S-704].
+
+Before a sensitive role meets or calls someone outside the organization, treat a recording by the other side as possible.
 
 ### Teams meeting and call edge cases
 
@@ -208,10 +217,14 @@ This page doesn't set retention periods for Purview. Section 05 has the [retenti
 
 Finish all steps **at least two working days before the first adoption wave**.
 
-1. **Export** the current meeting, events and calling policies and their assignments. If you're rolling out the sensitive meeting template, also export the meeting template policies and their assignments. You need these exports for recovery.
+1. **Export** what recovery needs, before you change anything:
+   - the current meeting, events and calling policies, including Global, with every value;
+   - their group assignments, with group, policy and rank;
+   - the direct assignments of every member of both groups: user, policy type and policy name. `Get-CsUserPolicyAssignment -Identity <user> -PolicyType <type>` shows them as `Direct` in `PolicySource` [S-688], [S-697];
+   - the same for meeting template policies, if you're rolling out the sensitive meeting template.
 2. **Create** custom meeting, events and calling policies for both groups with the values above. If using the sensitive meeting template, create it and set it as the default in a custom meeting template policy for sensitive roles only. Don't change Global yet.
 3. **Assign both groups** their meeting, events and calling policies, sensitive roles at rank 1 and regulated regions at rank 2. Use the `Grant` cmdlets, for example `Grant-CsTeamsMeetingPolicy -Group <group-id> -PolicyName <policy> -Rank 1` [S-699]. `New-CsGroupPolicyAssignment` will be deprecated [S-696]. If using the sensitive meeting template, assign its policy only to the sensitive roles group at rank 1, using the command in the register.
-4. **Remove conflicting direct assignments** once the group assignments have completed. A direct assignment wins over every group.
+4. **Remove conflicting direct assignments** once the group assignments have completed. A direct assignment wins over every group. Remove one only if the export lists it, with the `Grant` cmdlet for its policy type, for example `Grant-CsTeamsMeetingPolicy -Identity <user> -PolicyName $null` [S-688].
 5. **Confirm both groups**, as described in the next section.
 6. **Change Global last**, and only after both groups are confirmed.
 
@@ -243,8 +256,10 @@ The check has failed if the log shows errors or too few users, a direct assignme
 
 1. Pause the wave.
 2. Restore the exported Global values first.
-3. Reassign the exported policy, or remove the group assignment. People then fall back to the next rank or to Global.
-4. For Facilitator, remove the person from `<Facilitator group>`.
+3. Restore every direct assignment you removed, from the export: `Grant-CsTeamsMeetingPolicy -Identity <user> -PolicyName <exported policy>`, and the same for the other policy types [S-688]. A direct assignment wins, so these users are back on their old policy whatever their group has.
+4. Restore the exported group assignments with their ranks. Where a group had none, remove the new one with `-Group <group-id> -PolicyName $null` [S-688]. People then fall back to the next rank or to Global.
+5. For Facilitator, remove the person from `<Facilitator group>`.
+6. Look up the effective policy of every user whose direct assignment you restored and one test user per group, for each policy type, and compare it with the export. An empty result means Global [S-697]. Resume the wave only when all of them match.
 
 Recovery affects new meetings only. Transcripts, recordings and notes that already exist stay until they expire or someone deletes them.
 
@@ -367,3 +382,4 @@ flowchart LR
 - [S-701] Overview and configuration of voice and face enrollment: https://learn.microsoft.com/en-us/microsoftteams/rooms/voice-and-face-recognition
 - [S-702] Update-M365TeamsApp: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/update-m365teamsapp
 - [S-703] Set-CsTeamsMeetingTemplatePermissionPolicy: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/set-csteamsmeetingtemplatepermissionpolicy
+- [S-704] Introduction to recording Microsoft Teams calls, meetings, and events: https://learn.microsoft.com/en-us/microsoftteams/teams-recording-policy
