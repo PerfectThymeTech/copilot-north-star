@@ -170,6 +170,7 @@ Calls
 
 If you organize a meeting
 - If the Copilot setting isn't locked, open the meeting options and set it to Off. This also turns off recording and transcription in Teams, but not another company's compliance recording. With the locked sensitive meeting template, you can't select Off: the setting stays at "Only during the meeting." If your meeting policy allows transcription and someone starts it, Copilot can also be used after the meeting.
+- If you're in <sensitive roles> and don't have the locked template, choosing "During and after the meeting" makes Copilot unavailable because the meeting can't be transcribed.
 
 Call to action: Check the Copilot setting in your next meeting. Ask questions in <privacy or support contact>.
 Owner: program lead (sender); platform owner (confirms the settings); legal and privacy teams (review)
