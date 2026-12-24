@@ -1,13 +1,13 @@
 ---
 feature: 035-teams-meeting-policy-baseline
 issue: 35
-awaiting: agent
+awaiting: human
 clarify: passed
 clarify_rounds: 4
 plan: done
-tasks: pending
-analyze: pending
-analyze_passes: 6
+tasks: done
+analyze: passed
+analyze_passes: 7
 accepted_risks: 0
 approval: pending
 approved_by:
@@ -144,3 +144,6 @@ on the human's behalf.
 - 2026-12-24 — clarify passed: fresh full scan of the corrected spec found no question for a person. Every correction is a sourced fact and no policy value, population, stage or rollout order changes. One edge case (organizer transcription Off) now names the test meeting that confirms it. Requirements checklist 16 of 16
 - 2026-12-24 — plan done after the review corrections: recovery order and verification, export contents, limits on consent and other organizations' recordings (research R3, R11). Constitution check still passes; no harness file changes
 - 2026-12-24 — tasks done after the review corrections: T014 (consent wording and DR-153 limit) and T015 (full quickstart rerun) added; completed tasks unchanged; 14 tasks in total
+- 2026-12-24 — answered P60-A6 list (Q38) is kept in dc834ca; questions.md now holds Q39
+- 2026-12-24 — analyze pass 7 at e56d40d: one full sweep of 17 requirements, 16 edge cases, 5 success criteria, data model rules, contributing steps, constitution and 14 tasks; no findings. analyze passed after 7 pass(es); waiting for approval
+- 2026-12-24 — posted Q39: approval of the corrected design, with every change since 9f38e4b; issuecomment-8043504015 is not counted as the approval
