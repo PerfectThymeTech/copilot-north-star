@@ -47,3 +47,4 @@ on the human's behalf.
 - 2026-12-24 — clarify round 1: 11 question(s) posted (presentation P60-C1, spec revision 38a3fc3)
 - 2026-12-24 — resumed on the P60-C1 reply (PR #60 issuecomment-8031215513); scope compared with issue #35, the reply, artifacts and the diff: high-risk track unchanged, one edge case (mixed meetings) added
 - 2026-12-24 — clarify round 1: 11 answered, 0 deferred (@marvinbuss, PR #60 issuecomment-8031215513)
+- 2026-12-24 — round 1 record: frozen list P60-C1 at 9c8975d (specs/035-teams-meeting-policy-baseline/questions.md); answers integrated in cbf258a; Q6 reopened because participant agreement follows the organizer
