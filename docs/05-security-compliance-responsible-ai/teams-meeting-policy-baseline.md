@@ -22,7 +22,7 @@ In 1:1 calls, Copilot is on and nothing is recorded or transcribed. **A meeting 
 
 ## Purpose and audience
 
-The platform owner configures the Teams policies from this page before each adoption wave. The security and compliance reviewer compares a tenant with it at each [gate review](../10-roadmap-maturity/gate-reviews.md). The AI council decides deviations. The program lead uses it to explain meeting behavior to employees and works councils. Group and policy names are `<placeholders>`, and the page holds no tenant identifiers.
+The platform owner configures the Teams policies from this page before each adoption wave. The security and compliance reviewer compares a tenant with it at each [gate review](../10-roadmap-maturity/gate-reviews.md). The AI council decides deviations. The program lead uses it to explain meeting behavior to employees and works councils. Group and policy names are `<placeholders>`, and the page holds no tenant identifiers. The reasoning and the rejected alternatives are in [DR-153](../12-appendix/decision-log.md#dr-153--teams-meeting-and-calling-policies-for-copilot).
 
 ## Key considerations
 
@@ -258,6 +258,7 @@ flowchart LR
 - **Meeting Copilot values (2026-12-24)**: the cmdlet reference lists two values and the feature page four [S-633], [S-693]. If the cmdlet rejects a value, set it in the admin center.
 - **Template errors (2026-12-24)**: default templates can cause errors when the meeting Copilot value is *On with saved transcript required* [S-681]. No policy in this baseline uses that value.
 - **Existing files**: expiry and recap values apply to new meetings and files only.
+- **Voice and face enrollment isn't covered here (2026-12-24)**: Teams can recognize speakers from a voice and face profile. A separate policy, `CsTeamsAIPolicy`, allows enrollment by default, and each user must opt in [S-701]. The profile is biometric data, so decide on it separately before you consult a works council.
 
 ## Deferred detail
 
@@ -268,6 +269,7 @@ flowchart LR
 - [Security, compliance, and responsible AI overview](./index.md)
 - [Copilot settings baseline](./copilot-settings-baseline.md)
 - [Identity baseline](./identity-baseline.md)
+- [Decision log](../12-appendix/decision-log.md)
 - [Compliance and privacy](./compliance-and-privacy.md)
 - [Adoption strategy](../07-adoption-change/adoption-strategy.md)
 - [Capabilities and controls](../10-roadmap-maturity/capabilities-and-controls.md)
@@ -310,3 +312,4 @@ flowchart LR
 - [S-698] Get-CsTeamsMeetingPolicy: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/get-csteamsmeetingpolicy
 - [S-699] Grant-CsTeamsMeetingPolicy: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/grant-csteamsmeetingpolicy
 - [S-700] Grant-CsTeamsMeetingTemplatePermissionPolicy: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/grant-csteamsmeetingtemplatepermissionpolicy
+- [S-701] Overview and configuration of voice and face enrollment: https://learn.microsoft.com/en-us/microsoftteams/rooms/voice-and-face-recognition
