@@ -1,86 +1,68 @@
 ---
 feature: 035-teams-meeting-policy-baseline
 gate: analyze
-round: 1
-status: answered
-presentation_id: P60-A1
+round: 2
+status: open
+presentation_id: P60-A2
 ---
 
-# Open questions: analyze round 1
+# Open questions: analyze round 2
 
-**Presentation ID: `P60-A1`** (design revision `20c226c`)
+**Presentation ID: `P60-A2`** (design revision `71ce634`)
 
-The agent paused because these decisions need a human. Answer them from any
-device (GitHub web, GitHub Mobile, VS Code, Copilot CLI, or the Copilot app):
+The agent paused because this decision needs a human. Answer it from any device
+(GitHub web, GitHub Mobile, VS Code, Copilot CLI, or the Copilot app):
 
 - **On the pull request**, add one comment that starts with `@copilot`, for
-  example: `@copilot P60-A1 Q25: A, Q26: recommended`. Include the
-  presentation ID `P60-A1`.
+  example: `@copilot P60-A2 Q27: A`. Include the presentation ID `P60-A2`.
 - **In a live agent session**, answer in chat when the agent asks.
 
-Name one or both ready IDs (Q25, Q26) in one reply. Omitted items stay open.
-`Q25: yes` or `Q25: recommended` accepts the recommendation. Short answers
-allow ten words. Write `accept Q25: <reason>` to accept the findings behind it as
-a known risk instead. This list doesn't ask for approval to implement.
+`Q27: yes` or `Q27: recommended` accepts the recommendation. Short answers allow
+ten words. Write `accept Q27: <reason>` to accept the finding as a known risk
+instead. This list doesn't ask for approval to implement.
 
 ## Analysis scan
 
 ```json
-{"revision": "20c226c", "pass": 1, "finding_ids": ["O1", "O2", "C1"]}
+{"revision": "71ce634", "pass": 2, "finding_ids": ["V1"]}
 ```
+
+O1, O2 and C1 from pass 1 are fixed. V1 was already in the plan in pass 1 and was missed.
 
 ## Ready
 
-## Q25: Rollout order
+## Q27: Confirming the group policies
 
-**Question:** In which order should the policies be rolled out? (O1, O2, MEDIUM)
+**Question:** How should the platform owner confirm that both groups have their policies before changing Global? (V1, MEDIUM)
 
-Why it matters: group assignments can take 24 hours or more to reach a large group. Until
-then, its members get whatever the Global policy says.
+Why it matters: the order you chose in Q25 is only safe if this check is reliable. The
+plan checks one test user per population with `Get-CsUserPolicyAssignment`, and that
+falls short in two ways:
 
-- **O2**: FR-008 changes Global first. If a tenant's Global policy is stricter today, for
-  example with recording off, people in works council regions and sensitive roles would get
-  the general workforce values until their own policy arrives.
-- **O1**: the spec removes old direct assignments before the group assignment, but the plan
-  does it afterwards.
+- One test user doesn't show that the assignment has reached everyone else in the group.
+- The plan expects a policy name for the general workforce user too. Learn says the
+  command returns nothing for a user on Global, so a correct setup would look like a failure.
 
-**Recommended:** Option A: nobody in a stricter group runs on the general workforce values
-while the change is under way. The cost is that the general workforce waits until the group
-assignments are confirmed, and that the order differs from Microsoft's guidance to set
-Global first.
+**Recommended:** Option A: it covers the whole group without a script. The cost is relying
+on Microsoft's status, and two Learn pages disagree on whether the log lists assignments
+made with PowerShell, so the page needs a fallback.
 
 | Option | Description |
 | --- | --- |
-| A | Groups first: create the policies, assign both groups, remove direct assignments, confirm the effective policies, then change Global. The page says why it differs from Microsoft's order. |
-| B | Global first, as Microsoft recommends: change Global, remove direct assignments, then assign both groups. The page warns about the gap. |
+| A | Use the Teams admin center's Activity log: every group assignment shows *Completed* without errors, for the expected number of users. Then check one test user per group. If the log doesn't list an assignment, check every member. For the general workforce, expect no custom policy and read the Global policy itself. |
+| B | Check every member of both groups with PowerShell, one user at a time, and read the Global policy itself. Most certain, but slow for a large regulated regions group. |
+| C | Accept as a known risk: keep the plan's check as it is (give a reason). |
 | Short | Your own resolution (10 words or fewer) |
 
-Depends on: none. Covers: [FR-008 and the direct assignment edge case](spec.md#functional-requirements);
-O1 (MEDIUM) in [the plan's rollout](plan.md#risk-rollout-and-recovery) and
-O2 (MEDIUM) in [research R3](research.md#r3-assignment-order-and-limits).
+Depends on: none. Covers: [FR-008](spec.md#functional-requirements); V1 (MEDIUM) in
+[the plan's success and failure checks](plan.md#risk-rollout-and-recovery) and T003.
+Sources, read on 2026-12-24:
+[Get-CsUserPolicyAssignment](https://learn.microsoft.com/en-us/powershell/module/microsoftteams/get-csuserpolicyassignment),
+[policy assignment overview](https://learn.microsoft.com/en-us/microsoftteams/policy-assignment-overview#view-your-policy-assignments-in-the-activity-log) (log includes PowerShell group assignments),
+[Activity log](https://learn.microsoft.com/en-us/microsoftteams/activity-log) (log leaves out PowerShell assignments).
 Scope, premises and consequences: applies to meeting, events, calling and template
-policies. No policy value changes. Either answer updates `spec.md`, `plan.md`,
-`research.md`, `data-model.md` and T003.
-
-## Q26: Revalidation entries
-
-**Question:** Should the revalidation checklist entries ship in the same push as the new page? (C1, MEDIUM)
-
-Why it matters: FR-015 wants every setting on the checklist, but the tasks publish the 16
-settings in T003 and add their entries one push later, in T004.
-
-**Recommended:** Option A: every pushed state is then complete. The cost is a larger T003,
-which is already the biggest task.
-
-| Option | Description |
-| --- | --- |
-| A | Move T004's checklist entries and check into T003, and retire T004. |
-| B | Keep T004 separate. The pull request ends up the same; one commit in between is incomplete. |
-| Short | Your own resolution (10 words or fewer) |
-
-Depends on: none. Covers: [FR-015](spec.md#functional-requirements);
-C1 (MEDIUM) in [T003 and T004](tasks.md).
-Scope, premises and consequences: task order only. No page content changes.
+policies. No policy value and no rollout order changes. A or B updates `plan.md`,
+`research.md`, `quickstart.md` and T003.
 
 ## Blocked
 
@@ -88,7 +70,7 @@ None.
 
 ## Settled
 
-None in this round. Q1 to Q24 are recorded in the spec's
-[Clarifications](spec.md#clarifications). Q22 to Q24 were decided by @marvinbuss's
-advance acceptance in [comment 8034684471](https://github.com/PerfectThymeTech/copilot-north-star/pull/60#issuecomment-8034684471)
-and can still be changed.
+- **Q25** and **Q26**: option A, by @marvinbuss in
+  [comment 8035686072](https://github.com/PerfectThymeTech/copilot-north-star/pull/60#issuecomment-8035686072),
+  which also confirms Q22 to Q24.
+- Q1 to Q24 are recorded in the spec's [Clarifications](spec.md#clarifications).

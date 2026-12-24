@@ -1,13 +1,13 @@
 ---
 feature: 035-teams-meeting-policy-baseline
 issue: 35
-awaiting: agent
+awaiting: human
 clarify: passed
 clarify_rounds: 4
 plan: done
 tasks: done
 analyze: in-progress
-analyze_passes: 1
+analyze_passes: 2
 accepted_risks: 0
 approval: pending
 approved_by:
@@ -73,3 +73,4 @@ on the human's behalf.
 - 2026-12-24 — clarify passed: rescan after Q25 found no remaining questions; FR-010 and FR-013 wording aligned with Q7 and Q9, no value changed; requirements checklist 16 of 16
 - 2026-12-24 — plan updated for Q25: groups first, Global last; recovery restores Global first
 - 2026-12-24 — tasks updated: T003 takes over T004 (Q26), T006 records Q25; T004 is retired, 11 tasks
+- 2026-12-24 — analyze pass 2 on 71ce634: O1, O2 and C1 fixed; 17 of 17 requirements covered, size within limits; 1 finding (V1, MEDIUM: the plan's success check can't confirm group completion and misreads Global) posted as Q27, presentation P60-A2
