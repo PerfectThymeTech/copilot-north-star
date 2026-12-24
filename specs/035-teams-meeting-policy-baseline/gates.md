@@ -42,3 +42,5 @@ on the human's behalf.
 <!-- One bullet per accepted finding: `- <ID> (<SEVERITY>) <summary> — accepted by @user on YYYY-MM-DD: <reason>` -->
 
 ## History
+
+- 2026-12-24 — specified from issue #35; facts re-checked on Microsoft Learn 2026-12-24; 3 markers left for clarify
