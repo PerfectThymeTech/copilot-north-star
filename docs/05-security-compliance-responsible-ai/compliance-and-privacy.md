@@ -3,7 +3,7 @@ title: Compliance and privacy
 section: 05-security-compliance-responsible-ai
 status: foundation
 audience: [security and compliance reviewer, platform owner, AI council, enterprise architect]
-last-reviewed: 2026-12-15
+last-reviewed: 2026-12-24
 diagram-style: reference
 length-justification: The obligation, data-handling, and regulatory mapping tables sit on one page so a reviewer can map any obligation to capability, owner, and evidence for Copilot and Cowork without leaving it.
 ---
@@ -32,6 +32,8 @@ The baseline is Microsoft 365 E5 plus Microsoft 365 Copilot (Premium).
 | Data residency | See below [S-105] | E5 baseline | enterprise architect | Geography check, decision record |
 
 Retention processing typically takes 1–7 days; items stay in a hold folder for at least 1 day [S-104].
+
+**Teams meetings and calls**: what Teams keeps after a meeting, with or without a transcript, and for how long is in the [Teams meeting and calling policy baseline](./teams-meeting-policy-baseline.md#what-teams-keeps-after-a-meeting-or-call).
 
 ### Compliance residency and EU Data Boundary
 
@@ -144,6 +146,7 @@ All verified 2026-11-18:
 
 - [Security, compliance, and responsible AI overview](./index.md)
 - [Data protection](./data-protection.md)
+- [Teams meeting and calling policy baseline](./teams-meeting-policy-baseline.md)
 - [Incident response](./incident-response.md)
 - [Responsible AI](./responsible-ai.md)
 - [Data governance oversight](../04-governance-operating-model/data-governance-oversight.md)

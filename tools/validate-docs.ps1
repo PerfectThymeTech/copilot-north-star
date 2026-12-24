@@ -898,6 +898,7 @@ else {
   $tprInboundLinks = @(
     @{ Path = '05-security-compliance-responsible-ai/index.md'; Heading = 'Security reading path'; Target = './teams-meeting-policy-baseline.md' }
     @{ Path = '05-security-compliance-responsible-ai/copilot-settings-baseline.md'; Heading = 'Copilot settings register: values'; Row = 'Copilot in Teams meetings'; Target = './teams-meeting-policy-baseline.md' }
+    @{ Path = '05-security-compliance-responsible-ai/compliance-and-privacy.md'; Heading = 'Compliance obligations and evidence'; Target = './teams-meeting-policy-baseline.md' }
   )
   foreach ($link in $tprInboundLinks) {
     $page = Read-Text (Join-Path $docs $link.Path)
