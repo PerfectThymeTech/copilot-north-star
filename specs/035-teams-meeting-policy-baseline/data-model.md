@@ -7,7 +7,7 @@ These are Markdown records, not tenant objects. The values come from
 
 | Record and key | Fields and rules |
 |---|---|
-| Population: name | Membership (who belongs, who nominates or confirms), maintainer of the group, policy placeholder, rank. Sensitive roles rank 1, regulated regions rank 2, general workforce uses Global. A user has one effective population. |
+| Population: name | Membership (who belongs, who nominates or confirms), maintainer of the group, policy placeholder, rank. Sensitive roles rank 1, regulated regions rank 2, general workforce uses Global. The general workforce and regulated region values are marked "North Star default, adjustable". A user has one effective population. |
 | Setting value: setting name | Microsoft default, value per population (general workforce, works council or regulated regions, sensitive roles), stages. Exactly one value per cell. Stages is "All stages" or "By stage" with a link to the Facilitator table. |
 | Setting configuration: setting name | Admin center path, PowerShell cmdlet with parameter and value, role, license, status with date, sources. Where Learn has no parameter: "not documented on Learn". |
 | Setting rationale: setting name | Why, trade-off, deviate when, approver, privacy and retention. One line each. |
@@ -60,6 +60,8 @@ meeting*. No transcript can start, so Copilot then isn't available at all.
   assignments removed → effective policies confirmed → Global changed → wave starts. A
   failed check returns to group assignment, and Global stays unchanged until it passes.
 - **Intelligent recap**: interim value → target value once the tenant has the controls.
+- **Facilitator at Foundation**: Controlled pilot controls in place → named members with
+  Copilot licenses added to the group → scoped pilot → each wave's users from Controlled pilot.
 - **Facilitator in a regulated region**: not available → cleared by the works council →
   added to the group with the region's wave.
 
@@ -73,4 +75,4 @@ Added to `tools/validate-docs.ps1`. Each failure names the check and the setting
 | T2 | A row has a missing or empty cell. |
 | T3 | One of the 16 settings is missing, repeated or unknown in any of the three tables. |
 | T4 | A configuration row has no dated status or no `[S-nnn]` source, or an approver isn't `AI council` (`none` for the dictionary). |
-| T5 | A setting doesn't have exactly one checkbox under "Teams policy register items" in the revalidation checklist, or a required inbound link is missing (Copilot settings register, compliance and privacy, communication templates). |
+| T5 | A setting doesn't have exactly one checkbox under "Teams policy register items" in the revalidation checklist, or a required inbound link is missing (section 05 index, Copilot settings register, compliance and privacy, communication templates). |

@@ -141,6 +141,13 @@ Analyze pass 4, presentation `P60-A4`, design revision `80701a7`. The three answ
 - Q32: Which statement should the design use for a meeting whose organizer has transcription Off? → A: nobody can start a transcript; if only an attendee's is Off, someone else can. The page says that two Learn pages differ, and a test meeting confirms it before the wave. Covers: FR-006, Edge Cases (analyze finding I1).
 - Q33: Should the tasks say which topics the new page defers, and list them in the contributing guide? → A: yes, one deferred entry and one row in the follow-up table. Covers: FR-017 (analyze finding D1, `tasks.md` only).
 
+Analyze pass 5, presentation `P60-A5`, design revision `bf4a0df`. The four answers came from @marvinbuss's account in [one pull request comment](https://github.com/PerfectThymeTech/copilot-north-star/pull/60#issuecomment-8038756999), posted by his coordinating Copilot session under his standing instruction to apply all recommended options.
+
+- Q34: How should Facilitator at Foundation fit section 10's rule on early use? → A: keep Q7. The page describes Foundation use as a scoped pilot: named AI council and program team members with Copilot licenses, under the Controlled pilot controls, with a link to section 10's rule. Section 10 doesn't change. Covers: FR-010 (analyze finding I2).
+- Q35: Should the tasks cover the policy checks before each wave? → A: yes, both timing rules on the page, one row in the section 07 wave readiness checklist, and one reader check. Covers: FR-008 (analyze findings E2 and E3).
+- Q36: Should the page give the steps to set up and check the Facilitator group? → A: yes, with the two preview features marked and one reader check. Covers: FR-010, SC-004 (analyze finding E4).
+- Q37: Should the tasks name the remaining required points? → A: yes, every one, and check T5 also covers the section 05 index link. Covers: FR-005, FR-008, FR-009, FR-012, FR-014, FR-017 (analyze findings E5, E6, E7, C2 and V2; `tasks.md`, `data-model.md` and `quickstart.md` only).
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Configure and assign Teams policies per population before a wave (Priority: P1)

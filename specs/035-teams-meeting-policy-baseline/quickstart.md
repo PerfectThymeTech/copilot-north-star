@@ -22,7 +22,7 @@ failure. Then restore the file.
 | Empty one cell in the rationale table | T2, naming the setting |
 | Delete the "Call recording" row from the configuration table | T3 |
 | Remove the date from one Status cell | T4 |
-| Delete one checkbox, then separately the link in compliance and privacy | T5 |
+| Delete one checkbox, then separately the link in the section 05 index and the link in compliance and privacy | T5 |
 
 ## Reader checks
 
@@ -36,11 +36,13 @@ failure. Then restore the file.
 | V6 | Trace the sensitive roles group through Foundation, a wave and an exception for Facilitator. | Not available at any stage without AI council approval. |
 | V7 | As a change manager, start at change management's works council section. | One link reaches the message, and the message links to the baseline. |
 | V8 | Compare the two diagrams, in normal view and grayscale. | Same three rows, same outcomes, readable without color. |
-| V9 | Read all 16 settings for more than one recommended value, or for a missing reason, trade-off or deviation rule. | None (SC-002). |
+| V9 | Read all 16 settings for more than one recommended value, or for a missing reason, trade-off or deviation rule. | None (SC-002). The general workforce and regulated region values are marked "North Star default, adjustable", and deviations link to the section 04 exception process (Q37). |
 | V10 | Search the page for real tenant, group or policy names. | Placeholders only (FR-016). |
 | V11 | As a platform owner, confirm both groups before changing Global: once with the assignments in the Activity log, once without. | With the log: *Completed*, no errors, the expected number of users, then one test user per group. Without it: every member. A general workforce user shows no custom policy, so Global is read directly (Q27). |
 | V12 | Look up six cases: a group call, a 1:1 call that becomes a group call, an organizer who sets Copilot to *Off*, Facilitator in a mixed meeting, an unlicensed participant, and a town hall. | The page answers each as the spec's [edge cases](spec.md#edge-cases) do. The section 07 message covers the group call and the organizer's *Off* (Q31). |
 | V13 | In a sensitive-role meeting, a general workforce user tries to start a transcript. What happens, and how is it confirmed? | Nobody can start one. The page says that two Learn pages differ and gives the test to run before the wave (Q32). |
+| V14 | As a platform owner, set up Facilitator at Foundation, then for a wave with a region the works council hasn't cleared. | Foundation is a scoped pilot for named, licensed AI council and program team members under the Controlled pilot controls, with a link to section 10. The steps say who the group leaves out and how to test it. Planner tracking and PowerPoint creation are marked preview with a date (Q34, Q36). |
+| V15 | As a program lead, open the wave readiness checklist in adoption strategy and decide whether a first and a later wave may launch. | One row asks for the Teams policy evidence and links to the page. The page says: two working days before the first wave; before each later wave, recheck the groups and look up every added member (Q35). |
 
 Record the results in the ledger history or on the pull request, not in `tasks.md`.
 A static check doesn't prove how a tenant behaves; the page's own test-meeting step

@@ -69,9 +69,10 @@ message and follows its link back.
 Layout: the page follows the section subpage contract. Under Key considerations,
 in this order: populations and mixed meetings; values; what each value means for
 a meeting (the matrix); configuration; rationale; retention and privacy;
-Facilitator by stage. The numbered steps are under Recommendations and the two
+Facilitator by stage, with its setup steps. The assignment steps are under Recommendations and the two
 diagrams under Diagrams. Three narrow tables share the setting name as key,
-because one table with all fields would have more than 15 columns.
+because one table with all fields would have more than 15 columns. The page is longer
+than 900 words, so its front matter has a one-sentence `length-justification`.
 
 Reading order: who gets which value comes before how to set it, and how to set it
 comes before why. Both diagrams read left to right: policy value, organizer
@@ -109,6 +110,15 @@ page says why this order differs. Large groups can take 24 hours or more, so all
 is complete at least two working days before the first section 07 wave. Before each
 later wave, membership is checked again and every member added since the last check is
 looked up one by one, because Learn doesn't say that the log lists membership changes.
+The section 07 wave readiness checklist gets one row for this, so a wave can't launch
+without the evidence (Q35).
+
+Facilitator (Q34, Q36): at Foundation it runs as a scoped pilot under the Controlled pilot
+controls, which section 10 allows before a capability's stage. Its members are named AI
+council and program team members with Copilot licenses. The page gives the steps: create
+`<Facilitator group>`, leave out sensitive roles and regions the works council hasn't
+cleared, make the app available to that group only, and test that a sensitive-role user
+can't start it. The group grows with each wave.
 
 Success and failure checks: before Global changes (Q27), the Teams admin center's
 Activity log shows every group assignment (meeting, events, calling and template
@@ -131,7 +141,8 @@ reverse: restore the exported Global values first, then reassign the exported po
 or remove the group assignment, which returns users to the next rank or Global.
 Changes affect new meetings only: transcripts, recordings and
 notes that already exist stay until they expire or are deleted, so the page tells
-the reader to pause the wave first.
+the reader to pause the wave first. For Facilitator, remove the person from
+`<Facilitator group>`.
 
 ## Project Structure
 
@@ -150,6 +161,7 @@ evidence are in `gates.md`.
 | `docs/05-…/diagrams/teams-meeting-policy-baseline.drawio.svg` | Product-specific diagram | FR-013 |
 | `docs/05-…/index.md`, `copilot-settings-baseline.md`, `compliance-and-privacy.md` | Links; the register row stops deferring to #35 | FR-012 |
 | `docs/07-adoption-change/communication-templates.md`, `change-management.md` | Ninth template and a link to it; correct the "eight templates" wording | FR-012 |
+| `docs/07-adoption-change/adoption-strategy.md` | One Teams policy row in the wave readiness checklist, linked to the page (Q35) | FR-008 |
 | `docs/12-appendix/` source register, decision log, diagram index, revalidation checklist, engineering projects | Sources, DR-153, two diagrams, 16 checklist items, gate comparison row | FR-013, FR-015, FR-017 |
 | `docs/12-appendix/traceability.md` | One paragraph after the component table that maps both diagrams to existing components; no new component. Ships with the page. | FR-013, FR-017 |
 | `docs/12-appendix/glossary.md` | Four terms: Facilitator, intelligent recap, sensitive roles group, regulated regions group. Ships with the page. | FR-005, FR-017 |
