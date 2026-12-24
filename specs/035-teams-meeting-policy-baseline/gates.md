@@ -2,9 +2,9 @@
 feature: 035-teams-meeting-policy-baseline
 issue: 35
 awaiting: agent
-clarify: pending
+clarify: passed
 clarify_rounds: 4
-plan: pending
+plan: done
 tasks: pending
 analyze: pending
 analyze_passes: 6
@@ -141,3 +141,6 @@ on the human's behalf.
 - 2026-12-24 — resumed: maintainer request issuecomment-8043504015 to fix nine escalated review threads (recommended options), sweep for the same mistakes, then correct the design. Scope recheck: issue #35 unchanged; spec, plan, research, data model, quickstart unchanged since approved 9f38e4b; tasks differ only in ticks; the diff since dcddd51 is review triage only. Corrections within the approved design come first; the consent wording and design corrections reopen the gates afterwards. The request is not an approval and answers no question
 - 2026-12-24 — design correction started: escalated threads r5049026294 (consent: people asked on unmute, camera or sharing; devices only notified) and r5049034367, plus the external recording limits, direct-assignment export and recovery, and the exact T5 anchor found in the review and the sweep. spec.md changes materially, so clarify and every later gate reopen and the approval of 9f38e4b no longer applies. No policy value changes
 - 2026-12-24 — first valid human confirmation of each decision (new entry for thread r5049034367; earlier entries stay as written): Q22, Q23 and Q24 in P60-A1, issuecomment-8035686072; Q28 to Q37 in P60-A6, issuecomment-8039543225. Earlier advance acceptance and standing-instruction replies are not counted as confirmation
+- 2026-12-24 — clarify passed: fresh full scan of the corrected spec found no question for a person. Every correction is a sourced fact and no policy value, population, stage or rollout order changes. One edge case (organizer transcription Off) now names the test meeting that confirms it. Requirements checklist 16 of 16
+- 2026-12-24 — plan done after the review corrections: recovery order and verification, export contents, limits on consent and other organizations' recordings (research R3, R11). Constitution check still passes; no harness file changes
+- 2026-12-24 — tasks done after the review corrections: T014 (consent wording and DR-153 limit) and T015 (full quickstart rerun) added; completed tasks unchanged; 14 tasks in total

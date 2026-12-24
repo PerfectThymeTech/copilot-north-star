@@ -159,4 +159,5 @@ Register each page with its first citation: the Learn pages in the facts table t
 have no source ID, plus the assignment, group assignment cmdlet, user policy assignment
 cmdlet, Activity log and app-centric management pages. Re-verify [S-571], [S-633] and
 [S-104]. [S-104] was only partly read before, so read its Teams meeting section in
-full. Reuse [S-160], [S-486], [S-583] and [S-632].
+full. Reuse [S-160], [S-486], [S-583] and [S-632]. The review corrections (R11) use [S-677],
+[S-679] and [S-704], all read on 2026-12-24.

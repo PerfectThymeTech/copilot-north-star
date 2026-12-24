@@ -102,8 +102,9 @@ once transcription starts, and that attendees from stricter populations are
 covered by the organizer's setting. The page states both next to the values.
 
 Rollout: for the documentation, one squash merge. For tenants, the page gives this
-order (Q25): export the current policies with their group and direct assignments (user,
-policy type and policy name); create the custom policies; assign the
+order (Q25): export the current policies with their group assignments (group, policy
+and rank) and direct assignments (user, policy type and policy name), and note Facilitator's
+availability and the Loop and notes settings; create the custom policies; assign the
 sensitive roles group at rank 1 and the regulated regions group at rank 2; once the
 assignments have completed, remove conflicting direct assignments; confirm both
 groups as described below; then change Global. Microsoft recommends Global first; the
@@ -171,7 +172,7 @@ evidence are in `gates.md`.
 | `docs/05-…/index.md`, `copilot-settings-baseline.md`, `compliance-and-privacy.md` | Links; the register row stops deferring to #35 | FR-012 |
 | `docs/07-adoption-change/communication-templates.md`, `change-management.md` | Ninth template and a link to it, checked by T5 with its exact anchor; correct the "eight templates" wording | FR-012 |
 | `docs/07-adoption-change/adoption-strategy.md` | One Teams policy row in the wave readiness checklist, linked to the page (Q35) | FR-008 |
-| `docs/12-appendix/` source register, decision log, diagram index, revalidation checklist, engineering projects | Sources, DR-153, two diagrams, 16 checklist items, gate comparison row | FR-013, FR-015, FR-017 |
+| `docs/12-appendix/` source register, decision log, diagram index, revalidation checklist, engineering projects | Sources, DR-153 with the limit on recordings by other organizations, two diagrams, 16 checklist items, gate comparison row | FR-013, FR-015, FR-017 |
 | `docs/12-appendix/traceability.md` | One paragraph after the component table that maps both diagrams to existing components; no new component. Ships with the page. | FR-013, FR-017 |
 | `docs/12-appendix/glossary.md` | Four terms: Facilitator, intelligent recap, sensitive roles group, regulated regions group. Ships with the page. | FR-005, FR-017 |
 | `docs/contributing.md` | One-home entry for the topic; one "Follow-up topics" row for the page's deferred entry | FR-017 |
