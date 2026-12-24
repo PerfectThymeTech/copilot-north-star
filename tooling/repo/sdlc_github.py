@@ -490,7 +490,7 @@ def unique(records: list[dict], *, strict: bool = False) -> Records:
 
 
 TIMELINE_EVENTS = ("review_requested", "review_request_removed", "review_dismissed",
-                   "head_ref_force_pushed", "converted_to_draft", "ready_for_review")
+                   "head_ref_force_pushed", "convert_to_draft", "ready_for_review")
 
 
 def timeline(change: Change) -> Records:

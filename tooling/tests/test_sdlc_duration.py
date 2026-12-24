@@ -999,7 +999,7 @@ class ReadinessTest(ReportFixture):
     def test_committed_timeline_events_without_ids_are_ignored(self):
         self.rest["issues/7/timeline"] = [
             {"event": "committed", "sha": self.shas[-1], "node_id": "C_1"},
-            {"id": 71, "event": "converted_to_draft", "created_at": stamp("11:38")},
+            {"id": 71, "event": "convert_to_draft", "created_at": stamp("11:38")},
             {"id": 72, "event": "ready_for_review", "created_at": stamp("11:43")}]
         self.assertIn("17 min", self.row(self.report(), "Ready to merge"))
 
@@ -1029,11 +1029,16 @@ class ReadinessTest(ReportFixture):
 
     def test_new_draft_invalidates_readiness_until_ready_again(self):
         self.rest["issues/7/timeline"] = [
-            {"id": 71, "event": "converted_to_draft", "created_at": stamp("11:38")},
-            {"id": 72, "event": "ready_for_review", "created_at": stamp("11:43")}]
-        self.assertIn("17 min", self.row(self.report(), "Ready to merge"))
-        self.rest["issues/7/timeline"].pop(0)
-        self.assertIn("17 min", self.row(self.report(), "Ready to merge"))
+            {"id": 71, "event": "ready_for_review", "created_at": stamp("10:45")},
+            {"id": 72, "event": "convert_to_draft", "created_at": stamp("11:38")},
+            {"id": 73, "event": "ready_for_review", "created_at": stamp("11:43")},
+            {"id": 74, "event": "convert_to_draft", "created_at": stamp("11:45")},
+            {"id": 75, "event": "ready_for_review", "created_at": stamp("11:47")}]
+        row = self.row(self.report(), "Ready to merge")
+        self.assertIn("13 min", row)
+        self.assertIn("timeline #75", row)
+        self.rest["issues/7/timeline"].pop()
+        self.assertIn("unavailable", self.row(self.report(), "Ready to merge"))
 
     def test_only_demonstrably_counted_approval_establishes_readiness(self):
         self.rest["pulls/7/reviews"][0]["submitted_at"] = stamp("11:41")
