@@ -13,7 +13,7 @@ These are Markdown records, not tenant objects. The values come from
 | Setting rationale: setting name | Why, trade-off, deviate when, approver, privacy and retention. One line each. |
 | Meeting outcome: meeting value | Results: organizer default, can the organizer change it, transcript saved, Copilot during, Copilot after. Three rows. |
 | Facilitator stage: stage | Availability for each population, at Foundation, Controlled pilot, Production and Scale. |
-| Employee message | Fields: subject, audience, body, call to action, owner, like the other eight templates. Must mention the organizer rule. |
+| Employee message | Fields: subject, audience, body, call to action, owner, like the other eight templates. Must mention the organizer rule and that people are asked before recording or transcription starts. |
 
 ## Settings
 
