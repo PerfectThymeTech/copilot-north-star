@@ -1,13 +1,13 @@
 ---
 feature: 035-teams-meeting-policy-baseline
 issue: 35
-awaiting: agent
+awaiting: human
 clarify: passed
 clarify_rounds: 4
 plan: done
 tasks: done
 analyze: in-progress
-analyze_passes: 2
+analyze_passes: 3
 accepted_risks: 0
 approval: pending
 approved_by:
@@ -80,3 +80,4 @@ on the human's behalf.
 - 2026-12-24 — clarify passed: rescan after Q27 found no remaining questions; one scenario's wording aligned with FR-008, no requirement or value changed; requirements checklist 16 of 16
 - 2026-12-24 — plan updated for Q27: both groups are confirmed in the Activity log, with a member-by-member fallback; Global is read directly; members added before later waves are looked up one by one
 - 2026-12-24 — tasks updated for Q27: T003 names the confirmation steps, T006 records Q27, T012 runs V11; still 11 tasks
+- 2026-12-24 — analyze pass 3 on 572a0ab: 3 finding(s) posted as questions (F1 HIGH, G1 MEDIUM, O3 LOW; Q28 to Q30, presentation P60-A3). Round 2 (P60-A2) is preserved at 572a0ab
