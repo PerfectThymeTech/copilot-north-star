@@ -55,3 +55,4 @@ on the human's behalf.
 - 2026-12-24 — clarify round 3: 2 question(s) posted as P60-C3 (spec revision 044f016)
 - 2026-12-24 — resumed from PR comment 8032746267 (P60-C3); compared issue #35 with the spec and full diff: scope and high-risk track unchanged
 - 2026-12-24 — clarify round 3: 2 answered, 0 deferred
+- 2026-12-24 — round 3 rescan: membership of the sensitive roles group and availability of the locked template have no value; both decide who gets which privacy setting, so they go to round 4
