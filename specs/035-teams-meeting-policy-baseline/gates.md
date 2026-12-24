@@ -12,7 +12,7 @@ accepted_risks: 0
 approval: approved
 approved_by: marvinbuss
 implement: done
-converge: converged
+converge: in-progress
 converge_passes: 2
 converge_gap_passes: 0
 review_rounds: 7
@@ -164,3 +164,4 @@ on the human's behalf.
 - 2026-12-24 — Review verification: documentation validator passed with 0 failures and 0 warnings on the four-fix patch. Reader walkthroughs V4, V5, V11, V13 and V16 passed statically; remaining conflicts, inconclusive controls and stale Global values block the wave. No Teams tenant was used. Validator, workflow wrapper and restored paths matched the starting head; spec, plan and tasks unchanged.
 - 2026-12-24 — Merge gate remains open: gates.py check, including with --through implementation, reports missing evidence: current scope. The final reassessment at 55041b0 covers the starting documentation but not the four changed docs paths in this round. A fresh full convergence pass on the updated branch is required before merge.
 - 2026-12-24 — review round 7: 0 applied, 0 rejected, 5 escalated
+- 2026-12-24 — Resume scope recheck: compared issue #35, the design approved in PR comment 8046786399, spec, plan, tasks and the full diff from main (39548f5) to 2ee323b. Spec, plan and approved task wording unchanged; track high-risk unchanged; clean working tree. PR comment 8049097355 directs repairs of the older-group and template-visibility rollout gaps within FR-008 and FR-009, then a fresh full pass. Convergence reopened; the pass at 55041b0 isn't reused

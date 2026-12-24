@@ -240,7 +240,7 @@ Pages to update: [Teams policy baseline](../05-security-compliance-responsible-a
 - [ ] Call transcription: the default, and that group calls follow the meeting policy [S-675], [S-695].
 - [ ] Call recording: whether Learn states a default [S-675], [S-695], whether people in trusted organizations can still record 1:1 calls [S-704], and how to read the Global calling policy for recovery [S-707].
 - [ ] Call recording consent: whether it's released, because the two pages conflict [S-675], [S-695].
-- [ ] Sensitive meeting template: the lockable options, the license and the Outlook limits [S-680], [S-681], [S-682], [S-683].
+- [ ] Sensitive meeting template: the lockable options, the license, the supported clients and the Outlook limits [S-680], [S-681], [S-682], [S-683], and how to read and change which policies hide it [S-708], [S-709].
 - [ ] Facilitator: preview features, app availability scoping and exclusion lists [S-571], [S-690].
 - [ ] AI-generated meeting notes: whether the setting is still tenant-wide [S-571], [S-615].
 - [ ] Copilot custom dictionary: the link to the Copilot settings register still covers it [S-486], [S-583].
