@@ -224,6 +224,27 @@ Pages to update: [Copilot settings baseline](../05-security-compliance-responsib
 - [ ] Create and view Copilot Pages and Copilot Notebooks: the Cloud Policy name, the Enabled default, what *Disabled* stops (creation and Copilot integration, not access to existing items), the Office Apps Administrator role, the licenses (OneDrive for Pages; Microsoft Copilot or Copilot Chat, plus a SharePoint or OneDrive service plan to create notebooks), the propagation times, both storage paths (the user's OneDrive for new items, and the legacy SharePoint Embedded container that Purview and audit name `Loop`), and which retention policy scope Learn says covers each path (the compliance summary names "All SharePoint Sites" and still describes only the legacy container) [S-486], [S-568], [S-575], [S-576], [S-577], [S-592].
 - [ ] Enable code previews for AI-generated content in Microsoft Copilot Chat and Copilot Pages: the Cloud Policy name, the Enabled default, the Office Apps Administrator role, the user license (not stated in the cited guidance on 2026-12-13), and the propagation times [S-575].
 
+## Teams policy register items
+
+Pages to update: [Teams policy baseline](../05-security-compliance-responsible-ai/teams-meeting-policy-baseline.md). One item per register row: re-check the setting's path, parameter, Microsoft default, role, license and status, then update the row and its date.
+
+- [ ] Meeting Copilot: the four values, the default, and whether the cmdlet reference lists all four [S-633], [S-693].
+- [ ] Meeting transcription: whether the organizer and the person who starts it both still need it [S-678], [S-693].
+- [ ] Meeting recording: whether Learn states a default [S-677], [S-693].
+- [ ] Intelligent recap: whether the meeting type controls have reached all tenants, so the interim value can end [S-685], [S-684].
+- [ ] Recording, transcript and summary expiry: the 120-day defaults and the event recording exception [S-686], [S-693].
+- [ ] Meeting participant agreement: the default, and that it follows the organizer [S-679].
+- [ ] Event recording: the two settings and the automatic recording default [S-677], [S-694].
+- [ ] Event transcription: the two settings and their defaults [S-678], [S-694].
+- [ ] Calling Copilot: the values and the default, and that group calls follow the calling policy [S-674], [S-695].
+- [ ] Call transcription: the default, and that group calls follow the meeting policy [S-675], [S-695].
+- [ ] Call recording: whether Learn states a default [S-675], [S-695].
+- [ ] Call recording consent: whether it's released, because the two pages conflict [S-675], [S-695].
+- [ ] Sensitive meeting template: the lockable options, the license and the Outlook limits [S-680], [S-681], [S-682], [S-683].
+- [ ] Facilitator: preview features, app availability scoping and exclusion lists [S-571], [S-690].
+- [ ] AI-generated meeting notes: whether the setting is still tenant-wide [S-571], [S-615].
+- [ ] Copilot custom dictionary: the link to the Copilot settings register still covers it [S-486], [S-583].
+
 ## Extensibility items
 
 Pages to update: [Extensibility](../06-extensibility/index.md) and its subpages.

@@ -835,6 +835,67 @@ else {
   }
 }
 
+# ---------- Teams policy register (specs/035-teams-meeting-policy-baseline) ----------
+# Reads the page's three tables and the revalidation checklist; each failure names its check (T1 to T5) and the setting.
+$tprPath = Join-Path $docs '05-security-compliance-responsible-ai/teams-meeting-policy-baseline.md'
+$tpr = Read-Text $tprPath
+if (-not $tpr) { Fail 'Teams policy register T1: docs/05-security-compliance-responsible-ai/teams-meeting-policy-baseline.md is missing' }
+else {
+  $tprSettings = @('Meeting Copilot', 'Meeting transcription', 'Meeting recording', 'Intelligent recap',
+    'Recording, transcript and summary expiry', 'Meeting participant agreement', 'Event recording', 'Event transcription',
+    'Calling Copilot', 'Call transcription', 'Call recording', 'Call recording consent', 'Sensitive meeting template',
+    'Facilitator', 'AI-generated meeting notes', 'Copilot custom dictionary')
+  $tprSpecs = [ordered]@{
+    'Teams policy register: values'        = @('Setting', 'Microsoft default', 'General workforce', 'Works council or regulated regions', 'Sensitive roles', 'Stages')
+    'Teams policy register: configuration' = @('Setting', 'Admin center path', 'PowerShell', 'Role', 'License', 'Status', 'Sources')
+    'Teams policy register: rationale'     = @('Setting', 'Why', 'Trade-off', 'Deviate when', 'Approver', 'Privacy and retention')
+  }
+  foreach ($h in $tprSpecs.Keys) {
+    $label = $h -replace '^.*: '
+    $want = $tprSpecs[$h]
+    $tb = Get-SectionTable $tpr $h
+    if ($null -eq $tb -or $null -eq $tb.Header) { Fail "Teams policy register T1: the page has no table under '### $h'"; continue }
+    if (($tb.Header -join '|') -cne ($want -join '|')) { Fail "Teams policy register T1: the table under '### $h' has the columns '$($tb.Header -join ' | ')' (required: '$($want -join ' | ')')"; continue }
+    $names = [System.Collections.Generic.List[string]]::new()
+    foreach ($cells in $tb.Rows) {
+      $name = if ($cells.Count -gt 0 -and $cells[0]) { $cells[0] } else { '(unnamed row)' }
+      $names.Add($name)
+      # T2: every row is complete
+      if ($cells.Count -ne $want.Count) { Fail "Teams policy register T2: '$name' has $($cells.Count) cells in the $label table ($($want.Count) required)" }
+      $v = @{}
+      for ($k = 0; $k -lt $want.Count; $k++) {
+        $v[$want[$k]] = if ($k -lt $cells.Count) { $cells[$k] } else { '' }
+        if ($k -lt $cells.Count -and [string]::IsNullOrWhiteSpace($cells[$k])) { Fail "Teams policy register T2: '$name' has an empty '$($want[$k])' cell in the $label table" }
+      }
+      # T4: dated status and source per configuration row; fixed approver per rationale row
+      if ($label -ceq 'configuration') {
+        if ($v['Status'] -and $v['Status'] -notmatch '\b\d{4}-\d{2}-\d{2}\b') { Fail "Teams policy register T4: '$name' has no YYYY-MM-DD date in Status" }
+        if ($v['Sources'] -and $v['Sources'] -notmatch '\[S-\d{3,}\]') { Fail "Teams policy register T4: '$name' cites no [S-nnn] source" }
+      }
+      elseif ($label -ceq 'rationale') {
+        $approver = if ($name -ceq 'Copilot custom dictionary') { 'none' } else { 'AI council' }
+        if ($v['Approver'] -and $v['Approver'] -cne $approver) { Fail "Teams policy register T4: '$name' has the approver '$($v['Approver'])' ('$approver' required)" }
+      }
+    }
+    # T3: each setting exactly once per table, and no others
+    foreach ($n in $tprSettings) {
+      $c = @($names | Where-Object { $_ -ceq $n }).Count
+      if ($c -ne 1) { Fail "Teams policy register T3: '$n' appears $c times in the $label table (exactly one)" }
+    }
+    foreach ($n in @($names | Select-Object -Unique)) { if ($n -cnotin $tprSettings) { Fail "Teams policy register T3: '$n' in the $label table isn't a register setting" } }
+  }
+  # T5: one revalidation checkbox per setting, starting with the setting name and a colon
+  $tprItems = [regex]::Match([string](Read-Text (Join-Path $appendix 'revalidation-checklist.md')), '(?ms)^## Teams policy register items[^\S\r\n]*\r?\n(.*?)(?=^#{1,2} |\z)')
+  if (-not $tprItems.Success) { Fail "Teams policy register T5: revalidation-checklist.md has no '## Teams policy register items' section" }
+  else {
+    $tprBoxes = @([regex]::Matches($tprItems.Groups[1].Value, '(?m)^- \[[ xX]\] (.*?)\r?$') | ForEach-Object { $_.Groups[1].Value })
+    foreach ($n in $tprSettings) {
+      $c = @($tprBoxes | Where-Object { $_.StartsWith("${n}:", [System.StringComparison]::Ordinal) }).Count
+      if ($c -ne 1) { Fail "Teams policy register T5: '$n' has $c checkboxes starting with '${n}:' under '## Teams policy register items' (exactly one)" }
+    }
+  }
+}
+
 # ---------- Identity baseline (specs/028-identity-baseline) ----------
 $identity = Read-Text (Join-Path $docs '05-security-compliance-responsible-ai/identity-baseline.md')
 $policies = Get-SectionTable $identity 'Reference Conditional Access policies'

@@ -1,0 +1,312 @@
+---
+title: Teams meeting and calling policy baseline
+section: 05-security-compliance-responsible-ai
+status: foundation
+audience: [platform owner, security and compliance reviewer, AI council, program lead]
+last-reviewed: 2026-12-24
+diagram-style: reference
+length-justification: The three register tables, the assignment steps and the checks must stay on one page so a tenant can be configured and verified from it.
+---
+
+# Teams meeting and calling policy baseline
+
+## Summary
+
+Teams policies decide whether Copilot works in meetings, events and calls, and what is kept afterwards. This baseline sets one value per setting for three populations:
+
+- **General workforce**: Copilot works during and after meetings, with a transcript saved by default once transcription starts. Organizers can opt out.
+- **Works council or regulated regions**: Copilot works only during the meeting by default, and recording is off.
+- **Sensitive roles**: Copilot works only during the meeting, and nothing is transcribed or recorded.
+
+In 1:1 calls, Copilot is on and nothing is recorded or transcribed. **A meeting takes its organizer's values, not its attendees'.** Assign the two stricter groups and confirm them before you change the Global policy.
+
+## Purpose and audience
+
+The platform owner configures the Teams policies from this page before each adoption wave. The security and compliance reviewer compares a tenant with it at each [gate review](../10-roadmap-maturity/gate-reviews.md). The AI council decides deviations. The program lead uses it to explain meeting behavior to employees and works councils. Group and policy names are `<placeholders>`, and the page holds no tenant identifiers.
+
+## Key considerations
+
+### Teams policy populations
+
+| Population | Who belongs | Who decides and maintains | Policies | Rank |
+|---|---|---|---|---|
+| Sensitive roles | Named people who regularly handle board matters, personnel cases, legal advice or confidential deals, plus their assistants | Their business owner nominates them; the platform owner approves and maintains the group | `<sensitive roles policies>` | 1 |
+| Works council or regulated regions | Every user, with or without a Copilot license, in a country or region where works council consultation is required or where legal and privacy teams call for the stricter values, plus every user in a regulated business unit | The program lead confirms the list with legal and privacy teams; the platform owner maintains the group | `<regulated regions policies>` | 2 |
+| General workforce | Everyone else | No group to maintain | Global (Org-wide default) | None |
+
+- **Adjustable defaults**: the general workforce and regulated region values are each a *North Star default, adjustable* through the AI council.
+- **One effective policy**: a direct assignment wins, then the group with the highest rank, then Global [S-687]. A person in both groups gets the sensitive roles policies, so those policies take every stricter regional value.
+- **Unlicensed organizers count**: a meeting takes its organizer's values even if the organizer has no Copilot license. That's why the regional group includes unlicensed users.
+- **Mixed meetings**: the organizer's values apply to everyone in the meeting.
+  - An employee from a works council region, or in a sensitive role, who joins a general workforce meeting gets that organizer's setting. Its default saves a transcript once transcription starts.
+  - Participant agreement also follows the organizer [S-679]. It is On in all three policies, so that employee is asked before recording or transcription starts.
+  - The reverse holds too: a general workforce attendee gets the stricter values of a regulated-region organizer.
+  - A meeting organized outside the organization follows that organization's settings.
+
+### Teams policy register: values
+
+Two privacy effects need attention before you apply these values:
+
+1. General workforce meetings save a transcript by default once transcription starts.
+2. People from the two stricter populations are covered by the organizer's setting whenever they join someone else's meeting.
+
+The values are the same at every [maturity stage](../10-roadmap-maturity/stage-criteria.md), except for Facilitator.
+
+| Setting | Microsoft default | General workforce | Works council or regulated regions | Sensitive roles | Stages |
+|---|---|---|---|---|---|
+| Meeting Copilot | On with saved transcript required (`EnabledWithTranscript`) | On with transcript saved by default (`EnabledWithTranscriptDefaultOn`) | On (`Enabled`) | On (`Enabled`), plus the locked [sensitive meeting template](#sensitive-meeting-template) | All stages |
+| Meeting transcription | On for new policies | On | On | Off | All stages |
+| Meeting recording | Not stated on Learn (2026-12-24) | On | Off | Off | All stages |
+| Intelligent recap | On for all meetings | Only for transcribed meetings; until the [new controls](#teams-policy-known-limitations) arrive, leave unchanged | Only for transcribed meetings; until the new controls arrive, Off | Only for transcribed meetings; until the new controls arrive, Off | All stages |
+| Recording, transcript and summary expiry | 120 days | 120 days | 120 days | 120 days | All stages |
+| Meeting participant agreement | Off (`Disabled`) | On | On | On | All stages |
+| Event recording | On, for webinars and town halls | On for both | Off for both | Off for both | All stages |
+| Event transcription | On, for webinars and town halls | On for both | On for both | Off for both | All stages |
+| Calling Copilot | On (`Enabled`) | On (`Enabled`) | On (`Enabled`) | On (`Enabled`) | All stages |
+| Call transcription | Off | Off | Off | Off | All stages |
+| Call recording | Not stated on Learn (2026-12-24) | Off | Off | Off | All stages |
+| Call recording consent | Off (`Disabled`) | Off | On | On | All stages |
+| Sensitive meeting template | No custom template | Available to choose, with Teams Premium | Available to choose, with Teams Premium | Applied automatically, with *Allow Copilot* locked to *Only during the meeting* | All stages |
+| Facilitator | Allowed for everyone | Scoped group, per the [Facilitator table](#facilitator-by-stage) | Scoped group, after works council clearance | Not available | By stage: [Facilitator table](#facilitator-by-stage) |
+| AI-generated meeting notes | On, tenant-wide | On | On | On | All stages |
+| Copilot custom dictionary | Linked | Linked | Linked | Linked | All stages |
+
+**Group calls are different.** The three call settings below Calling Copilot cover 1:1 calls only. A group call takes Copilot from the calling policy, but transcription, recording and consent from the *meeting* policy [S-674], [S-675]. A general workforce group call can therefore be recorded and transcribed, even though a 1:1 call can't.
+
+### Teams policy register: configuration
+
+Paths are in the Teams admin center unless the cell names another one. Teams Reader is the role for checking values; the Role column gives the least-privileged role that changes them [S-632]. All cmdlets take `-Identity <policy>`.
+
+| Setting | Admin center path | PowerShell | Role | License | Status | Sources |
+|---|---|---|---|---|---|---|
+| Meeting Copilot | Meetings > Meeting policies > Recording & transcription > Copilot | `Set-CsTeamsMeetingPolicy -Copilot EnabledWithTranscriptDefaultOn` (Global) or `Enabled` (both groups) | Teams Communications Administrator | Microsoft 365 Copilot to use Copilot | GA; Learn pages differ: the feature page lists four values, the cmdlet reference two. This page follows the feature page. Verified 2026-12-24 | [S-633], [S-693] |
+| Meeting transcription | Meetings > Meeting policies > Recording & transcription > Transcription | `Set-CsTeamsMeetingPolicy -AllowTranscription $true` or `$false` | Teams Communications Administrator | Teams | GA; needs both the organizer and the person who starts it; verified 2026-12-24 | [S-678], [S-693] |
+| Meeting recording | Meetings > Meeting policies > Recording & transcription > Meeting recording | `Set-CsTeamsMeetingPolicy -AllowCloudRecording $true` or `$false` | Teams Communications Administrator | Teams | GA; needs both the organizer and the person who starts it; verified 2026-12-24 | [S-677], [S-693] |
+| Intelligent recap | Meetings > Meeting policies > Copilot and other AI > Intelligent recap > *Only for transcribed meetings* | `Set-CsTeamsMeetingPolicy -AllowIntelligentRecap $true -IntelligentRecapForEphemeralMeetings DefaultDisabledUserOverrideDisabled -IntelligentRecapForTranscribedMeetings DefaultEnabledUserOverrideEnabled`; interim for both groups: `-AllowIntelligentRecap $false` | Teams Communications Administrator | Microsoft 365 Copilot or Teams Premium | Meeting type controls still rolling out; `-AllowIntelligentRecap` available; new meetings only; verified 2026-12-24 | [S-685], [S-684], [S-676], [S-693] |
+| Recording, transcript and summary expiry | Meetings > Meeting policies > Recording & transcription > Recordings and transcriptions automatically expire, then Default expiration time | `Set-CsTeamsMeetingPolicy -NewMeetingRecordingExpirationDays 120 -IntelligentRecapDocxFileExpirationDays 120` | Teams Communications Administrator | Teams | GA; new files only; published event recordings expire after 30 days, extendable to 90; verified 2026-12-24 | [S-686], [S-693] |
+| Meeting participant agreement | Meetings > Meeting policies > Recording & transcription > Require participant agreement for recording and transcription | `Set-CsTeamsMeetingPolicy -ExplicitRecordingConsent Enabled` | Teams Communications Administrator | Teams | GA; follows the organizer; verified 2026-12-24 | [S-679], [S-693] |
+| Event recording | Meetings > Events policies > Recording & transcription > Record events up to 1k attendees, and Record events optimized for a large audience | `Set-CsTeamsEventsPolicy -RecordingForWebinar` and `-RecordingForTownhall`, both `Enabled` or `Disabled` | Teams Communications Administrator; Learn doesn't name events policies in its role table (2026-12-24) | Teams | GA; events are recorded automatically unless the organizer stops it; verified 2026-12-24 | [S-677], [S-694] |
+| Event transcription | Meetings > Events policies > Transcription for events up to 1k attendees, and Transcription for events optimized for a large audience | `Set-CsTeamsEventsPolicy -TranscriptionForWebinar` and `-TranscriptionForTownhall`, both `Enabled` or `Disabled` | Teams Communications Administrator; Learn doesn't name events policies in its role table (2026-12-24) | Teams | GA; verified 2026-12-24 | [S-678], [S-694] |
+| Calling Copilot | Voice > Calling policies > Copilot | `Set-CsTeamsCallingPolicy -Copilot Enabled` | Teams Communications Administrator | Microsoft 365 Copilot; PSTN calls also need Teams Phone and a calling plan | GA; verified 2026-12-24 | [S-674], [S-695], [S-160] |
+| Call transcription | Voice > Calling policies > Transcription | `Set-CsTeamsCallingPolicy -AllowTranscriptionForCalling $false` | Teams Communications Administrator | Teams | GA; 1:1 calls; verified 2026-12-24 | [S-675], [S-695] |
+| Call recording | Voice > Calling policies > Cloud recording for calling | `Set-CsTeamsCallingPolicy -AllowCloudRecordingForCalls $false` | Teams Communications Administrator | Teams | GA; 1:1 calls; verified 2026-12-24 | [S-675], [S-695] |
+| Call recording consent | Voice > Calling policies > Require participant agreement for recording and transcription | `Set-CsTeamsCallingPolicy -ExplicitRecordingConsent Enabled` (both groups) or `Disabled` (Global) | Teams Communications Administrator | Teams | Conflicting: the call recording page documents it, the cmdlet reference says it isn't released. Set it and test it; verified 2026-12-24 | [S-675], [S-695] |
+| Sensitive meeting template | Meetings > Meeting templates (create it and lock *Allow Copilot*), then Meetings > Meeting template policies (set it as the default) | Creating a template: not documented on Learn. Assigning its policy: `Grant-CsTeamsMeetingTemplatePermissionPolicy` | Teams Communications Administrator; Learn doesn't name template policies in its role table (2026-12-24) | Teams Premium for each organizer who uses it | GA; visible within 24 hours; verified 2026-12-24 | [S-680], [S-681], [S-683], [S-700] |
+| Facilitator | Teams apps > Manage apps > Facilitator > Availability > Edit availability > Specific users or groups | `Update-M365TeamsApp` | Teams Administrator | Microsoft 365 Copilot, an eligible Microsoft 365 base license and Teams | GA; Planner tracking and PowerPoint creation are preview; availability changes take up to 24 hours, rarely up to six days; verified 2026-12-24 | [S-571], [S-690] |
+| AI-generated meeting notes | Not stated on Learn (2026-12-24) | `Set-SPOTenant -IsCollabMeetingNotesFluidEnabled $true` | SharePoint Administrator | Microsoft 365 Copilot to start Facilitator | GA; tenant-wide, with no group scope; verified 2026-12-24 | [S-571], [S-615] |
+| Copilot custom dictionary | Linked: [Copilot settings register](./copilot-settings-baseline.md#copilot-settings-register-values), in the Microsoft 365 admin center | Not documented on Learn | AI Administrator | Microsoft 365 Copilot | Linked; verified 2026-12-24 | [S-486], [S-583] |
+
+### Teams policy register: rationale
+
+A deviation follows the [exception process](../04-governance-operating-model/approvals-and-exceptions.md) with an owner and an expiry.
+
+| Setting | Why | Trade-off | Deviate when | Approver | Privacy and retention |
+|---|---|---|---|---|---|
+| Meeting Copilot | People get Copilot after the meeting where it's low risk, and no saved transcript is needed where it isn't | General workforce meetings keep more transcripts; the stricter groups lose Copilot after the meeting | A works council agreement or regulator requires another value | AI council | A saved transcript holds what each person said; prompts and responses can be retained even without one [S-633] |
+| Meeting transcription | Copilot after the meeting needs it, and Off for sensitive roles stops a transcript at the source | Sensitive roles have no transcript for minutes or accessibility review | A person in a sensitive role needs transcripts for accessibility | AI council | Off means no transcript is stored for meetings that sensitive roles organize |
+| Meeting recording | Recordings carry voice and video, which a works council or regulator reviews most closely | Regulated regions and sensitive roles can't replay meetings | A region has a signed agreement that covers recording | AI council | Recordings are stored in the organizer's OneDrive or the channel's SharePoint site [S-677] |
+| Intelligent recap | Without this value, a meeting with no transcript can still save an AI summary | The interim Off value also removes recap from the stricter groups' transcribed meetings | The new controls have arrived: move to the target value, no approval needed | AI council | The summary can name people and what they said; it's a Word file in the organizer's OneDrive [S-684] |
+| Recording, transcript and summary expiry | 120 days covers a quarter plus follow-up, and it's the Microsoft default | Older meetings can't be replayed unless someone extends the file | A works council agreement or a retention rule from #31 requires another period | AI council | Expired files go to the recycle bin; a Purview retention policy can keep them longer |
+| Meeting participant agreement | The prompt follows the organizer, so only On everywhere protects attendees from stricter regions | Participants are muted until they answer, and *No* gives a view-only meeting | The organization has no works council or regulated regions: it may turn this Off | AI council | Each answer is in the attendance report and the Purview audit log [S-679] |
+| Event recording | Events reach a wide audience, so they follow the organizer's meeting values | Regulated regions and sensitive roles can't publish a replay | A regional event needs a published replay and attendees are told in advance | AI council | Published recordings are visible to the event's audience until they expire |
+| Event transcription | One rule for meetings and events is easier to explain | Sensitive roles' events have no transcript | A public event needs a transcript for accessibility | AI council | The transcript names each speaker |
+| Calling Copilot | Copilot helps during the call, and nothing is retained after it ends | No Copilot after the call, because no transcript exists | A regulator bans AI assistance in calls | AI council | Speech data isn't saved while call transcription is Off [S-674] |
+| Call transcription | A 1:1 call is personal, and callers rarely expect a written record | Sales and service teams have no call transcript | A team must document calls by law or contract | AI council | Off means no transcript of a 1:1 call is stored |
+| Call recording | Same expectation of privacy, and it also covers outside callers | No recording for training or disputes | A team must record calls by law or contract | AI council | Off means no recording of a 1:1 call is stored |
+| Call recording consent | It protects the stricter groups if a deviation later turns call recording on | An extra prompt on calls once recording is allowed | A deviation turns on call recording for the general workforce: turn this On too | AI council | Consent is recorded in the Purview audit log [S-675] |
+| Sensitive meeting template | A policy value is only a default that organizers can change; the template locks it | Teams Premium cost for each organizer who uses it | Teams Premium isn't licensed: use the policy-only fallback | AI council | Prevents Copilot use after the meeting, but doesn't stop a transcript by itself |
+| Facilitator | Its shared notes are a written record, so access opens with each reviewed wave | Teams outside the group take their own notes | A sensitive-role team has a documented need and accepts the written record | AI council | Notes are a file in the starter's OneDrive; Purview retains them through the OneDrive location [S-691] |
+| AI-generated meeting notes | The setting is tenant-wide, so scoping happens through Facilitator's availability instead | No way to turn notes off for one group here | The AI council withdraws Facilitator for the whole tenant | AI council | Notes don't inherit the meeting's sensitivity label [S-571] |
+| Copilot custom dictionary | Decided at the linked home | Decided at the linked home | Decided at the linked home | none | Decided at the linked home |
+
+### Sensitive meeting template
+
+One custom template covers sensitive meeting types, such as board, personnel and legal meetings. It locks *Allow Copilot* to *Only during the meeting* [S-680].
+
+- **Sensitive roles**: a meeting template policy sets it as the default, so it's applied automatically to new meetings they schedule [S-681].
+- **Everyone else**: any organizer with Teams Premium can choose it. A manager who holds a personnel meeting is the typical case.
+- **License**: every organizer who uses it needs Teams Premium [S-683].
+- **What it can't do**: Learn lists no template option that turns transcription off. An organizer outside the sensitive roles group can still start a transcript in a meeting that uses the template. Only the sensitive roles meeting policy prevents that.
+- **Where it can't be chosen**: people can't pick a custom template in Outlook on the web or Outlook for Mac, but a default template works there [S-682].
+- **Fallback without Teams Premium**: rely on the sensitive roles policy alone. The organizer can then change the Copilot option. If they pick *During and after the meeting*, no transcript can start, so nobody can use Copilot in that meeting.
+
+### Facilitator by stage
+
+Facilitator writes shared AI notes in a meeting, even when no transcript is saved [S-692]. Its availability changes by stage.
+
+| Stage | General workforce | Works council or regulated regions | Sensitive roles |
+|---|---|---|---|
+| Foundation | Scoped pilot: named AI council and program team members with a Copilot license | Not available | Not available |
+| Controlled pilot | Licensed users in the wave | Licensed users in the wave, once the works council has cleared their region | Not available |
+| Production | Licensed users in every launched wave | Licensed users in every launched wave, in cleared regions | Not available |
+| Scale | All licensed users | All licensed users in cleared regions | Not available |
+
+- **Early use at Foundation**: section 10 opens Microsoft 365 Copilot at Controlled pilot, and allows earlier use as a scoped pilot under that stage's controls ([capability unlock](../10-roadmap-maturity/capabilities-and-controls.md#capabilities-and-controls-capability-unlock)). Those controls must be in place for the named members first.
+- **Sensitive roles**: they stay out at every stage, even when their wave or the AI council group gets Facilitator. The AI council can approve an exception.
+- **Preview**: Planner task tracking and PowerPoint creation are in public preview (verified 2026-12-24) [S-571]. Don't rely on them for records.
+
+To set it up:
+
+1. Create `<Facilitator group>`. Teams has no exclusion list for app availability [S-690], so the group itself must be right.
+2. Leave out everyone in the sensitive roles group and every region the works council hasn't cleared.
+3. In the Teams admin center, make the Facilitator app available to `<Facilitator group>` only. Until you do, it's allowed for everyone.
+4. Wait up to 24 hours. Then test with a sensitive-role user: they must not be able to start Facilitator.
+5. Before each wave, add its licensed users, then repeat the test.
+
+## Recommendations
+
+### Assign the Teams policies
+
+Finish all steps **at least two working days before the first adoption wave**.
+
+1. **Export** the current meeting, events, calling and meeting template policies and their assignments. You need them for recovery.
+2. **Create** the custom policies for both groups with the values above. Don't change Global yet.
+3. **Assign both groups**, sensitive roles at rank 1 and regulated regions at rank 2, for every policy type. Use the `Grant` cmdlets, for example `Grant-CsTeamsMeetingPolicy -Group <group-id> -PolicyName <policy> -Rank 1` [S-699]. `New-CsGroupPolicyAssignment` will be deprecated [S-696].
+4. **Remove conflicting direct assignments** once the group assignments have completed. A direct assignment wins over every group.
+5. **Confirm both groups**, as described in the next section.
+6. **Change Global last**, and only after both groups are confirmed.
+
+**Why Global comes last.** Microsoft recommends setting Global first [S-687]. This baseline differs on purpose: a group assignment can take 24 hours or more to reach everyone [S-688]. If Global changed first, people in the stricter groups would run on the general workforce values until then, for example with recording on.
+
+**Group limits** [S-688], [S-696]:
+
+- Only direct members get the policy; nested groups don't count.
+- Groups with hidden membership can't be used.
+- Up to 50,000 users per group are recommended.
+- One policy type can be assigned to at most 64 groups.
+
+**Before each later wave**, recheck the membership of both groups and `<Facilitator group>`. Look up every member added since the last check, one by one, because Learn doesn't say that the Activity log lists membership changes.
+
+### Confirm the Teams policies
+
+1. In the Teams admin center, open Dashboard > Activity log. Every group assignment (meeting, events, calling and template) must show *Completed*, without errors and for the expected number of users.
+2. Look up one test user per group, if possible one whose direct assignment you removed: `Get-CsUserPolicyAssignment -Identity <user> -PolicyType TeamsMeetingPolicy` [S-697]. Repeat for the other policy types. The result must name the expected policy.
+3. **If the log doesn't list an assignment, look up every member of that group.** Learn pages differ on whether the log includes assignments made with PowerShell [S-687], [S-689].
+4. After you change Global, look up a general workforce test user. The command returns nothing, which is correct: Global applies. Read the Global values directly, for example with `Get-CsTeamsMeetingPolicy -Identity Global` [S-698].
+5. Hold one test meeting per population. Check the organizer's default Copilot option and whether a transcript is saved.
+6. In the sensitive-role test meeting, a general workforce user also tries to start a transcript. They must not be able to. Learn pages differ on this: one says the organizer and the person who starts it both need transcription [S-678], the other suggests a participant can start it [S-633]. This baseline follows the first, so this test must pass.
+
+The check has failed if the log shows errors or too few users, a direct assignment wins, a nested-group member gets Global, anyone can start a transcript in the sensitive-role meeting, or a sensitive role can start Facilitator. Leave Global unchanged until both groups pass. **The wave waits until every failure is fixed.**
+
+### Recover from a wrong Teams policy
+
+1. Pause the wave.
+2. Restore the exported Global values first.
+3. Reassign the exported policy, or remove the group assignment. People then fall back to the next rank or to Global.
+4. For Facilitator, remove the person from `<Facilitator group>`.
+
+Recovery affects new meetings only. Transcripts, recordings and notes that already exist stay until they expire or someone deletes them.
+
+## Diagrams
+
+### D-05-27 – What a meeting policy value leads to
+
+**Tier**: generic
+
+```mermaid
+flowchart LR
+    accTitle: What a meeting policy value leads to
+    accDescr: Three rows, one per population. General workforce: assistant during and after the meeting, with a transcript saved once transcription starts. Regulated regions: only during the meeting, and no transcript unless someone starts one. Sensitive roles: only during the meeting, locked, and no transcript.
+    A1["General workforce<br/>Transcript saved by default"] --> A2["Organizer default:<br/>during and after<br/>(can change)"] --> A3{"Transcript saved?<br/>Yes, once transcription starts"} --> A4["During: yes, once transcription starts<br/>After: yes, from the transcript"]
+    B1["Regulated regions<br/>No transcript needed"] --> B2["Organizer default:<br/>only during<br/>(can change)"] --> B3{"Transcript saved?<br/>No, unless someone starts one"} --> B4["During: yes<br/>After: no, unless a transcript is saved"]
+    C1["Sensitive roles<br/>Transcription off, locked template"] --> C2["Organizer default:<br/>only during<br/>(locked)"] --> C3{"Transcript saved?<br/>No"} --> C4["During: yes<br/>After: no"]
+```
+
+**Legend**: Each row is one population. From left to right: the policy value, the organizer's default, whether a transcript is saved, and when the AI assistant works. Rectangles are settings and outcomes; diamonds are the transcript question.
+
+**Caption**: Supports deciding which meeting policy value a population gets, by what it saves and when the assistant works.
+
+**Description**: In general workforce meetings, the assistant works during and after the meeting, because a transcript is saved once transcription starts. In regulated regions it works only during the meeting, and a transcript exists only if someone starts one. For sensitive roles, transcription is off and a template locks the choice. Every row follows the organizer, so attendees from another population get the organizer's row.
+
+**Sources**: Facts only: [S-633], [S-678], [S-680].
+
+### D-05-28 – Copilot in Teams meetings by policy value
+
+**Tier**: product-specific
+
+![Three rows from left to right show, for general workforce, regulated regions and sensitive roles, the Teams meeting policy value, the organizer's default, whether a transcript is saved and when Copilot works.](./diagrams/teams-meeting-policy-baseline.drawio.svg)
+
+**Steps**:
+
+1. The platform owner sets the meeting policy value for each population in the Teams admin center.
+2. The organizer gets that value as the default Copilot option. Only the sensitive meeting template locks it.
+3. The transcription value decides whether a transcript can be saved.
+4. The result decides whether Copilot works during the meeting, after it, or both.
+
+**Legend**: Each row is one population; the numbers match the steps. Solid arrows show how one setting leads to the next. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Teams [S-559] and Microsoft 365 Copilot [S-558].
+
+**Caption**: Supports deciding which Teams meeting policy to assign to each population.
+
+**Description**: General workforce meetings use `EnabledWithTranscriptDefaultOn`: Copilot works during and after the meeting once transcription starts. Regulated regions use `Enabled`: Copilot works during the meeting, and after it only if someone saved a transcript. Sensitive roles use `Enabled` with transcription off and the locked template: Copilot works only during the meeting. Without Teams Premium, their organizers can change the option.
+
+**Sources**: [S-633], [S-678], [S-693], [S-680], [S-681], [S-558], [S-559].
+
+## Security, governance, and measurement implications
+
+- **Security**: the two groups and `<Facilitator group>` decide who is protected. Treat changes to their membership as access changes, with a named owner and a record.
+- **Governance**: the AI council approves deviations. A works council agreement can require stricter values than this page.
+- **Measurement**: keep the exports, the Activity log result, the user lookups and the test meeting results as evidence for the wave and the next [gate review](../10-roadmap-maturity/gate-reviews.md).
+
+## Known limitations and status
+
+### Teams policy known limitations
+
+- **Recap controls still rolling out (2026-12-24)**: the controls that separate transcribed meetings from others aren't in every tenant yet [S-685]. Until they arrive:
+  - Regulated regions and sensitive roles use the interim value Off, which also removes recap from their transcribed meetings.
+  - The general workforce stays unchanged. Its meetings set to *Only during the meeting* can still save an AI summary.
+- **Call recording consent (2026-12-24)**: Learn pages conflict on whether it's released [S-675], [S-695]. Don't rely on the prompt until a test call shows it.
+- **Meeting Copilot values (2026-12-24)**: the cmdlet reference lists two values and the feature page four [S-633], [S-693]. If the cmdlet rejects a value, set it in the admin center.
+- **Template errors (2026-12-24)**: default templates can cause errors when the meeting Copilot value is *On with saved transcript required* [S-681]. No policy in this baseline uses that value.
+- **Existing files**: expiry and recap values apply to new meetings and files only.
+
+## Deferred detail
+
+- Deferred: tenant group names, membership lists and assignment evidence (deepen in an organization-specific annex, outside the North Star)
+
+## Related sections
+
+- [Security, compliance, and responsible AI overview](./index.md)
+- [Copilot settings baseline](./copilot-settings-baseline.md)
+- [Identity baseline](./identity-baseline.md)
+- [Compliance and privacy](./compliance-and-privacy.md)
+- [Adoption strategy](../07-adoption-change/adoption-strategy.md)
+- [Capabilities and controls](../10-roadmap-maturity/capabilities-and-controls.md)
+
+## References
+
+- [S-160] Microsoft Copilot requirements: https://learn.microsoft.com/en-us/copilot/plan/microsoft-copilot-requirements
+- [S-486] Configure Microsoft Copilot settings in the Microsoft 365 admin center: https://learn.microsoft.com/en-us/copilot/implement/configure-copilot-admin-center
+- [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg
+- [S-559] Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
+- [S-571] Set up Facilitator in Microsoft Teams: https://learn.microsoft.com/en-us/microsoftteams/facilitator-teams
+- [S-583] Manage custom dictionaries for Microsoft Teams meetings and events: https://learn.microsoft.com/en-us/microsoftteams/copilot-custom-dictionary
+- [S-615] Set-SPOTenant: https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps
+- [S-632] Use Microsoft Teams administrator roles to manage Teams: https://learn.microsoft.com/en-us/microsoftteams/using-admin-roles
+- [S-633] Manage Microsoft Copilot in Teams meetings and events: https://learn.microsoft.com/en-us/microsoftteams/copilot-teams-transcription
+- [S-674] Manage Microsoft Copilot in Teams calls: https://learn.microsoft.com/en-us/microsoftteams/copilot-teams-calling-transcription
+- [S-675] Configure call recording, transcription, and captions in Teams: https://learn.microsoft.com/en-us/microsoftteams/call-recording-transcription-captions
+- [S-676] Overview- Recording and transcription for Teams meetings, events, and calls: https://learn.microsoft.com/en-us/microsoftteams/recording-transcription-overview
+- [S-677] Manage Teams recording policies for meetings and events: https://learn.microsoft.com/en-us/microsoftteams/meeting-recording
+- [S-678] Admins- Manage transcription and captions for Teams meetings: https://learn.microsoft.com/en-us/microsoftteams/meeting-transcription-captions
+- [S-679] Manage participant agreement for recording and transcription: https://learn.microsoft.com/en-us/microsoftteams/participant-agreement-recording-transcription
+- [S-680] IT admins - Create a custom meeting template in Microsoft Teams: https://learn.microsoft.com/en-us/microsoftteams/create-custom-meeting-template
+- [S-681] Set a custom meeting template as the default in Microsoft Teams: https://learn.microsoft.com/en-us/microsoftteams/custom-meeting-templates-set-default
+- [S-682] Overview of custom meeting templates in Microsoft Teams: https://learn.microsoft.com/en-us/microsoftteams/custom-meeting-templates-overview
+- [S-683] Microsoft Teams Premium - Overview for admins: https://learn.microsoft.com/en-us/microsoftteams/enhanced-teams-experience
+- [S-684] Intelligent recap in Teams meetings without saving transcripts: https://learn.microsoft.com/en-us/microsoftteams/intelligent-recap-without-saving-transcripts
+- [S-685] Manage intelligent recap for Teams meetings: https://learn.microsoft.com/en-us/microsoftteams/manage-intelligent-recap-meetings
+- [S-686] Manage Teams recording expiration policy: https://learn.microsoft.com/en-us/microsoftteams/manage-teams-recording-expiration-policy
+- [S-687] Assign policies in Teams – getting started: https://learn.microsoft.com/en-us/microsoftteams/policy-assignment-overview
+- [S-688] Assign policies to users and groups: https://learn.microsoft.com/en-us/microsoftteams/assign-policies-users-and-groups
+- [S-689] View your policy assignments in the Activity log in the Microsoft Teams admin center: https://learn.microsoft.com/en-us/microsoftteams/activity-log
+- [S-690] App centric management to manage user access to Teams apps: https://learn.microsoft.com/en-us/microsoftteams/app-centric-management
+- [S-691] Use Microsoft Purview to manage data security & compliance for Microsoft Facilitator: https://learn.microsoft.com/en-us/purview/ai-teams-facilitator
+- [S-692] Facilitator in Microsoft Teams meetings: https://support.microsoft.com/en-us/teams/copilot/facilitator-in-microsoft-teams-meetings
+- [S-693] Set-CsTeamsMeetingPolicy: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/set-csteamsmeetingpolicy
+- [S-694] Set-CsTeamsEventsPolicy: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/set-csteamseventspolicy
+- [S-695] Set-CsTeamsCallingPolicy: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/set-csteamscallingpolicy
+- [S-696] New-CsGroupPolicyAssignment: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/new-csgrouppolicyassignment
+- [S-697] Get-CsUserPolicyAssignment: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/get-csuserpolicyassignment
+- [S-698] Get-CsTeamsMeetingPolicy: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/get-csteamsmeetingpolicy
+- [S-699] Grant-CsTeamsMeetingPolicy: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/grant-csteamsmeetingpolicy
+- [S-700] Grant-CsTeamsMeetingTemplatePermissionPolicy: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/grant-csteamsmeetingtemplatepermissionpolicy

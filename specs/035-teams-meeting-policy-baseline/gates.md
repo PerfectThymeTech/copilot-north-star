@@ -109,3 +109,6 @@ on the human's behalf.
 - 2026-12-24 — implement session: T002-T002 (Phase 2: Foundational)
 - 2026-12-24 — T002: S-571, S-633 and S-104 re-verified on Microsoft Learn on 2026-12-24; all stay verified and none contradicts a spec value. S-571 (updated 2026-12-09): Planner tracking and PowerPoint creation are preview. S-633 (updated 2026-11-25): four Copilot values and the Microsoft default unchanged. S-104 (updated 2026-12-08), read in full: it has no Teams meeting section, so T003 cites S-633 for retention of meeting prompts and responses, and S-104 only for the retention location and processing. No old S-571 date remains in docs/.
 - 2026-12-24 — paused after T002: Phase 2: Foundational done
+- 2026-12-24 — resumed: T003; scope recheck: issue #35 unchanged; spec, plan, research, data model and quickstart unchanged since approved 9f38e4b; the diff adds only T002's source dates; T003, T005, T006, T007 and T013 are approved work, no new impact
+- 2026-12-24 — implement session: T003-T013 (Phase 3: User Story 1; T003, T005, T006, T007, T013)
+- 2026-12-24 — T003 done: page, D-05-27, D-05-28, 27 source rows (S-674 to S-700), 16 revalidation items, traceability and glossary; validator 0 failures; on a throwaway copy the renamed values heading failed T1, empty trade-off T2, missing row T3, missing date T4, deleted checkbox T5
