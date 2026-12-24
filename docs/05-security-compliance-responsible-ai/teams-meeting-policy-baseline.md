@@ -226,6 +226,7 @@ Finish all steps **at least two working days before the first adoption wave**.
    - the current meeting, events and calling policies, including Global, with every value;
    - their group assignments, with group, policy and rank;
    - the direct assignments for all three populations: user, policy type and policy name. List Teams users with `Get-CsOnlineUser` and identify the general workforce as the in-scope users in neither group [S-705]. For each in-scope user and policy type, run `Get-CsUserPolicyAssignment -Identity <user> -PolicyType <type>` and look for `Direct` in `PolicySource` [S-688], [S-697];
+   - the effective policies of one recovery test user per population, including a general workforce user;
    - the same for meeting template policies, if you're rolling out the sensitive meeting template.
 2. **Create** custom meeting, events and calling policies for both groups with the values above. If using the sensitive meeting template, create it and set it as the default in a custom meeting template policy for sensitive roles only. Don't change Global yet.
 3. **Assign both groups** their meeting, events and calling policies, sensitive roles at rank 1 and regulated regions at rank 2. Use the `Grant` cmdlets, for example `Grant-CsTeamsMeetingPolicy -Group <group-id> -PolicyName <policy> -Rank 1` [S-699]. `New-CsGroupPolicyAssignment` will be deprecated [S-696]. If using the sensitive meeting template, assign its policy only to the sensitive roles group at rank 1, using the command in the register.
@@ -265,7 +266,7 @@ The check has failed if the log shows errors or too few users, a conflicting dir
 4. Restore the exported group assignments with their ranks. Where a group had none, remove the new one with `-Group <group-id> -PolicyName $null` [S-688]. People then fall back to the next rank or to Global.
 5. If you rolled out the sensitive meeting template, do steps 3 and 4 for the meeting template policies too.
 6. For Facilitator, remove a single person from `<Facilitator group>`. To undo the whole rollout, restore the app availability you noted, and any Loop or meeting notes setting you changed.
-7. Look up the effective policy of every user whose direct assignment you restored and one test user per group, for each policy type, and compare it with the export. An empty result means Global [S-697]. Resume the wave only when all of them match.
+7. Read the restored policies with `Get-CsTeamsMeetingPolicy -Identity Global`, `Get-CsTeamsEventsPolicy -Identity Global` and `Get-CsTeamsCallingPolicy -Identity Global` [S-698], [S-706], [S-707]. Compare every returned policy value with the export. Check the restored group assignments and ranks against the export. For each affected policy type, look up every user whose direct assignment you restored and the recovery test user from each population, including the general workforce. Compare the assignments and effective policies with the export. An empty user result identifies Global; it doesn't verify Global's values [S-697]. **Keep the wave paused if any value or assignment differs.**
 
 Keep the new policies until step 7 passes; an unassigned policy affects nobody. Don't edit the sensitive meeting template to recover: an edit also changes meetings already scheduled with it [S-680]. Check meetings that are already scheduled before you rely on the restored values. Transcripts, recordings and notes that already exist stay until they expire or someone deletes them.
 
@@ -390,3 +391,5 @@ flowchart LR
 - [S-703] Set-CsTeamsMeetingTemplatePermissionPolicy: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/set-csteamsmeetingtemplatepermissionpolicy
 - [S-704] Introduction to recording Microsoft Teams calls, meetings, and events: https://learn.microsoft.com/en-us/microsoftteams/teams-recording-policy
 - [S-705] Get-CsOnlineUser: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/get-csonlineuser
+- [S-706] Get-CsTeamsEventsPolicy: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/get-csteamseventspolicy
+- [S-707] Get-CsTeamsCallingPolicy: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/get-csteamscallingpolicy

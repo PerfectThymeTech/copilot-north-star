@@ -62,7 +62,7 @@ meeting*. No transcript can start (the test meeting confirms it, FR-006), so Cop
   failed check returns to group assignment, and Global stays unchanged until it passes.
 - **Recovery**: wave paused → Global restored → direct assignments restored → group and
   template policy assignments restored or removed → Facilitator availability restored →
-  effective policies match the export → wave resumes.
+  Global values, assignments and effective policies match the export → wave resumes.
 - **Intelligent recap**: interim value → target value once the tenant has the controls.
 - **Facilitator at Foundation**: Controlled pilot controls in place → named members with
   Copilot licenses added to the group → scoped pilot → each wave's users from Controlled pilot.
