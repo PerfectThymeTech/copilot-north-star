@@ -37,7 +37,7 @@
 }
 ```
 
-Visual decision: required. A generic, vendor-neutral decision diagram (policy value, then organizer default option, then whether a transcript is saved, then Copilot availability during and after the meeting) and a product-specific diagram of the same path in the Teams admin center and Teams meeting options, each with a title, legend, caption, description, sources, and a diagram index entry.
+Visual decision: pending human answers to clarify Q9 (structure and reading order) and Q10 (diagram requirement), presentation P60-C1. The issue proposes a decision diagram read left to right: policy value, then the organizer's default option, then whether a transcript is saved, then Copilot availability during and after the meeting, in a generic and a product-specific tier.
 
 Acceptance scenarios: a platform owner configures and group-assigns one meeting and one calling policy per population before a wave; a compliance reviewer reads which settings keep transcripts and which Copilot interactions Purview retains without one; a change manager explains Copilot meeting behavior to employees and works councils from a section 07 link.
 

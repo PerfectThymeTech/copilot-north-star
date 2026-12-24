@@ -1,8 +1,8 @@
 ---
 feature: 035-teams-meeting-policy-baseline
 issue: 35
-awaiting: agent
-clarify: pending
+awaiting: human
+clarify: in-progress
 clarify_rounds: 0
 plan: pending
 tasks: pending
@@ -44,3 +44,4 @@ on the human's behalf.
 ## History
 
 - 2026-12-24 — specified from issue #35; facts re-checked on Microsoft Learn 2026-12-24; 3 markers left for clarify
+- 2026-12-24 — clarify round 1: 11 question(s) posted (presentation P60-C1, spec revision 38a3fc3)
