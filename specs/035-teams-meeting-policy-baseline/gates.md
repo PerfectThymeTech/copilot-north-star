@@ -1,13 +1,13 @@
 ---
 feature: 035-teams-meeting-policy-baseline
 issue: 35
-awaiting: agent
+awaiting: human
 clarify: passed
 clarify_rounds: 4
 plan: done
 tasks: done
-analyze: pending
-analyze_passes: 5
+analyze: passed
+analyze_passes: 6
 accepted_risks: 0
 approval: pending
 approved_by:
@@ -97,3 +97,6 @@ on the human's behalf.
 - 2026-12-24 — clarify, plan, tasks and analyze reopened: Q34 to Q37 are recorded in the spec; Q34 to Q36 change the plan; all four reword or add tasks
 - 2026-12-24 — clarify rescan after Q34 to Q37: the answers add no value and contradict no requirement; FR-010 is unchanged because Q34 explains how its Foundation value fits section 10; no new question. Plan and tasks rechecked: one new task (T013), 12 in total
 - 2026-12-24 — Q37 A completed: T003 also names three points its requirements already state (precedence rule in FR-008, template choice for other organizers in FR-009, AI council exception in FR-010), and the data model names the consent point of T010. No requirement or value changed
+- 2026-12-24 — analyze pass 6 on design revision 9f38e4b: 0 findings. Rechecked 17 requirements, 13 edge cases, 5 success criteria, data model fields, task order, planned pushes and size (12 tasks, no limit exceeded), and the North Star pages on stages, exceptions, licensing, controls and waves
+- 2026-12-24 — analyze passed after 6 pass(es); waiting for approval
+- 2026-12-24 — approval question Q38 posted as P60-A6 on design revision 9f38e4b
