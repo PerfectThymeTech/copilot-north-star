@@ -2,7 +2,7 @@
 feature: 035-teams-meeting-policy-baseline
 issue: 35
 awaiting: agent
-clarify: in-progress
+clarify: passed
 clarify_rounds: 4
 plan: pending
 tasks: pending
@@ -59,3 +59,5 @@ on the human's behalf.
 - 2026-12-24 — clarify round 4: 2 question(s) posted as P60-C4 (spec revision 11d87af)
 - 2026-12-24 — resumed: clarify round 4 answers (PR #60 comment 8034684471). Scope compared with issue #35, spec and full diff: unchanged, high-risk track kept, no approved design yet
 - 2026-12-24 — clarify round 4: 2 answered, 0 deferred (P60-C4, PR #60 comment 8034684471)
+- 2026-12-24 — round 4 rescan: 3 gaps (Q22 expiry, Q23 regulated group membership, Q24 voice and face enrollment) recorded with the recommended option, decided by @marvinbuss's advance acceptance in PR #60 comment 8034684471
+- 2026-12-24 — clarify passed after 4 round(s); fresh scan found no remaining questions
