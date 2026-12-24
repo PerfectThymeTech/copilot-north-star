@@ -56,7 +56,7 @@ The values are the same at every [maturity stage](../10-roadmap-maturity/stage-c
 |---|---|---|---|---|---|
 | Meeting Copilot | On with saved transcript required (`EnabledWithTranscript`) | On with transcript saved by default (`EnabledWithTranscriptDefaultOn`) | On (`Enabled`) | On (`Enabled`), plus the locked [sensitive meeting template](#sensitive-meeting-template) | All stages |
 | Meeting transcription | On for new policies | On | On | Off | All stages |
-| Meeting recording | Not stated on Learn (2026-12-24) | On | Off | Off | All stages |
+| Meeting recording | On in the Global policy | On | Off | Off | All stages |
 | Intelligent recap | On for all meetings | Only for transcribed meetings; until the [new controls](#teams-policy-known-limitations) arrive, leave unchanged | Only for transcribed meetings; until the new controls arrive, Off | Only for transcribed meetings; until the new controls arrive, Off | All stages |
 | Recording, transcript and summary expiry | 120 days | 120 days | 120 days | 120 days | All stages |
 | Meeting participant agreement | Off (`Disabled`) | On | On | On | All stages |
@@ -73,6 +73,20 @@ The values are the same at every [maturity stage](../10-roadmap-maturity/stage-c
 
 **Group calls are different.** The three call settings below Calling Copilot cover 1:1 calls only. A group call takes Copilot from the calling policy, but transcription, recording and consent from the *meeting* policy [S-674], [S-675]. A general workforce group call can therefore be recorded and transcribed, even though a 1:1 call can't.
 
+### Copilot and transcripts by population
+
+What the values above mean in a meeting, by the organizer's population. Learn has the [full table of policy values and organizer options](https://learn.microsoft.com/en-us/microsoftteams/copilot-teams-transcription#transcription) [S-633].
+
+| Organizer's population and policy value | Organizer's default option | Transcript saved | Copilot during the meeting | Copilot after the meeting |
+|---|---|---|---|---|
+| General workforce: `EnabledWithTranscriptDefaultOn`, transcription On | *During and after the meeting*; can change it | Yes, once transcription starts | Yes, once transcription starts | Yes, from the transcript |
+| Works council or regulated regions: `Enabled`, transcription On | *Only during the meeting*; can change it | No, unless someone starts transcription | Yes | No, unless a transcript is saved |
+| Sensitive roles: `Enabled`, transcription Off, locked template | *Only during the meeting*; locked | No | Yes | No |
+
+- **Sensitive roles without Teams Premium**: the option isn't locked. If the organizer picks *During and after the meeting*, no transcript can start, so nobody can use Copilot.
+- **Transcription Off for the organizer**: nobody can start a transcript. Two Learn pages differ on this. This page follows the one that says both the organizer and the person who starts it need transcription [S-678]; the other suggests another participant can start it [S-633]. A [test meeting](#confirm-the-teams-policies) must confirm it before the wave.
+- **Transcription Off only for an attendee**: someone else who can transcribe can still start one.
+
 ### Teams policy register: configuration
 
 Paths are in the Teams admin center unless the cell names another one. Teams Reader is the role for checking values; the Role column gives the least-privileged role that changes them [S-632]. All cmdlets take `-Identity <policy>`.
@@ -81,7 +95,7 @@ Paths are in the Teams admin center unless the cell names another one. Teams Rea
 |---|---|---|---|---|---|---|
 | Meeting Copilot | Meetings > Meeting policies > Recording & transcription > Copilot | `Set-CsTeamsMeetingPolicy -Copilot EnabledWithTranscriptDefaultOn` (Global) or `Enabled` (both groups) | Teams Communications Administrator | Microsoft 365 Copilot to use Copilot | GA; Learn pages differ: the feature page lists four values, the cmdlet reference two. This page follows the feature page. Verified 2026-12-24 | [S-633], [S-693] |
 | Meeting transcription | Meetings > Meeting policies > Recording & transcription > Transcription | `Set-CsTeamsMeetingPolicy -AllowTranscription $true` or `$false` | Teams Communications Administrator | Teams | GA; needs both the organizer and the person who starts it; verified 2026-12-24 | [S-678], [S-693] |
-| Meeting recording | Meetings > Meeting policies > Recording & transcription > Meeting recording | `Set-CsTeamsMeetingPolicy -AllowCloudRecording $true` or `$false` | Teams Communications Administrator | Teams | GA; needs both the organizer and the person who starts it; verified 2026-12-24 | [S-677], [S-693] |
+| Meeting recording | Meetings > Meeting policies > Recording & transcription > Meeting recording | `Set-CsTeamsMeetingPolicy -AllowCloudRecording $true` or `$false` | Teams Communications Administrator | Teams | GA; needs both the organizer and the person who starts it; verified 2026-12-24 | [S-676], [S-677], [S-693] |
 | Intelligent recap | Meetings > Meeting policies > Copilot and other AI > Intelligent recap > *Only for transcribed meetings* | `Set-CsTeamsMeetingPolicy -AllowIntelligentRecap $true -IntelligentRecapForEphemeralMeetings DefaultDisabledUserOverrideDisabled -IntelligentRecapForTranscribedMeetings DefaultEnabledUserOverrideEnabled`; interim for both groups: `-AllowIntelligentRecap $false` | Teams Communications Administrator | Microsoft 365 Copilot or Teams Premium | Meeting type controls still rolling out; `-AllowIntelligentRecap` available; new meetings only; verified 2026-12-24 | [S-685], [S-684], [S-676], [S-693] |
 | Recording, transcript and summary expiry | Meetings > Meeting policies > Recording & transcription > Recordings and transcriptions automatically expire, then Default expiration time | `Set-CsTeamsMeetingPolicy -NewMeetingRecordingExpirationDays 120 -IntelligentRecapDocxFileExpirationDays 120` | Teams Communications Administrator | Teams | GA; new files only; published event recordings expire after 30 days, extendable to 90; verified 2026-12-24 | [S-686], [S-693] |
 | Meeting participant agreement | Meetings > Meeting policies > Recording & transcription > Require participant agreement for recording and transcription | `Set-CsTeamsMeetingPolicy -ExplicitRecordingConsent Enabled` | Teams Communications Administrator | Teams | GA; follows the organizer; verified 2026-12-24 | [S-679], [S-693] |
@@ -152,6 +166,41 @@ To set it up:
 3. In the Teams admin center, make the Facilitator app available to `<Facilitator group>` only. Until you do, it's allowed for everyone.
 4. Wait up to 24 hours. Then test with a sensitive-role user: they must not be able to start Facilitator.
 5. Before each wave, add its licensed users, then repeat the test.
+
+### What Teams keeps after a meeting or call
+
+*Only during the meeting* means that Copilot itself saves no transcript. It doesn't mean that nothing is kept.
+
+| Record | Kept without a transcript? | Where it's kept | What decides how long |
+|---|---|---|---|
+| Copilot prompts and responses in meetings | **Yes**, if a Purview retention policy covers them, even with recording and transcription off [S-633] | A hidden folder in the user's mailbox, which eDiscovery can search [S-104] | Purview retention, location "Microsoft Copilot experiences", separate from Teams chats [S-104] |
+| AI summary (intelligent recap) | **Yes**, unless the Intelligent recap value prevents it. It can name people and what they said | A Word file in the organizer's OneDrive, covered by eDiscovery and legal hold [S-684] | Expires after 120 days |
+| Facilitator notes | **Yes** | A file in the OneDrive of the person who started Facilitator [S-571] | Purview retention, location "OneDrive accounts" [S-691] |
+| Prompts to Facilitator and its responses | **Yes** | The meeting chat, visible to everyone in the meeting [S-571] | Purview retention, location "Teams chats" [S-691] |
+| Transcript | Not applicable | With the recording: the organizer's OneDrive, or the channel's SharePoint site [S-678], [S-686] | Expires after 120 days |
+| Recording | Not applicable | The organizer's OneDrive, or the channel's SharePoint site [S-677] | Expires after 120 days; a published event recording after 30 days, extendable to 90 |
+
+- **A transcript can still appear**: with *Only during the meeting*, anyone who can transcribe can start one [S-633]. Only the sensitive roles policy turns transcription off.
+- **AI summaries until the new recap controls arrive**: both stricter groups have recap Off. General workforce meetings set to *Only during the meeting* can still save a summary ([known limitations](#teams-policy-known-limitations)).
+- **Expiry isn't deletion**: an expired file moves to the recycle bin, and a Purview retention policy can keep it longer [S-686].
+- **Facilitator notes and labels**: the notes don't inherit the meeting's sensitivity label [S-571]. Apply a label to the notes file if the content needs one.
+- **1:1 calls**: with call transcription Off, neither the speech data nor what a user asks Copilot is saved after the call [S-674].
+- **End-to-end encryption**: Copilot isn't available in end-to-end encrypted meetings or calls [S-633], [S-674].
+- **Learn gap (2026-12-24)**: the Purview retention page doesn't mention Teams meetings [S-104]. That prompts can be kept without a transcript comes from the Teams page [S-633].
+- **Voice and face profiles**: Teams allows enrollment by default, and this baseline doesn't set it ([known limitations](#teams-policy-known-limitations)).
+
+This page doesn't set retention periods for Purview. Section 05 has the [retention guidance](./compliance-and-privacy.md#compliance-obligations-and-evidence), and the [audit and retention baseline (#31)](https://github.com/PerfectThymeTech/copilot-north-star/issues/31) will design the policies.
+
+### Teams meeting and call edge cases
+
+| Case | What happens |
+|---|---|
+| Group call | Copilot follows the calling policy. Transcription, recording and consent follow the meeting policy, so a general workforce group call can be recorded and transcribed, but a 1:1 call can't [S-674], [S-675] |
+| 1:1 call that becomes a group call | The recording, transcript and related content stay with the original 1:1 chat. People added later can't open them after the call (Learn known limitation) [S-674] |
+| Organizer sets Copilot to *Off* | Nobody can use Copilot, record or transcribe in that meeting, whatever the policies say [S-633] |
+| Facilitator in a mixed meeting | Facilitator follows the person who starts it, not the organizer, and the notes go to that person's OneDrive [S-571]. Attendees in a sensitive role or an uncleared region can therefore appear in the notes, because any licensed presenter with access can start it |
+| External or unlicensed participant | Only licensed users can use Copilot or start Facilitator [S-633], [S-571]. Unlicensed users still see Facilitator's notes, prompts and responses. Facilitator isn't supported in external meetings (2026-12-24) [S-571] |
+| Town hall (event optimized for a large audience) | Only organizers, co-organizers and presenters can use Copilot during the event [S-633] |
 
 ## Recommendations
 
@@ -276,6 +325,7 @@ flowchart LR
 
 ## References
 
+- [S-104] Learn about retention for Copilot and AI apps: https://learn.microsoft.com/en-us/purview/retention-policies-copilot
 - [S-160] Microsoft Copilot requirements: https://learn.microsoft.com/en-us/copilot/plan/microsoft-copilot-requirements
 - [S-486] Configure Microsoft Copilot settings in the Microsoft 365 admin center: https://learn.microsoft.com/en-us/copilot/implement/configure-copilot-admin-center
 - [S-558] Copilot logo (Microsoft Learn): https://learn.microsoft.com/en-us/media/logos/logo_copilot.svg

@@ -230,7 +230,7 @@ Pages to update: [Teams policy baseline](../05-security-compliance-responsible-a
 
 - [ ] Meeting Copilot: the four values, the default, and whether the cmdlet reference lists all four [S-633], [S-693].
 - [ ] Meeting transcription: whether the organizer and the person who starts it both still need it [S-678], [S-693].
-- [ ] Meeting recording: whether Learn states a default [S-677], [S-693].
+- [ ] Meeting recording: whether the Global policy still has it on by default [S-676].
 - [ ] Intelligent recap: whether the meeting type controls have reached all tenants, so the interim value can end [S-685], [S-684].
 - [ ] Recording, transcript and summary expiry: the 120-day defaults and the event recording exception [S-686], [S-693].
 - [ ] Meeting participant agreement: the default, and that it follows the organizer [S-679].
