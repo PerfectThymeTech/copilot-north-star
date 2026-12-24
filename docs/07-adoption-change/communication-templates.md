@@ -141,7 +141,7 @@ Subject: Copilot in your meetings and calls
 Audience: All employees, with or without a Copilot license; employee representatives and works councils
 
 Body:
-The organizer's setting applies to everyone in the meeting, wherever you work.
+The organizer's setting applies to the whole meeting, wherever you work. To record or transcribe, you also need permission in your own settings.
 
 When Copilot runs
 - Copilot runs when someone with a license uses it. In most meetings, it works during and after the meeting once someone starts transcription.
@@ -149,8 +149,8 @@ When Copilot runs
 
 Recording and transcripts
 - Most meetings: a transcript is saved once someone starts transcription. The organizer can choose "Only during the meeting" instead.
-- Organized by <works council or regulated regions>: no transcript is saved unless someone starts transcription. Recording is off.
-- Organized by <sensitive roles>: recording and transcription are off.
+- Organized by <works council or regulated regions>: no transcript is saved unless someone starts transcription. Recording in Teams is off.
+- Organized by <sensitive roles>: recording and transcription in Teams are off.
 - These settings cover our own recordings. If someone from another company joins, that company may have to record the meeting or call for compliance, and our settings can't stop it. Organizers and presenters are notified and can remove that person.
 - You are asked before you are recorded or transcribed. When recording or transcription starts, everyone else is muted. You answer Yes or No when you want to speak, turn on your camera or share content. If you answer No, you can only watch and listen.
 - Meetings organized by another company follow that company's settings.
@@ -161,14 +161,14 @@ What can be kept without a transcript
 
 Who sees what you ask
 - Other participants can't see what you ask Copilot or its answers. Ask <privacy or support contact> how retained prompts and answers are handled for compliance.
-- What you ask Facilitator, and its answers, are in the meeting chat for everyone.
+- What you ask Facilitator, and its answers, are in the meeting chat for everyone in the meeting from our organization.
 
 Calls
 - One-to-one calls: Copilot can be used, but you can't record or transcribe the call, and what you ask Copilot isn't saved after it. Someone at another company can still record the call if their company allows it.
 - Group calls: Copilot can be used. Recording and transcription follow the meeting settings, so a group call can be recorded or transcribed.
 
 If you organize a meeting
-- If the Copilot setting isn't locked, open the meeting options and set it to Off. This also turns off recording and transcription for everyone. With the locked sensitive meeting template, you can't select Off: the setting stays at "Only during the meeting." If your meeting policy allows transcription and someone starts it, Copilot can also be used after the meeting.
+- If the Copilot setting isn't locked, open the meeting options and set it to Off. This also turns off recording and transcription in Teams, but not another company's compliance recording. With the locked sensitive meeting template, you can't select Off: the setting stays at "Only during the meeting." If your meeting policy allows transcription and someone starts it, Copilot can also be used after the meeting.
 
 Call to action: Check the Copilot setting in your next meeting. Ask questions in <privacy or support contact>.
 Owner: program lead (sender); platform owner (confirms the settings); legal and privacy teams (review)

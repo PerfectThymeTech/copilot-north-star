@@ -230,7 +230,7 @@ Pages to update: [Teams policy baseline](../05-security-compliance-responsible-a
 
 - [ ] Meeting Copilot: the four values, the default, and whether the cmdlet reference lists all four [S-633], [S-693].
 - [ ] Meeting transcription: whether the organizer and the person who starts it both still need it [S-678], [S-693].
-- [ ] Meeting recording: whether the Global policy still has it on by default [S-676].
+- [ ] Meeting recording: whether the Global policy still has it on by default [S-676], and whether an external participant's compliance recording still ignores it [S-677].
 - [ ] Intelligent recap: whether the meeting type controls have reached all tenants, so the interim value can end [S-685], [S-684].
 - [ ] Recording, transcript and summary expiry: the 120-day defaults and the event recording exception [S-686], [S-693].
 - [ ] Meeting participant agreement: the default, and that it follows the organizer [S-679].
@@ -238,7 +238,7 @@ Pages to update: [Teams policy baseline](../05-security-compliance-responsible-a
 - [ ] Event transcription: the two settings and their defaults [S-678], [S-694].
 - [ ] Calling Copilot: the values and the default, and that group calls follow the calling policy [S-674], [S-695].
 - [ ] Call transcription: the default, and that group calls follow the meeting policy [S-675], [S-695].
-- [ ] Call recording: whether Learn states a default [S-675], [S-695].
+- [ ] Call recording: whether Learn states a default [S-675], [S-695], and whether people in trusted organizations can still record 1:1 calls [S-704].
 - [ ] Call recording consent: whether it's released, because the two pages conflict [S-675], [S-695].
 - [ ] Sensitive meeting template: the lockable options, the license and the Outlook limits [S-680], [S-681], [S-682], [S-683].
 - [ ] Facilitator: preview features, app availability scoping and exclusion lists [S-571], [S-690].
