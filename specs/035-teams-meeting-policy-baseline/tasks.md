@@ -17,7 +17,7 @@ the ledger history or on the pull request, never in this file. "The page" is
 
 ## Phase 2: Foundational
 
-- [ ] T002 Re-verify S-571, S-633 and S-104 on Microsoft Learn and update their date, status and scope in `docs/12-appendix/source-register.md`; read the Teams meeting section of S-104 in full. In the same commit, align the dated Facilitator text that cites S-571 in `docs/12-appendix/engineering-projects.md` and `docs/12-appendix/revalidation-checklist.md`. If a page contradicts a value in the spec, stop and ask. (FR-015)
+- [X] T002 Re-verify S-571, S-633 and S-104 on Microsoft Learn and update their date, status and scope in `docs/12-appendix/source-register.md`; read the Teams meeting section of S-104 in full. In the same commit, align the dated Facilitator text that cites S-571 in `docs/12-appendix/engineering-projects.md` and `docs/12-appendix/revalidation-checklist.md`. If a page contradicts a value in the spec, stop and ask. (FR-015)
   Check: all three rows show the check date, and a search for the old S-571 date finds no stale status.
 
 ## Phase 3: User Story 1 – Configure and assign the policies (P1, MVP)

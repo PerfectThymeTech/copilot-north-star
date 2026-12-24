@@ -3,7 +3,7 @@ title: Engineering projects
 section: 12-appendix
 status: foundation
 audience: [enterprise architect, platform owner, program lead, cost owner, security and compliance reviewer, business-unit governance lead]
-last-reviewed: 2026-12-15
+last-reviewed: 2026-12-24
 diagram-style: reference
 length-justification: The portfolio keeps every project's gaps, roadmap fields, work steps, and Copilot and Cowork answer on one page, so the program lead can turn assessment gaps into roadmap items from one reading.
 owner: enterprise architect
@@ -57,7 +57,7 @@ Each Copilot or Cowork capability the portfolio names, with its prerequisite, st
 | Copilot Notebooks | A workspace that grounds drafts only in the files and pages added | Microsoft 365 Copilot or Copilot Chat, plus a SharePoint or OneDrive service plan | GA; being renamed Copilot Workspaces | The person's permissions, sensitivity labels, and DLP; answers from the notebook's references | [S-568] |
 | Copilot in Excel | Analyze a group-level extract into tables and summaries | Microsoft 365 Copilot (Premium) for the full experience [S-020] | GA; edit mode on iPad and iPhone rolling out | The person's permissions, sensitivity labels, and DLP; changes stay editable under the person's control | [S-569] |
 | Copilot in Word | Draft documents and notices from reference files | An eligible Microsoft 365 subscription or Microsoft 365 Copilot | GA; some experiences rolling out | The person's permissions, sensitivity labels, and DLP; the person keeps, revises, or discards the draft | [S-570] |
-| Facilitator | Live notes and Word drafts of council and forum meetings | Included with Microsoft 365 Copilot, with an eligible base license and Teams | Notes and Word documents GA; Planner tracking preview (verified 2026-12-05) | The person's permissions, sensitivity labels, and DLP; started by a licensed user; not in 1:1 or group chats | [S-571] |
+| Facilitator | Live notes and Word drafts of council and forum meetings | Included with Microsoft 365 Copilot, with an eligible base license and Teams | Notes and Word documents GA; Planner tracking and PowerPoint creation preview (verified 2026-12-24) | The person's permissions, sensitivity labels, and DLP; started by a licensed user; not in 1:1 or group chats | [S-571] |
 | Release Communications MCP server | Microsoft 365 roadmap and release data for a Cowork connector | None | Available; unauthenticated | Public release data only | [S-498], [S-125] |
 
 ### Engineering projects: portfolio summary
@@ -657,7 +657,7 @@ Every project follows these rules; each entry's Security and compliance field ad
 
 - The gap inventory behind this page is a snapshot dated 2026-12-05; it is kept with the feature specification and isn't maintained.
 - The appendix placement is interim; moving the page into a section is a new decision ([DR-143](./decision-log.md)).
-- Preview and beta claims carry their verification dates: the Evaluations CLI (2026-11-24) [S-509], Facilitator's Planner tracking (2026-12-05) [S-571], the Copilot Cost Management API, agent identity disable, and package block (2026-11-20 to 2026-11-24) [S-435], [S-375], [S-378], and the Copilot usage user detail report and the Package Management API, which the automation catalog treats as beta (2026-11-24) [S-406], [S-445]. No step is marked planned at first publication; the [revalidation checklist](./revalidation-checklist.md) re-checks these claims each quarter.
+- Preview and beta claims carry their verification dates: the Evaluations CLI (2026-11-24) [S-509], Facilitator's Planner tracking and PowerPoint creation (2026-12-24) [S-571], the Copilot Cost Management API, agent identity disable, and package block (2026-11-20 to 2026-11-24) [S-435], [S-375], [S-378], and the Copilot usage user detail report and the Package Management API, which the automation catalog treats as beta (2026-11-24) [S-406], [S-445]. No step is marked planned at first publication; the [revalidation checklist](./revalidation-checklist.md) re-checks these claims each quarter.
 - Microsoft doesn't document code execution in Analyst agent (verified 2026-12-05) [S-567], so no step relies on it.
 - Microsoft doesn't document what a Cowork scheduled prompt does when an action needs approval and its creator is offline (verified 2026-12-05) [S-538], [S-006]; so every Cowork send waits for the person's approval, and no step relies on an unattended send.
 - Microsoft doesn't document whether agents grounded only on uploaded files are billed for Copilot Chat users without a Microsoft 365 Copilot license (verified 2026-12-05) [S-066]; no step uses such agents for those users.
