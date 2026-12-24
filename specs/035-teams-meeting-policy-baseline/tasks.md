@@ -1,0 +1,79 @@
+# Tasks: Teams meeting and calling policy baseline for Copilot
+
+**Input**: [Spec](spec.md), [plan](plan.md), [research](research.md),
+[data model](data-model.md), [quickstart](quickstart.md). Paths start at the
+repository root. Begin only after recorded approval.
+
+**Every task** is one pushed commit. Before pushing, run
+`pwsh -File tools/validate-docs.ps1` (the command in `Project checks`) and expect
+0 failures and no new warnings, on top of the task's own check. Record results in
+the ledger history or on the pull request, never in this file. "The page" is
+`docs/05-security-compliance-responsible-ai/teams-meeting-policy-baseline.md`.
+
+## Phase 1: Setup
+
+- [ ] T001 Confirm a clean start and the next free source, decision and diagram IDs in `docs/12-appendix/source-register.md`, `docs/12-appendix/decision-log.md` and `docs/12-appendix/diagram-index.md`; log the result with `gates.py log`. If DR-153, S-674, D-05-27 or D-05-28 is taken, use the next free one in every later task. (FR-013, FR-015, FR-017)
+  Check: `pwsh -File tools/validate-docs.ps1` reports 0 failures before any change.
+
+## Phase 2: Foundational
+
+- [ ] T002 Re-verify S-571, S-633 and S-104 on Microsoft Learn and update their date, status and scope in `docs/12-appendix/source-register.md`; read the Teams meeting section of S-104 in full. In the same commit, align the dated Facilitator text that cites S-571 in `docs/12-appendix/engineering-projects.md` and `docs/12-appendix/revalidation-checklist.md`. If a page contradicts a value in the spec, stop and ask. (FR-015)
+  Check: all three rows show the check date, and a search for the old S-571 date finds no stale status.
+
+## Phase 3: User Story 1 – Configure and assign the policies (P1, MVP)
+
+**Goal**: a platform owner can set up and assign one population from the page.
+**Independent test**: quickstart V1, V5, V6, V9 and V10.
+
+- [ ] T003 [US1] Publish the page with the section 05 page structure and both diagrams, and make the new register check pass. (FR-001–006, FR-008–011, FR-013, FR-014, FR-016)
+  - First add checks T1 to T4 from `data-model.md` to `tools/validate-docs.ps1` and see T1 fail because the page is missing. Don't push that state.
+  - Write the population rules with the organizer rule for mixed meetings per `data-model.md` Population.membership, Population.maintainer and Population.rank, then the three tables for the 16 settings per Setting value.setting name, Setting value.value per population, Setting configuration.status, Setting configuration.sources, Setting rationale.approver and the remaining fields of those records. Use the values in FR-005, the interim recap value, the "conflicting" consent status and the "not stated on Learn" rule from `research.md` R5 to R7.
+  - Write the assignment steps (export, create, Global, both groups, direct assignments, verify), the group limits, the test meeting and the recovery steps from `plan.md`, plus the locked template with its Teams Premium fallback and the Facilitator table per `data-model.md` Facilitator stage.stage and Facilitator stage.availability.
+  - Add the Mermaid diagram, `docs/05-security-compliance-responsible-ai/diagrams/teams-meeting-policy-baseline.drawio.svg`, both rows in `docs/12-appendix/diagram-index.md`, and every newly cited page in `docs/12-appendix/source-register.md`. Embed only registered icons.
+  Check: the validator passes; the first four rows of the quickstart's failure table each fail with the named check on a throwaway copy.
+- [ ] T004 [US1] Add the "Teams policy register items" section with one checkbox per setting to `docs/12-appendix/revalidation-checklist.md`, and the matching half of check T5 to `tools/validate-docs.ps1`. (FR-015)
+  Check: deleting one checkbox on a throwaway copy fails T5 and names the setting.
+- [ ] T005 [US1] Link the page from `docs/05-security-compliance-responsible-ai/index.md`, and point the "Copilot in Teams meetings" row of `docs/05-security-compliance-responsible-ai/copilot-settings-baseline.md` to it instead of issue #35. Add that link to T5 in `tools/validate-docs.ps1`, and keep the row's own revalidation item in `docs/12-appendix/revalidation-checklist.md` consistent. (FR-012)
+  Check: removing the settings register link on a throwaway copy fails T5, and a search of `docs/` finds no "#35" deferral.
+- [ ] T006 [US1] Record the decisions, rejected alternatives and consequences as one decision record in `docs/12-appendix/decision-log.md`, including the spec's Q22 to Q24, and cite it from the page. Add the topic to the one-home table in `docs/contributing.md`. (FR-017)
+  Check: the validator accepts the new ID, sections and diagram IDs.
+- [ ] T007 [P] [US1] Extend the "Gate comparison of tenant Copilot settings" item in `docs/12-appendix/engineering-projects.md` to compare Teams policies with the page. (FR-017)
+  Check: the portfolio checks P1 to P10 in the validator pass.
+
+## Phase 4: User Story 2 – Know what is retained (P2)
+
+**Goal**: a reviewer can tell what is kept, where and for how long.
+**Independent test**: quickstart V2 and V3.
+
+- [ ] T008 [US2] Add the three-row matrix with a link to the Learn table, and the retention and privacy section, to the page. Follow `data-model.md` Meeting outcome.meeting value and Meeting outcome.results; cover every FR-007 point and link to the section 05 retention guidance and #31. Match the wording in both diagrams' descriptions. (FR-006, FR-007)
+  Check: V2 and V3 can be answered from the page alone, and the matrix agrees with both diagrams.
+- [ ] T009 [US2] Link the page from `docs/05-security-compliance-responsible-ai/compliance-and-privacy.md` and add that link to T5 in `tools/validate-docs.ps1`. (FR-012)
+  Check: removing the link on a throwaway copy fails T5.
+
+## Phase 5: User Story 3 – Explain it to employees and works councils (P3)
+
+**Goal**: one plain-language message states what Copilot does in meetings and calls.
+**Independent test**: quickstart V4 and V7.
+
+- [ ] T010 [US3] Add the "Copilot in your meetings and calls" template to `docs/07-adoption-change/communication-templates.md` per `data-model.md` Employee message.fields, link it to the page, change "eight templates" to nine wherever that page says it, and add the link to T5 in `tools/validate-docs.ps1`. Include the organizer rule and what can be kept without a transcript. (FR-012)
+  Check: removing the link on a throwaway copy fails T5, and "eight" no longer describes the templates.
+- [ ] T011 [US3] Link the template from the works council part of `docs/07-adoption-change/change-management.md`. (FR-012)
+  Check: V7 works in one click each way.
+
+## Phase 6: Final checks
+
+- [ ] T012 Run every step of `specs/035-teams-meeting-policy-baseline/quickstart.md`, look at both rendered diagrams, and fix what fails in the files above. Log the results with `gates.py log`. (SC-001–005)
+  Check: V1 to V10 give the expected results, the ledger check passes and `git diff --check` is clean.
+
+## Dependencies and order
+
+T001 → T002 → T003, then T004 → T005 → T006 (T005 and T006 follow T003; the
+validator file is shared, so T004, T005, T009 and T010 run one after another).
+T007 can run alongside any task after T003. T008 → T009, then T010 → T011, then T012.
+
+**Parallel example**: T007 with T006, because they edit different files.
+
+**Strategy**: US1 is the smallest useful version, but the pull request is merged
+only when all three stories are done. T003 is the largest task because the
+validator accepts a section 05 page only with both diagrams, their index rows and
+registered sources.

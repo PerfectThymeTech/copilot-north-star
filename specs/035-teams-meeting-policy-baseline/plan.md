@@ -84,6 +84,7 @@ Diagram: D-05-27, generic, inline Mermaid, and D-05-28, product-specific,
 `diagrams/teams-meeting-policy-baseline.drawio.svg`. Each has three rows, one per
 population's meeting value, with title, legend, caption, description and sources.
 The product diagram uses the registered Microsoft Teams, Copilot and Purview icons.
+It follows the `diagram-style: reference` rules, with a numbered **Steps** list beside it.
 
 Diagram index: add one row each for D-05-27 and D-05-28 to
 `docs/12-appendix/diagram-index.md`. If another pull request takes these numbers

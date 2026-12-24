@@ -7,13 +7,13 @@ These are Markdown records, not tenant objects. The values come from
 
 | Record and key | Fields and rules |
 |---|---|
-| Population: name | Who belongs, who nominates or confirms, who maintains the group, policy placeholder, rank. Sensitive roles rank 1, regulated regions rank 2, general workforce uses Global. A user has one effective population. |
-| Setting value: setting name | Microsoft default, general workforce, works council or regulated regions, sensitive roles, stages. Exactly one value per cell. Stages is "All stages" or "By stage" with a link to the Facilitator table. |
+| Population: name | Membership (who belongs, who nominates or confirms), maintainer of the group, policy placeholder, rank. Sensitive roles rank 1, regulated regions rank 2, general workforce uses Global. A user has one effective population. |
+| Setting value: setting name | Microsoft default, value per population (general workforce, works council or regulated regions, sensitive roles), stages. Exactly one value per cell. Stages is "All stages" or "By stage" with a link to the Facilitator table. |
 | Setting configuration: setting name | Admin center path, PowerShell cmdlet with parameter and value, role, license, status with date, sources. Where Learn has no parameter: "not documented on Learn". |
 | Setting rationale: setting name | Why, trade-off, deviate when, approver, privacy and retention. One line each. |
-| Meeting outcome: population's meeting value | Organizer default, can the organizer change it, transcript saved, Copilot during, Copilot after. Three rows. |
-| Facilitator stage: stage | Who has it, for each population, at Foundation, Controlled pilot, Production and Scale. |
-| Employee message | Subject, audience, body, call to action, owner, like the other eight templates. Must mention the organizer rule. |
+| Meeting outcome: meeting value | Results: organizer default, can the organizer change it, transcript saved, Copilot during, Copilot after. Three rows. |
+| Facilitator stage: stage | Availability for each population, at Foundation, Controlled pilot, Production and Scale. |
+| Employee message | Fields: subject, audience, body, call to action, owner, like the other eight templates. Must mention the organizer rule. |
 
 ## Settings
 
