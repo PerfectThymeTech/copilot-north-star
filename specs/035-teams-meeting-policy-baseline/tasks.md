@@ -70,7 +70,7 @@ the ledger history or on the pull request, never in this file. "The page" is
 
 ## Phase 6: Final checks
 
-- [ ] T012 Run every step of `specs/035-teams-meeting-policy-baseline/quickstart.md`, look at both rendered diagrams, and fix what fails in the files above. Log the results with `gates.py log`. (SC-001–005)
+- [X] T012 Run every step of `specs/035-teams-meeting-policy-baseline/quickstart.md`, look at both rendered diagrams, and fix what fails in the files above. Log the results with `gates.py log`. (SC-001–005)
   Check: V1 to V15 give the expected results, the ledger check passes and `git diff --check` is clean.
 
 ## Dependencies and order

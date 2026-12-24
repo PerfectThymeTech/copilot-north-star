@@ -119,7 +119,7 @@ A deviation follows the [exception process](../04-governance-operating-model/app
 | Meeting Copilot | People get Copilot after the meeting where it's low risk, and no saved transcript is needed where it isn't | General workforce meetings keep more transcripts; the stricter groups lose Copilot after the meeting | A works council agreement or regulator requires another value | AI council | A saved transcript holds what each person said; prompts and responses can be retained even without one [S-633] |
 | Meeting transcription | Copilot after the meeting needs it, and Off for sensitive roles stops a transcript at the source | Sensitive roles have no transcript for minutes or accessibility review | A person in a sensitive role needs transcripts for accessibility | AI council | Off means no transcript is stored for meetings that sensitive roles organize |
 | Meeting recording | Recordings carry voice and video, which a works council or regulator reviews most closely | Regulated regions and sensitive roles can't replay meetings | A region has a signed agreement that covers recording | AI council | Recordings are stored in the organizer's OneDrive or the channel's SharePoint site [S-677] |
-| Intelligent recap | Without this value, a meeting with no transcript can still save an AI summary | The interim Off value also removes recap from the stricter groups' transcribed meetings | The new controls have arrived: move to the target value, no approval needed | AI council | The summary can name people and what they said; it's a Word file in the organizer's OneDrive [S-684] |
+| Intelligent recap | Without this value, a meeting with no transcript can still save an AI summary | The interim Off value also removes recap from the stricter groups' transcribed meetings | A works council agreement rules out AI summaries: keep Off. Moving from the interim to the target value isn't a deviation | AI council | The summary can name people and what they said; it's a Word file in the organizer's OneDrive [S-684] |
 | Recording, transcript and summary expiry | 120 days covers a quarter plus follow-up, and it's the Microsoft default | Older meetings can't be replayed unless someone extends the file | A works council agreement or a retention rule from #31 requires another period | AI council | Expired files go to the recycle bin; a Purview retention policy can keep them longer |
 | Meeting participant agreement | The prompt follows the organizer, so only On everywhere protects attendees from stricter regions | Participants are muted until they answer, and *No* gives a view-only meeting | The organization has no works council or regulated regions: it may turn this Off | AI council | Each answer is in the attendance report and the Purview audit log [S-679] |
 | Event recording | Events reach a wide audience, so they follow the organizer's meeting values | Regulated regions and sensitive roles can't publish a replay | A regional event needs a published replay and attendees are told in advance | AI council | Published recordings are visible to the event's audience until they expire |
@@ -279,10 +279,10 @@ flowchart LR
 
 1. The platform owner sets the meeting policy value for each population in the Teams admin center.
 2. The organizer gets that value as the default Copilot option. Only the sensitive meeting template locks it.
-3. The transcription value decides whether a transcript can be saved.
+3. The transcription value decides whether a transcript can be saved. A Microsoft Purview retention policy can keep prompts, responses and transcripts longer.
 4. The result decides whether Copilot works during the meeting, after it, or both.
 
-**Legend**: Each row is one population; the numbers match the steps. Solid arrows show how one setting leads to the next. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Teams [S-559] and Microsoft 365 Copilot [S-558].
+**Legend**: Each row is one population; the numbers match the steps. Solid arrows show how one setting leads to the next. Icons ([icon register](../12-appendix/icon-register.md)): Microsoft Teams [S-559], Microsoft Purview [S-559] and Microsoft 365 Copilot [S-558].
 
 **Caption**: Supports deciding which Teams meeting policy to assign to each population.
 
