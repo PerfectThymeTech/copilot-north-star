@@ -153,7 +153,7 @@ Recording and transcripts
 - Organized by <sensitive roles>: recording and transcription in Teams are off.
 - These settings cover our own recordings. If someone from another company joins, that company may have to record the meeting or call for compliance, and our settings can't stop it. Organizers and presenters are notified and can remove that person.
 - When someone starts recording or transcription in our meetings, everyone else is muted, with cameras and sharing off. You are asked to agree when you want to speak, turn on your camera or share content. If you answer No, you can only watch and listen.
-- Meeting room and video devices are only notified. If you join from a meeting room, you aren't asked individually.
+- Meeting room and video devices are only notified. If you join through a room's device, you aren't asked individually.
 - Meetings organized by another company follow that company's settings.
 
 What can be kept without a transcript
