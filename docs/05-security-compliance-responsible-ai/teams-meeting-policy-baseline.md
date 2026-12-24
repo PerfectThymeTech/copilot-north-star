@@ -39,7 +39,7 @@ The platform owner configures the Teams policies from this page before each adop
 - **Unlicensed organizers count**: a meeting takes its organizer's values even if the organizer has no Copilot license. That's why the regional group includes unlicensed users.
 - **Mixed meetings**: the organizer's values apply to everyone in the meeting.
   - An employee from a works council region, or in a sensitive role, who joins a general workforce meeting gets that organizer's setting. Its default saves a transcript once transcription starts.
-  - Participant agreement also follows the organizer [S-679]. It is On in all three policies, so that employee is asked before recording or transcription starts.
+  - Participant agreement also follows the organizer [S-679]. It is On in all three policies. When recording or transcription starts, attendees are muted, and that employee is asked to agree before they can speak and be recorded or transcribed.
   - The reverse holds too: a general workforce attendee gets the stricter values of a regulated-region organizer.
   - A meeting organized outside the organization follows that organization's settings.
 
