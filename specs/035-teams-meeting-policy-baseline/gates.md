@@ -11,8 +11,8 @@ analyze_passes: 7
 accepted_risks: 0
 approval: approved
 approved_by: marvinbuss
-implement: in-progress
-converge: pending
+implement: done
+converge: in-progress
 converge_passes: 1
 converge_gap_passes: 0
 review_rounds: 3
@@ -150,5 +150,8 @@ on the human's behalf.
 - 2026-12-24 — approved for implementation by @marvinbuss (PR #60 issuecomment-8046786399): explicit approve and Q39 A for design revision a0adfeb, covering the consent facts, the limits on recordings by other companies, the rollback and the decision log. Policy values stay the same. Posted by the Copilot app from his account; the comment says he was asked directly and made this decision
 - 2026-12-24 — compared issue #35, the approval comment, the approved design at a0adfeb and the full diff: spec, plan, tasks, data model, research and quickstart unchanged since approval; T014 and T015 cover the remaining corrections; scope and high-risk track unchanged; no unchecked checklist item
 - 2026-12-24 — implement session: T014–T015 (Phase 7: Review corrections)
-- 2026-12-24 — T015 quickstart on d21a0a7 plus this commit: validator 0 failures, 0 warnings; ledger check and git diff --check clean. Failure table on a throwaway copy: heading T1, empty cell T2, missing Call recording row T3, missing date T4, checkbox, section 05 index link, compliance link, and works council link removed or pointed to another heading T5; each failed as named and passed again once restored
+- 2026-12-24 — T015 quickstart on d21a0a7 plus this commit: validator 0 failures, 0 warnings; ledger check and git diff --check clean. Failure table on a throwaway copy: heading T1, empty cell T2, missing Call recording row T3, missing date T4, checkbox, section 05 index link, compliance link, and works council link removed or pointed to another heading T5; each failed as named; after the last case the copy was confirmed restored by a clean git status, without rerunning the validator after each restore
 - 2026-12-24 — T015 reader checks V1–V16 give the expected results. V4: page and message agree on muting, when people are asked and which devices are only notified. V8: D-05-28 rendered in color and grayscale; it and D-05-27 have the same three rows and outcomes. V9: 16 settings in all three tables, none with an empty cell. V10: no tenant identifiers. V12: nine cases answered. V16: every rollout step has an undo step. 25 internal anchors resolve. Compared page, message and T5 with FR-007, FR-008 and FR-012: one fix, the message now says people joining through a room's device, not anyone in a meeting room, aren't asked individually. No policy value changed. Tenant behavior is not proven here; the page's test meetings do that
+- 2026-12-24 — reassessed scope before completion: compared issue #35, the approved design at a0adfeb and the full diff from main to the T015 commit; spec, plan, data model, research and quickstart unchanged, tasks changed only in the T014 and T015 checkboxes; edits stay in the page, the employee message and DR-153 as those tasks name; scope and high-risk track unchanged
+- 2026-12-24 — implementation complete
+- 2026-12-24 — correction: the T015 commit first said each failure case passed again once restored; the validator was not rerun after each restore, so the T015 entry now states what was confirmed
