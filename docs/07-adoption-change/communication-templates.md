@@ -167,7 +167,7 @@ Calls
 - Group calls: Copilot can be used. Recording and transcription follow the meeting settings, so a group call can be recorded or transcribed.
 
 If you organize a meeting
-- To turn Copilot off, open the meeting options and set Copilot to Off. This also turns off recording and transcription for everyone.
+- If the Copilot setting isn't locked, open the meeting options and set it to Off. This also turns off recording and transcription for everyone. With the locked sensitive meeting template, you can't select Off: the setting stays at "Only during the meeting." If your meeting policy allows transcription and someone starts it, Copilot can also be used after the meeting.
 
 Call to action: Check the Copilot setting in your next meeting. Ask questions in <privacy or support contact>.
 Owner: program lead (sender); platform owner (confirms the settings); legal and privacy teams (review)
