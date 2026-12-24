@@ -33,8 +33,9 @@ can't do). Details are in [research](research.md).
   1 message template. Placeholders only, no tenant data.
 - **Constraints**: no page states a value twice. The custom dictionary stays in
   the Copilot settings register, and retention policy design stays with #31.
-- **Unknowns**: none open. Two Learn conflicts and one rollout in progress are
-  shown as dated status ([research](research.md), R6 and R7).
+- **Unknowns**: none open. Two Learn conflicts about settings and one rollout in
+  progress are shown as dated status; a third conflict, about the Activity log, has a
+  fallback step ([research](research.md), R6 and R7).
 
 ## Constitution Check
 
@@ -60,7 +61,7 @@ there is refreshed when [S-571] is re-verified.
 
 Flow: a platform owner reads the population rules, looks up the values table,
 finds the path and command in the configuration table, assigns the policies with
-the numbered steps, and checks one user's effective policy. A reviewer starts at
+the numbered steps, and confirms them before Global changes. A reviewer starts at
 the matrix and the retention section. A change manager starts at the section 07
 message and follows its link back.
 
@@ -101,17 +102,26 @@ covered by the organizer's setting. The page states both next to the values.
 Rollout: for the documentation, one squash merge. For tenants, the page gives this
 order (Q25): export the current policies; create the custom policies; assign the
 sensitive roles group at rank 1 and the regulated regions group at rank 2; once the
-assignments have completed, remove conflicting direct assignments; confirm the
-effective policies; then change Global. Microsoft recommends Global first; the page
-says why this order differs. Large groups can take 24 hours or more, so all of this
-is complete at least two working days before the first section 07 wave. Membership
-and effective policies are checked again before each later wave.
+assignments have completed, remove conflicting direct assignments; confirm both
+groups as described below; then change Global. Microsoft recommends Global first; the
+page says why this order differs. Large groups can take 24 hours or more, so all of this
+is complete at least two working days before the first section 07 wave. Before each
+later wave, membership is checked again and every member added since the last check is
+looked up one by one, because Learn doesn't say that the log lists membership changes.
 
-Success and failure checks: for one test user per population, `Get-CsUserPolicyAssignment`
-returns the expected policy, and a test meeting shows the expected organizer
-default and transcript behavior. It has failed if a direct assignment wins, a
-nested-group member gets Global, or a sensitive role can start a transcript or
-Facilitator. The wave waits until these are fixed.
+Success and failure checks: before Global changes (Q27), the Teams admin center's
+Activity log shows every group assignment (meeting, events, calling and template
+policies) as *Completed* without errors, for the expected number of users. Then
+`Get-CsUserPolicyAssignment` returns the expected policies for one test user per group,
+if possible one whose direct assignment was removed. If the log doesn't list an
+assignment, every member of that group is checked with the same command. After Global
+changes, a general workforce test user has no custom policy, so the command returns
+none; the Global policies are read directly, for example with
+`Get-CsTeamsMeetingPolicy -Identity Global`. A test meeting per population then shows the
+expected organizer default and transcript behavior. It has failed if the log shows
+errors or too few users, a direct assignment wins, a nested-group member gets Global, or
+a sensitive role can start a transcript or Facilitator. Until the group checks pass,
+Global stays unchanged; the wave waits until every failure is fixed.
 
 Recovery: a git revert restores the documentation. In a tenant, undo the steps in
 reverse: restore the exported Global values first, then reassign the exported policy

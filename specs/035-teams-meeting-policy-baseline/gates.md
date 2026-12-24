@@ -1,7 +1,7 @@
 ---
 feature: 035-teams-meeting-policy-baseline
 issue: 35
-awaiting: human
+awaiting: agent
 clarify: passed
 clarify_rounds: 4
 plan: done
@@ -74,3 +74,9 @@ on the human's behalf.
 - 2026-12-24 — plan updated for Q25: groups first, Global last; recovery restores Global first
 - 2026-12-24 — tasks updated: T003 takes over T004 (Q26), T006 records Q25; T004 is retired, 11 tasks
 - 2026-12-24 — analyze pass 2 on 71ce634: O1, O2 and C1 fixed; 17 of 17 requirements covered, size within limits; 1 finding (V1, MEDIUM: the plan's success check can't confirm group completion and misreads Global) posted as Q27, presentation P60-A2
+- 2026-12-24 — resumed on the P60-A2 reply (PR #60 issuecomment-8037976602). Compared issue #35, the reply, the artifacts and the full diff: scope and high-risk track unchanged, no approved design yet
+- 2026-12-24 — analyze pass 2: 1 answered (@marvinbuss, PR #60 issuecomment-8037976602): Q27 A (Activity log, then one test user per group, with a member-by-member fallback; read Global itself) resolves V1. Frozen list P60-A2 at c72a637 (design revision 71ce634)
+- 2026-12-24 — clarify, plan, tasks and analyze reopened: Q27 is recorded in the spec and changes the plan, research, tasks and quickstart
+- 2026-12-24 — clarify passed: rescan after Q27 found no remaining questions; one scenario's wording aligned with FR-008, no requirement or value changed; requirements checklist 16 of 16
+- 2026-12-24 — plan updated for Q27: both groups are confirmed in the Activity log, with a member-by-member fallback; Global is read directly; members added before later waves are looked up one by one
+- 2026-12-24 — tasks updated for Q27: T003 names the confirmation steps, T006 records Q27, T012 runs V11; still 11 tasks

@@ -130,6 +130,11 @@ Analyze pass 1, presentation `P60-A1`, design revision `20c226c`. @marvinbuss an
 - Q26: Should the revalidation checklist entries ship in the same push as the new page? → A: yes; T004 moves into T003. Covers: FR-015 (analyze finding C1, `tasks.md` only).
 - Wording aligned in the same edit, no new decision: FR-010 now states the AI-generated notes value that follows from Q7, and FR-013 says what "one row per policy value" means here: one row per population, because the same Copilot value (`Enabled`) has a different outcome when transcription is Off.
 
+Analyze pass 2, presentation `P60-A2`, design revision `71ce634`. @marvinbuss answered option A in [one pull request comment](https://github.com/PerfectThymeTech/copilot-north-star/pull/60#issuecomment-8037976602).
+
+- Q27: How should the platform owner confirm that both groups have their policies before changing Global? → A: the Teams admin center's Activity log shows every group assignment as *Completed* without errors, for the expected number of users; then check one test user per group. If the log doesn't list an assignment, check every member. For the general workforce, expect no custom policy and read the Global policy itself. Covers: FR-008 (analyze finding V1).
+- Wording aligned in the same edit, no new decision: User Story 1 scenario 2 no longer mentions a general workforce group, because that population is on Global.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Configure and assign Teams policies per population before a wave (Priority: P1)
@@ -143,7 +148,7 @@ As the platform owner, I create one Teams meeting policy and one calling policy 
 **Acceptance Scenarios**:
 
 1. **Given** a new Controlled pilot wave with users in a works council region, **When** the platform owner reads the baseline, **Then** they find the meeting and calling policy values for that population, the Teams admin center path and PowerShell for each, and the group assignment rank that keeps the regional policy above the general workforce policy.
-2. **Given** a user who is in both the sensitive roles group and the general workforce group, **When** the reviewer checks precedence, **Then** the baseline states that the sensitive roles policy is effective and why (direct assignment, then group rank, then Global).
+2. **Given** a user in the sensitive roles group who would otherwise get the Global (general workforce) policy, **When** the reviewer checks precedence, **Then** the baseline states that the sensitive roles policy is effective and why (direct assignment, then group rank, then Global).
 3. **Given** the Microsoft default *On with saved transcript required*, **When** the platform owner applies the baseline, **Then** the Global policy is set to the North Star value, not left at the default.
 
 ---

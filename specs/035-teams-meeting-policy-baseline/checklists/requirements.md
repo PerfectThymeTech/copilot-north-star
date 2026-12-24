@@ -31,6 +31,6 @@
 
 ## Notes
 
-- Three [NEEDS CLARIFICATION] markers remain (FR-001 page home, FR-005 meeting and calling Copilot values per population, FR-010 Facilitator per stage). In this agentic harness they become the first questions of the clarify loop (`/speckit-clarify`), not specify questions.
+- The three [NEEDS CLARIFICATION] markers from specify (FR-001 page home, FR-005 values per population, FR-010 Facilitator per stage) were answered in clarify round 1 (Q1 to Q7).
 - The Teams admin center paths and PowerShell cmdlets in the spec are facts about the Microsoft products the North Star documents (the content itself), not implementation choices for this repository; the implementation choices (page layout, diagram format) belong in `plan.md`.
-- Facts were checked on Microsoft Learn on 2026-12-24; the participant agreement page (search result only) is verified in plan research.
+- Facts were checked on Microsoft Learn on 2026-12-24; this includes the participant agreement page, which specify had seen only as a search result.

@@ -32,11 +32,18 @@ Clarifications.
 - **Decision** (Q25): at Foundation, assign both groups, remove conflicting direct
   assignments once the group assignments have completed, confirm the effective
   policies, and change Global last. Finish at least two working days before the first
-  wave, and re-check membership and effective policy before each later wave.
+  wave. Before each later wave, re-check membership and look up each added member.
+- **Confirming the groups** (Q27): every group assignment shows *Completed* without
+  errors in the Activity log, for the expected number of users; then check one test user
+  per group. If the log doesn't list an assignment, check every member. For the general
+  workforce, expect no custom policy and read the Global policy itself, because
+  `Get-CsUserPolicyAssignment` returns nothing for a user on Global.
 - **Rationale**: once Global changes, a regulated-region organizer without a group
   assignment would get the general workforce values. Learn says propagation to large
-  groups can take 24 hours or more; two working days is a North Star margin. The Teams
-  admin center's Activity log shows when a group assignment is complete.
+  groups can take 24 hours or more; two working days is a North Star margin. The Activity
+  log (**Dashboard** > **Activity log** > **View details**, last 30 days) gives the
+  number of users and the status of a whole group assignment, which one test user can't
+  show. Learn doesn't say that it lists later membership changes.
 - **Difference from Learn**: Microsoft recommends setting Global first, so that most
   users are covered before exceptions are assigned. Here Global gets looser values than
   the two groups, so the exceptions go first. The general workforce waits longer.
@@ -45,7 +52,9 @@ Clarifications.
   groups per policy type.
 - **Alternatives considered**: Global first, with a warning (Q25 decided against it);
   assigning each group only when its wave starts (leaves regulated users on Global
-  until then).
+  until then); checking every member of both groups each time (most certain, but slow
+  for a large group; Q27 keeps it as the fallback); one test user per population only
+  (doesn't show that the whole group is covered).
 
 ## R4. Facilitator scope
 
@@ -81,6 +90,10 @@ Clarifications.
   been released yet"; the call recording page documents it. **Decision**: keep the
   value, mark the status "conflicting", and have the reader test it before relying
   on it. Call recording is Off everywhere, so nothing depends on it yet.
+- **Activity log**: the policy assignment overview says it lists group assignments made
+  in the Teams admin center and in PowerShell; the Activity log page says it leaves out
+  PowerShell assignments. **Decision** (Q27): use the log where it lists the assignment,
+  and check every member where it doesn't.
 
 ## R7. Intelligent recap controls still rolling out
 
@@ -120,7 +133,7 @@ Clarifications.
 ## Sources to register or re-verify
 
 Register each page with its first citation: the Learn pages in the facts table that
-have no source ID, plus the assignment, group assignment cmdlet and app-centric
-management pages. Re-verify [S-571], [S-633] and [S-104]. [S-104] was only partly read
-before, so read its Teams meeting section in full. Reuse [S-160], [S-486], [S-583]
-and [S-632].
+have no source ID, plus the assignment, group assignment cmdlet, user policy assignment
+cmdlet, Activity log and app-centric management pages. Re-verify [S-571], [S-633] and
+[S-104]. [S-104] was only partly read before, so read its Teams meeting section in
+full. Reuse [S-160], [S-486], [S-583] and [S-632].
