@@ -5,6 +5,7 @@ status: foundation
 audience: [security and compliance reviewer, platform owner, AI council, enterprise architect, operations and support, business owner]
 last-reviewed: 2026-12-15
 diagram-style: reference
+length-justification: The overview keeps the license baseline, the section 05 reading path for thirteen pages, and the Zero Trust mapping in one place, so every reader finds the right security page from here.
 ---
 
 # Security, compliance, and responsible AI
@@ -31,6 +32,7 @@ Routes security, compliance, and responsible AI questions to the page that answe
 |---|---|
 | Which controls must be on before the pilot, and which does each tier add? | [Control baseline](./control-baseline.md) |
 | Which value does each Copilot > Settings entry get, and who approves a change? | [Copilot settings baseline](./copilot-settings-baseline.md) |
+| Which Teams meeting, event and calling policies does each population get? | [Teams policy baseline](./teams-meeting-policy-baseline.md) |
 | Which devices, consent settings, and admin roles apply? | [Identity and access](./identity-and-access.md) |
 | Which Conditional Access policies apply when? | [Identity baseline](./identity-baseline.md#reference-conditional-access-policies) |
 | How are agents, plugins, and MCP servers checked and governed? | [Agent and extension security](./agent-and-extension-security.md) |
@@ -141,6 +143,7 @@ Decision rights, risk tiers, exceptions, and the AI incident response role alloc
 - [Target architecture](../02-target-architecture/index.md)
 - [Control baseline](./control-baseline.md)
 - [Copilot settings baseline](./copilot-settings-baseline.md)
+- [Teams policy baseline](./teams-meeting-policy-baseline.md)
 - [Governance and operating model](../04-governance-operating-model/index.md)
 - [Licensing and cost](../03-licensing-and-cost/index.md)
 - [Extensibility](../06-extensibility/index.md)

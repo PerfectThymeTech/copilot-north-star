@@ -215,7 +215,7 @@ Pages to update: [Copilot settings baseline](../05-security-compliance-responsib
 - [ ] Copilot image generation: the path, the default (not stated on Learn on 2026-12-11), the AI Administrator role, the supported experiences, and the user license (not stated in the cited guidance on 2026-12-13) [S-486].
 - [ ] Screen and camera sharing: the path, the default (not stated on Learn on 2026-12-11), the AI Administrator role, the user license (not stated in the cited guidance on 2026-12-13), and DLP and audit coverage of shared screen and camera content [S-486], [S-582].
 - [ ] Advanced package uploads: the path, the default (not stated on Learn on 2026-12-11), the All users, No users, and Specific users or groups options, the AI Administrator role, and the user license (not stated in the cited guidance on 2026-12-13) [S-486], [S-578].
-- [ ] Copilot in Teams meetings: the Teams admin center shortcut, and whether #35 has published the value [S-486].
+- [ ] Copilot in Teams meetings: the Teams admin center shortcut, and whether the Microsoft default still matches the Teams policy baseline [S-486], [S-633].
 - [ ] Copilot custom dictionary: the path, the tenant-only scope, the AI Administrator role, the license, and the 24-hour availability [S-486], [S-583].
 - [ ] Copilot diagnostics logs: the path, the one-user-per-submission scope, and whether a role narrower than Global Administrator is documented [S-486], [S-584].
 - [ ] Search: the Search & intelligence path, the item insights default, the Search Administrator role and the Global Administrator requirement for item insights, and the 48-hour propagation [S-486], [S-586], [S-588], [S-589].

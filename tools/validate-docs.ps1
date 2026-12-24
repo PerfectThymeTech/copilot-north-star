@@ -894,6 +894,25 @@ else {
       if ($c -ne 1) { Fail "Teams policy register T5: '$n' has $c checkboxes starting with '${n}:' under '## Teams policy register items' (exactly one)" }
     }
   }
+  # T5: pages that depend on the register link to it
+  $tprInboundLinks = @(
+    @{ Path = '05-security-compliance-responsible-ai/index.md'; Heading = 'Security reading path'; Target = './teams-meeting-policy-baseline.md' }
+    @{ Path = '05-security-compliance-responsible-ai/copilot-settings-baseline.md'; Heading = 'Copilot settings register: values'; Row = 'Copilot in Teams meetings'; Target = './teams-meeting-policy-baseline.md' }
+  )
+  foreach ($link in $tprInboundLinks) {
+    $page = Read-Text (Join-Path $docs $link.Path)
+    $location = $link.Heading
+    if ($link.ContainsKey('Row')) {
+      $location = "$location / $($link.Row)"
+      $content = @(Get-TableRows $page $link.Heading | Where-Object { $_[0] -ceq $link.Row } | ForEach-Object { $_ -join '|' }) -join "`n"
+    }
+    else {
+      $content = [regex]::Match([string]$page, "(?ms)^### $([regex]::Escape($link.Heading))[^\S\r\n]*\r?\n(.*?)(?=^#{1,3} |\z)").Groups[1].Value
+    }
+    if ($content -cnotmatch ('(?<!!)\[[^\]\r\n]+\]\(' + [regex]::Escape($link.Target) + '(#[^)\s]*)?\)')) {
+      Fail "Teams policy register T5: docs/$($link.Path) is missing the register link at '$location'"
+    }
+  }
 }
 
 # ---------- Identity baseline (specs/028-identity-baseline) ----------

@@ -112,3 +112,4 @@ on the human's behalf.
 - 2026-12-24 — resumed: T003; scope recheck: issue #35 unchanged; spec, plan, research, data model and quickstart unchanged since approved 9f38e4b; the diff adds only T002's source dates; T003, T005, T006, T007 and T013 are approved work, no new impact
 - 2026-12-24 — implement session: T003-T013 (Phase 3: User Story 1; T003, T005, T006, T007, T013)
 - 2026-12-24 — T003 done: page, D-05-27, D-05-28, 27 source rows (S-674 to S-700), 16 revalidation items, traceability and glossary; validator 0 failures; on a throwaway copy the renamed values heading failed T1, empty trade-off T2, missing row T3, missing date T4, deleted checkbox T5
+- 2026-12-24 — T005 done: section 05 index and settings register link the page; T5 checks both links. Removing either link on a throwaway copy fails T5; no #35 deferral is left in docs/; validator 0 failures, 0 warnings
