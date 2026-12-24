@@ -228,7 +228,7 @@ Pages to update: [Copilot settings baseline](../05-security-compliance-responsib
 
 Pages to update: [Teams policy baseline](../05-security-compliance-responsible-ai/teams-meeting-policy-baseline.md). One item per register row: re-check the setting's path, parameter, Microsoft default, role, license and status, then update the row and its date.
 
-- [ ] Meeting Copilot: the four values, the default, and whether the cmdlet reference lists all four [S-633], [S-693].
+- [ ] Meeting Copilot: the four values, the default, and whether the cmdlet reference lists all four [S-633], [S-693]. Confirm the rollout can still list users and distinguish direct assignments from group assignments [S-705], [S-697].
 - [ ] Meeting transcription: whether the organizer and the person who starts it both still need it [S-678], [S-693].
 - [ ] Meeting recording: whether the Global policy still has it on by default [S-676], and whether an external participant's compliance recording still ignores it [S-677].
 - [ ] Intelligent recap: whether the meeting type controls have reached all tenants, so the interim value can end [S-685], [S-684].
