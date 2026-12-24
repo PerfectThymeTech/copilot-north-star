@@ -159,7 +159,7 @@ What can be kept without a transcript
 - An AI summary of the meeting, and notes from Facilitator, the shared AI note-taker, where it is available.
 
 Who sees what you ask
-- Other participants can't see what you ask Copilot or its answers. If they are kept, authorized compliance staff can search them.
+- Other participants can't see what you ask Copilot or its answers. Ask <privacy or support contact> how retained prompts and answers are handled for compliance.
 - What you ask Facilitator, and its answers, are in the meeting chat for everyone.
 
 Calls

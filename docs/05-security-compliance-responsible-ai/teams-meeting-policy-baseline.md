@@ -173,7 +173,7 @@ To set it up:
 
 | Record | Kept without a transcript? | Where it's kept | What decides how long |
 |---|---|---|---|
-| Copilot prompts and responses in meetings | **Yes**, if a Purview retention policy covers them, even with recording and transcription off [S-633] | A hidden folder in the user's mailbox, which eDiscovery can search [S-104] | Purview retention, location "Microsoft Copilot experiences", separate from Teams chats [S-104] |
+| Copilot prompts and responses in meetings | **Can be kept**, depending on Purview retention policies, even with recording and transcription off [S-633] | Teams meeting storage and eDiscovery search locations not verified here | Applicable Purview retention policy; Teams meeting policy location not verified here |
 | AI summary (intelligent recap) | **Yes**, unless the Intelligent recap value prevents it. It can name people and what they said | A Word file in the organizer's OneDrive, covered by eDiscovery and legal hold [S-684] | Expires after 120 days |
 | Facilitator notes | **Yes** | A file in the OneDrive of the person who started Facilitator [S-571] | Purview retention, location "OneDrive accounts" [S-691] |
 | Prompts to Facilitator and its responses | **Yes** | The meeting chat, visible to everyone in the meeting [S-571] | Purview retention, location "Teams chats" [S-691] |
@@ -186,7 +186,7 @@ To set it up:
 - **Facilitator notes and labels**: the notes don't inherit the meeting's sensitivity label [S-571]. Apply a label to the notes file if the content needs one.
 - **1:1 calls**: with call transcription Off, neither the speech data nor what a user asks Copilot is saved after the call [S-674].
 - **End-to-end encryption**: Copilot isn't available in end-to-end encrypted meetings or calls [S-633], [S-674].
-- **Learn gap (2026-12-24)**: the Purview retention page doesn't mention Teams meetings [S-104]. That prompts can be kept without a transcript comes from the Teams page [S-633].
+- **Learn gap (2026-12-24)**: the Teams page confirms that prompts and responses can be kept without a transcript [S-633]. The general Purview retention page [S-104] doesn't establish the storage, eDiscovery search, or retention policy location for Teams meeting prompts and responses. Confirm those details with the retention owner before relying on them for compliance evidence.
 - **Voice and face profiles**: Teams allows enrollment by default, and this baseline doesn't set it ([known limitations](#teams-policy-known-limitations)).
 
 This page doesn't set retention periods for Purview. Section 05 has the [retention guidance](./compliance-and-privacy.md#compliance-obligations-and-evidence), and the [audit and retention baseline (#31)](https://github.com/PerfectThymeTech/copilot-north-star/issues/31) will design the policies.
