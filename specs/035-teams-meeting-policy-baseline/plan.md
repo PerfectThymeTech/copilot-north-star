@@ -35,7 +35,8 @@ can't do). Details are in [research](research.md).
   the Copilot settings register, and retention policy design stays with #31.
 - **Unknowns**: none open. Two Learn conflicts about settings and one rollout in
   progress are shown as dated status; a third conflict, about the Activity log, has a
-  fallback step ([research](research.md), R6 and R7).
+  fallback step; a fourth, about who can start a transcript, has a test
+  ([research](research.md), R6 and R7).
 
 ## Constitution Check
 
@@ -118,9 +119,11 @@ assignment, every member of that group is checked with the same command. After G
 changes, a general workforce test user has no custom policy, so the command returns
 none; the Global policies are read directly, for example with
 `Get-CsTeamsMeetingPolicy -Identity Global`. A test meeting per population then shows the
-expected organizer default and transcript behavior. It has failed if the log shows
-errors or too few users, a direct assignment wins, a nested-group member gets Global, or
-a sensitive role can start a transcript or Facilitator. Until the group checks pass,
+expected organizer default and transcript behavior. In the sensitive-role test meeting,
+a general workforce user also tries to start a transcript and can't (Q32). It has failed
+if the log shows errors or too few users, a direct assignment wins, a nested-group member
+gets Global, anyone can start a transcript in the sensitive-role test meeting, or a
+sensitive role can start Facilitator. Until the group checks pass,
 Global stays unchanged; the wave waits until every failure is fixed.
 
 Recovery: a git revert restores the documentation. In a tenant, undo the steps in
@@ -150,7 +153,7 @@ evidence are in `gates.md`.
 | `docs/12-appendix/` source register, decision log, diagram index, revalidation checklist, engineering projects | Sources, DR-153, two diagrams, 16 checklist items, gate comparison row | FR-013, FR-015, FR-017 |
 | `docs/12-appendix/traceability.md` | One paragraph after the component table that maps both diagrams to existing components; no new component. Ships with the page. | FR-013, FR-017 |
 | `docs/12-appendix/glossary.md` | Four terms: Facilitator, intelligent recap, sensitive roles group, regulated regions group. Ships with the page. | FR-005, FR-017 |
-| `docs/contributing.md` | One-home entry for the topic | FR-017 |
+| `docs/contributing.md` | One-home entry for the topic; one "Follow-up topics" row for the page's deferred entry | FR-017 |
 
 IDs (DR-153, S-674 onward, D-05-27, D-05-28) are the next free ones on 2026-12-24
 and are checked again before use.

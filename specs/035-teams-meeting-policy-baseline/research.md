@@ -95,6 +95,11 @@ Clarifications.
   PowerShell assignments. **Decision** (Q27): use the log where it lists the assignment,
   and check every member where it doesn't.
 
+- **Who can start a transcript**: the transcription page says the organizer and the person
+  who starts it both need transcription on; the Copilot page says another participant with
+  permission can start one, without saying whose policy is Off. **Decision** (Q32): follow
+  the transcription page, say on the page that the two differ, and test it before the wave.
+
 ## R7. Intelligent recap controls still rolling out
 
 - **Decision**: give the target value and the interim value in the same row, with the

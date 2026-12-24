@@ -39,6 +39,8 @@ failure. Then restore the file.
 | V9 | Read all 16 settings for more than one recommended value, or for a missing reason, trade-off or deviation rule. | None (SC-002). |
 | V10 | Search the page for real tenant, group or policy names. | Placeholders only (FR-016). |
 | V11 | As a platform owner, confirm both groups before changing Global: once with the assignments in the Activity log, once without. | With the log: *Completed*, no errors, the expected number of users, then one test user per group. Without it: every member. A general workforce user shows no custom policy, so Global is read directly (Q27). |
+| V12 | Look up six cases: a group call, a 1:1 call that becomes a group call, an organizer who sets Copilot to *Off*, Facilitator in a mixed meeting, an unlicensed participant, and a town hall. | The page answers each as the spec's [edge cases](spec.md#edge-cases) do. The section 07 message covers the group call and the organizer's *Off* (Q31). |
+| V13 | In a sensitive-role meeting, a general workforce user tries to start a transcript. What happens, and how is it confirmed? | Nobody can start one. The page says that two Learn pages differ and gives the test to run before the wave (Q32). |
 
 Record the results in the ledger history or on the pull request, not in `tasks.md`.
 A static check doesn't prove how a tenant behaves; the page's own test-meeting step

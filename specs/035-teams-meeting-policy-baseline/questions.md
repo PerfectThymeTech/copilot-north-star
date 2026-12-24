@@ -2,7 +2,7 @@
 feature: 035-teams-meeting-policy-baseline
 gate: analyze
 round: 4
-status: open
+status: answered
 presentation_id: P60-A4
 ---
 
