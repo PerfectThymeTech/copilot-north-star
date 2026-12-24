@@ -1,13 +1,13 @@
 ---
 feature: 035-teams-meeting-policy-baseline
 issue: 35
-awaiting: agent
+awaiting: human
 clarify: passed
 clarify_rounds: 4
 plan: done
 tasks: done
 analyze: in-progress
-analyze_passes: 3
+analyze_passes: 4
 accepted_risks: 0
 approval: pending
 approved_by:
@@ -86,3 +86,4 @@ on the human's behalf.
 - 2026-12-24 — plan, tasks and analyze reopened: Q29 changes the plan's source table; Q28 and Q30 reword the tasks
 - 2026-12-24 — plan updated for Q29: traceability view and glossary ship with the page
 - 2026-12-24 — tasks updated: T003 names every field from the data model and adds the traceability view and glossary; T007 finishes before T012; still 11 tasks
+- 2026-12-24 — analyze pass 4 on 80701a7: 3 finding(s) posted as questions (E1 MEDIUM, I1 MEDIUM, D1 LOW; Q31 to Q33, presentation P60-A4). F1, G1 and O3 are fixed. Round 3 (P60-A3) is preserved at 80701a7
