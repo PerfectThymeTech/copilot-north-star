@@ -256,7 +256,7 @@ def _request_starts(change, request):
     return []
 
 
-def _wait(change, request, references, key, comments, gap):
+def _wait(change, request, references, key, presentation, comments, gap):
     stage, number = key
     questions = re.findall(r"^##+ (Q[0-9]+)\b", request.questions, re.M)
     outstanding = set(questions)
@@ -292,12 +292,18 @@ def _wait(change, request, references, key, comments, gap):
         command = re.fullmatch(r"@copilot(?:\+\S+)?\s+(.+)", body.strip(), re.I | re.S)
         if not command:
             continue
+        answer = command[1]
+        if presentation:
+            parts = answer.split(maxsplit=1)
+            if len(parts) != 2 or parts[0] != presentation:
+                continue
+            answer = parts[1]
         if stage == "Approval":
-            ids = set(questions) if command[1].strip().lower() == "approve" else {
-                q for q, option in re.findall(r"\b(Q[0-9]+):\s*([A-Z])\b", command[1].upper())
+            ids = set(questions) if answer.strip().lower() == "approve" else {
+                q for q, option in re.findall(r"\b(Q[0-9]+):\s*([A-Z])\b", answer.upper())
                 if option in approving}
         else:
-            ids = set(re.findall(r"\b(Q[0-9]+):\s*(?=[^\s,])", command[1].upper()))
+            ids = set(re.findall(r"\b(Q[0-9]+):\s*(?=[^\s,])", answer.upper()))
         if ids & set(questions):
             decision = references[comment_id]
             if decision and event.instant > decision.instant:
@@ -359,21 +365,22 @@ def human_rows(change, history, comments, comment_gap):
         approval = gate == "analyze" and re.search(
             r"^#+ (?:Implementation approval|Q\d+: (?:Approval to implement|Implementation approval))\b", rev.questions, re.M | re.I)
         key = ("Approval" if approval else gate.capitalize(), number)
+        presentation = None if approval else fields.get("presentation_id") or None
         if fields.get("status") == "open":
-            # Recording a partial answer changes the file, not the published questions.
-            prompts = re.findall(r"^(?:##+ Q[0-9]+\b|\*\*Question:\*\*|\|\s*[A-Z]\s*\|).*",
-                                 rev.questions, re.M)
-            if current != (key, prompts):
-                current = (key, prompts)
-                requests.append((key, rev, {}))
+            # Keep the original Ready headings when answers move to Settled.
+            prompts = None if presentation else re.findall(
+                r"^(?:##+ Q[0-9]+\b|\*\*Question:\*\*|\|\s*[A-Z]\s*\|).*", rev.questions, re.M)
+            if current != (key, presentation, prompts):
+                current = (key, presentation, prompts)
+                requests.append((key, rev, {}, presentation))
             elif rev.questions != requests[-1][1].questions:
                 record_answers(requests[-1][2], rev)
         else:
-            if current and current[0] == key and fields.get("status") == "answered":
+            if current and current[:2] == (key, presentation) and fields.get("status") == "answered":
                 record_answers(requests[-1][2], rev)
             current = None
-    keys = [key for key, _, _ in requests]
-    for key, request, references in requests:
+    keys = [key for key, _, _, _ in requests]
+    for key, request, references, presentation in requests:
         if keys.count(key) > 1:
             starts = _request_starts(change, request)
             rows.append(interval(key[0], f"{key[1]} at {request.sha}", starts, [], gap=Gap.AMBIGUOUS))
@@ -381,7 +388,7 @@ def human_rows(change, history, comments, comment_gap):
             gap = comment_gap or (history_gap if current and current[0] == key else None)
             if key in interrupted or (current and current[0] == key and history[-1].sha != change.head):
                 gap = gap or Gap.UNAVAILABLE
-            rows.append(_wait(change, request, references, key, comments, gap))
+            rows.append(_wait(change, request, references, key, presentation, comments, gap))
     return rows or [interval("Human decisions", "", [], [], gap=Gap.UNAVAILABLE)]
 
 

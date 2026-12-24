@@ -492,6 +492,36 @@ class HumanWaitTest(ReportFixture):
         self.assertIn("incomplete", row)
         self.assertIn("comment #11", row)
 
+    def test_partial_presentation_moves_answered_questions_out_of_ready(self):
+        self.pushes[1]["created_at"] = stamp("09:14")
+        self.comments[2]["body"] = "@copilot P42 Q1: A"
+        self.comments[3]["body"] = "@copilot P42 Q2: B"
+        prefix = "https://github.com/org/project/pull/7#issuecomment-"
+        header = self.questions.split("## Q1", 1)[0].replace("status: open", "status: open\npresentation_id: P42")
+        self.snapshots[self.shas[1]]["questions"] = self.blob(
+            header + "## Ready\n## Q1: first\n## Q2: second\n")
+        self.snapshots[self.shas[2]]["questions"] = self.blob(
+            header + f"## Ready\n## Q2: second\n## Settled\n- Q1: A, {prefix}11\n")
+        self.snapshots[self.shas[3]]["questions"] = self.blob(
+            header.replace("status: open", "status: answered") + f"## Settled\n- Q2: B, {prefix}12\n")
+
+        row = self.row(self.report(), "Clarify 1")
+        for value in ("4 min", "push #1", "comment #11", "comment #12"):
+            self.assertIn(value, row)
+
+        self.comments[3]["body"] = "@copilot P43 Q2: B"
+        row = self.row(self.report(), "Clarify 1")
+        self.assertIn("incomplete", row)
+        self.assertNotIn("comment #12", row)
+
+    def test_replaced_presentation_is_not_matched_by_identical_prompts(self):
+        for i, pid in ((1, "P42"), (2, "P43")):
+            self.snapshots[self.shas[i]]["questions"] = self.blob(
+                self.questions.replace("status: open", f"status: open\npresentation_id: {pid}"))
+        report = self.report()
+        for i in (1, 2):
+            self.assertIn("ambiguous", self.row(report, f"Clarify 1 at {self.shas[i]}"))
+
     def test_reopened_or_changed_questions_do_not_merge_with_original_request(self):
         for index, text in ((3, self.questions), (2, self.questions.replace("another", "revised"))):
             with self.subTest(index=index):
