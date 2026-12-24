@@ -109,6 +109,7 @@ class DecideTest(unittest.TestCase):
     def test_stops_at_the_cap_per_approval(self):
         runs = [run(n, at=f"2026-12-10T1{n % 10}:00:00Z") for n in range(1, 10)]
         earlier = [relay(n, n, tasks=n) for n in range(1, 9)]
+        self.assertEqual(self.decide(led=ledger(done=12), runs=runs[:-1], earlier=earlier[:-1])["session"], 8)
         decision = self.decide(led=ledger(done=12), runs=runs, earlier=earlier)
         self.assertEqual((decision["action"], decision["key"]), ("stop", "cap-1"))
         # A new approval starts a new count.
@@ -178,7 +179,7 @@ class TrustTest(unittest.TestCase):
     def test_only_unblocked_people_with_write_access_count(self):
         permissions = {"owner": "admin", "writer": "write", "reader": "read"}
 
-        def gh_text(args, token=None):
+        def gh_text(args, token=None, *, deadline=None):
             login = args[1].split("/collaborators/")[1].split("/")[0]
             if login not in permissions:
                 raise subprocess.CalledProcessError(1, args, stderr="gh: Not Found (HTTP 404)")
@@ -204,7 +205,7 @@ class CheckPrTest(unittest.TestCase):
         posted, notified = [], []
         pr = self.PR if pr is None else pr
 
-        def gh_text(args, token=None):
+        def gh_text(args, token=None, *, deadline=None):
             if args[:3] == ["api", "--method", "POST"]:
                 posted.append((args, token))
                 return "{}"
@@ -225,7 +226,7 @@ class CheckPrTest(unittest.TestCase):
                 raise subprocess.CalledProcessError(1, args, stderr="gh: Not Found (HTTP 404)")
             raise AssertionError(f"unexpected gh call: {args}")
 
-        def gh_pages(path):
+        def gh_pages(path, *, deadline=None):
             if path.startswith("repos/o/r/pulls/14/files"):
                 return [[{"filename": f} for f in files]]
             if path.startswith("repos/o/r/issues/14/comments"):
@@ -249,12 +250,30 @@ class CheckPrTest(unittest.TestCase):
         self.assertIn("@copilot continue", args[-1])
 
     def test_does_not_post_when_the_live_pr_closed_or_advanced(self):
-        for live_pr in (dict(self.PR, state="closed"), dict(self.PR, head=dict(self.PR["head"], sha="new"))):
+        for live_pr in (dict(self.PR, state="closed"), dict(self.PR, head=dict(self.PR["head"], sha="new")),
+                        dict(self.PR, head=dict(self.PR["head"], ref="copilot/other"))):
             with self.subTest(live_pr=live_pr):
                 (action, reason), posted, _ = self.check(live_pr=live_pr)
                 self.assertEqual(action, "skip")
                 self.assertIn("closed or its head changed", reason)
                 self.assertEqual(posted, [])
+
+    def test_manual_continue_wins_even_before_a_new_run_is_listed(self):
+        manual = {"user": {"type": "User", "login": "owner"}, "body": "@copilot continue",
+                  "created_at": "2026-12-10T11:55:00Z"}
+        self.assertEqual(self.check(comments=[manual])[1], [])
+        for ignored in (dict(manual, user={"type": "User", "login": "stranger"}),
+                        dict(manual, created_at="2026-12-10T10:00:00Z"), dict(manual, body="> @copilot continue")):
+            with self.subTest(comment=ignored):
+                self.assertEqual(self.check(comments=[ignored])[0][0], "relay")
+
+    def test_manual_continue_counts_on_any_unquoted_line_outside_code(self):
+        manual = {"user": {"type": "User", "login": "owner"}, "created_at": "2026-12-10T11:55:00Z"}
+        self.assertEqual(self.check(comments=[dict(manual, body="Thanks, looks good.\n\n@copilot continue")])[1], [])
+        for body in ("Example:\n> @copilot continue", "Example:\n```\n@copilot continue\n```",
+                     "Example:\n    @copilot continue", "Please don't @copilot continue yet"):
+            with self.subTest(body=body):
+                self.assertEqual(self.check(comments=[dict(manual, body=body)])[0][0], "relay")
 
     def test_does_not_post_while_a_review_escalation_waits_for_input(self):
         waiting = dict(self.PR, labels=[{"name": "sdd:needs-input"}])
@@ -274,7 +293,7 @@ class CheckPrTest(unittest.TestCase):
 
     def test_relays_only_when_the_token_owner_passes_the_marker_trust_rule(self):
         for sender in ("stranger", None):
-            with self.subTest(sender=sender), redirect_stdout(StringIO()) as out:
+            with self.subTest(sender=sender), redirect_stdout(StringIO()):
                 (action, reason), posted, _ = self.check(sender=sender)
                 self.assertEqual((action, posted), ("skip", []))
                 self.assertIn("relay token's owner", reason)
@@ -372,11 +391,10 @@ class SweepWiringTest(unittest.TestCase):
               "head": {"ref": "copilot/x", "sha": "abc", "repo": {"full_name": "o/r"}}, "base": {"repo": {"full_name": "o/r"}}}
         env = {"GITHUB_REPOSITORY": "o/r", "PR": "14", "SDD_AUTO_CONTINUE": value, "RELAY_TOKEN": "pat", "DRY_RUN": "true"}
         with patch.dict(os.environ, env, clear=True), patch.object(triage_sweep.sys, "argv", ["x"]), \
-                patch.object(triage_sweep, "select_prs", return_value=[pr]), \
+                patch.object(triage_sweep, "fetch_pr", return_value=pr), \
                 patch.object(triage_sweep, "permission_checker", return_value=lambda login: True), \
-                patch.object(triage_sweep, "fetch_timeline", return_value=[]), \
-                patch.object(triage_sweep, "fetch_threads", return_value=[]), \
-                patch.object(triage_sweep, "gates_stale", return_value=stale), \
+                patch.object(triage_sweep, "verified_review_history", return_value=([], [{"id": "T1", "comments": [{}]}])), \
+                patch.object(triage_sweep, "waiting_since", return_value="2026-12-20T10:00:00Z" if stale else ""), \
                 patch.object(triage_sweep, "refresh_gates") as refresh, \
                 patch.object(triage_sweep, "plan", return_value=(triage_action, "why", "owner")), \
                 patch.object(triage_sweep, "gh_text", return_value="main\n"), \
@@ -434,6 +452,9 @@ class SweepWiringTest(unittest.TestCase):
         self.assertIn("  actions: read\n", gates.split("\nconcurrency:", 1)[0])
         status_step = gates.split("- name: Refresh the status block", 1)[1].split("\n      - name:", 1)[0]
         self.assertIn("BLOCKED_USERS: ${{ vars.GH_AW_GITHUB_BLOCKED_USERS }}", status_step)
+        notify_step = gates.split("- name: Notify the people this waits on", 1)[1].split("\n      - name:", 1)[0]
+        for step in (status_step, notify_step):
+            self.assertIn("SDD_MAINTAINERS: ${{ vars.SDD_MAINTAINERS }}", step)
         # The stop notice can read the linked issue to name its requester.
         sweep_job = sweep.split("\n  sweep:\n", 1)[1]
         self.assertIn("      issues: read\n", sweep_job.split("    steps:", 1)[0])

@@ -15,10 +15,11 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
   [PerfectThymeTech/agentic-engineering](https://github.com/PerfectThymeTech/agentic-engineering),
   first adopted from `main` at `cbdcb0a9a98c640d614b38db2f2c2d3954e31bbc`
   (2026-12-08, template 1.0.0 plus unreleased changes) and upgraded to
-  template release **v1.4.0** (`7b73f89ef10f29fc3f1f3c8353bddeb373b01a8e`,
-  2026-12-13; see **Changed**). `tooling/TEMPLATE_VERSION` says `1.4.0`, so
-  the next upgrade follows [versioning](docs/versioning.md) from the `v1.4.0`
-  tag. The harness includes:
+  template `main` at `f0745b9ec5c6d5b9d8f08c0efbd69cf9f579878b`
+  (2026-12-24, after release v1.6.0; see **Changed**).
+  `tooling/TEMPLATE_VERSION` says `1.6.0`, the last release, so the next
+  upgrade follows [versioning](docs/versioning.md) but takes its diff from
+  that commit instead of the `v1.6.0` tag. The harness includes:
   - custom agents `sdd-developer`, `spec-reviewer`, `review-triager`, and
     `idea-assessor`;
   - agentic workflows (SDD intake, Assess intake, spec-conformance review,
@@ -27,12 +28,12 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
     until `tooling/repo/enable-agentic-workflows.sh` sets
     `AGENTIC_WORKFLOWS=on`;
   - the `SDD gates`, `CI` (`Harness checks`, `Dependency review`,
-    `Project checks`), SDD triage sweep, SDD conflicts, Assessment outcome,
-    Spec Kit sync, and Copilot setup steps workflows, and Dependabot for
+    `Project checks`), SDD triage sweep, SDD continuation wait, SDD
+    conflicts, Assessment outcome, Spec Kit sync, and Copilot setup steps workflows, and Dependabot for
     action pins;
   - the Spec Kit 1.4.7 project in `.specify/` with the `git`, `github`, and
     `assess` extensions, the `agentic` extension (1.4.0) and the
-    `agentic-sdd` preset (1.3.1; sources in `tooling/speckit/`), the
+    `agentic-sdd` preset (1.4.1; sources in `tooling/speckit/`), the
     generated skills in `.github/skills/`, and the Copilot hooks in
     `.github/hooks/speckit.json`;
   - issue forms (feature request, idea assessment, bug), the Ideas discussion
@@ -49,6 +50,45 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
 
 ### Changed
 
+- **Constitution 1.7.0** (was 1.6.0): D5 has one exception. After its single
+  batch of fixes, review triage may record an agent reviewer's minor finding
+  as a follow-up that the pull request lists. It never covers a person's
+  comment, a wrong result, a security hole, or a broken main flow.
+- **Simplified harness: template `main` at `f0745b9`** (was v1.4.0), through
+  the template's v1.5.0 and v1.6.0 releases and the changes after v1.6.0
+  ([upgrade notes](docs/versioning.md#upgrade-notes)), applied with the same
+  `git diff | git apply --3way`. The target is a commit, not a release,
+  because the simplification isn't released yet. It brings:
+  - **Fewer automatic reviews.** The checked-in ruleset no longer asks
+    Copilot to review every push. `SDD gates` asks for a Copilot review that
+    covers the final material revision of a ready feature pull request.
+    Assessments and `sdd:exempt` pull requests are unaffected.
+  - **One batch of triage fixes**, down from three rounds. After it, triage
+    lists minor agent findings as follow-ups and escalates the rest.
+  - **A smaller triage sweep.** It has no schedule anymore. It still posts
+    `@copilot continue` for paused work, and the new *SDD continuation wait*
+    workflow gives it a bounded recheck. The template's CI recovery, its
+    automatic *Ready for review* for cloud drafts, and its *Review decisions*
+    comment with coded bulk replies came after v1.4.0 and are already gone
+    from the target, so they never reached this repository. Decide each
+    escalation with a `triage:` reply in its own thread, as before.
+  - **Less Spec Kit evidence for small changes.** Narrow repairs need less
+    than features (`sdd-scope` in `spec.md`), converge passes are focused,
+    reused decisions aren't asked again, and an oversized feature is flagged
+    early (`agentic-sdd` preset 1.4.1).
+  - **Clearer pull requests.** The status block opens with a short table and
+    keeps the ledger under *Gate details*.
+  - **Models.** The intakes and the dashboard move to Claude Opus 5.5 at
+    High, and triage's cheap tier to GPT-6.2 Sol at Medium. The developer
+    and the reviewers keep their models. An intake run costs about 35 to 50
+    AI credits instead of about 1
+    ([models](docs/setup.md#models-per-agent)).
+  - **Optional tools:** a read-only preflight
+    (`tooling/repo/doctor.py`) and reports on delivery time and Actions
+    latency (`sdlc_duration.py`, `actions_latency.py`).
+
+  The upgrade keeps this repository's adaptations, listed below. The
+  template's `mktemp:*` and `node:*` join `pwsh:*` in triage's shell rules.
 - **Constitution 1.6.0** (was 1.5.0): D2 says a maintainer decides every
   merge, and an agent may add a pull request to the merge queue after the
   maintainer's explicit approval for that pull request (see **Merging**
@@ -165,9 +205,10 @@ Adaptations of the template to a documentation repository:
   that change no recommendation, decision, fact, or diagram meaning (D1), in
   the spec-conformance review, `REVIEW.md`, `CONTRIBUTING.md`, the process
   docs, and the label description.
-- **Pull request titles:** Conventional Commits (`type(scope): description`,
-  `docs(assess): ...` for assessments) instead of `[#N] Title`, because the
-  constitution requires Conventional Commits and squash merges use the title.
+- **Pull request titles:** Conventional Commits (`type(scope): description`),
+  because the constitution requires them and squash merges use the title. The
+  template does the same for features since v1.6.0. Assessments use
+  `docs(assess): ...` here instead of the template's `[#N] Assess: ...`.
 - **Merging:** a deliberate deviation from the template, chosen by the
   maintainer. In the template, agents never merge, enable auto-merge, or add
   a pull request to the merge queue. Here an agent may add a pull request to
@@ -219,20 +260,17 @@ Adaptations of the template to a documentation repository:
   process, Discussions, contributing guide, security policy, and this
   changelog. The validator excludes it from the README's 200-word cap
   (`specs/013-main-readme` FR-003) and caps it at 100 words of its own.
+- **Links to the template's own features** in the process docs point to the
+  template at the adopted commit, because its `specs/` directory isn't
+  copied here.
 - **LICENSE:** keeps the template's copyright notice next to this
   repository's, as the template's reuse terms ask.
 
 ### Fixed
 
-Fixes to the adopted harness that template v1.4.0 doesn't have yet:
+Fixes to the adopted harness that the template (`main` at `f0745b9`) doesn't
+have yet:
 
-- `/speckit-agentic-pr` builds absolute artifact links
-  (`https://github.com/<owner>/<repo>/blob/<head-sha>/...`), as
-  `tooling/ci/status_block.py` does. The relative links it built resolved
-  against the pull request's page and broke.
-- `/speckit-agentic-pr` builds a new pull request body from
-  `.github/pull_request_template.md`, including its constitution check,
-  instead of a fixed layout that skipped it.
 - The implement loop stops on an open question without marking it answered
   when no answer exists. Before, a run without an answer could close the
   human gate.
@@ -288,6 +326,13 @@ the v1.2.0 upgrade:
 - *Assessment outcome* stops with a re-run command for a pull request from a
   fork (template #78).
 
+Local fixes that the template covers since v1.6.0, replaced by its versions:
+
+- `/speckit-agentic-pr` builds absolute artifact links and starts a new pull
+  request body from `.github/pull_request_template.md`, now through
+  `tooling/ci/status_block.py`. One local line stays: it fills this
+  repository's *Constitution check*.
+
 ### Removed
 
 - The `speckit-bug-assess`, `speckit-bug-fix`, and `speckit-bug-test` skills,
@@ -309,7 +354,9 @@ the v1.2.0 upgrade:
   GitHub marks and hand-drawn stand-ins for Microsoft products, which
   constitution Principle II and DR-142 rule out here, and the harness doesn't
   need the page (#21).
-- The template's own features (`specs/037-*`, `specs/038-*`,
-  `specs/111-*`), its `README.md` and `CHANGELOG.md`. Features `specs/001-*`
+- The template's own features (its `specs/` directory), its `README.md` and
+  `CHANGELOG.md`. Features `specs/001-*`
   to `specs/015-*` predate the harness and keep their sequential numbers
   without gate ledgers.
+- The rest of the template's constitution changes. This repository keeps its
+  own constitution and took over only the follow-up exception in D5.

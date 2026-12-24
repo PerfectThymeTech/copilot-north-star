@@ -1,28 +1,24 @@
 <!--
 Sync Impact Report
-- Version change: 1.5.0 → 1.6.0 (MINOR: materially expanded guidance in D2)
-- Modified principles: D2. Humans Own Intent and Decisions. "A human merges every pull request"
-  becomes "A maintainer decides every merge". An agent may add a pull request to the merge queue
-  after the maintainer explicitly approved merging that pull request, never with administrator
-  overrides or a ruleset bypass. Core principles I–V and D1, D3–D7 are unchanged.
+- Version change: 1.6.0 → 1.7.0 (MINOR: materially expanded guidance in D5)
+- Modified principles: D5. Separation of Duties. Reviewer findings were either fixed or explicitly
+  dismissed by a person. Now, after its single batch of fixes, review triage may also record an
+  agent reviewer's minor finding as a follow-up that the pull request lists. Core principles I–V
+  and D1–D4, D6, and D7 are unchanged.
 - Added sections: none
 - Removed sections: none
-- Rationale: the maintainer chose to let agents carry out merges they approved, through the merge
-  queue, so approved work lands without a manual step. The decision stays with the maintainer,
-  and the queue still runs every required check. This deviates from the agentic-engineering
-  template, whose agents never merge.
+- Rationale: the agentic-engineering harness now lets review triage fix one batch per pull request,
+  so late, minor agent findings no longer start another round of fixes and reviews. Without this
+  exception, its follow-up decision would contradict D5. The template made the same change in its
+  constitution 2.0.0 (PerfectThymeTech/agentic-engineering#289).
 - Templates requiring updates: none ✅ (`/speckit-plan` and `/speckit-analyze` read this file at
   runtime)
 - Runtime guidance requiring updates (all ✅ updated):
-  - `.github/copilot-instructions.md`;
-  - `docs/process.md` (stage 9), `docs/devices.md`, `docs/setup.md`, `docs/research.md`, and
-    `docs/diagrams/review-and-merge.md`;
-  - `.github/agents/sdd-developer.agent.md` and `.github/agents/idea-assessor.agent.md`;
-  - the `speckit.agentic.start` command (`tooling/speckit/`) and its generated skill;
-  - the `tooling/repo/setup-repo.sh` comment;
-  - `README.md`.
-- Migration impact: none for existing documents or features. A merge a person starts works as
-  before.
+  - `.github/agents/review-triager.agent.md`;
+  - `.github/workflows/sdd-review-triage.md` and its lock file;
+  - `docs/process.md` (*Automated review triage*) and `REVIEW.md`.
+- Migration impact: none for existing documents or features. Comments from people, and findings
+  that report a wrong result, a security hole, or a broken main flow, are handled as before.
 - Follow-up TODOs: none
 -->
 # Copilot North Star Constitution
@@ -172,7 +168,11 @@ The agent that writes a change never reviews it. Every pull request gets Copilot
 spec-conformance reviewer (a separate agent that checks the change against `spec.md`, `plan.md`,
 `tasks.md`, and this constitution), and deterministic CI checks, including `SDD gates`, which
 reads `gates.md`, and `Project checks`, which runs the validator. Reviewer findings are fixed, or a
-human explicitly dismisses them with a reason.
+human explicitly dismisses them with a reason. One exception: after its single batch of fixes,
+review triage may record an agent reviewer's finding as a follow-up. The pull request must list
+that finding, so the maintainer who decides the merge sees it. The exception never covers a
+person's comment, or a finding that reports a wrong result (including a wrong merge or review
+decision), a security hole, or a broken main flow.
 
 ### D6. Secure Supply Chain
 Use Agents secrets and variables for agent sessions and Actions secrets for workflows, with
@@ -226,4 +226,4 @@ set. Complexity and deviations MUST be justified in writing. Runtime guidance fo
 contributors lives in `.github/` and `.specify/`; where it conflicts with this constitution, the
 constitution wins.
 
-**Version**: 1.6.0 | **Ratified**: 2026-11-13 | **Last Amended**: 2026-12-13
+**Version**: 1.7.0 | **Ratified**: 2026-11-13 | **Last Amended**: 2026-12-24

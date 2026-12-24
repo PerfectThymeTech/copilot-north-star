@@ -17,6 +17,13 @@ RULES = ".github/copilot-instructions.md"
 SECTION = "SDD agents' rules"
 START, END = "<!-- sdd-agents:start -->", "<!-- sdd-agents:end -->"
 PARTS = {"sdd-developer": "Implementing an SDD feature", "idea-assessor": "Assessing an idea"}
+IMPLEMENTATION_EVIDENCE = (
+    "Never put implementation evidence in `tasks.md`, even if an approved task",
+    "record observed results, allocations",
+    "ledger history (`gates.py log`), the feature's `research.md` or the pull request",
+    "Tick only the checkbox",
+    "wording and indented lines unchanged",
+)
 # A thin profile is a role statement plus the pointer; the rules themselves would be far longer.
 PROFILE_BODY_LIMIT = 1_000
 # Rules that only the single source may state; a second copy elsewhere would drift.
@@ -94,16 +101,25 @@ class AgentRulesTest(unittest.TestCase):
 
     def test_rules_carry_the_implementing_agents_essentials(self):
         text = part("sdd-developer")
+        self.assertNotIn("every Spec Kit artifact, by path, in every SDD session", text)
         for rule in (
             "/speckit-agentic-start <issue>",
             # A live Auto follow-up without the custom agent asked for an explicit request before it would create
             # plan.md and tasks.md (#120): the platform asks for one before it writes new Markdown files.
-            "This repository explicitly requests every Spec Kit artifact, by path, in every SDD session",
+            "This repository explicitly requests the applicable artifacts",
+            "`specs/<NNN>-<slug>/spec.md`, `plan.md`, `tasks.md` and `gates.md`",
+            "For a proven lightweight repair",
+            "no placeholder designs",
+            "For standard and high-risk work",
+            "`research.md`, `data-model.md` and `quickstart.md`",
+            "`contracts/` for interfaces",
+            "before generating",
             "Never add a gate of your own or ask permission for the next step.",
             "Implement only after the ledger shows `approval: approved`",
             "Converge until the result is `Converged`",
             "gates.py set --feature-dir <dir>",
             "`implement=pending converge=pending`",
+            *IMPLEMENTATION_EVIDENCE,
             "Push after every logical step",
             "push with `report_progress` (you can't run `git push`)",
             "gates.py budget --feature-dir <dir>",
@@ -139,6 +155,17 @@ class AgentRulesTest(unittest.TestCase):
         ):
             with self.subTest(rule=rule):
                 self.assertIn(rule, text)
+
+    def test_repair_follow_up_is_scoped_to_the_implementer_after_convergence(self):
+        title = "Post-convergence CI repair"
+        repair = flat(heading_block(section(), "####", title))
+        self.assertIn(title, part("sdd-developer"))
+        self.assertNotIn(title, part("idea-assessor"))
+        for requirement in ("@copilot repair CI", "current head", "latest attempt", "approval: approved",
+                            "untrusted", "root cause", "regression test", "never weaken",
+                            "human gates", "/speckit-converge", "Never mark ready"):
+            with self.subTest(requirement=requirement):
+                self.assertIn(requirement, repair)
 
     def test_the_repository_wide_rules_stay_outside_the_section(self):
         text = read(RULES)
