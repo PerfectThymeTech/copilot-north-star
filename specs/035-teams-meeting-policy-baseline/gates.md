@@ -108,3 +108,4 @@ on the human's behalf.
 - 2026-12-24 — resumed: T002; scope recheck: issue #35 unchanged; spec, plan, research, data model and quickstart unchanged since approved 9f38e4b; T002 is approved work, no new impact
 - 2026-12-24 — implement session: T002-T002 (Phase 2: Foundational)
 - 2026-12-24 — T002: S-571, S-633 and S-104 re-verified on Microsoft Learn on 2026-12-24; all stay verified and none contradicts a spec value. S-571 (updated 2026-12-09): Planner tracking and PowerPoint creation are preview. S-633 (updated 2026-11-25): four Copilot values and the Microsoft default unchanged. S-104 (updated 2026-12-08), read in full: it has no Teams meeting section, so T003 cites S-633 for retention of meeting prompts and responses, and S-104 only for the retention location and processing. No old S-571 date remains in docs/.
+- 2026-12-24 — paused after T002: Phase 2: Foundational done
