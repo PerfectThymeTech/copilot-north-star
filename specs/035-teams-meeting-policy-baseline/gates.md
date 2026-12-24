@@ -1,7 +1,7 @@
 ---
 feature: 035-teams-meeting-policy-baseline
 issue: 35
-awaiting: human
+awaiting: agent
 clarify: passed
 clarify_rounds: 4
 plan: done
@@ -9,9 +9,9 @@ tasks: done
 analyze: passed
 analyze_passes: 7
 accepted_risks: 0
-approval: pending
-approved_by:
-implement: pending
+approval: approved
+approved_by: marvinbuss
+implement: in-progress
 converge: pending
 converge_passes: 1
 converge_gap_passes: 0
@@ -147,3 +147,6 @@ on the human's behalf.
 - 2026-12-24 — answered P60-A6 list (Q38) is kept in dc834ca; questions.md now holds Q39
 - 2026-12-24 — analyze pass 7 at e56d40d: one full sweep of 17 requirements, 16 edge cases, 5 success criteria, data model rules, contributing steps, constitution and 14 tasks; no findings. analyze passed after 7 pass(es); waiting for approval
 - 2026-12-24 — posted Q39: approval of the corrected design, with every change since 9f38e4b; issuecomment-8043504015 is not counted as the approval
+- 2026-12-24 — approved for implementation by @marvinbuss (PR #60 issuecomment-8046786399): explicit approve and Q39 A for design revision a0adfeb, covering the consent facts, the limits on recordings by other companies, the rollback and the decision log. Policy values stay the same. Posted by the Copilot app from his account; the comment says he was asked directly and made this decision
+- 2026-12-24 — compared issue #35, the approval comment, the approved design at a0adfeb and the full diff: spec, plan, tasks, data model, research and quickstart unchanged since approval; T014 and T015 cover the remaining corrections; scope and high-risk track unchanged; no unchecked checklist item
+- 2026-12-24 — implement session: T014–T015 (Phase 7: Review corrections)

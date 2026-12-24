@@ -2,7 +2,7 @@
 feature: 035-teams-meeting-policy-baseline
 gate: analyze
 round: 7
-status: open
+status: answered
 ---
 
 # Open questions: approval of the corrected design
