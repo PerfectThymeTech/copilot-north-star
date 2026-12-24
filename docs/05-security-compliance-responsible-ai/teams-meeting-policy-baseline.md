@@ -89,7 +89,7 @@ What the values above mean in a meeting, by the organizer's population. Learn ha
 
 ### Teams policy register: configuration
 
-Paths are in the Teams admin center unless the cell names another one. Teams Reader is the role for checking values; the Role column gives the least-privileged role that changes them [S-632]. All cmdlets take `-Identity <policy>`.
+Paths are in the Teams admin center unless the cell names another one. Teams Reader is the role for checking values; the Role column gives the least-privileged role that changes them [S-632]. For `Set-CsTeamsMeetingPolicy`, `Set-CsTeamsEventsPolicy`, and `Set-CsTeamsCallingPolicy`, add `-Identity <policy>` to select the policy.
 
 | Setting | Admin center path | PowerShell | Role | License | Status | Sources |
 |---|---|---|---|---|---|---|
@@ -105,8 +105,8 @@ Paths are in the Teams admin center unless the cell names another one. Teams Rea
 | Call transcription | Voice > Calling policies > Transcription | `Set-CsTeamsCallingPolicy -AllowTranscriptionForCalling $false` | Teams Communications Administrator | Teams | GA; 1:1 calls; verified 2026-12-24 | [S-675], [S-695] |
 | Call recording | Voice > Calling policies > Cloud recording for calling | `Set-CsTeamsCallingPolicy -AllowCloudRecordingForCalls $false` | Teams Communications Administrator | Teams | GA; 1:1 calls; verified 2026-12-24 | [S-675], [S-695] |
 | Call recording consent | Voice > Calling policies > Require participant agreement for recording and transcription | `Set-CsTeamsCallingPolicy -ExplicitRecordingConsent Enabled` (both groups) or `Disabled` (Global) | Teams Communications Administrator | Teams | Conflicting: the call recording page documents it, the cmdlet reference says it isn't released. Set it and test it; verified 2026-12-24 | [S-675], [S-695] |
-| Sensitive meeting template | Meetings > Meeting templates (create it and lock *Allow Copilot*), then Meetings > Meeting template policies (set it as the default) | Creating a template: not documented on Learn. Assigning its policy: `Grant-CsTeamsMeetingTemplatePermissionPolicy` | Teams Communications Administrator; Learn doesn't name template policies in its role table (2026-12-24) | Teams Premium for each organizer who uses it | GA; visible within 24 hours; verified 2026-12-24 | [S-680], [S-681], [S-683], [S-700] |
-| Facilitator | Teams apps > Manage apps > Facilitator > Availability > Edit availability > Specific users or groups | `Update-M365TeamsApp` | Teams Administrator | Microsoft 365 Copilot, an eligible Microsoft 365 base license and Teams | GA; Planner tracking and PowerPoint creation are preview; availability changes take up to 24 hours, rarely up to six days; verified 2026-12-24 | [S-571], [S-690] |
+| Sensitive meeting template | Meetings > Meeting templates (create it and lock *Allow Copilot*), then Meetings > Meeting template policies (set it as the default) | Creating the template and locking the option: not documented on Learn. Set the default in an existing policy with `Set-CsTeamsMeetingTemplatePermissionPolicy -Identity <template-policy> -DefaultMeetingTemplateId customtemplate_<template-guid>`. Assign it with `Grant-CsTeamsMeetingTemplatePermissionPolicy -PolicyName <template-policy> -Group <sensitive-roles-group-id> -Rank 1`. | Teams Communications Administrator; Learn doesn't name template policies in its role table (2026-12-24) | Teams Premium for each organizer who uses it | GA; visible within 24 hours; verified 2026-12-24 | [S-680], [S-681], [S-683], [S-700], [S-703] |
+| Facilitator | Teams apps > Manage apps > Facilitator > Availability > Edit availability > Specific users or groups | `Update-M365TeamsApp -Id <Facilitator-app-id> -AppAssignmentType UsersAndGroups -OperationType Add -Groups <Facilitator-group-id>`. This adds to the list; remove other inclusions as described below. | Teams Administrator | Microsoft 365 Copilot, an eligible Microsoft 365 base license and Teams | GA; Planner tracking and PowerPoint creation are preview; availability changes take up to 24 hours, rarely up to six days; verified 2026-12-24 | [S-571], [S-690], [S-702] |
 | AI-generated meeting notes | Not stated on Learn (2026-12-24) | `Set-SPOTenant -IsCollabMeetingNotesFluidEnabled $true` | SharePoint Administrator | Microsoft 365 Copilot to start Facilitator | GA; tenant-wide, with no group scope; verified 2026-12-24 | [S-571], [S-615] |
 | Copilot custom dictionary | Linked: [Copilot settings register](./copilot-settings-baseline.md#copilot-settings-register-values), in the Microsoft 365 admin center | Not documented on Learn | AI Administrator | Microsoft 365 Copilot | Linked; verified 2026-12-24 | [S-486], [S-583] |
 
@@ -161,11 +161,11 @@ Facilitator writes shared AI notes in a meeting, even when no transcript is save
 
 To set it up:
 
-1. Create `<Facilitator group>`. Teams has no exclusion list for app availability [S-690], so the group itself must be right.
-2. Leave out everyone in the sensitive roles group and every region the works council hasn't cleared.
-3. In the Teams admin center, make the Facilitator app available to `<Facilitator group>` only. Until you do, it's allowed for everyone.
-4. Wait up to 24 hours. Then test with a sensitive-role user: they must not be able to start Facilitator.
-5. Before each wave, add its licensed users, then repeat the test.
+1. Before granting access, confirm that *Loop experiences in Teams* for Facilitator in meetings is on [S-571] and that the tenant-wide AI-generated meeting notes setting is on as listed in the register.
+2. Create `<Facilitator group>`, leaving out everyone in the sensitive roles group and every region the works council hasn't cleared. Teams has no exclusion list for app availability [S-690], so the group itself must be right.
+3. In the Teams admin center, select *Specific users or groups* and leave only `<Facilitator group>` in the availability list. Remove all other user and group inclusions. If using PowerShell, add the group with the command in the register, then use `Update-M365TeamsApp -Id <Facilitator-app-id> -AppAssignmentType UsersAndGroups -OperationType Remove` with `-Users <other-user-ids>` and/or `-Groups <other-group-ids>` for any remaining inclusions [S-690], [S-702]. Verify that the group is the only entry.
+4. Allow time for changes to reach users (typically up to 24 hours; see the configuration table). Test that an eligible group member can start Facilitator and see the shared notes, and that a sensitive-role user can't start it.
+5. Before each wave, add its eligible licensed users, then repeat the tests.
 
 ### What Teams keeps after a meeting or call
 
@@ -363,3 +363,5 @@ flowchart LR
 - [S-699] Grant-CsTeamsMeetingPolicy: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/grant-csteamsmeetingpolicy
 - [S-700] Grant-CsTeamsMeetingTemplatePermissionPolicy: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/grant-csteamsmeetingtemplatepermissionpolicy
 - [S-701] Overview and configuration of voice and face enrollment: https://learn.microsoft.com/en-us/microsoftteams/rooms/voice-and-face-recognition
+- [S-702] Update-M365TeamsApp: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/update-m365teamsapp
+- [S-703] Set-CsTeamsMeetingTemplatePermissionPolicy: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/set-csteamsmeetingtemplatepermissionpolicy
