@@ -1,9 +1,9 @@
 ---
 feature: 035-teams-meeting-policy-baseline
 issue: 35
-awaiting: human
+awaiting: agent
 clarify: in-progress
-clarify_rounds: 2
+clarify_rounds: 3
 plan: pending
 tasks: pending
 analyze: pending
@@ -53,3 +53,5 @@ on the human's behalf.
 - 2026-12-24 — clarify round 2: 6 answered, 0 deferred
 - 2026-12-24 — round 2 rescan: intelligent recap without a saved transcript and Facilitator for sensitive roles have no value; both affect privacy, so they go to round 3
 - 2026-12-24 — clarify round 3: 2 question(s) posted as P60-C3 (spec revision 044f016)
+- 2026-12-24 — resumed from PR comment 8032746267 (P60-C3); compared issue #35 with the spec and full diff: scope and high-risk track unchanged
+- 2026-12-24 — clarify round 3: 2 answered, 0 deferred
