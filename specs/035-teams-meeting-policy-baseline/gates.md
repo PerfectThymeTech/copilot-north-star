@@ -61,3 +61,5 @@ on the human's behalf.
 - 2026-12-24 — clarify round 4: 2 answered, 0 deferred (P60-C4, PR #60 comment 8034684471)
 - 2026-12-24 — round 4 rescan: 3 gaps (Q22 expiry, Q23 regulated group membership, Q24 voice and face enrollment) recorded with the recommended option, decided by @marvinbuss's advance acceptance in PR #60 comment 8034684471
 - 2026-12-24 — clarify passed after 4 round(s); fresh scan found no remaining questions
+- 2026-12-24 — spec corrected while planning: the Q23 regulated regions group covers every user, licensed or not, because the meeting value follows the organizer; roles for Facilitator and AI-generated notes and group assignment limits added. clarify reopened
+- 2026-12-24 — clarify passed: Q23 stays the recommended option under the advance acceptance in PR #60 comment 8034684471; no other gap found
