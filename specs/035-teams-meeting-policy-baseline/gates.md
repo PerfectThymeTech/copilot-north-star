@@ -15,7 +15,7 @@ implement: done
 converge: converged
 converge_passes: 1
 converge_gap_passes: 0
-review_rounds: 2
+review_rounds: 3
 updated: 2026-12-24
 ---
 
@@ -137,3 +137,4 @@ on the human's behalf.
 - 2026-12-24 — Review verification: documentation validator reported 0 failures and 0 warnings on the matching docs patch; static V1/V2/V3/V5/V6/V8/V11/V12/V13/V14/V15 scenarios checked (V8 text and SVG outcome labels, no new render). No tenant commands or meeting tests run. Approval and scope unchanged; consent wording and D2 chronology remain open for maintainer reconciliation.
 - 2026-12-24 — Post-triage gates.py check: missing evidence: current scope. The stored final-reassessment snapshot matches the starting PR head but not the changed documentation; fresh convergence is needed on the review patch. No gate state was changed.
 - 2026-12-24 — review round 2: 0 applied, 0 rejected, 3 escalated; 1 follow-up (Facilitator note access after labeling)
+- 2026-12-24 — review round 3: 0 applied, 0 rejected, 4 escalated
