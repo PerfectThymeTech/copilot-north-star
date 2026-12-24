@@ -11,7 +11,7 @@ analyze_passes: 6
 accepted_risks: 0
 approval: approved
 approved_by: marvinbuss
-implement: pending
+implement: in-progress
 converge: pending
 converge_passes: 0
 converge_gap_passes: 0
@@ -102,3 +102,5 @@ on the human's behalf.
 - 2026-12-24 — approval question Q38 posted as P60-A6 on design revision 9f38e4b
 - 2026-12-24 — approved for implementation by @marvinbuss (PR #60 issuecomment-8039543225): explicit approve and P60-A6 Q38 A for design revision 9f38e4b, confirming Q22, Q23, Q24 and Q34 and the Q28 to Q37 answers. Posted by the Copilot app from his account; the comment says he was asked directly and made this decision
 - 2026-12-24 — compared issue #35, the approval comment, the approved design at 9f38e4b and the full diff: spec, plan, tasks, data model, research and quickstart unchanged since approval; scope and high-risk track unchanged; no unchecked checklist item
+- 2026-12-24 — implement session: T001-T001 (Phase 1: Setup)
+- 2026-12-24 — T001: clean start on main 39548f5 (0 commits behind). validate-docs.ps1 reports 0 failures and 0 warnings before any change. Highest IDs in use: S-673, DR-152, D-05-26. DR-153, S-674, D-05-27 and D-05-28 are free, and no other open pull request adds content (only Dependabot #58), so later tasks keep the planned IDs. The new page does not exist yet

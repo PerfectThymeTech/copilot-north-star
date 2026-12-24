@@ -12,7 +12,7 @@ the ledger history or on the pull request, never in this file. "The page" is
 
 ## Phase 1: Setup
 
-- [ ] T001 Confirm a clean start and the next free source, decision and diagram IDs in `docs/12-appendix/source-register.md`, `docs/12-appendix/decision-log.md` and `docs/12-appendix/diagram-index.md`; log the result with `gates.py log`. If DR-153, S-674, D-05-27 or D-05-28 is taken, use the next free one in every later task. (FR-013, FR-015, FR-017)
+- [X] T001 Confirm a clean start and the next free source, decision and diagram IDs in `docs/12-appendix/source-register.md`, `docs/12-appendix/decision-log.md` and `docs/12-appendix/diagram-index.md`; log the result with `gates.py log`. If DR-153, S-674, D-05-27 or D-05-28 is taken, use the next free one in every later task. (FR-013, FR-015, FR-017)
   Check: `pwsh -File tools/validate-docs.ps1` reports 0 failures before any change.
 
 ## Phase 2: Foundational
