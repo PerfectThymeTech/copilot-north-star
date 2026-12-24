@@ -13,7 +13,7 @@ These are Markdown records, not tenant objects. The values come from
 | Setting rationale: setting name | Why, trade-off, deviate when, approver, privacy and retention. One line each. |
 | Meeting outcome: meeting value | Results: organizer default, can the organizer change it, transcript saved, Copilot during, Copilot after. Three rows. |
 | Facilitator stage: stage | Availability for each population, at Foundation, Controlled pilot, Production and Scale. |
-| Employee message | Fields: subject, audience, body, call to action, owner, like the other eight templates. Must mention the organizer rule; that people are muted when recording or transcription starts and are asked when they unmute, use the camera or share content; that room and video devices are only notified; and that another organization can still record. |
+| Employee message | Fields: subject, audience, body, call to action, owner, like the other eight templates. Must mention the organizer rule; that people are muted when recording or transcription starts and are asked when they unmute, use the camera or share content; that Teams Rooms, supported third-party video devices and dial-ins to one-to-one calls are consented automatically and only notified when participant agreement applies; and that another organization can still record. |
 
 ## Settings
 

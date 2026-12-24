@@ -40,7 +40,7 @@ The platform owner configures the Teams policies from this page before each adop
 - **Mixed meetings**: the organizer's values apply to the whole meeting. To start a recording or a transcript, a person also needs permission in their own policy [S-677], [S-678].
   - An employee from a works council region, or in a sensitive role, who joins a general workforce meeting gets that organizer's setting. Its default saves a transcript once transcription starts.
   - Participant agreement also follows the organizer [S-679]. It is On in all three policies. When recording or transcription starts, everyone except the person who started it is muted, with camera and content sharing off. That employee is asked to agree only when they want to unmute, use the camera or share content; *No* gives a view-only meeting.
-  - Not everyone gets that question. Teams Rooms and third-party video devices, and phones in 1:1 calls, are consented automatically and only notified [S-679].
+  - Teams automatically records agreement and only sends a notification for Teams Rooms and supported third-party video devices. The same applies to people who join a one-to-one call by phone if participant agreement applies to that call. People who dial into a meeting or group call by phone are asked to agree when participant agreement applies [S-679].
   - The reverse holds too: a general workforce attendee gets the stricter values of a regulated-region organizer.
   - A meeting organized outside the organization follows that organization's settings.
 

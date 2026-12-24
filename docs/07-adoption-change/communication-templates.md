@@ -153,7 +153,7 @@ Recording and transcripts
 - Organized by <sensitive roles>: recording and transcription in Teams are off.
 - These settings cover our own recordings. If someone from another company joins, that company may have to record the meeting or call for compliance, and our settings can't stop it. Organizers and presenters are notified and can remove that person.
 - When someone starts recording or transcription in our meetings, everyone else is muted, with cameras and sharing off. You are asked to agree when you want to speak, turn on your camera or share content. If you answer No, you can only watch and listen.
-- Meeting room and video devices are only notified. If you join through a room's device, you aren't asked individually.
+- Teams automatically records agreement and only sends a notification for Teams Rooms and supported third-party video devices. If you join through a room's device, you aren't asked individually.
 - Meetings organized by another company follow that company's settings.
 
 What can be kept without a transcript
@@ -165,8 +165,8 @@ Who sees what you ask
 - What you ask Facilitator, and its answers, are in the meeting chat for everyone in the meeting from our organization.
 
 Calls
-- One-to-one calls: Copilot can be used, but you can't record or transcribe the call, and what you ask Copilot isn't saved after it. Someone at another company can still record the call if their company allows it.
-- Group calls: Copilot can be used. Recording and transcription follow the meeting settings, so a group call can be recorded or transcribed.
+- One-to-one calls: Copilot can be used, but you can't record or transcribe the call, and what you ask Copilot isn't saved after it. Someone at another company can still record the call if their company allows it. If participant agreement applies to a one-to-one call you join by phone, Teams automatically records your agreement and only sends a notification.
+- Group calls: Copilot can be used. Recording and transcription follow the meeting settings, so a group call can be recorded or transcribed. If you dial into a meeting or group call by phone, Teams asks you to agree when participant agreement applies.
 
 If you organize a meeting
 - If the Copilot setting isn't locked, open the meeting options and set it to Off. This also turns off recording and transcription in Teams, but not another company's compliance recording. With the locked sensitive meeting template, you can't select Off: the setting stays at "Only during the meeting." If your meeting policy allows transcription and someone starts it, Copilot can also be used after the meeting.
