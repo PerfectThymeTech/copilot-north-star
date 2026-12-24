@@ -51,3 +51,4 @@ on the human's behalf.
 - 2026-12-24 — clarify round 2: 6 question(s) posted (presentation P60-C2, spec revision 49f140c): Q12 to Q17; Q17 replaces the meeting half of Q6
 - 2026-12-24 — resumed from PR comment 8031545409 (P60-C2); compared issue #35 with the spec and full diff: scope and high-risk track unchanged
 - 2026-12-24 — clarify round 2: 6 answered, 0 deferred
+- 2026-12-24 — round 2 rescan: intelligent recap without a saved transcript and Facilitator for sensitive roles have no value; both affect privacy, so they go to round 3
