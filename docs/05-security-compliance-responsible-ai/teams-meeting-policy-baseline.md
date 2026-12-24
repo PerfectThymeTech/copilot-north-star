@@ -208,12 +208,14 @@ This page doesn't set retention periods for Purview. Section 05 has the [retenti
 
 Finish all steps **at least two working days before the first adoption wave**.
 
-1. **Export** the current meeting, events, calling and meeting template policies and their assignments. You need them for recovery.
-2. **Create** the custom policies for both groups with the values above. Don't change Global yet.
-3. **Assign both groups**, sensitive roles at rank 1 and regulated regions at rank 2, for every policy type. Use the `Grant` cmdlets, for example `Grant-CsTeamsMeetingPolicy -Group <group-id> -PolicyName <policy> -Rank 1` [S-699]. `New-CsGroupPolicyAssignment` will be deprecated [S-696].
+1. **Export** the current meeting, events and calling policies and their assignments. If you're rolling out the sensitive meeting template, also export the meeting template policies and their assignments. You need these exports for recovery.
+2. **Create** custom meeting, events and calling policies for both groups with the values above. If using the sensitive meeting template, create it and set it as the default in a custom meeting template policy for sensitive roles only. Don't change Global yet.
+3. **Assign both groups** their meeting, events and calling policies, sensitive roles at rank 1 and regulated regions at rank 2. Use the `Grant` cmdlets, for example `Grant-CsTeamsMeetingPolicy -Group <group-id> -PolicyName <policy> -Rank 1` [S-699]. `New-CsGroupPolicyAssignment` will be deprecated [S-696]. If using the sensitive meeting template, assign its policy only to the sensitive roles group at rank 1, using the command in the register.
 4. **Remove conflicting direct assignments** once the group assignments have completed. A direct assignment wins over every group.
 5. **Confirm both groups**, as described in the next section.
 6. **Change Global last**, and only after both groups are confirmed.
+
+**Without Teams Premium:** use the policy-only fallback. Skip the template export, creation, assignment and confirmation; still apply and confirm the meeting, events and calling policies.
 
 **Why Global comes last.** Microsoft recommends setting Global first [S-687]. This baseline differs on purpose: a group assignment can take 24 hours or more to reach everyone [S-688]. If Global changed first, people in the stricter groups would run on the general workforce values until then, for example with recording on.
 
@@ -228,8 +230,8 @@ Finish all steps **at least two working days before the first adoption wave**.
 
 ### Confirm the Teams policies
 
-1. In the Teams admin center, open Dashboard > Activity log. Every group assignment (meeting, events, calling and template) must show *Completed*, without errors and for the expected number of users.
-2. Look up one test user per group, if possible one whose direct assignment you removed: `Get-CsUserPolicyAssignment -Identity <user> -PolicyType TeamsMeetingPolicy` [S-697]. Repeat for the other policy types. The result must name the expected policy.
+1. In the Teams admin center, open Dashboard > Activity log. The meeting, events and calling assignments for each group must show *Completed*, without errors and for the expected number of users. Check the sensitive roles template assignment the same way only if it was made.
+2. Look up one test user per group, if possible one whose direct assignment you removed: `Get-CsUserPolicyAssignment -Identity <user> -PolicyType TeamsMeetingPolicy` [S-697]. Repeat for the other policy types assigned to that group. The result must name the expected policy.
 3. **If the log doesn't list an assignment, look up every member of that group.** Learn pages differ on whether the log includes assignments made with PowerShell [S-687], [S-689].
 4. After you change Global, look up a general workforce test user. The command returns nothing, which is correct: Global applies. Read the Global values directly, for example with `Get-CsTeamsMeetingPolicy -Identity Global` [S-698].
 5. Hold one test meeting per population. Check the organizer's default Copilot option and whether a transcript is saved.
