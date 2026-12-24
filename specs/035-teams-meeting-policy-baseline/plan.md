@@ -148,6 +148,8 @@ evidence are in `gates.md`.
 | `docs/05-…/index.md`, `copilot-settings-baseline.md`, `compliance-and-privacy.md` | Links; the register row stops deferring to #35 | FR-012 |
 | `docs/07-adoption-change/communication-templates.md`, `change-management.md` | Ninth template and a link to it; correct the "eight templates" wording | FR-012 |
 | `docs/12-appendix/` source register, decision log, diagram index, revalidation checklist, engineering projects | Sources, DR-153, two diagrams, 16 checklist items, gate comparison row | FR-013, FR-015, FR-017 |
+| `docs/12-appendix/traceability.md` | One paragraph after the component table that maps both diagrams to existing components; no new component. Ships with the page. | FR-013, FR-017 |
+| `docs/12-appendix/glossary.md` | Four terms: Facilitator, intelligent recap, sensitive roles group, regulated regions group. Ships with the page. | FR-005, FR-017 |
 | `docs/contributing.md` | One-home entry for the topic | FR-017 |
 
 IDs (DR-153, S-674 onward, D-05-27, D-05-28) are the next free ones on 2026-12-24

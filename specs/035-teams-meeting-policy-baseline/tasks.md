@@ -25,13 +25,17 @@ the ledger history or on the pull request, never in this file. "The page" is
 **Goal**: a platform owner can set up and assign one population from the page.
 **Independent test**: quickstart V1, V5, V6 and V9 to V11.
 
-- [ ] T003 [US1] Publish the page with the section 05 page structure and both diagrams, and make the new register check pass. (FR-001–006, FR-008–011, FR-013–016)
+- [ ] T003 [US1] Publish the page with the section 05 page structure and both diagrams, and make the new register check pass. (FR-001–006, FR-008–011, FR-013–017)
   - First add checks T1 to T4 and the checkbox half of T5 from `data-model.md` to `tools/validate-docs.ps1` and see T1 fail because the page is missing. Don't push that state.
-  - Write the population rules with the organizer rule for mixed meetings per `data-model.md` Population.membership, Population.maintainer and Population.rank, then the three tables for the 16 settings per Setting value.setting name, Setting value.value per population, Setting configuration.status, Setting configuration.sources, Setting rationale.approver and the remaining fields of those records. Use the values in FR-005, the interim recap value, the "conflicting" consent status and the "not stated on Learn" rule from `research.md` R5 to R7.
+  - Write the population rules, with the organizer rule for mixed meetings, per `data-model.md` Population.membership, Population.maintainer, Population.policy placeholder and Population.rank.
+  - Write the values table for the 16 settings per `data-model.md` Setting value.setting name, Setting value.Microsoft default, Setting value.value per population and Setting value.stages. Use the values in FR-005 and the interim recap value from `research.md` R7. Where Learn states no default, write "not stated on Learn (date)" per FR-003.
+  - Write the configuration table per `data-model.md` Setting configuration.setting name, Setting configuration.admin center path, Setting configuration.PowerShell cmdlet with parameter and value, Setting configuration.role, Setting configuration.license, Setting configuration.status with date and Setting configuration.sources. Use the "conflicting" consent status from `research.md` R6 and the "not stated on Learn" rule for roles from R5. Where Learn has no parameter, write "not documented on Learn".
+  - Write the rationale table per `data-model.md` Setting rationale.setting name, Setting rationale.why, Setting rationale.trade-off, Setting rationale.deviate when, Setting rationale.approver and Setting rationale.privacy and retention.
   - Write the assignment steps (export, create, both groups, direct assignments, confirm, Global last), how to confirm both groups and Global per `plan.md` Success and failure checks with the Activity log fallback (Q27), why the order differs from Microsoft's, the group limits, the test meeting and the recovery steps from `plan.md`, plus the locked template with its Teams Premium fallback and the Facilitator table per `data-model.md` Facilitator stage.stage and Facilitator stage.availability.
   - Add the Mermaid diagram, `docs/05-security-compliance-responsible-ai/diagrams/teams-meeting-policy-baseline.drawio.svg`, both rows in `docs/12-appendix/diagram-index.md`, and every newly cited page in `docs/12-appendix/source-register.md`. Embed only registered icons.
   - Add the "Teams policy register items" section with one checkbox per setting to `docs/12-appendix/revalidation-checklist.md`.
-  Check: the validator passes; the first four rows of the quickstart's failure table, and deleting one checkbox, each fail with the named check on a throwaway copy.
+  - Add a paragraph after the component table in `docs/12-appendix/traceability.md` that maps both diagrams to existing components, and add Facilitator, intelligent recap, the sensitive roles group and the regulated regions group to `docs/12-appendix/glossary.md`.
+  Check: the validator passes; the first four rows of the quickstart's failure table, and deleting one checkbox, each fail with the named check on a throwaway copy. The traceability view names both diagram IDs, and the glossary defines all four terms.
 - [ ] T005 [US1] Link the page from `docs/05-security-compliance-responsible-ai/index.md`, and point the "Copilot in Teams meetings" row of `docs/05-security-compliance-responsible-ai/copilot-settings-baseline.md` to it instead of issue #35. Add that link to check T5 in `tools/validate-docs.ps1`, and keep the row's own revalidation item in `docs/12-appendix/revalidation-checklist.md` consistent. (FR-012)
   Check: removing the settings register link on a throwaway copy fails T5, and a search of `docs/` finds no "#35" deferral.
 - [ ] T006 [US1] Record the decisions, rejected alternatives and consequences as one decision record in `docs/12-appendix/decision-log.md`, including the spec's Q22 to Q25 and Q27, and cite it from the page. Add the topic to the one-home table in `docs/contributing.md`. (FR-017)
@@ -68,11 +72,13 @@ the ledger history or on the pull request, never in this file. "The page" is
 
 T001 → T002 → T003 → T005 → T006 (the validator file is shared, so T003, T005, T009
 and T010 run one after another). T004 is retired: its work is in T003 (Q26).
-T007 can run alongside any task after T003. T008 → T009, then T010 → T011, then T012.
+T007 can run alongside T005 to T011 and must finish before T012 (Q30). After T006:
+T008 → T009, then T010 → T011, then T012.
 
 **Parallel example**: T007 with T006, because they edit different files.
 
 **Strategy**: US1 is the smallest useful version, but the pull request is merged
 only when all three stories are done. T003 is the largest task because the
 validator accepts a section 05 page only with both diagrams, their index rows and
-registered sources, and because the revalidation entries ship with the settings.
+registered sources, and because the revalidation entries, traceability view and
+glossary ship with the page.

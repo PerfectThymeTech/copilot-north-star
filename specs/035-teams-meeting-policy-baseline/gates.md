@@ -1,7 +1,7 @@
 ---
 feature: 035-teams-meeting-policy-baseline
 issue: 35
-awaiting: human
+awaiting: agent
 clarify: passed
 clarify_rounds: 4
 plan: done
@@ -81,3 +81,8 @@ on the human's behalf.
 - 2026-12-24 — plan updated for Q27: both groups are confirmed in the Activity log, with a member-by-member fallback; Global is read directly; members added before later waves are looked up one by one
 - 2026-12-24 — tasks updated for Q27: T003 names the confirmation steps, T006 records Q27, T012 runs V11; still 11 tasks
 - 2026-12-24 — analyze pass 3 on 572a0ab: 3 finding(s) posted as questions (F1 HIGH, G1 MEDIUM, O3 LOW; Q28 to Q30, presentation P60-A3). Round 2 (P60-A2) is preserved at 572a0ab
+- 2026-12-24 — resumed on the P60-A3 reply (PR #60 issuecomment-8038227279). Compared issue #35, the reply, the artifacts and the full diff: scope and high-risk track unchanged, no approved design yet
+- 2026-12-24 — analyze pass 3: 3 answered (@marvinbuss, PR #60 issuecomment-8038227279): Q28 A resolves F1, Q29 A resolves G1, Q30 A resolves O3. The comment comes from the maintainer's account and says his coordinating Copilot session posted it under his standing instruction to apply all recommended options. Applied as fixes only: no risk accepted, no policy value changed. It states that it is not implementation approval, so approval needs his own explicit reply. Frozen list P60-A3 at 218bbb9 (design revision 572a0ab)
+- 2026-12-24 — plan, tasks and analyze reopened: Q29 changes the plan's source table; Q28 and Q30 reword the tasks
+- 2026-12-24 — plan updated for Q29: traceability view and glossary ship with the page
+- 2026-12-24 — tasks updated: T003 names every field from the data model and adds the traceability view and glossary; T007 finishes before T012; still 11 tasks
