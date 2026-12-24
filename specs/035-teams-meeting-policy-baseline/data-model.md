@@ -1,7 +1,7 @@
 # Data model: Teams policy register
 
 These are Markdown records, not tenant objects. The values come from
-[FR-005](spec.md#functional-requirements); this file doesn't repeat them.
+[FR-005, FR-009 and FR-010](spec.md#functional-requirements); this file doesn't repeat them.
 
 ## Records
 
@@ -56,8 +56,9 @@ meeting*. No transcript can start, so Copilot then isn't available at all.
 
 ## State changes
 
-- **Rollout**: exported → custom policies created → Global set → groups assigned →
-  verified → wave starts. A failed check returns to group assignment.
+- **Rollout**: exported → custom policies created → groups assigned → conflicting direct
+  assignments removed → effective policies confirmed → Global changed → wave starts. A
+  failed check returns to group assignment, and Global stays unchanged until it passes.
 - **Intelligent recap**: interim value → target value once the tenant has the controls.
 - **Facilitator in a regulated region**: not available → cleared by the works council →
   added to the group with the region's wave.

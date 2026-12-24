@@ -21,7 +21,7 @@ Clarifications.
   roles also get a meeting template policy with the locked template as default.
 - **Rationale**: `Grant-CsTeamsMeetingPolicy`, `-CsTeamsCallingPolicy`,
   `-CsTeamsEventsPolicy` and `-CsTeamsMeetingTemplatePermissionPolicy` all accept
-  `-Group` and `-Rank`, and Microsoft recommends setting Global first.
+  `-Group` and `-Rank`, so only the stricter populations need an assignment.
 - **Consequence**: Global also reaches people without a Copilot license, so the
   regulated regions group holds every user in scope, licensed or not.
 - **Alternatives considered**: direct assignment (it silently beats every group and
@@ -29,17 +29,23 @@ Clarifications.
 
 ## R3. Assignment order and limits
 
-- **Decision**: assign both groups in the same change window as Global, at
-  Foundation, then re-check membership and effective policy before each wave.
-  Finish at least two working days before a wave.
+- **Decision** (Q25): at Foundation, assign both groups, remove conflicting direct
+  assignments once the group assignments have completed, confirm the effective
+  policies, and change Global last. Finish at least two working days before the first
+  wave, and re-check membership and effective policy before each later wave.
 - **Rationale**: once Global changes, a regulated-region organizer without a group
   assignment would get the general workforce values. Learn says propagation to large
-  groups can take 24 hours or more; two working days is a North Star margin.
+  groups can take 24 hours or more; two working days is a North Star margin. The Teams
+  admin center's Activity log shows when a group assignment is complete.
+- **Difference from Learn**: Microsoft recommends setting Global first, so that most
+  users are covered before exceptions are assigned. Here Global gets looser values than
+  the two groups, so the exceptions go first. The general workforce waits longer.
 - **Limits to state**: direct members only, no nested groups; groups with hidden
   membership can't be used; up to 50,000 users per group is recommended; at most 64
   groups per policy type.
-- **Alternatives considered**: assigning each group only when its wave starts (leaves
-  regulated users on Global until then).
+- **Alternatives considered**: Global first, with a warning (Q25 decided against it);
+  assigning each group only when its wave starts (leaves regulated users on Global
+  until then).
 
 ## R4. Facilitator scope
 

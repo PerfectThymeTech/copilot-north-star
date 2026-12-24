@@ -99,11 +99,13 @@ once transcription starts, and that attendees from stricter populations are
 covered by the organizer's setting. The page states both next to the values.
 
 Rollout: for the documentation, one squash merge. For tenants, the page gives this
-order: export the current policies; create the custom policies; set Global; assign
-the sensitive roles group at rank 1 and the regulated regions group at rank 2 in
-the same change window; remove conflicting direct assignments; then check
-membership and effective policy before each section 07 wave. Large groups can take
-24 hours or more, so assignment is complete at least two working days before a wave.
+order (Q25): export the current policies; create the custom policies; assign the
+sensitive roles group at rank 1 and the regulated regions group at rank 2; once the
+assignments have completed, remove conflicting direct assignments; confirm the
+effective policies; then change Global. Microsoft recommends Global first; the page
+says why this order differs. Large groups can take 24 hours or more, so all of this
+is complete at least two working days before the first section 07 wave. Membership
+and effective policies are checked again before each later wave.
 
 Success and failure checks: for one test user per population, `Get-CsUserPolicyAssignment`
 returns the expected policy, and a test meeting shows the expected organizer
@@ -111,9 +113,10 @@ default and transcript behavior. It has failed if a direct assignment wins, a
 nested-group member gets Global, or a sensitive role can start a transcript or
 Facilitator. The wave waits until these are fixed.
 
-Recovery: a git revert restores the documentation. In a tenant, reassign the
-exported policy or remove the group assignment, which returns users to the next
-rank or Global. Changes affect new meetings only: transcripts, recordings and
+Recovery: a git revert restores the documentation. In a tenant, undo the steps in
+reverse: restore the exported Global values first, then reassign the exported policy
+or remove the group assignment, which returns users to the next rank or Global.
+Changes affect new meetings only: transcripts, recordings and
 notes that already exist stay until they expire or are deleted, so the page tells
 the reader to pause the wave first.
 

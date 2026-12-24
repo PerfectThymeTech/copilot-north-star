@@ -1,7 +1,7 @@
 ---
 feature: 035-teams-meeting-policy-baseline
 issue: 35
-awaiting: human
+awaiting: agent
 clarify: passed
 clarify_rounds: 4
 plan: done
@@ -67,3 +67,9 @@ on the human's behalf.
 - 2026-12-24 — tasks created or updated
 - 2026-12-24 — analyze pass 1 started
 - 2026-12-24 — analyze pass 1: 3 finding(s) posted as questions (P60-A1: Q25 covers O1 and O2, Q26 covers C1); no CRITICAL or HIGH findings; 17 of 17 requirements and 5 of 5 success criteria have tasks; size within limits. The advance acceptance in comment 8034684471 covered the clarify rescan, so these are asked
+- 2026-12-24 — resumed on the P60-A1 reply (PR #60 issuecomment-8035686072). Compared issue #35, the reply, the artifacts and the full diff: scope and high-risk track unchanged, no approved design yet
+- 2026-12-24 — analyze pass 1: 2 answered (@marvinbuss, PR #60 issuecomment-8035686072): Q25 A (groups first, Global last) resolves O1 and O2; Q26 A (T004 moves into T003) resolves C1. He also confirmed Q22 to Q24 and stated that this is not approval to implement. Frozen list P60-A1 at 1444b75 (design revision 20c226c)
+- 2026-12-24 — clarify, plan, tasks and analyze reopened: Q25 changes FR-008, the plan and the design; Q26 changes the tasks
+- 2026-12-24 — clarify passed: rescan after Q25 found no remaining questions; FR-010 and FR-013 wording aligned with Q7 and Q9, no value changed; requirements checklist 16 of 16
+- 2026-12-24 — plan updated for Q25: groups first, Global last; recovery restores Global first
+- 2026-12-24 — tasks updated: T003 takes over T004 (Q26), T006 records Q25; T004 is retired, 11 tasks
