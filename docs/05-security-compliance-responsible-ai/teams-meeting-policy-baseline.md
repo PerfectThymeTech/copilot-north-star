@@ -257,7 +257,7 @@ Recovery affects new meetings only. Transcripts, recordings and notes that alrea
 ```mermaid
 flowchart LR
     accTitle: What a meeting policy value leads to
-    accDescr: Three rows, one per population. General workforce: assistant during and after the meeting, with a transcript saved once transcription starts. Regulated regions: only during the meeting, and no transcript unless someone starts one. Sensitive roles: only during the meeting, locked, and no transcript.
+    accDescr: Three rows, one per population. General workforce: the default is during and after and can change; the transcript is saved and the assistant works during and after once transcription starts. Regulated regions: the default is only during and can change; the assistant works during, and after only if a transcript is saved. Sensitive roles: the default is only during and is locked; transcription is off, so no transcript is saved and the assistant works only during.
     A1["General workforce<br/>Transcript saved by default"] --> A2["Organizer default:<br/>during and after<br/>(can change)"] --> A3{"Transcript saved?<br/>Yes, once transcription starts"} --> A4["During: yes, once transcription starts<br/>After: yes, from the transcript"]
     B1["Regulated regions<br/>No transcript needed"] --> B2["Organizer default:<br/>only during<br/>(can change)"] --> B3{"Transcript saved?<br/>No, unless someone starts one"} --> B4["During: yes<br/>After: no, unless a transcript is saved"]
     C1["Sensitive roles<br/>Transcription off, locked template"] --> C2["Organizer default:<br/>only during<br/>(locked)"] --> C3{"Transcript saved?<br/>No"} --> C4["During: yes<br/>After: no"]
@@ -267,7 +267,7 @@ flowchart LR
 
 **Caption**: Supports deciding which meeting policy value a population gets, by what it saves and when the assistant works.
 
-**Description**: In general workforce meetings, the assistant works during and after the meeting, because a transcript is saved once transcription starts. In regulated regions it works only during the meeting, and a transcript exists only if someone starts one. For sensitive roles, transcription is off and a template locks the choice. Every row follows the organizer, so attendees from another population get the organizer's row.
+**Description**: For the general workforce, the default is *During and after the meeting*. Once transcription starts, a transcript is saved and the assistant works during and after. For regulated regions, the default is *Only during the meeting*. The assistant works during, and after only if someone starts transcription and a transcript is saved. Both groups can change the default. For sensitive roles, the template locks the choice to *Only during the meeting* and the policy turns transcription off, so no transcript is saved and the assistant is unavailable afterward. Every row follows the organizer, so attendees from another population get the organizer's row.
 
 **Sources**: Facts only: [S-633], [S-678], [S-680].
 
