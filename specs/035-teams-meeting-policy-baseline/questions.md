@@ -1,28 +1,27 @@
 ---
 feature: 035-teams-meeting-policy-baseline
 gate: clarify
-round: 1
-status: answered
-presentation_id: P60-C1
+round: 2
+status: open
+presentation_id: P60-C2
 ---
 
-# Open questions: clarify round 1
+# Open questions: clarify round 2
 
-**Presentation ID: `P60-C1`** (spec revision `38a3fc3`)
+**Presentation ID: `P60-C2`** (spec revision `49f140c`)
 
 The agent paused because these decisions need a human. Answer them from any
 device (GitHub web, GitHub Mobile, VS Code, Copilot CLI, or the Copilot app):
 
 - **On the pull request**, add one comment that starts with `@copilot`, for
-  example: `@copilot P60-C1 Q1: A, Q2: recommended, Q5: B`. Include the
-  presentation ID `P60-C1`.
+  example: `@copilot P60-C2 Q17: A, Q12: recommended, Q13: B`. Include the
+  presentation ID `P60-C2`.
 - **In a live agent session**, answer in chat when the agent asks.
 
-Name any or all ready IDs (Q1–Q11) in one reply, across groups. Omitted items
-stay open. `Q2: yes` or `Q2: recommended` accepts the recommendation. Short
-answers allow five words. Write `defer Qn: <reason>` to defer a low-impact
-question; questions about scope, privacy, acceptance criteria and the visual
-structure can't be deferred.
+Name any or all ready IDs (Q12 to Q17) in one reply, across groups.
+Omitted items stay open. `Q12: yes` or `Q12: recommended` accepts the
+recommendation. Short answers allow five words. These questions set scope and
+privacy values, so they can't be deferred.
 
 Facts behind these questions are in the spec's
 [facts table](spec.md#facts-checked-during-specify-microsoft-learn-2026-12-24),
@@ -30,208 +29,119 @@ checked on Microsoft Learn on 2026-12-24.
 
 ## Ready
 
-**Group 1 (Q1–Q5)**
+**Group 1 (Q17, Q12, Q13, Q14, Q15)**
 
-## Q1: Page home
+## Q17: Participant agreement in mixed meetings (reopened)
 
-**Question:** Where should the Teams policy baseline live?
+**Question:** Now that mixed meetings are in scope, which meeting policies should ask participants to agree before a meeting is recorded or transcribed?
 
-Why it matters: Readers and the register link to one home, and the choice decides which section's conventions and diagram IDs apply.
+Why it matters: The prompt follows the organizer, so under your round 1 answer an employee from a works council region isn't asked when a general workforce meeting is transcribed, and those meetings save a transcript by default.
 
-**Recommended:** Option A: It is a privacy and retention decision; the settings register and identity baseline it links to are in section 05, and the settings baseline is already over 8,000 words.
+**Recommended:** Option A: It is the only option that asks these employees first in other people's meetings. The cost is a prompt in every recorded or transcribed meeting, and people who answer No can only watch.
 
 | Option | Description |
 | --- | --- |
-| A | New section 05 page next to the Copilot settings baseline |
-| B | New section in section 08 tenant and environments |
-| C | Extend the Copilot settings baseline page itself |
+| A | On in all three meeting policies; an organization without works council or regulated regions may turn it Off |
+| B | On for regulated regions and sensitive roles, Off for the general workforce |
+| C | Keep round 1: On for regulated regions only; the explanation tells employees they aren't asked elsewhere |
+| D | Keep round 1 for consent, but change the general workforce Copilot value (Q2) to On (Enabled), so no transcript is saved by default |
 | Short | Provide a different short answer (5 words) |
 
-Depends on: none. Covers: FR-001.
-Scope, premises and consequences: spec revision `38a3fc3`; Learn facts of 2026-12-24. Decides the page path, its diagram IDs and the links from sections 05 and 07.
+Depends on: none. Covers: FR-002, FR-005, mixed meetings edge case.
+Scope, premises and consequences: spec revision `49f140c`; Learn facts of 2026-12-24. Changes only the meeting half of Q6. Recording consent for calls stays as answered (regulated regions only). D would replace your Q2 answer.
 
-## Q2: Meeting Copilot, general workforce
+## Q12: Transcription for sensitive roles
 
-**Question:** Which meeting policy Copilot value should the Global policy (general workforce) use?
+**Question:** Should people in sensitive roles be able to transcribe meetings?
 
-Why it matters: This value applies to every licensed user without a custom policy and decides whether meeting transcripts are kept by default.
+Why it matters: The locked template from Q4 keeps Copilot to Only during the meeting, but with transcription On a licensed user can still start a transcript in that meeting.
 
-**Recommended:** Option A: Keeps the recap value that drives adoption while removing the enforced transcript, so organizers decide per meeting.
+**Recommended:** Option A: It closes most of the gap in Q4 while Copilot still works during the meeting. The cost is no recap or Copilot after the meeting for this group.
 
 | Option | Description |
 | --- | --- |
-| A | On with transcript saved by default (EnabledWithTranscriptDefaultOn): recap after meetings, organizers can opt out |
-| B | On (Enabled): Only during the meeting by default, organizers can save a transcript |
-| C | Keep Microsoft default (EnabledWithTranscript): transcript required, enforced |
-| D | Off (Disabled): organizers can still turn it on |
+| A | Off for sensitive roles: Copilot works during the meeting only |
+| B | On, with the template also limiting who can record and transcribe to organizers |
+| C | On, same as the general workforce |
 | Short | Provide a different short answer (5 words) |
 
-Depends on: none. Covers: FR-005.
-Scope, premises and consequences: spec revision `38a3fc3`; Learn facts of 2026-12-24. Sets the North Star value and rationale recorded in spec.md and the baseline page.
+Depends on: none. Covers: FR-002, FR-005, FR-009.
+Scope, premises and consequences: spec revision `49f140c`; Learn facts of 2026-12-24. Learn disagrees on whether another participant who can transcribe can still start one in these meetings; the page would show that conflict with its check date.
 
-## Q3: Meeting Copilot, works council or regulated regions
+## Q13: Meeting recording
 
-**Question:** Which meeting policy Copilot value should works council or regulated regions use?
+**Question:** Which populations should be able to record meetings?
 
-Why it matters: Works councils and regulators judge transcript retention; this is the variant the AI council can adjust per region.
+Why it matters: Recordings keep voice and video, which is more sensitive than a transcript, and Copilot doesn't need them.
 
-**Recommended:** Option A: No transcript is kept unless an organizer chooses it, which is the most defensible default for co-determination; the region's works council requirements are already a wave entry requirement (section 10).
-
-| Option | Description |
-| --- | --- |
-| A | On (Enabled): Only during the meeting by default; organizers may save a transcript |
-| B | Off (Disabled) until a works council agreement; organizers can still change it |
-| C | Same value as the general workforce |
-| Short | Provide a different short answer (5 words) |
-
-Depends on: none. Covers: FR-005.
-Scope, premises and consequences: spec revision `38a3fc3`; Learn facts of 2026-12-24. Sets the North Star value and rationale recorded in spec.md and the baseline page.
-
-## Q4: Meeting Copilot, sensitive roles and templates
-
-**Question:** How should Copilot be set for sensitive roles and meeting types (for example HR or board meetings)?
-
-Why it matters: HR, legal and board meetings carry the highest privacy risk, and only templates can lock the organizer option.
-
-**Recommended:** Option A: Only a locked template stops organizers from changing the option; Off in a policy is only a default that organizers can override.
+**Recommended:** Option A: Keeps the Microsoft default where the privacy risk is lowest and removes it where works councils or confidentiality matter most. The cost is that those groups need an exception to record training.
 
 | Option | Description |
 | --- | --- |
-| A | On (Enabled) policy plus Teams Premium templates locking Only during the meeting; policy-only fallback without Premium |
-| B | Off (Disabled) policy for sensitive roles, no templates |
-| C | Same value as the general workforce, no templates |
-| Short | Provide a different short answer (5 words) |
-
-Depends on: none. Covers: FR-005, FR-009.
-Scope, premises and consequences: spec revision `38a3fc3`; Learn facts of 2026-12-24. Option A needs Teams Premium for templates; the page gives a policy-only fallback without it.
-
-## Q5: Copilot in calls
-
-**Question:** Which calling policy Copilot and call transcription values should apply?
-
-Why it matters: Calls follow a separate calling policy, so without a value the Microsoft defaults apply silently.
-
-**Recommended:** Option A: Both are Microsoft defaults, so calls keep Copilot help without saving any transcript, which matches ad hoc call expectations.
-
-| Option | Description |
-| --- | --- |
-| A | Copilot On (Enabled), call transcription Off for all populations: Copilot only during calls, nothing retained |
-| B | Copilot On with call transcription On for the general workforce; Off for regulated regions and sensitive roles |
-| C | Copilot On for the general workforce; Copilot Off for regulated regions and sensitive roles |
-| Short | Provide a different short answer (5 words) |
-
-Depends on: none. Covers: FR-005.
-Scope, premises and consequences: spec revision `38a3fc3`; Learn facts of 2026-12-24. Sets the North Star value and rationale recorded in spec.md and the baseline page.
-
-**Group 2 (Q6–Q10)**
-
-## Q6: Recording and transcription consent
-
-**Question:** Should participants be asked to agree before recording and transcription (meeting participant agreement and call explicit recording consent)?
-
-Why it matters: Consent prompts are a common works council request and appear in the Purview audit log.
-
-**Recommended:** Option A: Consent is recorded in the Purview audit log where co-determination needs it, without adding a prompt to every meeting elsewhere.
-
-| Option | Description |
-| --- | --- |
-| A | Turn on for works council or regulated regions only; keep Microsoft default Off elsewhere |
-| B | Turn on for all populations |
-| C | Keep the Microsoft default Off everywhere |
+| A | On for the general workforce, Off for regulated regions and sensitive roles |
+| B | On for the general workforce and regulated regions, Off for sensitive roles |
+| C | Off for all populations |
+| D | On for all populations (Microsoft default) |
 | Short | Provide a different short answer (5 words) |
 
 Depends on: none. Covers: FR-002, FR-005.
-Scope, premises and consequences: spec revision `38a3fc3`; Learn facts of 2026-12-24. Option A or B adds a consent prompt before recording or transcription in the affected meetings and calls.
+Scope, premises and consequences: spec revision `49f140c`; Learn facts of 2026-12-24. Sets -AllowCloudRecording per population. The organizer and the person who records both need it On.
 
-## Q7: Facilitator by stage
+## Q14: Event recording and transcription
 
-**Question:** When should Facilitator be available?
+**Question:** How should recording and transcription be set for Teams events, such as webinars and town halls?
 
-Why it matters: Facilitator notes are stored as transcript data in OneDrive and the North Star already uses it for AI council notes.
+Why it matters: Events have their own policy, and by default they are recorded automatically and can be transcribed.
 
-**Recommended:** Option A: Matches the engineering projects use for council notes and the wave rollout; notes are transcript data, so regulated regions follow their entry requirement.
-
-| Option | Description |
-| --- | --- |
-| A | Foundation: AI council and program team only (engineering projects use); then each wave's licensed users; regulated regions after works council clearance |
-| B | Allowed for all licensed users from Foundation (Microsoft default) |
-| C | Blocked until a section 11 evaluation |
-| Short | Provide a different short answer (5 words) |
-
-Depends on: none. Covers: FR-010.
-Scope, premises and consequences: spec revision `38a3fc3`; Learn facts of 2026-12-24. Sets the North Star value and rationale recorded in spec.md and the baseline page.
-
-## Q8: Admin role
-
-**Question:** Which admin role should configure the Teams meeting and calling policies?
-
-Why it matters: The issue and the identity baseline name different roles; the page must name one least-privileged role.
-
-**Recommended:** Option A: The issue and the merged identity baseline disagree; least privilege and the existing identity baseline favor Teams Communications Administrator.
+**Recommended:** Option A: One rule per population is easier to explain and assign. The cost is that regulated regions and sensitive roles may need an exception for broadcast events.
 
 | Option | Description |
 | --- | --- |
-| A | Teams Communications Administrator, as the identity baseline already states |
-| B | Teams Administrator, as the issue states |
+| A | Same as each population's meeting values for recording and transcription |
+| B | Both On for all populations (Microsoft default) |
+| C | Transcription as in meetings, recording Off for all populations |
 | Short | Provide a different short answer (5 words) |
 
-Depends on: none. Covers: FR-014.
-Scope, premises and consequences: spec revision `38a3fc3`; Learn facts of 2026-12-24. Option B would contradict the identity baseline's role register and needs a correction there.
+Depends on: none. Covers: FR-002, FR-005.
+Scope, premises and consequences: spec revision `49f140c`; Learn facts of 2026-12-24. Also adds event recording to the settings in FR-002, which today lists only event transcription. A takes over whatever Q12 and Q13 decide.
 
-## Q9: Diagram structure and reading
+## Q15: Call recording
 
-**Question:** Should the diagrams read left to right as policy value, then organizer default option, then transcript saved, then Copilot during and after the meeting?
+**Question:** Which populations should be able to record 1:1 and phone calls?
 
-Why it matters: The diagram's structure decides what a reader sees at a glance about a policy value.
+Why it matters: Q5 keeps transcripts out of calls; a call recording would save the same conversation another way.
 
-**Recommended:** Option A: It is the reading the issue asks for: a reader follows one policy value to its outcome at a glance.
+**Recommended:** Option A: Matches your Q5 answer: Copilot helps during the call and nothing is kept. The cost is that teams that must record calls need an exception.
 
 | Option | Description |
 | --- | --- |
-| A | Yes: left-to-right decision flow as the issue describes, one row per North Star policy value |
-| B | A grid: policy values as columns, organizer options as rows, Copilot availability in cells |
-| C | One swimlane per population showing its policy and resulting experience |
+| A | Off for all populations |
+| B | On for the general workforce, Off for the others |
+| C | On for all populations, with consent in regulated regions |
 | Short | Provide a different short answer (5 words) |
 
-Depends on: none. Covers: FR-013, visual decision.
-Scope, premises and consequences: spec revision `38a3fc3`; Learn facts of 2026-12-24. Decides the layout of both diagrams and the spec's Visual decision line.
+Depends on: none. Covers: FR-002, FR-005.
+Scope, premises and consequences: spec revision `49f140c`; Learn facts of 2026-12-24. Sets -AllowCloudRecordingForCalls. Learn states no default on the pages read. Group calls follow the meeting policy, so Q13 decides those.
 
-## Q10: Diagram requirement
+**Group 2 (Q16)**
 
-**Question:** Are the two diagrams (generic and product-specific) required for this page?
+## Q16: People in two populations
 
-Why it matters: This records whether the diagram and its index entry are required deliverables.
+**Question:** Which policy should apply to a person who is both in a sensitive role and in a works council or regulated region?
 
-**Recommended:** Option A: The issue's acceptance criteria and the two-tier diagram convention in docs/contributing.md call for both.
+Why it matters: Teams applies only one meeting policy and one calling policy per person, chosen by group rank, so the losing policy's protections are dropped.
+
+**Recommended:** Option A: Needs no extra policy and never weakens a protection. The cost is that sensitive roles outside regulated regions also get the stricter regional values.
 
 | Option | Description |
 | --- | --- |
-| A | Required: both diagrams with legend, caption and sources |
-| B | Not required: the matrix table is enough |
+| A | Sensitive roles first, then regulated regions, then Global; the sensitive policies also take any stricter regional value, such as consent |
+| B | Regulated regions first, then sensitive roles, then Global |
+| C | A fourth, combined policy for people in both groups, ranked first |
 | Short | Provide a different short answer (5 words) |
 
-Depends on: none. Covers: FR-013, diagram decision.
-Scope, premises and consequences: spec revision `38a3fc3`; Learn facts of 2026-12-24. Recorded as the spec's Diagram decision line; B would drop both diagrams and their index entries.
-
-**Group 3 (Q11)**
-
-## Q11: User-facing explanation in section 07
-
-**Question:** Where in section 07 should the user-facing explanation of meeting and call Copilot behavior live?
-
-Why it matters: Change managers need one plain-language explanation for employees and works councils.
-
-**Recommended:** Option A: Change managers reuse templates; the works council link puts it where consultations start.
-
-| Option | Description |
-| --- | --- |
-| A | A short message template in communication templates, linked from the works council part of change management |
-| B | A paragraph in change management (works councils) only |
-| C | A section on the new baseline page, linked from section 07 |
-| Short | Provide a different short answer (5 words) |
-
-Depends on: none. Covers: FR-012.
-Scope, premises and consequences: spec revision `38a3fc3`; Learn facts of 2026-12-24. Decides which section 07 page gains the explanation and links.
+Depends on: none. Covers: FR-008, User Story 1.
+Scope, premises and consequences: spec revision `49f140c`; Learn facts of 2026-12-24. Fixes the group rank order FR-008 requires. With A, sensitive roles also get recording consent for calls, and participant agreement if regulated regions have it.
 
 ## Blocked
 
@@ -239,10 +149,12 @@ None.
 
 ## Settled
 
-- Custom dictionary owner and update process: settled by the one-home rule (`docs/contributing.md`); the Copilot settings register already owns it (platform owner, AI Administrator) and the baseline links there (FR-011). Not asked.
+- Q1 to Q5 and Q7 to Q11: option A each, @marvinbuss, [pull request comment](https://github.com/PerfectThymeTech/copilot-north-star/pull/60#issuecomment-8031215513), answered against [the frozen round 1 list](https://github.com/PerfectThymeTech/copilot-north-star/blob/9c8975dfef0f175af2ef87a6a905e825735195ec/specs/035-teams-meeting-policy-baseline/questions.md) (`P60-C1`, spec revision `38a3fc3`). Recorded in the spec's [Clarifications](spec.md#clarifications); the premises still hold.
+- Q6, calls half: recording consent for calls is On for regulated regions only (same comment). Q16 option A would extend it to sensitive roles.
+- Meeting transcription is On for the general workforce and regulated regions, and AI-generated meeting notes stay on: both follow from Q2, Q3 and Q7, as the spec's Clarifications explain. Not asked; say so in your reply if you disagree.
 
 ## Presentation record
 
 ```json
-{"gate": "clarify", "revision": "38a3fc3", "presentation_id": "P60-C1", "ready_ids": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "Q9", "Q10", "Q11"], "prior_ids": []}
+{"gate": "clarify", "revision": "49f140c", "presentation_id": "P60-C2", "ready_ids": ["Q17", "Q12", "Q13", "Q14", "Q15", "Q16"], "prior_ids": ["P60-C1"]}
 ```
