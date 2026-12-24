@@ -15,7 +15,7 @@ implement: done
 converge: converged
 converge_passes: 2
 converge_gap_passes: 0
-review_rounds: 6
+review_rounds: 7
 updated: 2026-12-24
 ---
 
@@ -163,3 +163,4 @@ on the human's behalf.
 - 2026-12-24 — review round 6: 4 applied, 0 rejected, 0 escalated; all four were maintainer decisions
 - 2026-12-24 — Review verification: documentation validator passed with 0 failures and 0 warnings on the four-fix patch. Reader walkthroughs V4, V5, V11, V13 and V16 passed statically; remaining conflicts, inconclusive controls and stale Global values block the wave. No Teams tenant was used. Validator, workflow wrapper and restored paths matched the starting head; spec, plan and tasks unchanged.
 - 2026-12-24 — Merge gate remains open: gates.py check, including with --through implementation, reports missing evidence: current scope. The final reassessment at 55041b0 covers the starting documentation but not the four changed docs paths in this round. A fresh full convergence pass on the updated branch is required before merge.
+- 2026-12-24 — review round 7: 0 applied, 0 rejected, 5 escalated
