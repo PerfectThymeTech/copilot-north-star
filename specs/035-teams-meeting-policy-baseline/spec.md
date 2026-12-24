@@ -81,7 +81,7 @@ Round 1, presentation `P60-C1`, spec revision `38a3fc3`. @marvinbuss answered op
 - Q3: Which meeting policy Copilot value should works council or regulated regions use? → A: On (`Enabled`), *Only during the meeting* by default; organizers may save a transcript. Covers: FR-005.
 - Q4: How should Copilot be set for sensitive roles and meeting types? → A: On (`Enabled`) plus Teams Premium templates that lock *Only during the meeting*; policy-only fallback without Premium. Covers: FR-005, FR-009.
 - Q5: Which calling policy Copilot and call transcription values should apply? → A: Copilot On (`Enabled`) and call transcription Off for all populations. Covers: FR-005.
-- Q6: Should participants be asked to agree before recording and transcription? → A: On for works council or regulated regions only; Microsoft default Off elsewhere. Covers: FR-002, FR-005.
+- Q6: Should participants be asked to agree before recording and transcription? → A: On for works council or regulated regions only; Microsoft default Off elsewhere. Covers: FR-002, FR-005. Changed in round 2: Q17 replaces the meetings half, and Q16 adds sensitive roles to the calls half.
 - Q7: When should Facilitator be available? → A: Foundation: AI council and program team only; then each wave's licensed users; regulated regions after works council clearance. Covers: FR-010.
 - Q8: Which admin role should configure the policies? → A: Teams Communications Administrator, as the identity baseline states. Covers: FR-014.
 - Q9: Should the diagrams read left to right from policy value to Copilot during and after the meeting? → A: yes, one row per North Star policy value. Covers: FR-013, visual decision.
@@ -90,7 +90,15 @@ Round 1, presentation `P60-C1`, spec revision `38a3fc3`. @marvinbuss answered op
 - Added by @marvinbuss in the [same comment](https://github.com/PerfectThymeTech/copilot-north-star/pull/60#issuecomment-8031215513): mixed meetings. The meeting policy's Copilot value follows the organizer, not the attendees. The baseline says so where it describes the populations, and the user-facing explanation mentions it. It adds no setting and changes no answer above; a value it should change becomes a question. Covers: FR-005, FR-012, Edge Cases.
 - Follows from Q2 and Q3, not asked: meeting transcription (`-AllowTranscription`) is On for the general workforce and for works council or regulated regions. With it Off, Learn's table makes Copilot unusable under Q2's *During and after the meeting* default, and Q3's organizers couldn't save a transcript.
 - Follows from Q7, not asked: AI-generated meeting notes (`IsCollabMeetingNotesFluidEnabled`) stay on. The setting is tenant-wide, so turning it off would remove notes for the populations Q7 allows.
-- Still open after the round 1 rescan, asked in round 2 ([questions.md](questions.md)): Q17 reopens the meeting half of Q6 because participant agreement follows the organizer, and Q12 to Q16 are new.
+
+Round 2, presentation `P60-C2`, spec revision `49f140c`. @marvinbuss answered option A to every question in [one pull request comment](https://github.com/PerfectThymeTech/copilot-north-star/pull/60#issuecomment-8031545409).
+
+- Q17: Now that mixed meetings are in scope, which meeting policies should ask participants to agree before a meeting is recorded or transcribed? → A: On in all three meeting policies; an organization without works council or regulated regions may turn it Off. Replaces the meetings half of Q6. Covers: FR-002, FR-005, Edge Cases.
+- Q12: Should people in sensitive roles be able to transcribe meetings? → A: Off for sensitive roles; Copilot works during the meeting only. Covers: FR-005, FR-009.
+- Q13: Which populations should be able to record meetings? → A: On for the general workforce, Off for works council or regulated regions and sensitive roles. Covers: FR-005.
+- Q14: How should recording and transcription be set for Teams events, such as webinars and town halls? → A: the same as each population's meeting values. Covers: FR-002, FR-005.
+- Q15: Which populations should be able to record 1:1 and phone calls? → A: Off for all populations. Covers: FR-005.
+- Q16: Which policy should apply to a person who is both in a sensitive role and in a works council or regulated region? → A: sensitive roles first, then regulated regions, then Global; the sensitive policies also take any stricter regional value, so recording consent for calls is On for sensitive roles. Covers: FR-005, FR-008.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -105,7 +113,7 @@ As the platform owner, I create one Teams meeting policy and one calling policy 
 **Acceptance Scenarios**:
 
 1. **Given** a new Controlled pilot wave with users in a works council region, **When** the platform owner reads the baseline, **Then** they find the meeting and calling policy values for that population, the Teams admin center path and PowerShell for each, and the group assignment rank that keeps the regional policy above the general workforce policy.
-2. **Given** a user who is in both the sensitive roles group and the general workforce group, **When** the reviewer checks precedence, **Then** the baseline states which policy is effective and why (direct assignment, then group rank, then Global).
+2. **Given** a user who is in both the sensitive roles group and the general workforce group, **When** the reviewer checks precedence, **Then** the baseline states that the sensitive roles policy is effective and why (direct assignment, then group rank, then Global).
 3. **Given** the Microsoft default *On with saved transcript required*, **When** the platform owner applies the baseline, **Then** the Global policy is set to the North Star value, not left at the default.
 
 ---
@@ -141,14 +149,14 @@ As the change manager (program lead), I can explain to employees and works counc
 
 ### Edge Cases
 
-- A user is in two population groups: the group assignment ranking decides, and the baseline states the required rank order.
+- A user is in two population groups: the group assignment ranking decides: sensitive roles first, then works council or regulated regions, then Global. A person in both custom groups gets the sensitive roles policies, which are at least as strict as the regional ones.
 - A user has a direct policy assignment from an earlier project: the direct assignment wins over every group; the baseline says to remove direct assignments before group assignment.
 - Transcription is Off in the meeting policy, but the organizer picks *During and after the meeting*: no one can use Copilot unless another participant who can transcribe starts a transcript.
 - An organizer sets Copilot to *Off* for a meeting: recording and transcription are also off, whatever the policy.
 - An external participant or unlicensed user joins: only licensed users can use Copilot or start Facilitator; unlicensed users still see Facilitator's shared notes and responses.
-- **Mixed meetings**: the meeting policy's Copilot value follows the organizer, not the attendees. An employee from a works council region or in a sensitive role who joins a meeting organized by the general workforce gets that organizer's setting, whose default saves a transcript once transcription starts. Participant agreement follows the organizer too, so that employee isn't asked first unless the organizer's policy requires it. The reverse also holds: a general workforce attendee gets the stricter setting of a regulated-region organizer.
+- **Mixed meetings**: the meeting policy's Copilot value follows the organizer, not the attendees. An employee from a works council region or in a sensitive role who joins a meeting organized by the general workforce gets that organizer's setting, whose default saves a transcript once transcription starts. Participant agreement follows the organizer too; because it is On in every baseline policy, that employee is asked before recording or transcription starts, and *No* gives them a view-only meeting. An external organizer's meeting follows that organization's settings. The reverse also holds: a general workforce attendee gets the stricter setting of a regulated-region organizer.
 - Facilitator in a mixed meeting: it follows the person who starts it, and the notes are stored in that person's OneDrive, so attendees from a region without clearance can still be in its notes.
-- A group call: Copilot follows the calling policy, but transcription and recording follow the meeting policy.
+- A group call: Copilot follows the calling policy, but transcription, recording and consent follow the meeting policy, so a general workforce group call can be recorded or transcribed while a 1:1 call can't.
 - An end-to-end encrypted meeting or call: Copilot isn't available.
 - A 1:1 call becomes a group call: the recording, transcript, and related content stay with the original 1:1 chat (Learn known limitation).
 - A town hall (event optimized for large audiences): only organizers, co-organizers, and presenters can use Copilot.
@@ -159,7 +167,7 @@ As the change manager (program lead), I can explain to employees and works counc
 ### Functional Requirements
 
 - **FR-001**: The North Star MUST have one Teams policy baseline for Copilot on one page, a new section 05 page next to the Copilot settings baseline, holding the policy register, the transcription and Copilot option matrix, the assignment procedure, and both diagrams.
-- **FR-002**: The register MUST have one row for each setting in scope: the meeting policy Copilot setting; meeting transcription (`-AllowTranscription`); meeting cloud recording; meeting participant agreement for recording and transcription; events policy transcription for events up to 1,000 attendees and for events optimized for large audiences; the calling policy Copilot setting; call transcription (`-AllowTranscriptionForCalling`); call cloud recording; call recording consent (`-ExplicitRecordingConsent`); the custom meeting template *Allow Copilot* option; Facilitator app availability; AI-generated meeting notes (`IsCollabMeetingNotesFluidEnabled`); and the Copilot custom dictionary.
+- **FR-002**: The register MUST have one row for each setting in scope: the meeting policy Copilot setting; meeting transcription (`-AllowTranscription`); meeting cloud recording; meeting participant agreement for recording and transcription; events policy recording and transcription, for webinars and for town halls; the calling policy Copilot setting; call transcription (`-AllowTranscriptionForCalling`); call cloud recording; call recording consent (`-ExplicitRecordingConsent`); the custom meeting template *Allow Copilot* option; Facilitator app availability; AI-generated meeting notes (`IsCollabMeetingNotesFluidEnabled`); and the Copilot custom dictionary.
 - **FR-003**: Each row MUST give: the Teams admin center path (or Microsoft 365 admin center path for the dictionary); the PowerShell cmdlet, parameter, and value where Learn documents one (or "not documented on Learn"); the Microsoft default as Learn states it (or "Not stated on Learn (date)"); the North Star value per population and per stage where it changes; the least-privileged role; the license; privacy and retention notes; the status with its verification date; and sources.
 - **FR-004**: Each setting MUST state exactly one recommended value per population and per stage (Foundation, Controlled pilot, Production, Scale) where the value changes, never a list of options, and MUST give, in one line each, why the value is right for an enterprise, the trade-off it accepts, and the condition under which a customer should deviate and who approves the deviation.
 - **FR-005**: The populations MUST be: general workforce (the reference default), works council or regulated regions (the regulated-region variant), and sensitive roles. Both the reference default and the regulated-region variant MUST be marked "North Star default, adjustable" through the AI council. Where the page describes the populations, it MUST say plainly that a meeting takes its organizer's Copilot value, not its attendees', with the mixed-meeting consequence in Edge Cases. The values, the same at every stage, are:
@@ -167,18 +175,22 @@ As the change manager (program lead), I can explain to employees and works counc
   | Setting | General workforce (Global policy) | Works council or regulated regions | Sensitive roles |
   |---|---|---|---|
   | Meeting Copilot | `EnabledWithTranscriptDefaultOn` | `Enabled` | `Enabled`, plus the FR-009 locked template |
-  | Meeting transcription | On | On | Open (Q12) |
-  | Meeting recording | Open (Q13) | Open (Q13) | Open (Q13) |
-  | Event recording and transcription | Open (Q14) | Open (Q14) | Open (Q14) |
+  | Meeting transcription | On | On | Off |
+  | Meeting recording | On | Off | Off |
+  | Event recording | On | Off | Off |
+  | Event transcription | On | On | Off |
   | Calling Copilot | `Enabled` | `Enabled` | `Enabled` |
   | Call transcription | Off | Off | Off |
-  | Call recording | Open (Q15) | Open (Q15) | Open (Q15) |
-  | Participant agreement (meetings) and recording consent (calls) | Meetings open (Q17); calls Off | On | Meetings open (Q17); calls Off |
+  | Call recording | Off | Off | Off |
+  | Participant agreement (meetings) | On | On | On |
+  | Recording consent (calls) | Off | On | On |
+
+  The deviation rule for participant agreement MUST say that an organization without works council or regulated regions may turn it Off.
 
 - **FR-006**: The transcription and Copilot option matrix MUST appear once, as a short table of the North Star policy values and the resulting user experience (Copilot during the meeting, after the meeting, transcript saved), linking to the Learn behavior table rather than copying it.
 - **FR-007**: The baseline MUST state that with *Only during the meeting* Copilot itself saves no transcript, that a user who can transcribe can still start one, that Copilot prompts and responses can still be retained by Purview retention policies, that Copilot isn't available in end-to-end encrypted meetings or calls, and where Facilitator notes are stored and how they are governed. It MUST link to the section 05 retention guidance and name the audit and retention companion baseline (#31) for retention policy design.
-- **FR-008**: Policy assignment MUST follow the section 07 waves: set the Global (Org-wide default) policy first, assign custom policies to groups before each wave, state the group assignment rank order across the populations, and state the precedence rule (direct assignment, then group rank, then Global) with the instruction to remove conflicting direct assignments.
-- **FR-009**: Custom meeting templates MUST get one North Star value for sensitive meeting types (for example HR or board meetings), a template that locks *Allow Copilot* to *Only during the meeting*. The baseline MUST state the Teams Premium requirement and the policy-only fallback (the sensitive roles policy, whose default organizers can change) where Teams Premium isn't licensed.
+- **FR-008**: Policy assignment MUST follow the section 07 waves: set the Global (Org-wide default) policy first, assign custom policies to groups before each wave, rank the sensitive roles group first and the works council or regulated regions group second, with the general workforce on Global, state that the sensitive roles policies therefore take every stricter regional value, and state the precedence rule (direct assignment, then group rank, then Global) with the instruction to remove conflicting direct assignments.
+- **FR-009**: Custom meeting templates MUST get one North Star value for sensitive meeting types (for example HR or board meetings), a template that locks *Allow Copilot* to *Only during the meeting*. The baseline MUST state the Teams Premium requirement and the policy-only fallback (the sensitive roles policy, whose Copilot default organizers can change but whose transcription is Off) where Teams Premium isn't licensed.
 - **FR-010**: Facilitator MUST get one value per stage, consistent with its use in the engineering projects appendix, with preview capabilities (Planner tracking, PowerPoint creation) marked preview with the verification date. At Foundation it is available to the AI council and program team only; from Controlled pilot, to each wave's licensed users; in works council or regulated regions, only after works council clearance.
 - **FR-011**: The custom dictionary MUST NOT be restated: the baseline links to its row in the Copilot settings register, which keeps the owner and update process.
 - **FR-012**: The Copilot settings register's "Copilot in Teams meetings" row MUST link to the new baseline instead of naming issue #35. Section 05 compliance and privacy MUST link to the baseline. Section 07 communication templates MUST have a short message template that explains meeting and call Copilot behavior in plain language, including that the organizer's setting applies to everyone in a mixed meeting; the works council part of change management MUST link to it.

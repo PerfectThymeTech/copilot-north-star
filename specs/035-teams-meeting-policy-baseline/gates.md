@@ -1,9 +1,9 @@
 ---
 feature: 035-teams-meeting-policy-baseline
 issue: 35
-awaiting: human
+awaiting: agent
 clarify: in-progress
-clarify_rounds: 1
+clarify_rounds: 2
 plan: pending
 tasks: pending
 analyze: pending
@@ -49,3 +49,5 @@ on the human's behalf.
 - 2026-12-24 — clarify round 1: 11 answered, 0 deferred (@marvinbuss, PR #60 issuecomment-8031215513)
 - 2026-12-24 — round 1 record: frozen list P60-C1 at 9c8975d (specs/035-teams-meeting-policy-baseline/questions.md); answers integrated in cbf258a; Q6 reopened because participant agreement follows the organizer
 - 2026-12-24 — clarify round 2: 6 question(s) posted (presentation P60-C2, spec revision 49f140c): Q12 to Q17; Q17 replaces the meeting half of Q6
+- 2026-12-24 — resumed from PR comment 8031545409 (P60-C2); compared issue #35 with the spec and full diff: scope and high-risk track unchanged
+- 2026-12-24 — clarify round 2: 6 answered, 0 deferred
