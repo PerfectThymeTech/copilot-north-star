@@ -31,6 +31,17 @@ changelog and record template upgrades in it.
 
 ## Upgrade a repository created from the template
 
+Run the optional [read-only preflight](setup.md#read-only-setup-and-upgrade-preflight)
+before and after the upgrade. Once the template tags below are available,
+it can flag local customizations against your recorded version. Run it
+before changing `tooling/TEMPLATE_VERSION` to keep that comparison meaningful.
+
+With a doctor that supports [required ruleset checks](setup.md#compare-required-ruleset-checks),
+add `--github --repo OWNER/REPO` before upgrading to record any existing
+differences. Repeat after upgrading against the same repository: the doctor
+now uses the updated checkout's ruleset. Verify missing checks and provider
+changes in GitHub even if all workflow runs passed.
+
 1. **Read the changelog** from your `tooling/TEMPLATE_VERSION` to the target
    release. A major release lists the actions it needs.
 2. **Bring in the template's changes** on a branch, for example:
@@ -40,7 +51,7 @@ changelog and record template upgrades in it.
    # The template's tags go to their own namespace, so they never clash with yours.
    git fetch --no-tags template '+refs/tags/*:refs/template/tags/*'
    from="refs/template/tags/v$(cat tooling/TEMPLATE_VERSION)"
-   to=refs/template/tags/v1.4.0
+   to=refs/template/tags/v1.6.0
    git diff "$from" "$to" -- .github tooling docs .specify REVIEW.md \
      ':(exclude).specify/assessments' | git apply --3way
    ```
@@ -73,6 +84,174 @@ changelog and record template upgrades in it.
 ## Upgrade notes
 
 Upgrading across several releases? Follow every section from your version on.
+
+### 1.6.0 to the next release
+
+- **Ready SDD feature pull requests now need a covering Copilot review.**
+  `SDD gates` fails until a completed Copilot code review covers the final
+  material revision. Merges of the base branch and ledger bookkeeping don't
+  need another review. Turn on Copilot code review before upgrading, or see
+  [what to do without it](setup.md#copilot-review-only-at-checkpoints). Drafts,
+  assessments and `sdd:exempt` pull requests are unaffected.
+- **Upgrade these together:** `sdd-gates.yml`, `sdd-triage-sweep.yml`,
+  `sdd-review-triage.md` with its lock file, and all of `tooling/ci/`, which
+  includes the new `code_review.py`. Then update open feature pull requests
+  from the default branch. On an older branch, `SDD gates` runs that a
+  workflow dispatches fail and say so.
+- **Copilot no longer reviews every push.** The checked-in ruleset turns
+  *Review new pushes* off, so the next `setup-repo.sh` run does too. To keep
+  it on, see [the setup guide](setup.md#copilot-review-only-at-checkpoints).
+- **Review triage fixes one batch on its own**, down from three rounds. After
+  that, it lists minor findings from agent reviewers as follow-ups, escalates
+  other threads nobody has decided, and carries out your decisions.
+- **The triage sweep does less.** It no longer runs on a schedule, recovers
+  failed CI or marks cloud drafts ready.
+  - Select **Ready for review** yourself when `SDD gates` posts its 🔔. If a
+    Copilot review takes longer than 10 minutes, add `sdd:re-triage` or
+    [run the sweep by hand](setup.md#copilot-code-reviews-and-the-triage-sweep).
+  - Delete `.github/sdd-readiness.json`, `.github/sdd-ci-recovery.json` if
+    you added one, and the `readiness*.py`, `ci_recovery*.py` and
+    `triage_report.py` scripts in `tooling/ci/` with their tests.
+  - If you had turned on CI recovery, delete the variable `SDD_AUTO_FIX_CI`
+    and the `sdd-ci-recovery` environment with its secrets.
+  - Delete the labels `sdd:hold-ready`, `sdd:ready-tracked` and
+    `sdd:ci-tracked`. Nothing reads them anymore.
+- **Decide each escalation in its own thread.** The **Review decisions**
+  comment and its coded bulk replies are gone, and a PR comment no longer
+  starts the sweep. On pull requests that are still open, decide again in
+  the thread each finding that a bulk reply answered, even if the thread is
+  resolved: it blocks the merge until triage carries out the new decision.
+  Delete leftover **Review decisions** comments.
+
+### 1.5.0 to 1.6.0
+
+This minor release adds no required check or human gate. Keep existing
+ledgers, approvals and task lists.
+
+The optional [preflight](setup.md#read-only-setup-and-upgrade-preflight)
+is new in 1.6.0. To check for local customizations **before** upgrading,
+fetch the template tags and run the reviewed 1.6.0 script from the root
+of your 1.5.0 checkout (`python3 -I /path/to/1.6.0/tooling/repo/doctor.py`,
+Python 3.10+). It reads your current `tooling/TEMPLATE_VERSION`. After
+the upgrade, run `python3 -I tooling/repo/doctor.py` from your own copy.
+
+- **Upgrade the sweep and its helpers together.** Bring in
+  `sdd-triage-sweep.yml`, the new `sdd-continuation-wait.yml`, all matching
+  `tooling/ci/` helpers and tests, and `.github/actionlint.yaml`. The sweep
+  imports `triage_decisions.py` even if you only use inline replies.
+  Check that your Actions host supports `queue: max`. Keep custom workflow
+  names in `workflow_run.workflows` and your existing `SDD_AUTO_CONTINUE`
+  setting. The [bounded recheck](setup.md#automatic-continuation) needs
+  no new secret. Update open branches still running an older review waiter
+  when prompted.
+- **Merge review and PR customizations.** Keep `checks: read` in
+  `sdd-gates.yml` and bring in `tooling/ci/status_block.py`. The
+  [mobile summary](process.md#3-specify) now opens with a two-column
+  **Field** and **Status** table. Expand **Gate details** for the ledger.
+  Older status-only PRs get a squash preview, not a rename or new footer.
+  Bring in the review triager profile, `sdd-review-triage.md` and its lock.
+  Preserve your project commands and allowed hosts, then recompile with
+  gh-aw v1.4.8. The [Review decisions comment](https://github.com/PerfectThymeTech/agentic-engineering/blob/v1.6.0/docs/process.md#automated-review-triage)
+  lets you handle several escalations at once; inline replies still work.
+- **Refresh Spec Kit and agent rules.** Replace the marked `sdd-agents`
+  block as a unit. Bring in the `agentic` extension's PR command and the
+  `agentic-sdd` preset 1.4.1, including the tasks wrapper that replaces the
+  old append file. Run **Spec Kit sync** after merging even though the CLI
+  version is unchanged. [Check the generated skill hashes](../tooling/speckit/presets/agentic-sdd/README.md#install-or-update)
+  against the committed files. New tasks group edits that must pass project
+  checks together. For approved tasks, tick only the checkbox and record
+  results in ledger history, `research.md` or the PR, even if the task
+  asks for evidence in `tasks.md`.
+
+1.6.0 also added optional automatic CI recovery. The next release
+[removes it](#160-to-the-next-release), so don't turn it on. If you already
+use it, see its [1.6.0 notes](https://github.com/PerfectThymeTech/agentic-engineering/blob/v1.6.0/docs/versioning.md#automatic-ci-recovery).
+### 1.4.0 to 1.5.0
+
+
+This minor release changes the [models per agent](setup.md#models-per-agent)
+(#144) and fixes review triage's denial notice (#151). The implementing
+agents (`sdd-developer`, `idea-assessor`) move to GPT-6.3 Astra. Spec review,
+strong-tier triage, the intakes, the dashboard, and threat detection use
+Claude Opus 5.5 at High. Triage's cheap tier uses Claude Sonnet 5.5 at
+Medium. GitHub's Copilot code review is unchanged. There's no new secret,
+variable, label, check, gate, or workflow, and nothing in `tooling/speckit/`
+changed. Bring in the changes, then:
+
+- **Check both catalogs before you merge.** An unavailable model fails a
+  run at its first inference request.
+
+  | Account | Needs | How to check |
+  | --- | --- | --- |
+  | The account that assigns Copilot (the cloud agent bills it): with `SDD_INTAKE_ASSIGN=manual`, each person who uses the Assign dialog or the comment model picker; with `auto`, the account behind `GH_AW_AGENT_TOKEN` | `gpt-6.3-astra` | It's offered in the issue's **Assign** → **Copilot** dialog, or listed by `GET https://api.githubcopilot.com/models` with that account's token. With `auto`, check the `GH_AW_AGENT_TOKEN` account before you merge, even if you verified a person's dialog |
+  | The account behind `COPILOT_GITHUB_TOKEN` (the agentic workflows) | `claude-opus-5.5`, `claude-sonnet-5.5` | `gh aw models` (its *AWF Model Inventory*) |
+
+  Both GPT-6.3 Astra and Claude Opus 5.5 need Copilot Pro+, Business,
+  Enterprise, or Max. In an organization, an admin may have to enable them
+  in the Copilot policies first.
+- **Recompile.** If you customized `sdd-review-triage.md`, keep
+  `pull-requests: write` on the `denied` job. `issues: write` alone couldn't
+  post its notice on a pull request (#148). Run `gh aw compile` with
+  gh-aw v1.4.8 and commit every
+  `*.lock.yml`. Every lock file changes, even for workflows you didn't touch:
+  gh-aw lists each agent profile's model in it. If you changed a model
+  setting yourself, merge it into the files in the
+  [models table](setup.md#models-per-agent) and update the table:
+  `AgentModelTest`, `ModelDocsTest`, and `TriageWorkflowTest` fail when the
+  settings disagree with each other or with the table, or when a reviewer
+  shares the developer's model family.
+- **Cost.** Expect roughly twice the AI credits per feature, or more. Claude
+  Opus 5.5 costs twice `gpt-6.2-sol` per token, GPT-6.3 Astra twice Claude
+  Opus 5.5, and Claude Sonnet 5.5 twice `gpt-6.1-terra` at default context
+  prices. The workflow figures below are agent costs, not totals including
+  threat detection. First measurements on 2026-12-14 (#144 and the
+  [post-merge intake](https://github.com/PerfectThymeTech/agentic-engineering/actions/runs/49370386968)):
+
+  | Path | 1.4.0 | 1.5.0 expected | 1.5.0 measured |
+  | --- | --- | --- | --- |
+  | Developer session at High | about 95 AIC | about 190 AIC | 109 AIC for specify up to the first clarify gate (about 3 minutes) |
+  | Spec review | about 34 AIC | about 70–170 AIC, by the size of the diff | 168 AIC on a 29-file pull request, mostly Claude's cache writes |
+  | Triage round, strong tier | about 50 AIC | about 100 AIC | 112 AIC for 2 threads |
+  | Triage round, cheap tier | about 7 AIC | about 14 AIC | 9 and 14 AIC in offline replays of two past rounds |
+  | Intake | about 0.8 AIC | about 35–50 AIC | 30.79 AIC for an incomplete feature issue |
+  | Dashboard | about 1.1 AIC | about 45–60 AIC (daily with `SDD_DASHBOARD=on`) | 43 AIC |
+
+  On that intake, threat detection added 31.40 AIC for a total of 62.19 AIC.
+
+- **What people notice.** The 🔔 asking a maintainer to assign Copilot
+  (`SDD_INTAKE_ASSIGN=manual`) and the approval's hint now say to pick
+  **GPT-6.3 Astra** and **High**. A task started on Claude Opus 5.5 keeps
+  that model for its `@copilot` follow-ups. New tasks get GPT-6.3 Astra only
+  where something selects it: the intakes' automatic assignment requests it
+  (at the model's default effort, since GitHub ignores the requested
+  effort), and the Assign dialog or the comment model picker sets it with
+  High when a maintainer picks both. An `@copilot` comment that starts a
+  fresh task without a model choice still runs on Auto at the default
+  effort. The round summary's tier line names the Claude models. After a
+  denied project check or URL, triage now posts a 🔔 on the pull request.
+  It no longer suggests allowing shell built-ins or utilities such as `cd`
+  or `rm`. If GitHub refuses the comment, the `denied` job reports the
+  HTTP status and the token permissions the endpoint accepts.
+- **Switch back.** Restore the developer and review settings together when
+  using the 1.4.0 defaults. Restoring only one side would put the developer
+  and reviewers on the same model family and fail the harness tests. Change
+  one side independently only if every reviewer stays on a different model
+  family from the developer. The intake and dashboard `engine.model` settings
+  (not the intakes' `assign-to-agent.model` settings) can be rolled back
+  separately. Use the values below, update the
+  [models table](setup.md#models-per-agent), then run `gh aw compile` and the
+  harness tests:
+
+  | Setting | 1.4.0 value |
+  | --- | --- |
+  | `model:` in `.github/agents/sdd-developer.agent.md` and `idea-assessor.agent.md` | `claude-opus-5.5` |
+  | `assign-to-agent.model` in `.github/workflows/sdd-intake.md` and `assess-intake.md` | `claude-opus-5.5` |
+  | `AGENT_MODELS` and the `sdd:approval` hint in `tooling/ci/notify.py` | `Claude Opus 5.5` |
+  | `model:` in `.github/agents/spec-reviewer.agent.md` and `review-triager.agent.md` | `gpt-6.2-sol` |
+  | `engine.model` in `.github/workflows/sdd-spec-review.md` | `gpt-6.2-sol?effort=high` |
+  | `TIERS` in `.github/workflows/sdd-review-triage.md` | strong `gpt-6.2-sol?effort=high`, cheap `gpt-6.1-terra?effort=medium` |
+  | The `engine.model` fallback and `safe-outputs.threat-detection` model in `sdd-review-triage.md` | `gpt-6.2-sol?effort=high` |
+  | `engine.model` in `sdd-intake.md`, `assess-intake.md`, and `sdd-dashboard.md` | `claude-haiku-5.5?effort=low` |
 
 ### 1.3.0 to 1.4.0
 
