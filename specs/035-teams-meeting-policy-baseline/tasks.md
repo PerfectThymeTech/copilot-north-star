@@ -65,7 +65,7 @@ the ledger history or on the pull request, never in this file. "The page" is
 
 - [X] T010 [US3] Add the "Copilot in your meetings and calls" template to `docs/07-adoption-change/communication-templates.md` per `data-model.md` Employee message.fields, link it to the page, change "eight templates" to nine wherever that page says it, and add the link to T5 in `tools/validate-docs.ps1`. Say when Copilot runs, whether a transcript is kept, what can be kept without one, who sees prompts and responses, that people are asked before a meeting is recorded or transcribed (Q37), that the organizer's setting applies to everyone, that a group call can be recorded or transcribed under the meeting policy although a 1:1 call can't, how an organizer turns Copilot off, and that this also turns off recording and transcription (Q31). (FR-012)
   Check: removing the link on a throwaway copy fails T5, and "eight" no longer describes the templates.
-- [ ] T011 [US3] Link the template from the works council part of `docs/07-adoption-change/change-management.md`. (FR-012)
+- [X] T011 [US3] Link the template from the works council part of `docs/07-adoption-change/change-management.md`. (FR-012)
   Check: V7 works in one click each way.
 
 ## Phase 6: Final checks
