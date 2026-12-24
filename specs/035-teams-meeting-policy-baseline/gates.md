@@ -11,7 +11,7 @@ analyze_passes: 6
 accepted_risks: 0
 approval: approved
 approved_by: marvinbuss
-implement: in-progress
+implement: done
 converge: pending
 converge_passes: 0
 converge_gap_passes: 0
@@ -130,3 +130,4 @@ on the human's behalf.
 - 2026-12-24 — resumed: T012; scope recheck: issue #35 unchanged; spec, plan, research, data model and quickstart unchanged since approved 9f38e4b; tasks differ only in ticks; no new impact
 - 2026-12-24 — implement session: T012 (Phase 6: Final checks)
 - 2026-12-24 — T012 done: quickstart V1-V15 checked on the final text. V1-V7 and V10-V15 as expected. V8: D-05-27 and D-05-28 rendered and read in color and grayscale; three rows, outcomes match the matrix. Two gaps found and fixed: the Intelligent recap row in the rationale table gave a planned state change instead of a deviation rule (V9, FR-004), and D-05-28 lacked the Purview icon the plan names (registered glyph added, with legend and step 3). Validator: 0 failures, 0 warnings. Negative checks T1-T5 each fail with the named check. New anchors verified by script
+- 2026-12-24 — implementation complete: scope rechecked against the final diff; issue, spec, plan, data model, quickstart and research unchanged since 9f38e4b, tasks differ only in ticks; every changed docs page is named in the plan or tasks
