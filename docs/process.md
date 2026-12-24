@@ -2,7 +2,7 @@
 
 This guide describes how a feature moves from an idea to merged code in this
 repository. Agents do the specification, planning, implementation, and
-reviews. People make every decision: they answer the questions, approve the
+reviews. People make the key decisions: they answer the questions, approve the
 plan, and merge. You can do every human step from a laptop, the web, or
 GitHub Mobile.
 
@@ -159,8 +159,25 @@ one question about the structure, the layout, and what a reader should see
 at a glance, even when the issue describes them (it then asks you to confirm
 that reading). Fill in the optional *Expected visuals or UX* field on the
 feature form to give it a starting point. Each question comes
-with a recommended answer. The loop repeats with a fresh scan after every
-round, and ends only when a scan finds nothing left to ask.
+with a recommended answer. After your answers, the loop repeats with a fresh
+scan and ends only when a scan finds nothing left to settle.
+
+### What the agent decides itself
+
+You answer the whole first clarify round. After that, the agent settles new
+clarify questions, and fixes LOW and MEDIUM analyze findings, with its own
+recommendation. It still asks you when:
+
+- the choice would change the agreed scope or outcome, contradict one of your
+  answers, or weaken security or privacy;
+- it has no recommendation it can defend, or you haven't answered yet;
+- the choice is about the structure of visual output;
+- a finding is CRITICAL, HIGH or `SIZE`, or comes back after its fix; or
+- the way forward is to defer a question or accept a risk.
+
+The agent logs each decision in `gates.md`. The approval question lists them
+all with a one-line reason. Approving confirms them. To overturn one, describe
+the change instead, for example `@copilot Q9: use CSV instead`.
 
 ### One decision list for clarify and analyze
 
@@ -314,11 +331,12 @@ the agent compares the issue, authority and approved design with the full
 diff, including uncommitted work. It logs the comparison and why any gates
 reopen. `SDD gates` uses the PR's approval history even in the merge queue.
 The queue checks each member's proof against its own head and validates
-the combined checkout separately. It compares the live queue prefix with
-the event base and the exact file changes, including both names of a move.
-Unrelated entries preserve proof. An overlap, unexplained tree change or
-missing member blocks the check: refresh the branch and its evidence on
-the updated base rather than treating a queue squash as the approved head.
+the combined checkout separately. It repeats the merge of each entry in the
+live queue prefix onto the event base and requires exactly the same files.
+A branch behind its base passes if it merges cleanly, even when both changed
+the same file. A conflict, unexplained tree change or missing member blocks
+the check: refresh the branch and its evidence on the updated base rather
+than treating a queue squash as the approved head.
 An approval predating scope records needs a verified ledger reassessment,
 not edits to an unchanged design. It keeps at least standard evidence.
 If it was reset before reassessment, retain every plausible obligation
@@ -370,7 +388,7 @@ Recommended: Option A: add task T019 to implement the export endpoint in phase 3
 | A | Add task T019 ... | B | Drop FR-007 from scope ... | Short | Your own resolution |
 ```
 
-Your answer is applied where the problem originates: the spec, plan, or
+Each fix is applied where the problem originates: the spec, plan, or
 tasks. Analysis repeats until a fresh pass reports no unresolved findings.
 A citation never proves a fix worked. If a fix fails, the agent asks for
 a different resolution. CRITICAL
@@ -390,7 +408,8 @@ replacement or changed premise the agent retains the history and rechecks
 only affected choices and their dependents. A material spec change goes
 back through clarification before planning.
 
-The loop ends with a separate approval question for the exact clean design.
+The loop ends with a separate approval question for the exact clean design and
+the [agent's decisions](#what-the-agent-decides-itself).
 Answer `@copilot approve` (or choose that prompt's approval option using
 its actual ID) to start implementation, or describe the
 changes you want. On GitHub.com, choose **Claude Opus 5.5** and **High** in the
@@ -464,7 +483,7 @@ the manual instructions. It stops with a 🔔 at the cap, or when a session
 makes no progress. Large features take several sessions this way.
 
 If the sweep sees a recorded pause before Copilot finishes, **SDD
-continuation wait** can check that PR for up to five minutes without
+continuation wait** can check that PR for up to 20 minutes without
 blocking review. It asks the sweep to check again after completion, even
 when project CI has another name or fails. If the wait times out or
 verification fails, check the [recovery steps](setup.md#automatic-continuation)
@@ -543,8 +562,11 @@ findings, queue validation and the human merge decision still apply.
 1. **Spec-conformance review.** The agentic workflow reads the feature directory
    and the constitution. It posts one review with a requirement → code → test
    table, and labels the PR `sdd:spec-conformant` or
-   `sdd:spec-changes-requested`. It also requests Copilot code review if no
-   request is pending and Copilot hasn't reviewed the pull request yet.
+   `sdd:spec-changes-requested`. If a review requests changes without any
+   inline comment, the workflow opens one thread on the first changed file with
+   the findings that link no open thread, so they block the merge and reach
+   triage like any other. It also requests Copilot code review if no request is
+   pending and Copilot hasn't reviewed the pull request yet.
 2. **Copilot code review.** It reviews code quality, bugs, and security using
    `REVIEW.md` and the repository instructions. When rulesets are available,
    the ruleset requests it when the pull request becomes ready, not on later
@@ -1028,8 +1050,8 @@ a new issue and a new feature directory.
 ## The gate ledger
 
 `specs/<feature>/gates.md` is the single source of truth for progress. Its
-front matter records each gate. A human answer moves a gate forward; agents
-update the ledger with `gates.py` and never on the human's behalf.
+front matter records each gate, and its history lists agent decisions. Agents
+update the ledger with `gates.py` and never approve on the human's behalf.
 
 | Key | Values | Set by |
 | --- | --- | --- |

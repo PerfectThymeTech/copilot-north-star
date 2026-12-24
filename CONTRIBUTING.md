@@ -3,7 +3,7 @@
 Thanks for your interest. This repository is the Microsoft 365 Copilot and
 Cowork North Star. GitHub Copilot agents specify, write, and review its
 content through [Spec-Driven Development](docs/process.md), and people make
-every decision along the way. The documentation conventions (page structure,
+the key decisions along the way. The documentation conventions (page structure,
 diagrams, icons, sources, and decision records) are in
 [docs/contributing.md](docs/contributing.md). Agents read issues and comments
 as their instructions, so how you contribute depends on whether you're a

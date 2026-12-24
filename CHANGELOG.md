@@ -15,7 +15,7 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
   [PerfectThymeTech/agentic-engineering](https://github.com/PerfectThymeTech/agentic-engineering),
   first adopted from `main` at `cbdcb0a9a98c640d614b38db2f2c2d3954e31bbc`
   (2026-12-08, template 1.0.0 plus unreleased changes) and upgraded to
-  template `main` at `f0745b9ec5c6d5b9d8f08c0efbd69cf9f579878b`
+  template `main` at `be78a87b3fa5a49ce57d4de471818a92cdb4a7d9`
   (2026-12-24, after release v1.6.0; see **Changed**).
   `tooling/TEMPLATE_VERSION` says `1.6.0`, the last release, so the next
   upgrade follows [versioning](docs/versioning.md) but takes its diff from
@@ -50,6 +50,28 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
 
 ### Changed
 
+- **Constitution 2.0.0** (was 1.7.0): D2 no longer asks a person to answer
+  every clarify question and every analyze finding. A person answers the
+  first clarify round and decides CRITICAL and HIGH findings. An agent may
+  settle the smaller follow-ups within the limits that D2 lists. The approval
+  request lists each of its decisions, so a person can confirm or overturn
+  them. Approval before implementation and the merge stay human decisions.
+- **Template `main` at `be78a87`** (was `f0745b9`), applied with the same
+  `git diff | git apply --3way`. It brings four template changes:
+  - **Fewer rounds of questions.** The clarify and analyze commands follow the
+    new D2. See [what the agent decides
+    itself](docs/process.md#what-the-agent-decides-itself) (template #294,
+    #297).
+  - **Findings that were only in the review text now block.** When a spec
+    review requests changes without an inline comment, the workflow opens a
+    review thread with its findings (template #293).
+  - **A pull request behind `main` can pass the merge queue.** `SDD gates`
+    repeats each queued merge and requires the same result, instead of
+    rejecting a stale base or a file that both sides changed (template #295).
+  - **Automatic continuation waits up to 20 minutes** for Copilot to finish
+    after a pause, instead of five (template #295).
+
+  This repository's adaptations are unchanged.
 - **Constitution 1.7.0** (was 1.6.0): D5 has one exception. After its single
   batch of fixes, review triage may record an agent reviewer's minor finding
   as a follow-up that the pull request lists. It never covers a person's
@@ -268,7 +290,7 @@ Adaptations of the template to a documentation repository:
 
 ### Fixed
 
-Fixes to the adopted harness that the template (`main` at `f0745b9`) doesn't
+Fixes to the adopted harness that the template (`main` at `be78a87`) doesn't
 have yet:
 
 - The implement loop stops on an open question without marking it answered
