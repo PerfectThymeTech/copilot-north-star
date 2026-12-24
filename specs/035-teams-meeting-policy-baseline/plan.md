@@ -1,113 +1,156 @@
-# Implementation Plan: [FEATURE]
+# Implementation Plan: Teams meeting and calling policy baseline for Copilot
 
-**Branch**: `[###-feature-name]` | **Date**: 2026-12-24 | **Spec**: [link]
-
-**Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
-
-**Note**: This template is filled in by the `/speckit-plan` command; its definition describes the execution workflow.
+**Branch**: `copilot/feature-teams-meeting-calling-policy-baseline` | **Date**: 2026-12-24 | **Spec**: [#35](spec.md)
 
 ## Summary
 
-[Extract from feature spec: primary requirement + technical approach from research]
+Add one section 05 page, `teams-meeting-policy-baseline.md`, that gives 16
+Teams settings one value per population, with the reason, trade-off, deviation
+rule, retention effect and group assignment. Link to it from the Copilot
+settings register, compliance and privacy, and section 07. A new check in the
+documentation validator keeps the register complete.
+
+Rationale: one page lets a platform owner configure a population without
+opening other pages (SC-004), and keeps a single home for a decision that
+security, adoption and licensing readers all need. A validator check is worth
+adding because the acceptance criteria are about completeness (every setting,
+every field), which reviewers miss and a script doesn't. Rejected: extending
+the Copilot settings register (it covers the Microsoft 365 admin center, and
+its columns are per stage, not per population), one page per policy type
+(readers would combine four pages for one population), and a JSON or script
+export of the policies (it would need tenant testing that this repository
+can't do). Details are in [research](research.md).
 
 ## Technical Context
 
-<!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
--->
-
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]
-
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
-
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
-
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]
-
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]
-
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
-
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]
-
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+- **Language and format**: GitHub Markdown, one inline Mermaid diagram and one
+  editable `.drawio.svg` with uncompressed XML, as `docs/contributing.md` requires.
+- **Tooling**: PowerShell 7 validator (`tools/validate-docs.ps1`), extended with
+  its existing helpers. No new dependency.
+- **Hosting and storage**: files in this repository; nothing is deployed and no
+  data is stored.
+- **Scope**: commercial cloud, 16 settings, 3 populations, 4 stages, 2 diagrams,
+  1 message template. Placeholders only, no tenant data.
+- **Constraints**: no page states a value twice. The custom dictionary stays in
+  the Copilot settings register, and retention policy design stays with #31.
+- **Unknowns**: none open. Two Learn conflicts and one rollout in progress are
+  shown as dated status ([research](research.md), R6 and R7).
 
 ## Constitution Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+Before research: pass. After design: pass. No deviation to justify.
 
-[Gates determined based on constitution file]
+| Principle | How the design meets it |
+|---|---|
+| I. Implementation-grounded | Each setting has its admin center path, PowerShell parameter, Microsoft default, role, license, dated status and source. |
+| II. Visual-first | One generic and one product-specific diagram of the same path. Registered icons only. |
+| III. Consistent, traceable | One home. The settings register, compliance and privacy, and section 07 link to it. Roles match the identity baseline. |
+| IV. Secure and governed | Least-privileged role per setting, stated retention effects, and stricter values for regulated regions and sensitive roles. |
+| V. Phased adoption | Policies are in place before each section 07 wave; Facilitator opens stage by stage; each value has a reason, trade-off and deviation rule. |
+
+**Delivery process D1–D7**: one issue, one feature directory, one draft pull
+request. Implementation waits for recorded approval. No harness files change.
+
+**Engineering projects**: yes, a small change. Comparing tenant policies with the
+register at each gate is a manual procedure, so the existing "Gate comparison of
+tenant Copilot settings" row also names this page. Facilitator's dated status
+there is refreshed when [S-571] is re-verified.
+
+## Design
+
+Flow: a platform owner reads the population rules, looks up the values table,
+finds the path and command in the configuration table, assigns the policies with
+the numbered steps, and checks one user's effective policy. A reviewer starts at
+the matrix and the retention section. A change manager starts at the section 07
+message and follows its link back.
+
+Layout: the page follows the section subpage contract. Under Key considerations,
+in this order: populations and mixed meetings; values; what each value means for
+a meeting (the matrix); configuration; rationale; retention and privacy;
+Facilitator by stage. The numbered steps are under Recommendations and the two
+diagrams under Diagrams. Three narrow tables share the setting name as key,
+because one table with all fields would have more than 15 columns.
+
+Reading order: who gets which value comes before how to set it, and how to set it
+comes before why. Both diagrams read left to right: policy value, organizer
+default, transcript saved, Copilot during and after the meeting.
+
+Accessible use: every diagram has alt text and a description that repeats its
+content in words. Meaning never depends on color alone: each outcome is written
+as "Yes", "No" or "Only if". Tables have header rows and no merged or empty
+cells. The message template is plain text at a general reading level.
+
+Diagram: D-05-27, generic, inline Mermaid, and D-05-28, product-specific,
+`diagrams/teams-meeting-policy-baseline.drawio.svg`. Each has three rows, one per
+population's meeting value, with title, legend, caption, description and sources.
+The product diagram uses the registered Microsoft Teams, Copilot and Purview icons.
+
+Diagram index: add one row each for D-05-27 and D-05-28 to
+`docs/12-appendix/diagram-index.md`. If another pull request takes these numbers
+first, use the next free ones everywhere.
+
+## Risk, rollout and recovery
+
+Impact: readers who apply the page change meeting behavior for every Teams user,
+because the Global policy also covers people without a Copilot license. The main
+privacy effects are that general workforce meetings save a transcript by default
+once transcription starts, and that attendees from stricter populations are
+covered by the organizer's setting. The page states both next to the values.
+
+Rollout: for the documentation, one squash merge. For tenants, the page gives this
+order: export the current policies; create the custom policies; set Global; assign
+the sensitive roles group at rank 1 and the regulated regions group at rank 2 in
+the same change window; remove conflicting direct assignments; then check
+membership and effective policy before each section 07 wave. Large groups can take
+24 hours or more, so assignment is complete at least two working days before a wave.
+
+Success and failure checks: for one test user per population, `Get-CsUserPolicyAssignment`
+returns the expected policy, and a test meeting shows the expected organizer
+default and transcript behavior. It has failed if a direct assignment wins, a
+nested-group member gets Global, or a sensitive role can start a transcript or
+Facilitator. The wave waits until these are fixed.
+
+Recovery: a git revert restores the documentation. In a tenant, reassign the
+exported policy or remove the group assignment, which returns users to the next
+rank or Global. Changes affect new meetings only: transcripts, recordings and
+notes that already exist stay until they expire or are deleted, so the page tells
+the reader to pause the wave first.
 
 ## Project Structure
 
 ### Documentation (this feature)
 
-```text
-specs/[###-feature]/
-├── plan.md              # This file (/speckit-plan command output)
-├── research.md          # Phase 0 output (/speckit-plan command)
-├── data-model.md        # Phase 1 output (/speckit-plan command)
-├── quickstart.md        # Phase 1 output (/speckit-plan command)
-├── contracts/           # Phase 1 output (/speckit-plan command)
-└── tasks.md             # Phase 2 output (/speckit-tasks command - NOT created by /speckit-plan)
-```
+[research](research.md), [data model](data-model.md), [quickstart](quickstart.md),
+then `tasks.md`. There is no `contracts/` directory: no interface changes. Gates and
+evidence are in `gates.md`.
 
-### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
+### Source (after approval)
 
-```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+| Location | Work | Requirements |
+|---|---|---|
+| `tools/validate-docs.ps1` | Teams policy register check, T1 to T5 in the [data model](data-model.md#mechanical-checks) | SC-001, SC-002, SC-005 |
+| `docs/05-security-compliance-responsible-ai/teams-meeting-policy-baseline.md` | New page | FR-001 to FR-011, FR-013, FR-014, FR-016 |
+| `docs/05-…/diagrams/teams-meeting-policy-baseline.drawio.svg` | Product-specific diagram | FR-013 |
+| `docs/05-…/index.md`, `copilot-settings-baseline.md`, `compliance-and-privacy.md` | Links; the register row stops deferring to #35 | FR-012 |
+| `docs/07-adoption-change/communication-templates.md`, `change-management.md` | Ninth template and a link to it; correct the "eight templates" wording | FR-012 |
+| `docs/12-appendix/` source register, decision log, diagram index, revalidation checklist, engineering projects | Sources, DR-153, two diagrams, 16 checklist items, gate comparison row | FR-013, FR-015, FR-017 |
+| `docs/contributing.md` | One-home entry for the topic | FR-017 |
 
-tests/
-├── contract/
-├── integration/
-└── unit/
+IDs (DR-153, S-674 onward, D-05-27, D-05-28) are the next free ones on 2026-12-24
+and are checked again before use.
 
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
+## Validation
 
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
-```
-
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+Checks: `pwsh -File tools/validate-docs.ps1` from the repository root, which
+`Project checks` also runs in CI, plus
+`python3 .specify/extensions/agentic/scripts/python/gates.py check --feature-dir specs/035-teams-meeting-policy-baseline`,
+which `SDD gates` runs, and `git diff --check`. The new register check is written
+first and must fail while the page is missing, then pass once the content is in.
+Each of T1 to T5 is also shown to fail on a deliberately broken copy. The
+[quickstart](quickstart.md) covers what a script can't judge.
 
 ## Complexity Tracking
 
-> **Fill ONLY if Constitution Check has violations that must be justified**
+No constitution violations.
 
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+Evidence: {"track": "high-risk", "reason": "intentChanged, interaction, access, privacy", "required": ["spec", "ledger", "scope", "expected outcome", "visual decision", "acceptance scenarios", "plan", "rationale", "checks", "research", "data model", "quickstart", "flow", "layout", "reading order", "accessible use", "impact", "rollout", "success and failure checks", "recovery", "diagram", "diagram index", "tasks", "current scope"]}

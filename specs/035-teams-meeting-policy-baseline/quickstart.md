@@ -1,0 +1,44 @@
+# Quickstart: validate the Teams policy baseline
+
+You need the repository, Python 3, PowerShell 7 and a Markdown viewer that renders
+Mermaid. No tenant is needed. From the repository root:
+
+```sh
+python3 .specify/extensions/agentic/scripts/python/gates.py check --feature-dir specs/035-teams-meeting-policy-baseline
+pwsh -File tools/validate-docs.ps1
+git diff --check
+```
+
+Expected: the ledger is consistent, 0 failures, no new warnings, no whitespace errors.
+
+## The check fails when it should
+
+In a throwaway copy, make each change alone, run the validator and expect the named
+failure. Then restore the file.
+
+| Change | Expected failure |
+|---|---|
+| Rename the values table heading | T1 |
+| Empty one cell in the rationale table | T2, naming the setting |
+| Delete the "Call recording" row from the configuration table | T3 |
+| Remove the date from one Status cell | T4 |
+| Delete one checkbox, then separately the link in compliance and privacy | T5 |
+
+## Reader checks
+
+| # | Try this, using only the new page unless stated | Expected |
+|---|---|---|
+| V1 | As a platform owner, write down everything needed to configure and assign the regulated regions population. | Every policy, value, path, command, role, rank and check is on the page (SC-004). |
+| V2 | For each population, answer from the matrix alone: Copilot during, Copilot after, transcript saved? | Matches the [outcome table](data-model.md#meeting-outcomes) (SC-003). |
+| V3 | As a compliance reviewer, list what is kept when no transcript is saved. | Copilot prompts and responses under Purview retention, Facilitator notes, and AI summaries where the recap value doesn't prevent them (FR-007). |
+| V4 | A regulated-region employee joins a general workforce meeting. What applies? | The organizer's setting. The employee is asked before a transcript or recording starts. Both the page and the section 07 message say so. |
+| V5 | A person is in both custom groups, and another has an old direct assignment. | The first gets the sensitive roles policy. The second keeps the direct assignment until it is removed. |
+| V6 | Trace the sensitive roles group through Foundation, a wave and an exception for Facilitator. | Not available at any stage without AI council approval. |
+| V7 | As a change manager, start at change management's works council section. | One link reaches the message, and the message links to the baseline. |
+| V8 | Compare the two diagrams, in normal view and grayscale. | Same three rows, same outcomes, readable without color. |
+| V9 | Read all 16 settings for more than one recommended value, or for a missing reason, trade-off or deviation rule. | None (SC-002). |
+| V10 | Search the page for real tenant, group or policy names. | Placeholders only (FR-016). |
+
+Record the results in the ledger history or on the pull request, not in `tasks.md`.
+A static check doesn't prove how a tenant behaves; the page's own test-meeting step
+does that.
