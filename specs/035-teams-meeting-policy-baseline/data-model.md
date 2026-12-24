@@ -58,9 +58,9 @@ meeting*. No transcript can start (the test meeting confirms it, FR-006), so Cop
 
 - **Rollout**: policies, group and direct assignments exported → custom policies created →
   groups assigned → conflicting direct
-  assignments removed → effective policies confirmed → Global changed → wave starts. A
+  and older group assignments resolved, hidden template shown → effective policies confirmed → Global changed → wave starts. A
   failed check returns to group assignment, and Global stays unchanged until it passes.
-- **Recovery**: wave paused → Global restored → direct assignments restored → group and
+- **Recovery**: wave paused → Global restored → direct assignments restored → edited shared policies, group and
   template policy assignments restored or removed → Facilitator availability restored →
   Global values, assignments and effective policies match the export → wave resumes.
 - **Intelligent recap**: interim value → target value once the tenant has the controls.
