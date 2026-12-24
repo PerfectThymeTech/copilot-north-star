@@ -45,7 +45,7 @@ the ledger history or on the pull request, never in this file. "The page" is
   Check: the validator accepts the new ID, sections and diagram IDs, and the follow-up row matches the page's deferred entry.
 - [X] T007 [P] [US1] Extend the "Gate comparison of tenant Copilot settings" item in `docs/12-appendix/engineering-projects.md` to compare Teams policies with the page. (FR-017)
   Check: the portfolio checks P1 to P10 in the validator pass.
-- [ ] T013 [P] [US1] Add one row to the wave readiness checklist in `docs/07-adoption-change/adoption-strategy.md`: Teams policies, with the evidence the page asks for before a first and a later wave, linked to the page (Q35). (FR-008)
+- [X] T013 [P] [US1] Add one row to the wave readiness checklist in `docs/07-adoption-change/adoption-strategy.md`: Teams policies, with the evidence the page asks for before a first and a later wave, linked to the page (Q35). (FR-008)
   Check: the validator resolves the link, and V15 can be answered from the row and the page.
 
 ## Phase 4: User Story 2 – Know what is retained (P2)
