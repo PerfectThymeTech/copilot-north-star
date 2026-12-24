@@ -2,7 +2,7 @@
 feature: 035-teams-meeting-policy-baseline
 gate: clarify
 round: 4
-status: open
+status: answered
 presentation_id: P60-C4
 ---
 

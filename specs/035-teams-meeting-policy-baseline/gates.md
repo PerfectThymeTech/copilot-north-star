@@ -1,9 +1,9 @@
 ---
 feature: 035-teams-meeting-policy-baseline
 issue: 35
-awaiting: human
+awaiting: agent
 clarify: in-progress
-clarify_rounds: 3
+clarify_rounds: 4
 plan: pending
 tasks: pending
 analyze: pending
@@ -57,3 +57,5 @@ on the human's behalf.
 - 2026-12-24 — clarify round 3: 2 answered, 0 deferred
 - 2026-12-24 — round 3 rescan: membership of the sensitive roles group and availability of the locked template have no value; both decide who gets which privacy setting, so they go to round 4
 - 2026-12-24 — clarify round 4: 2 question(s) posted as P60-C4 (spec revision 11d87af)
+- 2026-12-24 — resumed: clarify round 4 answers (PR #60 comment 8034684471). Scope compared with issue #35, spec and full diff: unchanged, high-risk track kept, no approved design yet
+- 2026-12-24 — clarify round 4: 2 answered, 0 deferred (P60-C4, PR #60 comment 8034684471)
