@@ -44,6 +44,9 @@ Clarifications.
   log (**Dashboard** > **Activity log** > **View details**, last 30 days) gives the
   number of users and the status of a whole group assignment, which one test user can't
   show. Learn doesn't say that it lists later membership changes.
+- **Recovery**: a direct assignment that is removed leaves no trace of the old policy
+  name, so the export lists user, policy type and policy name first. The same `Grant` cmdlet
+  restores it. Restoring only Global and the groups would leave those users on other values.
 - **Difference from Learn**: Microsoft recommends setting Global first, so that most
   users are covered before exceptions are assigned. Here Global gets looser values than
   the two groups, so the exceptions go first. The general workforce waits longer.
@@ -134,6 +137,21 @@ Clarifications.
   gives the feature a test that fails first.
 - **Alternatives considered**: manual review only (completeness across 16 settings and
   three tables is easy to miss).
+
+## R11. Limits of recording and consent settings
+
+- **Decision**: say on the page and in the message that the policies bind our own people
+  only, and separate people from devices in the consent text. Keep every policy value.
+- **Recording**: an external participant's organization can make a compliance recording of a
+  meeting or call we host, whatever our recording value is. A user in a trusted organization
+  can record a 1:1 call under their own calling policy.
+- **Consent**: people are asked when they unmute, use the camera or share content, not before
+  recording starts. Teams Rooms, third-party video devices and PSTN endpoints in 1:1 calls
+  are consented automatically and only notified.
+- **Not stated on Learn**: which policy a meeting started from a Teams Rooms account takes.
+  The assignment rules put an account outside both groups on Global, so the page says to test it.
+- **Alternatives considered**: blocking external participants for sensitive roles (a new
+  access decision outside this feature); leaving the limits out (overstates the protection).
 
 ## Sources to register or re-verify
 

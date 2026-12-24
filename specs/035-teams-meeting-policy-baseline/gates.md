@@ -2,17 +2,17 @@
 feature: 035-teams-meeting-policy-baseline
 issue: 35
 awaiting: agent
-clarify: passed
+clarify: pending
 clarify_rounds: 4
-plan: done
-tasks: done
-analyze: passed
+plan: pending
+tasks: pending
+analyze: pending
 analyze_passes: 6
 accepted_risks: 0
-approval: approved
-approved_by: marvinbuss
-implement: done
-converge: converged
+approval: pending
+approved_by:
+implement: pending
+converge: pending
 converge_passes: 1
 converge_gap_passes: 0
 review_rounds: 3
@@ -139,3 +139,5 @@ on the human's behalf.
 - 2026-12-24 — review round 2: 0 applied, 0 rejected, 3 escalated; 1 follow-up (Facilitator note access after labeling)
 - 2026-12-24 — review round 3: 0 applied, 0 rejected, 4 escalated
 - 2026-12-24 — resumed: maintainer request issuecomment-8043504015 to fix nine escalated review threads (recommended options), sweep for the same mistakes, then correct the design. Scope recheck: issue #35 unchanged; spec, plan, research, data model, quickstart unchanged since approved 9f38e4b; tasks differ only in ticks; the diff since dcddd51 is review triage only. Corrections within the approved design come first; the consent wording and design corrections reopen the gates afterwards. The request is not an approval and answers no question
+- 2026-12-24 — design correction started: escalated threads r5049026294 (consent: people asked on unmute, camera or sharing; devices only notified) and r5049034367, plus the external recording limits, direct-assignment export and recovery, and the exact T5 anchor found in the review and the sweep. spec.md changes materially, so clarify and every later gate reopen and the approval of 9f38e4b no longer applies. No policy value changes
+- 2026-12-24 — first valid human confirmation of each decision (new entry for thread r5049034367; earlier entries stay as written): Q22, Q23 and Q24 in P60-A1, issuecomment-8035686072; Q28 to Q37 in P60-A6, issuecomment-8039543225. Earlier advance acceptance and standing-instruction replies are not counted as confirmation

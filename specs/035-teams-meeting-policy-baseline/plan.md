@@ -102,7 +102,8 @@ once transcription starts, and that attendees from stricter populations are
 covered by the organizer's setting. The page states both next to the values.
 
 Rollout: for the documentation, one squash merge. For tenants, the page gives this
-order (Q25): export the current policies; create the custom policies; assign the
+order (Q25): export the current policies with their group and direct assignments (user,
+policy type and policy name); create the custom policies; assign the
 sensitive roles group at rank 1 and the regulated regions group at rank 2; once the
 assignments have completed, remove conflicting direct assignments; confirm both
 groups as described below; then change Global. Microsoft recommends Global first; the
@@ -137,12 +138,20 @@ sensitive role can start Facilitator. Until the group checks pass,
 Global stays unchanged; the wave waits until every failure is fixed.
 
 Recovery: a git revert restores the documentation. In a tenant, undo the steps in
-reverse: restore the exported Global values first, then reassign the exported policy
-or remove the group assignment, which returns users to the next rank or Global.
-Changes affect new meetings only: transcripts, recordings and
-notes that already exist stay until they expire or are deleted, so the page tells
-the reader to pause the wave first. For Facilitator, remove the person from
-`<Facilitator group>`.
+this order, after pausing the wave: restore the exported Global values; restore each removed
+direct assignment from the export; restore the exported group assignments, or remove the new
+ones, which returns users to the next rank or Global; do the same for the meeting template
+policy; restore Facilitator's exported availability and any changed Loop or notes setting,
+or remove one person from `<Facilitator group>`. Then compare the effective policies of every
+user with a restored direct assignment, and one test user per group, with the export. The wave
+resumes only when they match. Transcripts, recordings and notes that already exist stay until
+they expire or are deleted. Editing the template isn't a recovery step, because it also
+changes meetings already scheduled with it.
+
+Limits the page states: the policies bind our own people only. An external participant's
+organization can still make a compliance recording, and a user in a trusted organization can
+record a 1:1 call. Participant agreement asks people, when they unmute, use the camera or
+share content; room and video devices are consented automatically and only notified.
 
 ## Project Structure
 
@@ -160,7 +169,7 @@ evidence are in `gates.md`.
 | `docs/05-security-compliance-responsible-ai/teams-meeting-policy-baseline.md` | New page | FR-001 to FR-011, FR-013, FR-014, FR-016 |
 | `docs/05-…/diagrams/teams-meeting-policy-baseline.drawio.svg` | Product-specific diagram | FR-013 |
 | `docs/05-…/index.md`, `copilot-settings-baseline.md`, `compliance-and-privacy.md` | Links; the register row stops deferring to #35 | FR-012 |
-| `docs/07-adoption-change/communication-templates.md`, `change-management.md` | Ninth template and a link to it; correct the "eight templates" wording | FR-012 |
+| `docs/07-adoption-change/communication-templates.md`, `change-management.md` | Ninth template and a link to it, checked by T5 with its exact anchor; correct the "eight templates" wording | FR-012 |
 | `docs/07-adoption-change/adoption-strategy.md` | One Teams policy row in the wave readiness checklist, linked to the page (Q35) | FR-008 |
 | `docs/12-appendix/` source register, decision log, diagram index, revalidation checklist, engineering projects | Sources, DR-153, two diagrams, 16 checklist items, gate comparison row | FR-013, FR-015, FR-017 |
 | `docs/12-appendix/traceability.md` | One paragraph after the component table that maps both diagrams to existing components; no new component. Ships with the page. | FR-013, FR-017 |

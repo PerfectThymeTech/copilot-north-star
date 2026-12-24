@@ -73,13 +73,24 @@ the ledger history or on the pull request, never in this file. "The page" is
 - [X] T012 Run every step of `specs/035-teams-meeting-policy-baseline/quickstart.md`, look at both rendered diagrams, and fix what fails in the files above. Log the results with `gates.py log`. (SC-001–005)
   Check: V1 to V15 give the expected results, the ledger check passes and `git diff --check` is clean.
 
+## Phase 7: Review corrections
+
+**Goal**: the consent wording matches the corrected design, and every check passes again.
+**Independent test**: quickstart V4 and V16, and the works council row of its failure table.
+
+- [ ] T014 Align the participant agreement wording in the page (mixed meetings, the rationale row and the Teams Rooms edge case) and in the "Copilot in your meetings and calls" message in `docs/07-adoption-change/communication-templates.md`, per `data-model.md` Employee message and `research.md` R11: people are muted when recording or transcription starts and asked when they unmute, use the camera or share content; Teams Rooms, third-party video devices and phones in 1:1 calls are consented automatically and only notified. Keep participant agreement On in all three policies. (FR-005, FR-012)
+  Check: V4 gives the same answer from the page and the message, and a search of both files finds no statement that everyone is asked, or asked before recording starts.
+- [ ] T015 Run every step of `specs/035-teams-meeting-policy-baseline/quickstart.md` again, compare the page, the message and check T5 with the corrected FR-007, FR-008 and FR-012, and fix what fails in the files above. Log the results with `gates.py log`. (FR-007, FR-008, FR-012, SC-001–005)
+  Check: V1 to V16 give the expected results, every row of the failure table fails as named on a throwaway copy, the ledger check passes and `git diff --check` is clean.
+
 ## Dependencies and order
 
 T001 → T002 → T003 → T005 → T006 (the validator file is shared, so T003, T005, T009
 and T010 run one after another). T004 is retired: its work is in T003 (Q26).
 T007 and T013 can run alongside T005 to T011 once T003 is done, and must finish
 before T012 (Q30, Q35). After T006:
-T008 → T009, then T010 → T011, then T012.
+T008 → T009, then T010 → T011, then T012. After the corrected design is approved:
+T014 → T015.
 
 **Parallel example**: T007 and T013 with T006, because they edit different files.
 

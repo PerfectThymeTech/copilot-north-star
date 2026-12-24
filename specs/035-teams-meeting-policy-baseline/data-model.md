@@ -13,7 +13,7 @@ These are Markdown records, not tenant objects. The values come from
 | Setting rationale: setting name | Why, trade-off, deviate when, approver, privacy and retention. One line each. |
 | Meeting outcome: meeting value | Results: organizer default, can the organizer change it, transcript saved, Copilot during, Copilot after. Three rows. |
 | Facilitator stage: stage | Availability for each population, at Foundation, Controlled pilot, Production and Scale. |
-| Employee message | Fields: subject, audience, body, call to action, owner, like the other eight templates. Must mention the organizer rule and that people are asked before recording or transcription starts. |
+| Employee message | Fields: subject, audience, body, call to action, owner, like the other eight templates. Must mention the organizer rule; that people are muted when recording or transcription starts and are asked when they unmute, use the camera or share content; that room and video devices are only notified; and that another organization can still record. |
 
 ## Settings
 
@@ -52,13 +52,17 @@ The 16 setting names, spelled the same in all three tables and the checklist:
 | Sensitive roles: `Enabled`, transcription Off, locked template | Only during; locked (without Teams Premium: can change) | No | Yes | No |
 
 Without Teams Premium, a sensitive-role organizer can pick *During and after the
-meeting*. No transcript can start, so Copilot then isn't available at all.
+meeting*. No transcript can start (the test meeting confirms it, FR-006), so Copilot then isn't available at all.
 
 ## State changes
 
-- **Rollout**: exported → custom policies created → groups assigned → conflicting direct
+- **Rollout**: policies, group and direct assignments exported → custom policies created →
+  groups assigned → conflicting direct
   assignments removed → effective policies confirmed → Global changed → wave starts. A
   failed check returns to group assignment, and Global stays unchanged until it passes.
+- **Recovery**: wave paused → Global restored → direct assignments restored → group and
+  template policy assignments restored or removed → Facilitator availability restored →
+  effective policies match the export → wave resumes.
 - **Intelligent recap**: interim value → target value once the tenant has the controls.
 - **Facilitator at Foundation**: Controlled pilot controls in place → named members with
   Copilot licenses added to the group → scoped pilot → each wave's users from Controlled pilot.
@@ -75,4 +79,4 @@ Added to `tools/validate-docs.ps1`. Each failure names the check and the setting
 | T2 | A row has a missing or empty cell. |
 | T3 | One of the 16 settings is missing, repeated or unknown in any of the three tables. |
 | T4 | A configuration row has no dated status or no `[S-nnn]` source, or an approver isn't `AI council` (`none` for the dictionary). |
-| T5 | A setting doesn't have exactly one checkbox under "Teams policy register items" in the revalidation checklist, or a required inbound link is missing (section 05 index, Copilot settings register, compliance and privacy, communication templates). |
+| T5 | A setting doesn't have exactly one checkbox under "Teams policy register items" in the revalidation checklist, or a required inbound link is missing (section 05 index, Copilot settings register, compliance and privacy, communication templates), or the works council section of change management doesn't link to the employee message with its exact heading anchor. |
