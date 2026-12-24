@@ -43,7 +43,7 @@ the ledger history or on the pull request, never in this file. "The page" is
   Check: removing either link on a throwaway copy fails T5, and a search of `docs/` finds no "#35" deferral.
 - [X] T006 [US1] Record the decisions, rejected alternatives and consequences as one decision record in `docs/12-appendix/decision-log.md`, including the spec's Q22 to Q25, Q27, Q32 and Q34, and cite it from the page. Add the topic to the one-home table in `docs/contributing.md`, and the page's deferred topic to its "Follow-up topics" table (Q33). (FR-017)
   Check: the validator accepts the new ID, sections and diagram IDs, and the follow-up row matches the page's deferred entry.
-- [ ] T007 [P] [US1] Extend the "Gate comparison of tenant Copilot settings" item in `docs/12-appendix/engineering-projects.md` to compare Teams policies with the page. (FR-017)
+- [X] T007 [P] [US1] Extend the "Gate comparison of tenant Copilot settings" item in `docs/12-appendix/engineering-projects.md` to compare Teams policies with the page. (FR-017)
   Check: the portfolio checks P1 to P10 in the validator pass.
 - [ ] T013 [P] [US1] Add one row to the wave readiness checklist in `docs/07-adoption-change/adoption-strategy.md`: Teams policies, with the evidence the page asks for before a first and a later wave, linked to the page (Q35). (FR-008)
   Check: the validator resolves the link, and V15 can be answered from the row and the page.
