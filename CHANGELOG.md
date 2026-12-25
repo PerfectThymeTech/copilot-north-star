@@ -15,11 +15,10 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
   [PerfectThymeTech/agentic-engineering](https://github.com/PerfectThymeTech/agentic-engineering),
   first adopted from `main` at `cbdcb0a9a98c640d614b38db2f2c2d3954e31bbc`
   (2026-12-08, template 1.0.0 plus unreleased changes) and upgraded to
-  template `main` at `089846c865c47a2d29387471ab2f75f141e73ee7`
-  (2026-12-25, after release v1.6.0; see **Changed**).
-  `tooling/TEMPLATE_VERSION` says `1.6.0`, the last release, so the next
-  upgrade follows [versioning](docs/versioning.md) but takes its diff from
-  that commit instead of the `v1.6.0` tag. The harness includes:
+  release v2.0.0 (2026-12-25; see **Changed**), plus the documentation fixes
+  that followed it (`c8a7daaf8f`). `tooling/TEMPLATE_VERSION` says `2.0.0`,
+  so the next upgrade can take its diff from the `v2.0.0` tag again
+  ([versioning](docs/versioning.md)). The harness includes:
   - custom agents `sdd-developer`, `spec-reviewer`, `review-triager`, and
     `idea-assessor`;
   - agentic workflows (SDD intake, Assess intake, spec-conformance review,
@@ -60,6 +59,31 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
   the `sdd:exempt` label, if it only makes the content meet an already
   approved requirement. The pull request must link the issue and name the
   requirement ([conditions](docs/process.md#1-capture-the-request)).
+- **Template v2.0.0** (was `main` at `089846c`), with the documentation fixes
+  that followed it (template #305;
+  [upgrade notes](docs/versioning.md#160-to-200)). Most of 2.0.0 arrived with
+  the two upgrades below, so this one takes its diff from `089846c`. It
+  brings:
+  - **Claude Opus 5.6 for development and the intakes**, at High. The
+    dashboard uses it too. The reviewers keep GPT-6.2 Sol
+    ([models](docs/setup.md#models-per-agent), template #300).
+  - **Review ends sooner.** Triage fixes two batches of findings on its own,
+    instead of one, and Copilot reviews at most twice. After that, `SDD
+    gates` only lists what changed since the last review. A Copilot change
+    request still blocks. Fixes made in review no longer undo a finished
+    converge pass; a changed design does (template #299).
+  - **Triage starts without waiting for an `SDD gates` run.** The
+    `sdd:review-triage` label alone blocks the merge while a round runs
+    (template #299).
+  - **Task lines may end in a colon** (template #302).
+  - **Dependabot leaves `setup-cli` alone.** The pin stays at v1.4.8, the
+    release in `GH_AW_VERSION`. Dependabot can't tell gh-aw's prereleases
+    from stable releases, so a [gh-aw upgrade](docs/setup.md#upgrade-gh-aw)
+    changes both (template #296).
+
+  The template now has this repository's correction to the clarify command
+  (see the next entry). The two batches need constitution 2.1.0 (D5), which
+  changes in its own pull request. The other adaptations are unchanged.
 - **Template `main` at `089846c`** (was `f0745b9`), applied with the same
   `git diff | git apply --3way`. It brings five template changes:
   - **Fewer rounds of questions.** The clarify and analyze commands follow the
@@ -222,7 +246,7 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
   The triage sweep posts `@copilot continue` for paused implementations (at
   most 8 sessions per approval). After the SDD or Assess intake's 🔔, a
   maintainer assigns Copilot from the issue's **Assign** → **Copilot** dialog
-  with the agent, Claude Opus 5.5, and High
+  with the agent, Claude Opus 5.6, and High
   ([setup](docs/setup.md#intake-assignment)).
 
 Adaptations of the template to a documentation repository:
@@ -303,8 +327,7 @@ Adaptations of the template to a documentation repository:
 
 ### Fixed
 
-Fixes to the adopted harness that the template (`main` at `089846c`) doesn't
-have yet:
+Fixes to the adopted harness that the template (v2.0.0) doesn't have yet:
 
 - The implement loop stops on an open question without marking it answered
   when no answer exists. Before, a run without an answer could close the
@@ -394,4 +417,5 @@ Local fixes that the template covers since v1.6.0, replaced by its versions:
   to `specs/015-*` predate the harness and keep their sequential numbers
   without gate ledgers.
 - The rest of the template's constitution changes. This repository keeps its
-  own constitution and took over only the follow-up exception in D5.
+  own constitution and took over only who answers questions (D2) and the
+  follow-up exception (D5).

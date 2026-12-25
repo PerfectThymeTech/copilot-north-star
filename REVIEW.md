@@ -54,6 +54,8 @@ Copilot code review, and the spec-conformance reviewer agent.
 - Every checked task in `tasks.md` has matching content or validator changes in the diff.
 - Choices in `plan.md` (pages, diagrams, records, contracts) are followed. If the content
   deviates, the plan must be updated in the same pull request with a reason.
+- Convergence is checked once, before the pull request becomes ready. Fixes
+  made afterwards in review don't make it stale: don't report that.
 - Constitution violations are always blocking.
 
 ### Evidence by scope
@@ -108,7 +110,7 @@ The **SDD review triage** agentic workflow processes every unresolved review thr
 - **Rejected**: the comment is outdated, misreads the code, contradicts the
   references, or is a style preference. This applies to agent reviewers only.
   Triage replies with evidence and resolves the thread.
-- **Follow-up**: after triage's one batch of fixes, a minor finding from an
+- **Follow-up**: after triage's two batches of fixes, a minor finding from an
   agent reviewer. Triage lists it in the round summary and resolves the
   thread. Wrong results, security holes, and broken main flows are escalated.
 - **Escalated**: the comment would change requirements, scope, the plan, or
