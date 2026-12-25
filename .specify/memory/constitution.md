@@ -1,24 +1,39 @@
 <!--
 Sync Impact Report
-- Version change: 1.6.0 → 1.7.0 (MINOR: materially expanded guidance in D5)
-- Modified principles: D5. Separation of Duties. Reviewer findings were either fixed or explicitly
-  dismissed by a person. Now, after its single batch of fixes, review triage may also record an
-  agent reviewer's minor finding as a follow-up that the pull request lists. Core principles I–V
-  and D1–D4, D6, and D7 are unchanged.
+- Version change: 1.7.0 → 2.0.0 (MAJOR: backward-incompatible redefinition of D2; D1 also expands)
+- Modified principles: D1. Specification Before Change. A correction that only makes published content
+  meet an already approved requirement may skip its own spec, under three conditions. Before, every
+  such correction needed one.
+- Modified principles: D2. Humans Own Intent and Decisions. A person answered every clarify question
+  and every analyze finding. Now a person answers the first clarify round and decides every CRITICAL
+  and HIGH finding, and how to deliver a plan that is too large for one review. An agent may settle
+  the remaining clarify questions and fix LOW and MEDIUM findings itself, within the limits that D2
+  lists. It records each choice, and the approval request lists them for a person to confirm or
+  overturn. Core principles I–V and D3–D7 are unchanged.
 - Added sections: none
 - Removed sections: none
-- Rationale: the agentic-engineering harness now lets review triage fix one batch per pull request,
-  so late, minor agent findings no longer start another round of fixes and reviews. Without this
-  exception, its follow-up decision would contradict D5. The template made the same change in its
-  constitution 2.0.0 (PerfectThymeTech/agentic-engineering#289).
-- Templates requiring updates: none ✅ (`/speckit-plan` and `/speckit-analyze` read this file at
-  runtime)
+- Rationale for D1: a one-step correction to meet an existing requirement needed the whole spec
+  process (first case: issue #61, FR-008 of feature 035). This is a local rule; the template has no
+  equivalent.
+- Rationale for D2: every small follow-up started another round of questions and stopped the feature.
+  In the template's live trial, all 23 answers took the recommended option. Approval before
+  implementation and the merge stay human decisions. The template made the same change in its
+  constitution 3.0.0 (PerfectThymeTech/agentic-engineering#294).
+- Workflow & Quality Gates: unchanged. It names the loops and the human approval, not who answers
+  each question.
+- Templates requiring updates (✅ updated): the `agentic-sdd` preset's clarify and analyze commands
+  and the `agentic` extension's start command and questions template (`tooling/speckit/`), and the
+  files generated from them.
 - Runtime guidance requiring updates (all ✅ updated):
-  - `.github/agents/review-triager.agent.md`;
-  - `.github/workflows/sdd-review-triage.md` and its lock file;
-  - `docs/process.md` (*Automated review triage*) and `REVIEW.md`.
-- Migration impact: none for existing documents or features. Comments from people, and findings
-  that report a wrong result, a security hole, or a broken main flow, are handled as before.
+  - `.github/copilot-instructions.md`, `.github/instructions/specs.instructions.md`, and
+    `.github/agents/spec-reviewer.agent.md`;
+  - for D1 also `.github/agents/review-triager.agent.md`, `.github/workflows/sdd-spec-review.md`,
+    `docs/contributing.md`, and `tooling/repo/labels.txt`;
+  - `REVIEW.md`, `CONTRIBUTING.md`, and `README.md`;
+  - `docs/process.md`, `docs/versioning.md`, and `docs/diagrams/human-loops.md`.
+- Migration impact: none for existing documents. Recorded human answers and approvals stay valid.
+  Features in progress follow the new rule once their branch contains it. Idea assessments are
+  unchanged: a person still answers every assessment question.
 - Follow-up TODOs: none
 -->
 # Copilot North Star Constitution
@@ -128,18 +143,38 @@ scripts under `.github/` and `tooling/`, and the process docs that came with it)
 bumps, and editorial fixes (typos, broken links, formatting) that change no recommendation,
 decision, fact, or diagram meaning.
 
+A correction to published North Star content MAY also skip its own spec with the `sdd:exempt`
+label when all of these hold:
+- the pull request links the issue that reports the error and names the approved requirement (spec
+  and ID) that the content should already meet;
+- it only makes the content meet that requirement; and
+- it changes no requirement, scope, or recorded decision.
+
+If any of these is in doubt, the correction needs a spec. A correction never edits another
+feature's directory (D4).
+
 ### D2. Humans Own Intent and Decisions
 People decide what gets written and whether it ships. Agents propose; people answer.
-- Every clarify question and every analyze finding is answered by a human. Agents MUST NOT answer
-  their own questions or treat silence as consent.
+- A person answers every question in the first clarify round. A person also decides every CRITICAL
+  and HIGH analyze finding, and how to deliver a plan that is too large for one review.
+- After the first round, an agent MAY settle a remaining clarify question or fix any other LOW or
+  MEDIUM finding with its own recommendation. It MUST record each one as an agent decision. It MUST
+  ask a person instead when:
+  - the choice would change the agreed scope or outcome, contradict a person's answer, or weaken
+    security or privacy;
+  - it has no recommendation it can defend; or
+  - a finding comes back after its fix.
+- Apart from these agent decisions, agents MUST NOT answer their own questions. They MUST NOT treat
+  silence as consent.
 - The clarify loop repeats until a fresh scan finds no remaining questions. The analyze loop
   repeats until a pass finds no unresolved findings. CRITICAL and HIGH findings are fixed, never
-  accepted.
-- Implementation starts only after explicit human approval, recorded in `gates.md`. A maintainer
-  decides every merge: a person merges, or an agent adds the pull request to the merge queue
-  after the maintainer explicitly approved merging that pull request (`docs/process.md`,
-  stage 9). Agents MUST NOT merge without that approval, use administrator overrides, or bypass
-  rulesets.
+  accepted. Only a person accepts a LOW or MEDIUM risk, with a reason.
+- Implementation starts only after explicit human approval, recorded in `gates.md`. The approval
+  request MUST list every agent decision. Approving confirms them, and the person can overturn any
+  of them instead. A maintainer decides every merge: a person merges, or an agent adds the pull
+  request to the merge queue after the maintainer explicitly approved merging that pull request
+  (`docs/process.md`, stage 9). Agents MUST NOT merge without that approval, use administrator
+  overrides, or bypass rulesets.
 - An idea assessment's verdict (`go`, `kill`, or parked) takes effect only after a person accepts
   it, as recorded in the assessment's `gates.md`. Agents MUST NOT open feature work from an
   unaccepted verdict.
@@ -226,4 +261,4 @@ set. Complexity and deviations MUST be justified in writing. Runtime guidance fo
 contributors lives in `.github/` and `.specify/`; where it conflicts with this constitution, the
 constitution wins.
 
-**Version**: 1.7.0 | **Ratified**: 2026-11-13 | **Last Amended**: 2026-12-24
+**Version**: 2.0.0 | **Ratified**: 2026-11-13 | **Last Amended**: 2026-12-25

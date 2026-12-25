@@ -42,7 +42,8 @@ authoritative:
    decisions.
    **Pull requests with the `sdd:exempt` label** (the harness, tooling, CI, or docs):
    `docs/process.md`, `.github/copilot-instructions.md`, and
-   `.github/instructions/*.instructions.md`.
+   `.github/instructions/*.instructions.md`. For a correction to published
+   content, also the approved requirement it names.
 3. `REVIEW.md`
 
 To check a product fact, fetch its cited source with the `web_fetch` tool.

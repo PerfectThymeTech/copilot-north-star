@@ -27,14 +27,25 @@ access and publishes your review and labels through safe outputs.
    `questions.md`.
 3. `.specify/memory/constitution.md` and `REVIEW.md`.
 
-If the pull request has the `sdd:exempt` label, check only that it doesn't
-change the North Star guidance (constitution Delivery Process D1), then stop.
+If the pull request has the `sdd:exempt` label, check only that it qualifies
+for the label (constitution Delivery Process D1), then stop.
 The harness (agents, agentic workflows, and scripts under `.github/` and
 `tooling/`, and the process docs that came with it), CI, dependencies, and
 editorial fixes to North Star content (typos, broken links, formatting) that
 change no recommendation, decision, fact, or diagram meaning qualify, also
-when they change how the automation behaves. If it changes North Star
-guidance but has no feature directory, report a single BLOCKING finding.
+when they change how the automation behaves.
+
+A correction to published North Star content also qualifies when all of these
+hold. Read the named requirement in its `spec.md` and compare it with the diff:
+
+- the pull request links the issue that reports the error and names the
+  approved requirement (spec and ID) that the content should already meet;
+- it only makes the content meet that requirement;
+- it changes no requirement, scope, or recorded decision.
+
+A correction must not edit another feature's directory (D4). If an exempt pull
+request changes North Star guidance and doesn't meet all of this, or you can't
+tell, report a single BLOCKING finding that names what fails.
 
 **Assessment pull requests** own `.specify/assessments/<NNN>-<slug>/` instead
 of a feature directory and reference their issue with `Refs #N`. For them,
@@ -59,7 +70,7 @@ of the requirement table, and title the review "Assessment review".
 | Scope | No guidance outside the spec. No edits to other features' directories or, as a side effect, to shared assets. |
 | Tasks | Every checked `T###` has matching changes. No unchecked tasks remain. Convergence tasks are done. |
 | Plan | The pages, diagrams, records, and validator changes match `plan.md`, or the plan was updated with a reason. |
-| Gate ledger | `clarify`, `analyze`, and `approval` match recorded human answers (`## Clarifications`, accepted risks, `approved_by`). `converge: converged`. |
+| Gate ledger | `clarify`, `analyze`, and `approval` match recorded human answers (`## Clarifications`, accepted risks, `approved_by`) and logged agent decisions. An agent decision is a violation only if the constitution (D2) required a human answer. `converge: converged`. |
 | Constitution | No principle is violated: core principles I–V (diagram tiers, official icons, layered views, security and governance, phased and measurable adoption) and Delivery Process D1–D7. Any violation is BLOCKING. |
 | Acceptance | The acceptance scenarios in `spec.md` are covered by validator rules, or by documented manual verification. |
 
