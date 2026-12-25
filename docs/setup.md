@@ -5,7 +5,7 @@ work in the web UI, and how to reuse the baseline in a new repository.
 
 > **In this repository.** This page comes from the
 > [agentic-engineering](https://github.com/PerfectThymeTech/agentic-engineering)
-> baseline (`main` at `be78a87`, after release `v1.6.0`). *What is configured*
+> baseline (`main` at `089846c`, after release `v1.6.0`). *What is configured*
 > and the dated verifications below describe that template repository. This
 > repository's adoption and its adaptations are recorded in the
 > [changelog](../CHANGELOG.md). To finish the setup, continue with step 3 of
