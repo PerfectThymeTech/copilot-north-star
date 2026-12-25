@@ -12,11 +12,11 @@ accepted_risks: 0
 approval: approved
 approved_by: marvinbuss
 implement: done
-converge: converged
+converge: in-progress
 converge_passes: 3
 converge_gap_passes: 0
 review_rounds: 8
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # Gate ledger: 035-teams-meeting-policy-baseline
@@ -171,3 +171,4 @@ on the human's behalf.
 - 2026-12-24 — converge pass 3 (full) on 228b07d: 72 keys compared, 0 omitted, 0 gaps, 7 checks passed, next=eligible. No Teams tenant was used. SDD gates (run 51685138018) is left out of the check list and is failing: it reported five unresolved escalated review threads, which review triage verifies after this pass. It is a merge gate still to pass, not evidence for this pass
 - 2026-12-24 — converged after 3 pass(es); tests green
 - 2026-12-24 — review round 8: 5 applied (existing fixes verified; 2 threads already resolved), 0 rejected, 2 escalated (Teams register duplicate sections and Facilitator Foundation eligibility); ledger only
+- 2026-12-25 — Resume scope recheck: compared issue #35, the design approved in PR comment 8046786399, spec, plan, tasks and the full diff from main (39548f5) to 4a40221. Spec, plan and approved task wording unchanged; track high-risk unchanged; clean working tree. PR comment 8050421375 directs two repairs within FR-004 and FR-010 (Facilitator at Foundation in cleared regions, duplicate Teams register sections in T1) and one contradiction sweep, then a fresh full pass. Convergence reopened; the pass at 228b07d isn't reused
