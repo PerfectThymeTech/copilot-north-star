@@ -80,10 +80,11 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
     release in `GH_AW_VERSION`. Dependabot can't tell gh-aw's prereleases
     from stable releases, so a [gh-aw upgrade](docs/setup.md#upgrade-gh-aw)
     changes both (template #296).
-  - **Two corrections that the template still needs:** a Copilot change
-    request counts as one of the two reviews, though it still blocks, and
+  - **Three corrections that the template still needs:** a Copilot change
+    request counts as one of the two reviews, though it still blocks.
     `gates.py` reports a final reassessment that isn't a JSON object as
-    missing evidence instead of crashing.
+    missing evidence instead of crashing. Repeating a repair's test after a
+    finished converge pass no longer undoes that pass.
 
   The template now has this repository's correction to the clarify command
   (see the next entry). Constitution 2.1.0 writes the two batches into D5 in
