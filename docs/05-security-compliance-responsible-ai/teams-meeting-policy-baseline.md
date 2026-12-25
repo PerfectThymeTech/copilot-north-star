@@ -271,7 +271,9 @@ The check has failed if the log shows errors or too few users, a conflicting dir
 
 1. Pause the wave.
 2. Restore the exported Global values first.
-3. Restore every direct assignment you removed, from the export: `Grant-CsTeamsMeetingPolicy -Identity <user> -PolicyName <exported policy>`, and the same for the other policy types [S-688]. A direct assignment wins, so these users are back on their old policy whatever their group has. Remove every direct assignment you added for an exception.
+3. Undo the direct assignments you removed or added. Make exactly one change per user and policy type, with the `Grant` cmdlet for that type [S-688]:
+   - **The export lists a direct policy for the user**: restore it, even if you added another one for an exception: `Grant-CsTeamsMeetingPolicy -Identity <user> -PolicyName <exported policy>`. Don't remove the added one first, or the user falls back to a group policy or Global in between. A direct assignment wins, so these users are back on their old policy whatever their group has.
+   - **The export lists none**: remove the one you added: `Grant-CsTeamsMeetingPolicy -Identity <user> -PolicyName $null`.
 4. Restore the exported values of every shared policy you edited. Then restore the group assignments: first remove the new ones of our two groups with `-Group <group-id> -PolicyName $null`, so that people fall back to the next rank or to Global [S-688]. Then assign the removed or replaced ones again from the export, starting with the highest rank, because a rank is a position in the list [S-696].
 5. If you rolled out the sensitive meeting template, do steps 2 to 4 for the meeting template policies too. That restores which templates each policy hides, and its default.
 6. For Facilitator, remove a single person from `<Facilitator group>`. To undo the whole rollout, restore the app availability you noted, and any Loop or meeting notes setting you changed.
