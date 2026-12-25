@@ -73,7 +73,8 @@ decides how to build it. The form adds the `sdd:feature` and `sdd:triage`
 labels.
 
 Bugs use the **Bug report** form and follow the same pipeline at a smaller
-scale. The bug (a wrong fact, a broken link or diagram, a validator failure)
+scale, unless the fix qualifies as a correction (below). The bug (a wrong
+fact, a broken link or diagram, a validator failure)
 gets its own feature directory; its spec states the correct content and names
 any requirement it restores (for example,
 `Restores FR-003 of specs/004-security-compliance-rai`), and its first task
@@ -84,6 +85,18 @@ agentic workflows, and scripts under `.github/` and `tooling/` and these
 process docs; CI; dependency bumps; and editorial fixes that change no
 recommendation, decision, fact, or diagram meaning) can skip SDD: open a pull
 request with the `sdd:exempt` label and a reason (constitution D1).
+
+A correction to published North Star content can also skip its own spec with
+the `sdd:exempt` label when all of these hold (D1):
+
+- the pull request links the issue that reports the error and names the
+  approved requirement that the content should already meet (for example,
+  `FR-003 of specs/004-security-compliance-rai`);
+- it only makes the content meet that requirement;
+- it changes no requirement, scope, or recorded decision.
+
+If any of these is in doubt, use the bug pipeline above. Either way, never edit
+the original feature's directory.
 
 ## 2. Start the agent
 
@@ -630,7 +643,8 @@ rubric in [`.github/agents/review-triager.agent.md`](../.github/agents/review-tr
 
 The references are the constitution plus the feature's spec, plan, and
 tasks. For `sdd:exempt` PRs, they are `docs/process.md`, the repository
-instructions, and `REVIEW.md`. Each round ends with one summary comment that
+instructions, and `REVIEW.md`, plus the approved requirement that a correction
+names. Each round ends with one summary comment that
 lists every decision. In feature PRs, the round is also counted in `gates.md`
 (`review_rounds`). After fixing spec-conformance findings, triage adds
 `sdd:re-review` so that review runs again.
@@ -1043,7 +1057,7 @@ a new issue and a new feature directory.
 | `sdd:review-triage` | Review triage round in progress (lock). `SDD gates` blocks merging while it's present. |
 | `sdd:re-triage` | Ask the review triage to run another round |
 | `sdd:spec-conformant`, `sdd:spec-changes-requested` | Spec-conformance verdict |
-| `sdd:exempt` | The PR doesn't change North Star guidance (the harness in `.github/` and `tooling/`, CI, dependencies, or editorial fixes), so no spec is required |
+| `sdd:exempt` | The PR doesn't change North Star guidance (the harness in `.github/` and `tooling/`, CI, dependencies, or editorial fixes), or it only corrects published content to meet an approved requirement ([conditions](#1-capture-the-request)), so no spec is required |
 | `constitution` | The PR amends the constitution |
 | `assess:*` | Idea assessment: `assess:idea`, triage, phase, and outcome labels ([list](assessment.md#labels)). Assessments use `sdd:needs-input` too. |
 

@@ -30,7 +30,10 @@ govern the content, and Delivery Process D1–D7 governs how changes land.
   names any requirement it restores (for example,
   `Restores FR-003 of specs/004-security-compliance-rai`). Its first task
   reproduces the bug, with a failing validator check where the rule is
-  mechanical. Never edit the original feature's directory.
+  mechanical. Never edit the original feature's directory. A correction that
+  only makes published content meet an already approved requirement may skip
+  its own spec with the `sdd:exempt` label, but only under the three
+  conditions in constitution D1. If one is in doubt, use the pipeline.
 - Ideas that might not be worth building start from an *Idea assessment*
   issue (label `assess:idea`). When you are assigned one, or mentioned with
   `@copilot` on its pull request, run `/speckit-agentic-assess <issue-number>`.

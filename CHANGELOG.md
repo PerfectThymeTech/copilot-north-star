@@ -56,6 +56,10 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
   settle the smaller follow-ups within the limits that D2 lists. The approval
   request lists each of its decisions, so a person can confirm or overturn
   them. Approval before implementation and the merge stay human decisions.
+  D1 lets a correction to published North Star content skip its own spec with
+  the `sdd:exempt` label, if it only makes the content meet an already
+  approved requirement. The pull request must link the issue and name the
+  requirement ([conditions](docs/process.md#1-capture-the-request)).
 - **Template `main` at `089846c`** (was `f0745b9`), applied with the same
   `git diff | git apply --3way`. It brings five template changes:
   - **Fewer rounds of questions.** The clarify and analyze commands follow the
@@ -78,7 +82,7 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
     clarify questions only once no first-round question is open. The
     template also accepted a partly answered first round.
 
-  This repository's adaptations are unchanged.
+  This repository's other adaptations are unchanged.
 - **Constitution 1.7.0** (was 1.6.0): D5 has one exception. After its single
   batch of fixes, review triage may record an agent reviewer's minor finding
   as a follow-up that the pull request lists. It never covers a person's
@@ -231,7 +235,11 @@ Adaptations of the template to a documentation repository:
 - **`sdd:exempt`:** covers the harness, CI, dependencies, and editorial fixes
   that change no recommendation, decision, fact, or diagram meaning (D1), in
   the spec-conformance review, `REVIEW.md`, `CONTRIBUTING.md`, the process
-  docs, and the label description.
+  docs, and the label description. Since constitution 2.0.0 it also covers a
+  correction that only makes published content meet an already approved
+  requirement. The template has no such rule, so keep it in all of these
+  places, in `docs/contributing.md`, `.github/copilot-instructions.md`, and
+  the review triage agent when you upgrade.
 - **Pull request titles:** Conventional Commits (`type(scope): description`),
   because the constitution requires them and squash merges use the title. The
   template does the same for features since v1.6.0. Assessments use

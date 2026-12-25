@@ -1,16 +1,22 @@
 <!--
 Sync Impact Report
-- Version change: 1.7.0 → 2.0.0 (MAJOR: backward-incompatible redefinition of D2)
+- Version change: 1.7.0 → 2.0.0 (MAJOR: backward-incompatible redefinition of D2; D1 also expands)
+- Modified principles: D1. Specification Before Change. A correction that only makes published content
+  meet an already approved requirement may skip its own spec, under three conditions. Before, every
+  such correction needed one.
 - Modified principles: D2. Humans Own Intent and Decisions. A person answered every clarify question
   and every analyze finding. Now a person answers the first clarify round and decides every CRITICAL
   and HIGH finding, and how to deliver a plan that is too large for one review. An agent may settle
   the remaining clarify questions and fix LOW and MEDIUM findings itself, within the limits that D2
   lists. It records each choice, and the approval request lists them for a person to confirm or
-  overturn. Core principles I–V and D1 and D3–D7 are unchanged.
+  overturn. Core principles I–V and D3–D7 are unchanged.
 - Added sections: none
 - Removed sections: none
-- Rationale: every small follow-up started another round of questions and stopped the feature. In
-  the template's live trial, all 23 answers took the recommended option. Approval before
+- Rationale for D1: a one-step correction to meet an existing requirement needed the whole spec
+  process (first case: issue #61, FR-008 of feature 035). This is a local rule; the template has no
+  equivalent.
+- Rationale for D2: every small follow-up started another round of questions and stopped the feature.
+  In the template's live trial, all 23 answers took the recommended option. Approval before
   implementation and the merge stay human decisions. The template made the same change in its
   constitution 3.0.0 (PerfectThymeTech/agentic-engineering#294).
 - Workflow & Quality Gates: unchanged. It names the loops and the human approval, not who answers
@@ -21,6 +27,8 @@ Sync Impact Report
 - Runtime guidance requiring updates (all ✅ updated):
   - `.github/copilot-instructions.md`, `.github/instructions/specs.instructions.md`, and
     `.github/agents/spec-reviewer.agent.md`;
+  - for D1 also `.github/agents/review-triager.agent.md`, `.github/workflows/sdd-spec-review.md`,
+    `docs/contributing.md`, and `tooling/repo/labels.txt`;
   - `REVIEW.md`, `CONTRIBUTING.md`, and `README.md`;
   - `docs/process.md`, `docs/versioning.md`, and `docs/diagrams/human-loops.md`.
 - Migration impact: none for existing documents. Recorded human answers and approvals stay valid.
@@ -134,6 +142,16 @@ spec is a defect. Changes that don't alter North Star guidance MAY skip the spec
 scripts under `.github/` and `tooling/`, and the process docs that came with it), CI, dependency
 bumps, and editorial fixes (typos, broken links, formatting) that change no recommendation,
 decision, fact, or diagram meaning.
+
+A correction to published North Star content MAY also skip its own spec with the `sdd:exempt`
+label when all of these hold:
+- the pull request links the issue that reports the error and names the approved requirement (spec
+  and ID) that the content should already meet;
+- it only makes the content meet that requirement; and
+- it changes no requirement, scope, or recorded decision.
+
+If any of these is in doubt, the correction needs a spec. A correction never edits another
+feature's directory (D4).
 
 ### D2. Humans Own Intent and Decisions
 People decide what gets written and whether it ships. Agents propose; people answer.

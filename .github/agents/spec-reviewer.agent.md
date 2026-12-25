@@ -27,14 +27,25 @@ access and publishes your review and labels through safe outputs.
    `questions.md`.
 3. `.specify/memory/constitution.md` and `REVIEW.md`.
 
-If the pull request has the `sdd:exempt` label, check only that it doesn't
-change the North Star guidance (constitution Delivery Process D1), then stop.
+If the pull request has the `sdd:exempt` label, check only that it qualifies
+for the label (constitution Delivery Process D1), then stop.
 The harness (agents, agentic workflows, and scripts under `.github/` and
 `tooling/`, and the process docs that came with it), CI, dependencies, and
 editorial fixes to North Star content (typos, broken links, formatting) that
 change no recommendation, decision, fact, or diagram meaning qualify, also
-when they change how the automation behaves. If it changes North Star
-guidance but has no feature directory, report a single BLOCKING finding.
+when they change how the automation behaves.
+
+A correction to published North Star content also qualifies when all of these
+hold. Read the named requirement in its `spec.md` and compare it with the diff:
+
+- the pull request links the issue that reports the error and names the
+  approved requirement (spec and ID) that the content should already meet;
+- it only makes the content meet that requirement;
+- it changes no requirement, scope, or recorded decision.
+
+A correction must not edit another feature's directory (D4). If an exempt pull
+request changes North Star guidance and doesn't meet all of this, or you can't
+tell, report a single BLOCKING finding that names what fails.
 
 **Assessment pull requests** own `.specify/assessments/<NNN>-<slug>/` instead
 of a feature directory and reference their issue with `Refs #N`. For them,
