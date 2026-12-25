@@ -14,6 +14,13 @@ Copilot code review, and the spec-conformance reviewer agent.
   formatting) that change no recommendation, decision, fact, or diagram
   meaning (constitution Delivery Process D1). Harness changes that change how
   the automation behaves still qualify.
+- **Corrections without a spec.** A correction to published North Star content
+  may also carry `sdd:exempt`. Check D1's three conditions: the pull request
+  links the issue that reports the error and names the approved requirement
+  (spec and ID); it only makes the content meet that requirement; and it
+  changes no requirement, scope, or recorded decision. Read that requirement
+  and compare it with the diff. If a condition fails or is in doubt, ask for a
+  spec. Also flag any edit to another feature's `specs/` directory (D4).
 - **Scope.** Flag content that adds guidance missing from `spec.md`, and
   flag edits to other features' `specs/` directories or to shared assets
   (`.specify/`, `tooling/`, `.github/`, and the constitution) that a feature
@@ -38,8 +45,12 @@ Copilot code review, and the spec-conformance reviewer agent.
 
 ## SDD pull requests
 
-- `gates.md` must be truthful. Flag a passed gate that has no matching human
-  answers (in `## Clarifications`, the accepted-risk list, or `approved_by`).
+- `gates.md` must be truthful. Flag a passed gate if any decision that
+  Constitution D2 reserves for a person lacks matching human
+  evidence (for example in `## Clarifications`, the accepted-risk list, or
+  the implementation approval recorded with `approved_by`). Logged agent
+  decisions are evidence only for choices the constitution allows an agent
+  to settle; they never substitute for required human evidence.
 - Every checked task in `tasks.md` has matching content or validator changes in the diff.
 - Choices in `plan.md` (pages, diagrams, records, contracts) are followed. If the content
   deviates, the plan must be updated in the same pull request with a reason.

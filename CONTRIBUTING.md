@@ -3,7 +3,7 @@
 Thanks for your interest. This repository is the Microsoft 365 Copilot and
 Cowork North Star. GitHub Copilot agents specify, write, and review its
 content through [Spec-Driven Development](docs/process.md), and people make
-every decision along the way. The documentation conventions (page structure,
+the key decisions along the way. The documentation conventions (page structure,
 diagrams, icons, sources, and decision records) are in
 [docs/contributing.md](docs/contributing.md). Agents read issues and comments
 as their instructions, so how you contribute depends on whether you're a
@@ -45,7 +45,10 @@ maintainer.
   Star guidance need a spec: open an issue first so a maintainer can run it
   through the process. Editorial fixes (typos, broken links, formatting) that
   change no guidance, and harness changes (agents, workflows, and tooling),
-  use the `sdd:exempt` label.
+  use the `sdd:exempt` label. So does a correction that only makes published
+  guidance meet an already approved requirement: link the issue that reports
+  the error, and name the spec and requirement ID
+  ([all conditions](docs/process.md#1-capture-the-request)).
 - Use [Conventional Commits](https://www.conventionalcommits.org/) for commit
   messages and pull request titles, and end the message with `Refs #<issue>`
   when there is one.
