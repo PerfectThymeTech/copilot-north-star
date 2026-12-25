@@ -15,7 +15,7 @@ implement: done
 converge: converged
 converge_passes: 4
 converge_gap_passes: 0
-review_rounds: 10
+review_rounds: 11
 updated: 2026-12-25
 ---
 
@@ -179,3 +179,4 @@ on the human's behalf.
 - 2026-12-25 — converged after 4 pass(es); tests green
 - 2026-12-25 — review round 9: 0 applied, 0 rejected, 1 escalated (Teams rollback can clear a restored direct assignment; triage round limit reached); ledger only
 - 2026-12-25 — review round 10: 0 applied, 1 rejected, 0 escalated; maintainer deferred the confirmed direct-assignment rollback order defect to #61 (PR #60 discussion_r5051926679); step 7 keeps the wave paused on a mismatch
+- 2026-12-25 — review round 11: 2 applied, 0 rejected, 0 escalated; verified both already-landed fixes from 9d2a089 (PR #60 decisions discussion_r5053665610 and discussion_r5053665980). On 095b2549feb31, the docs validator passed with 0 failures and 0 warnings; all four T1 negative cases failed as expected; quickstart V14 reader walkthrough matched Q7, Q19, Q34 and FR-010 without a tenant run. Ledger only.
