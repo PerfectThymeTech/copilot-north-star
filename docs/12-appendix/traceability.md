@@ -16,6 +16,8 @@ In [SharePoint oversharing controls](../05-security-compliance-responsible-ai/sh
 
 In the [identity baseline](../05-security-compliance-responsible-ai/identity-baseline.md#reference-conditional-access-policies) (D-05-25/26), Users and personas and the Extensibility plane supply the token subjects. The Control plane checks Conditional Access and role activation [S-322], [S-638] before access to the Copilot and Cowork experiences, the Data and action plane or the admin center.
 
+In the [Teams meeting and calling policy baseline](../05-security-compliance-responsible-ai/teams-meeting-policy-baseline.md#diagrams) (D-05-27 and D-05-28), the three populations belong to Users and personas, Copilot in Teams meetings and calls to the Microsoft 365 Copilot experience, and the meeting, events, calling and template policies to the Control plane.
+
 ## Program functions
 
 | Program function | Capability | Realizing product | Sections | Requirements |

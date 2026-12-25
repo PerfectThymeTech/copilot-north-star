@@ -41,6 +41,7 @@ A change that adds, renames, or removes a building block, realizing product, or 
 | Security controls required before the pilot, per risk tier | [05 Control baseline](./05-security-compliance-responsible-ai/control-baseline.md) |
 | Access defaults, devices and Cowork browser tasks | [05 Identity and access](./05-security-compliance-responsible-ai/identity-and-access.md) |
 | Conditional Access policies, agent coverage, admin roles, Privileged Identity Management and consent | [05 Identity baseline](./05-security-compliance-responsible-ai/identity-baseline.md) |
+| Teams meeting, event and calling policy values for Copilot, their populations and assignment | [05 Teams policy baseline](./05-security-compliance-responsible-ai/teams-meeting-policy-baseline.md) |
 | Security checks for agents, plugins, and MCP servers | [05 Agent and extension security](./05-security-compliance-responsible-ai/agent-and-extension-security.md) |
 | Sensitivity labels, DLP, Cowork Purview gaps, shadow AI | [05 Data protection](./05-security-compliance-responsible-ai/data-protection.md) |
 | Oversharing remediation per rollout wave | [05 Oversharing remediation](./05-security-compliance-responsible-ai/oversharing-remediation.md) |
@@ -169,6 +170,7 @@ Consolidated from each section's `Deferred detail` entries.
 | 05 | Tenant-specific label taxonomy and DLP policy catalog | 12-appendix |
 | 05 | Framework-specific control mappings and evidence templates for regulated industries | 12-appendix |
 | 05 | Tenant group IDs, application selections, sign-in evidence and named location ranges | organization-specific annex (outside the North Star) |
+| 05 | Tenant group names, membership lists and assignment evidence | organization-specific annex (outside the North Star) |
 | 05 | Tenant-specific incident runbooks and responsible AI assessment templates | 12-appendix |
 | 05 | Site identifiers, approved groups and oversharing wave evidence | Organization-specific annex |
 | 05 | Organization-specific test cases for agents and extensions | organization-specific annex (outside the North Star) |

@@ -1736,3 +1736,22 @@ Architecture and policy decisions, including differences found between the resea
 - **Consequences**: Some changes require multiple operators. Approval delays and licensing gaps can postpone work; neither manual review nor an emergency account substitutes for activation.
 - **Affects**: 05-security-compliance-responsible-ai (D-05-06, D-05-25, D-05-26), 12-appendix (engineering projects)
 - **Sources**: [S-064], [S-084], [S-095], [S-101], [S-591], [S-635], [S-638], [S-639], [S-640], [S-641], [S-642], [S-643], [S-644], [S-649]
+
+## DR-153 – Teams meeting and calling policies for Copilot
+
+- **Status**: accepted
+- **Date**: 2026-12-24
+- **Context**: Teams policies decide whether Copilot works in meetings, events and calls, and what is kept afterwards. Microsoft's default for meetings requires a saved transcript [S-633], which is a privacy and works council decision that had no owner or recommended value.
+- **Options considered**: Keep Microsoft's defaults for everyone; publish one Global policy for everyone; set one value per setting for three populations. For the order: Global first, as Microsoft recommends [S-687], or both groups first. For Facilitator: start at Controlled pilot for everyone, or as a scoped pilot at Foundation. For records: a shorter expiry for the stricter groups, or no expiry.
+- **Decision**: Section 05 owns the [Teams policy baseline](../05-security-compliance-responsible-ai/teams-meeting-policy-baseline.md), with one value per setting for the general workforce, works council or regulated regions, and sensitive roles. The AI council approves deviations.
+  - **Copilot and transcripts**: general workforce meetings save a transcript by default once transcription starts. Regulated regions default to *Only during the meeting* and don't record. Sensitive roles have no transcription, recording or Facilitator, and a locked template applies to their meetings. Recap is for transcribed meetings only.
+  - **Regulated regions group**: every user, licensed or not, in a country or region where works council consultation is required or where legal and privacy teams call for the stricter values, plus every user in a regulated business unit. An unlicensed user can organize a meeting that others use Copilot in. A group of only the users whose works council objects was rejected, because settings would differ between colleagues.
+  - **Expiry**: recordings, transcripts and AI summaries expire after 120 days in all three meeting policies. A works council agreement or a retention rule can change that.
+  - **Order**: assign and confirm both groups, then change Global. Group assignments can take 24 hours or more [S-688]; with Global first, the stricter groups would run on the general workforce values until then.
+  - **Confirmation**: every group assignment shows *Completed* in the Activity log, then one test user per group is looked up. If the log doesn't list an assignment, every member is looked up.
+  - **Organizer without transcription**: the baseline takes it that nobody can then start a transcript [S-678]. Another Learn page suggests a participant can [S-633], so a test meeting must confirm it before the first wave.
+  - **Facilitator at Foundation**: a scoped pilot for named AI council and program team members with Copilot licenses, once the Controlled pilot controls are in place for them.
+  - **Voice and face enrollment**: not set here. It is biometric data in a separate policy, allowed by default with user opt-in [S-701], and needs its own decision.
+- **Consequences**: A meeting takes its organizer's values, so people from the stricter groups are covered by the general workforce values in meetings that others organize; participant agreement is On everywhere for that reason. The locked template needs Teams Premium for each organizer who uses it. Two groups need continuous membership checks, and the first wave waits until both are confirmed. Until Microsoft's new recap controls reach the tenant, recap is Off for the two stricter groups. The policies bind our own people only: an external participant's organization can still make a compliance recording [S-677], and a person in a trusted organization can still record a 1:1 call [S-704].
+- **Affects**: 05-security-compliance-responsible-ai (D-05-27, D-05-28), 07-adoption-change, 12-appendix
+- **Sources**: [S-571], [S-633], [S-677], [S-678], [S-679], [S-680], [S-683], [S-685], [S-686], [S-687], [S-688], [S-689], [S-701], [S-704]

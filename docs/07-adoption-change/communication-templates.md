@@ -3,16 +3,16 @@ title: Communication templates
 section: 07-adoption-change
 status: foundation
 audience: [program lead, platform owner, cost owner, adoption champion, business owner]
-last-reviewed: 2026-11-19
+last-reviewed: 2026-12-24
 diagram-style: reference
-length-justification: The eight templates must sit with the organizational message roles, requirements, and targeting limits so a program lead can produce every wave and license notice correctly from one page.
+length-justification: The nine templates must sit with the organizational message roles, requirements, and targeting limits so a program lead can produce every wave and license notice correctly from one page.
 ---
 
 # Communication templates
 
 ## Summary
 
-Reusable messages carry an adoption wave from announcement to habit and link it to the license review and new features. This page holds eight templates with placeholders. The 30-day notice is a custom organizational message to Microsoft's "Inactive Copilot users" segment, so admins see no names. The page homes the North Star default for organizational message roles; timing is on [Change management](./change-management.md), and license rules stay in section 03.
+Reusable messages carry an adoption wave from announcement to habit and link it to the license review and new features. This page holds nine templates with placeholders. One explains to employees and works councils what Copilot does in meetings and calls. The 30-day notice is a custom organizational message to Microsoft's "Inactive Copilot users" segment, so admins see no names. The page homes the North Star default for organizational message roles; timing is on [Change management](./change-management.md), and license rules stay in section 03.
 
 ## Purpose and audience
 
@@ -128,6 +128,52 @@ Audience: <users who get the feature, by entitlement>
 Body: What changed: <summary>. Who gets it: <entitlement or group> from <date>. How to use it: <scenario link>. Known limits: <limits>. Status: <status> (verified <date>).
 Call to action: Try it and give feedback in <community link>
 Owner: program lead
+```
+
+### Communication templates: Copilot in meetings and calls
+
+Send this message before the first wave to everyone in the organization, because people without a license also join meetings where Copilot runs. Share the same text with employee representatives and works councils. It describes the values in the [Teams meeting and calling policy baseline](../05-security-compliance-responsible-ai/teams-meeting-policy-baseline.md), so change the text if the AI council approves a deviation. Leave out the regional lines if you have no works council or regulated regions.
+
+**Copilot in your meetings and calls**:
+
+```text
+Subject: Copilot in your meetings and calls
+Audience: All employees, with or without a Copilot license; employee representatives and works councils
+
+Body:
+The organizer's setting applies to the whole meeting, wherever you work. To record or transcribe, you also need permission in your own settings.
+
+When Copilot runs
+- Copilot runs when someone with a license uses it. In most meetings, it works during and after the meeting once someone starts transcription.
+- In meetings organized by colleagues in <works council or regulated regions> or <sensitive roles>, it works only during the meeting by default.
+
+Recording and transcripts
+- Most meetings: a transcript is saved once someone starts transcription. The organizer can choose "Only during the meeting" instead.
+- Organized by <works council or regulated regions>: no transcript is saved unless someone starts transcription. Recording in Teams is off.
+- Organized by <sensitive roles>: recording and transcription in Teams are off.
+- These settings cover our own recordings. If someone from another company joins, that company may have to record the meeting or call for compliance, and our settings can't stop it. Organizers and presenters are notified and can remove that person.
+- When someone starts recording or transcription in our meetings, everyone else is muted, with cameras and sharing off. You are asked to agree when you want to speak, turn on your camera or share content. If you answer No, you can only watch and listen.
+- Teams automatically records agreement and only sends a notification for Teams Rooms and supported third-party video devices. If you join through a room's device, you aren't asked individually.
+- Meetings organized by another company follow that company's settings.
+
+What can be kept without a transcript
+- What people ask Copilot in a meeting, and its answers, if our retention rules cover them.
+- An AI summary of the meeting, and notes from Facilitator, the shared AI note-taker, where it is available.
+
+Who sees what you ask
+- Other participants can't see what you ask Copilot or its answers. Ask <privacy or support contact> how retained prompts and answers are handled for compliance.
+- What you ask Facilitator, and its answers, are in the meeting chat for everyone in the meeting from our organization.
+
+Calls
+- One-to-one calls: Copilot can be used, but you can't record or transcribe the call, and what you ask Copilot isn't saved after it. Someone at another company can still record the call if their company allows it. If participant agreement applies to a one-to-one call you join by phone, Teams automatically records your agreement and only sends a notification.
+- Group calls: Copilot can be used. Recording and transcription follow the meeting settings, so a group call can be recorded or transcribed. If you dial into a meeting or group call by phone, Teams asks you to agree when participant agreement applies.
+
+If you organize a meeting
+- If the Copilot setting isn't locked, open the meeting options and set it to Off. This also turns off recording and transcription in Teams, but not another company's compliance recording. With the locked sensitive meeting template, you can't select Off: the setting stays at "Only during the meeting." If your meeting policy allows transcription and someone starts it, Copilot can also be used after the meeting.
+- If you're in <sensitive roles> and don't have the locked template, choosing "During and after the meeting" makes Copilot unavailable because the meeting can't be transcribed.
+
+Call to action: Check the Copilot setting in your next meeting. Ask questions in <privacy or support contact>.
+Owner: program lead (sender); platform owner (confirms the settings); legal and privacy teams (review)
 ```
 
 ## Recommendations

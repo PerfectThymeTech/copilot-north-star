@@ -3,7 +3,7 @@ title: Change management
 section: 07-adoption-change
 status: foundation
 audience: [program lead, AI council, business owner, adoption champion, business-unit governance lead, operations and support]
-last-reviewed: 2026-11-19
+last-reviewed: 2026-12-24
 diagram-style: reference
 length-justification: The stakeholder map, both North Star defaults, the works council examples, and the communication and reporting tables must sit together so a program lead can plan the change for one wave from one page.
 ---
@@ -52,6 +52,7 @@ Examples only; not legal advice. Some countries or regions require employers to 
 
 - engage before the pilot wave and plan the lead time into the wave calendar;
 - share the purpose, the data each report shows, the minimum group size, and whether report names stay concealed ([Measuring adoption](./measuring-adoption.md));
+- share what Copilot does in meetings and calls, including what can be kept without a transcript, in the same words employees get ([Copilot in your meetings and calls](./communication-templates.md#communication-templates-copilot-in-meetings-and-calls));
 - record the outcome with the privacy assessment ([Compliance and privacy](../05-security-compliance-responsible-ai/compliance-and-privacy.md)).
 
 ### Change management: communication calendar for one standard wave

@@ -65,6 +65,7 @@ A wave launches when every row has evidence.
 | Licenses and Cowork access | Licenses by group; Cowork only through the spending policy that selects it [S-006] | [Entitlements](../03-licensing-and-cost/entitlements-and-license-planning.md) |
 | License eligibility | Copilot readiness report shows users as eligible [S-157] | [Entitlements](../03-licensing-and-cost/entitlements-and-license-planning.md) |
 | Oversharing | Wave closure criterion met | [Oversharing remediation](../05-security-compliance-responsible-ai/oversharing-remediation.md) |
+| Teams policies | **First wave**: both stricter groups confirmed (Activity log, user lookups) and no conflicting direct or older group assignment left, then Global changed and all required tests passed, all at least two working days before launch. **Later waves**: both groups and the Facilitator group rechecked, and every member added since the last check looked up | [Teams policy baseline](../05-security-compliance-responsible-ai/teams-meeting-policy-baseline.md#assign-the-teams-policies) |
 | Stage gate | Current stage permits the wave | [Roadmap](../10-roadmap-maturity/index.md) |
 | Communications | Messages drafted and approved | [Templates](./communication-templates.md) |
 | Support | Knowledge base, champions, and service desk ready | [Support](./support-and-feedback.md) |

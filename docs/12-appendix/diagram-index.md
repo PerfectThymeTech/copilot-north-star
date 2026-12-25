@@ -85,6 +85,8 @@ Every diagram in the documentation, listed once. Generic diagrams are inline Mer
 | D-05-24 | SharePoint remediation and exception review | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/sharepoint-oversharing-controls.drawio.svg |
 | D-05-25 | Policy selection by token subject | generic | 05 | inline |
 | D-05-26 | Microsoft Entra policy targets | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/identity-baseline.drawio.svg |
+| D-05-27 | What a meeting policy value leads to | generic | 05 | inline |
+| D-05-28 | Copilot in Teams meetings by policy value | product-specific | 05 | docs/05-security-compliance-responsible-ai/diagrams/teams-meeting-policy-baseline.drawio.svg |
 | D-06-01 | Extensibility at a glance | generic | 06 | inline |
 | D-06-02 | Extensibility with Microsoft products | product-specific | 06 | docs/06-extensibility/diagrams/extensibility-overview.drawio.svg |
 | D-08-01 | Integration architecture at a glance | generic | 08 | inline |
