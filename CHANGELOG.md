@@ -49,6 +49,11 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
 
 ### Changed
 
+- **Constitution 2.1.0** (was 2.0.0): D5 lets review triage record an agent
+  reviewer's finding as a follow-up after its second batch of fixes, not after
+  its single batch. It still never does so for a person's comment, a wrong
+  result, a security hole, or a broken main flow. The upgrade to template
+  v2.0.0 (#65) makes triage work this way.
 - **Constitution 2.0.0** (was 1.7.0): D2 no longer asks a person to answer
   every clarify question and every analyze finding. A person answers the
   first clarify round and decides CRITICAL and HIGH findings. An agent may

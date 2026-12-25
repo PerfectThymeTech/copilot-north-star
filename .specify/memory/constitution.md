@@ -1,39 +1,23 @@
 <!--
 Sync Impact Report
-- Version change: 1.7.0 → 2.0.0 (MAJOR: backward-incompatible redefinition of D2; D1 also expands)
-- Modified principles: D1. Specification Before Change. A correction that only makes published content
-  meet an already approved requirement may skip its own spec, under three conditions. Before, every
-  such correction needed one.
-- Modified principles: D2. Humans Own Intent and Decisions. A person answered every clarify question
-  and every analyze finding. Now a person answers the first clarify round and decides every CRITICAL
-  and HIGH finding, and how to deliver a plan that is too large for one review. An agent may settle
-  the remaining clarify questions and fix LOW and MEDIUM findings itself, within the limits that D2
-  lists. It records each choice, and the approval request lists them for a person to confirm or
-  overturn. Core principles I–V and D3–D7 are unchanged.
+- Version change: 2.0.0 → 2.1.0 (MINOR: D5's exception applies one batch of fixes later)
+- Modified principles: D5. Separation of Duties. Review triage may record an agent reviewer's
+  finding as a follow-up after its second batch of fixes. Before, it could do so after its single
+  batch. What the exception never covers is unchanged, and so are core principles I–V, D1–D4, D6,
+  and D7.
 - Added sections: none
 - Removed sections: none
-- Rationale for D1: a one-step correction to meet an existing requirement needed the whole spec
-  process (first case: issue #61, FR-008 of feature 035). This is a local rule; the template has no
-  equivalent.
-- Rationale for D2: every small follow-up started another round of questions and stopped the feature.
-  In the template's live trial, all 23 answers took the recommended option. Approval before
-  implementation and the merge stay human decisions. The template made the same change in its
-  constitution 3.0.0 (PerfectThymeTech/agentic-engineering#294).
-- Workflow & Quality Gates: unchanged. It names the loops and the human approval, not who answers
-  each question.
-- Templates requiring updates (✅ updated): the `agentic-sdd` preset's clarify and analyze commands
-  and the `agentic` extension's start command and questions template (`tooling/speckit/`), and the
-  files generated from them.
-- Runtime guidance requiring updates (all ✅ updated):
-  - `.github/copilot-instructions.md`, `.github/instructions/specs.instructions.md`, and
-    `.github/agents/spec-reviewer.agent.md`;
-  - for D1 also `.github/agents/review-triager.agent.md`, `.github/workflows/sdd-spec-review.md`,
-    `docs/contributing.md`, and `tooling/repo/labels.txt`;
-  - `REVIEW.md`, `CONTRIBUTING.md`, and `README.md`;
-  - `docs/process.md`, `docs/versioning.md`, and `docs/diagrams/human-loops.md`.
-- Migration impact: none for existing documents. Recorded human answers and approvals stay valid.
-  Features in progress follow the new rule once their branch contains it. Idea assessments are
-  unchanged: a person still answers every assessment question.
+- Rationale: one batch left findings that a second batch fixes cheaply, so they became follow-up
+  issues or another round started by a person. Two batches still end the review phase. The template
+  made the same change in its constitution 3.0.1 (PerfectThymeTech/agentic-engineering#299). It
+  counts as MINOR here, not PATCH, because it changes when the exception applies.
+- Templates requiring updates: none. No Spec Kit template names the number of batches.
+- Runtime guidance requiring updates (✅ updated by the harness upgrade to template v2.0.0, #65,
+  which merges before this amendment): `.github/workflows/sdd-review-triage.md` and its lock file,
+  `.github/agents/review-triager.agent.md`, `tooling/ci/`, `REVIEW.md`, and `docs/process.md`.
+  In that order no rule is broken in between: triage that defers only after two batches also
+  meets D5 as it was in 2.0.0.
+- Migration impact: none for existing documents, specs, or ledgers.
 - Follow-up TODOs: none
 -->
 # Copilot North Star Constitution
@@ -203,7 +187,7 @@ The agent that writes a change never reviews it. Every pull request gets Copilot
 spec-conformance reviewer (a separate agent that checks the change against `spec.md`, `plan.md`,
 `tasks.md`, and this constitution), and deterministic CI checks, including `SDD gates`, which
 reads `gates.md`, and `Project checks`, which runs the validator. Reviewer findings are fixed, or a
-human explicitly dismisses them with a reason. One exception: after its single batch of fixes,
+human explicitly dismisses them with a reason. One exception: after its second batch of fixes,
 review triage may record an agent reviewer's finding as a follow-up. The pull request must list
 that finding, so the maintainer who decides the merge sees it. The exception never covers a
 person's comment, or a finding that reports a wrong result (including a wrong merge or review
@@ -261,4 +245,4 @@ set. Complexity and deviations MUST be justified in writing. Runtime guidance fo
 contributors lives in `.github/` and `.specify/`; where it conflicts with this constitution, the
 constitution wins.
 
-**Version**: 2.0.0 | **Ratified**: 2026-11-13 | **Last Amended**: 2026-12-25
+**Version**: 2.1.0 | **Ratified**: 2026-11-13 | **Last Amended**: 2026-12-25
