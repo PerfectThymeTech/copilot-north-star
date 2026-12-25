@@ -74,6 +74,9 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
     `sdlc_duration.py`, `sdlc_github.py`, the checkpoint prototype in
     `tooling/tests/`, `docs/actions-latency.md`, and the process page's
     section on delivery time (template #298).
+  - **One correction that the template still needs:** an agent settles
+    clarify questions only once no first-round question is open. The
+    template also accepted a partly answered first round.
 
   This repository's adaptations are unchanged.
 - **Constitution 1.7.0** (was 1.6.0): D5 has one exception. After its single
