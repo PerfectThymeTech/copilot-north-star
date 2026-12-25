@@ -12,11 +12,11 @@ Sync Impact Report
   made the same change in its constitution 3.0.1 (PerfectThymeTech/agentic-engineering#299). It
   counts as MINOR here, not PATCH, because it changes when the exception applies.
 - Templates requiring updates: none. No Spec Kit template names the number of batches.
-- Runtime guidance requiring updates (⚠ pending, in the pull request that upgrades the harness to
-  template v2.0.0): `.github/workflows/sdd-review-triage.md` and its lock file,
+- Runtime guidance requiring updates (✅ updated by the harness upgrade to template v2.0.0, #65,
+  which merges before this amendment): `.github/workflows/sdd-review-triage.md` and its lock file,
   `.github/agents/review-triager.agent.md`, `tooling/ci/`, `REVIEW.md`, and `docs/process.md`.
-  Until that pull request merges, triage still records follow-ups after one batch, one batch
-  earlier than D5 now allows, so merge it right after this amendment.
+  In that order no rule is broken in between: triage that defers only after two batches also
+  meets D5 as it was in 2.0.0.
 - Migration impact: none for existing documents, specs, or ledgers.
 - Follow-up TODOs: none
 -->
