@@ -151,7 +151,7 @@ Facilitator writes shared AI notes in a meeting, even when no transcript is save
 
 | Stage | General workforce | Works council or regulated regions | Sensitive roles |
 |---|---|---|---|
-| Foundation | Scoped pilot: named AI council and program team members with a Copilot license | Not available | Not available |
+| Foundation | Scoped pilot: named AI council and program team members with a Copilot license | Scoped pilot: the same named, licensed members, only in regions the works council has cleared | Not available |
 | Controlled pilot | Licensed users in the wave | Licensed users in the wave, once the works council has cleared their region | Not available |
 | Production | Licensed users in every launched wave | Licensed users in every launched wave, in cleared regions | Not available |
 | Scale | All licensed users | All licensed users in cleared regions | Not available |

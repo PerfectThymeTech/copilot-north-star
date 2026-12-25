@@ -853,8 +853,8 @@ else {
   foreach ($h in $tprSpecs.Keys) {
     $label = $h -replace '^.*: '
     $want = $tprSpecs[$h]
-    $tb = Get-SectionTable $tpr $h
-    if ($null -eq $tb -or $null -eq $tb.Header) { Fail "Teams policy register T1: the page has no table under '### $h'"; continue }
+    $tb = Get-SectionTable $tpr $h -SingleTable
+    if ($null -eq $tb -or $null -eq $tb.Header) { Fail "Teams policy register T1: the page must have exactly one '### $h' heading, with exactly one well-formed table under it"; continue }
     if (($tb.Header -join '|') -cne ($want -join '|')) { Fail "Teams policy register T1: the table under '### $h' has the columns '$($tb.Header -join ' | ')' (required: '$($want -join ' | ')')"; continue }
     $names = [System.Collections.Generic.List[string]]::new()
     foreach ($cells in $tb.Rows) {

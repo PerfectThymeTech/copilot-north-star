@@ -67,7 +67,8 @@ meeting*. No transcript can start (the test meeting confirms it, FR-006), so Cop
 - **Facilitator at Foundation**: Controlled pilot controls in place → named members with
   Copilot licenses added to the group → scoped pilot → each wave's users from Controlled pilot.
 - **Facilitator in a regulated region**: not available → cleared by the works council →
-  added to the group with the region's wave.
+  named, licensed members can join the scoped pilot at Foundation → the region's licensed
+  users added to the group with its wave.
 
 ## Mechanical checks
 
@@ -75,7 +76,7 @@ Added to `tools/validate-docs.ps1`. Each failure names the check and the setting
 
 | Check | Fails when |
 |---|---|
-| T1 | The page or one of its three register tables is missing, or a table's columns differ from this model. |
+| T1 | The page or one of its three register tables is missing or malformed, a register heading is repeated, a register section has more than one table, or a table's columns differ from this model. |
 | T2 | A row has a missing or empty cell. |
 | T3 | One of the 16 settings is missing, repeated or unknown in any of the three tables. |
 | T4 | A configuration row has no dated status or no `[S-nnn]` source, or an approver isn't `AI council` (`none` for the dictionary). |
