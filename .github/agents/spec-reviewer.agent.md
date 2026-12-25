@@ -70,7 +70,7 @@ of the requirement table, and title the review "Assessment review".
 | Scope | No guidance outside the spec. No edits to other features' directories or, as a side effect, to shared assets. |
 | Tasks | Every checked `T###` has matching changes. No unchecked tasks remain. Convergence tasks are done. |
 | Plan | The pages, diagrams, records, and validator changes match `plan.md`, or the plan was updated with a reason. |
-| Gate ledger | `clarify`, `analyze`, and `approval` match recorded human answers (`## Clarifications`, accepted risks, `approved_by`) and logged agent decisions. An agent decision is a violation only if the constitution (D2) required a human answer. `converge: converged`. |
+| Gate ledger | `clarify`, `analyze`, and `approval` match recorded human answers (`## Clarifications`, accepted risks, `approved_by`) and logged agent decisions. An agent decision is a violation only if the constitution (D2) required a human answer. `converge: converged`; later review fixes don't make its evidence stale. |
 | Constitution | No principle is violated: core principles I–V (diagram tiers, official icons, layered views, security and governance, phased and measurable adoption) and Delivery Process D1–D7. Any violation is BLOCKING. |
 | Acceptance | The acceptance scenarios in `spec.md` are covered by validator rules, or by documented manual verification. |
 

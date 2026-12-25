@@ -159,6 +159,7 @@ FRONT_RE = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n?", re.DOTALL)
 LINE_RE = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*):\s*(.*?)\s*$")
 VERDICT_RE = re.compile(r"^\s*[-*]\s*\*\*Verdict\*\*\s*:\s*`?([a-z-]+)`?\s*$", re.MULTILINE)
 TASK_RE = re.compile(r"^\s*- \[([ xX])\] (T\d+)\b")
+TASK_LABELS_RE = re.compile(r"^(?:\s*\[(?:P|US\d+)\])+")
 TEST_ID_RE = re.compile(
     r"(?:^|[\s`(])"
     r"((?!specs/)(?:[\w-]+/)*[\w.-]+\.\w+::"
@@ -911,12 +912,27 @@ def _observation_revision(feature: Path, observation: dict, entry: str) -> str:
     return commit
 
 
-def _observations(feature: Path, body: str, scope: dict, test_id: str) -> tuple[bool, bool]:
+def _converged_head(data: dict, body: str) -> str:
+    """The commit that the finished pass tested, or an empty string while the current code still counts."""
+    try:
+        record = json.loads(_entries(body, "final-reassessment")[-1], object_pairs_hook=_unique_fields)
+        head = record["request"]["selection"]["snapshot"]["head"]
+        return head if data.get("converge") == "converged" and re.fullmatch("[0-9a-f]{40}", head) else ""
+    except (*EVIDENCE_ERRORS, KeyError, TypeError, IndexError):
+        return ""
+
+
+def _observations(feature: Path, body: str, scope: dict, test_id: str, at: str = "") -> tuple[bool, bool]:
+    """Judge the observations by the code and test now, or `at` the commit that the finished pass tested."""
     root = feature.parent.parent
     file = test_id.partition("::")[0]
     red = None
     passed = False
-    for entry in HISTORY_ENTRY_RE.findall(body.partition("## History")[2]):
+    entries = HISTORY_ENTRY_RE.findall(body.partition("## History")[2])
+    if at:
+        # Records from after the finished pass don't undo what it checked.
+        entries = entries[:max(i for i, entry in enumerate(entries) if entry.startswith("final-reassessment "))]
+    for entry in entries:
         name, _, payload = entry.partition(" ")
         if name not in ("reproduction", "regression"):
             continue
@@ -935,20 +951,20 @@ def _observations(feature: Path, body: str, scope: dict, test_id: str) -> tuple[
                     or obs["test"] != test_id):
                 continue
             revision = _observation_revision(feature, obs, entry)
-            test = _regular_text(root / file)
+            test = _pinned_document(root, at, file) if at else _regular_text(root / file)
             if not test.strip() or (revision and _pinned_document(root, revision, file) != test):
                 continue
             # Restoring only the working copy must not hide a different staged module.
-            if revision:
+            if revision and not at:
                 _local_git(root, "--literal-pathspecs", "diff", "--cached", "--quiet", revision, "--", file)
-            else:
+            elif not revision:
                 _local_git(root, "--literal-pathspecs", "ls-files", "--error-unmatch", "--", file)
             if failing:
                 red = revision
             elif red and red != revision:
                 if revision:
                     _local_git(root, "merge-base", "--is-ancestor", red, revision)
-                passed = _snapshot(feature, revision) == _snapshot(feature)
+                passed = _snapshot(feature, revision) == _snapshot(feature, at)
         except EVIDENCE_ERRORS:
             continue
     return red is not None, passed
@@ -1022,8 +1038,9 @@ def _digest(path: Path) -> str:
 SPEC_KEYS = {"requirements": re.compile(r"\*\*(FR-\d+)\*\*"), "success": re.compile(r"\*\*(SC-\d+)\*\*")}
 
 
-def _pass_proof(feature: Path, request, ordinal: int, approval: str) -> bool:
-    """Recompute the pass from its assess request and bind it to this feature, approval and code."""
+def _pass_proof(feature: Path, request, ordinal: int, approval: str, code: str = "") -> bool:
+    """Recompute the pass from its assess request and bind it to this feature, approval and design, and to the
+    `code` it was recorded for: by default the code checked now."""
     root = feature.parent.parent
     try:
         if not isinstance(request, dict) or type(request.get("ordinal")) is not int or request["ordinal"] != ordinal:
@@ -1037,12 +1054,12 @@ def _pass_proof(feature: Path, request, ordinal: int, approval: str) -> bool:
         if (snapshot["feature"] != feature.name or snapshot["approval"] != approval
                 or any(snapshot["inputs"][key] != _digest(path) for key, path in files.items())):
             return False
-        # The tested commit is in this history and its code (outside the feature's evidence) is the code checked now.
+        # The tested commit is in this history and its code (outside the feature's evidence) is the expected code.
         head = snapshot["head"]
         _local_git(root, "merge-base", "--is-ancestor", head, _history())
         _local_git(root, "rev-parse", "--verify", "--quiet", snapshot["base"] + "^{commit}")
         if (_local_git(root, "rev-parse", "--verify", "--quiet", head + "^{tree}").strip() != snapshot["tree"]
-                or _snapshot(feature, head) != _snapshot(feature)):
+                or _snapshot(feature, head) != (code or _snapshot(feature))):
             return False
         spec = _document(feature / "spec.md")
         tasks = {TASK_RE.match(line)[2] for line in _document(feature / "tasks.md").splitlines()
@@ -1060,13 +1077,17 @@ def _final_proof(feature: Path, data: dict, body: str, approval: str) -> bool:
         return False
     try:
         record = json.loads(entries[-1], object_pairs_hook=_unique_fields)
+        if not isinstance(record, dict):
+            return False
         # The prospective check runs before the loop commits the new ordinal.
         ordinal = int(data.get("converge_passes", "0")) + (data["converge"] == "in-progress")
-        return (isinstance(record, dict) and record.get("type") == "full"
+        # A finished pass stays valid for the code it checked: review fixes afterwards need no new pass.
+        code = record.get("snapshot") if data["converge"] == "converged" else _snapshot(feature)
+        return (record.get("type") == "full"
                 and type(record.get("pass")) is int and record["pass"] == ordinal > 0
                 and record.get("approval") == approval and _substantive(record.get("changes"))
-                and record.get("snapshot") == _snapshot(feature)
-                and _pass_proof(feature, record.get("request"), ordinal, approval))
+                and bool(code) and record.get("snapshot") == code
+                and _pass_proof(feature, record.get("request"), ordinal, approval, code))
     except EVIDENCE_ERRORS:
         return False
 
@@ -1128,7 +1149,9 @@ def evidence(feature: Path, data: dict, body: str, through: str = "") -> dict:
     valid["expected outcome"] = _substantive(scope.get("expected"))
     source = scope.get("source")
     valid["requirement link"] = bool(source) and "Unverified requirement source" not in decision["problems"]
-    valid["tasks"] = bool(tasks) and all(_filled(line[TASK_RE.match(line).end():]) for line in tasks)
+    # Unlike an empty label, a task may end in a colon that introduces its indented details.
+    texts = [TASK_LABELS_RE.sub("", line[TASK_RE.match(line).end():]) for line in tasks]
+    valid["tasks"] = bool(tasks) and all(_substantive(text.strip(" \t*-`:")) for text in texts)
     if valid["requirement link"]:
         anchor = source["reference"].split("#")[1]
         test_ids = set(TEST_ID_RE.findall(first))
@@ -1150,7 +1173,8 @@ def evidence(feature: Path, data: dict, body: str, through: str = "") -> dict:
                     for line in fix.splitlines() for rerun in RERUN_RE.finditer(line)))
         # Approved repair obligations persist after a reset to repair=false, so check them whenever due.
         if stage >= 4 and "failed reproduction" in decision["required"] and test_id:
-            valid["failed reproduction"], valid["passing regression"] = _observations(feature, body, scope, test_id)
+            valid["failed reproduction"], valid["passing regression"] = _observations(
+                feature, body, scope, test_id, _converged_head(data, body))
 
     # Both stages check the existing completion items. Only the final check
     # strengthens "current scope" to require proof from a full pass.

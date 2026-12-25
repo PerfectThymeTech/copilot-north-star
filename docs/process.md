@@ -105,7 +105,7 @@ Choose one way to start:
 | Start from | How |
 | --- | --- |
 | Any device, hands-off | Add the `sdd:ready` label. The **SDD intake** agentic workflow checks that a collaborator wrote the issue and that it's complete, then locks the conversation to collaborators. If information is missing, it comments with questions and adds `sdd:needs-info`. Otherwise, it assigns Copilot with the `sdd-developer` agent. With the repository variable `SDD_INTAKE_ASSIGN` set to `manual`, it posts a 🔔 asking a maintainer to assign Copilot from the issue's dialog instead ([setup](setup.md#intake-assignment)). |
-| Web, with the effort you choose | On the issue, choose **Assign** → **Copilot**. In the dialog, pick the repository and branch (`main`), the `sdd-developer` custom agent, **Claude Opus 5.5**, and effort **High**. Use this instead of `sdd:ready` when you want High rather than the model's default effort. |
+| Web, with the effort you choose | On the issue, choose **Assign** → **Copilot**. In the dialog, pick the repository and branch (`main`), the `sdd-developer` custom agent, **Claude Opus 5.6**, and effort **High**. Use this instead of `sdd:ready` when you want High rather than the model's default effort. |
 | GitHub Mobile | Assign the issue to **Copilot** and pick the `sdd-developer` custom agent. |
 | VS Code, the Copilot CLI, or the Copilot app | In a checkout, run `/speckit-agentic-start 42`. |
 | Terminal | `gh agent-task create "Run /speckit-agentic-start #42" --custom-agent sdd-developer` (preview) |
@@ -114,7 +114,7 @@ The agent runs `/speckit-agentic-start`. That command reads the gate ledger
 and continues from wherever the feature stands, so the same command works for
 a new feature and for resuming one.
 
-The `sdd:ready` intake assigns Claude Opus 5.5 but runs at the model's
+The `sdd:ready` intake assigns Claude Opus 5.6 but runs at the model's
 default effort: GitHub ignores the effort an API assignment asks for, so only
 the pickers set it ([setup](setup.md#cloud-agent-model-and-effort)).
 
@@ -425,7 +425,7 @@ The loop ends with a separate approval question for the exact clean design and
 the [agent's decisions](#what-the-agent-decides-itself).
 Answer `@copilot approve` (or choose that prompt's approval option using
 its actual ID) to start implementation, or describe the
-changes you want. On GitHub.com, choose **Claude Opus 5.5** and **High** in the
+changes you want. On GitHub.com, choose **Claude Opus 5.6** and **High** in the
 comment box's model picker before you send the approval, so implementation
 runs at high effort. The 🔔 notification for the approval says so too.
 
@@ -535,10 +535,10 @@ now. Recorded check results remain the agent's observations; hosted runs
 aren't re-queried. The logger binds the proof to the active approval, next
 pass number and checked code snapshot. Run
 `gates.py check --through completion` before declaring convergence.
-Every track needs that proof again at merge. A focused pass, an initial
-scope record or a result for older code cannot substitute. Changes outside
-the feature directory require fresh proof; the feature's own documents
-are checked separately to avoid a self-referential ledger commit.
+Every track needs that proof at merge. A focused pass or an initial scope
+record cannot substitute. You converge once: fixes made afterwards in review
+don't invalidate the proof. A changed spec, plan, task list, approval or
+constitution does, and so does a tested commit that left the history.
 
 The report starts with the pass type and reason, compared revisions and
 inputs, what was rechecked or omitted, resolved and open gaps with task IDs,
@@ -589,18 +589,18 @@ findings, queue validation and the human merge decision still apply.
    the ledger, or whose head someone else moved, requests nothing. While a
    Copilot change request is outstanding, it requests only after the head
    provably changed reviewable files since the commit it reviewed; that
-   request doesn't clear the change request. The workflow stops after two
-   automatic reviews since the pull request became ready, the first one
-   included. One 🔔 then asks the maintainers to re-request a review from
-   Copilot or leave the pull request unmerged. Apart from the first one, only
-   the workflow's own requests count. People can always request another
-   review.
+   request doesn't clear the change request. The workflow stops once two
+   Copilot reviews completed since the pull request became ready. People can
+   always request another review.
 3. **Checks.** On a pull request that isn't a draft, `SDD gates` requires
    every gate passed, every task checked, no open questions, every review
    thread resolved, and no triage in progress. A feature pull request also
-   needs a completed Copilot code review of its final material revision;
-   merges of the base branch and the ledger's counters, date and new History
-   lines don't need another one. A Copilot review that requests changes
+   needs a completed Copilot code review that covers its content; merges of
+   the base branch and the ledger's counters, date and new History lines
+   don't need another one. The requirement ends when two reviews completed
+   since the pull request last became ready: the check then lists the files
+   that changed since the last one, and you decide whether to request another.
+   Returning the pull request to draft starts the count again. A Copilot review that requests changes
    blocks until Copilot approves or a person dismisses it; a later review that
    only reports an error doesn't count, and doesn't remove earlier coverage.
    `CI` runs the harness tests and your
@@ -638,7 +638,7 @@ rubric in [`.github/agents/review-triager.agent.md`](../.github/agents/review-tr
 | --- | --- | --- |
 | ✅ **Apply** | The comment names a concrete defect, and the fix stays inside the approved spec, plan, and constitution | Triage commits the fix to the PR branch, replies with the commit, and resolves the thread |
 | ❎ **Reject** | Agent reviewers only. The comment is outdated, misreads the code, contradicts the references, or is a style preference | Triage replies with evidence (file and line) and resolves the thread |
-| 📌 **Follow up** | After triage's one batch of fixes, an agent reviewer's finding is minor: no wrong result (including a wrong merge or review decision), security hole, or broken main flow. If triage isn't sure, it escalates | Reply with a short reason, thread resolved; the round summary lists what remains |
+| 📌 **Follow up** | After triage's two batches of fixes, an agent reviewer's finding is minor: no wrong result (including a wrong merge or review decision), security hole, or broken main flow. If triage isn't sure, it escalates | Reply with a short reason, thread resolved; the round summary lists what remains |
 | 🙋 **Escalate** | Accepting would change requirements, scope, plan decisions, the constitution, or security posture; the comment is ambiguous; or a person wrote it and triage disagrees | The thread stays open with options and a recommendation; the PR gets `sdd:needs-input` |
 
 The references are the constitution plus the feature's spec, plan, and
@@ -688,7 +688,9 @@ triage: <instructions>
 triage: explain <question>
 ```
 
-Triage carries out your decision when it can verify the result. Resolving
+Triage carries out your decision when it can verify the result. A
+`triage: reject` is final: triage may state a doubt in its reply, but it
+resolves the thread. Resolving
 the conversation yourself does not supply a decision or proof of a fix.
 
 `triage: explain <question>` isn't a decision: it asks for more detail first.
@@ -790,23 +792,20 @@ findings. The run summary names pending overflow. Add `sdd:re-triage` to
 process the next batch; the limit never starts another round by itself.
 
 **Loop guards.** Triage never submits reviews. While a round runs, the
-workflow holds the `sdd:review-triage` label as a lock and waits for the
-specific `SDD gates` run it dispatched. A failure can be due to the lock;
-the result alone doesn't establish the cause. If triage can't verify the
-run and its completion on the current head, it skips the agent. Look for
-**Unresolved** in the run summary and check active runs and current PR
-checks before adding `sdd:re-triage`. Cleanup removes the lock even when
-the round fails. Rounds for the same PR queue instead of overlapping. Replies, labels,
+workflow holds the `sdd:review-triage` label as a lock, and `SDD gates`
+fails while it's set. A round that can't start its agent although a thread
+needs action fails. Cleanup removes the lock even then. Rounds for the same
+PR queue instead of overlapping. Replies, labels,
 and reviews made with `GITHUB_TOKEN` don't trigger workflows, so triage's own
 output never starts another round, and the pre-check skips the agent when
-nothing needs action. After one round per PR, triage makes no more fixes on its
+nothing needs action. After two rounds per PR, triage makes no more fixes on its
 own. It records minor agent findings as follow-ups and escalates other threads
 nobody has decided yet. Your decisions still get
 carried out in full: `triage: apply` (it verifies and pushes the fix, or
 resolves the thread with evidence of an existing fix), `triage: reject`, and
-`triage: <instructions>`. It escalates a decided thread again only when it
-can't carry the decision out (for example a fix in `.github/workflows/`), and
-says why. It also answers `triage: explain` questions. Add `sdd:re-triage` to
+`triage: <instructions>`. A rejection is final. Triage escalates any other
+decided thread again only when it can't carry the decision out (for example a
+fix in `.github/workflows/`), and says why. It also answers `triage: explain` questions. Add `sdd:re-triage` to
 run another round by hand.
 
 An eligible inline `triage:` reply starts a triage run. A reply in a thread also submits
@@ -840,8 +839,7 @@ instead of deciding itself.
 Every SDD check decides each review finding with one shared rule,
 `finding_state` in `tooling/ci/triage_sweep.py`, run from the trusted
 default-branch harness. `SDD gates`, the sweep, the triage pre-check, the
-locked snapshot and publication all call it and agree on each finding
-([contract](https://github.com/PerfectThymeTech/agentic-engineering/blob/f0745b9ec5c6d5b9d8f08c0efbd69cf9f579878b/specs/283-direct-review-decisions/contracts/decision-rule.md)):
+locked snapshot and publication all call it and agree on each finding:
 
 | State | Meaning | Who acts |
 | --- | --- | --- |
@@ -962,8 +960,8 @@ Rerun the failed jobs once. If the same build or test step fails again,
 comment `@copilot repair CI` with links to the failed jobs. The implementing
 agent reproduces the failure, adds a regression test and fixes the root
 cause without weakening checks. If the approved design must change, it stops
-for the affected human gates. The new head then needs fresh CI, and a new
-Copilot review if reviewable files changed.
+for the affected human gates. The new head then needs fresh CI, but no new
+converge pass.
 
 ## 9. Merge
 
