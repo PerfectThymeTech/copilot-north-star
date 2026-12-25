@@ -1077,11 +1077,13 @@ def _final_proof(feature: Path, data: dict, body: str, approval: str) -> bool:
         return False
     try:
         record = json.loads(entries[-1], object_pairs_hook=_unique_fields)
+        if not isinstance(record, dict):
+            return False
         # The prospective check runs before the loop commits the new ordinal.
         ordinal = int(data.get("converge_passes", "0")) + (data["converge"] == "in-progress")
         # A finished pass stays valid for the code it checked: review fixes afterwards need no new pass.
         code = record.get("snapshot") if data["converge"] == "converged" else _snapshot(feature)
-        return (isinstance(record, dict) and record.get("type") == "full"
+        return (record.get("type") == "full"
                 and type(record.get("pass")) is int and record["pass"] == ordinal > 0
                 and record.get("approval") == approval and _substantive(record.get("changes"))
                 and bool(code) and record.get("snapshot") == code
