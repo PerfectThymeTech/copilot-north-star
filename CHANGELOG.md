@@ -80,10 +80,15 @@ requests (`sdd:exempt`) add a line under **Unreleased**.
     release in `GH_AW_VERSION`. Dependabot can't tell gh-aw's prereleases
     from stable releases, so a [gh-aw upgrade](docs/setup.md#upgrade-gh-aw)
     changes both (template #296).
+  - **Two corrections that the template still needs:** a Copilot change
+    request counts as one of the two reviews, though it still blocks, and
+    `gates.py` reports a final reassessment that isn't a JSON object as
+    missing evidence instead of crashing.
 
   The template now has this repository's correction to the clarify command
-  (see the next entry). The two batches need constitution 2.1.0 (D5), which
-  changes in its own pull request. The other adaptations are unchanged.
+  (see the next entry). Constitution 2.1.0 writes the two batches into D5 in
+  its own pull request, which merges after this one. The other adaptations
+  are unchanged.
 - **Template `main` at `089846c`** (was `f0745b9`), applied with the same
   `git diff | git apply --3way`. It brings five template changes:
   - **Fewer rounds of questions.** The clarify and analyze commands follow the
